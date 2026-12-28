@@ -64,6 +64,8 @@ def test_handles_match_the_dashboards() -> None:
     src = (root / "scripts" / "dash_data.py").read_text(encoding="utf-8")
     at = src.index("HANDLES = {")
     handles = ast.literal_eval(src[at + 10:src.index("}", at) + 1])
+    off = ast.literal_eval(src.split("\nOFF = ", 1)[1].split("\n", 1)[0])         # taken off the page on purpose (a deleted account)
+    assert not off & set(handles)
     for a in load_accounts(root / "accounts.yaml").accounts:
-        if a.provider.value == "instagram":
+        if a.provider.value == "instagram" and a.name not in off:
             assert a.handle == handles[a.name], a.name

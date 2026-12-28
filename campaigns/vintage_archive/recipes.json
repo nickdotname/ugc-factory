@@ -129,7 +129,8 @@
     "ring",
     "nap",
     "switch",
-    "late"
+    "late",
+    "stuck"
    ],
    "palette": [
     "duo",
@@ -169,6 +170,36 @@
    "place": [
     "queue",
     "flats"
+   ]
+  },
+  "accel": {
+   "route": [
+    "grand",
+    "coast",
+    "night",
+    "spring"
+   ],
+   "hook": [
+    "0",
+    "1"
+   ]
+  },
+  "unhear": {
+   "line": [
+    "55.6",
+    "58.0",
+    "60.4",
+    "64.5",
+    "66.0",
+    "78.5",
+    "80.2",
+    "81.7",
+    "83.1",
+    "87.4"
+   ],
+   "hook": [
+    "0",
+    "1"
    ]
   }
  },
@@ -2066,6 +2097,812 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_crowd_152557.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "crowd",
+   "seed": 152557,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 109.923,
+    "t1": 130.494,
+    "game": "down",
+    "joke": "ring",
+    "trial": true
+   },
+   "knobs": {
+    "game": "down",
+    "joke": "ring",
+    "palette": "lagoon",
+    "venue": "hills",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_surround_254065.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "surround",
+   "seed": 254065,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 85.923,
+    "t1": 113.352,
+    "speakers": 19,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "few",
+      3.429,
+      9
+     ],
+     [
+      "two",
+      6.857,
+      2
+     ],
+     [
+      "all",
+      8.571,
+      19
+     ],
+     [
+      "two",
+      13.714,
+      2
+     ],
+     [
+      "orbit",
+      15.429,
+      19
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "game": "count",
+    "look": "nightswim",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_accel_580956.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "accel",
+   "seed": 580956,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "route": "night",
+    "lands": [
+     "shroom",
+     "clouds",
+     "pines",
+     "meadow",
+     "city",
+     "sea",
+     "blossom",
+     "mesa",
+     "pines"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 128.73,
+    "t1": 145.923
+   },
+   "knobs": {
+    "route": "night",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_unhear_487060.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "unhear",
+   "seed": 487060,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "line": "talking about the next date",
+    "t0": 55.45,
+    "t1": 71.45
+   },
+   "knobs": {
+    "line": "55.6",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_spots_375293.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "spots",
+   "seed": 375293,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 26.973,
+    "t1": 48.945,
+    "place": "flats",
+    "spots": [
+     0.0,
+     0.385,
+     0.538,
+     0.846
+    ],
+    "sound": {
+     "lufs": -13.9,
+     "peak": -1.5,
+     "true_level_db": [
+      -56.5,
+      -50.9,
+      -48.6,
+      -40.7,
+      -36.4,
+      -34.8,
+      -29.2,
+      -24.7,
+      -24.4,
+      -17.0,
+      -17.0,
+      -17.5,
+      -0.8,
+      -0.7,
+      -0.9,
+      -1.0,
+      -0.0,
+      -0.1,
+      1.3,
+      0.5,
+      -1.3,
+      -21.7,
+      -46.7
+     ],
+     "heard_level_db": [
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -9.9,
+      -8.4,
+      -8.3,
+      -5.8,
+      -5.8,
+      -5.9,
+      -0.3,
+      -0.2,
+      -0.3,
+      -0.3,
+      -0.0,
+      -0.0,
+      0.4,
+      0.2,
+      -0.5,
+      -7.4,
+      -10.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "flats",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_surround_11386.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "surround",
+   "seed": 11386,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 48.945,
+    "t1": 72.607,
+    "speakers": 20,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "walk",
+      3.38,
+      3
+     ],
+     [
+      "walk2",
+      8.451,
+      7
+     ],
+     [
+      "two",
+      13.521,
+      2
+     ],
+     [
+      "orbit",
+      15.211,
+      20
+     ]
+    ]
+   },
+   "knobs": {
+    "game": "circle",
+    "look": "sleepless",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_s03_accel_715680.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "accel",
+   "seed": 715680,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "route": "spring",
+    "lands": [
+     "blossom",
+     "mesa",
+     "clouds",
+     "pines",
+     "sea",
+     "city",
+     "meadow",
+     "shroom",
+     "clouds"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 93.066,
+    "t1": 113.111
+   },
+   "knobs": {
+    "route": "spring",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_unhear_630978.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "unhear",
+   "seed": 630978,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "line": "yeah I show up to the set late",
+    "t0": 60.116,
+    "t1": 76.116,
+    "trial": true
+   },
+   "knobs": {
+    "line": "60.4",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_unhear_829801.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "unhear",
+   "seed": 829801,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "line": "cause we could have been so much more",
+    "t0": 87.209,
+    "t1": 97.494,
+    "trial": true
+   },
+   "knobs": {
+    "line": "87.4",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_spots_376505.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "spots",
+   "seed": 376505,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 24.116,
+    "t1": 45.45,
+    "place": "queue",
+    "spots": [
+     0.0,
+     0.25,
+     0.625,
+     0.875
+    ],
+    "sound": {
+     "lufs": -13.9,
+     "peak": -1.4,
+     "true_level_db": [
+      -32.0,
+      -23.4,
+      -20.0,
+      -21.1,
+      -20.3,
+      -13.8,
+      -4.5,
+      -1.8,
+      -1.0,
+      -1.4,
+      -1.3,
+      -1.5,
+      -1.1,
+      -0.6,
+      2.1,
+      -2.3,
+      -1.7,
+      -0.6,
+      0.5,
+      -0.8,
+      -3.3,
+      -5.5,
+      -25.3
+     ],
+     "heard_level_db": [
+      -10.0,
+      -8.0,
+      -6.8,
+      -7.2,
+      -6.9,
+      -4.7,
+      -1.5,
+      -0.6,
+      -0.3,
+      -0.5,
+      -0.4,
+      -0.5,
+      -0.4,
+      -0.2,
+      0.7,
+      -0.8,
+      -0.6,
+      -0.2,
+      0.2,
+      -0.3,
+      -1.1,
+      -1.9,
+      -8.6
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "queue",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s02_accel_341787.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "accel",
+   "seed": 341787,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "route": "coast",
+    "lands": [
+     "sea",
+     "blossom",
+     "city",
+     "meadow",
+     "clouds",
+     "mesa",
+     "shroom",
+     "pines",
+     "blossom"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 27.897,
+    "t1": 43.235
+   },
+   "knobs": {
+    "route": "coast",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lftPU2cYx/8GFsGo+wUV2cbUWMSgTBKuAqILUC5y0XAtWC4RSi9IazYoUAo0m0ChPZRkA0qvJlPa056Cyxz0nNKDcVHglPY0WWKEcyk/bFMzW7bTgnP7ZW8+efN8n/c55z3v8+R9Djalw0wqxKjCTDoCGIRNjBHGo7GRIzpCPWlTT5IakByBwwzrVlV6RlIj4I5knpRDTT4dqYDfKYq2W62UBiRGQLLVQojHSInV1a0kJVpCnL6SMGq/PyTQgJi4/2FC4YvPpXO5dR7mDRzWi9TC5ZSa2fwJZ1X6H2dr3qaOYtw6q1iJcMdBLt9ZUb9wtSgo7kEqlWB3n6UsU3trMyiBQ2YEEys98rp3t1ZCCiw07QmZQRKQwtdn37VthqY3gwoP6vWhW6gjgpGxI7gj0seMLcgOQagXdfv2B+rDcSqAenEf8RgPBVASVxNrDmptMujH0YCDQA007t0ZQUm3YRWFAv4ATaowowDRuOnd3QDu3ZRMEBol+SCwR7spZh8T6F3y0bgvgNNh/IG93cBegI7MgX1n2H7PQcC+HaBDu3jowGaCw9H7knm2OutkeubJjKykouKkusrcbzlJvIbsOk6p0Db0NTd3RsiZkAm1SrNqOa6DE8dr5IyLGl1mbW1j6fOKEqmoUakW6Puze7uFoLCs3yZS/TScVnLhh4QGUKXq7J7oY59iVST25BXPlou0cl7iV9FROZxHlcV9wCQi4rQnH3+Ukvhzfv2OmFc3cKIg5/wol20VFS2cSC4abxJMCJWiht7k9OPt8cXSG/zx0tgkdgYrnpEMUYUxUWkfRRUePpDV0cerD0WdO8R4YtsPx96JiZwO3cJR5qSRw+IUjtIBH720usdkm4IgyECvodTTcB6YxDKEAxiDyRUZLi8jKTxcu1LnEuIGaP8A6TYiWNfAIgCvuV5eF1hV9TOfchAU2Frss5Sz1k+3v0o1IHCZ527R+pnC9WYZ5h7iGSc28ovnjP1Yt3pO320z2m32QbBbhzjkiIu7tQh43EbQ2OVxNcMoRPvx8Mf4A+OAgVrzHlSQUm+tuel/Cjq9838AtlXAFrG3w7MGO/Ar/h22+R+p2P5gKDYi8wGhto3QPYZ9uR5qW494XoWdB0v7rFAtzPXUuiSWYNsyedNJTSHeYYTSMBJjLhSlQSgFRkpgyuyhPwCH/e9J6z2SNvoe6ZGC2aMHzBzp0V6ud97u05ZXLxwtmE+oXwb4WOu4NaHacqzOMqTHTR6ruHY2pQh6eu/NXy5Hac5yTsajlNCev+tp4i/HBOyaG3Gax8Rb7m+nWYLxkphvbvDWKwf0AzahrOFOU/RYHt/W9OuZjJU8Qdx35cUzl+omTt6/1mFlV2R9fzFDW6YUCmyieratntWbbJPx55uVys4Udkceqzv2ycfnnsRfSX+YkDh6qp53qKD0QlFvAuvhxc4yDi/7PL8hm1kSgoBq+W7ejkkGA43WIREMXHimyHszJVyRNzoB2Ya8ccGY93q4cWXKQCzG/dj6ye+P5TtL8m3T5DJX6HJ4txaNr6YGUDel6kSGoVUHXgJ2BfwkUjVGir2G50kDamgVgnQCuQwezBQNrjog6NnVmJdTyrEmodoxP2mMftaaS8iKO7MaugZcs12n5gb7e7IgWK83QHwOS8m+UtIn1IGyfhFfWS6bsAP2VXW/Tlb7Gc9H+4mlXR9pcFkypKfn7Y7MjRbexrWa2fh065c0NqXymPSEWe9hur1JRWjspNlOmBipx8w6EtDZ1ZORAJDUICTT/BmYAI2WkCDUlKsLt1Pm+e2bbMps80JuzzRC3rNgrWBQAQcl1uCIdbuKRTK/gD5A9wBD8jvH8nnrXyzMV0jpyRrLpdqXqbWb+R3wdXC7tZDp86/PdvxZVei8DBLNWtvtfvAuf+GaNDRi3WqxeU0uuGXeepPp5M5guLdjoQceZi8i4gkpNkNSkUuxGYx4iFuWvwGwWWAb",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s02_accel_326264.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "accel",
+   "seed": 326264,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "route": "grand",
+    "lands": [
+     "meadow",
+     "sea",
+     "pines",
+     "mesa",
+     "shroom",
+     "clouds",
+     "city",
+     "blossom",
+     "sea"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 121.536,
+    "t1": 136.971
+   },
+   "knobs": {
+    "route": "grand",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_unhear_957009.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "unhear",
+   "seed": 957009,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "line": "it's the cycle Tour de France",
+    "t0": 79.923,
+    "t1": 90.209
+   },
+   "knobs": {
+    "line": "80.2",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_spots_344060.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "spots",
+   "seed": 344060,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 56.156,
+    "t1": 79.109,
+    "place": "flats",
+    "spots": [
+     0.0,
+     0.384,
+     0.538,
+     0.846
+    ],
+    "sound": {
+     "lufs": -14.0,
+     "peak": -1.5,
+     "true_level_db": [
+      -59.2,
+      -53.7,
+      -53.6,
+      -37.4,
+      -37.2,
+      -33.6,
+      -31.6,
+      -25.7,
+      -25.4,
+      -18.6,
+      -18.6,
+      -19.6,
+      -2.2,
+      -1.4,
+      -1.3,
+      -1.0,
+      -0.7,
+      0.1,
+      0.5,
+      0.0,
+      -2.1,
+      -24.9,
+      -51.0
+     ],
+     "heard_level_db": [
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -8.7,
+      -8.6,
+      -6.3,
+      -6.3,
+      -6.7,
+      -0.8,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      0.0,
+      0.2,
+      0.0,
+      -0.7,
+      -8.5,
+      -10.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "flats",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqFVc1u20YQJkXJznGXpGyn6IG7pAQDOVS7pO1ruCv/AO1FEumkx1ginebWWJbknho4iahbCzjRT45BW8kP0CJtXqB9h577Gp0llbRADx2MFrPDJWd25vtGv/3xfvFukU1H54Pz+Mn723dvJsvJcDxM03g4W8yXk/lqMX8b+Gzfe7Rvtmpm6OKGaXWPj77eD3qHbmhhduD1z63eUSQDk7nWo32rOMZcN6zJg3PpY2Ii6h2ZD5pP6yS0ccsmtHYo4IhNO3u+CPzh5elwPMpumr5PqevjEqEuxRheJNLj0UmWTTM4cN6nsp7Ol4vJbDIaj7hFeD3Npso+f0qoBUqbhzEIvEhBTPgRiE5K/+jgy/FsNJxPZqtrh1V4f7f9Yrfdr7GuTUSF9Hfar3bDru2wEmIbzvOd8KKibFLCF3fPXtdFx0JOCYk74fLz11GNsJKGdMTvtF7YDGlKdA2JDYdgZSPYwHdKyNELW3NK65VYGJSZua2eIqIjnB/DKm0lUIG1zfOVFG7uu0pdKBUYvgwC2fRl+ng2z7Lbxer2x14qeTOQ8dFl9ng6H011lRUuIW443CCoiFZuRNX7URGwhKKTq9XVt+tHhhPth5GuY25yl/CSFwUNhC3ePIwCxk1MIC/qNePj5PI4GnT8vORJChInh/FpnMRr7fiFQIKg+S1cypUmIr8cdBh+FhdQfJtJmwnoqc06NV4oeMZfzVaTMcDw9hXv2ET5q0ypTaCbzIB0UQirjnXDaRvQREeUEDVJd6fNt8PupuDbnekXyz9/T95d9aeSND0B2TBbNmtMVCOKUNEcYpD4KE5PkzRpqktuxdGeHBzKKODSpb7nR0Fhq+JTi0vohMchEPV8aBX4sUF9olALPqw0B0GOif9K+jDLhgqH82vCt2kvIMJTdWhXyfe7OCxj5pFwEz/zNAAPgATWRhkMLKpQKwSFcgxgEGZV3AIsmVpo4hDDVsEI6eDBwiWCYMBbdBQnD4fjPlX3spvSBwxRkjeS/gtr/yPqhUIxKiClI3W1zUhgjX4yAxhLor1U/BqsgF/zS2FiRdIqh7XjKeKQikwkkXX53EJtm7Oqz2168dlNaGiOgUBbVe2vQLWV5VfmZdQuI1YhYGtlTsooLKNugGHwvDhpX54kPw0Hg8fRD8f87U46fTLmu/RsiwIkACeJIF2COJSrSrouIRVoELve5WyD/XLvuk9ItM0uLNTdDp/fPQMOQKA1FHSNYe0jZ1Fe/96JmotZls2eKScwtyDyWvW1ofwf7OJT9+/IG7n+mrOBewfN0Fyfb1T8ro8b+eFGGXOPhpbW97VoL45P0/SR5mxyYfkKVBhDqVtbFDqbi6YZ2lldfIRT+15643zYVOjPvTx6vmt9mgBc4+PL+TfL2+xlej+fMQS4JS1C4gfj0cvhZLGaf8d1U7EV6LnsAbppTkmeKwO7syV6daUdj0ErWRmmiSOAehoCrPNyTj0TxSeD4ZPpr2+Wq6sxt/ngOBlEETAucmGqw7ziGFIzCDG43JPRvgSW5ZyCMeFLCO/mMw4Yx9V/AaTjlEnvIGpv+11LDVLNwB0bC8CPpv0NJa5L/A==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -2138,8 +2975,8 @@
     "down"
    ],
    "joke": [
+    "stuck",
     "late",
-    "nap",
     "ring"
    ],
    "palette": [
@@ -2180,6 +3017,31 @@
    "place": [
     "queue",
     "flats"
+   ]
+  },
+  "accel": {
+   "route": [
+    "grand",
+    "coast",
+    "night",
+    "spring"
+   ],
+   "hook": [
+    "0",
+    "1"
+   ]
+  },
+  "unhear": {
+   "line": [
+    "78.5",
+    "80.2",
+    "81.7",
+    "83.1",
+    "87.4"
+   ],
+   "hook": [
+    "0",
+    "1"
    ]
   }
  },
@@ -2235,29 +3097,33 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "allowed": {
    "years": null,
    "feel": 4,
    "bassspot": 3,
-   "crowd": null,
-   "surround": null,
-   "spots": null
+   "crowd": 3,
+   "surround": 3,
+   "accel": null,
+   "unhear": null,
+   "spots": 3
   },
   "subjects": {
    "years": 0,
    "feel": 4,
    "bassspot": 3,
    "crowd": 4,
-   "surround": 0,
-   "spots": 0
+   "surround": 3,
+   "accel": 4,
+   "unhear": 5,
+   "spots": 2
   },
   "extra": [
-   "bassspot",
+   "accel",
    "crowd",
-   "feel",
    "spots",
-   "surround"
+   "surround",
+   "unhear"
   ],
   "winners": []
  }

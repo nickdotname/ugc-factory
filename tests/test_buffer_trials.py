@@ -179,7 +179,7 @@ def test_a_slot_near_the_show_is_moved(push, hour, minute) -> None:
 def test_every_target_and_slot_of_the_page() -> None:
     targets = [t for t in yaml.safe_load((REPO / "studio/nightly.yaml").read_text(encoding="utf-8"))["targets"] if t["campaign"] == "nick_studio"]
     assert all(t.get("trial") is True for t in targets), "only the show may be a regular reel here while it runs"
-    assert {t["style"]: t["per_night"] for t in targets if t["per_night"] and not t.get("paused")} == {"sides": 1, "skit": 1}
+    assert {t["style"]: t["per_night"] for t in targets if t["per_night"] and not t.get("paused")} == {"skit": 1}   # 2026-12-27: sides off
     account = load_accounts(REPO / "accounts.yaml").by_name("nickdotname_ig")
     assert account.trial_lane and account.trial_graduation.value == "MANUAL", "SS_PERFORMANCE puts a good trial on the grid"
     config = load_campaign(REPO / "campaigns", "nick_studio")
@@ -233,3 +233,28 @@ runpy.run_path({str(REPO / "studio" / "post_file.py")!r}, run_name="__main__")
     s = Buffer()
     publisher(s).create_post(request)
     assert s.created[0]["metadata"]["instagram"] == {"type": "reel", "shouldShareToFeed": True}
+
+
+@pytest.mark.parametrize("trial", ["yes", ""])
+def test_a_trial_by_hand_on_a_direct_page_may_go_out_as_a_normal_reel(tmp_path, trial) -> None:
+    """2026-12-26: eye.trick.lab has no trial reels, and a fish video sent by post_file.yml as a trial failed at its slot,
+    because only the nightly's posts asked for the fallback (trial_optional)."""
+    video, held = tmp_path / "fish.mp4", tmp_path / "held.json"
+    video.write_bytes(b"x")
+    stand_in = tmp_path / "run_file.py"
+    stand_in.write_text(f"""
+import json, os, runpy, subprocess, sys
+subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0)
+real = json.dump
+json.dump = lambda o, fh, **k: real(o, open({str(held)!r}, "w"), **k)
+import builtins
+opened = builtins.open
+builtins.open = lambda p, *a, **k: opened(os.devnull, "w") if "outbox" in str(p) else opened(p, *a, **k)
+sys.argv = ["post_file.py", "--campaign", "stare_lab", "--video", {str(video)!r}, "--song", "prologue", "--caption", "x",
+            "--at", "2099-12-24T20:00:00-05:00", "--trial", {trial!r}]
+runpy.run_path({str(REPO / "studio" / "post_file.py")!r}, run_name="__main__")
+""")
+    done = subprocess.run([sys.executable, str(stand_in)], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    item = json.loads(held.read_text())
+    assert item["trial"] is item["trial_optional"] is bool(trial)

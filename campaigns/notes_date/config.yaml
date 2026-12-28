@@ -60,7 +60,7 @@ accounts:
   names: [date_ig]
 
 posting:
-  posts_per_day: 2
+  posts_per_day: 1  # 2026-12-27 (Dylan), was 2
   start_hour: 12             # NY. The five text pages are staggered so none posts in the same minutes as another
   end_hour: 23
   max_buffer_queue: 10
@@ -78,7 +78,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60

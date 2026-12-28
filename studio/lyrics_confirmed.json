@@ -1,5 +1,5 @@
 {
- "note": "Lines the band has read and confirmed, per song. studio/lines.json files are machine transcriptions with mistakes: a style that prints words asks studio/lyrics.py, which only hands out what is in here. from/to: song seconds the text covers; text: the words as they should be printed (every word kept once, in order; a line break starts a new handful on screen, as a comma or full stop does); by, on: who confirmed it and when.",
+ "note": "Lines the band has read and confirmed, per song. studio/lines.json files are machine transcriptions with mistakes: a style that prints words asks studio/lyrics.py, which only hands out what is in here. from/to: song seconds the text covers; hooks: when its most quotable lines start (a cold open, studio/openers3d, switches into the film on one of them); text: the words as they should be printed (every word kept once, in order; a line break starts a new handful on screen, as a comma or full stop does); by, on: who confirmed it and when.",
  "songs": {
   "wont-be-the-same-again": [
    {
@@ -12,6 +12,7 @@
    {
     "from": 86.65,
     "to": 98.8,
+    "hooks": [86.71],
     "text": "I'm crying, cause we could have been so much more. Baby girl you threw it away and you'll be regretting that for your life, I don't care, I don't give a fuck, I don't care, it's just\nevery night I'm sitting here trying not to get another beer",
     "by": "Dylan",
     "on": "2026-12-23"
@@ -21,6 +22,7 @@
    {
     "from": 96.7,
     "to": 109.3,
+    "hooks": [96.75, 103.53],
     "text": "They only visit me when I'm sleeping, talking to me on my shoulder like damn it's a demon. Fillin' the void like a heathen, don't even know what's the reason. Stuck in my own head like it's treason, still thinkin' bout stress while I'm breathing. Can't go outside, it be freezing",
     "by": "Dylan",
     "on": "2026-12-23"
@@ -30,6 +32,7 @@
    {
     "from": 54.7,
     "to": 69.95,
+    "hooks": [59.59],
     "text": "Walk to the Uber, talking about the next date. Got a full platter, yeah I'm eating from the best plate. I'm the main show, yeah I show up to the set late. Take your girl home while you're just tryna get laid. Yeah I'm talking out of nothing. I'm down in the dumps while I'm simply bluffing. That head so good she cause a concussion",
     "by": "Dylan",
     "on": "2026-12-23"

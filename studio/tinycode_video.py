@@ -306,7 +306,8 @@ PALETTES = {                                    # iq's cosine palettes: colour(h
     'acid': ([.5, .5, .5], [.5, .5, .5], [2, 1, 0], [.5, .2, .25]),
 }
 # Seconds the clock has already run at frame 0: these start from nothing (no seed has landed, the sun is under the sea).
-AHEAD = {'seeds': 1.3, 'heart': 0.9, 'sunrise': 0.9, 'city': 0.6}
+# 2026-12-27: sort was plain noise for its first two seconds, tiles had one crossed line, metaballs four small blobs on black.
+AHEAD = {'seeds': 1.3, 'heart': 0.9, 'sunrise': 0.9, 'city': 0.6, 'sort': 2.3, 'tiles': 0.6, 'metaballs': 1.0}
 NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where', 'log')}
 NS['round'] = round
 NS['range'] = range
@@ -441,7 +442,7 @@ class Video:
                 for ch in range(3): img[..., ch] += np.bincount(idx, col[:, ch] * wgt, S * S).reshape(S, S)
             img = cv2.GaussianBlur(img, (0, 0), .8) * 2.2
         small = cv2.resize(img, (S // 4, S // 4), interpolation=cv2.INTER_AREA)
-        img = img + cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (S, S)) * self.glow * (0.8 + 0.8 * self.kick[i])
+        img = img + cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (S, S)) * self.glow * (0.8 + 0.8 * max(self.kick[i], 1 - i / 15))      # frame 0 glows as on a kick (2026-12-27): it is the cover, and it was the dimmest frame of the first bar
         img = np.maximum(img, self.prev * self.trail); self.prev = img
         return 255 * (1 - np.exp(-np.clip(img, 0, None) / 160))     # soft tone-map: dense areas glow instead of clipping
 
@@ -465,7 +466,9 @@ class Video:
             if show != line:
                 if left <= 0: d.rectangle((x + 2, y + 4, x + 16, y + self.lh - 6), fill=(236, 238, 245))
                 break
-        noun = NOUNS.get(self.prog); d.text((40, 1112), '%d lines of python %s' % (len(self.lines), 'draw this ' + noun if noun else 'draw all of this'), font=self.f_wide, fill=(250, 250, 252), anchor='lm')
+        noun = NOUNS.get(self.prog); head = '%d lines of python %s' % (len(self.lines), 'draw this ' + noun if noun else 'draw all of this')
+        room = 1036 - d.textlength('t = 00.00', font=self.f_t) - 28 - 40; wide = d.textlength(head, font=self.f_wide)       # never into the clock
+        d.text((40, 1112), head, font=self.f_wide if wide <= room else self.f_wide.font_variant(size=int(self.f_wide.size * room / wide)), fill=(250, 250, 252), anchor='lm')
         d.text((1036, 1112), 't = %5.2f' % (i / FPS + self.ahead), font=self.f_t, fill=(255, 121, 198), anchor='rm')
         d.text((40, 1536), self.credit, font=self.f_ui, fill=(214, 216, 226), anchor='lm')
         return np.asarray(im)

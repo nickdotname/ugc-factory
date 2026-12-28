@@ -12,6 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import pagetake as PT, voice as VO
 from show import episodes as EP
+if '--book' in sys.argv:          # another set of stories told with the same kit: studio/<book>/episodes.py
+    import importlib; EP = importlib.import_module(sys.argv[sys.argv.index('--book') + 1] + '.episodes')
 from receipt_video import sung_words
 import sync_check as SC
 
@@ -23,7 +25,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat', 'broom'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -111,8 +113,26 @@ def stretch(sp, f0, f1, tmp, again=2):
         os.remove(raw); why = faults(out, f1 - f0)
     print('frames %d-%d: %s' % (f0, f1, why or 'whole'), flush=True)
     if not why: return out
+    if not again and mend(out): print('frames %d-%d: the torn pose is held over' % (f0, f1), flush=True); return out
     if not again: sys.exit('frames %d-%d could not be drawn whole' % (f0, f1))
     m = (f0 + f1) // 2; return join([stretch(sp, f0, m, tmp, again - 1), stretch(sp, m, f1, tmp, again - 1)], out)
+
+
+def torn(path):
+    """The numbers of the frames that are black at the bottom, and how many frames there are. The darkest set is #0d0e12."""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'crop=iw:16:0:ih-16,scale=32:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
+    low = np.frombuffer(r.stdout, 'uint8').reshape(-1, 32).max(1); return np.nonzero(low < 6)[0].tolist(), len(low)
+
+
+def mend(path):
+    """The runner tears the same pose at every try (day 3: frames 1715-1717, day 4: 1296-1297). When that is all that is wrong, the pose
+    beside it is held for those frames, a tenth of a second at most, which clay that moves in steps does not show."""
+    bad, n = torn(path)
+    if not bad or len(bad) > 3 or bad[-1] - bad[0] != len(bad) - 1: return False
+    keep = bad[0] - 1 if bad[0] else bad[-1] + 1; tmp = path + '.m.mp4'
+    if keep >= n: return False
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-filter_complex', '[0:v]split[a][b];[a][b]freezeframes=first=%d:last=%d:replace=%d' % (bad[0], bad[-1], keep), '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', tmp], check=True)
+    os.replace(tmp, path); return torn(path) == ([], n)
 
 
 def join(ps, out):
@@ -134,9 +154,7 @@ def lead_in(song_dir, song0, dur, tmp, beats):
 
 def faults(path, want):
     """What is wrong with a drawn part, or ''. The darkest set is #0d0e12, so a bottom edge of pure black is a torn frame."""
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'crop=iw:16:0:ih-16,scale=32:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
-    low = np.frombuffer(r.stdout, 'uint8').reshape(-1, 32).max(1); torn = np.nonzero(low < 6)[0]
-    return '%d of %d frames' % (len(low), want) if len(low) != want else 'torn frames %s' % torn[:8].tolist() if len(torn) else ''
+    bad, n = torn(path); return '%d of %d frames' % (n, want) if n != want else 'torn frames %s' % bad[:8] if bad else ''
 
 
 def main():
@@ -175,7 +193,7 @@ def main():
     import segno
     qr = [''.join('1' if c else '0' for c in r) for r in segno.make('https://closequarters.vip', error='m', micro=False).matrix]
     sp = dict(beats=beats, shots=shots, sung=sung, sungEnd=send, hit=hit or 0, dur=dur, title=song['title'], seed=7, qr=qr, credit='\u266a %s / close quarters' % song['title'].lower(),
-              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE[day], voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']]), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
+              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE.get(day), voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']] if 'how' in votes else None, **getattr(EP, 'SHOW', {}).get(day, {})), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
     vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json'); sp['out'] = vid; json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     print('show: day %d, %.1f s, the band at %.1f-%.1f' % (day, dur, hit or 0, send), flush=True)
     if '--frames' in sys.argv:
@@ -195,8 +213,8 @@ def main():
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]
     r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, stems, start, mute=talk, duck=talk), capture_output=True, text=True)
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
-    why = faults(out, round(dur * 30))          # -shortest cuts the picture to a sound that is too short
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled,apad', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+    why = faults(out, round(dur * 30))          # -shortest cuts to the shorter one: the sound is padded (apad), or a few ms missing at its end cost day 5 its last frame
     if why: os.remove(out); sys.exit('the finished episode is not whole: ' + why)
     json.dump(dict(knobs=dict(day=day), plan=dict(t0=round(song0, 3), t1=round(song0 + dur, 3), n=n)), open(out[:-4] + '.json', 'w')); shutil.rmtree(tmp, ignore_errors=True); print('done', out)
 

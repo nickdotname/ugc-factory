@@ -3762,6 +3762,852 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_inside_412672.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "inside",
+   "seed": 412672,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "t1": 137.39476666666667,
+    "route": [
+     "bedroom",
+     "play",
+     "globe",
+     "weather",
+     "tank",
+     "bedroom"
+    ],
+    "seen": {
+     "1 play": [
+      1.75,
+      2.375
+     ],
+     "2 globe": [
+      5.0,
+      6.125
+     ],
+     "3 weather": [
+      7.125,
+      7.667
+     ],
+     "4 tank": [
+      9.958,
+      10.625
+     ]
+    },
+    "line": "where the toys go when you grow up",
+    "trial": true
+   },
+   "knobs": {
+    "route": "play",
+    "hunt": "sock",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_corner_160873.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "corner",
+   "seed": 160873,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.1239,
+    "t1": 87.6949,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "br",
+    "land": 13.9714,
+    "what": "don't blink"
+   },
+   "knobs": {
+    "room": "bedroom",
+    "corner": "br",
+    "line": "don't blink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03-s04_onenight_770876.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03-s04",
+   "style": "onenight",
+   "seed": 770876,
+   "window": [
+    86.36,
+    131.05
+   ],
+   "plan": {
+    "t0": 86.36,
+    "t1": 128.323
+   },
+   "knobs": {
+    "choice": "night",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_memory_117468.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "memory",
+   "seed": 117468,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.42,
+    "t1": 100.42
+   },
+   "knobs": {
+    "script": "sunday",
+    "format": "dayarc",
+    "credit": "end",
+    "duo": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_memory_973276.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "memory",
+   "seed": 973276,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.01,
+    "t1": 77.00999999999999,
+    "trial": true
+   },
+   "knobs": {
+    "script": "firstday",
+    "format": "dayarc",
+    "credit": "none",
+    "duo": "none",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_inside_805973.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "inside",
+   "seed": 805973,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.0637,
+    "t1": 15.5637,
+    "route": [
+     "bedroom",
+     "tank",
+     "space",
+     "play",
+     "weather",
+     "bedroom"
+    ],
+    "seen": {
+     "1 tank": [
+      1.833,
+      2.458
+     ],
+     "2 space": [
+      4.542,
+      4.708
+     ],
+     "3 play": [
+      7.125,
+      7.75
+     ],
+     "4 weather": [
+      9.667,
+      10.208
+     ],
+     "5 bedroom": [
+      12.25,
+      12.375
+     ]
+    },
+    "line": "one red sock is hiding in every toy",
+    "trial": true
+   },
+   "knobs": {
+    "route": "tank",
+    "hunt": "sock",
+    "words": "hunt",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_corner_928894.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "corner",
+   "seed": 928894,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.8135,
+    "t1": 55.8255,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "tr",
+    "land": 13.4119,
+    "what": "nobody move"
+   },
+   "knobs": {
+    "room": "attic",
+    "corner": "tr",
+    "line": "nobody move",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s03-s04_onenight_675733.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "onenight",
+   "seed": 675733,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 67.6,
+    "t1": 109.505
+   },
+   "knobs": {
+    "choice": "hour",
+    "duo": "elf",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_memory_685179.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "memory",
+   "seed": 685179,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.33,
+    "t1": 114.72999999999999
+   },
+   "knobs": {
+    "script": "grounded",
+    "format": "nap",
+    "credit": "none",
+    "duo": "none",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_memory_343404.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "memory",
+   "seed": 343404,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "t0": 156.06,
+    "t1": 180.06
+   },
+   "knobs": {
+    "script": "halfday",
+    "format": "dayarc",
+    "credit": "none",
+    "duo": "santa",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_inside_108197.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "inside",
+   "seed": 108197,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.3335,
+    "t1": 101.37516666666667,
+    "route": [
+     "bedroom",
+     "space",
+     "globe",
+     "weather",
+     "tank",
+     "bedroom"
+    ],
+    "seen": {
+     "1 space": [
+      2.25,
+      2.667
+     ],
+     "2 globe": [
+      4.667,
+      5.25
+     ],
+     "3 weather": [
+      7.25,
+      7.292
+     ],
+     "4 tank": [
+      9.958,
+      10.542
+     ]
+    },
+    "line": "where the toys go when you grow up"
+   },
+   "knobs": {
+    "route": "space",
+    "hunt": "duck",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_corner_763345.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "corner",
+   "seed": 763345,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 138.539,
+    "t1": 154.48499999999999,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "br",
+    "land": 13.3456,
+    "what": "will it hit the corner?",
+    "trial": true
+   },
+   "knobs": {
+    "room": "basement",
+    "corner": "br",
+    "line": "will it hit the corner?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01-s02_onenight_761788.mp4",
+   "song": "talk",
+   "section": "s01-s02",
+   "style": "onenight",
+   "seed": 761788,
+   "window": [
+    23.4,
+    68.23
+   ],
+   "plan": {
+    "t0": 23.4,
+    "t1": 65.243
+   },
+   "knobs": {
+    "choice": "wake",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.89,
+    "bass": 0.76,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_memory_106225.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "memory",
+   "seed": 106225,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 121.78,
+    "t1": 142.18
+   },
+   "knobs": {
+    "script": "alone",
+    "format": "nap",
+    "credit": "end",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_memory_348344.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "memory",
+   "seed": 348344,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "t0": 165.08,
+    "t1": 189.08,
+    "trial": true
+   },
+   "knobs": {
+    "script": "grandma",
+    "format": "dayarc",
+    "credit": "end",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_inside_174657.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "inside",
+   "seed": 174657,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "t0": 17.83,
+    "t1": 32.288333333333334,
+    "route": [
+     "bedroom",
+     "weather",
+     "play",
+     "lunch",
+     "space",
+     "bedroom"
+    ],
+    "seen": {
+     "1 weather": [
+      2.167,
+      2.667
+     ],
+     "2 play": [
+      5.5,
+      6.542
+     ],
+     "3 lunch": [
+      7.708,
+      7.833
+     ],
+     "4 space": [
+      11.083,
+      11.75
+     ]
+    },
+    "line": "every toy you lost is inside another one",
+    "trial": true
+   },
+   "knobs": {
+    "route": "weather",
+    "hunt": "key",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_inside_857060.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "inside",
+   "seed": 857060,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 109.9229,
+    "t1": 123.21456666666667,
+    "route": [
+     "bedroom",
+     "lunch",
+     "play",
+     "weather",
+     "tank",
+     "bedroom"
+    ],
+    "seen": {
+     "1 lunch": [
+      1.75,
+      1.875
+     ],
+     "2 play": [
+      5.0,
+      5.917
+     ],
+     "3 weather": [
+      6.917,
+      7.417
+     ],
+     "4 tank": [
+      9.708,
+      10.333
+     ],
+     "5 bedroom": [
+      12.042,
+      12.167
+     ]
+    },
+    "line": "a yellow duck is hiding in every toy",
+    "trial": true
+   },
+   "knobs": {
+    "route": "lunch",
+    "hunt": "duck",
+    "words": "hunt",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02-s03_onenight_206785.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02-s03",
+   "style": "onenight",
+   "seed": 206785,
+   "window": [
+    25.8,
+    67.11
+   ],
+   "plan": {
+    "t0": 25.8,
+    "t1": 67.556
+   },
+   "knobs": {
+    "choice": "night",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNotlc+P20QUx7PJVr2uf2RbcfKM42R7i2cc77YIVM+Mm13BgXjG3rYSQm08TqFcUGN7aTmhrlct5zZUQhy7yz8A6j9Q0RVnLnCGA/8Ez9mOnqI3M3H8fnzfJ5hSygPsYhoIJRFxMR/QNOZqInSYF9M8nSjl8TSTeiLDnKqJw21OA8Iwoh5PNpHJWBAIwUjgOczArulTKrDNlRAUwZ4SguEllGAygEPOJ0LA0bVlvajrgtFdXSTj1a0C1une8u0+V6GsU60PEx1yOSQBZ7SPlEupR2aXmOqzfDcRIX8xdJTHpMfKUfLixvzFgKcxTQ+T1x8++u2TJV6/E1JrjcDD4IhAioAHyMR0IlKIhFMy8Nl2msZKZ6nypA5lMUnUaF5N8+KWLMK5niTVdFkf5jqcF6FMPT39ngZeAtVQA3aYnUN+3IyZbUSWQTEipi8U0TGTLkLmlmuKQS74QMQ5Zi4bYCKoCFQbDBRqALUK3FjGlPiwdU2cJTENsLnRbrMkIAPMDOSaiKC1byOn2xl3O87aUM8hFuK2D6bsCKqRQvyhSiEFT6a7xcXSqUrTtP72VV1Vi6LK0izVxVFTL3R1VFXgZ/ClqsgWJ8+qxaIq6qqGdfT4l6KuU+gR9Ono5I/X9aLMYAOXWQ4P1O9XVS++cXAbvE8tn7rE3HDMjbG1trXvuOB3x+6GA/ma3YtMfRMMrkw/sCI45wMCMmvuNm+evDxNib7RnH1Zvvnu7N3jYzWUb47Kk7sn5z+dnaVMjbS+Xf/4/NX582NIee6p4uHq/IfVmWLwCxDP2cPV2d1j7jEx8ZfXyrOvytO1estd2Rzq5qBsri+z2S1bUoIMsjM77nN7NhGg0J38+IN7Gk3cVGklnl6NXtjMnsVQTLo3yy9HuU3IVsew6HITsUtQdmSYCI9uNlOlJr7chqaT+WXV7OfS8/NRxPtOdVC++fr0/MnL1aHWU7X6/PTvn9/99aypMsVsoqd5M83VhCZDf77NdSzKqTzeud+AjRJ19f7q+qPVXgLb0osa8A8egdrLYSL7rQ75tp97kbScbPq7SxGzEKVbfm+LmIbf87mHylEkXQNtdGjXNwMibSoUZlYUwK3NRUw4ZN0b054D0lScM2tMQFQ9rBllfYRb39eEJn006zp404lMnPSd2aWtyEZwGPURaDLq+/Mr0RJs25/3/eNry9X+cnWwXO3NIZeTtNVXprPiAeRVZhoUmaVF0ewkJ3CzqAtd1A/ul2F93hRFeZjWRQlKzlQai3YwYwJoolakZRT0CTNCe8nSeBELds/e4IFwbZ5qFXgEOp5vQxisuV3lfTLfjvIhWw5ZPoykaWBPiRgFscIwpDioJL1v0QpGDOEgTmmIeaiDyIhGwVM+Fr0xBulepk8PlNq8CdLlptPpdPJQak/mxKFdgw5Eead6qWGQHcCF+Ej/c4f7l1j+8a//5fztF8u33ACe6N1c7Ot/P835FfloQPmEU2fLtLaWE4IBRBiZBkJQSYgQBV3fMCzjs16H9X1zbEJD5RVj3DXmRrBBDGSjWa9DbESxAYPPgDDrT/DBsOVffEId9K4qBVEjWe7lzb4qpwo4DCQUlIiJqC44P5Qt50N1wfkqXnP+VptgqFnL+f57zqs154HjLecFC6DpFrngPKhIxUL5a86viXvB+QvuUkzwzrxeVHXu07DlfBO2RDoJ1Z8ZyUPVch4mes15lzMx5NSlrm/4m6TlPPx9OCayOtzj0uNQqXaZVAkSJwi7BGj+P2SDxsM=",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_memory_877194.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "memory",
+   "seed": 877194,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "t0": 35.57,
+    "t1": 55.97
+   },
+   "knobs": {
+    "script": "sick",
+    "format": "nap",
+    "credit": "end",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNpVVM+P20QUDs22FbeNk12u8YxTrvXMOOWaGU+C4FR77K3UPdX2ZA890d04FXsBipIUroASjogfzZZrWbFZLqD+2tBbBUjlhED8GbyxN9tifbK+N29+vG/8/CEED8aEYoINRdQ8glFCbauGMCImj9yGKxo2qdtig6tWmLUBgbqU6DYAeJJ5XF9JB90UUjCiWtmVDyhqcQ0jXtjfeeIFNtmwOw07FTaCnS1XtAisCrFtn1vHdTdwfOEITyGOOo7l+tRnPmWCwUxsuQRjGfgEGY4tGgeMO8g65+I6kVeB27zWRHWbWNjwhg0lwdGmvG7oQ509U9ugl5o6RakQHqLaiRMdX3/+0/Xnx44SuuNt//1s+9+Tyc8MUri7vPlwuYiXWIqMkP3eLwac+C1Ovb2uBOxSRuxzNbsBOxK4MdBiUK+5Z/wMVZtgc4clxren08+42uioDTfcVPkgC4EUEA33Fd4Ua2akQDNrp6ClkJOoS0B2816a93a1FIZv7QHPu2nkhZjHXhJ7N2Lsi4juGF3/HG//teN7YfvjZxD+MTxp34GUvvng5Obhk/2vtO+prWsPP90x2FICPpTHsq6KWi6i2EaryoGA5FMhINNaB+Fu3cDwUmxJLihYr1q8AJlMp5OvS87DN/Jcl6kOyDTzqzS7NhqPRzqkvhf5vcF8Np+OBrSt9V40fv9o+eO9PKVRFPtvjZbL5fTzTFCEmcj3T5aHI62oQNRvZ/P5vYHOBJNMiejtUa4zrUScxlms9aAPYb410KGADkdujbY6qkEwZ7iDrZZIN68qxHDgOQETm53M4ZhD/1MsO2qzI2q4sl6pvIZFvcnXXOyiWtOymBs2CPV42uI+ouL85fBCqCOlGKfofw3QPCPVSrNac6uVy9WKW0eCCbh50ALdH0kDHfnCE1k3g9sDRcqnUTfTscp8WqSUcAikRDuDg2Ak6g3yBFJRFmdKKtAI82GVMquyTCoTMNhQZcX+PiX+6iwIqENVOc7gWhB1BBAAx7XL1ZooQkEqRQ9X3DUkMLR65ZXG9m38MmShRHQVno9kElNxGsZ7Cj4EC4tf4+L92w/68HFkguBm7j4+nnw70VlfJrR5cTg7nM2eLPJbLH6Pzg4n+XAy+ya3LUbfXSweT+aHU502BWeL5XL8yeLgQd5Zo/id+dEP46Ojo/4tyQIWGen9eK/vJV0suvA2v0PShRRUeAYsVjzwsCAsgGJWxVdhnNn1VfEpLJeoVHo+iiItU5BmtNx9NNNax7uxWf764svfD4ZfDDXMv0EPnh7Pvpvd/22MXIttDafT6exgOb7jCyqh+Om96cHhmHou217++nQ+//7F8CMaVOXy+MVsPv/z0VgmjMV5no/z0Tg3WmSUxnCuNFqgvOKdxEX9r+gKwN5WAqG3+UtrN21PVhxckIPPF9k6xMbneeHzfIO89Pk3T31eFz4/uJLmxueT0ud7H1IKPg/WKsOdnaeMI7Fhh5f8lFHfrRHLDZnxeVH6fMMOHAEdJcHncYc5IpLQtdIXPi593kEylISc+bwkpc9bbnSVAec1G4Pt2LT0+f8AW73cag==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_memory_175484.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "memory",
+   "seed": 175484,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.72,
+    "t1": 88.72
+   },
+   "knobs": {
+    "script": "saturday",
+    "format": "dayarc",
+    "credit": "none",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNo1lM9v1EYUx3ezSXtd2+sQbusZ7yZQVbVn7IWAkGKP7V1aVLH22AkSrZr1j5TwQ2qz2TSAVImSDST0RENSSnsKm0hNLy0qRW25FFFoBaeq/JK4FQnoX9BTx5sw+ujpO/Pm7Y7fm3kAQJwODRMMEUglsbQUDQgAQWxpFltDMqI6iapJK6CJ7cWVFDoYtqpR4nhJJYx1s1VtzoxGcSVsMVcprp7BuOTGukdlNajegSYggmYWOEPgMJAQr1oWZlEeBBKfhzyRI4vIlh1hE5oy87J/ppidBMqejRGSsU19glTIqxrAQcM2ZcD3qFBAfl1j2uQkKEhIgqkuSEklSs9WjVpOSMtRerYuiU0SmyZBnOJTv0JlulC7tli7tiBTkpjB4Wf3Dv9z/8vvA1qJ5Pj+xrk/Dz+7KcfMRU5P3E5pEEv3YHl10lmdtFehbCKOk0A6JIlDPCexY3SRmO7h1K5WU51PYaKraXUmiYlXQp6MyPZvL9/YYNmgJYaaBDO+bVAxxSuoRFS9TQpq5eKhysVTtVsXar+d3vXDWO3WZPXa57W/LtRuLUJx8cjtK5vISNJHvz754DvG6EeKJrYWHlxZfHhz8e9zcs5wkLFw4+bG819GSR0jA/bFG0+ezn5W10XaSpLg6NNfX9zTWP5Lvm0nyfTERNPSTBREPjY1C0Go2bZnQVODtmUxi3CqmcvxoImxZVteOo0rFBt8Ny8cxyy3+eV8JssDFgNgapQMC0k0QjHK94CxzoIu1OXXaGxTwHG2Na7zIzErWRCfaycONuQ+GopFjQbn5tu6GPq26vUivpixais/d6jXV/RKhNoWrbZiR/U4p8B+yPFjh7lQbrzCXLFPbE2NJF2O2baYooNloe4TInAq5BQxOyKLxE8HtUaUXA5Z+uZtSXje1CqxhZAGVMtQBM6QOUXIKFol6ckouawiZBWWruADpTtVg2AiiAPtTFWfOuRsXpaLjrM65ixNBlcZR/j+IzNrJ7vMYilv1Wbn10/Or8/GrgL76Pr5T9Yvn19fjmGPYvHK+umVl1/N+3AECCOwz33x6Z0VMqLlcFx147c6/x1fwhCDAsYyZu+UYgxVSTMhy3aadgCBCtLkA4k9Nu5VIYCgppY1AJR6sYy4YpZjI5/JMH8+m9kkwxbzHDMsKp9hlgiS51isBZBQR26J87XIr5CogsMSqIueY9O4SptV6+My52NC2XoZNcrcuOhpWxqMlzlW8rAMGin8uEjAlmZwFKSuTW9YNuWyGb3CRyFrN1vo4S69OeEwpgIttJGrA1OWzELR7FfpoDc37HX2Tj1894vnVbezZ+r6gak7+86yqezEnb3h9X1Lj9/rPI4w3e+ybY+YPn61tX/6xrG1P04tr3wYs49YPrb27zd3nyy024lvlsh0LW47NA6IW1ZDkSGF28y5obA91GgPunQgXH67uVxrtHc3pktGe7i5vr85Pei2Bl2vv9sPRSPqNz2hmPZDLKHePNTyRi7PmgYSVCSi6UEzlCUpm8E5la8Qr8CaHnAFwxJUUrAsG6e9uGD6UGVdzreoCVW2EwsoNrErSiBXRDnV72qXL4LeInt/TNf7WEXTUkoiag55l5Stypolc3q3l+F41uhZ66cOabLLW+wi8WYJZbJZVvgunMqz5bya2yLcZjQHjLnt7tLORmfIvTTcXHtn7qcDc4/eX707ZiztZNOzL078+PLoUnOgnu558+rLE525QePsQDfkjanfsYJ7Fat3hL5ej8SD2WyR70JyCugpkteMNHB749KOxqWdYWdPeH3vFGNt2F3a8Yoh939h3Nse",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "menu": {
@@ -4173,7 +5019,7 @@
   },
   "memory": {
    "format": [
-    "nap"
+    "dayarc"
    ],
    "script": [
     "3A",
@@ -4322,13 +5168,13 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "allowed": {
    "sides": 2,
    "defrag": null,
    "liminal": 5,
    "inside": null,
-   "corner": null,
+   "corner": 3,
    "onenight": null,
    "memory": 17,
    "memorytake": null,
@@ -4338,7 +5184,7 @@
    "sides": 2,
    "defrag": 0,
    "liminal": 5,
-   "inside": 0,
+   "inside": 7,
    "corner": 3,
    "onenight": 3,
    "memory": 17,

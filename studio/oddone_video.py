@@ -54,6 +54,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import credit as _credit
+import reply_facts
 from pixel import G
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
@@ -164,7 +165,7 @@ class Level:
 
     def __init__(self, n, kind, start, end, cols, spb, r, away):
         self.n, self.start, self.end, self.kind = n, start, end, kind; people = kind in PEOPLE
-        self.cols, self.rows, self.cw, self.ch = [(8, 10, 36, 36), (9, 10, 32, 36) if people else (9, 11, 32, 33), (10, 10, 29, 36) if people else (10, 13, 29, 28)][n - 1]
+        self.cols, self.rows = reply_facts.grid(kind, n); self.cw, self.ch = [(36, 36), (32, 36) if people else (32, 33), (29, 36) if people else (29, 28)][n - 1]      # the size is shared with the comment replies
         self.gx, self.gy = [(GX, GY), (54, GY), (54, GY)][n - 1]; self.k = min(self.cw, self.ch) / CELL
         inner = [(a, b) for a in range(1, self.rows - 1) for b in range(1, self.cols - 1)]
         far = [q for q in inner if all(math.dist(self.middle(*q), z) > 90 for z in away)]; self.odd = r.choice(far)

@@ -71,7 +71,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60

@@ -21,16 +21,10 @@ def values(v):
     return list(v.values()) if isinstance(v, dict) else [v]
 
 
-def test_wired_and_paused():
+def test_not_a_nightly_style():
+    """Films are booked by hand: nothing here may be drawn by the nightly run."""
     import yaml
-    n = _rd('studio', 'nightly.py'); assert "VISUAL['dialogue'] = 'dialogue_video.py'" in n
-    for name in ('STORY', 'WHOLE', 'OWN_CREDIT', 'SUBJECT'): assert "'dialogue'" in re.search(r'^%s = \{[^\n]*' % name, n, re.M).group(0)
-    t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'dialogue']
-    assert len(t) == 1 and t[0]['paused'] is True and t[0]['campaign'] == 'lowpoly_stories' and 'dialogue' not in yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))['selection']['style_quota']
-    assert re.search(r'style: \((\w+\|)*dialogue\|', _rd('.github', 'workflows', 'studio.yml'))
-    for bank in ['dialogue'] + ['dialogue-' + s for s in D.scripts()]:
-        bs = _rd('campaigns', 'lowpoly_stories', 'captions', bank + '.txt').strip().split('\n---\n'); assert len(bs) >= 4
-        for b in bs: hook, credit = b.split('\n'); assert '{name}' in credit and not re.search(r'comment|tag a|follow|like if|share this', hook, re.I)
+    assert not [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t.get('style') == 'dialogue']
 
 
 @pytest.mark.parametrize('name', NAMES)
@@ -85,3 +79,14 @@ def test_every_sound_can_be_drawn():
 
 def test_no_borrowed_names():
     for n in NAMES: assert not re.search(r'roblox|minecraft|lego', _rd('studio', 'dialogue', n + '.yaml') + PAGE, re.I)
+
+
+# ---- a told film: spoken lines over the untouched record (roommates, 2026-12-28)
+def test_roommates_is_read_and_holds_together():
+    d = D.load('roommates'); assert d['draft'] and 'roommates' not in D.scripts()
+    _, L = D.reading(d); assert [l['text'] for l in L] == [q['text'] for q in d['spoken']]
+    ends = [(l['t'], l['t'] + l['dur']) for l in L]; assert all(a[1] <= b[0] + .05 for a, b in zip(ends, ends[1:])) and ends[-1][1] < d['to']      # nobody talks over anybody
+    song = __import__('json').load(open(os.path.join(SONG(d), 'song.json'))); assert min(abs(d['song_from'] + 24 - b) for b in song['beat_times']) < .05 and abs(d['song_from'] + 23.97 - 32.12) < .05      # the door opens on the drop
+    at = [s['at'] for s in d['shots']]; assert at == sorted(at) and {s['set'] for s in d['shots']} <= set(d['sets'])
+    for s in d['shots']: assert set(s['act']) <= set(d['cast'])
+    used = {k for v in d['sets'].values() for q in v for k in q}; assert used <= PIECES, used - PIECES

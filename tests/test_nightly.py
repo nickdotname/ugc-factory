@@ -410,3 +410,16 @@ def test_a_push_that_cannot_land_does_not_stop_the_night(tmp_path, monkeypatch):
     git(b, 'remote', 'set-url', 'origin', 'file://%s' % (tmp_path / 'r.git'))
     assert N['push_recipes']('p', 'timing') is True                   # the next push takes it along
     git(a, 'pull', '-q', 'origin', 'main'); assert 'nightly' in (a / 'campaigns/p/recipes.json').read_text()
+
+
+def test_every_target_says_how_many_a_night():
+    import yaml, pathlib
+    y = yaml.safe_load((pathlib.Path(__file__).resolve().parents[1] / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))
+    assert [(t['campaign'], t['style']) for t in y['targets'] if 'per_night' not in t] == []
+
+
+def test_the_ascii_scenes_do_not_share_a_module_name_with_a_package():
+    import pathlib
+    r = pathlib.Path(__file__).resolve().parents[1] / 'studio'
+    scenes, top = {p.stem for p in (r / 'asciiviz').glob('*.py')}, {p.name for p in r.iterdir() if (p / '__init__.py').exists()}
+    assert not scenes & top          # 2026-12-25: asciiviz/paint.py lost to studio/paint/ and the ascii videos failed

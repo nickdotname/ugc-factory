@@ -31,5 +31,5 @@ def test_live_without_adding_a_post():
     with open(os.path.join(REPO, 'campaigns', 'retro_arcade', 'config.yaml')) as f: c = yaml.safe_load(f)
     with open(os.path.join(REPO, 'studio', 'nightly.yaml')) as f: page = [x for x in yaml.safe_load(f)['targets'] if x['campaign'] == 'retro_arcade']
     t = [x for x in page if x['style'] == 'jump']; off = {x['style'] for x in page if x.get('paused')}
-    assert len(t) == 1 and not t[0].get('paused') and c['selection']['style_quota']['jump'] == t[0]['per_night'] == 1
+    assert len(t) == 1 and not t[0].get('paused') and c['selection']['style_quota']['jump'] == t[0]['per_night'] == 2
     assert sum(n for s, n in c['selection']['style_quota'].items() if s not in off) <= c['posting']['posts_per_day'] + 1        # the shares were already one over the day before jump

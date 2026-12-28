@@ -166,6 +166,16 @@ PUBLIC_PAGE = 50
 PUBLIC_PAGES = 5
 
 
+AI_VOICE_LABEL = "voice: ai narration"
+
+
+def split_ai_label(caption: str) -> tuple[str, bool]:
+    """The caption without the AI-voice line, and whether it carried one."""
+    lines = caption.split("\n")
+    kept = [x for x in lines if x.strip().lower() != AI_VOICE_LABEL]
+    return ("\n".join(kept).rstrip(), True) if len(kept) != len(lines) else (caption, False)
+
+
 def _collaborators(item: Mapping[str, Any]) -> str:
     """The post's collaborators as Instagram takes them: a JSON list of up to
     three usernames, without the @. Empty when there are none."""
@@ -482,11 +492,22 @@ class InstagramPublisher(Publisher):
     # ------------------------------------------------------------ publishing
 
     def _container_params(self, item: Mapping[str, Any]) -> dict[str, Any]:
+        # The line only marks a narrated clip. Every narrated style is a cartoon or animation, which Instagram's rule
+        # exempts as clearly stylized (Dylan, 2026-12-25), so the line comes out and no label goes on. ``ai_voice`` is
+        # for a film that looks real and has an AI voice: that one is labelled.
+        text, _ = split_ai_label(item.get("caption") or "")
+        voiced = bool(item.get("ai_voice"))
         params: dict[str, Any] = {
             "media_type": "REELS",
             "video_url": item["video_url"],
-            "caption": cap_hashtags(strip_asks(item.get("caption") or "")),
+            "caption": cap_hashtags(strip_asks(text)),
         }
+        if voiced and not item.get("ai_label_refused"):
+            # Instagram's own "AI info" label, which it requires on a realistic AI voice (unlabelled posts are not
+            # recommended since 2026-12-02). It replaces the caption line "voice: ai narration" (2026-12-25).
+            params["is_ai_generated"] = "true"
+        elif voiced:
+            params["caption"] += f"\n\n{AI_VOICE_LABEL}"
         if item.get("cover_at_ms") is not None:
             # The frame shown on the profile grid; without it, the first frame.
             params["thumb_offset"] = str(int(item["cover_at_ms"]))
@@ -584,7 +605,11 @@ class InstagramPublisher(Publisher):
                 # A collaborator and a name for the sound are niceties; the
                 # post is the point. If Instagram will not take them, send the
                 # Reel without them (collaborators first: they are the newer ask).
-                if _collaborators(item):
+                if "is_ai_generated" in str(exc):
+                    # The label itself was refused: say it in the caption instead, never go out undisclosed.
+                    self._log.warning("instagram_ai_label_refused", post_id=item["id"], error=str(exc)[:200])
+                    item["ai_label_refused"] = True
+                elif _collaborators(item):
                     self._log.warning(
                         "instagram_collaborators_refused",
                         post_id=item["id"], error=str(exc)[:200],
@@ -682,8 +707,13 @@ class InstagramPublisher(Publisher):
         send_next: bool = False,
         min_gap: timedelta = MIN_GAP,
         hold: Callable[[dict[str, Any]], str | None] | None = None,
+        trial_first: Callable[[dict[str, Any]], bool] | None = None,
     ) -> list[dict[str, Any]]:
         """Send every held post whose slot has arrived. Returns what changed.
+
+        ``trial_first`` says whether a normal reel goes out as a trial instead (a page
+        with 200 followers): Instagram shares a good one with everyone by itself, and a
+        refused one is posted the ordinary way.
 
         ``send_next`` sends each account's earliest held post now, whatever its
         slot: the "post one right now" switch, for a first post or a check.
@@ -747,6 +777,8 @@ class InstagramPublisher(Publisher):
                 changed.append(item)
                 self._log.warning("instagram_post_expired", post_id=item["id"])
                 continue
+            if trial_first is not None and item.get("status") == QUEUED and not item.get("container_id") and not item.get("trial") and trial_first(item):
+                item.update(trial=True, trial_optional=True, trial_graduation="SS_PERFORMANCE")
             try:
                 self._publish_one(item)
             except (AuthError, QuotaError) as exc:

@@ -40,9 +40,9 @@ def test_the_block_is_justified_whole_and_inside_the_column(TV):
             if len(row) > 1: assert xs.max() >= x0 + col - 12, (row, xs.max())             # and a row of several words ends at the right one
 
 
-def test_block_is_one_card_in_three_never_a_list_and_its_font_is_ours_to_ship(TV):
+def test_block_is_off_and_its_font_is_ours_to_ship(TV):
     vs = [make(TV, seed) for seed in range(1, 301)]; sets = [v.set for v in vs if not v.roster]
-    assert set(sets) == {'card', 'block'} and 0.25 < sets.count('block') / len(sets) < 0.42       # Dylan, 2026-12-20: an experiment beside the plain card, not its replacement
+    assert set(sets) == {'card'}       # 2026-12-24: every post is the page's plain card
     assert all(v.set == 'card' for v in vs if v.roster)
     assert (REPO / 'fonts' / 'LiberationSans-Regular.ttf').exists()
     lic = (REPO / 'fonts' / 'OFL-LiberationSans.txt').read_text()

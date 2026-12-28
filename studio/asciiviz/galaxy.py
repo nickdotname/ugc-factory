@@ -3,8 +3,8 @@ the kick; pink star-forming knots dot the arms, dark dust lanes run along their 
 behind twinkles."""
 import math
 import numpy as np
-import paint as P
-from paint import E
+import asciipaint as P
+from asciipaint import E
 
 FILE = 'galaxy.py'
 # ----

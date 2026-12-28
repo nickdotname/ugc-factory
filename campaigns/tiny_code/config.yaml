@@ -34,6 +34,7 @@ creatives:
     title: "Suspended"
     assets_release: assets-tiny_code-suspended
   - name: prologue
+    weight: 1.2   # 2026-12-27: 41% over 1,000 against 33% expected of the same page and style (n=112, p=.004); a small lean, no song dropped
     title: "Prologue: Before"
     assets_release: assets-tiny_code-prologue
   - name: subway_maintenance
@@ -83,7 +84,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60

@@ -14,7 +14,7 @@ CELL = (10, 10); GRID = (96, 108)
 BACKING, INK = .32, 1.1
 # ---
 # a crossing in the rain, from above. the umbrellas have
-# bars 1 to 3 of every four; the cab has bar 4.
+# three bars of every four; the cab has the last.
 import numpy as np
 from ink import noise, slope
 
@@ -52,7 +52,8 @@ def disc(cx, cy, r):
 def draw(i):
     t = i / S.fps
     b = S.beat[i]
-    bar, at = int(b // 16), b % 16        # four bars, and where in them
+    now = b - S.beat[0] + 5               # open with the road full
+    bar, at = int(now // 16), now % 16    # four bars, and where in them
     kick = S.pulse[i]
     road = (Y > KERB_A) & (Y < KERB_B)
     # wet asphalt, paving on the two pavements

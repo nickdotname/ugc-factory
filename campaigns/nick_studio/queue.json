@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-24T11:42:50.828874Z",
+  "generated_at": "2026-12-27T11:55:24.858143Z",
   "items": [
     {
-      "id": "c1440f08-2db8-4e56-b0c8-fd615f1db16a",
-      "scheduled_for": "2026-12-24T17:30:00-05:00",
-      "rendered_at": "2026-12-24T09:36:07.397956Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-24/c1440f08-2db8-4e56-b0c8-fd615f1db16a.mp4",
-      "caption": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "cfa8b9fa-8686-4ffa-a55f-fb9c7cacf8ab",
+      "scheduled_for": "2026-12-27T17:30:00-05:00",
+      "rendered_at": "2026-12-27T09:33:21.736563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-27/cfa8b9fa-8686-4ffa-a55f-fb9c7cacf8ab.mp4",
+      "caption": "creative differences\nMyth of Sisyphus – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.511,
-        "anchor_y": 0.726,
+        "anchor_x": 0.309,
+        "anchor_y": 0.348,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,27 +28,27 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "prologue",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Prologue: Before, from the album EDUCATION by @close__quarters",
+      "first_comment": "this is Myth of Sisyphus, from the album EDUCATION by @close__quarters",
       "caption_knobs": {},
-      "cover_at_ms": 7500,
+      "cover_at_ms": 2500,
       "posts": [
         {
           "account": "nickdotname_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "6b2d1973f4651c6202fc6507",
+          "buffer_post_id": "6b316f79099bea9d032de5b9",
           "last_error": null,
-          "scheduled_for": "2026-12-25T17:30:00-05:00"
+          "scheduled_for": "2026-12-28T17:30:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+        "instagram": "creative differences\nMyth of Sisyphus – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pushed",

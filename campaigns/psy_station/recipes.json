@@ -10227,6 +10227,1472 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s07_tripintro_522273.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "tripintro",
+   "seed": 522273,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 139.48,
+    "t1": 154.48
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "breathing",
+    "message": "Fun +1000 / reality: loading...",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "low",
+    "duo": "santa",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_triptake_468789.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "triptake",
+   "seed": 468789,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "t0": 75.3342,
+    "t1": 99.3322,
+    "route": [
+     "classroom",
+     "bedroom",
+     "home",
+     "dinner",
+     "funeral",
+     "street"
+    ],
+    "stunts": [
+     "push",
+     "roll",
+     "loop",
+     "orbit",
+     "whip"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "classroom",
+    "pace": "six",
+    "duo": "santa",
+    "message": "Anyone in here? / the model says yes",
+    "wallpaper": "sky",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_medium_604663.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "medium",
+   "seed": 604663,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "t0": 60.041,
+    "land": 8.73,
+    "scene": "ink",
+    "lift": 1.1,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "ink",
+    "ink": "vermilion",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03-s04_mind_468861.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03-s04",
+   "style": "mind",
+   "seed": 468861,
+   "window": [
+    55.62,
+    100.07
+   ],
+   "plan": {
+    "t0": 55.62,
+    "t1": 132.73,
+    "topic": "visualsnow",
+    "kind": "mind",
+    "sources": [
+     "DSM-5 \u00b7 APA 2013",
+     "HALPERN & POPE 2003 \u00b7 DRUG ALC DEPEND",
+     "KONDZIELLA 2020 \u00b7 EUR J NEUROL",
+     "SCHANKIN 2014 \u00b7 BRAIN",
+     "SCHANKIN 2020 \u00b7 BRAIN",
+     "SCHEERER 1924"
+    ]
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "visualsnow",
+    "pace": "calm",
+    "voice": "off",
+    "look": "stick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.7,
+    "bass": 0.72,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s05-s07_mind_975099.mp4",
+   "song": "talk",
+   "section": "s05-s07",
+   "style": "mind",
+   "seed": 975099,
+   "window": [
+    102.3,
+    159.69
+   ],
+   "plan": {
+    "t0": 102.3,
+    "t1": 174.466,
+    "topic": "bluing",
+    "kind": "mystery",
+    "sources": [
+     "GILL & STEGLICH 1987",
+     "LENZ 2020 \u00b7 ANGEW CHEM",
+     "MAYER 2006 \u00b7 PHYTOCHEMISTRY",
+     "PSIL \u00b7 LENZ 2020 \u00b7 ANGEW CHEM",
+     "PSIP \u00b7 LENZ 2020 \u00b7 ANGEW CHEM"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mystery",
+    "topic": "bluing",
+    "pace": "calm",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.86,
+    "bass": 0.75,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01-s03_spirit_463613.mp4",
+   "song": "silver-and-gold",
+   "section": "s01-s03",
+   "style": "spirit",
+   "seed": 463613,
+   "window": [
+    28.0,
+    91.21
+   ],
+   "plan": {
+    "t0": 28.0,
+    "t1": 80.59,
+    "script": "swap",
+    "trial": true
+   },
+   "knobs": {
+    "script": "swap",
+    "being": "moon",
+    "place": "desert",
+    "spirit": "silver",
+    "spiritvoice": "emma",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.6,
+    "bass": 0.7,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s03-s04_holo_77917.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "holo",
+   "seed": 77917,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 68.237,
+    "t1": 89.876,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "solar",
+    "pace": "bar",
+    "open": "burst",
+    "q": "on",
+    "ask": "What if there is no self, only a model of one?",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_holo_909728.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "holo",
+   "seed": 909728,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.813,
+    "t1": 59.847,
+    "figure": "sage",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "sage",
+    "grade": "acid",
+    "pace": "beat2",
+    "open": "pyramid",
+    "q": "on",
+    "ask": "Is consciousness computable?",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s06_gags_502481.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "gags",
+   "seed": 502481,
+   "window": [
+    104.95,
+    124.63
+   ],
+   "plan": {
+    "t0": 104.95,
+    "t1": 124.63
+   },
+   "knobs": {
+    "verse": "woodblock",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_tripintro_671740.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "tripintro",
+   "seed": 671740,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 55.62,
+    "t1": 78.12,
+    "trial": true
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "seconds",
+    "message": "Family dinner / the roast is staring",
+    "wallpaper": "sky",
+    "flavor": "realm",
+    "angle": "close",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_medium_18686.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "medium",
+   "seed": 18686,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "t0": 34.9514,
+    "land": 8.87,
+    "scene": "kitchen",
+    "lift": -1.6
+   },
+   "knobs": {
+    "scene": "kitchen",
+    "paper": "peach",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_harmo_564292.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "harmo",
+   "seed": 564292,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "caption": "let the pendulums run down",
+    "freqs": [
+     0.71613,
+     0.71613,
+     0.72504,
+     0.75179
+    ],
+    "phases": [
+     0.0,
+     0.541,
+     1.571,
+     -1.03
+    ],
+    "damping": 0.004852,
+    "seconds": 14.4
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "ice",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05-s08_mind_11967.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05-s08",
+   "style": "mind",
+   "seed": 11967,
+   "window": [
+    127.0,
+    224.45
+   ],
+   "plan": {
+    "t0": 127.0,
+    "t1": 199.866,
+    "topic": "mathgod",
+    "kind": "mind",
+    "sources": [
+     "DIRAC 1931 \u00b7 ANDERSON 1932",
+     "HAMMING 1980 \u00b7 AMER MATH MONTHLY",
+     "LE VERRIER 1846 \u00b7 NEPTUNE",
+     "NEWTON 1687 \u00b7 PRINCIPIA",
+     "TEGMARK 2008 \u00b7 FOUND PHYS",
+     "WIGNER 1960 \u00b7 COMM PURE APPL MATH"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "mathgod",
+    "pace": "snap",
+    "voice": "off",
+    "look": "stick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.39,
+    "drums": 0.45,
+    "bass": 0.33,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09-s11_mind_493383.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09-s11",
+   "style": "mind",
+   "seed": 493383,
+   "window": [
+    184.5,
+    236.81
+   ],
+   "plan": {
+    "t0": 99.862,
+    "t1": 172.659,
+    "topic": "lsd",
+    "kind": "drug",
+    "sources": [
+     "5-HT2B CRYSTAL STRUCTURE \u00b7 WACKER 2017",
+     "ALBERT HOFMANN \u00b7 BASEL 1943",
+     "DEA 2013",
+     "FMRI \u00b7 CARHART-HARRIS 2016 \u00b7 PNAS",
+     "HPPD \u00b7 DSM-5",
+     "JOHNSON 2008 \u00b7 J PSYCHOPHARMACOL",
+     "KAELEN 2015 \u00b7 PSYCHOPHARMACOLOGY",
+     "PASSIE 2008 \u00b7 CNS NEUROSCI THER",
+     "PRELLER 2017 \u00b7 CURRENT BIOLOGY",
+     "SAFETY GUIDELINES \u00b7 JOHNSON 2008",
+     "SET AND SETTING \u00b7 JOHNSON 2008",
+     "TAGLIAZUCCHI 2016 \u00b7 CURRENT BIOLOGY",
+     "TRACERS \u00b7 DUBOIS & VANRULLEN 2011",
+     "UN CONVENTION 1971"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "drug",
+    "topic": "lsd",
+    "pace": "snap",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.64,
+    "bass": 0.77,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05-s07_spirit_26133.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05-s07",
+   "style": "spirit",
+   "seed": 26133,
+   "window": [
+    127.0,
+    181.99
+   ],
+   "plan": {
+    "t0": 127.0,
+    "t1": 180.84,
+    "script": "stopped",
+    "trial": true
+   },
+   "knobs": {
+    "script": "stopped",
+    "being": "frog",
+    "place": "lake",
+    "spirit": "lime",
+    "spiritvoice": "echo",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.72,
+    "bass": 0.26,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_holo_790917.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "holo",
+   "seed": 790917,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 150.592,
+    "t1": 171.3,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "pearl",
+    "pace": "bar",
+    "open": "ocean",
+    "q": "on",
+    "ask": "What if reality is just a projection of numbers?",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_holo_112123.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "holo",
+   "seed": 112123,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 48.81,
+    "t1": 71.148,
+    "figure": "duo"
+   },
+   "knobs": {
+    "figure": "duo",
+    "grade": "solar",
+    "pace": "twobar",
+    "open": "temple",
+    "q": "on",
+    "ask": "What if there is no self, only a model of one?",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_s03_gags_746454.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "gags",
+   "seed": 746454,
+   "window": [
+    80.58,
+    92.4
+   ],
+   "plan": {
+    "t0": 80.58,
+    "t1": 92.4
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "bakery",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_tripintro_925260.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 925260,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 40.72
+   },
+   "knobs": {
+    "place": "funeral",
+    "plot": "hymn",
+    "message": "You take a huge hit / at grandma's funeral",
+    "wallpaper": "mustard",
+    "flavor": "realm",
+    "angle": "close",
+    "entities": "place",
+    "duo": "none",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_medium_4710.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "medium",
+   "seed": 4710,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 142.21723262032086,
+    "land": 9.17,
+    "scene": "dunes",
+    "lift": -0.8,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "dunes",
+    "sand": "rose",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01-s02_mind_212142.mp4",
+   "song": "silver-and-gold",
+   "section": "s01-s02",
+   "style": "mind",
+   "seed": 212142,
+   "window": [
+    28.0,
+    75.35
+   ],
+   "plan": {
+    "t0": 28.0,
+    "t1": 112.162,
+    "topic": "mescaline",
+    "kind": "drug",
+    "sources": [
+     "AIRFA AMENDMENTS 1994",
+     "BLAKE \u00b7 MARRIAGE OF HEAVEN AND HELL",
+     "BRESSLOFF 2001 \u00b7 PHIL TRANS R SOC B",
+     "EL-SEEDI 2005 \u00b7 J ETHNOPHARMACOL",
+     "HEFFTER 1897",
+     "HUXLEY 1954",
+     "HUXLEY 1954 \u00b7 THE DOORS OF PERCEPTION",
+     "JOHNSON 2008 \u00b7 J PSYCHOPHARMACOL",
+     "KL\u00dcVER 1928 \u00b7 MESCAL",
+     "NICHOLS 2016 \u00b7 PHARMACOL REV",
+     "SET AND SETTING \u00b7 JOHNSON 2008",
+     "UN CONVENTION 1971"
+    ]
+   },
+   "knobs": {
+    "kind": "drug",
+    "topic": "mescaline",
+    "pace": "snap",
+    "voice": "on",
+    "look": "stick",
+    "reader": "free",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.55,
+    "bass": 0.67,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01-s04_mind_713661.mp4",
+   "song": "full-ride",
+   "section": "s01-s04",
+   "style": "mind",
+   "seed": 713661,
+   "window": [
+    7.58,
+    95.63
+   ],
+   "plan": {
+    "t0": 7.58,
+    "t1": 79.161,
+    "topic": "sunsneeze",
+    "kind": "mystery",
+    "sources": [
+     "ARISTOTELIAN PROBLEMS",
+     "BACON \u00b7 SYLVA SYLVARUM",
+     "BREITENBACH 1993 \u00b7 MIL MED",
+     "COLLIE 1978",
+     "ERIKSSON 2010 \u00b7 PLOS GENETICS",
+     "LANGER 2010 \u00b7 PLOS ONE",
+     "SONGU & CINGI 2009"
+    ]
+   },
+   "knobs": {
+    "kind": "mystery",
+    "topic": "sunsneeze",
+    "pace": "snap",
+    "voice": "off",
+    "look": "stick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.7,
+    "bass": 0.68,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02-s03_spirit_500262.mp4",
+   "song": "subway-maintenance",
+   "section": "s02-s03",
+   "style": "spirit",
+   "seed": 500262,
+   "window": [
+    43.42,
+    85.59
+   ],
+   "plan": {
+    "t0": 43.42,
+    "t1": 94.62,
+    "script": "giants",
+    "trial": true
+   },
+   "knobs": {
+    "script": "giants",
+    "being": "moon",
+    "place": "forest",
+    "spirit": "silver",
+    "spiritvoice": "emma",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.61,
+    "bass": 0.29,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01-s05_spirit_93057.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01-s05",
+   "style": "spirit",
+   "seed": 93057,
+   "window": [
+    0.36,
+    88.56
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 59.52,
+    "script": "lastsecond",
+    "trial": true
+   },
+   "knobs": {
+    "script": "lastsecond",
+    "being": "tv",
+    "place": "room",
+    "spirit": "rose",
+    "spiritvoice": "echo",
+    "paper": "rose",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.68,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_holo_698272.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "holo",
+   "seed": 698272,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 24.116,
+    "t1": 45.449,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "acid",
+    "pace": "bar",
+    "open": "rainbow",
+    "q": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_holo_879489.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "holo",
+   "seed": 879489,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 29.536,
+    "t1": 51.348,
+    "figure": "sage"
+   },
+   "knobs": {
+    "figure": "sage",
+    "grade": "pearl",
+    "pace": "bar",
+    "open": "eye",
+    "q": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_gags_751870.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "gags",
+   "seed": 751870,
+   "window": [
+    153.0,
+    171.6
+   ],
+   "plan": {
+    "t0": 153.0,
+    "t1": 171.6
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "manuscript",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_tripintro_770556.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "tripintro",
+   "seed": 770556,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 45.76,
+    "t1": 68.25999999999999,
+    "trial": true
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "haunted",
+    "message": "You close your eyes / and the room melts",
+    "wallpaper": "teal",
+    "flavor": "mandala",
+    "angle": "low",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s05_triptake_652258.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "triptake",
+   "seed": 652258,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "t0": 103.6464,
+    "t1": 123.3184,
+    "route": [
+     "bedroom",
+     "dinner",
+     "funeral",
+     "home",
+     "street"
+    ],
+    "stunts": [
+     "push",
+     "loop",
+     "roll",
+     "whip"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "duo": "santa",
+    "message": "Anyone in here? / the model says yes",
+    "wallpaper": "sky",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "fixation",
+   "file": "fixation_s02_medium_91766.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "medium",
+   "seed": 91766,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "t0": 89.1151,
+    "land": 8.0,
+    "scene": "walk",
+    "lift": 2.6,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "walk",
+    "day": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNqVlc9PG0cUx/+NnqpeW/VUqZeopx4iklBfkkMSDCfSxKFw6g9KQiI1iBS7FlJCMXjZcCg/bLwLF0K8O156IWDvzC5SlQBmZ4YLpBh2hnulLn2zC0mlHqqsnkZvxuvd9/H3+551T8pQ6JhxKc0d6jDhNalOmLNLB+tUb9CpBtXrKs83iN4gZoPm6xRW/W14ggfMoYKHwgnYbg7L+PLQFhnEl7KlcFWwl08ynyyz52VDqzJs9V/8tjix1tOzIRcpQes/Xxwzrq/LaSkZZbUtnj7goyLigtRcVF7mD1UuIfaE3BTRiYxOkpPw9ESenkBCSQ2jJRHBDV6AKzaq2PkGNQOW31CVD8ZrPg6Vb/wPVz7h8qkHXEwAC6fsrz7LFyJBkydVoyjJaigFDYxyWLL0epVMuZMD89r4TO7GivdQCNIwbo0ZV9ZYXxhxKsiOk37FU8dQs6SYlFd46iiSZ1wRb0EuvIAYmPnACCAYxSBoSb2eoDiv4KT+d/E+XCYR/JiZfuBTxvkZSti+498/VoyK7uXdtjVnUMiwHuTLgdbIXJhBOh25Pl4cenrv8ozXFzLS0K7POh2vva5jqJnWGl5630+1opNIMowWXvCvDhMuJQd7c7oXQaIkg3VPxpIpIvp7dBofKrqK9b5cHmUAZboKKgHhDEIoXwBaSEOHMi85pwOd462u6t+rglO7enuMU7cyUvIMXM4MLXw/k0s3+TMBXKhtxut4DX5TAqG62b7Pu5THlC1xw08dS55wyVPZinGUCYVPVc4TEBtNJ6RgABf9lytGc5pned6lPpcgCqDlCTuXRCSuO98SsB+oo4LRYNEWsXaM0/5fLHtqlj0TxBxu3b7FsasNrEi3Whyp3vn6t6mB1xJaD9e9/lknfSCXYhC0NdC+L6cjpQgEeyNH1TmtYbYpEhCGldnA3uoGmXgP+is66zXYavbwje7C7VgORXRt/NIEdA38GLAduvC4PMXURZnT/GyiB0EKT4UxgUyaMO3qw3+mhOg6hNHhucOTdx8HxSfo05Y8wsVsCemlbGau2EtHfijZuQmx8cLIzhNrfiFrV0pruY4tz6S8sq5lqk56m9UwtD8zDnhnSxVPMAwj6RyALrEnYpmgZh3H00OFolukMpYpUlpbZJXKGF+ZjcTdIYS5HQ+3804xCUtAAOzovpBC5Vzg9StXOcxPCtPPXv742uToG64xENEa6S7cLAQf/mF2HsmjUvHH7ybuPGp8/pPWSyeHCwvZ0o10sHBvlpStTMauzD69f3OFKa7nA5dKufZDKJ75lOsHSG+COlAzhk81S+BkFCBkuGgxVJbTLFDEnixEPKQ1GxmKTmxGSXNJXznW9CR/6yjxL3eprTznYoIIPxbOY6z5YMh0Axjp8O+wqxe2Lw9bnWq28+bVRx98NN/WXe6D71pzbV/++oW18OCV1NF2quRmywK7xZtztXKpmLVReb1WWAZFkLahfYO13iPIAYcb26RWB7FAO7EpoRklC5KJpxTcFMqTTiAInszZSUPF5qTgw3fbPfEP+cY5nA==",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_harmo_545902.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "harmo",
+   "seed": 545902,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "let the pendulums run down",
+    "freqs": [
+     1.09663,
+     2.19325,
+     1.10056,
+     2.22474
+    ],
+    "phases": [
+     0.0,
+     3.496,
+     1.571,
+     1.925
+    ],
+    "damping": 0.00494,
+    "seconds": 14.17
+   },
+   "knobs": {
+    "ratio": "1:2",
+    "palette": "neon",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNpjYMANGAWVgEARRGJImTAqICt0AXMFGQXAXAVjYWd3IQNlRrCskKEx0CRBA4hSZWYDhEYhQ2UkQ5WEHJDNVGagEcDnL1OjIBFFQ4jDGQSVwwUVmQQNhSH+Mk4A+cs50RgkzSxiHOwmZGRqHACSUnRxNw5kFBCAGuOc4obsL+OEQeCvYFElJxEGAai/lJ1FFZ3NIP5yKXJTDnYPnQj2F4uZcWqEUrA7xF9Grp7pm1UFYHHtUuI++P3lXOoB95dLeTXMX+alK2qMk2H+couccRjJX6Ueg99fTnB/FYeHzahJhflr+qm5Ic0If628PPj9pYLdXyUR5St74P5acWZd6mSYv9yjdg1lf7Xv6kX46+y+UX9Ry18A+FZyrg==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01-s04_mind_371450.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01-s04",
+   "style": "mind",
+   "seed": 371450,
+   "window": [
+    11.6,
+    100.13
+   ],
+   "plan": {
+    "t0": 11.6,
+    "t1": 81.714,
+    "topic": "bonnet",
+    "kind": "mind",
+    "sources": [
+     "BONNET 1760",
+     "BURKE 2002 \u00b7 J NEUROL NEUROSURG PSYCH",
+     "FFYTCHE 1998 \u00b7 NAT NEUROSCI",
+     "MENON 2003 \u00b7 SURV OPHTHALMOL",
+     "NHS \u00b7 CHARLES BONNET SYNDROME",
+     "SACKS 2009 \u00b7 TED TALK",
+     "TEUNISSE 1996 \u00b7 LANCET"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "bonnet",
+    "pace": "snap",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNqllE1PE0Ecxmm7H2B3usXrzr6AR/el4pHuS0Fu3e6uJXCRdosQvfQV680XKClHedH0RIylBk8GAzTx4IFg7dWT4icwfgZndlkKJBBTkifNf3ZmZ/bX55k/CcOkGCHFMAk94dpXmJJoqBKMSkCVJ6UILtIx/CQRIdFUOiZmY9AkGImAWkzM3cJDlWZUutpuvjluVrdjaCU0Jqzl6fz6JHqRhGgrGq9BO4ihIRgZovChQ0hkqC8K2CXHKTt22XEK/IWp/9Y5lqu5NB49gR6XaBLQ4xJRjYc0KREM5hpGXHjxRK3aWqzsNPLrGYSguRNa+Z71ckwv0NdxUYCCAELgczklwyjPy2acYkKDc0EPJPDLO/SMi8afKmMuZISEQLyvYq70C/0PdHqpUT9u2M+9d7VYujJtvfL9ilzmgn2/SIRAhQIuxy4aTjHOjd+EK3yeCyP49p355XNpglWetIoCTpcmuK2Z3N6U/SKOuKzlmfLRrNv9kt8mGP2e9X7WPXr89gfyi9CKt7XXU/a7+1qBIDlByo5KxVEpK2AuTmDNGGvyfb9E/ItzmHP0nGOXDPbOgFycqnBqnDPjXhHUWEr72U63sdNd28+7znwlX31UrS9V69Wlk589tEzJ1uQHxsaTk95Xhcusdj4ZnU7n959eu9H+3jw8bB58+Pi3120dru13dg+6W/WTX73203K7tnJQ21ypbXX2LMuwXcd2bdt18z6XL1QbOcfI4Wl5/IY57PcN5uy6XfJL9e4UTmYE+jlEbcSkgxwO+30DJhdQl3A3F/MbC2goWSOqO5kujWlzdJDDqHfExRx6XGTQNxCXko5zKTAYVNA3AsHItX2D9hsF4mLOcZEBV8K/X8mF+ufF1W+7q3sZlFi9kqm0Ftz1jF649n5d8CuKmobuRXFgv0KwvyGuxeipIOB0R3nIAUVOKwrFxY1iklV59a6silEZTc3xfIFnVU5PRIHE6868bvJAVigFJATOtbkEDygJ1SAlKCkBJFgAeZAaYdNJNsUDyHiHip4YnD2KxTrt81kDXS5p0MuF9A9sRRKy",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.74,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06-s10_spirit_778610.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06-s10",
+   "style": "spirit",
+   "seed": 778610,
+   "window": [
+    88.56,
+    176.96
+   ],
+   "plan": {
+    "t0": 88.56,
+    "t1": 144.11,
+    "script": "thumb"
+   },
+   "knobs": {
+    "script": "thumb",
+    "being": "face",
+    "place": "beach",
+    "spirit": "teal",
+    "spiritvoice": "fable",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.41,
+    "bass": 0.44,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_holo_773835.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "holo",
+   "seed": 773835,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 62.53,
+    "t1": 84.92,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "solar",
+    "pace": "bar",
+    "open": "space",
+    "q": "on",
+    "ask": "Why is there something instead of nothing?",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNo9Vc9v3EQU/htIThyz3nDj0PXM0gOo0s6MvSkqEfW88Sa0qsTO2LtJBRK79jpBCAl2nWyk0kOymxA4NU2alkMP9JfEoZf+OEDVCwUJJDhRgUTbS1HaQmKe04L1ZH1vvvfs8cw3n6ktKZNlhnduMU/spw7XgnFKtANGqSgETSuECBNKgyOiLgsVwrn0hY4liFLR4pwwGhyllMtCqUg8SSQUmSaV0YItHE8rHKkQpGwukCpUrEKJWB7hjIijiEetCuWeVSByrDQ6hhSjNkfWGiuNFCrFArNKNtnvKuKrC5XRUmm0UMobC3n9yFgBA4H1Hx7hNj5CCvwum5GyEly+CCJXF33BtS/arpDpXH9zVYXa4Cc3Gwtr6zOp1qrXeac7WFzqX7kWOEQutCWtLm5/dXJzRQsVUK4XltZv/3QSuwJt4rnk/PmmCcDUAumr1VRIAZHhGNoFmzKkpKM8Tjxm41cLV6UdkIy0Xa4daXOwmY0UK0vJbIwCsUfGrBFCer6MXN5+uzBywGIHoVcDbMnu7maPMPayX3cfXMd7luNsN8v+zsf3HqyvrX2Xj+9mD/8MGCOMrX95B8vWl/N9lW2VPXqw92SVEBbgJCZ3d+5+dHXZ42VJqNr5tnpjqQYeBykunZramKI9Hydp8L1dl3UnoDfrDGZE12GtKu+ddG8k6myTtibo1yfdlWnVa+Ca2hvTdGNKdHF9UVUHyXJNtB1mUE/FSv1/qdkVTPMgOSZWyVmZd8++CGcw5w+WaoPE7/X9lbnGsN/oGmzjEIo4THpBFSIdgjxbxv0UclzXgkSOU0XrEhjQhiHMg5ZPQVJPofQc6dNWmCpdDo3TCmnLL8eh0w7iVljGspavMI075edU1MGaTo4Vpk634eYjPq3nD3HaoY9UPafK3Tx1sAypto9d+2U5lbPPcZZld7PP7m89PuGaT05g9uj+H2HTH5xp5NQ3l8ueIO9OlKffv/jwL8dru2DCWX5v5+mdo4IoUxMx6Rz/4pShngAT8frEK9fmL2uDJ1NJH2anBhfCRTDUxNEJ8f3nU1v9ZudDP12dcc6Eg35jNWkuLCabs3Cz4eMipucayWo4mPF787XhWnJltjNMGzSp4VoP+81wTv72htqcr6VJOJhtqE8hmnE2e+bWSpi+paIPxEpD9RK4uax6r8ve2MvRj4f11rQeuhoqLy0ca2+iJN7UV6u69OpWCrivhDkQHRn+CMTxIlBRpODKYahwTo1yJTGH9aYsMiYClIWQVyZMXRIOwIGLY3pYCzwoguFCwq0JEzSjWKUBAJnSqR8HgQk1CA8ixwQmUEEs6oIAXh1lAl8r4qEwQEgldMDrwvYE9UBoR9Qd4lHiAZEBLiJiG1MJWG/v49x5ciC2ewox8RwArZwI6ogFnmWqDQWfbgjwJJVVtz0LbaAGKAMSd0hdOp4CjRoXYUtQblTUMChBhb6gVdyIFzoGeBBDJw5RvPFMspAsriUdyW1wo0DJZG4hbtmSsFhpcOJAGSjLwI0YseNGJIldsArwWne7lipmMRttEj2DAFrlOEMlKi4PFO0S2mbRU2XJOQsc3XHqO6drjz8u3zum7x1hNw492V2PQybHmU6PsOzi00RJg/Ovyu7k3i8bsii4qWrDZbb7My1x2w94hdDJ7OElPV4ReKIsIbPrz/p1SZ1YMG9z8tneMF4zGq2uV/X2Tv9+4b3tH5pB6tbh0O1/+unwOGwpLbh37ng8RN90I3RmMiEjFQx8iVtJGNGuNLhhuP2MWLaNZgWMQJ1YFcsqERt/MWiV+U/EstFiUV77+F+7s4jg",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s04_holo_347361.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "holo",
+   "seed": 347361,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 73.81,
+    "t1": 95.213,
+    "figure": "duo",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "duo",
+    "grade": "acid",
+    "pace": "bar",
+    "open": "burst",
+    "q": "on",
+    "ask": "What if we already died and this is the replay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNotVF1s29YVRuNuA/o0xLacvqX6oeyhwxJJpORmD7YokkpTDJXIy0vFDTaJvPdSTrDEEnkvpaTtZoukf7INrR0rroc8OPVPOgx7SO0kWLE9FEnT7qEvK7IA2/IybAMGzMCAJm2HDaODAR8Ozj0X5+Hg++mRRpBa/86937zx6V//bCt+s7G18tWvrj3+6tp9x5veOnPyh7/82z/feO+Poen27SuYdppb/1h8SNMal2kXBlsxqdd5oMtJK3+8neZxngNIbMGM8/UKIsVWPqkqQqCrSMc0n2noJUsBDtYBEVA6hnRIcUtGjGLUJjolfv+y7xJGWbP54UUYzjNWI6tlgketKwtGYKPAA64BVjwUlGFgYx9qvmzSk5AWoA8tV2vgcZ2WUWAAmpdeUvdOmLe+2751wtx7ydo9pd17xTrAKWtzSrr7GvjsDPjsNXB3Cr5/SfYBEjTdPSu/78mgaHEVkCoiXjC5VyVZtAQR4YrGV8AQMIWsKchOqioNV3VbbxgAhZo1VAG86kPQw0ObeBLIAIfYEbBT0xEPqM2unt67a9A+wbWFO7VgnnWIz5o2FRmEgZdfqYGeITrpYm9U7BXE3mixly46UY36QjQstg++/o+59Gw5uxyN0xXnSHYWZubGsiujRfdIca6QsmIVd6TiP1/sjeVmtYo0VNFyoiaIb9eSqUERDVek4QpKibOqyHMW4l5FI1hKZXPZClIqbrSLKqV4EZxUMMAYEj07yfPadRidCHoCKKUkHdoMq3RawEBEhMx3/F8bOKQE2FvTdC2c3vVqfRaEnDG+fOfU9aV0LxRSP8g8+0JxKCMmj2UHjhYPHc0MHM08+7QeOhofeNo8RXz/+5+/MwOHve1P57/cN77YP/948eJH+5eenP/g8f7ZJ/vnHnzgPXzE/v3bNz+vLecTM+mso1y6+mWnIfBV7oUWJ1WFc28JcYQzJpchOG7KhxsxvSokqxKsxuJ1Tmu6xOhBSLVGLGfJ3RSO1GSXdNFCmrOK24h0ZlUECHMZY96ex2xKbXu1W8Pd03itGXqefxZvLyxu13qGMYf1rFPQdi4+sNt6os55Y7O3X9x95JPDdWGw2epwG7/43uM/tbjD9dSd6Tdv/Of8jf++vu7Wvv3K5tqTR5efPHr4yUfnqn/53dTPu7fmvYVwqfmvl2ublhRX+UQEI38E8NkGn62mshYvWiChybDKxVWBqHypymdNHG9xceTGq3wCg9CFukNsCyU0INcDPSJPDngkSRYcRSTByEkEIosxEnj3a33YszELbG/bf72/08F9LzTWPlzSb3VoDV2x5SA/BTenyW6NlcddRXJIgRXGXaLQ9HMXtmdmtn88c/tHF243XO7tbv7mUuEAi/mN7ujG0tjN9fGb62Mbi6Mb7xR8YkVOXO6OO7YixM0DwjKNfLylxE0+EnS8LZitfKIOZSs2YXFlnE+0hCFLngBDFcmtmOnBFsRIdlVUM6ja0BVT4bGvkN2kqQMLl01Z1ZBnYwCwwlapV6B92tRd3MHGVQ/+/aeBc01nfthlHvGuur4He4FH3r1M79fo6jRZJXikQfNOoJgsXcexOh2ps5EZNlKnsXq8kU60ysnZQmYudqyaT87aoy07OVtOzMWGW0oJ8SqQsq1yos0nTC6rRoHARcFW1OSSKSdNQWpzopoCkSoaXAIHOZPPaDjXTh83Y7AhJFSZtG3QHtO8d6EZMUR5l8kBHW0RHSCIepKlY6spOUDH4XsKA7RJwwATWwun9fWf3Pg9C++RfscPVoKdvudBf60cpK8vdNE89D1ljh0fzJUgkhxBLSUms88cGxqYyH1tonRoIvFM/z60olxJF610xlv82VZffPrUGezvfKFb3MHc4sQOk6xY8YCVqI5YWqyKlElnZNKVJ83hCReWnJFoi1jChPaNkiNEYVmNgt6KiSyEiCoYexYVLUWxCIYBW7ZzCKiGb7iKahN7Ti+6+HQ3ZKtjvY6/YIQ0qJHtM5G1tRvEJavGNAtDfZ6EUO+//NbOi+WPvxX696ZIgbbVkqqUcN66Uubnuzt/uAj2TrQuTA588/j/AAmfkaw=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s03_gags_192833.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "gags",
+   "seed": 192833,
+   "window": [
+    77.6,
+    92.2
+   ],
+   "plan": {
+    "t0": 77.6,
+    "t1": 92.2
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "popup",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpVVNtv21QYT3cRIF7ijq2bBmh2W9oxkBY7Y0kLEovttksHErWdS9sh0dhuekGg1XHaphsC4svWtQiN+NIUntbGbrs31jrpBC9oa5Ih3hgkBd5p+w9wPyndGJ9+OjrfOTqyv+/7/X4u12NRBwEYlyDIXctoHGPCHBNAaunBsJXSS9O6zYdQGDKm8nO57MSybVAhMkrllexK8X58WSbGCCulTKzfX7k3Z4vxpqCsnTevOctLK87gx4zcn6tc2fzpvlM2DYZnluZzhZRkqwofZ4hh21SNq4Y6Lg8qMk+yBBnzkixJRszl0p3l0vpyYX0ub0ghhg8xHENzDEPjyGMB//vPjwdUjyBNBLhy1bkwBFYnFDEu4mdo2q9wQcOelA0xxA9ydLtdnc+XrzvGQCPfZ2+uFJZsszCXSCbx4uVSeXqh1KtZg1yiTSjP56zuz/SgxgcVa3SxOpUrpSQrrsjRRPny2vbMaj7JJ0U6ebm88/UPf07aibB33FDNa3YhaxmgLnW5g2W8OIPhDBNWVyrfAmR/vJPduDNuJNWr5pxtWpNJ0zDRRgz34vgZJIDAKOw6sc8F73PDdW6o7v9F7m/EO8MMhcC7x8XlCV1PpjkvAkHwc1cfzJvVbHxNwnAEcq4b5Vul4nTydgxBj+v5lF5I6XlpEEOR4qhUnS1uf56rjLPos1quf7H0drE64+g9sN4rqqpSTBl6ZBBrYfWI0PHaRjVHhdAeq1cyopI9LMtk7ExLjPFSpJcmSTrUwfEhTuTByjBkbUZoIwCKg7UectfVatlDnQuk7kebOgg+BKMQhNVD0CEYOoBizTgOQ5Crdsu1a6CHOg67nhyT29LVmfLmygLeiDIEy1/I7XxVNDrH9GbEHM2Xs866LB0+O1aMC5FwZojO+AJC4Y2cOeLEw5lrnNT52pfl+Uw+mCm/e68Q/ajiV+91v3X3+Rtbb9643XB6aUnO9QkLx99ZaPEMHLf1aMKalK0hUY+wBSOh8DTV7KGaYeqUvZ7NFwxWOBazkoGlLBhxQQ97tBf5hRDHdIrqhAzeJjpQTz0E+o8f9siv9FBNMPoMluwaK03ZBTkAQZDdv/jg4sb9dZv2S0pUsqKx/AWnNNhDB5XyTLF63eF9l+SXrPywtjP7YDuetts+3l5xdm5ZlRnLGb1pvVGqXMn9+kHu909WK/4Be15fHRHvjSprvSzVetWZ5DLnaS1CSa94JH9MaqHks5TwQiDWQKePnBAaPMLRc0JDQGo9lz7ak2nt0doNiSBosgaGJECZcD1UA+DevofDeji7XfphuE/d010dpAybyTH0ETeZLtX8FKrt9kEEsXeuTBraeUYXsNqrp++UTWrsJH7DR4BULczlOjn6bCCBYa6npvPmW2t+Vmju4AaQn7/b3np3rRI9xyXD9JW///7lj61ZZ2tYSpOdf333284XQHqLWhdNv1fZzEob/ZncUGKNJzdXKT0Yc17dcCIJIWgyNMqeHKi0C2wnrcdF9Bk41kBJXi8bHJcvudGDJ1AvGniBcf3fD+F6QEEQbgRwskZRRCBQCFB0P8T6mM+6MC0SoJqQuxe574doRyU+PAbffFn8/qLujKiaj1rtprZmjdKUYU3SxamcPets38rnU0Z+aq04pFRnN3ayVHWOqk5Lcp9eSglrF5xMG6uHMWtEqnSnF/09GX8i1irqUfxmkFhoS+ghRhxH3n/CBbDQp9SEFubEsCjyDJADemhXbodgBEwNcu3JbVdfKEiBpaNAYqAuN9qE0Z0YS+Kg82xbQu6K6eeFjN8zdor+ppvQ+jQpgn96DN0YFdNtl8SATwsmNt7UShouduBiv1WacQrZJblXkcOclVovZNcLS4LcEeg5QgMfA/4J9EId9gAHViaU5CDHkTjrBV/klEhM9rFAwpaPpb3e1w+4Tx9wnzuI0mRYDtNCF5H24dpQUowhuBcjdj2QakT+Jd4uD4EH/uchoK5/AKhciI0=",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10532,7 +11998,10 @@
     "grace",
     "seconds",
     "prediction",
-    "selfmodel"
+    "selfmodel",
+    "haunted",
+    "lamp",
+    "oven"
    ],
    "acts": [
     "one",
@@ -10714,7 +12183,8 @@
     "cyan",
     "lime",
     "silver",
-    "gold"
+    "gold",
+    "rose"
    ],
    "spiritvoice": [
     "emma",
@@ -10817,6 +12287,41 @@
     "summer",
     "winter",
     "spring"
+   ],
+   "ink": [
+    "leaf",
+    "tea",
+    "vermilion"
+   ],
+   "paper": [
+    "avocado",
+    "harvest",
+    "peach"
+   ],
+   "sand": [
+    "apricot",
+    "rose",
+    "white"
+   ],
+   "day": [
+    "blush",
+    "mint",
+    "noon"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "woodblock",
+    "bakery",
+    "manuscript",
+    "popup"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   }
  },
@@ -11005,13 +12510,22 @@
     "valve": 0.0
    },
    "place": {
-    "room": 1.0,
-    "forest": 1.0,
-    "desert": 3.0,
-    "rooftop": 5.0,
-    "lake": 3.0,
-    "cave": 0.3,
-    "beach": 4.0
+    "room": 4.0,
+    "forest": 2.0,
+    "desert": 1.0,
+    "rooftop": 2.0,
+    "lake": 1.0,
+    "cave": 2.0,
+    "beach": 1.0
+   }
+  },
+  "gags": {
+   "opener": {
+    "none": 3.0,
+    "glass": 1.0,
+    "phone": 1.0,
+    "balloon": 1.0,
+    "dominoes": 0.0
    }
   }
  },
@@ -11219,9 +12733,16 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / family dinner in 5 min",
-    "Social -50 / pass the potatoes",
-    "Family dinner / the roast is staring"
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "You close your eyes / and the room melts",
+    "You hear colours / Fun: maxed out",
+    "Reality -50 / vibes +500",
+    "The walls breathe / just a little",
+    "Leaving the body / back in 3 minutes",
+    "Mind: expanding / please wait...",
+    "Ego: deleted / vibes: immaculate"
    ],
    "wallpaper": [
     "teal",
@@ -11261,11 +12782,11 @@
     "jesters"
    ],
    "plot": [
-    "gravy",
-    "grace",
-    "seconds",
-    "prediction",
-    "selfmodel"
+    "breathing",
+    "haunted",
+    "lamp",
+    "oven",
+    "second"
    ],
    "acts": [
     "one",
@@ -11439,11 +12960,12 @@
     "valve"
    ],
    "spirit": [
-    "silver",
-    "gold"
+    "jade",
+    "teal",
+    "violet"
    ],
    "spiritvoice": [
-    "nicole",
+    "fable",
     "emma"
    ],
    "paper": [
@@ -11538,32 +13060,68 @@
     "summer",
     "winter",
     "spring"
+   ],
+   "ink": [
+    "leaf",
+    "tea",
+    "vermilion"
+   ],
+   "paper": [
+    "avocado",
+    "harvest",
+    "peach"
+   ],
+   "sand": [
+    "apricot",
+    "rose",
+    "white"
+   ],
+   "day": [
+    "blush",
+    "mint",
+    "noon"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "popup"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "tripintro": 20,
    "triptake": null,
    "medium": null,
-   "harmo": 14,
-   "mind": null,
+   "harmo": 7,
+   "mind": 32,
    "spirit": null,
    "holo": 14,
+   "gags": null,
+   "lyricmat": null,
    "psy": 9,
    "tale": null
   },
   "subjects": {
    "sides": 2,
    "tripintro": 20,
-   "triptake": 5,
-   "medium": 0,
+   "triptake": null,
+   "medium": 6,
    "harmo": 3,
    "mind": 32,
    "spirit": 17,
    "holo": 3,
+   "gags": 0,
+   "lyricmat": 0,
    "psy": 9,
    "tale": 0
   },
@@ -11576,6 +13134,8 @@
    "tripintro",
    "triptake"
   ],
-  "winners": []
+  "winners": [
+   "triptake"
+  ]
  }
 }

@@ -33,6 +33,7 @@ creatives:
     title: "Suspended"
     assets_release: assets-earth_data-suspended
   - name: prologue
+    weight: 1.2   # 2026-12-27: 41% over 1,000 against 33% expected of the same page and style (n=112, p=.004); a small lean, no song dropped
     title: "Prologue: Before"
     assets_release: assets-earth_data-prologue
   - name: subway_maintenance
@@ -82,7 +83,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60
@@ -161,7 +162,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {track: 3, drops: 1, duel: 3, drain: 1, fits: 1, under: 1, people: 1}   # 2026-12-24 experiments: track 3 (winning 8.53x). 2026-12-23 experiments: duel 3 (winning 6.57x). 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-22 new formats live (Dylan). 2026-12-21 review: lines and maps, not turning globes (1,765 and 1,320 median against 181)
+  style_quota: {track: 4, drops: 2, duel: 5}   # 2026-12-27 Muse builder: under/fits/people/drain rest (6 of 6 at 141-185 against track 1,718 and duel 1,315 medians); their four slots back to track and duel, 11 a day stays. 2026-12-24 experiments: track 3 (winning 8.53x). 2026-12-23 experiments: duel 3 (winning 6.57x). 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-22 new formats live (Dylan). 2026-12-21 review: lines and maps, not turning globes (1,765 and 1,320 median against 181)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

@@ -1,0 +1,14 @@
+{"works": [
+ {"key": "van_gogh_blue", "art": "nga:106382", "title": "Self-Portrait", "artist": "Vincent van Gogh", "date": "1889", "museum": "National Gallery of Art, Washington",
+  "src": ["https://vangoghletters.org/vg/letters/let800/letter.html", "https://www.nga.gov/stories/articles/understanding-van-gogh-through-one-his-final-self-portraits"],
+  "facts": "Letter 800 (to Theo, September 1889): six weeks without setting foot outside; begun the first day he got up; thin, 'pale as a devil'; the ground dark violet blue. NGA: the red in the blue has faded; palette and brushes in his left hand.",
+  "stops": [
+   {"x": 0.47, "y": 0.33, "w": 0.66, "ty": 1290, "say": "This man has not been\noutside in six weeks."},
+   {"x": 0.41, "y": 0.305, "w": 0.34, "ty": 1240, "say": "He has been ill\nsince July."},
+   {"x": 0.385, "y": 0.435, "w": 0.36, "ty": 1290, "say": "He wrote to his brother:\nthin, and pale as a devil."},
+   {"x": 0.80, "y": 0.17, "w": 0.46, "ty": 1180, "say": "Everything behind him\nis this blue."},
+   {"x": 0.44, "y": 0.27, "w": 0.86, "ty": 1290, "violet": true, "say": "It was violet when he painted it.\nThe red has faded since."},
+   {"x": 0.2, "y": 0.9, "w": 0.44, "at": 1130, "dark": 1480, "ty": 560, "say": "But look what\nhe is holding."},
+   {"x": 0.41, "y": 0.29, "w": 0.52, "ty": 1290, "turn": true, "say": "This is the first day\nhe got out of bed."},
+   {"x": 0.5, "y": 0.5, "w": 1.0, "at": 704, "whole": true, "dark": 1480, "ty": 1492, "say": "And this is what\nhe got up to do."}]}
+]}

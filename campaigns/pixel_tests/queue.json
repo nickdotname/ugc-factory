@@ -1,67 +1,12 @@
 {
-  "generated_at": "2026-12-24T11:43:58.503795Z",
+  "generated_at": "2026-12-27T11:56:52.287240Z",
   "items": [
     {
-      "id": "6281c143-cf6c-4e58-ae41-90244edd286f",
-      "scheduled_for": "2026-12-24T12:33:00-05:00",
-      "rendered_at": "2026-12-24T09:33:22.156987Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/6281c143-cf6c-4e58-ae41-90244edd286f.mp4",
-      "caption": "level 3 is mean\n[music test] [ear training] [pixel art] [8bit]\n🎧 Talk – @close__quarters #pixelart #8bit #rhythmgame #braintest #beattest",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.636,
-        "anchor_y": 0.387,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-34a4bf87-5158-4f33-89a4-3d5f974f03e8",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T13:55:30-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "1f4d2722-d374-4479-82dd-d7c33786420f",
-      "scheduled_for": "2026-12-24T13:55:30-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/1f4d2722-d374-4479-82dd-d7c33786420f.mp4",
-      "caption": "level 3 is where the traps start\n🎧 Talk – @close__quarters #pixelart #8bit #rhythmgame #braintest #pauseit",
+      "id": "cdb3faf5-1452-4c76-8e1b-8ae8a2f72adf",
+      "scheduled_for": "2026-12-26T15:18:00-05:00",
+      "rendered_at": "2026-12-26T09:34:36.218014Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/cdb3faf5-1452-4c76-8e1b-8ae8a2f72adf.mp4",
+      "caption": "headphones make this fair\n[rhythm test] [beat test] [pixel art] [8 bit]\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #rhythmgame #braintest #beattest",
       "title": null,
       "parts": {
         "hook": "hook_12.mp4",
@@ -71,8 +16,63 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.519,
-        "anchor_y": 0.664,
+        "anchor_x": 0.434,
+        "anchor_y": 0.483,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 11000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1d1c1956-b160-478e-a9a1-c84b991e4e72",
+      "scheduled_for": "2026-12-26T18:03:00-05:00",
+      "rendered_at": "2026-12-26T02:31:19.491469Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/1d1c1956-b160-478e-a9a1-c84b991e4e72.mp4",
+      "caption": "nobody tells you which one at the end\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.264,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -82,202 +82,39 @@
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1e0b1ff5-c94a-412a-9ef5-f9cfffd0ca4e",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T15:18:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "afcd93c8-2ffa-4fe6-8ea4-cad94f69c24d",
-      "scheduled_for": "2026-12-24T15:18:00-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/afcd93c8-2ffa-4fe6-8ea4-cad94f69c24d.mp4",
-      "caption": "turn it up. you're going to need the drums\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.375,
-        "anchor_y": 0.474,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-720a445e-9915-49b0-b28f-a4b08dd15101",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T18:03:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d77d3be1-b24e-4e3a-b035-625453620770",
-      "scheduled_for": "2026-12-24T16:40:30-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/d77d3be1-b24e-4e3a-b035-625453620770.mp4",
-      "caption": "don't blink on the last one\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.701,
-        "anchor_y": 0.491,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-18f27af3-34d9-42f2-a7af-ecde664b88a8",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T16:40:30-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "831da472-7b69-45dc-8ac5-a475c20af400",
-      "scheduled_for": "2026-12-24T18:03:00-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/831da472-7b69-45dc-8ac5-a475c20af400.mp4",
-      "caption": "you checked that corner already. check it again\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.666,
-        "anchor_y": 0.53,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
       },
       "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 8000,
+      "cover_at_ms": 6500,
       "posts": [
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: oddone kind=clocks is retired in studio/nightly.yaml",
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "50eada2e-a15c-4021-9935-553b9ccc078d",
-      "scheduled_for": "2026-12-24T19:25:30-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/50eada2e-a15c-4021-9935-553b9ccc078d.mp4",
-      "caption": "don't look at them one by one\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "id": "5f9657a3-02a8-4d42-abc7-b4cd1326c86c",
+      "scheduled_for": "2026-12-26T20:48:00-05:00",
+      "rendered_at": "2026-12-26T03:46:51.803383Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/5f9657a3-02a8-4d42-abc7-b4cd1326c86c.mp4",
+      "caption": "sound on. the drums tell you which one is wrong\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
       "title": null,
       "parts": {
         "hook": "hook_11.mp4",
@@ -287,114 +124,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.36,
-        "anchor_y": 0.362,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4b1d2ad6-e07b-4bb8-acb0-047e7c3bdce3",
-      "scheduled_for": "2026-12-24T20:48:00-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/4b1d2ad6-e07b-4bb8-acb0-047e7c3bdce3.mp4",
-      "caption": "they're all listening to the song. except one\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.689,
-        "anchor_y": 0.266,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2f45eb90-05ce-434a-bf8d-66cb65be3746",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T19:25:30-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a042efa5-4c6e-4935-aed7-11946f18ad67",
-      "scheduled_for": "2026-12-24T22:10:30-05:00",
-      "rendered_at": "2026-12-24T11:33:56.746474Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-24/a042efa5-4c6e-4935-aed7-11946f18ad67.mp4",
-      "caption": "it's been in front of you the whole time\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.356,
+        "anchor_x": 0.542,
+        "anchor_y": 0.672,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -405,12 +136,385 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
+      "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "607f3f5f-b124-455c-bfad-81f45f8d9f8f",
+      "scheduled_for": "2026-12-26T22:10:30-05:00",
+      "rendered_at": "2026-12-26T03:46:51.803383Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/607f3f5f-b124-455c-bfad-81f45f8d9f8f.mp4",
+      "caption": "this one is about the sound\n[rhythm test] [beat test] [pixel art] [8 bit]\n🎧 Notta Problem – @close__quarters #pixelart #8bit #rhythmgame #braintest #beattest",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.481,
+        "anchor_y": 0.291,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 15000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7a32dd48-6456-4db0-8d87-10e4a1b87d79",
+      "scheduled_for": "2026-12-27T12:33:00-05:00",
+      "rendered_at": "2026-12-26T03:46:51.803383Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/7a32dd48-6456-4db0-8d87-10e4a1b87d79.mp4",
+      "caption": "they all move on the beat. except one\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.544,
+        "anchor_y": 0.626,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1ca70391-275d-49f4-a122-d151c0a9967e",
+      "scheduled_for": "2026-12-27T13:55:30-05:00",
+      "rendered_at": "2026-12-27T09:35:24.107225Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-27/1ca70391-275d-49f4-a122-d151c0a9967e.mp4",
+      "caption": "it was right there a second ago\n🎧 Myth of Sisyphus – @close__quarters #3danimation #braintest #puzzle #claymation #attentiontest",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.656,
+        "anchor_y": 0.425,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-e693a38e-b4f2-4d47-b395-eacd632f9ea8",
+          "last_error": null,
+          "scheduled_for": "2026-12-29T22:10:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e4f21c1c-50de-4206-ab12-3d898f03b83f",
+      "scheduled_for": "2026-12-27T15:18:00-05:00",
+      "rendered_at": "2026-12-27T09:35:24.107225Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-27/e4f21c1c-50de-4206-ab12-3d898f03b83f.mp4",
+      "caption": "it never leaves the table\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #shellgame #attentiontest",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.542,
+        "anchor_y": 0.683,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 18500,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c7942a82-c08f-492f-add2-6dfc75c45354",
+          "last_error": null,
+          "scheduled_for": "2026-12-29T12:33:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2d9a1834-f12e-4256-b93a-5738ab412616",
+      "scheduled_for": "2026-12-27T16:40:30-05:00",
+      "rendered_at": "2026-12-26T11:07:22.931286Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/2d9a1834-f12e-4256-b93a-5738ab412616.mp4",
+      "caption": "one of them never got the memo\n🎧 Passage (Waiting) – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.554,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-fcb39ef0-a4c5-4779-9bad-efc2d4c3c3b0",
+          "last_error": null,
+          "scheduled_for": "2026-12-30T12:33:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2f089dcb-b0a0-4b45-a9c6-aac7d3fa7167",
+      "scheduled_for": "2026-12-27T18:03:00-05:00",
+      "rendered_at": "2026-12-26T11:07:22.931286Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/2f089dcb-b0a0-4b45-a9c6-aac7d3fa7167.mp4",
+      "caption": "most people need a few loops for this one\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.685,
+        "anchor_y": 0.697,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "512a9434-5aa1-4d1a-adf9-8772b3887331",
+      "scheduled_for": "2026-12-27T19:25:30-05:00",
+      "rendered_at": "2026-12-26T11:07:22.931286Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/512a9434-5aa1-4d1a-adf9-8772b3887331.mp4",
+      "caption": "you'll see it the second you stop looking for it\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.352,
+        "anchor_y": 0.583,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
       "posts": [
@@ -427,6 +531,61 @@
       "captions": {},
       "titles": {},
       "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "049e1a31-9f4d-47bd-9036-445f9930cd27",
+      "scheduled_for": "2026-12-27T20:48:00-05:00",
+      "rendered_at": "2026-12-27T09:35:24.107225Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-27/049e1a31-9f4d-47bd-9036-445f9930cd27.mp4",
+      "caption": "level 3 is mean\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #rhythmgame #braintest #beattest",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.33,
+        "anchor_y": 0.368,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8500,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-0c2ce102-89d0-41df-9ebe-505535401ef7",
+          "last_error": null,
+          "scheduled_for": "2026-12-29T18:03:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

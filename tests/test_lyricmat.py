@@ -50,6 +50,6 @@ def test_every_verse_can_be_staged(deck):
 
 def test_it_only_stands_in():
     t = next(t for t in yaml.safe_load(open(os.path.join(ST, 'nightly.yaml'), encoding='utf-8'))['targets'] if t['style'] == 'lyricmat')
-    assert t['stands_in_for'] == 'gags' and t['trial_share'] == 0 and t['per_night'] == 1
-    c = yaml.safe_load(open(os.path.join(REPO, 'campaigns', 'psy_station', 'config.yaml'), encoding='utf-8')); assert c['selection']['stand_in'] == {'gags': 'lyricmat'}
+    assert t['stands_in_for'] == 'gags' and t['campaign'] == 'cq_band' and t['trial'] is True and t['per_night'] == 1
+    c = yaml.safe_load(open(os.path.join(REPO, 'campaigns', 'cq_band', 'config.yaml'), encoding='utf-8')); assert c['selection']['stand_in'] == {'gags': 'lyricmat'}
     assert 'lyricmat_shown' in open(os.path.join(ST, 'nightly.py'), encoding='utf-8').read()

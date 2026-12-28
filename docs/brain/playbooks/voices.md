@@ -53,6 +53,7 @@ The branch `voice-cache`: `reads/<day>/<page>.<key>.<credits>.json` (text, setti
 and the ledger. Never delete it.
 
 ## The show, a day
+**Not in use.** The show is read by Chatterbox (`show day`, step `read`); Dylan turned Ed down for it on 2026-12-26 ("This is the wrong voice"). What follows is only for the day Dylan asks for a change.
 1. Write E[n]. 2. Run the workflow **show voice** (day, n). 3. On any machine with GITHUB_TOKEN and GITHUB_REPOSITORY:
 `show_video.py SONG n day.json --script --n N`, then `python studio/show/eleven_read.py day.json studio/show/voice/dayN` (free: it is kept).
 4. `show_video.py ... --voices studio/show/voice/dayN` as before. If it exits 3, read the episode with `read.py chatter`.

@@ -100,13 +100,14 @@ def test_a_topic_comes_back_as_a_different_video():
     assert N['own_fresh']({'topic': list(MT.TOPICS)}, {'topic': 'ulam'}, past, {}, random.Random(1)) == {'topic': 'ulam'}           # menu not recorded yet
 
 
-def test_the_page_makes_and_books_one_a_night_beside_the_3d_one():
+def test_the_page_keeps_only_the_3d_maths():
     import yaml
     with open(os.path.join(STUDIO, 'nightly.yaml'), encoding='utf-8') as fh:
         t = next(x for x in yaml.safe_load(fh)['targets'] if x.get('campaign') == 'toon_edits' and x.get('style') == 'math')
     with open(os.path.join(REPO, 'campaigns', 'toon_edits', 'config.yaml'), encoding='utf-8') as fh:
         cfg = yaml.safe_load(fh)
-    assert t['per_night'] == cfg['selection']['style_quota']['math'] == 1 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3
+    # 2026-12-24: the page is @how.does.that; math3d is the only maths left on it
+    assert t['per_night'] == 0 and cfg['selection']['style_quota'] == {'math3d': 1} and cfg['posting']['posts_per_day'] == 1
     assert 'derivative' in t['retire']['topic']
     assert len(MT.LIVE) >= 12                                                      # enough that a topic never comes back within days
     from src.cli import BANK_KNOBS

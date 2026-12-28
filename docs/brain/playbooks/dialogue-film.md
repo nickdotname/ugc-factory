@@ -54,6 +54,15 @@ What `breakfast` added, for the next one:
 - A held prop is not hidden by `hide:` (it hangs on the hand). Give it `{in: '', at: [0, -9, 0]}`.
 - "the 3D picture is blank: 1 colours" on a busy machine: run the same stills again before looking for a mistake.
 
+## A told film: spoken lines, not sung (`roommates`, 2026-12-28)
+FILM in a module (`studio/dialogue/<name>.py`) instead of a yaml, because most of its values are worked out: `song_from` is the record's second at film second 0, every other time is a second of the film.
+- `spoken`: who, `text`, `read` (the same words with [directions]), `at`, `db`. The reading is bought once by the workflow **law-try** (a story of the same words in `townlaw_stories.py`, NOT a draft: a draft is not on its menu and another
+  story is read instead), then `python studio/dialogue/keep.py <name>` takes it from the branch voice-cache into `studio/dialogue/reads/`. Roommates: 164 credits.
+- **The record is never ducked**: one level from first to last (`song_db`). The voices are shaped (`VOICE_AF`), and where the sum would clip the voices and the room give way, not the song.
+- `on: couch`: people sit on a thing that moves. Things held in one room go back when the room changes (`HELD`).
+- New: `couch`, `freedoor`, `dream`, `shower`, `cupboard`, `umbrella`, `quilt`, `pillow`, `router`, `sandwich`, `dust`; cast `longbeard`, `belt`, `cap`; moods shocked, smug, dozy, flat, awe.
+- Whole rooms at full size: ~1.5 s a frame on a runner, so 43 s does not fit the workflow's 35 minutes. Two halves, cut where the film cuts, joined after.
+
 ## The next one
 **The Uber** (Subway Maintenance, 54.75 to 67.9, up to "simply bluffing"). Night, the back seat, street lamps going over a face. Red in his best shirt leans between
 the front seats and tells the driver, a woman of sixty with a thermos, how well it is going: "Got a full platter, yeah I'm eating from the best plate. I'm the main

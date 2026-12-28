@@ -24585,6 +24585,549 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_songcity_267321.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "songcity",
+   "seed": 267321,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 75.609,
+    "t1": 95.281,
+    "tracks": 33,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 8
+     },
+     {
+      "q": "BASS",
+      "bar": 3,
+      "n": 12
+     },
+     {
+      "q": "MELODY",
+      "bar": 5,
+      "n": 4
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.9672,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "snow",
+    "lap": "left",
+    "ask": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s01_songcity_226188.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "songcity",
+   "seed": 226188,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 75.609,
+    "t1": 95.281,
+    "tracks": 33,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 8
+     },
+     {
+      "q": "BASS",
+      "bar": 3,
+      "n": 12
+     },
+     {
+      "q": "MELODY",
+      "bar": 5,
+      "n": 4
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.9672,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "gold",
+    "lap": "left",
+    "ask": "track",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_breakdown_756536.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 756536,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "Suspended, one part first.",
+    "window": [
+     112.36,
+     126.2
+    ],
+    "parts": [
+     "DRUMS"
+    ],
+    "hits": "project",
+    "mode": "solo",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      7.7
+     ],
+     [
+      "FULL MIX",
+      7.7,
+      13.8
+     ]
+    ],
+    "lift_db": {
+     "G0": -0.9
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "sodium",
+    "look": "garage",
+    "order": "drums-bass-vocals",
+    "mode": "solo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s05_songcity_373230.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "songcity",
+   "seed": 373230,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "t0": 137.458,
+    "t1": 159.276,
+    "tracks": 38,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 9
+     },
+     {
+      "q": "BASS",
+      "bar": 4,
+      "n": 5
+     }
+    ],
+    "allbar": 7,
+    "bar": 2.18183,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "night",
+    "lap": "right",
+    "ask": "track",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_breakdown_824448.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 824448,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again in five rooms.",
+    "window": [
+     164.78,
+     183.64
+    ],
+    "parts": [],
+    "hits": "stems",
+    "mode": "room",
+    "sections": [
+     [
+      "THROUGH THE WALL",
+      0.0,
+      3.43
+     ],
+     [
+      "IN THE CAR",
+      3.43,
+      6.87
+     ],
+     [
+      "CLUB SYSTEM",
+      6.87,
+      10.3
+     ],
+     [
+      "PHONE SPEAKER",
+      10.3,
+      13.7
+     ],
+     [
+      "AS MIXED",
+      13.7,
+      18.87
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "ember",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_breakdown_463384.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "breakdown",
+   "seed": 463384,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters through a filter, low to high.",
+    "window": [
+     60.6,
+     76.9
+    ],
+    "parts": [
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "mode": "filter",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      1.47
+     ],
+     [
+      "LOW-PASS",
+      1.47,
+      7.4
+     ],
+     [
+      "HIGH-PASS",
+      7.4,
+      11.87
+     ],
+     [
+      "FULL MIX",
+      11.87,
+      16.27
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "mint",
+    "look": "car",
+    "order": "bass-drums-vocals",
+    "mode": "filter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s07_songcity_805221.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "songcity",
+   "seed": 805221,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 130.691,
+    "t1": 150.363,
+    "tracks": 33,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 8
+     },
+     {
+      "q": "BASS",
+      "bar": 3,
+      "n": 12
+     },
+     {
+      "q": "MELODY",
+      "bar": 5,
+      "n": 4
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.9672,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "snow",
+    "lap": "right",
+    "ask": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNo1VM1z20QUb5z8AbWVDMMtsaQCt8beVYdbbGvXbU+tLK0cesGytKtCD8SWpTVwoYltqVMOQD5s50an+bBvDB+ZhCMXBv4D+GN4CjDzZuent7tP7/d+b1+xrJYraqWqlreVYqWU40ruKVXULRXFA8Y5454GnyZjgRCTASvXtTKmPmPjRDRauNJC/PP5JJNxhFsN3P+gdfTQOX8eDFziN7cr7/L++42uXrbuVbpK8ffX079+nZ4P4xNevrtWrr9nRo+T8xeL+nuVA33L2qi0tC1rXfV3Z/ZuMHh2cvSwYbaT9JAMOOcDNhnLSSxQi5g2sTmbX3GnS5Cdm/N8uThisJXvOqxUQdUGUuvqFtDZVtUG+FG5njMFP3KdgJmAK9sqCQTxSNVGdROVTCHfuIqNGw5uWVjrt/EeNQPqc1q1mprX1AJqcxp1CU1m4XfChi2Xmsy5Wd4Qh/qCnkWEBJz2+ei5OP4yc4JQ86gWihPpXhwQ2qOaR+CWzVjVZjhyqZQnCQsgm4AOfBqEcpKlyZjlBAMCx6anS9vO+QahiGO2ul29c3dlZbO8sllaKTvrO6XC/erajrpyX233+FqdG92kcF9dfbTY3ee6R7QOWrP4659mGx26/hSvtdLXP//x6BuxsSc2PmZfXP397Pvs/cPFix/SD4//ePHjZHd0+enFn1///veLHxcfHV0+Orp89vby8eHswXjx0dv57tHlO3tJc5C2Zze7h9mjb9m9IA0PxPAsC7+TGx1mRCnmMpzMwpNZ+0AafmL0hNHncGU4u37+RtzzuOExPZDD84XRY7rHsOfoflLYVkvbpeJW6c5mobSNFJNU66haA6em1BCI7Q4mak1Ta47KWJwkvE+qLar3yPT05vp6djmV2bcMOSx5Nb++uVmcQ5JJOArjSQhFC/zQtFyt5+KIIp9qQuAuzXXxqNPBCGS9xYpNVeKyAxew+hRXbYL7lHThlqvaxH3JHJ+RLkO+YD2CHCfwKIYKt5hmkdxugf4vtkW+ZbFbsQrFCnQgquYyrdy5WyiWEWrhwo5S1HGDUbtLyjtaqaaV6tj0qdnRV5/ohSc66lHkGWrHWP3swWq/qYFFTcVr6r2mM24HI9rqGCQKcdRG/SY0lcJleixI5Dr7VAVqLCC+60Qu6hsI+hCiRU2nD/Fx3niJjMdt08OQNvIZl1l6MTwZCbGfl4j4LEmz5W+3D8pnkFUyDgFDAZwuRY5rWgieVXGzAATvbCq3vFZuyQJHpYhxg+BKTSvsaKqFb6kR5YlWaLjaxzk1pWMoT3S8H+Kvmqt7zfU9o2C19b2m/hVgqngImQQ9ba57RHlqKBbVLAxnoLCKR+k+1bpkHSTrGKoT4j4oC56mYmF3kolRiEFKkBVyjeXsYu4eMJVJR8D4kvLAFSOZvaEa8AIpPYIDAWGBGsn1IkrNVBumWkdaPisIskythpQ6qVQRFIrCrAiSZMTNFlut4duLGGy9Q9Y7VIe2sXDVYvogc0cyPHJNmA7j+fCtZBNYXchneD53D0NY5bGQJ3MAYNnVHMo+vDh9dbUcnmfyWCI+zM6knM5JLABkVzMxybJfMhYLRy6y81TOlvMzwSMG40uMJYsY/+Sa8AQA7jIAcpolI0G6lHAxv5ijhglmtkytbmomwS0HO/9NyzhOxDiVk1SMExqGvM8Nnhgegccbj90HURIeSPeloHGbj6XRZxseezjmDPohkEYkscgSSCDJIKvsbCgmEmYyUAunczgfcKCZ5XbInFgkYwEn4UfpiUiSTI6EnEgRi2km0yORTrM0zRZLeL8ZzMFsOk9ns8XlMrs6hYAQ5NXF8tUvp8Or0+x/+wfRElTY",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_breakdown_474061.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 474061,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again, built up one part at a time.",
+    "window": [
+     152.78,
+     169.92
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "build",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      5.13
+     ],
+     [
+      "DRUMS + BASS",
+      5.13,
+      10.3
+     ],
+     [
+      "FULL MIX",
+      10.3,
+      17.13
+     ]
+    ],
+    "lift_db": {
+     "G0": -1.7,
+     "G1": -1.4
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "ice",
+    "look": "rooftop",
+    "order": "drums-bass-vocals",
+    "mode": "build",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1Mtu00AUBmCHvkDtSqzxmBeoPX6AxHPsrIlnbNj6FtjazqXbOKlVsQOKGrYURPYgFuER+k6csZ1Au+EiAhwd+SJZI3/6Z46i3Kne/ok8ZJYsiq2qBukb2ilRdQ0bFiEtQhYx6lDKQpjMYOFaA8NyKOQuL4Q1IOqJZbnn8zc39UuqaoScamfvZpuPgvZxMUu9P8smM5FTVVexiGkQnajHPUW2ohxZuJRlGsofq99ypdneRXMXYt65YDpef6lfdK75q+nmrbA6VybKjEc7FxauvHOpJ1S6HKt3fAgX/ebSDDJAV9fSlYd4tSsPqsZVBVDZUHmty/HtAfVYOZ2vb+pLiIZ+7NP5pXT5Ph153HezdJKJGBxGfWCdqy203CMmxmVqh8nr51yLgMYCip0rsumIOqxx5Qz4jHNaDHnMbYgYBuQAjTwe481hGMoImO+Cukfpmv7g/3DdyasQEIt9XuOLbb2EyJN5PW32IdvlJffhv8mL3XL1G5QpW1qKUF6b5jg3pMuVrzg3SsE4jOyAr2qcG1fvxfJZWmbi7FONcyNJ8at0mTZzoxSx4EmQdnODaDrRSJOXPF8D0v1SO0wO6uryCqRL5hVIS4J5YXAgd2MOvOCM24+oB6vz+Xpbv+bLJ8kSXTgPrzvXKs0Enq8EXSIOU0Juu47k0GAO/c7V+xuuKmjzal1iMm5dTLpcUWBeuA9dfv7hYrPFvKrHSRFkzz9fba4zdBWhWDV5paVk+sNE5mX+yPUrkX0F9sIb9A==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s02_breakdown_817151.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "breakdown",
+   "seed": 817151,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "caption": "Full Ride through a filter, low to high.",
+    "window": [
+     29.48,
+     46.29
+    ],
+    "parts": [
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "mode": "filter",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      1.53
+     ],
+     [
+      "LOW-PASS",
+      1.53,
+      7.63
+     ],
+     [
+      "HIGH-PASS",
+      7.63,
+      12.23
+     ],
+     [
+      "FULL MIX",
+      12.23,
+      16.8
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "mint",
+    "look": "foamroom",
+    "order": "drums-bass-vocals",
+    "mode": "filter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNq9lcFO1FAUhgeeYFpegN47L2Dv7QPYnlvZ03OL4A56Cxs3JO2MYTk6BcOOGOYBNA7BpRIH405jZNbGRAxbFypLcWH0tAPMhISFETxp0jZNe+5//u+/rdXGasJmN2zGuDVd3rEGCCHB56ePHGY7lsVsy7FlmHmzwKWn26FQRgbQcIUIPIGxCvOVdoRGo7mHaI6+9LQ2SWr6T9J87aDIs2Sh+/LZ/tcXicZI0ktKJVpb9FHrrKj7JBNUPqtdSV3UpURwrsuyHVZ1LftzGZEQxjmsSiaAu4I7jLkNJj3pYbgoBIBQMYDqPsqBSkFxX+NcYTCCmbyzvt3dCgACTi9JSU+t8arXalOSWtPx/3RVfnEvkX5AfpmtUACWulxW+aXBM/EqgNaYridLavdtoUJMYtPfa+J8l2zEhZ39V4PBm0hBIEq/kNwciSLfpsuViICLm/ZwWdepiybLGTUtdVnyVieMUAZDDnMVRNKvOFRax0VrC5EoMy3U+fHPfpqaJE6Iw2LzsFt0kvlub3fn016Wm0QFQw7RLiF3Rn5d0FW/Wl1Eysgvxqp8VRye5ks0YFEyWeZLEpYlh0oqs9xGhQpUCmG6/65LFkUq2m5j52G/aGY4k3VaxdMHiSnz5bqEW8mhM86hNVXmi+z8V0WX6YIzXSRsOMk6TY+gdCssbeFzEmyfI8S44EL6Lp0pd7Q2nAXGyWq6IHtpTsJtlHFDn+ZUaaGGbGx/qFfuTNhuQ7iOdV35urgfkpqSxqFfEkLzOA6i0i+KmABP6Bh1Z7kNaFJMN5JEH/3ooTYmNQd7zWztICcm7+y8fz349WHol4hCzNJ05NcwX5O83DdcdsZhdVyLLlZxWOlybcqXmkXSlT+/DUsVh74IohBMnKbFShs1haq1m3eK45MeXVOWvn3cKDY/F808uzs4PPr++6TKF0Ayl2+vF6c/EavK2WW6/obJP3FbFxg=",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24972,7 +25515,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "allowed": {
    "producer": null,
    "sides": 2,
@@ -24983,8 +25526,8 @@
   "subjects": {
    "producer": 0,
    "sides": 2,
-   "songcity": 0,
-   "breakdown": 3,
+   "songcity": 3,
+   "breakdown": null,
    "mv": 0
   },
   "extra": [
@@ -24992,6 +25535,8 @@
    "sides",
    "songcity"
   ],
-  "winners": []
+  "winners": [
+   "breakdown"
+  ]
  }
 }

@@ -25,6 +25,8 @@ def load(name):
         if isinstance(v, dict): return {num(k): num(x) for k, x in v.items()}
         if isinstance(v, list): return [num(x) for x in v]
         return float(v) if isinstance(v, str) and re.fullmatch(r'[-+]\.\d+', v) else v
+    py = os.path.join(HERE, 'dialogue', name + '.py')          # a told film (spoken lines, much of it worked out): FILM in a module
+    if os.path.exists(py): import importlib.util as U; m = U.spec_from_file_location('film_' + name, py); q = U.module_from_spec(m); m.loader.exec_module(q); return q.FILM
     with open(os.path.join(HERE, 'dialogue', name + '.yaml'), encoding='utf-8') as f: return num(yaml.safe_load(f))
 
 
@@ -105,7 +107,80 @@ def mouths(d, W, song_dir):
     return T
 
 
+# ---- a told film: `spoken` lines (who, text, at: the film's second it starts) kept in dialogue/reads/<name>.ogg, over the untouched record from `song_from`
+def reading(d):
+    p = os.path.join(HERE, 'dialogue', 'reads', d['name']); r = json.load(open(p + '.json', encoding='utf-8'))['lines']
+    if [(l['who'], l['text']) for l in r] != [(l['who'], l['text']) for l in d['spoken']]: sys.exit('dialogue: the kept reading is not of these words (dialogue/keep.py)')
+    return p + '.ogg', [dict(l, t=float(q['at']), src=l['at']) for l, q in zip(r, d['spoken'])]
+
+
+def told_voice(d, SR=48000):
+    """The voices laid where they are said -> (samples of the film, the lines)."""
+    import numpy as np
+    p, L = reading(d); v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', VOICE_AF, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'float32'); N = int((d['to'] - d['from']) * SR); y = np.zeros(N)
+    for l in L:
+        c = v[int(l['src'] * SR):int((l['src'] + l['dur'] + .06) * SR)].copy(); f = int(.012 * SR); c[-f:] *= np.linspace(1, 0, f); a = np.abs(c); on = a > .1 * a.max(); c *= .13 / np.sqrt((c[on] ** 2).mean()) * 10 ** (float(d['spoken'][L.index(l)].get('db', 0)) / 20); i = int(round((l['t'] - d['from']) * SR))
+        if i < 0: c = c[-i:]; i = 0                                  # a part of the film: what was said before it
+        c = c[:max(0, N - i)]; y[i:i + len(c)] += c
+    return y, L
+
+
+VOICE_AF = 'highpass=f=85,equalizer=f=260:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.1:g=3.5,equalizer=f=7500:t=q:w=1.2:g=2,acompressor=threshold=0.09:ratio=3.5:attack=4:release=90:makeup=2'      # the voice is shaped to be heard over the record, never the record
+
+
+def told_mouths(d):
+    import numpy as np
+    y, L = told_voice(d); n = int((d['to'] - d['from']) * FPS) + 2; h = 48000 // FPS; e = np.sqrt((np.pad(y, (0, h * n))[:h * n].reshape(-1, h) ** 2).mean(1)); e = np.clip(e / max(1e-6, np.percentile(e[e > .004], 85)), 0, 1); T = {}
+    for l in L:
+        m = T.setdefault(l['who'], np.zeros((n, 3)))
+        for k, (w, a, b) in enumerate(l['words']):
+            ph = shapes({'2019': 'twenytee', 'wifi': 'waifai'}.get(w.strip('.,').lower(), w)); tot = sum(q[0] for q in ph); t = l['t'] - d['from'] + a
+            if t < -.5: continue
+            for q, sh in ph: u = t + (b - a) * q / tot; m[max(0, int(round((t - .04) * FPS))):max(1, int(round((u - .04) * FPS)))] = sh; t = u
+    ker = np.array([.2, .6, .2])
+    for who, m in T.items():
+        for c in range(3): m[:, c] = np.convolve(m[:, c], ker, 'same')
+        m[:, 0] *= .25 + .8 * e ** .7; T[who] = [[round(float(min(1, x)), 2) for x in r] for r in m]
+    return T
+
+
+def told_subs(d):
+    """A sentence at a time, up exactly while it is said."""
+    out = []; _, L = reading(d)
+    for l in L:
+        g = []
+        for w, a, b in l['words']:
+            g.append((w, a, b))
+            if w[-1] in '.?!': out.append(dict(t0=round(l['t'] + g[0][1] - .06, 3), t1=round(l['t'] + b + .22, 3), text=' '.join(x[0] for x in g))); g = []
+    for a, b in zip(out, out[1:]): a['t1'] = min(a['t1'], b['t0'])
+    return out
+
+
+def told(d, song_dir, seed):
+    song = json.load(open(os.path.join(song_dir, 'song.json'), encoding='utf-8'))
+    return dict(t0=float(d['from']), dur=round(float(d['to'] - d['from']), 3), seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or 1), sets=keyed(d['sets']), cast=d['cast'], shots=keyed(shots(d)), subs=told_subs(d), mouth=told_mouths(d), always=1, open=d.get('open'), credit='♪ %s · @close__quarters' % song['title'])
+
+
+def told_sound(d, song_dir, tmp):
+    """The record as it is, one level from the first second to the last; the voices and the room are laid on top."""
+    import numpy as np, wave
+    SR = 48000; a, b = float(d['from']), float(d['to']); N = int((b - a) * SR); y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % (d['song_from'] + a), '-t', '%.4f' % (b - a), '-i', os.path.join(song_dir, 'master.ogg'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'float32').reshape(-1, 2); y = np.pad(y, ((0, max(0, N - len(y))), (0, 0)))[:N] * 10 ** (d.get('song_db', 0) / 20)
+    y[:240] *= np.linspace(0, 1, 240)[:, None]; f = int(.35 * SR); y[-f:] *= np.linspace(1, 0, f)[:, None]; v, _ = told_voice(d); v = v * 10 ** (d.get('voice_db', 0) / 20); v = np.tanh(v / .62) * .62; fx = np.tanh(foley(d, N, SR, a) * d.get('room_gain', 1) / .6) * .6
+    # where the sum would go over, the voices and the room give way for a moment; the record never does
+    def give(x, room):
+        k = np.minimum(1, room / np.maximum(1e-6, np.abs(x).max(1))); h = 96; n = len(k) // h; q = k[:n * h].reshape(-1, h).min(1); q = np.minimum(q, np.minimum(np.roll(q, -1), np.roll(q, 1))); o = q.copy()
+        for i in range(1, n): o[i] = min(q[i], o[i - 1] + .035)
+        return np.interp(np.arange(len(k)), (np.arange(n) + .5) * h, o)
+    vv = v[:, None].repeat(2, 1); gv = give(vv, .93 - np.abs(y).max(1)); v = v * gv; vv = v[:, None].repeat(2, 1); fx = fx * give(fx, .93 - np.abs(y + vv).max(1))[:, None]; m = y + vv + fx; over = np.abs(m).max(); g = .93 / over
+    print('song %.1f dB from first to last, voices held back %.1f dB at most, whole mix x%.2f' % (d.get('song_db', 0), 20 * np.log10(gv[np.abs(v) > .02].min()), g))
+    p = os.path.join(tmp, 'mix.wav')
+    with wave.open(p, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m * g, -1, 1) * 32000).astype('<i2').tobytes())
+    if os.environ.get('CQ_STEMS'): np.savez(os.environ['CQ_STEMS'], song=(y * g).astype('f4'), voice=(v * g).astype('f4'))
+    return p
+
+
 def spec(d, song_dir, seed):
+    if d.get('spoken'): return told(d, song_dir, seed)
     song = json.load(open(os.path.join(song_dir, 'song.json'), encoding='utf-8')); W = LY.words(song_dir, float(d['verse'][0]), float(d['verse'][1]) + .3)
     if not W: sys.exit('dialogue: no confirmed words there')
     sp = dict(t0=float(d['from']), dur=round(float(d['to']) - float(d['from']), 3), seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or 1), sets=keyed(d['sets']), cast=d['cast'], shots=keyed(shots(d)), subs=subtitles(d, W), mouth=mouths(d, W, song_dir), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
@@ -118,6 +193,7 @@ def spec(d, song_dir, seed):
 
 # ---- sound: the song, seen from the room. music: {second: how}: 'wall' (no voice, dull, as if from next door), 'full', 'hum' (almost away), 'radio' (no voice, small and thin)
 def sound(d, song_dir, tmp):
+    if d.get('spoken'): return told_sound(d, song_dir, tmp)
     import numpy as np, sfx, wave
     a, b = float(d['from']), float(d['to']); SR = 48000; N = int((b - a) * SR)
     def read(p, af='anull'):
@@ -163,6 +239,13 @@ def foley(d, N, SR, a):
             n = s(.28); x = np.zeros(n)
             for q in np.sort(rng.uniform(0, .17, 16)): i = s(q); m = s(.03); x[i:i + m] += rng.uniform(-1, 1, m) * env(m, .0004, .006) * rng.uniform(.4, 1)
             return low(x, 5200) * 1.3
+        if k == 'burst': n = s(1.1); x = np.zeros(n); q = make('pound'); x[:len(q)] += 1.6 * q; return x + 1.5 * low(rng.uniform(-1, 1, n), 2600) * env(n, .001, .09) + .9 * tone(52, n, .16)
+        if k == 'rush': n = s(1.2); q = np.arange(n) / n; return 2.2 * low(rng.uniform(-1, 1, n), 900) * np.sin(np.pi * q) ** 1.3 * (1 + .4 * np.sin(2 * np.pi * 23 * q))
+        if k == 'crash': n = s(.9); return 1.3 * tone(58, n, .12) + 1.7 * low(rng.uniform(-1, 1, n), 1900) * env(n, .001, .07) + .3 * tone(176, n, .08)
+        if k == 'spring': n = s(.7); q = np.arange(n) / SR; return .7 * np.sin(2 * np.pi * np.cumsum(190 + 70 * np.sin(2 * np.pi * 15 * q) * np.exp(-q / .2)) / SR) * np.exp(-q / .2)
+        if k == 'step': n = s(.14); return .9 * tone(95, n, .025) + .8 * low(rng.uniform(-1, 1, n), 1300) * env(n, .001, .012)
+        if k == 'drag': n = s(1.15); q = np.arange(n) / SR; return (1.5 * low(rng.uniform(-1, 1, n), 700) + .22 * np.sign(np.sin(2 * np.pi * (88 + 9 * np.sin(2 * np.pi * 5 * q)) * q))) * np.minimum(1, np.minimum(q / .06, q[::-1] / .1)) * .8
+        if k == 'tap': n = s(.3); return low(rng.uniform(-1, 1, n), 3000) * np.sin(np.pi * np.arange(n) / n) ** 2 * .5 + .3 * tone(720, n, .05)
         raise KeyError('no sound called %r' % k)
     for e in d.get('sounds') or []:
         t, k, g = float(e[0]), e[1], float(e[2]) if len(e) > 2 else .5; pan = float(e[3]) if len(e) > 3 else 0; c = make(k) * g; i = int((t - a) * SR)
@@ -182,7 +265,7 @@ def main():
     asked = json.loads(os.environ.get('CQ_KNOBS') or '{}').get('script'); menu = scripts(slug)
     if asked and load(asked)['song'] != slug: sys.exit('dialogue: %s is acted to %s only' % (asked, load(asked)['song']))
     if not asked and not menu: print('dialogue: no film for %s' % slug, file=sys.stderr); sys.exit(3)
-    name = asked or K.pick('script', menu, random.Random(seed * 7919 + 77)); K.CHOSEN['script'] = name; d = load(name); tmp = tempfile.mkdtemp(prefix='dialogue-')
+    name = asked or K.pick('script', menu, random.Random(seed * 7919 + 77)); K.CHOSEN['script'] = name; d = load(name); d.setdefault('name', name); tmp = tempfile.mkdtemp(prefix='dialogue-')
     if '--sound' in sys.argv: shutil.copy(sound(d, song_dir, tmp), out); shutil.rmtree(tmp); return print('done', out)
     sp = spec(d, song_dir, seed); sj = os.path.join(tmp, 'film.json'); json.dump(sp, open(sj, 'w', encoding='utf-8'), ensure_ascii=False); env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
@@ -196,7 +279,7 @@ def main():
     vid = os.path.join(tmp, 'v.mp4'); r = subprocess.run(['node', node, page, vid, '--dur', '%.3f' % sp['dur'], '--pages', os.environ.get('CQ_PAGES', '2')], env=env, stderr=subprocess.PIPE, text=True)
     if r.returncode or not os.path.exists(vid): sys.exit('dialogue film failed:\n' + r.stderr[-2500:])
     audio = sound(d, song_dir, tmp)
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '21'), '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF') or str(d.get('crf', 21)), '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
     rec = K.record(); json.dump(dict(rec, plan=dict(t0=sp['t0'], t1=sp['t0'] + sp['dur'], script=name, shots=len(sp['shots']))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % sp['dur'])

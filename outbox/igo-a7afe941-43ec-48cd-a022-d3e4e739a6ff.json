@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Myth of Sisyphus \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "a waterfall in ASCII, and the water never stops\nthe whole picture is letters, and the code that draws it runs underneath\n\ud83c\udfa7 Myth of Sisyphus \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841452655545194",
+  "cover_at_ms": 6000,
+  "created_at": "2026-12-26T18:53:11.046269+00:00",
+  "first_comment": "\u266a Myth of Sisyphus \u2014 @close__quarters. fifteen songs on EDUCATION; this is one of them",
+  "id": "igo-a7afe941-43ec-48cd-a022-d3e4e739a6ff",
+  "scheduled_for": "2026-12-28T15:02:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/c8acdf21-2992-413d-8297-1682e9e87335.mp4",
+  "video_volume": null
+}

@@ -100,7 +100,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
             assert not any(x in block.lower() for x in bait)
             if band: assert block.startswith("ASCII cover art for {name} — Close Quarters")
             else: assert "in ASCII" in block or "letters" in block or "ascii" in block.lower()
-            assert " us " not in f" {block.lower()} " and "our " not in block.lower()
+            assert " us " not in f" {block.lower()} " and " our " not in f" {block.lower()} "
     f = REPO / "campaigns" / "cq_band" / "captions" / "cover_band.txt"
     assert f.read_text(encoding="utf-8").startswith("ASCII cover art for {name} — Close Quarters")
 
@@ -252,7 +252,7 @@ def test_the_station_board_counts_the_bars_until_the_train_is_in():
     assert "NEXT TRAIN  3 BARS" in text(0) and "NEXT TRAIN  1 BAR " in text(int(.30 * n))
     assert "DOORS OPEN" in text(int(.5 * n)) and "STAND CLEAR" in text(int(.9 * n))
     fronts = [T.train(u)[0] for u in np.linspace(0, 1, 60)]
-    assert all(a >= b - 1e-6 for a, b in zip(fronts, fronts[1:])) and fronts[0] > 50 and fronts[-1] < -80   # in from far ahead, out past us
+    assert all(a >= b - 1e-6 for a, b in zip(fronts, fronts[1:])) and 10 < fronts[0] < 25 and fronts[-1] < -80   # in sight at frame 0 (2026-12-27), out past us
     assert T.train(.5) == (T.STOP, 1) and T.train(.2)[1] == 0                   # doors open only at the stop
 
 
@@ -268,7 +268,7 @@ def test_the_dot_grid_fills_every_cell_and_the_spill_keeps_every_letter():
     ch, col = X.draw(int(n * 0.3))
     assert (ch != " ").all() and (col.max(-1) > 8).mean() > 0.97                 # a mark everywhere, almost no black
     yellow = lambda c: int(((c[..., 0] > 200) & (c[..., 1] > 150) & (c[..., 2] < 80) & (np.arange(96)[:, None] > 28) & (np.arange(96)[:, None] < 46)).sum())
-    assert yellow(X.draw(int(n * 0.9))[1]) > 150 and yellow(col) < 60          # the cab's body is there in bar 4 only
+    assert yellow(X.draw(int(n * 9 / 16))[1]) > 150 and yellow(col) < 60       # the cab's body is there in its own bar only (the clip opens 5 beats in, 2026-12-27)
     P = importlib.import_module("spill"); ink.CW, ink.CH = P.CELL; P.setup(mk(*P.GRID))
     start = int(P.there.sum()); P.draw(n - 1)
     assert int(P.there.sum()) + len(P.loose) + int((P.heap != " ").sum()) == start and int((P.heap != " ").sum()) > 300
@@ -309,3 +309,16 @@ def test_the_two_ascii_pages_never_draw_the_same_scene():
     left = every - set(cinema['retire']['scene'])
     assert terminal <= every and len(left - {'education', 'dance', 'paris'}) >= 8, sorted(left)
 
+
+
+def test_the_bowling_pins_and_the_ball_are_there_at_frame_0():
+    """2026-12-27: before the first strike the pins were drawn as already hit, so the clip opened on an empty lane."""
+    import importlib, page
+    n = 300; beat = np.linspace(44, 64, n)
+    s = page.Ctx(R=60, C=120, title="t", n=n, fps=30, dur=10.0, seed=3, kick=np.zeros(n), snare=np.zeros(n), bass=np.zeros(n), pulse=np.zeros(n), beat=beat, strength=0, t0=0.0)
+    B = importlib.import_module("bowling"); B.setup(s); drawn = []
+    pin, ball = B.pin, B.ball
+    try:
+        B.pin = lambda *a, **k: drawn.append(("pin", a[4])); B.ball = lambda *a, **k: drawn.append(("ball", 0)); B.draw(0)
+    finally: B.pin, B.ball = pin, ball
+    assert drawn.count(("pin", 0)) == 20 and ("ball", 0) in drawn         # ten upright, each with its reflection

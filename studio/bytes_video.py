@@ -39,8 +39,16 @@ PHOTOS = {
     'wheat_cypresses': ('Wheat Field with Cypresses, 1889', .82, .5, 1.0),
     'starry_night': ('Starry Night Over the Rhône, 1888', .5, .5, 1.0),
     'water_lilies': ('Bridge over a Pond of Water Lilies', .5, .5, 1.0),
+    # 2026-12-27: NASA pictures of one whole thing (studio/coverart.py fetches them; on the menu once the file is there)
+    'jupiter': ('Jupiter, Cassini, 2000', .5, .5, .0),
+    'saturn': ('Saturn, Cassini, 2004', .5, .5, .0),
+    'moon_man': ('Buzz Aldrin on the Moon, 1969', .5, .5, 1.0),
+    'bootprint': ('Bootprint on the Moon, 1969', .5, .5, 1.0),
 }
-WEIGHTS = [4, 0, 5, 3, 4, 3, 3, 2]                # earthrise: mostly black sky, so mostly plain bands
+# earthrise: mostly black sky, so mostly plain bands. 2026-12-27: the Blue Marble did 1,524, three paintings 152 to 177 (n = 4): the space
+# pictures lead and the paintings stay in as the control
+WEIGHTS = {'blue_marble': 6, 'earthrise': 0, 'great_wave': 2, 'irises': 1, 'scream': 2, 'wheat_cypresses': 1, 'starry_night': 2, 'water_lilies': 1, 'jupiter': 6, 'saturn': 4, 'moon_man': 6, 'bootprint': 4}
+PHOTOS = {k: v for k, v in PHOTOS.items() if os.path.exists(os.path.join(coverart.PICS, k + '.jpg'))}
 ROWS = [.50, .72, .40, .60, .30, .52, .22, .44, .66, .16, .36, .10, .28, .48, .06]    # where each hit tears: closer and closer to the top
 AFTER = 2.6                              # at least this many seconds of the whole picture at the end
 MOST = 14.5                              # seconds
@@ -104,7 +112,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); r = random.Random(seed)
         song = self.song = json.load(open(os.path.join(song_dir, 'song.json'))); self.tempo = song.get('tempo') or 120
-        self.key = K.pick('photo', list(PHOTOS), random.Random(seed * 7919), weights=WEIGHTS)
+        self.key = K.pick('photo', list(PHOTOS), random.Random(seed * 7919), weights=[WEIGHTS[k] for k in PHOTOS])
         b0 = int(math.ceil(audio.beat_of_time(song, t0) / 4 - 1e-6)) * 4; T = lambda b: float(audio.time_of_beat(song, b))
         bars = max(2, int(min(t1 - t0 + .1, MOST) / (240 / self.tempo)))
         self.t0, self.t1 = T(b0), T(b0 + 4 * bars); self.n = int(round((self.t1 - self.t0) * FPS))

@@ -52,7 +52,7 @@ as trials **on accounts that have trial reels** (accounts.yaml `trial_lane: true
 since 2026-12-15; Instagram hands the feature out page by page and the operator says which). Everywhere else a marked
 video is a normal reel. Trial reels report views like any other, so the learner still sees them. When an option has earned its
 place, take it off the `trial` list. Instagram offers trial reels account by account and the API does not say to whom:
-a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
+a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item, `trial_optional` asks for it; a post sent by hand with post_file.yml asks for it since 2026-12-27: one fish video for eye.trick.lab failed at its slot without it); the two band accounts post
 trials only and never fall back.
 
 **Through Buffer (@the.loose.change, 2026-12-23).** While the daily show runs, only the show is on that page's grid: every
@@ -90,6 +90,18 @@ Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by
 5. **Booking** gives each slot the waiting clip least like the posts on either side of it (`clash`): same subject or same company
    (`cast:` on a target, e.g. the two dolls), then the same colour (`colour` in the recipe, six frames, `studio/look.py`), then the same style. It only
    chooses the order: with nothing else waiting, the clip goes out.
+
+6. **Copies are a week apart** (2026-12-26). A subject's hold shrinks when a style has few subjects, so what *looks* like the same video has a rule
+   of its own: nightly keeps a print of every video (`print` in recipes.json: eight 9 x 16 frames, `studio/look.py`), and booking never puts two clips of
+   one style and subject whose prints match (`src/lookalike.py`, `COPY`) within seven days of each other on a page. Nothing else waiting: the slot stays open. A
+   booked post that breaks the rule is moved to a week after its twin by the next top-up (`_space_booked`), or cancelled when its render would be deleted first;
+   posts made by hand are never moved. `copies_apart: N` on a target in `studio/nightly.yaml` sets another number of days for one style (digital.petri.dish's
+   `satisfy`: 1, its sand dish is the same picture every time and is shown every time), **for as long as it pays** (`_copy_wait`, 2026-12-27): when the
+   middle one of a video's last three showings that are at least a day and a half old drew under twice the page's usual (the median of its last 30 days), that
+   video waits the full week, and booked copies of it move at the next top-up. Each picture is judged by itself, so sand can go on while pink waits. It goes back to the
+   short wait when the last three pay again. The log says `copy_stopped_paying`. `studio/prints.json` holds the prints of clips rendered before the rule; it can go after 2027-01-20.
+7. **A subject that comes back wears something else**: `NEW_LOOK` in `studio/nightly.py` names the knob (palette, arena, paint) that must differ from the last
+   times the page showed that subject. Give a new style a line there when it has such a knob.
 
 ## Two takes of one question (2026-12-23)
 math.explainer's `doubling` posts sand and blocks in two takes, knob `take`: `still` (a fixed eye that only pulls back) and `flying` (a

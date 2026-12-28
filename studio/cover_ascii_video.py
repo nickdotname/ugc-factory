@@ -13,7 +13,7 @@ import cover_video as CV          # importing it attaches the `opener` knob (stu
 
 PIECES = {k: CV.PIECES[k] for k in ('cube', 'glass', 'launch', 'horizon', 'burn', 'donut', 'crossing', 'spill', 'dragon', 'rally', 'station', 'saturn', 'lighthouse', 'tunnel', 'record', 'starry', 'wave', 'earthrise', 'nighttrain', 'narcissus', 'snowdrop', 'violet', 'daffodil',
     'stormsea', 'waterfall', 'nightmarket', 'whale', 'escalator', 'snowglobe', 'campfire',
-    'merrygoround', 'planewindow', 'balloons', 'volcano', 'coaster', 'tornado', 'bowling')}
+    'merrygoround', 'planewindow', 'balloons', 'volcano', 'coaster', 'tornado', 'bowling', 'countdown')}
 
 if __name__ == '__main__':
     CV.main(PIECES, handle='@ascii.terminal.dreams', check_faces=False)

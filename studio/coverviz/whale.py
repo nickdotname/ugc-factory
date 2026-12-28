@@ -100,7 +100,7 @@ def draw(i):
     light(img, (.12, .42, .46), np.clip(ray - .45, 0, 1) * 2
           * np.exp((Y - SKIN) * 1.7) * (.8 + .3 * S.pulse[i]))
     dim = ease(1 - abs(u - .5) * 2.2)            # it takes the light
-    cx = 1.75 - 3.3 * u
+    cx = 1.3 - 2.85 * u                          # half in already
     cy = -.2 + .1 * np.sin(np.pi * u)
     whale(img, cx, cy, b, t)
     # the air over the water, and the line where they meet

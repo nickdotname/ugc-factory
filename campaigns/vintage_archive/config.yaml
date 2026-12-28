@@ -81,7 +81,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60
@@ -169,7 +169,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {unhear: 1, accel: 1}   # 2026-12-23 new formats live (Dylan: "Yes yes yes").    # 2026-12-18: the page is sonic.dancer (music theory); old film cuts stay in the library unposted
+  style_quota: {spots: 1, places: 1}   # 2026-12-27: the same song from different spots, which is what Dylan wants here; the third slot is shared by crowd, surround and accel (`weekly:`). 2026-12-23 new formats live (Dylan: "Yes yes yes").    # 2026-12-18: the page is sonic.dancer (music theory); old film cuts stay in the library unposted
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

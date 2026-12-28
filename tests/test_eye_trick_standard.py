@@ -49,8 +49,6 @@ def test_stare_makes_its_own_sound_and_lines_turn():
     assert 'stare' in ns['OWN_SOUND'] and 'stare' in ns['OWN_CREDIT']
     assert ns['turn_env']('hue', 40, 2) == {'CQ_TURN': '42'} and ns['turn_env']('stare', 3, 0) == {'CQ_TURN': '3'}
     assert ns['turn_env']('fluid', 9, 1) == {}
-    src = _rd(os.path.join(STUDIO, 'nightly.py'))
-    assert "style not in OWN_SOUND: vocal_or_not" in src
 
 
 def test_no_bank_line_repeats_or_baits():

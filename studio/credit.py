@@ -98,7 +98,7 @@ TAGGED = {'satisfy': dict(size=40, cy=1476), 'oddone': dict(size=34, cy=452, who
           # 2026-12-22: each in the place and the type its own credit already has, only bigger, and naming the band's page
           'illusion': dict(size=38), 'hue': dict(size=34), 'stare': dict(size=36), 'track': dict(size=34), 'duel': dict(size=34), 'tinycode': dict(size=30)}      # the pages with the audience
 HANDLE = '@close__quarters'
-CARDLESS = ('type', 'math', 'race', 'tests8')   # inline credit and a full page of type: no card, no knob
+CARDLESS = ('type', 'math', 'race', 'tests8', 'oddscene', 'playtest')   # inline credit and a full page of type: no card, no knob
 DEFAULT = dict(face='head', line=True, size=30, cy=1470)
 FACES = {'head': ('Montserrat-ExtraBold.ttf', 44, 'Figtree.ttf', 30), 'mono': ('DejaVuSansMono-Bold.ttf', 40, 'DejaVuSansMono-Bold.ttf', 28)}
 _FONTS = {}
@@ -118,8 +118,10 @@ def _font(name, size):
 
 
 def menu(style):
-    """The credit options a style offers, or [] for the text pages."""
-    return [] if style in TEXT_STYLES else list(MODES) + (['tag'] if style in TAGGED else [])
+    """The credit options a style offers, or [] for the text pages. Four of the 20 biggest posts (12-10 to 12-27) never named the
+    band and six did only in the last 2.4 s, past the median watch; `none` was no better watched on any of these pages taken together."""
+    if style in TAGGED: return ['persistent', 'both', 'tag']      # 2026-12-27: named from the first second. `none` and `end` are gone from the pages with the audience
+    return [] if style in TEXT_STYLES else list(MODES)
 
 
 def handle(seed, line):
@@ -155,7 +157,7 @@ class Credit:
             self.mode = 'persistent'; self.active = False; return
         import knobs as K
         r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)      # own dice: the other knobs come out as before
-        self.mode = K.pick('credit', opts, r, weights=[7 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
+        self.mode = K.pick('credit', opts, r, weights=[4 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
         self.active = True
         self.look = {**DEFAULT, **LOOK.get(style, {}), **(look or {})}
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))

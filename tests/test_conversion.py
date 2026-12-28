@@ -39,7 +39,7 @@ def test_text_pages_have_no_credit_knob():
         c = credit.Credit(s, 1, 200, SONG)
         assert not c.active and c.small(0) and not c.card_on(199)
     assert credit.menu('fluid') == ['persistent', 'end', 'both', 'none']
-    assert credit.menu('tinycode') == ['persistent', 'end', 'both', 'none', 'tag']
+    for s in credit.TAGGED: assert credit.menu(s) == ['persistent', 'both', 'tag']      # 2026-12-27: the pages with the audience always name the band, from the first second
 
 
 def test_the_tag_names_the_bands_page_in_about_half_of_a_tagged_style(forced):
@@ -56,25 +56,25 @@ def test_the_tag_names_the_bands_page_in_about_half_of_a_tagged_style(forced):
 
 def test_modes(forced):
     n = 300
-    forced(credit='persistent'); c = credit.Credit('tinycode', 5, n, SONG)
+    forced(credit='persistent'); c = credit.Credit('fluid', 5, n, SONG)
     assert all(c.small(i) for i in range(n)) and not any(c.card_on(i) for i in range(n))
-    forced(credit='end'); c = credit.Credit('tinycode', 5, n, SONG)
+    forced(credit='end'); c = credit.Credit('fluid', 5, n, SONG)
     assert not any(c.small(i) for i in range(n)) and c.card_on(n - 1) and not c.card_on(0)
-    forced(credit='both'); c = credit.Credit('tinycode', 5, n, SONG)
+    forced(credit='both'); c = credit.Credit('fluid', 5, n, SONG)
     assert c.small(0) and not c.small(n - 1) and c.card_on(n - 1)
-    forced(credit='none'); c = credit.Credit('tinycode', 5, n, SONG)
+    forced(credit='none'); c = credit.Credit('fluid', 5, n, SONG)
     assert not any(c.small(i) or c.card_on(i) for i in range(n))
 
 
 def test_card_fades_out_by_the_last_frame_so_a_loop_has_no_seam(forced):
-    forced(credit='end'); c = credit.Credit('illusion', 3, 240, SONG)
+    forced(credit='end'); c = credit.Credit('harmo', 3, 240, SONG)
     assert c.alpha(239) <= 0.1 and c.alpha(c.start) < 0.2 and max(c.alpha(i) for i in range(240)) == 1.0
     assert c.start >= 240 - credit.END_S * credit.FPS - 1
-    short = credit.Credit('illusion', 3, 180, SONG)                   # a 6 s loop: the card is at most 40% of it
+    short = credit.Credit('harmo', 3, 180, SONG)                   # a 6 s loop: the card is at most 40% of it
     assert 180 - short.start <= 0.4 * 180
 
 
-@pytest.mark.parametrize('style', ['tinycode', 'earth', 'physics', 'reveal', 'stopit', 'lowpoly', 'illusion', 'satisfy', 'alife', 'glitch', 'fluid', 'psy', 'nyc', 'ascii', 'retro'])
+@pytest.mark.parametrize('style', ['tinycode', 'earth', 'physics', 'reveal', 'stopit', 'lowpoly', 'harmo', 'satisfy', 'alife', 'glitch', 'fluid', 'psy', 'nyc', 'ascii', 'retro'])
 @pytest.mark.parametrize('slug', ['wont-be-the-same-again', 'evil-close-quarters', 'subway-maintenance', 'epilogue-dismissal'])
 def test_card_sits_inside_instagrams_safe_area(forced, style, slug):
     forced(credit='end'); c = credit.Credit(style, 1, 300, os.path.join(STUDIO, 'songs', slug))

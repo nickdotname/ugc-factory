@@ -165,6 +165,38 @@
     "on",
     "off"
    ]
+  },
+  "afterglow": {
+   "place": [
+    "lagoon",
+    "carousel",
+    "reef",
+    "twin"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2"
+   ],
+   "audio": [
+    "instrumental"
+   ]
+  },
+  "stillswim": {
+   "palette": [
+    "dusk",
+    "lagoon",
+    "reef"
+   ],
+   "shoal": [
+    "chase",
+    "lanes",
+    "meet",
+    "one",
+    "pair",
+    "ring",
+    "ten"
+   ]
   }
  },
  "nightly": [
@@ -4220,6 +4252,478 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s08-s09_stare_649741.mp4",
+   "song": "prologue",
+   "section": "s08-s09",
+   "style": "stare",
+   "seed": 649741,
+   "window": [
+    168.4,
+    209.24
+   ],
+   "plan": {
+    "t0": 168.4,
+    "t1": 228.833,
+    "switch": 51.43,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "tulips",
+    "length": "long",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.67,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_afterglow_489784.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "afterglow",
+   "seed": 489784,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "t0": 188.9669,
+    "land": 10.43,
+    "stare": 10.4,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 22.5,
+    "model": {
+     "at 0 s": {
+      "chroma": 17.7,
+      "right": 0.955,
+      "off": 2.8
+     },
+     "at 1.6 s": {
+      "chroma": 12.1,
+      "right": 0.868,
+      "off": 3.7
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "reef",
+    "line": "0",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s05_hue_678755.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "hue",
+   "seed": 678755,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "ob_yellow",
+    "page": "light",
+    "flip": "true",
+    "stripe": "12",
+    "shape": "sphere",
+    "grid": "two",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_hue_689526.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "hue",
+   "seed": 689526,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "rg_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_measure_166304.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "measure",
+   "seed": 166304,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cafewall",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s01-s02_stare_662661.mp4",
+   "song": "prologue",
+   "section": "s01-s02",
+   "style": "stare",
+   "seed": 662661,
+   "window": [
+    7.52,
+    58.37
+   ],
+   "plan": {
+    "t0": 7.52,
+    "t1": 21.42,
+    "switch": 9.4,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "autumn",
+    "length": "short",
+    "credit": "end",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.08,
+    "drums": 0.05,
+    "bass": 0.28,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07-s09_stare_729102.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07-s09",
+   "style": "stare",
+   "seed": 729102,
+   "window": [
+    105.89,
+    158.56
+   ],
+   "plan": {
+    "t0": 105.89,
+    "t1": 165.657,
+    "switch": 50.77,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "length": "long",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.5,
+    "bass": 0.52,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s06_stillswim_536185.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "stillswim",
+   "seed": 536185,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 108.16,
+    "land": 11.9,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "dusk",
+    "shoal": "one",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_afterglow_859315.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "afterglow",
+   "seed": 859315,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 79.1086,
+    "land": 10.57,
+    "stare": 10.6,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": -0.6,
+    "model": {
+     "at 0 s": {
+      "chroma": 23.3,
+      "right": 0.962,
+      "off": 2.4
+     },
+     "at 1.6 s": {
+      "chroma": 15.2,
+      "right": 0.938,
+      "off": 3.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "carousel",
+    "line": "1",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s02_afterglow_691025.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "afterglow",
+   "seed": 691025,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 29.2784,
+    "land": 10.77,
+    "stare": 10.8,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 9.0,
+    "model": {
+     "at 0 s": {
+      "chroma": 18.9,
+      "right": 0.98,
+      "off": 4.3
+     },
+     "at 1.6 s": {
+      "chroma": 12.5,
+      "right": 0.978,
+      "off": 5.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "twin",
+    "line": "2",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s04_hue_548266.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "hue",
+   "seed": 548266,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "munker",
+    "set": "yb_green",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "14",
+    "shape": "sphere",
+    "grid": "two",
+    "voice": "off",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_37.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_measure_878355.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "measure",
+   "seed": 878355,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ebbinghaus",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -4461,25 +4965,65 @@
     "on",
     "off"
    ]
+  },
+  "afterglow": {
+   "place": [
+    "lagoon",
+    "carousel",
+    "reef",
+    "twin"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2"
+   ],
+   "audio": [
+    "instrumental"
+   ]
+  },
+  "stillswim": {
+   "palette": [
+    "dusk",
+    "lagoon",
+    "reef"
+   ],
+   "shoal": [
+    "chase",
+    "lanes",
+    "meet",
+    "one",
+    "pair",
+    "ring",
+    "ten"
+   ]
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "allowed": {
-   "stare": 10,
-   "hue": 3,
+   "stare": null,
+   "stillswim": null,
+   "afterglow": null,
+   "hue": 2,
    "measure": 7
   },
   "subjects": {
-   "stare": 10,
-   "hue": 3,
+   "stare": null,
+   "stillswim": 7,
+   "afterglow": 4,
+   "hue": 2,
    "measure": 7
   },
   "extra": [
+   "afterglow",
    "hue",
    "measure",
-   "stare"
+   "stare",
+   "stillswim"
   ],
-  "winners": []
+  "winners": [
+   "stare"
+  ]
  }
 }

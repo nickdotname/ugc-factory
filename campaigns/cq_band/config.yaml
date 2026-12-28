@@ -55,7 +55,7 @@ accounts:
   names: [close_quarters_ig]
 
 posting:
-  posts_per_day: 1 # 2026-12-18 Muse audit (Dylan approved): 4-5 a day of near-identical posts competed with each other; one a day, the cutout. 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: + the breakdown (lofi 1, cover_band 1, breakdown 1). 2026-12-08 (Dylan, after the samples): + 1 ASCII cover-art trial reel a day (cover_band). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
+  posts_per_day: 2 # 2026-12-27 (Dylan): + 1 lyric film. 2026-12-18 Muse audit (Dylan approved): 4-5 a day of near-identical posts competed with each other; one a day, the cutout. 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: + the breakdown (lofi 1, cover_band 1, breakdown 1). 2026-12-08 (Dylan, after the samples): + 1 ASCII cover-art trial reel a day (cover_band). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
   cover_at_sec: 0          # the grid cover: frame 0 is a face by design (docs/brain/styles.md, band styles); the auto pick (src/cover.py) is for the niche pages
   start_hour: 12           # 9 until 2026-12-16: the 9 am slot's trials got a median 63 views against 108-117 later (n=11; docs/brain/reviews/2026-12-16-trials.md)
   end_hour: 23
@@ -74,7 +74,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60
@@ -164,7 +164,8 @@ selection:
   # the slot falls to the cursor/cutout/mv stock already made (keep_stock in studio/nightly.yaml); band stays out.
   # Was {lofi: 1, cutout: 1, cursor: 1, mv: 1} from 2026-11-28.
   # 2026-12-22: the one slot goes to the breakdown (Dylan approved the format 12-15 and the takes 12-16); was {cutout: 1}.
-  style_quota: {bandworlds: 1, breakdown: 1}   # 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-23 (Dylan): no lyric videos on this page (gags and rhymes, from 12-22); the breakdown until its next format. cover_band on since 2026-12-08 (trial reels: plan.trial)
+  stand_in: {gags: lyricmat}           # no hand-made lyric film left: the one that stages itself takes the slot
+  style_quota: {gags: 1, breakdown: 1, bandworlds: 1}   # 2026-12-27 (Dylan): the lyric films live here and nowhere else; the other two take turns   # 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-23 (Dylan): no lyric videos on this page (gags and rhymes, from 12-22); the breakdown until its next format. cover_band on since 2026-12-08 (trial reels: plan.trial)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

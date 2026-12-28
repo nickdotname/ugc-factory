@@ -3,8 +3,8 @@ sparks that fall and fade; the snare sets off a smaller crackle. The skyline's w
 shows it all again, broken up by the water."""
 import math
 import numpy as np
-import paint as P
-from paint import E
+import asciipaint as P
+from asciipaint import E
 
 FILE = 'fireworks.py'
 # ----
