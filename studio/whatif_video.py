@@ -33,7 +33,7 @@ def spec(F):
 
 def page(F, name, work):
     sys.path.insert(0, str(KIT)); import anim
-    anim.prepare(SK / 'page.html', spec(F), F['dur'], work, True); [shutil.copy(SK / f, work / f) for f in ('kit.js', 'sets.js')]; shutil.copy(SK / 'films' / f'{name}.js', work / 'film.js')
+    anim.prepare(SK / 'page.html', spec(F), F['dur'], work, True); [shutil.copy(SK / f, work / f) for f in ('kit.js', 'sets.js')]; shutil.copy(SK / 'films' / f'{F.get("js", name)}.js', work / 'film.js')
 
 
 def sound(F, out):

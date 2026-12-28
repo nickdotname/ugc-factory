@@ -17,7 +17,7 @@ def main(name):
             lo = (W[i - 1][2] + W[i][1]) / 2 if i else 0; lo = max(lo, W[i][1] - .10); hi = (W[j][2] + W[j + 1][1]) / 2 if j + 1 < len(W) else len(a) / sr; hi = min(hi, W[j][2] + .30)
             x = a[int(lo * sr):int(hi * sr)].copy(); k = int(.012 * sr); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); p = o[0] if o else 0; x *= 10 ** ((o[1] if len(o) > 1 else 0) / 20); parts += [np.zeros(int(p * sr), 'float32'), x]; at += int(p * sr) / sr; words += [[w, round(at + a0 - lo, 3), round(at + a1 - lo, 3)] for w, a0, a1 in W[i:j + 1]]; at += len(x) / sr
         y = np.concatenate(parts); w = os.path.join(D, s['id'] + '.wav'); sf.write(w, y, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libvorbis', '-q:a', '6', w[:-3] + 'ogg'], check=True); os.remove(w)
-        assert len(words) == len(s['words']), (s['id'], [x[0] for x in words], s['words']); out.append(dict(id=s['id'], dur=round(len(y) / sr, 3), words=words)); room = s['half'] * F['beat'] / 2 - words[-1][2]; print('%-10s %4.1f s of %4.1f, %+.2f after the last word' % (s['id'], len(y) / sr, s['half'] * F['beat'] / 2, room))
+        assert not s['words'] or len(words) == len(s['words']), (s['id'], [x[0] for x in words], s['words']); out.append(dict(id=s['id'], dur=round(len(y) / sr, 3), words=words)); room = s['half'] * F['beat'] / 2 - words[-1][2]; print('%-10s %4.1f s of %4.1f, %+.2f after the last word' % (s['id'], len(y) / sr, s['half'] * F['beat'] / 2, room))
     json.dump(out, open(os.path.join(D, 'words.json'), 'w'))
 
 

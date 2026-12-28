@@ -1,0 +1,230 @@
+{
+"title": "what if",
+"big": "staten island",
+"after": "disappeared",
+"credit": "♪ Talk · @close__quarters",
+"song": "talk",
+"drop": 17.09,
+"drop_shot": "back",
+"beat": 0.98361,
+"song_db": -1.5,
+"voice_db": -13.5,
+"voice_up": 3.5,
+"film": [
+{
+"id": "title",
+"half": 4,
+"clock": "",
+"words": [],
+"cut": [
+[
+"a",
+0,
+4
+]
+]
+},
+{
+"id": "one",
+"half": 5,
+"clock": "day 1",
+"words": [
+"day",
+"one.",
+"nobody",
+"*noticed."
+],
+"break": 2,
+"cut": [
+[
+"a",
+5,
+8
+]
+]
+},
+{
+"id": "captain",
+"half": 6,
+"clock": "day 3",
+"words": [
+"day",
+"three.",
+"the",
+"ferry",
+"captain",
+"said",
+"*\"huh.\""
+],
+"break": 2,
+"cue": {
+"huh": 6
+},
+"cut": [
+[
+"b",
+0,
+6
+]
+]
+},
+{
+"id": "tourists",
+"half": 5,
+"clock": "day 5",
+"words": [
+"tourists",
+"still",
+"ride",
+"it.",
+"it's",
+"*free."
+],
+"break": 4,
+"cue": {
+"free": 5
+},
+"cut": [
+[
+"b",
+7,
+12
+]
+]
+},
+{
+"id": "count",
+"half": 8,
+"clock": "day 9",
+"words": [
+"the",
+"city",
+"counted",
+"the",
+"boroughs.",
+"*four.",
+"sounds",
+"*right."
+],
+"break": 5,
+"cue": {
+"right": 7
+},
+"cut": [
+[
+"c",
+0,
+7
+]
+]
+},
+{
+"id": "wet",
+"half": 6,
+"clock": "day 14",
+"words": [
+"your",
+"coworker",
+"came",
+"in",
+"*wet.",
+"nobody",
+"*asked."
+],
+"break": 5,
+"cue": {
+"wet": 4
+},
+"cut": [
+[
+"c",
+8,
+14
+]
+]
+},
+{
+"id": "back",
+"half": 4,
+"clock": "day 31",
+"words": [
+"day",
+"thirty-one.",
+"it",
+"came",
+"*back."
+],
+"break": 2,
+"cut": [
+[
+"d",
+0,
+4
+]
+]
+},
+{
+"id": "jersey",
+"half": 5,
+"clock": "day 31",
+"words": [
+"it",
+"was",
+"in",
+"*new",
+"*jersey.",
+"the",
+"parking's",
+"*better."
+],
+"break": 5,
+"cue": {
+"parking": 6
+},
+"cut": [
+[
+"d",
+5,
+12
+]
+]
+},
+{
+"id": "either",
+"half": 4,
+"clock": "day 31",
+"words": [
+"nobody",
+"noticed",
+"*that,",
+"either."
+],
+"cut": [
+[
+"e",
+0,
+3
+]
+]
+},
+{
+"id": "end",
+"half": 3,
+"clock": "day 32",
+"words": [
+"so",
+"it",
+"*left."
+],
+"cut": [
+[
+"e",
+4,
+6
+]
+]
+}
+],
+"tell": "staten_island.guy_dry",
+"js": "staten_island"
+}
