@@ -25,13 +25,13 @@ songcard: {live: true, share: 0.3333, campaigns: [petri_dish, pixel_tests, illus
 targets:
   - campaign: retro_arcade     # studio/remade_video.py (2026-12-27, Dylan: "old games in a modern restyling"): an old kind of game that turns real while it is played: `wayin` (blocks behind three walls, one ball) and `moth` (it eats the lamps of a maze, the bats need the dark)
     style: remade
-    paused: true               # until Dylan has seen the sample. Then it takes insides' slot (one film of it a story, nearly all made). No Blender: ~35 minutes on two cores
+    paused: false              # live 2026-12-27: Dylan saw all three samples ("Yea these are good"); it takes insides' slot (one film of it a story, nearly all made). No Blender: ~35 minutes on two cores
     experiment: true
     per_night: 1
     join: 22                   # it takes the 19 s round its song's drop itself
   - campaign: nostalgia        # studio/toys_video.py (2026-12-27, Dylan: "different toys that people remember"): the water ring toy, one ring left; it goes on at the drop
     style: toys
-    paused: true               # until Dylan has seen the sample. Then one of corner's two slots. No Blender at night (its still is in studio/toys/plates): ~20 minutes on two cores
+    paused: true               # Dylan has seen the ring toy and said yes; on once a second toy exists (one toy a day would be the same video again). Then one of corner's two slots. No Blender at night (its still is in studio/toys/plates): ~20 minutes on two cores
     experiment: true
     per_night: 1
     join: 22
@@ -80,7 +80,7 @@ targets:
   - campaign: retro_arcade     # studio/insides_video.py (2026-12-22): why the aliens speed up: a machine that moves one alien per screen, run for real; the march meets the song at 22 left
     style: insides             # live 2026-12-23 (Dylan: yes). Evil Close Quarters only; one film a story of insides_video.STORIES, each made once (nightly.insides_ok).
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27: its slot to remade. Was 1
     join: 22
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
