@@ -592,4 +592,5 @@ Read off about 190 public reels in one evening.
 - A finer last encode of ours changes nothing in the 720p version (SSIM .9700 against .9693). What does: a cleaner drawing.
 - **three.js: average the samples of a pixel AFTER the light is squeezed.** Gary's scene was drawn in half floats with 4 samples and tone mapped in the finish, so
   a lit sample (2 or 3) beside a dark one won the whole pixel and every edge was a staircase. `clay.html` squeezes by `1 + max` in the material and opens it in the finish.
-- **Bumps from `dFdx(height)` come out in 2x2 blocks**: ask the height again one pixel over instead, and leave out noise finer than a pixel.
+- **Bumps from `dFdx(height)` come out in 2x2 blocks** (the pixelated make-up of Gary's day 6): work the slope out with the noise (`n4` in `clay.html`) and leave out
+  noise finer than a pixel. Asking the height three times looks the same but doubled the drawing time (a 19 s part took 31 minutes; the job stops at 60).
