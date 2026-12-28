@@ -418,6 +418,7 @@ def style_menu(rec, style):
     if style == 'held': menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))   # only the films not made yet
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     if style == 'hue': menu = dict(menu, set=[x for v in HUE_SETS.values() for x in v])      # every pair, before its first render
+    if style in FILMS: menu = dict(menu, **{SUBJECT[style]: list(FILMS[style])})      # every film of it, before its first render
     if style in CLEAN:                                             # every room of studio/cleanrooms.py, before the renderer has recorded its new menu
         import cleanrooms as _cl
         menu = _cl.menu_of(style, menu)
@@ -429,7 +430,23 @@ def style_menu(rec, style):
 ONCE = {'insides', 'held', 'league'}      # made for one song, once a story: never asked for an extra one
 
 
-def tonight_counts(targets, rec, history, posts, learned, today):
+MAKE_AHEAD = 3            # nights before a target's `posts_from:` day that its videos are first made (nothing of it is booked before that day: src/cli.py _match_slots)
+
+
+def resting(targets, rec, shared, today):
+    """The styles that make nothing tonight: one that does not post for more than MAKE_AHEAD days yet, and of the styles that share a
+    slot (`shared`: the campaign's style_quota keys that name several, "boarding|socks|crossing") all but those whose turn it is, the
+    ones made longest ago. A style whose video failed last night is still the one made longest ago, so it is asked again."""
+    day = datetime.date.fromisoformat(today); live = [t['style'] for t in targets if not t.get('paused') and int(t.get('per_night') or 0) > 0]
+    off = {t['style'] for t in targets if t.get('posts_from') and day < datetime.date.fromisoformat(str(t['posts_from'])) - datetime.timedelta(days=MAKE_AHEAD)}
+    last = {}
+    for e in rec.get('nightly', []):
+        if e.get('style'): last[e['style']] = max(last.get(e['style'], ''), str(e.get('date') or ''))
+    for key, n in shared.items(): off |= set(_variety.turns([s for s in _variety.shared_slot(key) if s in live and s not in off], last)[int(n):])
+    return off
+
+
+def tonight_counts(targets, rec, history, posts, learned, today, shared=None):
     """How many videos each style of one page (its nightly.yaml `targets`) makes tonight (`counts`), with what booking needs to do
     the same (`allowed`, `subjects`, `extra`, `winners`: src/cli.py _varied_quota). per_night, less what is over a style's weekly
     allowance, the freed slots given to the page's other styles, never fewer in all (src/variety.py spread). `history`: the
@@ -446,10 +463,10 @@ def tonight_counts(targets, rec, history, posts, learned, today):
         if SUBJECT.get(t['style']) and t['style'] not in BANKED: live[t['style']] = (SUBJECT[t['style']], live_subjects(t['style'], style_menu(rec, t['style'])[0], learned, t.get('retire')))
     views = _variety.latest_views(posts, rec.get('nightly', []), live, day)
     wins = {st for st in names if _variety.winner(views.get(st, []), [v for s2, vs in views.items() if s2 != st for v in vs])}
-    rows = {}
+    rows = {}; shared = {k: n for k, n in (shared or {}).items() if '|' in k}; off = resting(targets, rec, shared, today); one = {s for k in shared for s in _variety.shared_slot(k)}
     for t in act:
         st = t['style']
-        if names.count(st) > 1: continue
+        if names.count(st) > 1 or st in off: continue
         ready = None                                         # how many it can still make: a film made once, or subjects kept off the page for weeks (REPEAT_DAYS)
         if st in REPEAT_DAYS: ready = len(set(live.get(st, ('', ()))[1]) - set(shown_within(rec.get('nightly', []), st, SUBJECT[st], today, REPEAT_DAYS[st]))) if live.get(st, ('', ()))[1] else None
         if st == 'insides': ready = int(insides_ok('evil-close-quarters', rec.get('nightly', [])))
@@ -457,8 +474,8 @@ def tonight_counts(targets, rec, history, posts, learned, today):
         free = st in wins or len(views.get(st, [])) < _variety.COUNTED
         rows[st] = _variety.Style(base=int(t.get('per_night') or 0), seen=seen.get(st, 0), allowed=_variety.allowance(len(live.get(st, ('', ()))[1]), t.get('weekly'), free),
                                   subjects=None if st in wins else len(live.get(st, ('', ()))[1]),      # a new format keeps its slots, but takes others' only as far as it has something new to show
-                                  hard=t.get('weekly') is not None, extra=st not in NO_REFILL and st not in ONCE and st not in REPEAT_DAYS, stock=ready)
-    return dict(counts=_variety.spread(rows), allowed={k: v.allowed for k, v in rows.items()}, subjects={k: v.subjects for k, v in rows.items()}, extra=sorted(k for k, v in rows.items() if v.extra and v.base), winners=sorted(wins))
+                                  hard=t.get('weekly') is not None, extra=st not in NO_REFILL and st not in ONCE and st not in REPEAT_DAYS and st not in one and not t.get('posts_from'), stock=ready)
+    return dict(counts=dict(_variety.spread(rows), **{s: 0 for s in off}), allowed={k: v.allowed for k, v in rows.items()}, subjects={k: v.subjects for k, v in rows.items()}, extra=sorted(k for k, v in rows.items() if v.extra and v.base), winners=sorted(wins))
 
 
 def rotate(style, menu, kn, entries, learned, r):
@@ -1007,7 +1024,7 @@ WHOLE |= {'accel', 'unhear'}; OWN_CREDIT |= {'accel', 'unhear'}; OWN_SOUND |= {'
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
-REAL = ('phonebook', 'boarding', 'crossing', 'checkout', 'socks'); WHOLE |= {*REAL}; OWN_CREDIT |= {*REAL}; SUBJECT.update({k: 'winner' for k in REAL})      # 2026-12-27, algorithm.races
+REAL = ('phonebook', 'boarding', 'crossing', 'checkout', 'socks'); FILMS = {'phonebook': ('half', 'guess'), 'boarding': ('any', 'window'), 'crossing': ('ring', 'none'), 'checkout': ('one', 'short', 'items'), 'socks': ('colour', 'table'), 'toys': ('water', 'bands', 'marble')}; WHOLE |= {*REAL}; OWN_CREDIT |= {*REAL}; SUBJECT.update(phonebook='winner', boarding='winner', crossing='winner', checkout='winner', socks='winner')      # 2026-12-27, algorithm.races
 CLEAN = ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest'); WHOLE |= {*CLEAN, 'league'}; OWN_CREDIT |= {*CLEAN, 'league'}; SUBJECT.update(mower='room', plow='room', poolbot='room', sweeper='room', windows='room', harvest='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 WHOLE |= {'stunt'}; OWN_CREDIT |= {'stunt'}; SUBJECT.update(stunt='stunt')      # 2026-12-24, ascii.cinema.tty (studio/stunt_video.py): planned in whole bars to the song's drop
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
@@ -1273,7 +1290,8 @@ def page_plan(camp):
         p = os.path.join(REPO, folder, name)
         if not os.path.exists(p): return empty
         with open(p, encoding='utf-8') as fh: return json.load(fh)
-    return tonight_counts([t for t in cfg['targets'] if t['campaign'] == camp], read('recipes.json', {}), read('history.json', {}).get('entries') or [], [p for p in read('data.json', {}, 'cqdash').get('posts') or [] if p.get('campaign') == camp], LEARNED.get(camp) or {}, today)
+    with open(os.path.join(REPO, 'campaigns', camp, 'config.yaml'), encoding='utf-8') as fh: quota = ((yaml.safe_load(fh) or {}).get('selection') or {}).get('style_quota') or {}
+    return tonight_counts([t for t in cfg['targets'] if t['campaign'] == camp], read('recipes.json', {}), read('history.json', {}).get('entries') or [], [p for p in read('data.json', {}, 'cqdash').get('posts') or [] if p.get('campaign') == camp], LEARNED.get(camp) or {}, today, quota)
 
 
 def run_target(t):
@@ -1414,7 +1432,7 @@ def run_target(t):
         if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
         sub = SUBJECT.get(style)
-        past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
+        past = [str(o) for o in t.get('shown') or ()] + [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]      # `shown:` in nightly.yaml: what was booked by hand before the nightly made any, oldest first
         window = window_of(t, menu, L, sub, rest)                      # never so wide that nothing is left fresh for a whole night
         recent = (past[-window:] if window else []) + tonight + sib_scenes
         if style == 'vacuum': recent = recent + shown_within(rec.get('nightly', []), 'league', 'room', today, 2)      # not the league's room of the day

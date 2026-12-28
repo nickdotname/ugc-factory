@@ -33,7 +33,7 @@ class Video(Base):
         self.SECS = (1, self.drop - t0 + self.AFTER + .5); super().__init__(song_dir, seed, t0, self.drop + self.AFTER + 5)
 
     def plan(self, r):
-        K.pick('toy', ['marble'], r); self.line = K.pick('line', sorted(LINES), r); self.land = self.hit; self.n = min(self.a['n'], self.hit + int(self.AFTER * FPS), len(self.o) - 2); g = np.random.default_rng(self.seed); m = self.o.shape[1]; k = g.integers(0, len(GLASS), m); self.look = np.array([np.concatenate([lin(c) for c in (LAST if i == m - 1 else GLASS[k[i]])] + [[1.0 if i == m - 1 else g.choice([0, .8, 1, 1])]]) for i in range(m)], np.float32)
+        K.pick('toy', ['water', 'bands', 'marble'], r); self.line = K.pick('line', sorted(LINES), r); self.land = self.hit; self.n = min(self.a['n'], self.hit + int(self.AFTER * FPS), len(self.o) - 2); g = np.random.default_rng(self.seed); m = self.o.shape[1]; k = g.integers(0, len(GLASS), m); self.look = np.array([np.concatenate([lin(c) for c in (LAST if i == m - 1 else GLASS[k[i]])] + [[1.0 if i == m - 1 else g.choice([0, .8, 1, 1])]]) for i in range(m)], np.float32)
         # how each has turned: rolling along the wood under it, and spinning against the wall beside it
         q = np.linalg.qr(g.normal(size=(m, 3, 3)))[0]; self.turn = np.empty((self.n, m, 9), np.float32)
         for f in range(self.n):

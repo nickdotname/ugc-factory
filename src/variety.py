@@ -112,6 +112,21 @@ def allowance(subjects: int, weekly: Any = None, free: bool = False) -> int | No
     return None if free or subjects <= 0 else subjects
 
 
+def shared_slot(key: str) -> tuple[str, ...]:
+    """The styles a ``style_quota`` key names: one, or several that share its slots and take turns ("boarding|socks|crossing")."""
+    return tuple(s.strip() for s in key.split("|"))
+
+
+#: Days between two posts of one style that shares a slot, however few of its partners have a video ready.
+TURN_DAYS = 4
+
+
+def turns(styles: Sequence[str], last: Mapping[str, str]) -> list[str]:
+    """Styles that share a slot, whose turn it is first: never shown, then shown longest ago (``last``: style -> ISO day);
+    level, in the order they are written."""
+    return sorted(styles, key=lambda s: last.get(s, ""))
+
+
 @dataclass(frozen=True)
 class Style:
     """One style of a page, for `spread`."""

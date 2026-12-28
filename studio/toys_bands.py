@@ -49,7 +49,7 @@ class Video(Base):
         self.SECS = (1, self.drop - t0 + self.AFTER + .5); super().__init__(song_dir, seed, t0, self.drop + self.AFTER + 5)
 
     def plan(self, r):
-        K.pick('toy', ['bands'], r); self.set = K.pick('set', sorted(SETS), r); self.line = K.pick('line', sorted(LINES), r); D = self.land = int(round((self.drop - self.t0) * FPS)); self.n = min(self.a['n'], D + int(self.AFTER * FPS)); B = lambda k: max(0.0, D / FPS - k * self.step)
+        K.pick('toy', ['water', 'bands', 'marble'], r); self.set = K.pick('set', sorted(SETS), r); self.line = K.pick('line', sorted(LINES), r); D = self.land = int(round((self.drop - self.t0) * FPS)); self.n = min(self.a['n'], D + int(self.AFTER * FPS)); B = lambda k: max(0.0, D / FPS - k * self.step)
         S = SETS[self.set]; cols = COL[1:]; r.shuffle(cols); self.bands = [Band(*S[0], COL[0], r)] + [Band(*s, c, r) for s, c in zip(S[1:], cols)]; order = list(range(1, len(S))); r.shuffle(order); self.order = order                 # the top of the cup first
         self.off = {i: B(k) for i, k in zip(order, (23, 21, 19, 17, 15, 13, 12, 11))}; self.off[0] = B(0); self.tries = [B(k) for k in (9, 6, 3)]; self.home = {i: 1.35 + .27 * j for j, i in enumerate(order[::-1])}; self.home[0] = .62; self.home[order[0]] = CUP[3] - .22; T = self.n / FPS
         self.back = {i: T - .86 - .06 * j for j, i in enumerate([*order, 0])}; self.back = {i: v for i, v in self.back.items()}; self.tilt = {i: (r.uniform(-.05, .05), r.uniform(-.04, .04)) for i in range(len(S))}; self.facts = dict(bands=len(S), last=S[0][0], lets=[round(self.off[i], 2) for i in order])
