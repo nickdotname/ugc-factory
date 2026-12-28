@@ -96,10 +96,10 @@ def nolegs(h):
     P, L, arg, F, _w = _arrays(h); b = PB.BONES; leg = np.isin(arg, [b.index(x) for x in b if x.startswith(('thigh', 'shin', 'foot'))]) | (P[:, 2] < L['waist'] - .2); HR.hide_body(h, {tuple(vs) for vs, _t, g in F if g == 'body' and any(leg[v] and abs(P[v][0]) < .3 and P[v][2] < L['waist'] for v in vs)})
 
 
-def man(shirt=(116, 166, 224), name='him', full=True, sub=1, tie=False):
-    c = dict(SK['row']); c['name'] = name; h = MO.extra(c, name, (0, 0, 0), top=None, sub=sub); n0 = set(bpy.data.objects); HR.garment(h, 'shirt', shirt, sleeve='long', tuck=True)
+def man(shirt=(116, 166, 224), name='him', full=True, sub=1, tuck=True):
+    c = dict(SK['row']); c['name'] = name; h = MO.extra(c, name, (0, 0, 0), top=None, sub=sub); n0 = set(bpy.data.objects); HR.garment(h, 'shirt', shirt, sleeve='long', tuck=tuck)
     for o in set(bpy.data.objects) - n0:                                                                                  # a tucked shirt has no ribbed hem
-        if o.name.startswith(name + '_detail'):
+        if tuck and o.name.startswith(name + '_detail'):
             import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < h.L['waist'] + .045 and abs(v.co.x) < .23 and not abs(v.co.x) < .0155], context='VERTS'); b.to_mesh(o.data); b.free()
     collar(h, shirt)
     if full: trousers(h, (44, 48, 66)); shoes(h)

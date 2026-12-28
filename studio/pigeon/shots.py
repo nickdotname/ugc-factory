@@ -112,9 +112,9 @@ def shot2():
     s = Shot(); street(trees=((9.75, 12, 1.0), (9.75, 82, 1.1), (-10, 30, 1.2), (-10, 48, 1.0), (-10, 84, 1.2))); h = F.man(); F.lanyard(h); F.tote(h); Y0, V = 21.0, 4.7; X = lambda u: 10.7 + .35 * math.sin(u * 1.7 + .4) + .5 * ease(1.1, 1.7, u) - .7 * ease(2.3, 2.9, u)
     w = walkers([(0, 'walk_b', (11.9, 48, .15), (11.9, 30, .15), 1.3), (1, 'walk_c', (10.25, 47, .15), (10.25, 25, .15), 1.2), (2, 'walk_f', (12.3, 20, .15), (12.3, 60, .15), 1.5), (3, 'walk_a', (12.2, 66, .15), (12.2, 30, .15), 1.4)])
     def act(u): F.run(h, u, (X(u), Y0 + V * u, .15), look=-24 * ease(1.9, 2.3, u) + 24 * ease(2.8, 3.2, u)); w(u)
-    P = path([(0, 4.4, 5, 8.8), (1.4, 6.4, 18.6, 6.0), (2.9, 8.6, 30.2, 3.9), (4.5, 9.55, 39.6, 2.85)])
+    P = path([(0, 4.4, 5, 8.8), (1.4, 6.6, 17.6, 6.2), (2.9, 8.7, 26.6, 4.3), (4.5, 9.7, 35.6, 3.2)])
     def look(u):
-        p = Vector(P(u)) + Vector((0, 0, .10 * math.sin(u * 13) + .1 * nz(u, 1))); t = Vector((X(u), Y0 + V * u, 1.15)); far = Vector((5.2, p.y + 40, 1.0)); k = .25 + .60 * ease(.3, 2.4, u); return p, toward(p, far.lerp(t + Vector((0, 4.5 * (1 - ease(2, 4, u)), 0)), k), 13 * math.sin(u * 1.5 + .3) * (1 - .5 * u / 4.5))
+        p = Vector(P(u)) + Vector((0, 0, .10 * math.sin(u * 13) + .1 * nz(u, 1))); t = Vector((X(u), Y0 + V * u, 1.15)); far = Vector((5.2, p.y + 40, 1.0)); k = .35 + .52 * ease(.2, 1.5, u); return p, toward(p, far.lerp(t + Vector((0, 4.5 * (1 - ease(2, 4, u)), 0)), k), 13 * math.sin(u * 1.5 + .3) * (1 - .5 * u / 4.5))
     s.act = act; s.look = look; s.flap = lambda u: math.sin(u * 13) * .8 * (1 - ease(2.7, 3.2, u)) + ease(2.7, 3.2, u) * (.25 + .2 * nz(u, 4, 2)); s.beak = lambda u: (.012 * nz(u, 2), .010 * math.sin(u * 13 + 1), .02 * nz(u, 3)); s.sun = (3.0, (1.0, .74, .46)); return s
 
 
@@ -167,7 +167,7 @@ def shot4():
         f = max(0, u - V) / (DUR[3] - V); p0 = Vector((9.98, 122.0, 4.75)); e = HIT + Vector((-.12, -.02, 1.52)); b.location = p0.lerp(e, min(1.05, f)); b.location.z = lerp(p0.z, e.z, f ** 1.7); b.hide_render = f <= 0; w(u)
     def look(u):
         p = Vector(Pc(u)); st = ease(2.2, 2.3, u) * (1 - ease(2.7, 2.8, u)); p.z += .035 * abs(math.sin(u * 14)) * st + .003 * nz(u, 2) - .03 * ease(3.1, 3.3, u) + .04 * ease(3.36, 3.5, u); t = Vector((12.1, HIT.y - .3, 1.3)).lerp(Vector((11.35, HIT.y - .1, 1.2)), ease(.7, .85, u)).lerp(HIT + Vector((.25, .15, 1.30)), ease(1.45, 1.6, u)).lerp(HIT + Vector((.32, .10, 1.2)), ease(2.75, 2.95, u)); return p, toward(p, t, jerks(u, [(0, 0, 0, 0), (.75, 0, 0, 8), (1.45, 0, 0, -7), (2.05, 0, 0, 5), (2.95, 0, 0, 0)])[2])
-    s.act = act; s.look = look; s.beak = lambda u: (0, .0, .02 * nz(u, 3)); s.focus = lambda u: HIT + Vector((0, 0, 1.5)); s.fstop = .020; s.sun = (3.6, (1.0, .92, .80)); return s
+    s.act = act; s.look = look; s.beak = lambda u: (0, .0, .02 * nz(u, 3)); s.focus = lambda u: HIT + Vector((0, 0, 1.5)); s.fstop = .020; s.fov = 50.0; s.sun = (3.6, (1.0, .92, .80)); return s
 
 
 def shot5():
@@ -185,7 +185,7 @@ def shot5():
 
 
 # ---------------------------------------------------------------------------------------------------------------- 6
-SIT = {**F.STAND, 'thigh.L': (-.14, 1, -.04), 'thigh.R': (.14, 1, -.04), 'shin.L': (-.02, .10, -1), 'shin.R': (.02, .06, -1), 'upperarm.L': (-.22, .22, -1), 'forearm.L': (.16, .92, -.42), 'hand.L': (.2, 1, -.35), 'upperarm.R': (.22, .22, -1), 'forearm.R': (-.16, .92, -.42), 'hand.R': (-.2, 1, -.35)}; HOLD = {'upperarm.R': (.35, .25, .9), 'forearm.R': (-.1, .2, 1), 'hand.R': (-.1, .1, 1)}
+SIT = {**F.STAND, 'thigh.L': (-.14, 1, -.04), 'thigh.R': (.14, 1, -.04), 'shin.L': (-.02, .10, -1), 'shin.R': (.02, .06, -1), 'upperarm.L': (-.22, .22, -1), 'forearm.L': (.16, .92, -.62), 'hand.L': (.12, 1, -.30), 'upperarm.R': (.22, .22, -1), 'forearm.R': (-.16, .92, -.62), 'hand.R': (-.12, 1, -.30)}; HOLD = {'upperarm.R': (.35, .25, .9), 'forearm.R': (-.1, .2, 1), 'hand.R': (-.1, .1, 1)}
 def shot6():
     C.reset(sun=(0, 0, 1), dens=0, night=True); s = Shot(); w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.02, .022, .025, 1); bpy.context.scene.world = w
     n = C.N('floor'); p = n.new('NewGeometry').outputs['Position']; v = n.new('TexVoronoi', None, Vector=p, Scale=95.0); r = n.new('SeparateColor', None, Color=v.outputs[1]); base = n.mix(n.math('GREATER_THAN', r.outputs[0], .80), (.050, .052, .056), (.30, .29, .27)); base = n.mix(n.math('GREATER_THAN', r.outputs[1], .93), base, (.40, .16, .10)); sm = n.noise(p, 1.6, 6, .65); base = n.mix(1.0, base, n.ramp(sm, (.35, .72), (.65, 1.1)), 'MULTIPLY'); C._M['cfloor'] = n.done(n.bsdf(base, n.ramp(sm, (.3, .22), (.7, .5)), spec=.45))
@@ -207,14 +207,14 @@ def shot6():
         P = lambda a, z, r=.017: (r * math.cos(a), y + r * math.sin(a), z)
         for i in range(12): a, c = 2 * math.pi * i / 12, 2 * math.pi * (i + 1) / 12; q.add([[P(a, 0), P(c, 0), P(c, H), P(a, H)]], None, **ST)
     q.box((-3.6, -6, -.03), (X0 - .14, 9, .0), 'walk'); q.box((-1.75, -6, 0), (-1.46, 9, .004), 'plain:0.7', (.62, .44, .05)); q.box((-3.75, -6, 0), (-3.7, 9, 3.2), 'stone', (.60, .58, .52)); q.box((-3.69, -6, 1.5), (-3.68, 9, 1.75), 'plain:0.4', (.10, .24, .20)); q.box((-3.6, -6, 3.0), (-1.6, 9, 3.05), 'plain', (.3, .3, .3)); q.make('train')
-    PC.area((-2.6, 2, 2.95), (-2.6, 2, 0), 60, (1.0, .86, .62), .4, size_y=9); PC.area((0, 2, H - .06), (0, 2, 0), 55, (1.0, .96, .88), .9, size_y=11); leaf = []
+    PC.area((-2.6, 2, 2.95), (-2.6, 2, 0), 60, (1.0, .86, .62), .4, size_y=9); PC.area((0, 2, H - .06), (0, 2, 0), 55, (1.0, .96, .88), .9, size_y=11); PC.area((-.2, 3.3, .12), (X1 - .3, 3.7, 1.15), 9, (1.0, .94, .86), 1.0); leaf = []
     for sx in (-1, 1):
         d = C.Q(); y0 = DY[0] if sx < 0 else (DY[0] + DY[1]) / 2; y1 = y0 + .7; x0, x1 = X0 - .075, X0 - .035; m = dict(m='plain:0.35:0.6', c=(.58, .59, .60)); d.box((x0, y0, .015), (x1, y1, .95), **m); d.box((x0, y0, 1.72), (x1, y1, 1.98), **m); d.box((x0, y0, .95), (x1, y0 + .13, 1.72), **m); d.box((x0, y1 - .13, .95), (x1, y1, 1.72), **m); d.box((x0 + .015, y0 + .13, .95), (x1 - .015, y1 - .13, 1.72), 'glass', (0, 0, .1)); e = y1 if sx < 0 else y0; d.box((x0, e - .012, .015), (x1, e + .012, 1.98), 'plain:0.9', (.02, .02, .02)); leaf.append((d.make('leaf'), sx))
     h = F.man(shirt=(238, 238, 234)); F.splat(h, STAIN(h), .15, 3, .17); others = []; SH = [((190, 186, 178), 'sneaker'), ((30, 26, 24), 'leather'), ((150, 40, 34), 'sneaker'), ((40, 44, 60), 'sneaker'), ((90, 54, 28), 'leather'), ((205, 200, 192), 'sneaker')]
     for i, (w_, at, hd, d_, si) in enumerate(((4, (.62, 1.80, 0), 100, HOLD, 0), (1, (-.42, 3.25, 0), 200, HOLD, 0), (2, (X1 - .30, 4.35, 0), 90, SIT, 1), (0, (X0 + .30, 3.75, 0), -90, SIT, 1), (3, (.35, 5.9, 0), 160, HOLD, 0), (5, (-.6, -.6, 0), 20, HOLD, 0))): others.append((stranger(i, w_, 1 if i < 3 else 0, SH[i]), at, hd, d_, si))
     lift = lambda hh: .46 + .085 - hh.rig.data.bones['upperleg01.L'].head_local.z; ME = (X1 - .28, 3.52, 0)
     def act(u):
-        k = ease(2.75, 3.2, u); bl = max(0, 1 - abs(u - 3.75) / .12); sw = .6 * nz(u, 4) * ease(2.6, 3.0, u); F.pose(h, SIT, hips=(-6, 0, 0), spine=(4, 0, 0), chest=(8, sw, 0), neck=(14, 0, 14 * k), head=(17, 0, 22 * k), at=ME, heading=90, lift=lift(h), press=.8, hands=.4, blinkL=min(1, .34 + bl), blinkR=min(1, .34 + bl), eyes=(12 * k, -10 * k))
+        k = ease(2.75, 3.2, u); bl = max(0, 1 - abs(u - 3.75) / .12); sw = .6 * nz(u, 4) * ease(2.6, 3.0, u); F.pose(h, SIT, hips=(-6, 0, 0), spine=(4, 0, 0), chest=(6, sw, 0), neck=(9, 0, 14 * k), head=(15, 0, 22 * k), at=ME, heading=90, lift=lift(h), press=.8, hands=.8, blinkL=min(1, .34 + bl), blinkR=min(1, .34 + bl), eyes=(12 * k, -10 * k))
         for i, (hh, at, hd, d_, si) in enumerate(others): F.pose(hh, d_, at=at, heading=hd, lift=lift(hh) if si else 0, chest=(6 * si, sw * (1 + i * .3), 0), neck=(16, 0, 0), head=(14, 0, 0), hands=(.5, 1.0))
     for f in range(-1, int(DUR[5] * FPS) + 2):
         u = f / FPS
@@ -236,12 +236,12 @@ def bedroom(h):
     L.make('lamp'); lights = [(PC.point((lx + .02, ly - .02, Z + 1.16), 26, (1.0, .58, .27), .08).data, 26), (PC.point((lx + .12, ly - .1, Z + .78), 9, (1.0, .58, .27), .08).data, 9), (PC.area((x1 - .5, 1.6, Z + 2.5), (x0 + .6, 1.0, Z + .9), 22, (1.0, .70, .44), .9).data, 22)]; PC.area((X + 1.2, .4, 64.2), (x0 + .7, 1, Z + .8), 7, (.45, .58, 1.0), 1.2); em = [x for x in C._M['emit:2.2'].node_tree.nodes if x.type == 'EMISSION' and abs(x.inputs[1].default_value - 2.2) < .01][0]
     p = bpy.data.objects.new('pillow', _pillow((.24, .40, .10), 3)); bpy.context.scene.collection.objects.link(p); p.location = (x0 + .30, .95, Z + .72); p.rotation_euler = (0, math.radians(58), 0); r = np.random.default_rng(8)
     # the duvet up to his chest: a sheet of points laid over the shape of a body
-    nx, ny = 150, 110; GX, GY = np.meshgrid(np.linspace(x0 + .86, x0 + 2.52, nx), np.linspace(.22, 1.68, ny)); no = sum(a * cv2.resize(r.normal(0, 1, (c, c)).astype(np.float32), (nx, ny), interpolation=cv2.INTER_CUBIC) for c, a in ((5, .02), (11, .012), (24, .005))); d = (GX - x0 - .86) / 1.66; body = .17 * np.exp(-((GY - .95) / .25) ** 2) * (1 - .55 * d) + .07 * np.exp(-((GY - .86) / .10) ** 2 - ((d - .45) / .16) ** 2); edge = np.minimum(GY - .22, 1.68 - GY); ZZ = Z + .53 + body + no + .05 * np.exp(-(d / .05) ** 2) - .30 * np.clip(1 - edge / .09, 0, 1) ** 2; i = np.arange(nx * ny).reshape(ny, nx); Fq = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], 2).reshape(-1, 4)
+    nx, ny = 150, 110; GX, GY = np.meshgrid(np.linspace(x0 + .84, x0 + 2.52, nx), np.linspace(.22, 1.68, ny)); no = sum(a * cv2.resize(r.normal(0, 1, (c, c)).astype(np.float32), (nx, ny), interpolation=cv2.INTER_CUBIC) for c, a in ((5, .02), (11, .012), (24, .005))); d = (GX - x0 - .86) / 1.66; body = (.17 + .03 * np.exp(-(d / .10) ** 2)) * np.exp(-((GY - .95) / .25) ** 2) * (1 - .55 * d) + .07 * np.exp(-((GY - .86) / .10) ** 2 - ((d - .45) / .16) ** 2); edge = np.minimum(GY - .22, 1.68 - GY); ZZ = Z + .53 + body + no + .05 * np.exp(-(d / .05) ** 2) - .30 * np.clip(1 - edge / .09, 0, 1) ** 2; i = np.arange(nx * ny).reshape(ny, nx); Fq = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], 2).reshape(-1, 4)
     n = C.N('duvet'); u = n.new('TexCoord').outputs['Object']; m = n.done(n.bsdf(n.mix(n.math('GREATER_THAN', n.math('FRACT', n.math('MULTIPLY', n.new('SeparateXYZ', None, Vector=u).outputs[1], 7.0)), .86), (.17, .23, .33), (.62, .61, .57)), .9, n.bump(n.noise(u, 9, 5), .02), spec=.15), haze=False); me = bpy.data.meshes.new('duvet'); me.from_pydata(np.stack([GX, GY, ZZ], 2).reshape(-1, 3).tolist(), [], Fq.tolist()); me.materials.append(m); me.polygons.foreach_set('use_smooth', np.ones(len(Fq), bool)); o = bpy.data.objects.new('duvet', me); bpy.context.scene.collection.objects.link(o)
-    g = F.man(shirt=(238, 238, 234), name='hung', full=False, sub=0); F.splat(g, STAIN(g), .15, 3, .17, name='splat2'); D = {'upperarm.L': (-.38, .02, -1), 'forearm.L': (-.05, .03, -1), 'hand.L': (0, 0, -1), 'upperarm.R': (.38, .02, -1), 'forearm.R': (.05, .03, -1), 'hand.R': (0, 0, -1)}; HX, HY, HZ = x0 + .16, 1.50, Z + .50; F.pose(g, D, at=(HX, HY, HZ), heading=-90)
+    g = F.man(shirt=(238, 238, 234), name='hung', full=False, sub=0); F.splat(g, STAIN(g), .15, 3, .17, name='splat2'); D = {'upperarm.L': (-.38, .02, -1), 'forearm.L': (-.05, .03, -1), 'hand.L': (0, 0, -1), 'upperarm.R': (.38, .02, -1), 'forearm.R': (.05, .03, -1), 'hand.R': (0, 0, -1)}; HX, HY, HZ = x0 + .16, 1.46, Z + .32; F.pose(g, D, at=(HX, HY, HZ), heading=-90)
     for x in list(g.rig.children):
-        if not x.name.startswith(('hung_shirt', 'hung_detail', 'splat2')): bpy.data.objects.remove(x)
-    q = C.Q(); zk = HZ + g.L['neckbase']; q.box((HX - .006, HY - .006, zk - .02), (HX + .006, HY + .006, zk + .12), 'plain:0.3:0.9', (.6, .6, .6)); q.make('hook')
+        if not x.name.startswith(('hung_shirt', 'hung_detail', 'splat2', 'stand', 'leaf')): bpy.data.objects.remove(x)
+    q = C.Q(); zk = HZ + g.L['neckbase']; q.box((HX - .003, HY - .003, zk - .02), (HX + .003, HY + .003, zk + .09), 'plain:0.3:0.9', (.6, .6, .6)); q.make('hook')
     n = C.N('pane'); mx = n.new('MixShader', None, Fac=.016); n.t.links.new(n.new('BsdfTransparent', None, Color=(.93, .95, .95)).outputs[0], mx.inputs[1]); n.t.links.new(n.new('BsdfGlossy', None, Color=(1, 1, 1), Roughness=.02).outputs[0], mx.inputs[2]); C._M['pane'] = n.done(mx.outputs[0], haze=False); q = C.Q(); a, b = WY; lo, hi = WZ; q.add([[(X - .135, a, lo), (X - .135, b, lo), (X - .135, b, hi), (X - .135, a, hi)]], None, 'pane'); q.make('pane')
     def lamp(k):
         for l, e in lights: l.energy = e * k
@@ -275,9 +275,9 @@ def shot7():
 
 
 def shot8():
-    s = Shot(); feet = heights(True); h = F.man(shirt=(128, 132, 140), full=False); F.nolegs(h); at0 = bedroom(h); E = Vector((-12.42, .58, 62.225)); stand(feet, (-12.43, .60, 62.0), -70); off = 3.72
+    s = Shot(); feet = heights(True); h = F.man(shirt=(128, 132, 140), full=False, tuck=False); F.nolegs(h); at0 = bedroom(h); E = Vector((-12.42, .58, 62.225)); stand(feet, (-12.43, .60, 62.0), -70); off = 3.72
     def act(u): bl = max(0, 1 - abs(u - 1.75) / .10); at0[2](1.0 if u < off else .0); inbed(h, at0[:2], u, -22 * (1 - ease(1.05, 1.5, u)) - 2, min(1, .28 + .3 * (1 - ease(1.0, 1.4, u)) + bl + .1 * ease(2.5, 2.8, u)), ease(3.1, 3.6, u) * (1 - ease(3.85, 4.4, u)))
-    tap = lambda u: sum(math.sin(math.pi * min(1, max(0, (u - a) / .17))) for a in (2.10, 2.42)); K = [(0, 22, -5, -3), (.42, -77, -3, 0, .19), (1.30, -77, -4, 8), (1.9, -77, -4, 0), (2.95, -77, -4, -11)]
+    tap = lambda u: sum(math.sin(math.pi * min(1, max(0, (u - a) / .17))) for a in (2.10, 2.42)); K = [(0, 22, -5, -3), (.42, -77, -1.5, 0, .19), (1.30, -77, -2, 8), (1.9, -77, -2, 0), (2.95, -77, -2, -11)]
     def look(u): y, p, r = jerks(u, K); f = Vector((math.sin(math.radians(y)), math.cos(math.radians(y)), 0)); return E + Vector((.003 * nz(u, 1), .003 * nz(u, 2), .003 * nz(u, 3))) + f * (.36 * ease(.52, .86, u) + .085 * tap(u)), aim(y, p, r)
     s.act = act; s.look = look; s.fov = 58.0; s.focus = lambda u: Vector((at0[0] + .5, .95, 62.2)) if u > .5 else Vector((-5, 60, 50)); s.fstop = .010; s.beak = lambda u: (0, .012 * tap(u), .02 * nz(u, 3)); s.sun = (.35, (.6, .7, 1.0)); s.fill = (10.0, (1.0, .62, .34)); s.fillf = lambda u: 10.0 if u < off else 1.5; return s
 
@@ -289,7 +289,9 @@ SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shot7, shot8]
 def go():
     import cv2
     a = sys.argv; k = int(a[1]); out = a[2]; g = lambda n, d=None: a[a.index('--' + n) + 1] if '--' + n in a else d; w = int(g('w', 540)); hh = w * 16 // 9; hh += hh % 2; spp = int(g('spp', 12)); bpy.ops.wm.read_factory_settings(use_empty=True); PC.W, PC.H = w, hh; sc = PC.setup(spp); t0 = time.time(); s = SHOTS[k - 1](); n = int(round(DUR[k - 1] * FPS)); print('built', k, round(time.time() - t0, 1), 's', flush=True)
-    cy = sc.cycles; cy.max_bounces = 3 if k == 6 else 2; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transparent_max_bounces = 6; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.adaptive_min_samples = min(8, spp); cy.sample_clamp_indirect = 2.5; cy.sample_clamp_direct = 12; cy.use_light_tree = k in (6, 7, 8); cy.use_animated_seed = True; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'BALANCED'; sc.render.use_persistent_data = True; sc.render.fps = FPS; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .55; sc.render.image_settings.compression = 0
+    cy = sc.cycles; cy.max_bounces = 3 if k == 6 else 2; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transparent_max_bounces = 6; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.adaptive_min_samples = min(8, spp); cy.sample_clamp_indirect = 2.5; cy.sample_clamp_direct = 12; cy.use_light_tree = k in (6, 7, 8); cy.use_animated_seed = True; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'BALANCED'; sc.render.use_persistent_data = True; sc.render.fps = FPS; sc.render.use_motion_blur = True;
+    if g('crop'): r_ = sc.render; r_.use_border = True; r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = [float(x) for x in g('crop').split(',')]
+    sc.render.film_transparent = False; sc.render.motion_blur_shutter = .55; sc.render.image_settings.compression = 0
     cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_start = .008; cd.clip_end = 4000; cd.angle = math.radians(s.fov); lq = None
     for i in range(-2, 2 * n + 4):
         p, q = s.look(max(0, i / 2 / FPS)); q = q.copy()

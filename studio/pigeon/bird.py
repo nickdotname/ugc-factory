@@ -40,7 +40,7 @@ def feathers(spec, m, sc, parent, name):
         a = Vector(along).normalized(); u = Vector(up); s = a.cross(u).normalized(); u = s.cross(a); n0 = len(V)
         for i in range(A):
             v = i / (A - 1); w = wd * min(1, (v * 3.2 + .35)) * math.sqrt(max(0, 1 - max(0, (v - .62) / .38) ** 2.4)) + .0006
-            for j in range(B): x = j / (B - 1) * 2 - 1; p = Vector(root) + a * (ln * v) + s * (x * w) - u * (.16 * wd * x * x + .06 * ln * v * v) ; V.append(tuple(p)); 
+            for j in range(B): x = j / (B - 1) * 2 - 1; p = Vector(root) + a * (ln * v) + s * (x * w) - u * (.09 * wd * x * x + .025 * ln * v * v) ; V.append(tuple(p)); 
         for i in range(A - 1):
             for j in range(B - 1): k = n0 + i * B + j; F.append((k, k + 1, k + B + 1, k + B)); U += [(j / (B - 1), i / (A - 1)), ((j + 1) / (B - 1), i / (A - 1)), ((j + 1) / (B - 1), (i + 1) / (A - 1)), (j / (B - 1), (i + 1) / (A - 1))]; K.append(col)
     o = _obj(name, V, F, m, sc, parent, True, K); uv = o.data.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', np.float32(U).ravel()); return o
@@ -77,11 +77,11 @@ class Bird:
         for sx in (-1, 1):
             e = bpy.data.objects.new('wing', None); s.sc.collection.objects.link(e); e.parent = s.cam; e.location = (sx * .30, -.80, -.55); sp = []; G = (.27, .30, .345)
             # rows from the leading edge back: each lies over the next, so the next is laid lower. span a 0 (body) .. 1 (tip)
-            for row, (c0, ln, wd, n, col) in enumerate(((.0, .13, .042, 26, G), (.10, .15, .05, 24, G), (.20, .18, .058, 22, G), (.31, .22, .066, 20, G), (.44, .27, .074, 18, G), (.60, .42, .085, 18, G), (.86, .62, .095, 16, G))):
+            for row, (c0, ln, wd, n, col) in enumerate(((.0, .12, .026, 44, G), (.07, .13, .029, 42, G), (.14, .15, .032, 40, G), (.215, .17, .036, 36, G), (.30, .20, .040, 34, G), (.395, .25, .046, 30, G), (.52, .40, .056, 28, G), (.80, .62, .070, 24, G))):
                 for i in range(n):
                     a = (i + .5 * (row % 2)) / n; X = .02 + 1.5 * a; lead = 1.02 - .10 * a - .75 * max(0, a - .45) ** 1.5; p = (sx * X, .05 - .016 * row + .06 * math.sin(math.pi * min(1, a * 1.2)), lead - c0 * (1 - .15 * a)); out = .22 + .75 * a ** 1.4; al = (sx * out, -.05, -1); q = np.float32(col) * r.uniform(.82, 1.16) * (1 - .22 * a)
-                    if row in (4, 5) and a < .62: q = np.float32((.035, .036, .042)) if (row == 5 or i % 1 == 0) else q
-                    if row == 6: q = np.float32((.085, .088, .10)) * r.uniform(.8, 1.2)
+                    if row in (5, 6) and a < .62: q = np.float32((.035, .036, .042))
+                    if row == 7: q = np.float32((.085, .088, .10)) * r.uniform(.8, 1.2)
                     sp.append((p, al, (0, 1, .12), ln * r.uniform(.93, 1.07), wd, tuple(q)))
             feathers(sp, m, s.sc, e, 'wingf'); s.w.append((sx, e))
 
