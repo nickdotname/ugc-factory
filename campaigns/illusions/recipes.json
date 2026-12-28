@@ -10317,6 +10317,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s04_lift_397781.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "lift",
+   "seed": 397781,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "checker",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrV1O0NgjAQBmCIC3g6gdUBtOcGuII/HEASNjAOYK8MIFcmsExp0Qht/IoGE7y8of3ZJ29LFD2fAUohJmPpligGf3aFbsOlPrWpgjG2bGM0uxw3fN34sea2z5lJVYYsKZNb2ltEsUoELhMxS3BenwsghmEcfT2/cXlJfZfKQle9b1yyQxeMRDMAv3B5fdHW78toFbrwX10cuui1C/rtokN2c7lvXdOze9ily70pvKBwAR2+L6b0QV/67r+h2aEaV9JPF69N/vIePnL5ffXHZavS64uK/ecuzcq5pJBTFC6B683Zzz/xJ4A=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s01_lift_63934.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "lift",
+   "seed": 63934,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "rose",
+    "floor": "checker",
+    "way": "left",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNpjYMANmI2NlJQUhY2AFJpMkKsKArm7loQj0LLK9GlV6csgqLpiRlfF9m4o2tHdgYRQuCdnw7g9ncu70k/OSt8xu2N7z8xltaucjZVCnJWcTV0MVVycDRioAKjhr+kd6eT4a1U57fwlKKQEB4ICRPurCsVfKzqADsbrr9nY/DUTb3wJDIy/liH5a3t7ObK/thPpL7zxJUiZvxgYBY3BnjI2FCQhHaL7q4Oc+FqZPvj9hZy/lldTI74EBQfeX52dy8mLr+7B7a/uzhnI8dVZTpX4IpgUATN53OQ=",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
