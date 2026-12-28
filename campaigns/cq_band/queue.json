@@ -36,12 +36,22 @@
       "first_comment": "🎧 Fixation, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-29T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a heartbreak, made from scratch\n\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Fixation — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "Talk is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "Talk, one part, then everything at once\nTalk – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
