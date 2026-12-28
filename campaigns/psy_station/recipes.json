@@ -11866,6 +11866,57 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_triptake_901294.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "triptake",
+   "seed": 901294,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "t0": 35.5094,
+    "t1": 52.9764,
+    "route": [
+     "funeral",
+     "home",
+     "classroom",
+     "dinner",
+     "street"
+    ],
+    "stunts": [
+     "orbit",
+     "whip",
+     "push",
+     "loop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "funeral",
+    "pace": "five",
+    "duo": "elf",
+    "message": "Just code? / you: still running",
+    "wallpaper": "teal",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNptlF1s29YVxzEn1ofhNcViyfnogCqWTBt9ifVlO3uRxS87eZFE8pJSOyy2SJGSXSC2SVGiMiCJRUr+6OI1JmU5KeY2lmJ7Xec6iT13A7YWbd0GaJM9tVtehm3oMKAPxQZsQ4cBu/LQtwG/h/85597LC577P0DIgP8PqE3+auGjNxcO7xQP71Re/ni7ucA2NPZWNlw3/vOTz7985RdPS5Z+IX7vYvrLH320/dr+o1yicUaZ7bz3qKgclKzmhYkaeL5CGkMHRu3FgVdt/oTNI/dIcu+5W4gngfjlPhSX0HIY40l/eQgtB4PlYUom0PJgq2QkKXOY0odQyj3Qqh4hhwYot38WicqIf7bXT/X60xCfP+E7l3B5ol0t/Cc9Pd8Z2FhLbqzmcs1tbXVzTUturI2ZzW0Y1uZr1kGqsX0x29y2FshqcdI6mDT3NXOB3CiqUFubVj2lbmikpUqVglXkGltapVEUgwE0GMCCGM3gDENFg+dQb4ACTIZmgl1tMe+xSOUF08DzTDzW1RbxHk8wOAYy+a5vtULU7ZkYxI34SNfxEb47qg/SguR3eaNKf9q6kDbG+DI6wvclzOGEeYG3xvjAySiPRPU+Sh+mTE/Uey6K+VA6FKXdUaLVGhEoR8gioXyjFZHHMZ7AaLx1RZpRWAjNB4MoTHzxzHUWN3CMYoI8AaiMILC0ksEVghao/jSPjIDRtCUIYfJ5lylO2z13z2AMRc8dwwXi2QnHsxPtnujpGI8kTGcsPRiR7ZG946h+ZpzGAsqp+Eo7und2Grs0rgSwPWek0XFZPxVv2qP8C5fNjljDGWt0xOBGSNkRKR8JE4r282nb+Vn7eRlqR2SxeHh7auXj74Hl1Wypvg/f3DuX5PW689XagWCoXD4vZFhaIAArVTazxmp2s5ZXJUUQSGAQVKpqW0/WhBDFCCrvq15JuetGpVABklUV88guZ3D5ikDXbQp7reQqg1CaJSozuMwOrrBMXhObJQBK4p6UsTRpb6lwqBU+e0VsauKeVthfEveuFj4stcJ7i4X9xcIhXAm3SKKlqc1sxsoCQwI6hMVlgPHhKE1gPGxVVwQ7FgkeW+p7b6l/Rdr46cWH2zlLEVldzpNEWYJUqmpFzeQ5Y16yCgA2zjfLBCqqFNcRQwR5NUQNqYrREdEDPDMHT63muemHjrWCRY9yVdWgK8/FaroqyFeBnpeHIxsOVAgLwt2EHEbLTkrklEpGGsvqNQlInLU9aTWY5juTukmYW6nmQS6jTTUeTRktnTK3cubWJMzrWzlr68gRrWQK/mdrM6mv/g9Or3GKQcL783lC+7Tzz0tPPj2x8+8Tb//yr1f/8Ljzi5effH1i/etn7pU15G6p78FL+PsvhXYFuXiJ/Py1wl/uVD+bn5cIq5g0t14UN3PGqijfr+rVlLhbV+uqrlLbqYqhljp0VS9IzPDt5O8+efP1xdzTR8VppjKTtS2L5IzaPZ6yp7neHa07lHQsV+1vLwy9seT8bVPaWXOuLzrWF51PftbxmzsdOwuOndvOndutDNTr37Cs2ZeL9iuc7Ro8sGhfL9qXM+2XQfsV0XZNgiWbrLK8Au0TSv9g9V/13MpaUtZDFBH601vPPcgCM0fMMK749zufPO78CvL7YWiyh6XTXz3+9v23Ot996I7Rnuh3z7671Xej2p8QkTQIMgxDx1VMCE/kexPQfqQPEXAMd4/QPiyIQs+mAZPOD85VRVMFMkeulInpquO6dvr1VQS+f1m1XzN6rxdOTRdOXTe6r1QdMyoybSA/nneOZ9zTCkaFglHgnhG7x0V3oMcf8LnGRQSuGaf8gYB3BOtJwM94/WzvnBSeFb1xvGvkqXR3rX93DbkBXHHm7P4U+8FV8v0fEjfo9pEp8h+/nvznz5N/nx8NzYH7N7m/3XT+8SZyi/YlBog3NPuOwZZFnAZ0iAlTPCGgKBYOpgk0wfRiyzIfDsz6vEHcS2WGXCAkkxgvCrrGmjwoZ+G0YWQutJs6SaVcuxzGjwbnUviDMbqcxGToGRKVR9HZFN5I0jycTiQGkTlGJ2i6LeZrS2Be7GimxVxtl309KE3geUAz/wWlzaPJ",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
