@@ -1392,6 +1392,20 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: algo_races     # studio/phonebook_video.py (2026-12-27): one phone book, three names, four ways to look them up
+    style: phonebook
+    paused: true             # until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota phonebook: 1, and take a slot from race2 or fight
+    trial: true
+    experiment: true
+    per_night: 0
+    join: 24
+  - campaign: algo_races     # studio/boarding_video.py (2026-12-27): one small plane, 48 people, four ways to let them on
+    style: boarding
+    paused: true             # until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota boarding: 1, and take a slot from race2 or fight
+    trial: true
+    experiment: true
+    per_night: 0
+    join: 24
   - campaign: algo_races     # studio/poolbot_video.py (2026-12-27): vacuum's race on the bottom of a green pool
     style: poolbot
     paused: false            # live 2026-12-27: Dylan saw the sample ("it's all good")

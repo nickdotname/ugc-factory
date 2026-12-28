@@ -71,6 +71,8 @@
  "mower": "lawn mowers with different mowing plans race to cut the same overgrown garden at the same speed, leaving stripes; people argue about the plan or a missed patch",
  "plow": "snow plows with different plans race to clear the same snowed-in lot at the same speed; people argue about the plan or a missed patch",
  "poolbot": "pool cleaning robots with different plans race to clear the same green pool at the same speed; people argue about the plan or a missed patch",
+ "phonebook": "four copies of one phone book and three invented names: page by page, tearing it in half, guessing by the letter and random pages race at one look each; people argue about the method",
+ "boarding": "the same 48 people board the same small plane four ways (back to front, windows first, no order, sit anywhere); people argue from their own flights",
  "sweeper": "street sweepers with different plans race to clear the same street of autumn leaves at the same speed; people argue about the plan or a missed patch",
  "windows": "window robots with different plans race to clean the same dirty glass front at the same speed; people argue about the plan or a missed smudge",
  "stunt": "a real, dangerous stunt from a 1920s silent film, shown as moving ASCII letters",

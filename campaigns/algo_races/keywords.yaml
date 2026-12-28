@@ -55,3 +55,9 @@ harvest:
 mazedash:
   - [maze solving algorithms, pathfinding, algorithms, computer science]
   - [algorithm race, maze, simulation, coding]
+phonebook:
+  - [binary search, search algorithm, algorithms, computer science]
+  - [phone book, linear search, algorithm race, coding]
+boarding:
+  - [plane boarding, boarding methods, simulation, algorithms]
+  - [airplane, queue, algorithm race, coding]
