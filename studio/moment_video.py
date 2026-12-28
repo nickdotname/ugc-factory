@@ -192,10 +192,13 @@ def main():
     mode = os.environ.get('CQ_MOMENT', 'trip'); rng = random.Random(seed * 13 + 5)
     sp = specs.spec('home' if mode == 'memory' else mode, seed, K.pick)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0; t1 = float(w.split(',')[1]) if w else t0 + 13
+    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
+    if mode == 'trip' and K.pick('acts', ['three', 'one', 'four'], random.Random(seed * 11 + 5), [1, 0, 0]) == 'three':      # 2026-12-28: three beats and a payoff on the drop (trip_acts.py); one and four are the older cuts, on request
+        import trip_acts
+        return trip_acts.make(song_dir, seed, out, sp, K, t0, t1, snap)
     talk = mode == 'trip' and K.pick('talk', ['on', 'on', 'on', 'off'], rng) == 'on'      # 2026-12-19: the place's people speak during the trip
     sp['dur'] = (22.5 if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
-    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
     plotted = None
     if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on' and not snap:
         # 2026-12-19 (Dylan: "more plot and different voices"; Muse's Story Formats doc): the 5-beat trip, voiced, captioned
@@ -207,7 +210,7 @@ def main():
     if snap and talk and sp.get('plot') and not plotted:                                       # a trip's timing without a narrator: ~0.4 s a word
         placed, sp['dur'] = plan_plot([tuple(x) for x in sp['plot']], lambda k, v, at: .4 * len(sp['plot'][k][2].split()) + .2, 22.5)
         sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; sp['comedown'] = 17.0; plotted = ([], sp['subs'])
-    acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted and K.pick('acts', ['one', 'four'], random.Random(seed * 11 + 5)) == 'four' else None
+    acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted and K.CHOSEN.get('acts') == 'four' else None
     sj = os.path.join(tmp, 'intro.json')
     with open(sj, 'w') as fh: json.dump(sp, fh, ensure_ascii=False)
     env = dict(os.environ)

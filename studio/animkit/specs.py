@@ -169,6 +169,42 @@ TRIP_PLOTS = {
             (17.6, 'INNER', "the pizza's still hot.")]),
     ],
 }
+# 2026-12-28 (Dylan: "we need to greatly improve some of this content"): the trip in three beats (tripacts.html, studio/trip_acts.py),
+# 17 s instead of 22: frame one is already the wrong thing, close, with the title; a person of the place answers as if nothing were wrong;
+# every head turns at once; at the song's drop the thing is huge and it is the one asking; and when he is back somebody normal says the
+# last line over the picture frame one had, so it loops. Everything is said before the drop or after the song, never over it.
+# title (3 to 6 words, on frame one), ask (him), says (somebody of the place), know (him, all heads turned), big (the thing, at the drop), last.
+def _act(title, ask, says, know, big, last): return dict(title=title, ask=ask, says=says, know=know, big=big, last=last)
+
+
+TRIP_ACTS = {
+    # dinner: MOM; the roast asks
+    'gravy': _act('tripping at family dinner', 'does anybody else see that?', 'eat, honey.', 'they know.', "so. how's school?", '...so are you having seconds?'),
+    'grace': _act('tripping while saying grace', 'thank you for... him.', 'go on, honey.', 'he bowed his head too.', "don't mention it.", 'amen. you carve.'),
+    'seconds': _act('my plate keeps refilling', 'i just finished this.', 'more potatoes?', 'i started on tuesday.', 'you barely touched me.', 'you barely touched it.'),
+    'prediction': _act('tripping with my parents', 'can i...', 'no.', "i didn't ask yet.", "ask me what's for dessert.", 'pie. before you ask.'),
+    'selfmodel': _act("there's another me at dinner", 'who is that?', "don't stare at your brother.", "i don't have a brother.", "he's better at it.", 'you two are so alike.'),
+    # classroom: TEACHER; the x asks
+    'question14': _act('tripping during a pop quiz', 'x is leaving.', 'eyes on the board.', 'x told everybody.', 'find me.', 'that was question one.'),
+    'slides': _act('tripping during my presentation', 'next slide, please.', 'this is a chalkboard.', 'then what is that?', 'any questions?', 'so that was your whole report?'),
+    'attendance': _act("i'm late and i'm already here", 'here.', 'you already said here.', 'in my voice.', 'one of us is late.', 'sit down. both of you.'),
+    'program': _act('my teacher hears me thinking', 'nice tie. no. stop thinking.', "thank you. it's new.", 'they all heard that.', 'we heard that too.', 'she says maybe, by the way.'),
+    'number': _act('tripping at the chalkboard', 'is it... nine?', 'ask it nicely.', 'zero is looking at me.', 'i was two. the whole time.', 'it was two.'),
+    # funeral: AUNT; grandma asks
+    'eulogy': _act("tripping at grandma's funeral", 'she just winked.', 'she always did.', 'do not wave back.', 'you got so tall!', '...so who wants soup?'),
+    'casket': _act('grandma wants to switch places', "she's whispering.", 'what does she want?', 'to switch. for a minute.', "one minute. i'll be quick.", 'you look so much like her.'),
+    'hymn': _act('grandma is singing at her funeral', "she's taking the high part.", 'she always did.', 'nobody stop singing.', 'one more verse!', 'that was eleven verses.'),
+    'replay': _act('grandma keeps coming back', 'she winked. again.', "that's four times.", 'nobody say goodbye.', 'did somebody say goodbye?', 'well. goodbye, honey.'),
+    'gone': _act('grandma kept my drawing', 'she kept the horse.', "we thought it's a dog.", "it's not a horse either.", "it's me, isn't it?", 'so it is a dog.'),
+    # home: nobody else is in; the lamp asks
+    'breathing': _act('my living room is breathing', 'inhale.', 'exhale.', 'everything just looked at me.', 'this is our favorite part.', 'it has been four minutes.'),
+    'haunted': _act("i don't think i live here", 'how long have you been there?', 'since seventy one.', 'the plant knows too.', "you're the one visiting.", 'stay as long as you want.'),
+    'lamp': _act('my lamp said my name', 'say it again.', 'you know your name.', 'they all know my name.', 'nobody ever turns me off.', 'goodnight.'),
+    'oven': _act('i forgot why i came in here', 'what did i come in for?', 'we hoped you knew.', 'it was important.', 'it was round. warm.', "the pizza's in the oven."),
+    'second': _act('i sat down for a second', 'what time is it?', 'yes.', 'there goes the couch.', 'that was one second.', "the pizza's still hot."),
+}
+TRIP_WHO = {'dinner': ('MOM', 'ROAST', 'roast'), 'classroom': ('TEACHER', 'X', 'x'), 'funeral': ('AUNT', 'GRANDMA', 'grandma'), 'home': ('LAMP', 'LAMP', 'the lamp')}      # who answers, who asks at the drop, its name
+TRIP_DUO = ['santa', 'elf', 'none', 'none']       # the two hats in at most half of them (2026-12-28)
 TRIP_PLOT = {pl: ps[0] for pl, ps in TRIP_PLOTS.items()}          # each place's first
 NPC_VOICE = {'AUNT': 'af_sarah', 'TEACHER': 'bm_george', 'MOM': 'af_nicole', 'DAD': 'am_adam'}
 
@@ -226,7 +262,7 @@ def spec(kind, seed, pick=None):
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
         return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
                     flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
-                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r),
+                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', TRIP_DUO, r),
                     talk=r.sample(TRIP_TALK[place], 3), plot=plot['beats'], plotname=plot['name'], after=plot.get('after', 'calm'))
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES

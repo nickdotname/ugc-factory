@@ -1251,6 +1251,17 @@ explanation.
   eyes, brows, blinks, a mood kept WHILE talking, a head that goes with the words) and a close-up picks from five angles; (2) *an empty street, always noon*: cobbles, kerbs,
   fences, flowers, lamps, benches, parked cars, strings of lights, clouds, and knob `light` (day, gold). New props: moon, sea, hole, boulder, lever, wallswitch, pennies, tinydoor,
   waterdrop, bolt, eyes, beard, mug... `rope` takes a point as `a` or `b`; a counter counts up, may start late, and takes `pre='$'`.
+- **tripintro `acts: three`** (2026-12-28, the night's cut; one and four are the older ones, at 0 in `dice`): `studio/trip_acts.py` sets the clock, `tripacts.html` draws it,
+  words in `specs.TRIP_ACTS` (six a plot: title, ask, says, know, big, last). Before the drop every shot is as long as its line: hook (his face, huge pupils, the thing over his shoulder,
+  a title of 3 to 7 words), room, whoever answers, every head turning on a long neck, into his eye, where the thing asks its question in the dark. 8.2 s at most, else the lines are read faster.
+  Then the bar line where the song lifts most: the thing is huge (`pay`), the ride with him whole in front (`flavor`), about 6 s, to a bar. Then the first picture with nothing wrong, the last
+  line in the quiet, and its last half second becomes frame one. The things: a roast that is awake (dinner), the sum that walks off the board (classroom), grandma's portrait (funeral), a lamp
+  (home; the television and the plant look too). The sign `reality 12%` is the only HUD.
+  **Sound** (`trip_sound.py`): one free Kokoro voice a person (`VOICES`: voice, pitch, speed), dry, no reverb; the room's own noises (cutlery, a clock, chalk, a lamp's hum) stop dead when the heads
+  turn; the song's samples are the master's, never filtered, turned down or talked over (a test compares them). No voice = no video: `make` stops rather than post a silent trip.
+  **Picture**: the kit's bodies with heads made in the page (eyes, lids, brows and mouth are numbers: `faceRig`), closed rooms with lamps that cast shadows; contact shadow, bloom and film in the
+  last pass; in the trip everything further than `uFar` is kaleidoscope and brush strokes, never him. `angle` is the first shot's lens, `entities: place` puts the family's heads round him.
+  A new plot = a TRIP_PLOTS entry, a TRIP_ACTS entry and a captions file; a new place = a room under `PLACE ===` and an entry in `DIRECT` (hook, room, turn, cast, thing, orbit, pay).
 - **tripintro** (2026-12-22, every plot rewritten: 20 in `studio/animkit/specs.py` TRIP_PLOTS): the first line is a question about the impossible thing that is
   already in the picture ("why is grandma sitting up at her own funeral?", and she sits up while he says it: `TE` 1.0 s, it was 3.1), each line causes the next, a
   normal person turns it over, the last line changes what the first one meant. trip.html stages the plot by name (`PLOT`): the drawing in her hand (gone), a second him at

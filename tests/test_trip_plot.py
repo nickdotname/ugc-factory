@@ -142,3 +142,62 @@ def test_what_the_lines_say_is_in_the_picture():
     names = {p['name'] for ps in specs.TRIP_PLOTS.values() for p in ps}
     asked = set(re.findall(r"PLOT === '(\w+)'", h)); assert asked <= names, asked - names
     x = [r for r in range(-20, 21) if r * r + 2 * r - 8 == 0]; assert x == [-4, 2] and 'x² + 2x − 8 = 0' in h          # `number`, and the blackboard
+
+
+# ---- the trip in three beats (2026-12-28: studio/trip_acts.py, tripacts.html, specs.TRIP_ACTS) ----
+trip_acts = pytest.importorskip('trip_acts')
+
+
+def _plan(name, spb=.492, seed=5, lift=None, pace=1.0):
+    place = next(pl for pl, ps in specs.TRIP_PLOTS.items() if any(p['name'] == name for p in ps)); sp = dict(specs.spec('trip', seed), plotname=name, place=place)
+    v = {k: x * pace for k, x in trip_acts.guess(sp).items()}; tm = trip_acts.timing([1.35 + k * spb for k in range(500)], 23.0, 47.0, v, lift)
+    return tm, trip_acts.plan(sp, tm, v, seed, dict(title='Talk'))
+
+
+def test_every_plot_has_its_three_beats_and_its_words():
+    names = {p['name'] for ps in specs.TRIP_PLOTS.values() for p in ps}; assert set(specs.TRIP_ACTS) == names
+    drug = re.compile(r'\b(dose|mg|tabs?|acid|lsd|dmt|shrooms|mushrooms|weed|hit|dealer|high)\b', re.I); hurt = re.compile(r'\b(die|kill|dead|hurt|suicide)\b', re.I)
+    for n, a in specs.TRIP_ACTS.items():
+        assert 3 <= len(a['title'].split()) <= 7, n
+        for k, x in a.items():
+            assert not drug.search(x.replace('high part', '')) and not hurt.search(x), (n, k); assert len(x) <= 36, (n, k)
+
+
+@pytest.mark.parametrize('spb', [.333, .4, .492, .55, .667, .82, .95])
+@pytest.mark.parametrize('pace', [.85, 1.0])
+def test_nobody_talks_over_the_song_and_everything_fits(spb, pace):
+    for n in specs.TRIP_ACTS:
+        tm, p = _plan(n, spb, pace=pace); c = [x[0] for x in p['cuts']]; D, B = p['drop'], p['back']
+        assert c == sorted(c) and c[0] == 0 and [x[1] for x in p['cuts']] == ['hook', 'room', 'talk', 'turn', 'eye', 'pay', 'ride', 'back']
+        assert min(b - a for a, b in zip(c, c[1:] + [p['dur']])) >= .9 and 12 <= p['dur'] <= 20, (n, spb, c, p['dur'])
+        assert D <= 8.9, (n, D)
+        for a, b in zip(p['subs'], p['subs'][1:]): assert a['t0'] + a['v'] <= b['t0'] and a['t1'] <= b['t0'] + .3, (n, spb, a, b)
+        for s in p['subs']: assert s['t0'] + s['v'] <= D or s['t0'] >= B, (n, s)          # before the drop, or after the song
+        big = p['subs'][3]; assert big['who'] == specs.TRIP_WHO[p['place']][1] and D - .4 < big['t0'] + big['v'] < D < big['t1']      # the question, and the drop answers it
+        assert p['subs'][4]['t0'] + p['subs'][4]['v'] <= p['dur'] - .4
+        assert abs((B - D) / spb / 4 - round((B - D) / spb / 4)) < .03                    # the song stops on a bar
+
+
+def test_it_starts_where_the_song_lifts_most():
+    tm, _ = _plan('gravy', .4, lift=lambda ts: [1.0 if i == 1 else 0.0 for i in range(len(ts))]); assert tm['up'] == 1.0
+    k = (tm['song_at'] - 1.35) / .4 / 4; assert abs(k - round(k)) < .01
+
+
+def test_the_song_in_the_mix_is_the_master(tmp_path):
+    np = pytest.importorskip('numpy'); import shutil
+    if not shutil.which('ffmpeg'): pytest.skip('no ffmpeg')
+    import trip_sound as S
+    song = os.path.join(ROOT, 'studio', 'songs', 'talk', 'master.ogg'); dur, D, B = 6.0, 2.0, 4.5; room = S.rooms('dinner', dur, 1.0, D, B, 3)
+    y = S.read(S.mix(song, 40.0, dur, D, B, room, [(.3, np.ones(4800) * .2)], str(tmp_path / 'm.wav')), ch=2); m = S.read(song, t0=40.0, dur=2.4, ch=2); a = int(D * S.SR)
+    assert np.abs(y[a + 480:a + 480 + 90000] - np.clip(m[480:480 + 90000], -1, 1)).max() < 2e-3
+    assert np.abs(y[int(B * S.SR) + 10:]).max() < .3 and np.abs(room[a:int(B * S.SR)]).max() == 0 and np.abs(room).max() < .4
+
+
+def test_the_new_cut_is_the_night_s_and_the_song_is_left_alone():
+    yaml = pytest.importorskip('yaml')
+    with open(os.path.join(ROOT, 'studio', 'nightly.yaml'), encoding='utf-8') as fh: cfg = yaml.safe_load(fh)
+    t = next(x for x in cfg['targets'] if x.get('style') == 'tripintro'); assert t['dice']['acts'] == {'three': 1, 'one': 0, 'four': 0}
+    d = t['dice']['duo']; assert d['santa'] + d['elf'] <= d['none']
+    with open(os.path.join(ROOT, 'studio', 'animkit', 'skills', 'sims', 'tripacts.html'), encoding='utf-8') as fh: h = fh.read()
+    assert h.count('/*@@SIMS_KIT@@*/') == 1 and '@@' not in h.replace('/*@@SIMS_KIT@@*/', '')
+    for pl in specs.TRIP_PLOTS: assert "PLACE === '%s'" % pl in h and '\n  %s: {' % pl in h
