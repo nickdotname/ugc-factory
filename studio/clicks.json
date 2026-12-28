@@ -1,10 +1,4 @@
 {
- "2026-12-21": {
-  "8bit": 1,
-  "ascii": 2,
-  "earth": 1,
-  "lowpoly": 2
- },
  "2026-12-22": {
   "ascii": 4,
   "direct": 4,
@@ -43,9 +37,15 @@
   "petri": 1
  },
  "2026-12-27": {
+  "ascii": 1,
   "direct": 3,
   "other": 11,
-  "races": 2
+  "races": 4
+ },
+ "2026-12-28": {
+  "direct": 4,
+  "other": 13,
+  "tinycode": 1
  },
  "last": {
   "8bit": {
@@ -53,8 +53,8 @@
    "at": "2026-12-24T22:31:24.215Z"
   },
   "ascii": {
-   "app": "instagram",
-   "at": "2026-12-25T07:31:56.435Z"
+   "app": "browser",
+   "at": "2026-12-27T17:55:37.331Z"
   },
   "cinema": {
    "app": "browser",
@@ -78,7 +78,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-27T01:30:48.542Z"
+   "at": "2026-12-28T03:59:57.887Z"
   },
   "earth": {
    "app": "browser",
@@ -114,7 +114,7 @@
   },
   "other": {
    "app": "browser",
-   "at": "2026-12-27T05:55:01.813Z"
+   "at": "2026-12-28T06:16:29.831Z"
   },
   "petri": {
    "app": "instagram",
@@ -130,15 +130,15 @@
   },
   "races": {
    "app": "instagram",
-   "at": "2026-12-27T02:47:04.818Z"
+   "at": "2026-12-27T20:34:38.511Z"
   },
   "rocket": {
    "app": "browser",
    "at": "2026-12-07T21:16:40.479Z"
   },
   "tinycode": {
-   "app": "instagram",
-   "at": "2026-12-24T03:45:41.067Z"
+   "app": "browser",
+   "at": "2026-12-28T04:17:55.525Z"
   },
   "toon": {
    "app": "browser",
@@ -147,18 +147,17 @@
  },
  "out": {},
  "week": {
-  "8bit": 2,
-  "ascii": 10,
+  "8bit": 1,
+  "ascii": 9,
   "cinema": 2,
   "college": 1,
-  "direct": 19,
-  "earth": 1,
+  "direct": 23,
   "illusions": 1,
-  "lowpoly": 3,
-  "other": 21,
+  "lowpoly": 1,
+  "other": 34,
   "petri": 10,
-  "races": 5,
-  "tinycode": 6,
+  "races": 7,
+  "tinycode": 7,
   "toon": 2
  }
 }
