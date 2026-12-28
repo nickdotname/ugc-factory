@@ -20,7 +20,7 @@ SHIRTS = [(232, 74, 66), (250, 176, 52), (72, 160, 236), (90, 190, 120), (240, 2
 SKIN = [(246, 208, 178), (224, 172, 132), (178, 122, 84), (120, 78, 54), (90, 58, 42)]
 HAIR = [(38, 28, 26), (84, 54, 34), (150, 98, 48), (214, 170, 96), (120, 120, 126), (176, 74, 36), (24, 22, 26)]
 BAGS = [(44, 48, 58), (196, 60, 56), (60, 110, 170), (226, 172, 60), (80, 132, 96), (150, 96, 150), (120, 90, 66)]
-TW, TH, SS = 248, 952, 1.75
+TW, TH, SS = 248, 952, 1.5
 SX = [-1.17, -.57, .57, 1.17]                              # the middle of each seat; the aisle is at 0
 Y0, Y1 = -2.95, 12.75                                       # what of the plane is on screen, in rows
 TILT = math.radians(27)
@@ -28,8 +28,8 @@ START = .9                                                 # seconds of boarding
 
 VS = """#version 330
 in vec3 p; in vec3 n; in vec4 a, b, c; in vec4 k; uniform mat4 VP; uniform mat4 SM; out vec3 wn, wp, sp, col; out float glow;
-void main(){ vec4 q = vec4(p, 1.); vec3 w = vec3(dot(a, q), dot(b, q), dot(c, q)); mat3 R = mat3(a.xyz, b.xyz, c.xyz);
-  wn = n * inverse(R); wp = w; vec4 s = SM * vec4(w, 1.); sp = s.xyz * .5 + .5; col = k.rgb; glow = k.a; gl_Position = VP * vec4(w, 1.); }"""
+void main(){ vec4 q = vec4(p, 1.); vec3 w = vec3(dot(a, q), dot(b, q), dot(c, q)); mat3 R = transpose(mat3(a.xyz, b.xyz, c.xyz));
+  wn = R * (n / vec3(a.x * a.x + b.x * b.x + c.x * c.x, a.y * a.y + b.y * b.y + c.y * c.y, a.z * a.z + b.z * b.z + c.z * c.z)); wp = w; vec4 s = SM * vec4(w, 1.); sp = s.xyz * .5 + .5; col = k.rgb; glow = k.a; gl_Position = VP * vec4(w, 1.); }"""
 FS = """#version 330
 in vec3 wn, wp, sp, col; in float glow; out vec4 o; uniform sampler2DShadow sh; uniform vec3 sun, view;
 void main(){ vec3 N = normalize(wn); float v = 0.; for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) v += texture(sh, vec3(sp.xy + vec2(float(i) * 2.4, j) * .7 / 1536., sp.z - .0016)); v /= 9.;
@@ -41,7 +41,10 @@ SUN = np.float64((-.50, -.34, .86)); SUN /= np.linalg.norm(SUN)
 
 def ball(e, nu, nv):
     """A ball (e=1) or a box with round edges (e small), half size 1."""
-    u = np.linspace(-math.pi, math.pi, nu + 1); v = np.linspace(-math.pi / 2, math.pi / 2, nv + 1); U, V = np.meshgrid(u, v); f = lambda x, p: np.sign(x) * np.abs(x) ** p
+    if e < 1:                                                                    # few triangles, and where the edges are
+        q = np.radians([4, 33, 57, 86]); u = np.concatenate([q + k * math.pi / 2 for k in range(4)] + [q[:1] + 2 * math.pi]); v = np.radians([-90, -60, -33, 33, 60, 90]); nu, nv = len(u) - 1, len(v) - 1
+    else: u = np.linspace(-math.pi, math.pi, nu + 1); v = np.linspace(-math.pi / 2, math.pi / 2, nv + 1)
+    U, V = np.meshgrid(u, v); f = lambda x, p: np.sign(x) * np.abs(x) ** p
     P = np.stack([f(np.cos(V), e) * f(np.cos(U), e), f(np.cos(V), e) * f(np.sin(U), e), f(np.sin(V), e)], -1); q = 2 - e; Q = np.stack([f(np.cos(V), q) * f(np.cos(U), q), f(np.cos(V), q) * f(np.sin(U), q), f(np.sin(V), q)], -1); Q /= np.linalg.norm(Q, axis=-1, keepdims=True) + 1e-9
     i = (np.arange(nu)[None] + (np.arange(nv) * (nu + 1))[:, None]).ravel(); return np.concatenate([P, Q], -1).reshape(-1, 6).astype(np.float32), np.stack([i, i + 1, i + nu + 1, i + 1, i + nu + 2, i + nu + 1], 1).astype(np.int32)
 
@@ -52,14 +55,14 @@ class GL:
         self.m = m; c = self.c = gl.context(); self.w, self.h = int(TW * SS), int(TH * SS); self.pr = c.program(vertex_shader=VS, fragment_shader=FS); self.p0 = c.program(vertex_shader=VS0, fragment_shader='#version 330\nvoid main(){}')
         self.ms = c.framebuffer([c.renderbuffer((self.w, self.h), 4, samples=4)], c.depth_renderbuffer((self.w, self.h), samples=4)); self.out = c.framebuffer([c.renderbuffer((self.w, self.h), 4)])
         self.dt = c.depth_texture((768, 3072)); self.dt.compare_func = '<='; self.dt.filter = (m.LINEAR, m.LINEAR); self.sf = c.framebuffer(depth_attachment=self.dt); self.inst = c.buffer(reserve=1 << 20, dynamic=True); self.kind = {}
-        for name, e, nu, nv in (('ball', 1.0, 18, 12), ('box', .22, 24, 16)):
+        for name, e, nu, nv in (('ball', 1.0, 14, 9), ('box', .22, 0, 0)):
             v, t = ball(e, nu, nv); vb, ib = c.buffer(v.tobytes()), c.buffer(t.tobytes()); fm = [(vb, '3f 3f', 'p', 'n'), (self.inst, '4f 4f 4f 4f/i', 'a', 'b', 'c', 'k')]
             self.kind[name] = [c.vertex_array(pr, fm, ib, skip_errors=True) for pr in (self.pr, self.p0)]
         cy = (Y0 + Y1) / 2; d = np.float64((0, -math.sin(TILT), math.cos(TILT))); hh = (Y1 - Y0) / 2 * math.cos(TILT); hw = hh * TW / TH; f4 = lambda M: np.float32(M).T.tobytes()
         self.pr['VP'].write(f4(ortho(-hw, hw, -hh, hh, 1, 60) @ look_at(np.float64((0, cy, 0)) + d * 30, (0, cy, 0)))); SM = f4(ortho(-3.2, 3.2, -9.5, 9.5, 1, 40) @ look_at(np.float64((0, cy, 0)) + SUN * 20, (0, cy, 0), (0, 1, 0))); self.pr['SM'].write(SM); self.p0['SM'].write(SM); self.pr['sun'].value = tuple(SUN); self.pr['view'].value = tuple(d); self.pr['sh'].value = 0; self.hw = hw
 
     def draw(self, S):
-        m = self.m; c = self.c; c.enable(m.DEPTH_TEST); G = {k: np.float32(v) for k, v in S.items() if len(v)}
+        m = self.m; c = self.c; c.enable(m.DEPTH_TEST); c.enable(m.CULL_FACE); c.front_face = 'ccw'; G = {k: np.float32(v) for k, v in S.items() if len(v)}
         for ps, fb in ((1, self.sf), (0, self.ms)):
             fb.use(); fb.clear(.12, .13, .17, 1, depth=1.0) if ps == 0 else fb.clear(depth=1.0)
             if ps == 0: self.dt.use(0)

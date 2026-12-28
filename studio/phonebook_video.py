@@ -22,7 +22,7 @@ NAMES = {'page': 'PAGE BY PAGE', 'half': 'TEAR IT IN HALF', 'guess': 'GUESS BY L
 DESKS = {'oak': (176, 128, 84), 'walnut': (112, 76, 54), 'grey': (124, 130, 140)}
 PW, PH, THICK = 8.5, 11.0, 2.7                             # a page and the whole book, in inches
 N = P.SPREADS; SEG, LAY = 22, 7
-TW, TH, SS = 476, 462, 1.6                                 # a tile, and how much bigger it is drawn
+TW, TH, SS = 476, 462, 1.35                                # a tile, and how much bigger it is drawn
 S_ = np.linspace(0, 1, SEG + 1) ** 1.35                    # along the page: closer together by the spine
 CARD = (250, 204, 40)
 
@@ -268,7 +268,7 @@ class Video(Race):
         S = self.S[j]; pl = self.plans[j]; T = min(i, self.land) / self.D; k = min(int(T + 1e-6), self.total - 1); u = T - k; end = i >= self.land; u = 1.0 if end else u
         jn, m, left, hit, goal = S.looks[k]; lo, hi, new = self.state[j][k]; pm = S.looks[k - 1][1] if k else None; it = []; I = np.eye(4); d = 14.0
         it.append((np.float32([[-d, -d - 6, 0, 0, 0, 1, 0, 0, 0, 0], [d, -d - 6, 0, 0, 0, 1, 1, 0, 0, 0], [d, d + 6, 0, 0, 0, 1, 1, 1, 0, 0], [-d, d + 6, 0, 0, 0, 1, 0, 1, 0, 0]]), np.int32([[0, 1, 2], [0, 2, 3]]), 4, self.wood, I, 0, 0, CARD))
-        col = self.pal[j]; found = hit and u > .80; go = np.clip(u / .74, 0, 1); T_ = lambda s, r_: self.marked(jn, col) if found and s == m and self.where(jn)[:2] == (s, r_) else self.page(s, r_); c = m + .5; torn = 0
+        col = self.pal[j]; found = hit and u > (.80 if k < self.total - 1 or j != self.win else .995); go = np.clip(u / .74, 0, 1); T_ = lambda s, r_: self.marked(jn, col) if found and s == m and self.where(jn)[:2] == (s, r_) else self.page(s, r_); c = m + .5; torn = 0
         if k == 0: go = .10 + .90 * go                                              # the first frame is already opening
         if pl == 'half':
             torn = hi - lo < N - .1
@@ -321,7 +321,7 @@ class Video(Race):
 
     # ---- the picture
     def count(self, j, i):
-        T = min(i, self.land) / self.D; return sum(1 for q in range(3) if any(l[0] == q and l[3] for l in self.S[j].looks[:self.total]) and T >= self.S[j].done(q) - .2 - 1e-6) if i < self.land else sum(1 for q in range(3) if any(l[0] == q and l[3] for l in self.S[j].looks[:self.total]))
+        T = min(i, self.land) / self.D; return sum(1 for q in range(3) if any(l[0] == q and l[3] for l in self.S[j].looks[:self.total]) and T >= self.S[j].done(q) - .2 - 1e-6 and not (j == self.win and q == 2)) if i < self.land else sum(1 for q in range(3) if any(l[0] == q and l[3] for l in self.S[j].looks[:self.total]))
 
     def picture(self, i):
         o = np.empty((H, W, 3), np.uint8); o[:] = self.BG; end = i >= self.land; q = ease((i - self.land) / 9) if end else 0; info = []
@@ -348,8 +348,8 @@ class Video(Race):
             if ok: d.line([(nx + 9, yy), (nx + 17, yy + 9), (nx + 31, yy - 11)], fill=(20, 150, 70), width=7, joint='curve')
             elif q == n and not end: d.polygon([(nx + 12, yy - 9), (nx + 28, yy), (nx + 12, yy + 9)], fill=(214, 40, 50))
         # found: the name off the page, large, for the length of a look
-        F = [(self.S[j].done(q) - .2) * self.D for q in range(3) if q < n]; age = i - F[-1] if F else 99
-        if 0 <= age < 24 and not (won or (end and not near)):
+        F = [self.land if j == self.win and q == 2 else (self.S[j].done(q) - .2) * self.D for q in range(3) if q < n]; age = i - F[-1] if F else 99
+        if 0 <= age < 24 and (won or not end):
             b = 1 + .25 * math.exp(-age / 2.5) * math.cos(age * .8); t = self.want[len(F) - 1]; a_ = '%s  %s' % (t[0], t[2]); ft = font(HEAD, int(31 * b)); w = ft.getlength(a_) + 60; cy = y + 62 + 226
             d.rounded_rectangle((x + TW / 2 - w / 2 + 4, cy - 30 * b + 5, x + TW / 2 + w / 2 + 4, cy + 30 * b + 5), 16, fill=(20, 14, 12)); d.rounded_rectangle((x + TW / 2 - w / 2, cy - 30 * b, x + TW / 2 + w / 2, cy + 30 * b), 16, fill=tuple(col)); d.text((x + TW / 2, cy), a_, font=ft, fill=(14, 16, 22), anchor='mm')
         # how much is left to look through
