@@ -2903,6 +2903,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_places_313394.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "places",
+   "seed": 313394,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.311,
+    "t1": 26.973,
+    "places": [
+     "phone",
+     "car",
+     "wall",
+     "club",
+     "buds",
+     "water",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "phone first",
+    "ask": "where did you hear it best?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlE9MIncUx9Okeu4gf86OwHBoDzAwM9uuGhgU2qoEZhCarVCZ39BhE9cWmGkw2cbdVdid7UVswNa06cpW3euuNdleV3cTr/VPIud1mw1XoUkl6ZtBm7UbE0s+Id/3e7/33u8LyTse5I4vIiS2pot/TRdb0/JxCDWTckunmYQsal0TX3wuN0PoeFBohuSD5PxBMg/hUQi1Rqt//1RtgR7jmqG8npKbY9zLAdQckV98wr9KoJcDWrg/Ih7oerdfC//8tvjqBgK9N8ofJcSjCbQ/ynVCHW73Krv1Ju/7LsLgtb6BEfMa/xWYz8pHh/holI9YMa8V5zykQJGCBw9bDREbnqL7sjSesnV0ZWp+NaKFOEf9mgBH6DeOwiM29ks+Hx/Ox3gWbmodaDJHQxND2IhrhXatBLTf7eeH/HAShll9JOsGWNaNe3sMpJv0WXGf1eXrw5w9l8QeEc/BpSlBoYW0rhVJqWaKJSmnwDmNSkG5FMyXIEsLyr3SUkAoMTm4rNCZR+r3SjBX0rSgBOWleOHp8tIj0IX71fW8sn597foThULKMC/G0ksFpUoJonYZ6eWCSPFKXCnFcwqc27loAClADKWpSNQGJUgc5jRsEd7muxRh0Xwey6RimZQtmk4zqPqZXM2gChNOW4TSlVxVQyhaUgrji1K+8VhdCqYUhzBnY5GNvfF8rujIFhmnn3IOUY1MMFskhDtGVjCyaT6lEHpVwBel0TiRks2Cen/99+/m1xhh3hKBWaWP89VgCkYjMyfrdmWay5u9UYqXAxz86sju5U2X5C1f5jB0ls3nfdHgV/tzNF9Mah68wwtp33igLjGTCnHqa2pzrqg9vuNLt3zmS/SDnjzzxY8Tk+d8wSwaFYP5SlDTuq9Tznzx8v/z1R78oz242w7t6uLZSUjXod2T0LPG6MbOyEON0Y3G2FZjbLuR0BnbOgnttZP7jen9dnLvJLQNGpG97Acgtk+Se3Wul++v1CGV2G4nnq9dK72+udnWCrfbU5uvb652mmjfE6t1XdcHNrT+Exs7n9bq/bWd/tohzL2qiZ2PFp/qQHgIJ5ejazb+H7pnpe5TLTEPl4Mby8wvUtetjLmsMo9Vx4pKLEjEouqoqUxt2bEyQyxkiBXVw/s9gko8gGszhco3h8W7mbJqhlRN/fHnyg9l1fEg0327AOWt4XvEyox5Nm4uF4j1u9JCARqashl6UY3XCnDe9XXMfjtDlAt0WTLNxrqyEnVHohcL1K3Yu18FzvHF8EVgb316DVhvR/VgKBCVAyJPYpgB85pwgSBzHtxrwJwmF+shszaS9bicRozrc3FXXCzp4mCZmUmO8j+xsxxFwk6FFYg+dCEPybkh5RdjvAy7Y9zv7MF5D4uGNHgW7zWRiGI1PCRMJ92djUiSTngGDsIPoQvHsHfeuxz/AFRNbCg=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_places_241686.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "places",
+   "seed": 241686,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 28.433,
+    "t1": 58.976,
+    "places": [
+     "car",
+     "buds",
+     "club",
+     "phone",
+     "water",
+     "wall",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "car first",
+    "ask": "where would you stay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlV1M21YUgDWpvC9AnOc4OOnDNImY+AYtIUrsJhGFRIltkmmDjPg6SyqtZSS2lkid+ClEhJfyMxIVbVqBAdW0J7pO3WuDKtjjliCV546qyyuh0kDascs0VhXGrE9X37nn3GMdybpu9Xa0/kO7QVspcAO4jxLhGRDFKAX7pMBwGPCTEYqMWukksowiOmkloxSZRBs37/zEIzJJkTzzY0h43iNsc35I0SkBx/x4QGD1FCshOotYiSEjHdCETOqAcxwnXuOgVQRebaHZLoBju0hvW6vdQvo67BoWQ2fbJTnx/HqGJ8ee6nFYx/Ok4d7ada3t9q3turcaPdVGqNoY2m4MVf8IQUHtJFFvJOoniRoUgwsWM/v+9kmi2gjXfuHNuGdj/1YNjhwPbS9dL768/eh4CDpsnww+enl7XesTeghhY3B9X/d99xa0bfQ/3L2+8My9uuvSePzBwmNwWF2rO66FHdfqM9dp6j+JyMSbqKaIokvKicsfKuUMXkIR2SQVndlyd7bsTE6ZhlWnT0S+gWB90zms2qQ7FIsp9rMbk0u2pOrs5JjOa0x9szsJqcl2VmpnZQe4fioAB/mUbVghpNLs5s+zUxtOaYqIphCeDuaWguARTPAKOiVHeEVGUKxR2RrFVq9gvCSHHv5cwvKrW9M6ymEYHyUU4JW2CocefPCR/PRjpRnG4M2wspeY2kvkIPwdKvsrxz+Uj8BDkMrpKaUZws97cLNP2esVDobAeQjrffKe7jU9fPFl8cVNueZma/1QoxwMyvV+/jc3rg/KsFMDd7HVs7znO48L5mq+bS4doenBR3/P1XzLXOU/vz53rqe9/AVzHZwzV33w/83VMha/ALS2HFxbRt/GW8YzpvmCc6XkvJ8n5jLEfOHq6uxVCFcKxN20aa7A5Gjr5yXT3TQxVwh+l9pRUsHXqa9K974p31ucsd1Pt4znbWszR9yMaSVPjMWJ8TxaLtrmoGHcOJpBi6XMat44Fr8yErNOpK0TGdt82jgSaxlNM5NptJCmxmNXRgL/4hP/eegf7hl4mZFSjPTa1bRazkwX01kV9hEuBpViMFdEkowkdaZYCUjgqkbmQWlRDWZPw6BSiX/x4PtyBTw/W97MqQ8K6ze2VAarfkGOfVrJTFeYJLxIRVir11xQ43IxnlUZXqaiYgCrQAynmKhIwRFZ1ZAgJVC+S2F442nVr8lWTc1tBoxEJSZiWnOvkcza6KwDrl5wO+ugJyiaddi97WbeYue77Txt5zvMUYKWGG7LykkMHTWaYcW9duynJYfZR3DKgJALiLJf8LXDf4PGfk5gBKGL7DSyGHG5AIsdbKfBANc876B5uOwhaLNDyAF20mB4593L8RdI05YM",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -3097,33 +3181,30 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "years": null,
    "feel": 4,
    "bassspot": 3,
+   "places": 3,
    "crowd": 3,
    "surround": 3,
-   "accel": null,
-   "unhear": null,
    "spots": 3
   },
   "subjects": {
    "years": 0,
    "feel": 4,
    "bassspot": 3,
+   "places": 3,
    "crowd": 4,
    "surround": 3,
-   "accel": 4,
-   "unhear": 5,
    "spots": 2
   },
   "extra": [
-   "accel",
    "crowd",
+   "places",
    "spots",
-   "surround",
-   "unhear"
+   "surround"
   ],
   "winners": []
  }
