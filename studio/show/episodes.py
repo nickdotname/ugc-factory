@@ -329,6 +329,10 @@ Every like and comment gives the band one dollar.
 
 
 
+
+
+
+
 # Day 7 (2026-12-28). Nobody voted on day 6 (four likes, no comments), so Gary votes: stay married. Half the building makes the band HIS landlords; they
 # fine him with his own rules (day 2's dogs, day 4's kayak, day 5's scream), buy suits with it and turn into him. Their half is the bottom one, with
 # the hole, the pipe and the boiler; the song is "68 degrees", which is what a New York landlord owes a tenant by day. The flood lifts day 4's
@@ -356,22 +360,22 @@ def _E7():
     [("So they use his own rules on him.", S('W6', prop='sign:RULES;BY GARY', clip=BOTH, cast=dict(red=P('point', -.95, .2, .3), blue=P('point', .95, .2, -.3)), sfx=[('hit', 0, .6)])),
      ("One kayak. Fifty dollars.", S('W6', prop='parked:', cast=dict(red=P('point', -.86, .3, .3), gary=P('sulk', .82, .75, -.3)), clip=['red'], bub=[('-$50', 'Fifty', 800, 860)], debt=(50, 'Fifty', 'GARY PAID'), sfx=[('thud', 0), ('ding', 'Fifty')])),
      ("Twelve dogs. Six hundred.", S('room', prop='pack:12', cast=dict(gary=P('slump', 0, .3)), bub=[('-$600', 'Six', 560, 760)], debt=(650, 'Six'), sfx=[('bark', .1), ('bark', .4), ('bark', .7), ('ding', 'Six')])),
-     ("Gary screams.", S('garyX', set='plum', cast=dict(gary=P('high', 0)), move=(0, 0, -.4), sfx=[('siren', .25, .6)], hold=.1)),
+     ("Gary screams.", S('garyX', set='plum', cast=dict(gary=P('high', 0)), move=(0, 0, -.4), sfx=[('siren', .25, .6)], hold=.35)),
      ("No screaming. That's sixty.", S('W6', prop='sign:NO;SCREAMING', cast=dict(red=P('arms', -.95, .2, .3), blue=P('arms', .95, .2, -.3)), clip=[], bub=[('-$60', 'Sixty', 540, 790)], debt=(710, 'Sixty'), sfx=[('hit', 0), ('ding', 'Sixty')], hold=.15))]]
     st['fit'] = SU
     E += [
     [("They spend it all on suits.", S('two', set='sun', cast=DUO('proud', 'proud'), stamp=('SUITS', 'yellow', 'suits'), debt=(4, 'suits', 'THE BAND HAS'), sfx=[('win', 'suits', .7)])),
      ("And clipboards.", S('twoV', set='coral', clip=BOTH, cast=DUO('phone', 'phone'), look=dict(red=[0, 0], blue=[0, 0]), sfx=[('pop', .15), ('pop', .4)])),
-     ("By lunch, they give a pigeon a ticket.", S('P7', prop='pigeon:', clip=BOTH, fine=1.15, cast=dict(red=P('phone', -.62, .3, .3), blue=P('phone', .62, .3, -.3)), look=dict(red=[.3, -1], blue=[-.3, -1]), sfx=[('hit', 'ticket')])),
+     ("By lunch, they give a pigeon a ticket.", S('P7', prop='pigeon:', clip=BOTH, fine=1.2, cast=dict(red=P('phone', -.62, .3, .3), blue=P('phone', .62, .3, -.3)), look=dict(red=[.3, -1], blue=[-.3, -1]), sfx=[('hit', 'ticket')])),
      ("By dinner, they have mustaches.", S('two', set='plum', stache=1, clip=BOTH, cast=DUO('arms', 'arms'), sfx=[('pop', 'mustaches'), ('boing', 'mustaches', .6)], hold=.1)),
      ("They turned into Gary.", S('trio', set='sea', stache=2, cast=dict(red=P('blank', -.70, .1, .12), gary=P('freeze', 0, .45, 0), blue=P('blank', .70, .1, -.12)), move=(0, 0, -.5), stamp=('3 GARYS', 'yellow', 'Gary'), sfx=[('boom', 'Gary')], hold=.5))]]
     st['stache'] = 1
     E += [
     [("Then they go to see their half.", H(clip=BOTH, cast=dict(red=P('hopeful', -.5, .95, .3), blue=P('hopeful', .35, .95, .1)), sfx=[('whoosh', 0)])),
      ("It's the bottom half.", H('BM', cast=dict(red=P('freeze', -.42, .35, .2), blue=P('freeze', .42, .35, -.2)), clip=BOTH, sfx=[('error', 'bottom')])),
-     ("Gary kept the top.", H('GG', cast=dict(gary=P('proud', -.25, .1, .1, 2.06)), sfx=[('chime', 0)])),
+     ("Gary kept the top.", H('GG', cast=dict(gary=P('proud', -.40, .1, .1, 2.06)), sfx=[('chime', 0)])),
      ("Theirs has the hole,", H('BR', cast=dict(blue=P('blank', .25, .3, .2), gary=P('look', 1.12, .2, -.3, 2.06)), look=dict(blue=[.5, 1]), sfx=[('thud', 'hole')])),
-     ("the pipe,", H('BR', cast=dict(red=P('look', .05, .1, .4)), jet=[.5, 1.6, .1, .2, .8, 2.0, -.7], sfx=[('static', .1, .3)], move=(-.1, .1, -1.2))),
+     ("the pipe,", H('BR', cast=dict(red=P('look', .05, .1, .4)), jet=[.5, 1.6, .1, .2, .8, 2.0, -.7], sfx=[('static', .1, .3)], hold=.2, move=(-.1, .1, -1.2))),
      ("and the boiler.", H('BL', cast=dict(red=P('freeze', -.40, .25, -.3)), shake=.8, steam=1, sfx=[('boom', 'boiler', .6)], hold=.25))],
     [("Fixing it costs nine thousand dollars.", H('BL', cast=dict(blue=P('phone', -.40, .25, -.2)), clip=['blue'], stamp=('$9,000', 'red', 'nine'), steam=1, sfx=[('thud', 'nine')])),
      ("They have four.", S('two', set='plum', cast=DUO('blank', 'shrug'), stamp=('$4', 'green', 'four'), sfx=[('ding', 'four')], hold=.4)),
@@ -387,14 +391,14 @@ def _E7():
         (3.3, H('BM', cast=dict(red=P('high', -.42, .3, .2, .72), blue=P('high', .42, .3, -.2, .72)), tilt=dict(red=.35, blue=-.35), clip=['blue'], broke=1, pk=1, water=[1.2, 1.35], sing=1, sfx=[('bark', .1), ('hit', .3), ('bark', .6)]))]),
     [("The basement is a lake now.", H('H7', cast=dict(red=P('slump', -.45, .3, .2, .75), blue=P('shrug', .35, .3, -.2, .75), gary=P('blank', -.72, .1, .2, 2.06)), broke=1, pk=1, water=[1.38, 1.38], sfx=[('whoosh', 0, .5)])),
      ("But somebody parked a kayak down there.", H('BM', cast=dict(red=P('look', -.62, .1, .3, .72)), yak=dict(x=1.5, y=1.27, to=[.22, 1.27]), broke=1, pk=3, water=[1.38, 1.38], sfx=[('ding', 'kayak')])),
-     ("So the water lifts them up,", H('BM', cast=dict(red=P('glad', 0), blue=P('row', 0)), crew=BOTH, yak=dict(x=.64, y=1.08, to=[.78, 1.42], r1=.6), broke=1, pk=3, water=[1.25, 1.68], sfx=[('whoosh', .2)])),
-     ("through the hole,", H('H7', cast=dict(red=P('high', 0), blue=P('high', 0), gary=P('look', -.85, .1, .3, 2.06)), crew=BOTH, yak=dict(x=.74, y=1.25, to=[.70, 2.75], r=.95, r1=1.15), jet=[.72, 1.9, 0, 1.9, .3, 2.4, .1], broke=1, pk=2, water=[1.8, 1.95], move=(0, .2, -1.2), foc=.7, sfx=[('boing', 0), ('static', 0, .6)])),
+     ("So the water lifts them up,", H('BK', cast=dict(red=P('glad', 0), blue=P('glad', 0)), crew=BOTH, yak=dict(x=.60, y=1.08, to=[.66, 1.46], r1=.16), broke=1, pk=3, water=[1.25, 1.68], sfx=[('whoosh', .2)])),
+     ("through the hole,", H('H7', cast=dict(red=P('high', 0), blue=P('high', 0), gary=P('look', -.85, .1, .3, 2.06)), crew=BOTH, yak=dict(x=.74, y=1.25, to=[.70, 2.75], r=.95, r1=1.15), jet=[.72, 1.9, 0, 1.9, .3, 2.4, .1], broke=1, pk=2, water=[1.8, 1.95], move=(0, .2, -1.2), foc=.7, sfx=[('boing', 0), ('static', 0, .6)], hold=.35)),
      ("and into Gary's living room.", H('GG', cast=dict(red=P('high', 0), blue=P('high', 0), gary=P('freeze', -.72, .3, .2, 2.12)), crew=BOTH, yak=dict(x=.72, y=2.9, to=[.42, 2.12], r=1.0, r1=.04, k=.5), jet=[.72, 1.95, 0, 1.4, .3, 2.2, .1], broke=1, pk=2, water=[2.02, 2.28], sfx=[('crash', .55), ('bark', .9)], hold=.1)),
-     ("Gary checks.", H('GL', cast=dict(gary=P('phone', -1.0, .3, .3, 2.12)), therm=[-.60, 2.95, .74], broke=1, water=[2.28, 2.30], sfx=[('tick', .1), ('tick', .3), ('tick', .5)])),
+     ("Gary checks.", H('GL', cast=dict(gary=P('phone', -1.0, .3, .3, 2.12)), therm=[-.60, 2.95, .74], broke=1, water=[2.28, 2.30], sfx=[('tick', .1), ('tick', .3), ('tick', .5)], hold=.2)),
      ("Sixty-eight degrees.", H('GG', cast=dict(red=P('blank', 0), blue=P('blank', 0), gary=P('glad', -.72, .3, .2, 2.12)), crew=BOTH, yak=dict(x=.45, y=2.12, r=.02), stamp=('68\u00b0', 'red', 'Sixty'), bub=[('finally.', 'degrees', 260, 800)], broke=1, pk=2, water=[2.30, 2.30], sfx=[('win', 'degrees', .8)], hold=.35))],
     [("Then a coffin floats in.", H('GW', cast=dict(red=P('blank', 0), blue=P('freeze', 0)), look=dict(red=[1, 0], blue=[1, 0]), crew=BOTH, yak=dict(x=-.48, y=2.12, r=.02), cof=[1.9, .74, 2.12, 0], cofz=.5, broke=1, pk=2, water=[2.30, 2.30], sfx=[('bell', 0, .8)])),
      ("It's the dead guy.", H('GR', cast=dict(dead=P('proud', .55, .42, 0, 2.18)), cof=[.55, .55, 2.12, 0], cofz=.42, open=1, broke=1, water=[2.30, 2.30], sfx=[('boing', 'dead')], hold=.15)),
-     ("He was napping.", H('GR', cast=dict(dead=P('talk', .55, .42, 0, 2.18)), cof=[.55, .55, 2.12, 0], cofz=.42, open=1, broke=1, water=[2.30, 2.30], move=(0, 0, -.8), bub=[('what year is it', 'napping', 540, 700)], sfx=[('pop', 'napping')], hold=.2)),
+     ("He was napping.", H('GR', cast=dict(dead=P('talk', .55, .42, 0, 2.18)), cof=[.55, .55, 2.12, 0], cofz=.42, open=1, broke=1, water=[2.30, 2.30], move=(0, 0, -.8), bub=[('what year is it', 'napping', 540, 620)], sfx=[('pop', 'napping')], hold=.2)),
      ("And Gary says, Dad?", S('garyX', set='sea', cast=dict(gary=P('freeze', 0)), bub=[('dad?', 'Dad', 560, 600)], move=(0, 0, -.5), sfx=[('boom', 'Dad'), ('pop', 'Dad')], hold=.6))],
     [("It's Dad's building. All of it.", S('W6', prop='house:dad', cast=dict(dead=P('proud', 0, .7), gary=P('slump', -.78, .3, .3), groom=P('glad', .78, .3, -.3)), sfx=[('bell', 0), ('thud', 'All')])),
      ("And he wants somebody out.", S('W6', prop='house:dad', cast=dict(dead=P('point', 0, .75), gary=P('freeze', -.86, .2, .4), red=P('freeze', .66, .15, -.3), blue=P('freeze', 1.1, -.35, -.4)), bub=[('OUT.', 'out', 540, 960)], sfx=[('hit', 'somebody'), ('boom', 'out')], hold=.35))],

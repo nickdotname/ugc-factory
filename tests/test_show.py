@@ -161,3 +161,13 @@ def test_the_light_that_is_squeezed_is_opened_again():
     assert PAGE.count("gl_FragColor.rgb /= 1. + max(") == 1 and PAGE.count("a /= max(1. - max(") == 1
     assert "was = 'a = a * 1.02;'" in PAGE and PAGE.count("a = a * 1.02;") == 2      # the line it opens before is still there
     assert "dFdx(cl)" not in PAGE, "bumps from dFdx(height) come out in 2x2 blocks"
+
+
+def test_a_swear_in_the_song_is_printed_with_stars():
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import show_video as SV
+    assert [SV.clean(w) for w in ("bitch", "fuckin'", "Shit", "cool", "degrees")] == ["b****", "f***in'", "S***", "cool", "degrees"]
+
+
+def test_all_clay_shares_one_shader():
+    assert "m.customProgramCacheKey = () => 'clay';" in PAGE, "a program a lump runs a big set out of memory"
