@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28 (Dylan: "a huge bank of trippy theories"): [[trippy-bank]], sixty ideas for the painted conversations on @psychedelic.station, each with its being, its person and its line; the talking mushroom is next.
 - 2026-12-28: Silver and Gold lyrics corrected (Dylan): "if you gon' come for me, you better not miss" (was "don't") and "is going in a pit" (was "is throwing in a pen") (`studio/songs/silver-and-gold/lines.json`; the timings are unchanged). Videos already rendered keep the old words.
 - 2026-12-28 (Dylan): @rocket.league.lit is **@anime.vs.science** now (renamed on Instagram): famous scientists in anime-style 3D fights, posted by hand; commenters pick the next fighter, asked in the caption. The rocket campaign and its nightly target are paused; handles changed in accounts.yaml, dash_data.py, replies.py and learn.py. [[accounts]]
 - 2026-12-28 (Dylan: "let's go through and optimize" psychedelic, nostalgia, arcade): the first second decides it. On @psychedelic.station since 12-18, 0 of 30 posts that over 55% skipped at once passed 600 views, 16 of 20 under 45% did. So: tripintro 3 to 4, harmo 1 to 2, triptake and mind out; @retro.vibes.arcade: arcade3d 1 to 2, claw and carts out; @nostalgia.hub.vhs (best of two weeks: 238): inside out, two a day, the toys come forward, four old stock posts taken back. The dead bulb race booked 12-29 17:00 on @algorithm.races.
