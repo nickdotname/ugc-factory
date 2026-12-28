@@ -74,6 +74,9 @@ BAND = {'close_quarters_ig'}            # the band's own account doesn't tag its
 # A person's own account: only the trial reels this engine posted there are answered (2026-12-22, Dylan: "gpt is still
 # responding on my Instagram. It should only do it for trial reels"). Anything he posts himself is his to answer.
 TRIALS_ONLY = {'dylancantor23_ig'}
+# 2026-12-27, Dylan: "let's not have the gpt respond on the trial reels of my face. I will respond to those personally". Such a
+# post is booked with an `about` that begins with these words; nothing under it is answered, song questions included.
+HIS_FACE = 'Dylan of Close Quarters'
 
 
 OUR_IDS = {i for i, _ in ACCOUNTS.values()}
@@ -167,7 +170,7 @@ def trial_ids():
         try:
             with open(f) as fh: d = json.load(fh)
         except Exception: continue
-        if d.get('media_id') and d.get('trial') is True and not d.get('trial_refused'): out.add(str(d['media_id']))
+        if d.get('media_id') and d.get('trial') is True and not d.get('trial_refused') and not str(d.get('about') or '').startswith(HIS_FACE): out.add(str(d['media_id']))
     return out
 
 
