@@ -579,8 +579,8 @@ The connect worker's name in Cloudflare is not `cq-connect`; `scripts/cloudflare
 
 ## Instagram, not our file or Buffer, decides who gets 1080p (2026-12-28, Dylan: "this high def fix we tried to do hasnt worked still")
 Read off about 190 public reels in one evening.
-- **Seen:** every file we sent was 1080x1920. Every reel under half an hour old was 720p, on five pages that post straight to Instagram; one was watched
-  changing to 1080p about 35 minutes after it was posted, untouched (DheU8FBBa7x). A reel left at 720p has only Instagram's plain set of versions, a 1080p one its better set.
+- **Seen:** every file we sent was 1080x1920. Every reel under half an hour old was 720p, on five pages that post straight to Instagram; four of the five
+  were then seen to change to 1080p 30 to 35 minutes after they were posted, untouched (DheU8FBBa7x, DheWuKugfTA, DheXOP6htl3, DheW8ufhEH8). A reel left at 720p has only Instagram's plain set of versions, a 1080p one its better set.
 - **Seen:** views go with it, but are no rule. Of reels with a view count, 0 of 14 under 100 views were 1080p, 51 of 73 with 100-250, 16 of 18 with 250-500,
   54 of 55 above. The odd ones: Gary day 1 with 337 views is 720p, day 4 with 313 is 1080p.
 - **Seen:** it happens without Buffer: @close__quarters 10 of 12 at 720p, and psychedelic.station's DhbeZ3WhFhC, 77 s, 522 views, still 720p after a day.
