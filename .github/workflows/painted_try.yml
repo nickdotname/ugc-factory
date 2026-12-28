@@ -2,14 +2,15 @@
 #   "read guy_soft flat ..."            the free voices, every take (artifacts read-*)
 #   "stills SHOT:0.5,1.2 ... 60 24"     single pictures at seconds of the film ("stills 0.5,3.2,8 60 24": scale %, samples)
 #   "film 60 24"  /  "part 12.0-15.5 60 24"
-# Results are the run's artifacts, two days. Nothing is posted.
+#   "keep 1234567"                      the readings of an earlier run, without reading again
+# Results land on the branch painted-out (read/, stills/, film/). Nothing is posted.
 name: painted-try
 on:
   push:
     branches: [painted-talk-try]
 permissions:
   contents: read
-concurrency: {group: painted-try, cancel-in-progress: false}
+concurrency: {group: "painted-${{ github.sha }}", cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -23,8 +24,9 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re, sys
-          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('read', 'stills', 'film', 'part') else 'none'; jobs = []; args = ''
+          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part') else 'none'; jobs = []; args = ''
           if what == 'read': jobs = [x for x in w[1:] if re.fullmatch(r'[a-z_]+', x)]
+          elif what == 'keep': args = w[1] if re.fullmatch(r'\d+', w[1]) else ''
           elif what != 'none':
               sys.path.insert(0, 'studio/painted'); import timeline as T
               num = [x for x in w[1:] if re.fullmatch(r'\d+', x)][-2:] or ['60', '24']; args = ' '.join(num); N = T.N; f = []
@@ -49,12 +51,13 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
-          python -u studio/painted/read.py ${{ matrix.v }} out
-      - uses: actions/upload-artifact@v4
+          mkdir -p out; set -o pipefail; python -u studio/painted/read.py ${{ matrix.v }} out 2>&1 | tee out/${{ matrix.v }}.log
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: {name: "read-${{ matrix.v }}", path: out, retention-days: 3}
   draw:
     needs: plan
-    if: needs.plan.outputs.what != 'none' && needs.plan.outputs.what != 'read'
+    if: contains(fromJSON('["stills","film","part"]'), needs.plan.outputs.what)
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy: {fail-fast: false, max-parallel: 12, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
@@ -65,6 +68,32 @@ jobs:
       - run: |
           set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy scikit-image "bpy>=4.2,<5"
-          python3 studio/painted/render.py --frames "${{ matrix.f }}" --out out ${{ needs.plan.outputs.args }} | grep -E "@@|rror|Trace|File|line"
+          mkdir -p out; python3 studio/painted/render.py --frames "${{ matrix.f }}" --out out ${{ needs.plan.outputs.args }} 2>&1 | grep -E "@@|rror|Trace|File|line" | tee out/draw-${{ strategy.job-index }}.log
       - uses: actions/upload-artifact@v4
         with: {name: "draw-${{ strategy.job-index }}", path: out, retention-days: 2, if-no-files-found: error}
+  out:
+    needs: [plan, read, draw]
+    if: always() && needs.plan.outputs.what != 'none' && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: {contents: write, actions: read}
+    env: {T: "${{ github.token }}", GH_TOKEN: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", OLD: "${{ needs.plan.outputs.args }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          mkdir -p in out; if [ "$WHAT" = keep ]; then gh run download "$OLD" -D in; else gh run download "$GITHUB_RUN_ID" -D in; fi
+          case "$WHAT" in
+            read|keep) mkdir -p out/read; cp -r in/*/. out/read/;;
+            stills) mkdir -p out/stills; cp in/*/*.jpg in/*/*.log out/stills/;;
+            *) bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
+               mkdir -p out/film frames; cp in/*/*.jpg frames/; cat in/*/*.log > out/film/draw.log; python3 studio/painted/finish.py frames "out/film/$WHAT.mp4";;
+          esac
+          url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf o; git clone -q --depth 1 --branch painted-out "$url" o 2>/dev/null || { git init -q -b painted-out o; git -C o remote add origin "$url"; }
+            cp -r out/. o/; git -C o add -A; git -C o commit -qm "painted $WHAT" || exit 0
+            git -C o push -q origin painted-out && exit 0
+            sleep $((i * 5))
+          done; exit 1
