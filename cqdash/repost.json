@@ -18,10 +18,10 @@
    "what": "groove · scoop · lagoon · star",
    "posted": "2026-12-27T21:26:53.201238Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/cfa0a3d8-67e3-4145-8081-10ab621b3428.mp4",
-   "score": 1186.7,
-   "views": 107866,
-   "shares": 4,
-   "saves": 19
+   "score": 1459.0,
+   "views": 133100,
+   "shares": 5,
+   "saves": 22
   },
   {
    "handle": "algorithm.races",
@@ -40,8 +40,8 @@
    "what": "pond · loops",
    "posted": "2026-12-28T02:57:04.179444Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-26/e05aaffa-f2a7-47fb-97e5-0a85c83047c7.mp4",
-   "score": 126.9,
-   "views": 6686,
+   "score": 133.7,
+   "views": 7373,
    "shares": 7,
    "saves": 1
   },
@@ -52,10 +52,20 @@
    "what": null,
    "posted": "2026-12-28T01:06:59.057005Z",
    "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4",
-   "score": 121.1,
-   "views": 1307,
+   "score": 121.5,
+   "views": 1353,
    "shares": 10,
    "saves": 7
+  },
+  {
+   "handle": "8bit.tests",
+   "song": "Passage (Waiting)",
+   "style": "oddone",
+   "what": "choir · shut · one",
+   "posted": "2026-12-28T00:26:29.216504Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4",
+   "score": 102.0,
+   "views": 10205
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -68,16 +78,6 @@
    "views": 1162,
    "shares": 9,
    "saves": 4
-  },
-  {
-   "handle": "8bit.tests",
-   "song": "Passage (Waiting)",
-   "style": "oddone",
-   "what": "choir · shut · one",
-   "posted": "2026-12-28T00:26:29.216504Z",
-   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4",
-   "score": 86.8,
-   "views": 8683
   },
   {
    "handle": "algorithm.races",
