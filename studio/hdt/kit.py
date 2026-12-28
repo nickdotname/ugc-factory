@@ -155,6 +155,15 @@ def mat(name, col=None, rough=.45, coat=0., sheen=0., metal=0., emit=0., bump=0.
     return m
 
 
+CUTS = set()                                                                    # frames that start a new shot: nothing is blurred across them
+def cut_keys(o, paths, f, prev):
+    '''The old place is held up to the cut, the new one is there from it on.'''
+    if f in CUTS and prev is not None:
+        new = [np.array(getattr(o, p)) for p in paths]
+        for p, v in zip(paths, prev): setattr(o, p, v); o.keyframe_insert(p, frame=f - .51)
+        for p, v in zip(paths, new): setattr(o, p, v); o.keyframe_insert(p, frame=f - .49)
+
+
 def key(ob, path, f, val, index=-1):
     """One keyframe, straight lines between them (frames are written one by one)."""
     if index >= 0: getattr(ob, path)[index] = val
@@ -168,8 +177,8 @@ def place(ob, F, fn):
     for f in sorted({g for x in F for g in (x - 1, x, x + 1)}):
         M = fn(f / FPS); M = np.diag([1e-4, 1e-4, 1e-4, 1.]) if M is None else M; l, q, s = Matrix(M.tolist()).decompose()
         if last is not None and last.dot(q) < 0: q = -q
-        last = q; ob.location = l; ob.rotation_quaternion = q; ob.scale = s
-        for p in ('location', 'rotation_quaternion', 'scale'): ob.keyframe_insert(p, frame=f)
+        last = q; PS = ('location', 'rotation_quaternion', 'scale'); prev = [np.array(getattr(ob, p)) for p in PS] if f > min(F) - 1 else None; ob.location = l; ob.rotation_quaternion = q; ob.scale = s; cut_keys(ob, PS, f, prev)
+        for p in PS: ob.keyframe_insert(p, frame=f)
 
 
 def linear():
@@ -188,7 +197,8 @@ def camera(F, fn, fstop=0.):
     for f in sorted({g for x in F for g in (x - 1, x, x + 1)}):
         e, a, fov, roll, foc = fn(f / FPS); q = (Vector(a) - Vector(e)).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll)
         if last is not None and last.dot(q) < 0: q = -q
-        last = q; o.location = e; o.rotation_quaternion = q; cd.lens = 12 / math.tan(math.radians(fov) / 2); cd.dof.focus_distance = foc
+        last = q; PS = ('location', 'rotation_quaternion'); prev = [np.array(getattr(o, p)) for p in PS] if f > min(F) - 1 else None; pl = cd.lens; o.location = e; o.rotation_quaternion = q; cd.lens = 12 / math.tan(math.radians(fov) / 2); cd.dof.focus_distance = foc; cut_keys(o, PS, f, prev)
+        if f in CUTS and prev is not None: ln_ = cd.lens; cd.lens = pl; cd.keyframe_insert('lens', frame=f - .51); cd.lens = ln_; cd.keyframe_insert('lens', frame=f - .49)
         o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion', frame=f); cd.keyframe_insert('lens', frame=f); cd.dof.keyframe_insert('focus_distance', frame=f)
     return o
 

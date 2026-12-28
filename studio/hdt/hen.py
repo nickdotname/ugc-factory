@@ -42,7 +42,7 @@ def hen_p(t):
         p['feet'] = [hen.FOOT * V(1, z, 1) + V(sit * .10, z * .05 * n, .07 * care * max(0, z * sw)) for z in (-1, 1)]
         p['feet'] = [ap(T(0, 0, 0) @ R('z', p['yaw']), f[None])[0] for f in p['feet']]
     else:
-        lay = bump(t, E0 - .28, E0 - .02, E0 + .02, E0 + .14); g2 = clamp((t - GULP - .10) / .62); inb = bump(t, GULP + .55, GULP + .72, W['it2'] + .25, W['beat']); cal = 1 - bump(t, .55, .62, .95, 1.1)
+        OUT = W['out']; lay = max(bump(t, x - .28, x - .02, x + .02, x + .14) for x in (E0, OUT)); g2 = clamp((t - GULP - .10) / .62); inb = bump(t, GULP + .55, GULP + .72, W['it2'] + .25, W['beat']); cal = 1 - bump(t, .55, .62, .95, 1.1)
         p.update(gape=max([.95 * math.exp(-((t - x) / .07) ** 2) for x in (0., .27)] + [.30 * abs(chew), 1.35 * bump(t, GULP - .30, GULP - .10, GULP + .02, GULP + .12), .10 * strain]), beak=1 + 1.35 * bump(t, GULP - .28, GULP - .06, GULP + .06, GULP + .24), lids=[float(keys(t, [(0, .50), (.5, .55), (.8, .75), (1.2, .52), (E0 - .15, .55), (E0, .95, 'o'), (E0 + .3, .45), (C2 - .4, .50), (C2 - .2, .12), (GULP, .2), (GULP + .2, .95), (GULP + .6, .42), (W['it2'], .40), (W['it2'] + .25, .05), (W['beat'], .02), (D, .0)]))] * 2,
                  low=.55 * strain, brow=(.15 + .5 * bump(t, C2 - .3, C2 - .1, GULP, GULP + .3) + .5 * strain, .10 * (1 - strain) + .5 * strain - .25 * bump(t, C2 - .3, C2 - .1, GULP, GULP + .3)), gaze=(float(keys(t, [(0, .1), (.6, 0), (C2 - .35, 0), (C2 - .2, .35), (GULP, .1), (W['it2'], 0), (W['it2'] + .3, 0)])), float(keys(t, [(0, .2), (.6, 0), (C2 - .3, 0), (C2 - .15, .35), (GULP, .2), (W['it2'], 0)]))),
                  sq=.16 * lay - .16 * bump(t, E0, E0 + .06, E0 + .12, E0 + .30) + .10 * strain + .10 * bump(t, GULP + .62, GULP + .70, GULP + .75, GULP + .95), pitch=float(keys(t, [(0, .30), (.5, .28), (.8, -.10), (1.2, 0), (E0 - .1, -.10), (E0 + .1, .12), (E0 + .5, 0), (GULP - .3, .05), (GULP - .02, .24), (GULP + .2, -.12), (GULP + .6, 0), (D, -.02)])), bulge=[(1.15 - 1.35 * g2, .185 * (1 - .15 * g2))] if 0 < g2 < 1 else [], boxy=.62 * inb, puff=.13 * strain + .05 * inb, tail=.35 * lay - .3 * bump(t, E0, E0 + .05, E0 + .12, E0 + .3) + .1 * strain, wing=.12 * strain + .5 * bump(t, E0, E0 + .06, E0 + .15, E0 + .4) + .35 * bump(t, GULP, GULP + .1, GULP + .3, GULP + .6), bob=-.02 * strain)
@@ -58,7 +58,7 @@ def HB(t):
     return memo[q]
 
 # ---------- the loudspeaker in her chest
-fr, co = cone(); CHEST = T(.505, 0, .56) @ R('y', -.20)
+fr, co = cone(); CHEST = T(.535, 0, .56) @ R('y', -.20)
 def chest(t, pump=0.):
     k = back((t - D + .02) / .16, 2.2) * (1 - ss(BEER - .1, BEER + .12, t))
     return HB(t)[0] @ CHEST @ T(pump, 0, 0) @ S(k) if k > .01 else None
@@ -69,7 +69,7 @@ far = Farmer(); far.make('farmer', far.mats()); FR = T(-1.13, .06, 0)
 SPL = at(90.86)                                                                 # the egg meets his face
 def far_p(t):
     n = NIGHT(t); b = bob(t) * n; blast = math.exp(-4 * (t - D)) if t > D else 0.; hit = ring(t - SPL, 4.5, 6) ; land = ring(t - E0 - .42, 4, 7); lift = ss(E0 - .3, E0 + .1, t) * (1 - ss(E0 + 1., E0 + 1.5, t)); p = {}
-    look = float(keys(t, [(0, .1), (E0 + .35, .15), (E0 + .5, .55), (E0 + .95, .5), (E0 + 1.1, 0), (W['it2'], .05), (W['it2'] + .3, .25), (D, .2), (D + .4, .0)])); cam = ss(D + .6, D + 1.0, t) * (1 - ss(END - .8, END - .3, t))
+    look = float(keys(t, [(0, .1), (E0 + .35, .15), (E0 + .5, .55), (E0 + .95, .5), (E0 + 1.1, .1), (W['out'] + .35, .1), (W['out'] + .5, .55), (W['out'] + .8, 0), (W['it2'], .05), (W['it2'] + .3, .25), (D, .2), (D + .4, .0)])); cam = ss(D + .6, D + 1.0, t) * (1 - ss(END - .8, END - .3, t))
     p.update(root=FR, sq=.02 * math.sin(t * 2.2) + .035 * b + .05 * land, lean=.05 * lift + .16 * bump(t, W['it2'], W['it2'] + .5, D - .02, D + .05) - .30 * blast * min(1, (t - D) / .08) - .06 * hit * 2, hands=[V(.50 + .04 * lift - .10 * n, y * .19, .60 + .07 * lift - .05 * abs(land) + .03 * b + .06 * n) for y in (-1, 1)], hrot=[R('z', y * -.35) @ R('x', y * -1.1) for y in (-1, 1)], hp=look * .5 - .35 * blast * min(1, (t - D) / .08) - .4 * hit, hy=-.32 * cam, hr=.05 * math.sin(math.pi * (t - D) / .857) * n, lids=[mix(.50, .42, b) + .5 * math.exp(-((t - 1.2) / .05) ** 2) + .45 * math.exp(-((t - at(92.0)) / .06) ** 2) - .5 * blast] * 2, gaze=(0, look * .3 - .0), brow=(.35 * blast + .15 * b, .35 * blast + .5 * bump(t, at(91.3), at(91.5), at(92.3), at(92.5))), mous=.25 * b - .9 * blast + .15 * math.sin(t * 3))
     up = clamp((t - D - .02) / 1.55)
     p['hat'] = T(-.25 * math.sin(math.pi * up), .1 * math.sin(math.pi * up), 2.9 * up * (1 - up) * 1.35 + .02 * b) @ R('y', 6.283 * up * 1.) @ R('x', .5 * math.sin(math.pi * up)) if 0 < up < 1 else T(0, 0, .035 * hop(t, 1.)[0] * n + (.05 * max(0, ring(t - D - 1.57, 4, 8))))
@@ -98,7 +98,8 @@ def egg1(t):
     c = BK(t)[:3, 3] + V(.05, .03, .155)
     if x < TF: k = clamp(x / TF); p = mix(P0, c, k) + V(0, 0, 1.15 * k * (1 - k)); s = back((x + .05) / .1); st = 1 + .25 * math.sin(math.pi * k); return T(p) @ R('y', -1.2 - 3.0 * k) @ S(1.1 * s / st ** .5, 1.1 * s / st ** .5, 1.1 * s * st)
     return T(c + V(0, 0, .03 * max(0, ring(x - TF, 3, 8)))) @ R('y', -4.2) @ S(1.1)
-place(e1, F, egg1); e2 = inst(eg, np.eye(4))
+place(e1, F, egg1)
+e3 = inst(eg, np.eye(4)); place(e3, F, lambda t: None if t < W['out'] - .05 else (lambda M: None if M is None else (M if t - W['out'] < TF else BK(t) @ T(-.03, .07, .20) @ R('y', .9) @ S(1.1)))(egg1(E0 + min(t - W['out'], 9)) if t < D else None)); e2 = inst(eg, np.eye(4))
 def egg2(t):                                                                    # out of her wing, over her head, into his face
     a = THREW + .02
     if not a - .3 < t < SPL: return None
@@ -176,7 +177,7 @@ def puffs(t0, at0, n, R_, size, up=.25, life=.75):
             if x < 0 or x > 1: return None
             e = 1 - (1 - x) ** 3; return T(V(*at0) + V(math.cos(a) * r * e, math.sin(a) * r * e, .10 + up * e)) @ R('z', w) @ S(s_ * max(1e-3, math.sin(math.pi * min(1, .15 + x * .85)) ** .8))
         place(o, F, pf)
-puffs(D, (0, 0, 0), 18, 1.55, 1.7); puffs(E0, (-.52, 0, .5), 7, .20, .55, .05, .35); puffs(GULP + .02, (.98, .2, .02), 7, .25, .45, .1, .35); puffs(BEER + .40, (1.1, .3, 0), 7, .3, .5, .05, .4)
+puffs(D, (0, 0, 0), 18, 1.55, 1.7); puffs(E0, (-.52, 0, .5), 7, .20, .55, .05, .35); puffs(W['out'], (-.52, 0, .5), 7, .20, .55, .05, .35); puffs(GULP + .02, (.98, .2, .02), 7, .25, .45, .1, .35); puffs(BEER + .40, (1.1, .3, 0), 7, .3, .5, .05, .4)
 
 # shades fall on her for "I don't care"
 sd = shades(); SD0 = CARE + .02
@@ -216,7 +217,7 @@ def keyed(o, fn):
     for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): o.data.energy = fn(f / FPS); o.data.keyframe_insert('energy', frame=f)
 keyed(lamp('SUN', 'sun', (0, 0, 9), (-4.2, 5.0, 2.2), (1., .93, .80), 4.6, .05), lambda t: mix(4.6, .12, NIGHT(t)))
 keyed(lamp('AREA', 'key', (3.4, -2.6, 3.0), (0, 0, .9), (1., .90, .80), 0, 1.6), lambda t: 330 * NIGHT(t))
-keyed(lamp('SUN', 'moon', (0, 0, 9), (-5, 3, 3), C('8E7BFF'), 0, .2), lambda t: 1.6 * STEP3(t) * (.85 + .15 * kick(t, 5)))
+keyed(lamp('SUN', 'moon', (0, 0, 9), (-5, 3, 3), C('8E7BFF'), 0, .2), lambda t: 2.6 * STEP3(t) * (.85 + .15 * kick(t, 5)))
 ce = ST['cloudmat'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): ce.default_value = mix(.62, .10, NIGHT(f / FPS)); ce.keyframe_insert('default_value', frame=f)
 MAG, CYA, YEL = C('FF2E93'), C('19D3FF'), C('FFC23A'); sway = lambda t, p=0: .5 + .5 * math.sin(2 * math.pi * (t - D) / 3.43 + p)
@@ -231,9 +232,9 @@ for i, (y, z, cl) in enumerate([(-1.6, 2.7, MAG), (-.9, 3.4, CYA), (.0, 3.95, YE
 # ---------- the camera: one move
 O_ = BEATS[0]
 KE = [(0, (1.02, -1.62, .44)), (.45, (1.05, -1.66, .47)), (.95, (.78, -2.0, .85)), (E0 - .22, (-.42, -2.85, .86), 'e'), (E0 + .55, (-.50, -2.75, .88)), (W['but'] + .15, (-.35, -2.75, .88)), (C2 - .02, (1.18, -2.25, .82), 'e'), (GULP - .05, (1.22, -2.15, .80)), (GULP + .55, (1.35, -2.0, .95)), (W['it2'] + .05, (1.75, -1.75, .95)), (W['beat'] - .02, (2.10, -1.08, .98), 'e'), (D, (2.02, -1.02, .98)),
-      (D + .16, (3.75, -1.52, .92), 'o'), (at(88.05), (3.35, -1.60, .78)), (at(88.45), (4.3, -1.3, 1.05), 'o'), (at(89.5), (4.1, -1.05, 1.05)), (THREW + .1, (3.45, -1.25, 1.05)), (at(90.75), (2.55, -1.10, 1.42)), (at(92.3), (2.10, -1.05, 1.48)), (CARE + .12, (6.2, -3.2, 1.85), 'e'), (at(95.0), (5.7, -2.7, 1.6)), (at(95.8), (3.1, -1.35, .80), 'e'), (BEER - .2, (3.1, -1.55, .85)), (END - .10, (1.02, -1.62, .44), 'e'), (END, (1.02, -1.62, .44))]
+      (D + .16, (3.75, -1.52, .92), 'o'), (at(88.05), (3.35, -1.60, .78)), (at(88.45), (4.3, -1.3, 1.05), 'o'), (at(89.5), (4.1, -1.05, 1.05)), (THREW + .1, (3.45, -1.25, 1.05)), (at(90.75), (2.55, -1.10, 1.42)), (at(92.3), (2.10, -1.05, 1.48)), (CARE + .12, (5.9, -4.0, 2.0), 'e'), (at(95.0), (5.5, -3.4, 1.8)), (at(95.8), (3.1, -1.35, .80), 'e'), (BEER - .2, (3.1, -1.55, .85)), (END - .10, (1.02, -1.62, .44), 'e'), (END, (1.02, -1.62, .44))]
 KA = [(0, (.80, 0, .40)), (.45, (.76, 0, .42)), (.95, (.50, 0, .88)), (E0 - .22, (-.42, 0, .84), 'e'), (E0 + .55, (-.55, 0, .86)), (W['but'] + .15, (-.50, 0, .86)), (C2 - .02, (.72, .05, .72), 'e'), (GULP - .05, (.72, .05, .62)), (GULP + .22, (.45, 0, .98)), (W['it2'] + .05, (.28, 0, .92)), (W['beat'] - .02, (.12, 0, .93), 'e'), (D, (.12, 0, .93)),
-      (D + .16, (-.10, .02, 1.26), 'o'), (at(88.05), (-.05, .02, 1.16)), (at(88.45), (-.3, .05, 1.42), 'o'), (at(89.5), (-.3, .05, 1.38)), (THREW + .1, (-.15, .02, 1.22)), (at(90.75), (-.95, .06, 1.62)), (at(92.3), (-1.0, .06, 1.62)), (CARE + .12, (-1.2, .55, 1.72), 'e'), (at(95.0), (-1.1, .50, 1.68)), (at(95.8), (-.05, .0, 1.02), 'e'), (BEER - .2, (.0, 0, 1.05)), (END - .10, (.80, 0, .40), 'e'), (END, (.80, 0, .40))]
+      (D + .16, (-.10, .02, 1.26), 'o'), (at(88.05), (-.05, .02, 1.16)), (at(88.45), (-.3, .05, 1.42), 'o'), (at(89.5), (-.3, .05, 1.38)), (THREW + .1, (-.15, .02, 1.22)), (at(90.75), (-.95, .06, 1.62)), (at(92.3), (-1.0, .06, 1.62)), (CARE + .12, (-1.5, 1.25, 1.75), 'e'), (at(95.0), (-1.5, 1.15, 1.72)), (at(95.8), (-.05, .0, 1.02), 'e'), (BEER - .2, (.0, 0, 1.05)), (END - .10, (.80, 0, .40), 'e'), (END, (.80, 0, .40))]
 FO = [(0, 37), (.95, 40), (W['it2'], 40), (W['beat'], 38), (D, 37), (D + .16, 46, 'o'), (at(90.2), 45), (at(90.75), 42), (at(92.3), 38), (CARE + .1, 45, 'e'), (BEER - .2, 45), (END - .10, 37, 'e'), (END, 37)]
 def cam(t):
     e, a = keys(t, KE), keys(t, KA); n = NIGHT(t); q = .030 * math.exp(-5 * (t - D)) if t > D else .006 * bump(t, W['it2'], W['beat'], D - .02, D); e = e + V(0, math.sin(t * 61), math.sin(t * 53 + 1)) * q + V(0, 0, -.018) * kick(t, 9) * n; return e, a, float(keys(t, FO)), .02 * math.sin(1.83 * (t - D)) * n, float(np.linalg.norm(e - a))
