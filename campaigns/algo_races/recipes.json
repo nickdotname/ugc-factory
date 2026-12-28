@@ -438,6 +438,36 @@
     "plain",
     "name"
    ]
+  },
+  "poolbot": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "baths",
+    "bench",
+    "hotel",
+    "lap",
+    "slide",
+    "spa"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
   }
  },
  "nightly": [
@@ -7066,6 +7096,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_poolbot_566012.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "poolbot",
+   "seed": 566012,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.14,
+    "land": 13.23,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 447,
+    "at_the_line": {
+     "spiral": 0.631,
+     "bounce": 0.711,
+     "nearest": 0.995,
+     "rows": 1.0
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "lap",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq91E9T00AUAPDpN5DKF6BtuJPdTbya7CYpNxsSdHuSJE3AkzT9M+JJ+hc9OcCU1iMqtOUkMOrAyRa+AHwfX5rCOOPo6AFm3rxDXl5mf3lvNvFgJvGnSCJm2WzJslZQ4iHLiCJjNlVVjC1tyZWkuu+FEqlZOVWSd3XTjLKoCrio057EQsMtkcdqRlSJalFUII7lh9DVaDVK0OWvmBqGd8qQl9WKgJ3Aresh5KL+xpTgIyaUijqqJmaSyYV0cg4ilfjLaf89fnNpFrgQmbp2/VJTYpFLkw/5qL36+WDqYj3Z7Rpu/dalLRUkx45c2l7kksqx69lx5OKjKnQF3iByeUN54uJRycmP7s2lEgLndMAV1H91bfHLqYuPh3q9Z4SxyyampZk2mbhke9BqtPnJXuQiTT4q6+Wz2LUBXV5p6iJ9PqqAi9+bi1qETecV1LvZnQ64dKPPr9qLlwfLCrha+auhsT282UNf37Q0J3a1jEZ/4ur4jpmtD/i4yy9iV+fdddS1WopcugcPm/w45Mf35rIxuXE1Bk/r4DKNZj8fuTrZTUtyh/nrqUt6rgqKLxVjl+WXeounMK+9xcm8+Ok5bG/k+gGu3uvr8+z+cGvnCFzZj+DqwtyhdG8uFs0rjF38U/vWxS8P+ZeK5Pby10fG9odbl3w7r9jV7EZ76Pj8Inadrx1X5XC4MXFtjI/kzeriOHad3YkrhZlVABfN4UQKYaRQhCmiaQVRKWzJNazaugN3nSl4nlC0hEJJW6FEsefXl0nODvQaUxS2QDM5iuEWVTBV/fmwUPH7+XGvss6kWhVi7eu3t/tVwQz0zcBoDLaafeM9k4oBlMC1dlK5W9dcmuIcFRFEWkRYDr8/qqVFqsGtj800W8ooNKO5TEFMpLNPMFZoy9hmSNUWEPwHjBC4kMIEk/l+/8XFoPISC05BcCvgerVfnc3ZZMXWpy5apR5xIxePXKmUiP7X9RNgn7KB",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -7178,6 +7256,12 @@
    }
   },
   "plow": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "poolbot": {
    "floor": {
     "plain": 2.0,
     "name": 1.0
@@ -7595,6 +7679,36 @@
    "floor": [
     "plain",
     "name"
+   ]
+  },
+  "poolbot": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "baths",
+    "bench",
+    "hotel",
+    "lap",
+    "slide",
+    "spa"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   }
  },
