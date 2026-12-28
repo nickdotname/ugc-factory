@@ -86,4 +86,7 @@ class Video(Base):
         return np.asarray(Image.alpha_composite(im, la).convert('RGB'))
 
 
-if __name__ == '__main__': main(Video)
+if __name__ == '__main__':
+    import importlib; toy = K.pick('toy', ['water', 'bands', 'marble'], random.Random(int(sys.argv[2])))
+    if toy != 'water': Video = importlib.import_module('toys_' + toy).Video
+    main(Video)

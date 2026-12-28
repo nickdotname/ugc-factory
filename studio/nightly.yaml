@@ -31,6 +31,7 @@ targets:
     join: 22                   # it takes the 19 s round its song's drop itself
   - campaign: nostalgia        # studio/toys_video.py (2026-12-27, Dylan: "different toys that people remember"): the water ring toy, one ring left; it goes on at the drop
     style: toys
+    dice: {toy: {water: 1, bands: 0, marble: 0}}   # bands (rubber bands that spring into shapes) and marble (the tenth marble): 0 until Dylan has seen the two samples, then 1 each: three toys, and the page can start
     paused: true               # Dylan has seen the ring toy and said yes; on once a second toy exists (one toy a day would be the same video again). Then one of corner's two slots. No Blender at night (its still is in studio/toys/plates): ~20 minutes on two cores
     experiment: true
     per_night: 1

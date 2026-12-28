@@ -203,7 +203,7 @@ VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused 
 VISUAL.update(finespin='finespin_video.py', stillswim='stillswim_video.py')   # 2026-12-26, rotation.illusions and eye.trick.lab, paused until Dylan has seen the samples
 VISUAL['freeze'] = 'freeze_video.py'   # rotation.illusions (2026-12-23, paused target until Dylan has seen the sample): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
 VISUAL['remade'] = 'remade_video.py'   # retro.vibes.arcade (2026-12-27, paused until Dylan has seen the sample): an old kind of game that turns into a real, lit thing while it is played; wayin: a field of blocks behind three walls with one gap each; moth: a maze whose lamps are eaten
-VISUAL['toys'] = 'toys_video.py'       # nostalgia.hub.vhs (2026-12-27, paused until Dylan has seen the sample): a toy everybody had, doing the one thing it did; first the water ring toy with one ring left
+VISUAL['toys'] = 'toys_video.py'       # nostalgia.hub.vhs (2026-12-27, paused until Dylan has seen the sample): a toy everybody had, doing the one thing it did; water (one ring left), bands (rubber bands that spring into shapes), marble (the tenth marble)
 VISUAL['crush'] = 'crush_video.py'   # physics.bounce.lab (live 2026-12-27, Dylan: "This is all good"): an octopus squeezes what is in the ring; what she catches becomes two
 VISUAL['ring'] = 'ring_video.py'       # physics.bounce.lab (2026-12-27, live: Dylan, after two reels he sent): a machine doubles what is in a ring on the beat until it goes on the drop
 VISUAL['restore'] = 'restore_video.py'   # zoom.into.art (2026-12-27, live: Dylan): a painting under brown varnish, a cotton swab, the face last
