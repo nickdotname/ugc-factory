@@ -1444,7 +1444,7 @@ targets:
     join: 24
   - campaign: algo_races     # studio/bulbs_video.py (2026-12-28): four strings of lights, one dead bulb in each, four ways to find it
     style: bulbs
-    paused: true             # until Dylan has seen the sample. When it goes live: per_night 1 and its name in the shared slot (style_quota "boarding|socks|...|bulbs")
+    paused: true             # until Dylan has seen the sample. When it goes live: per_night 1 and its name in the shared slot (style_quota "boarding|socks|...|bulbs"), and a `bulbs:` line in keywords.yaml
     trial: true
     experiment: true
     per_night: 0
