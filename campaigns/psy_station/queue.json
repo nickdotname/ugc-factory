@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:33:15.677229Z",
+  "generated_at": "2026-12-28T13:26:03.860855Z",
   "items": [
     {
       "id": "41615d3a-2ea0-40d7-840f-304df51eaff5",
@@ -214,22 +214,22 @@
       "last_error": null
     },
     {
-      "id": "0829faee-d23e-4429-86f8-7089b5047dc7",
+      "id": "8cf73c57-9ea4-404f-8801-b9629ab6a0d7",
       "scheduled_for": "2026-12-28T14:35:00-05:00",
-      "rendered_at": "2026-12-28T09:35:19.650783Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/0829faee-d23e-4429-86f8-7089b5047dc7.mp4",
-      "caption": "every thing on this street is on its way to being the next one\n🎧 Fixation – @close__quarters #surreal #trippyvideos #3danimation #morph",
+      "rendered_at": "2026-12-28T13:26:03.860855Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/8cf73c57-9ea4-404f-8801-b9629ab6a0d7.mp4",
+      "caption": "who is watching inside your head?\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #animation #philosophy\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.734,
-        "anchor_y": 0.725,
+        "anchor_x": 0.309,
+        "anchor_y": 0.493,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -240,85 +240,61 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "fixation",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e0790eb0-8e4e-465c-89e5-4a128c6d1a0e",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T20:05:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 31500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "dc30e23e-0b91-48d6-871a-56226318e339",
+      "id": "38ba6b36-5ee9-47ae-be6e-17f512495466",
       "scheduled_for": "2026-12-28T15:41:00-05:00",
-      "rendered_at": "2026-12-28T09:35:19.650783Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/dc30e23e-0b91-48d6-871a-56226318e339.mp4",
-      "caption": "an oil never mixes with water, it only changes shape\nliquid light show · oil and water · fluid simulation · 1960s art\n🎧 Subway Maintenance – @close__quarters #liquidlightshow #psychedelicart #1960s #fluidart",
+      "rendered_at": "2026-12-28T13:26:03.860855Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/38ba6b36-5ee9-47ae-be6e-17f512495466.mp4",
+      "caption": "how would you check that you're awake?\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #trippy #animation #philosophy\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.634,
-        "anchor_y": 0.45,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.26,
+        "anchor_y": 0.432,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fff05f09-cfc2-44a4-bf66-709fed0d76e1",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T22:17:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 11000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -379,54 +355,44 @@
       "last_error": null
     },
     {
-      "id": "7bccb9ef-f298-4c84-914c-c5a4693e15dc",
+      "id": "c8531c85-af8c-403c-b9cf-8ca7990834c1",
       "scheduled_for": "2026-12-28T17:53:00-05:00",
-      "rendered_at": "2026-12-28T09:35:19.650783Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/7bccb9ef-f298-4c84-914c-c5a4693e15dc.mp4",
-      "caption": "thirty trillion cells and not one knows your name\n🎧 Epilogue: Dismissal – @close__quarters #trippyvisuals #surreal #3danimation #existential\n\nvoice: ai narration",
+      "rendered_at": "2026-12-28T13:26:03.860855Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/c8531c85-af8c-403c-b9cf-8ca7990834c1.mp4",
+      "caption": "grandma kept one drawing to ask him about it\n🎧 Epilogue: Dismissal – @close__quarters #trippyvisuals #psychedelic #animation #storytime\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_17.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.497,
-        "anchor_y": 0.679,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.532,
+        "anchor_y": 0.489,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-49f95ccd-8d06-4b30-87f7-a5f31bbfd07f",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T21:11:00-05:00"
-        }
-      ],
+      "cover_at_ms": 13500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
