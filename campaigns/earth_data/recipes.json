@@ -180,7 +180,9 @@
     "landsat",
     "michibiki",
     "sun",
-    "pole"
+    "pole",
+    "starlink",
+    "gps"
    ]
   },
   "duel": {
@@ -8911,6 +8913,179 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s05_track_449902.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "track",
+   "seed": 449902,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "the sun at noon UTC, every day of a year",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": 73.5,
+    "lap_frames": 327.27,
+    "seconds": 12.83,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1NFOgzAUBuDQR+jhDTjd9TSl3IImwO7Glph5tzIfQNQHcPMNeGJPT7uJy9AscYtJLyhp4Xw5fxtNIRoZ8k77kTQYTWnEUY6yQFGgnCvZGNzVuHvEdxSN4ueZ2tUiV3JR87TGrRJzBZZXbjNo3JQ2xtsarBI5bTTYVtAZmQN9nPbCmt5DdIN6WWqLoZiC/5uPlnrWOHblR65JKJ5d8FJjP8PeuUST7V2pW2mN5ik0RviN5OqUnKOb2ip2rphd6Oxcv96Ueg3/wDVT467kfFeyLJP5VVw/5/CjphAecqj7QQ7b7FsO7TCHE7Cnckh/vy9lfiWXGLr4EKnQL66c+sUueFulvkHP3Mq2YpcB36C2jreZtOhdcVexkV1F6proc/h02RzC0FVwMeyCll09uxaV9r3rK1Go+NXfGytYu5tB80rsJlQzLB+wI5cRjfuUu0PItT64THDRvbG57L3xV66YXTQF++VS7YjrNnX3Yat9JYJd8jKuhB5oLHTyaw6DK+QQw/niHDbpMIewMHgyh75fe1c4Eee4PgHtQhtM",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_track_376026.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "track",
+   "seed": 376026,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "both space stations, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 2,
+     "t": 15
+    },
+    "lon0": 90.7,
+    "lap_frames": 26.32,
+    "seconds": 15.7
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "subject": "stations",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrFlEFu2zAQRa/b9AB2nAuQcgp0aVJK0TVpBV3WGiraBhEZr+uCVC5Q6QhBPynJzqYtsqkALkjTEOfh/Zmh64c/reDcA5b3z2765WU43wZHtrTj3j/t9G1l79PxJORWmTvyD/b1ZWBXQm0Vruy3YThxXOlc6ZJeu94d1iITMmPhGD/iKsE3wjfj9wOets25mNB3YfhLqe9a/+JyZdunkkIrqahsUcXjT5mh8oJM2UauDQOX2RN9BRcqZ/Fqr8HlH1eg1rmYuZgA13F82rva4ukFuCy47MjlnoQtCVwhceUahaN4Ahe/UVorKpSBrx9M4JhLdZt8fV+JrZDX3CUvvuL8DZetnWvCIlxI1+xrR3cUDEWuk+SZqo3bm8S1EbowzpD+HH0heMkXJV9r9oHJzcUX+3jJoXd2qRye+ytYASM4hi760rnWmmpnky9pNHJooi9wxUxqdNnIBUwlmJ+4OHvbX/VCXMhhTX3au3aHQRFzmOZGXiRfUw4FoFAkRS4GLtpPvpBD2FRy9nVg7JzDLtjluOylvxh9qvx9O3JxSCnt6AtzQyeu5IsDEzmkInE9rtbXXGZy7C9wra8uXK7+T/OwP3qsX42feirmsB3/mbiU/TL54hmiSKaOXCg1zvbSjnODo7/StJx8Yc7zec4fkMNphsQj5uG8h3FCkpt3FP8bHveSyQ==",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_track_470143.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "track",
+   "seed": 470143,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "where magnetic north has been since 1590",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": -30.69,
+    "lap_frames": 321.43,
+    "seconds": 12.73
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "pole",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1L1OwzAQAGDVj2D7DXLXuUPtrGlAdUbSAaVbUoFUtjqUnQR4AN6YO+eHdqhEVQGVTpEsO/Z9uXMmMzU5ESKdR6sQqZGJFglwLEAmoCoHrVPeQptBY8DHsrLaW7XJRG5VNVV1AU2sSlQbF+2fDC2upmKB3Yu8vqStrPJO1Q52OJlpScOKAkXCp8vb5ZiJpEP53JOpnhXHLhAHQelpdsW6zrBBqB25aEgh8vjItXLqYc0uTy7Tu2jILtTe6cEVZslletfNcoRcqevxYhdlks7lIvoF1wV9+FKYNju/D+//xAWji54yj6HhekG7xk8Eb0O9LHE6Fwwu8A72BdTBlSAp8K0AP2VXyi6qeFQGVx5cJf5LvTpgcMWdC16/XZSkWHWuTNPsDqPKzT+2vYsaj6oTahdc4cvQFLtgcMH437hCl3mmogyu92t2QcSbG467I1ffhxu6Naf6cHvYh+z6SR9edr++AFdsI5o=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s02_track_82508.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "track",
+   "seed": 82508,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "one day of China's space station",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": 47.93,
+    "lap_frames": 14.75,
+    "seconds": 9.83
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlV9OwzAMh5udYLYv0MTZe/On72th4hWGuADc/w7YbtoNCZCQgFVRlWxNly+f81vXfXk5DCFwyHp3+/bZ5VsfcaowLH3mufJUXS8Dxlz5PPIU9R2JaYo0Vzy6zpEMXU+Qos0Krkdr9pKrvswrpXKC7dfcHrpfur7nglRRWuMil6Kg6dBZ/+0hvo66ngEVs3GxPGmzaAHpesREFy5PGxd/4IJ/43K+4hRXLpHCLo/GxWGOMB944ZJlD+Ry5EeZS2p5kPXzAmL6Vl+e4NrXfBtfVofRDW2rRYqggfmCwvfPY3jSOgSPUnW2A8alKyeaqs3amSOG5ousNUHiqxxvUodRBC3nCzzLzuPcfAlLKJxn9QUJQUQkanXYI4i+RDYLP5wvb2ZXrpK5HN3/1+FqQfu4HK5Eirmr8e7+dFdKttzIHARNuAbNDUgMNjQQ6ciGNC7wlirDp7kBN6lDMC7JQ9Q8lP7p8PxSJzlELlhoxHM1LqWQxQeNSvVljVbppG3LjVzLxgUoa+n2f8IFAAG83GHfcgPWPJTSAls/LedrHvl8Gs8nq0P5CxiVy+oQAptZyw15WVCbqy/NxsbVdZqHw6YL0P+M6x1c5V5Q",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -8979,18 +9154,18 @@
   "track": {
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
     "both": 2.0,
-    "none": 1.0,
-    "tag": 7.0
+    "tag": 4.0
    },
    "subject": {
-    "iss": 2.0,
+    "iss": 3.0,
     "hubble": 1.0,
     "tiangong": 1.0,
     "stations": 2.0,
     "landsat": 1.0,
     "michibiki": 1.0,
+    "starlink": 2.0,
+    "gps": 1.0,
     "sun": 1.0,
     "pole": 1.0
    }
@@ -9180,9 +9355,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
     "both",
-    "none",
     "tag"
    ],
    "audio": [
@@ -9202,6 +9375,8 @@
     "stations",
     "landsat",
     "michibiki",
+    "starlink",
+    "gps",
     "sun",
     "pole"
    ]
@@ -9338,15 +9513,15 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": 2,
    "track": null,
-   "under": null,
+   "under": 4,
    "drops": null,
-   "people": null,
+   "people": 9,
    "drain": null,
-   "fits": null,
+   "fits": 4,
    "duel": null,
    "earth": null
   },
@@ -9362,13 +9537,9 @@
    "earth": 0
   },
   "extra": [
-   "drain",
    "drops",
    "duel",
-   "fits",
-   "people",
-   "track",
-   "under"
+   "track"
   ],
   "winners": [
    "duel",
