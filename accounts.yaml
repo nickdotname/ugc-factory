@@ -257,13 +257,15 @@ accounts:
     trial_graduation: SS_PERFORMANCE
     title_strategy: derive
 
-  # ── Rocket League Lit (@rocket.league.lit) ───────────────────────────
+  # ── Anime vs Science (@anime.vs.science, was @rocket.league.lit until 2026-12-28) ──
+  # History's scientists in anime-style 3D fights to our songs, made by hand and posted with post_file.yml
+  # (campaign rocket_league, whose account this is); the top comment picks who fights next. Until 2026-12-02:
   # Our own Rocket League clips to the songs, played straight or cut on the
   # bar (studio/rocket_video.py, campaign rocket_league; library kept by
   # studio/rocket_lib.py). Linked to the Facebook Page "Rocket League Lit".
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-22.
   - name: rocket_ig
-    handle: "rocket.league.lit"
+    handle: "anime.vs.science"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram

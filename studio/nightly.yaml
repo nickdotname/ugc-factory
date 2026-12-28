@@ -843,6 +843,7 @@ targets:
     # files showed, matched frame by frame). Every re-shown post got 7-17 views, every unseen one 136-381. Left unseen:
     # one labelled goal (the 30 s clip's) and ~15 lesser moments, i.e. one as-is video and three or four montages. One a
     # night until new clips arrive (rocket-inbox); the renderer exits 3 (no video) when nothing unseen is left.
+    paused: true               # 2026-12-28 (Dylan): the page became @anime.vs.science
     per_night: 1               # 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   # physics_sims, 2026-11-26: 5 a day split fluid 3 / stopit 1 / balls 1 (fluid is the account's winner; the review asked
