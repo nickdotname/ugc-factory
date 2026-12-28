@@ -1,0 +1,177 @@
+{
+"title": "hooking up with a girl in the",
+"big": "west village",
+"credit": "♪ Talk · @close__quarters",
+"song": "talk",
+"drop": 17.09,
+"drop_shot": "episode",
+"beat": 0.98361,
+"song_db": -1.5,
+"voice_db": -13.5,
+"voice_up": 3.5,
+"voice": "am_onyx",
+"speed": 1.27,
+"gap": 0.16,
+"film": [
+{
+"id": "title",
+"half": 4,
+"clock": "",
+"words": []
+},
+{
+"id": "room",
+"half": 6,
+"clock": "8:30 pm",
+"words": [
+"her",
+"apartment",
+"is",
+"*one",
+"*room.",
+"it's",
+"*four",
+"*thousand",
+"dollars."
+],
+"break": 5,
+"cue": {
+"money": 6
+}
+},
+{
+"id": "cookie",
+"half": 6,
+"clock": "9:10 pm",
+"words": [
+"you",
+"waited",
+"an",
+"*hour",
+"for",
+"a",
+"cookie.",
+"she",
+"didn't",
+"*eat",
+"it."
+],
+"break": 7,
+"cue": {
+"eat": 9
+}
+},
+{
+"id": "olive",
+"half": 5,
+"clock": "9:45 pm",
+"words": [
+"dinner",
+"was",
+"one",
+"*olive.",
+"you",
+"*split",
+"it."
+],
+"break": 4,
+"cue": {
+"split": 5
+}
+},
+{
+"id": "speaker",
+"half": 6,
+"clock": "10:30 pm",
+"words": [
+"her",
+"best",
+"friend",
+"was",
+"on",
+"*speaker.",
+"the",
+"*whole",
+"time."
+],
+"break": 6,
+"cue": {
+"whole": 7
+}
+},
+{
+"id": "podcast",
+"half": 5,
+"clock": "11:15 pm",
+"words": [
+"she",
+"has",
+"a",
+"*podcast."
+],
+"cue": {
+"podcast": 3
+}
+},
+{
+"id": "episode",
+"half": 4,
+"clock": "11:16 pm",
+"words": [
+"you're",
+"the",
+"*episode."
+]
+},
+{
+"id": "ad",
+"half": 4,
+"clock": "11:40 pm",
+"words": [
+"there's",
+"an",
+"*ad",
+"break.",
+"it's",
+"for",
+"*therapy."
+],
+"break": 4,
+"cue": {
+"therapy": 6
+}
+},
+{
+"id": "mom",
+"half": 5,
+"clock": "9:00 am",
+"words": [
+"your",
+"*mom",
+"subscribed.",
+"she",
+"left",
+"*five",
+"*stars."
+],
+"break": 3,
+"cue": {
+"stars": 6
+}
+},
+{
+"id": "end",
+"half": 4,
+"clock": "9:20 am",
+"words": [
+"the",
+"whole",
+"platform",
+"has",
+"*heard",
+"it."
+],
+"db": -8
+}
+]
+}

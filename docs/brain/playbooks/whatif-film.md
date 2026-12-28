@@ -10,6 +10,7 @@ a narrator who reads it like bad news, every word on screen as it is said, and t
 - The picture is the joke: readable with the sound off. Then a second gag for whoever watches again (the pigeon, the part number on the whiteboard, everybody's bangs).
 - The two leads stay: she (pink coat) in the guy episodes, he (blue coat, buzz cut) in the girl episodes. They pass each other on the platform.
 - The first line after the drop is the loudest picture.
+- The last thing she or he carries comes from the night (Hannah's bag, the bangs, a MATT vest, the podcast), and it is on them in frame 0. The other lead walks past wearing theirs.
 
 ## The files
 | what | where |

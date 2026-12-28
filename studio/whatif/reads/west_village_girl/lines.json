@@ -1,0 +1,11 @@
+{"voice":"am_onyx","speed":1.27,"gap":0.16,"lines":[
+{"id":"title","say":"Hooking up with a girl, in the West Village."},
+{"id":"room","say":"Her apartment is one room. It's four thousand dollars."},
+{"id":"cookie","say":"You waited an hour for a cookie. She didn't eat it."},
+{"id":"olive","say":"Dinner was one olive. You split it."},
+{"id":"speaker","say":"Her best friend was on speaker. The whole time."},
+{"id":"podcast","say":"She has a podcast."},
+{"id":"episode","say":"You're the episode."},
+{"id":"ad","say":"There's an ad break. It's for therapy."},
+{"id":"mom","say":"Your mom subscribed. She left five stars."},
+{"id":"end","say":"The whole platform has heard it."}]}

@@ -1,0 +1,207 @@
+{
+"title": "hooking up with a guy in",
+"big": "murray hill",
+"credit": "♪ Subway Maintenance · @close__quarters",
+"song": "subway-maintenance",
+"drop": 16.119,
+"drop_shot": "home",
+"beat": 0.666667,
+"song_db": -2.5,
+"voice_db": -13.5,
+"voice_up": 3.5,
+"voice": "am_onyx",
+"speed": 1.27,
+"gap": 0.16,
+"film": [
+{
+"id": "title",
+"half": 6,
+"clock": "",
+"words": []
+},
+{
+"id": "matts",
+"half": 5,
+"clock": "9:50 pm",
+"words": [
+"three",
+"roommates.",
+"all",
+"named",
+"*matt."
+],
+"break": 2
+},
+{
+"id": "so",
+"half": 3,
+"clock": "9:51 pm",
+"words": [
+"so",
+"is",
+"*he."
+],
+"cue": {
+"he": 2
+}
+},
+{
+"id": "towel",
+"half": 6,
+"clock": "10:15 pm",
+"words": [
+"he",
+"owns",
+"*one",
+"towel.",
+"it's",
+"from",
+"*college."
+],
+"break": 4,
+"cue": {
+"college": 6
+}
+},
+{
+"id": "finance",
+"half": 7,
+"clock": "10:40 pm",
+"words": [
+"he",
+"works",
+"in",
+"*finance.",
+"his",
+"*mom",
+"does",
+"his",
+"*taxes."
+],
+"break": 4,
+"cue": {
+"mom": 5
+}
+},
+{
+"id": "open",
+"half": 6,
+"clock": "11:20 pm",
+"words": [
+"you",
+"opened",
+"up",
+"to",
+"him.",
+"he",
+"said",
+"*\"let's",
+"*go.\""
+],
+"break": 5,
+"cue": {
+"go": 7
+}
+},
+{
+"id": "asleep",
+"half": 8,
+"clock": "12:40 am",
+"words": [
+"he",
+"fell",
+"asleep",
+"mid",
+"sentence.",
+"the",
+"sentence",
+"was",
+"*\"bro.\""
+],
+"break": 5,
+"cue": {
+"bro": 8
+}
+},
+{
+"id": "home",
+"half": 8,
+"clock": "1:00 am",
+"words": [
+"it's",
+"one",
+"in",
+"the",
+"morning.",
+"the",
+"*matts",
+"are",
+"*home."
+],
+"break": 5
+},
+{
+"id": "chant",
+"half": 6,
+"clock": "1:20 am",
+"words": [
+"they",
+"chanted",
+"your",
+"*name.",
+"it",
+"was",
+"the",
+"*wrong",
+"name."
+],
+"break": 4,
+"cue": {
+"wrong": 7
+}
+},
+{
+"id": "shake",
+"half": 4,
+"clock": "8:00 am",
+"words": [
+"he",
+"shook",
+"your",
+"*hand."
+]
+},
+{
+"id": "vest",
+"half": 5,
+"clock": "8:01 am",
+"words": [
+"you",
+"took",
+"his",
+"*vest.",
+"he",
+"has",
+"*eleven."
+],
+"break": 4,
+"cue": {
+"eleven": 6
+}
+},
+{
+"id": "end",
+"half": 5,
+"clock": "8:20 am",
+"words": [
+"the",
+"*6",
+"is",
+"full.",
+"of",
+"*matts."
+],
+"break": 4
+}
+]
+}

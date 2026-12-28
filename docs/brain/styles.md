@@ -1718,5 +1718,6 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 ## whatif (@nyc.daily.aesthetic, 2026-12-28, samples until Dylan has seen them): one place, one bad night
 `studio/whatif_video.py`; films in `studio/animkit/skills/whatif/films/`, people and places in `kit.js` and `sets.js` beside them. ~24 s, about 11 jokes, the last picture is the first. [[playbooks/whatif-film]]
 - `bushwick_guy`, `bushwick_girl` (Won't Be the Same Again, drop at 27.0 s = the band / the performance), `staten_island` (Talk, drop at 17.09 s = it comes back). No singer in either stretch, so only one voice speaks.
+- `murray_hill_guy` (Subway Maintenance, the beat enters at 16.12 s = the matts come home, the bass at 18.79 = the chant), `west_village_girl` (Talk, 17.09 = the curtain opens). Drops with nobody singing over them are few: the list is Won't Be the Same Again 27.0, Talk 17.09, Subway Maintenance 16.12.
 - Voice: Kokoro am_onyx, free, kept in `studio/whatif/reads`. No ElevenLabs credits.
 - Not in nightly.yaml: a film made once is booked once, by hand. Captions: `whatif-<name>.txt`.

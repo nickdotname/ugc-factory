@@ -1,7 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
-- 2026-12-28 (Dylan, for the stuck @nyc.daily.aesthetic: "each neighborhood is an episode"): style **`whatif`**, short told films about one place: hooking up with a guy / a girl in bushwick, what if staten island disappeared. Low-poly people of our own, a flat free narrator, booked by hand and **booked nowhere** until he has seen them. [[playbooks/whatif-film]], [[styles]]
+- 2026-12-28 (Dylan, for the stuck @nyc.daily.aesthetic: "each neighborhood is an episode"): style **`whatif`**, short told films about one place: hooking up with a guy / a girl in bushwick, a guy in murray hill, a girl in the west village, what if staten island disappeared. Low-poly people of our own, a flat free narrator, booked by hand and **booked nowhere** until he has seen them. [[playbooks/whatif-film]], [[styles]]
 - 2026-12-28: scripts/shorts_scout.py + shorts_scout.yml (12:17 UTC): what is blowing up on YouTube Shorts in three of our niches a day, through the Data API with the login the uploads use. Ideas and pacing only.
 - 2026-12-27 (night): Dylan answers the comments on the trial reels of his face himself: studio/replies.py passes over every post whose `about` begins with "Dylan of Close Quarters" (HIS_FACE). Book such posts with those words.
 - 2026-12-27 (night): Dylan: captions of his talking-head trials tag the band ("song: X by @close__quarters"), always.
