@@ -12,6 +12,12 @@ a narrator who reads it like bad news, every word on screen as it is said, and t
 - The first line after the drop is the loudest picture.
 - The last thing she or he carries comes from the night (Hannah's bag, the bangs, a MATT vest, the podcast), and it is on them in frame 0. The other lead walks past wearing theirs.
 
+## Changed on 2026-12-28, after Dylan had watched four of them
+"These are good but the voice isn't great and I feel like it's a little too much when it should be a little more connected/easier to keep track of."
+- **One story, told by the person it happened to**, like a voice note: every line is caused by the one before (so, then, which is when). 8 or 9 beats of ~3 s, two or three places, the camera stays and people come in, one gag behind it, no clock, at most two words of colour.
+- **One stranger carries it** (dev, kyle, other matt, jess): in every shot, beside the lead in frame 0, and in the last line: "___'s actually really nice." Texts: [[../reviews/2026-12-28-whatif-texts]].
+- **The voice is Chatterbox**, not Kokoro (he had already called Kokoro "a little too robotic"): `studio/whatif/tell.py`, five invented voices; which two are the leads is his to say. Reading: put the script in `studio/whatif/tell/<name>.json`, one line `<name> <voice>` in `want.txt`, push to `whatif-read`; it comes back in `studio/whatif/tell/out` on that branch. About 5 minutes a script.
+
 ## The files
 | what | where |
 |---|---|
