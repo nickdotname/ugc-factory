@@ -10385,6 +10385,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s10_hollow_326100.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "hollow",
+   "seed": 326100,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.368,
+    "t1": 243.835,
+    "turns": 4,
+    "turn_s": 4.364,
+    "s_per_frame": 0.82,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "porcelain",
+    "way": "right",
+    "ask": "turn",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlMtu00AUhp8h6RvUzgNU4zjrVB5Ntrj1Jdu4ic02duqksMvNKexaJNLbqghiUlYVUHuLgBLDihViHqE8A2dsJ0q4REVqJKRZ/JrLmfPP59+ZDT67ya9v8tkin9kAkVuX41FkWqhqSkNDlRxobotIDQ07hJNBi4JNgquhZIucLCKbqCcR/dBEdZEziNTfo5SODghniIJTal7QH998xY6XenvRFzo8JFyFVVAeR9H7pgCn4oJ+cBQXzMUHiQA6uVoGweaTrmYdZhaaX4MBIltMRbqTzfAgODnPKtwDnQdfKvOVZ/M7BDcs3IGW4N6C1Br6z8qCXWA9uE06Cb3LEnSCdnT/Ioqux/ighAxxMA5vKPXflYW2iKp68Op7dH2cLAmtQTQJ3XN2Cgqq+35wqbOClTwyiOCAJvHVebgC9nNMJx3GHmV+sfm1TGyBeWTWlvHCVRN84fjREPPFeAG+33nVFnjtz/N6fjrHq7/I6+QvvLZWy0tpWMxXnfFCO5rStbDDPsspr/u35BW8If8VL1QzlV0TyUm+RMnR8Ow9XdXtWcIsX303em2lvLq6+3DiP9ESXvipF46GSjte6pS9I9/rpLykruV1tRkvoRMzSvJlL/BCd8oL1Sx110rzZRDs6Lg9zZfbwp1Syqs5oB+P8WHCi1ydUfq1nEDBD0L6mZrncb7MwXAchW8fpUv9VjAaelNeAEjt6dszXsxXYUW8lIYJI8kXt/3r/zC8Xb5enNKbf82Xsep8wXdoKfX5/6EG7/bHfA3m8/VpSb5eLstX+27y9RNQFhvM",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
