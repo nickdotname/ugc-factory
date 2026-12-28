@@ -65,7 +65,8 @@ moving render to 08:30 UTC, after studio).
   so a video that fails is asked for again the next night. Each keeps its own target with `per_night: 1`.
 - **A format can start on a day** (2026-12-28): `posts_from: 2027-01-02` on its nightly target. It is made from three nights before, nothing of
   it is booked before that day, and until then its slot is left out of what render makes, because its first days are booked by hand.
-  `shown: [any]` says which subjects those hand-booked films had, so that the nightly begins with another. Films booked by hand are not in
+  `shown: [any]` says which subjects those hand-booked films had, oldest first: the nightly begins with another, and render takes the
+  subject shown longest ago (`_subject_turn`), so the toys go water, bands, marble, water. Films booked by hand are not in
   history.json: neither turn counts them, only the order of the key does.
 - **A new style's first video goes to the front** (`_debut_styles`, 2026-12-22): a style in the page's `style_quota` that the page has never
   posted, and whose nightly target is not paused, is rendered even when the backlog is full (at most 2 a run), and top-up books one of

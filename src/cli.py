@@ -3973,6 +3973,38 @@ def _shared_turn(
     return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": out})})
 
 
+def _subject_turn(
+    config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]],
+) -> dict[str, tuple[AssetLibrary, History]]:
+    """The pools with, of every style whose nightly target says what was booked by hand first (`shown:`), only the new clips of
+    the subject shown longest ago: its films go round in turn, one toy after another, and the first of the nightly's own is not
+    the one booked by hand the day before."""
+    by_hand = {str(t["style"]): [str(s) for s in t["shown"]] for t in _nightly_targets(config.slug) if t.get("shown") and not t.get("paused")}
+    if not by_hand:
+        return dict(pools)
+    looks = _clip_looks(config)
+    last: dict[str, str] = {}
+    for entry in history.entries:
+        look = looks.get((entry.creative, entry.hook), Look())
+        if look.subject:
+            last[look.subject] = max(last.get(look.subject, ""), entry.timestamp.isoformat())
+    new: dict[str, dict[str, list[tuple[str, str]]]] = {}
+    for name, (library, hist) in pools.items():
+        posted = {h for e in hist.entries for h in entry_hooks(e)}
+        for hook in library.hooks:
+            look = looks.get((name, hook), Look())
+            if look.style in by_hand and look.subject and hook not in posted:
+                new.setdefault(look.style, {}).setdefault(look.subject, []).append((name, hook))
+    wait: dict[str, dict[str, str]] = {}
+    for style, subjects in new.items():
+        order = {f"{style} {s}": k + 1 for k, s in enumerate(by_hand[style])}
+        turn = min(sorted(subjects), key=lambda s: (last.get(s, ""), order.get(s, 0)))
+        for subject, clips in subjects.items():
+            for name, hook in clips if subject != turn else ():
+                wait.setdefault(name, {})[hook] = "not its turn"
+    return _without_retired(pools, wait)
+
+
 def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
     """A quota for more slots than the page has in a day takes turns: the list starts one style later every day, so
     close__quarters' single slot goes breakdown, clones, rhymes, breakdown (2026-12-22). A quota that fits is untouched."""
@@ -4209,6 +4241,7 @@ def _day_picks(
     picks: list[tuple[str, Any]] = []
     shared = {s for key in config.selection.style_quota or {} for s in shared_slot(key) if "|" in key}
     config = _shared_turn(config, full_history, pools, today, carried)
+    pools = _subject_turn(config, full_history, pools)
     # The quota's slots first (selection.style_quota), then the ordinary
     # selector fills what is left against pools that already hold them.
     if config.selection.style_quota:

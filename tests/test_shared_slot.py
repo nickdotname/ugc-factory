@@ -114,6 +114,16 @@ def test_the_key_is_checked_and_a_plain_quota_is_left_alone(tmp_path, monkeypatc
     assert turns(["a", "b", "c"], {"a": "2027-01-02", "c": "2027-01-01"}) == ["b", "c", "a"]
 
 
+def test_the_toys_go_round_from_where_the_hand_booked_ones_stopped(tmp_path, monkeypatch):
+    toys = ("water", "bands", "marble"); clips = {"%s_%d.mp4" % (t, k): "toys" for t in toys for k in range(5)}
+    config = setup(tmp_path, monkeypatch, clips, 1, [{"style": "toys", "per_night": 1, "posts_from": START, "shown": list(toys)}], {"toys": 1})
+    rec = {"nightly": [{"creative": "talk", "clip": c, "style": "toys", "knobs": {"toy": c.split("_")[0]}} for c in clips]}; (tmp_path / "campaigns" / "p" / "recipes.json").write_text(json.dumps(rec))
+    H = []; out = []
+    for d in range(9):
+        now = at(START + timedelta(days=d)); got, = render(config, History(entries=H), clips, now, 1); H.append(entry(got, now, config)); out.append(got.split("_")[0])
+    assert out == list(toys) * 3
+
+
 def nightly():
     """studio/nightly.py's own functions, without running the job."""
     import datetime as dt; from src import variety
