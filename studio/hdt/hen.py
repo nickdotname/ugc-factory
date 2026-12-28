@@ -79,7 +79,7 @@ def FH(t):
     q = -round(t, 4) - 1000
     if q not in memo: far.pose(far_p(t), far.P.copy()); memo[q] = far.H
     return memo[q]
-sp = splat(); place(sp, F, lambda t: None if t < SPL or t > END - .45 else FH(t) @ T(.225 + .0 * ss(SPL + .3, SPL + 2, t), 0, 1.475 - .05 * ss(SPL + .1, SPL + 2.2, t)) @ S(.8, *([back((t - SPL) / .10 + .3) * .60] * 2)))
+sp = splat(); place(sp, F, lambda t: None if t < SPL or t > END - .45 else FH(t) @ T(.345 - .0 * ss(SPL + .3, SPL + 2, t), 0, 1.285 - .035 * ss(SPL + .1, SPL + 2.2, t)) @ S(.8, *([back((t - SPL) / .10 + .3) * .60] * 2)))
 
 # a basket on his arms, eggs in it
 wk = mat('wicker', rough=.75, bump=.7, bscale=70); L = [(lathe([(.02, .0), (.17, .0), (.205, .10), (.235, .19), (.215, .19), (.18, .10), (.15, .02), (.02, .02)], 48)[0], lathe([(.02, .0), (.17, .0), (.205, .10), (.235, .19), (.215, .19), (.18, .10), (.15, .02), (.02, .02)], 48)[1], C('B97C3E'))]
@@ -102,7 +102,7 @@ place(e1, F, egg1); e2 = inst(eg, np.eye(4))
 def egg2(t):                                                                    # out of her wing, over her head, into his face
     a = THREW + .02
     if not a - .3 < t < SPL: return None
-    p0 = ap(HB(t)[0], V(.12, -.52, .62)[None])[0]; p1 = ap(FH(SPL), V(.34, 0, 1.45)[None])[0]
+    p0 = ap(HB(t)[0], V(.12, -.52, .62)[None])[0]; p1 = ap(FH(SPL), V(.38, 0, 1.30)[None])[0]
     if t < a: return T(p0) @ S(1.15 * back((t - a + .3) / .15))
     k = (t - a) / (SPL - a); return T(mix(p0, p1, k) + V(0, 0, 2.2 * k * (1 - k))) @ R('x', 9 * k) @ S(1.15)
 place(e2, F, egg2)
@@ -247,13 +247,13 @@ for g in J['lines']:
         obs = []
         for w, ts in row:
             c = bpy.data.curves.new(w, 'FONT'); c.body = w; c.font = font; c.size = h * g.get('big', [1] * 9)[r]; c.extrude = c.size * .10; c.bevel_depth = c.size * .022; c.bevel_resolution = 2; c.align_x = 'CENTER'; c.align_y = 'BOTTOM_BASELINE'; c.materials.append(tmat); o = bpy.data.objects.new(w, c); bpy.context.collection.objects.link(o); c2 = c.copy(); c2.offset = c.size * .045; c2.extrude = c.size * .16; c2.bevel_depth = c.size * .012; c2.materials.clear(); c2.materials.append(edge); o2 = bpy.data.objects.new(w + '_', c2); bpy.context.collection.objects.link(o2); o2.parent = o; o2.location = (0, 0, -c.size * .13); o2.visible_shadow = False; obs.append((o, at(ts), c.size))
-        bpy.context.view_layer.update(); wd = [o.dimensions.x for o, _, _ in obs]; sp_ = obs[0][2] * .24; tot = sum(wd) + sp_ * (len(wd) - 1); fit = min(1., .52 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * g.get('big', [1] * 9)[j] for j in range(1, r + 1))
+        bpy.context.view_layer.update(); wd = [o.dimensions.x for o, _, _ in obs]; sp_ = obs[0][2] * .24; tot = sum(wd) + sp_ * (len(wd) - 1); fit = min(1., .49 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * g.get('big', [1] * 9)[j] for j in range(1, r + 1))
         for i, ((o, ts, sz), w_) in enumerate(zip(obs, wd)):
             cx = x + w_ * fit / 2; x += (w_ + sp_) * fit; o.parent = cm_; o.visible_shadow = False
             nxt = min([q for rw in rows for _, q in rw if at(q) > ts + .01] or [g['off']]); nxt = at(nxt) if nxt != g['off'] else off
             def wd_(t, ts=ts, cx=cx, yy=yy, i=i, fit=fit, sz=sz):
                 if t < ts - .05 or t > off: return None
-                s = fit * back((t - ts + .05) / .13, 2.6) * (1 - ss(off - .05, off, t)) * (1 + .055 * kick(t, 8)); hot = 1 + .10 * bump(t, ts - .03, ts + .03, ts + .12, ts + .25); return S(1, 1, 1) @ T(cx, yy + .012 * hop(t, 1.)[0], -DEP * .4245 / math.tan(math.radians(float(keys(t, FO))) / 2)) @ R('y', .05 * math.sin(2 * t + i)) @ R('x', -.10) @ R('z', .03 * math.sin(5 * t + i * 2) * 0) @ T(0, sz * .35, 0) @ S(s * hot) @ T(0, -sz * .35, 0)
+                s = fit * back((t - ts + .05) / .13, 1.6) * (1 - ss(off - .05, off, t)) * (1 + .055 * kick(t, 8)); hot = 1 + .05 * bump(t, ts - .03, ts + .03, ts + .12, ts + .25); return S(1, 1, 1) @ T(cx, yy + .012 * hop(t, 1.)[0], -DEP * .4245 / math.tan(math.radians(float(keys(t, FO))) / 2)) @ R('y', .05 * math.sin(2 * t + i)) @ R('x', -.10) @ R('z', .03 * math.sin(5 * t + i * 2) * 0) @ T(0, sz * .35, 0) @ S(s * hot) @ T(0, -sz * .35, 0)
             place(o, F, wd_)
             me = o.data
             for f in sorted({h_ for x_ in F for h_ in (x_ - 1, x_, x_ + 1)}): pass

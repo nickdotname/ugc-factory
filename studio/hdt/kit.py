@@ -147,7 +147,8 @@ def mat(name, col=None, rough=.45, coat=0., sheen=0., metal=0., emit=0., bump=0.
         L(n.outputs[0], mr.inputs[0]); L(mr.outputs[0], hs.inputs['Value']); L(src, hs.inputs['Color']); src = hs.outputs[0]
     L(src, b.inputs['Base Color'])
     for k, x in (('Roughness', rough), ('Coat Weight', coat), ('Coat Roughness', .12), ('Sheen Weight', sheen), ('Sheen Roughness', .4), ('Metallic', metal), ('Alpha', alpha), ('Transmission Weight', trans), ('IOR', ior), ('Specular IOR Level', spec), ('Subsurface Weight', sss), ('Subsurface Scale', .03)): b.inputs[k].default_value = x
-    if emit: L(src, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = emit
+    if emit and emitcol is None: L(src, b.inputs['Emission Color'])
+    if emit: b.inputs['Emission Strength'].default_value = emit
     if emitcol is not None: b.inputs['Emission Color'].default_value = (*emitcol, 1)
     if bump:
         tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = bscale; n.inputs['Detail'].default_value = 3; u = nt.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value = bump; u.inputs['Distance'].default_value = .01; L(tc.outputs['Object'], n.inputs['Vector']); L(n.outputs[0], u.inputs['Height']); L(u.outputs[0], b.inputs['Normal'])
