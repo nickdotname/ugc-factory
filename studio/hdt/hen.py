@@ -37,7 +37,7 @@ def hen_p(t):
         p.update(gape=cry * (.75 + .25 * b) + .55 * bump(t, D - .01, D + .03, D + .15, D + .3) + .25 * wind + care * .28 * b + bump(t, BEER, BEER + .1, BEER + .32, BEER + .45) * 1.3, lids=[(.30 + .60 * cry * 0 + .1 * b) * (1 - n) + n * mix(.42, .60, b) * (1 - cry) + cry * .92 + sit * .06] * 2, brow=(.2 + .5 * cry + .3 * b, .45 * cry - .25 * wind - .1 * care), low=.35 * cry + .1, gaze=(sit * .5 * bump(t, at(96.1), at(96.3), at(97.5), at(97.7)), .0))
         burp = bump(t, BEER - .05, BEER + .08, BEER + .3, BEER + .5); hd += burp * V(.22, 0, .02); hp += burp * .15; p['beak'] = 1 + 1.2 * burp; p['bulge'] = [(1.1 - 1.2 * clamp((t - BEER + .25) / .33), .19)] if BEER - .25 < t < BEER + .10 else []
         fin = ss(END - .52, END, t); hd = mix(hd, PECK + V(0, 0, .02), fin); hp = mix(hp, .55, fin); hy = mix(hy, .25, fin)
-        p['bob'] = -.05 * b * n - .20 * sit; p['sq'] = .07 * b * n - .10 * math.exp(-9 * (t - D)) + sit * .05; p['pitch'] = -.10 * n - .06 * cry + .05 * sit; p['yaw'] = -.30 * n * (1 - .0) ; p['roll'] = care * .05 * sw; p['wing'] = .16 * n + .75 * math.exp(-3 * (t - D)) + proud * (.75 + .25 * b) + care * (.30 + .25 * b) + cry * .35; p['wingy'] = -.25 * proud; p['tail'] = .12 * b * n; p['puff'] = .05 * n + .045 * k
+        p['bob'] = -.05 * b * n - .20 * sit; p['sq'] = .07 * b * n - .10 * math.exp(-9 * (t - D)) + sit * .05; p['pitch'] = -.10 * n - .06 * cry + .05 * sit; p['yaw'] = -.30 * n * (1 - .0) ; p['roll'] = care * .05 * sw; p['wing'] = .16 * n + .75 * math.exp(-3 * (t - D)) + proud * (.75 + .25 * b) + care * (.30 + .25 * b) + cry * .35; p['wingy'] = -.25 * proud; p['tail'] = .12 * b * n; p['puff'] = .05 * n + .02 * k
         for i in (0, 1): pass
         p['feet'] = [hen.FOOT * V(1, z, 1) + V(sit * .10, z * .05 * n, .07 * care * max(0, z * sw)) for z in (-1, 1)]
         p['feet'] = [ap(T(0, 0, 0) @ R('z', p['yaw']), f[None])[0] for f in p['feet']]
@@ -58,7 +58,7 @@ def HB(t):
     return memo[q]
 
 # ---------- the loudspeaker in her chest
-fr, co = cone(); CHEST = T(.462, 0, .555) @ R('y', -.20)
+fr, co = cone(); CHEST = T(.505, 0, .56) @ R('y', -.20)
 def chest(t, pump=0.):
     k = back((t - D + .02) / .16, 2.2) * (1 - ss(BEER - .1, BEER + .12, t))
     return HB(t)[0] @ CHEST @ T(pump, 0, 0) @ S(k) if k > .01 else None
@@ -79,7 +79,7 @@ def FH(t):
     q = -round(t, 4) - 1000
     if q not in memo: far.pose(far_p(t), far.P.copy()); memo[q] = far.H
     return memo[q]
-sp = splat(); place(sp, F, lambda t: None if t < SPL or t > END - .45 else FH(t) @ T(.335 - .02 * ss(SPL + .3, SPL + 2, t), 0, 1.36 - .085 * ss(SPL + .1, SPL + 2.2, t)) @ S(1, *([back((t - SPL) / .10 + .3)] * 2)))
+sp = splat(); place(sp, F, lambda t: None if t < SPL or t > END - .45 else FH(t) @ T(.225 + .0 * ss(SPL + .3, SPL + 2, t), 0, 1.475 - .05 * ss(SPL + .1, SPL + 2.2, t)) @ S(.8, *([back((t - SPL) / .10 + .3) * .60] * 2)))
 
 # a basket on his arms, eggs in it
 wk = mat('wicker', rough=.75, bump=.7, bscale=70); L = [(lathe([(.02, .0), (.17, .0), (.205, .10), (.235, .19), (.215, .19), (.18, .10), (.15, .02), (.02, .02)], 48)[0], lathe([(.02, .0), (.17, .0), (.205, .10), (.235, .19), (.215, .19), (.18, .10), (.15, .02), (.02, .02)], 48)[1], C('B97C3E'))]
@@ -102,7 +102,7 @@ place(e1, F, egg1); e2 = inst(eg, np.eye(4))
 def egg2(t):                                                                    # out of her wing, over her head, into his face
     a = THREW + .02
     if not a - .3 < t < SPL: return None
-    p0 = ap(HB(t)[0], V(.12, -.52, .62)[None])[0]; p1 = ap(FH(SPL), V(.36, 0, 1.36)[None])[0]
+    p0 = ap(HB(t)[0], V(.12, -.52, .62)[None])[0]; p1 = ap(FH(SPL), V(.34, 0, 1.45)[None])[0]
     if t < a: return T(p0) @ S(1.15 * back((t - a + .3) / .15))
     k = (t - a) / (SPL - a); return T(mix(p0, p1, k) + V(0, 0, 2.2 * k * (1 - k))) @ R('x', 9 * k) @ S(1.15)
 place(e2, F, egg2)
@@ -190,8 +190,14 @@ ST = field(None); DR = barn(); BX = V(-4.6, .75, 0); root = bpy.data.objects.new
 for o in list(bpy.data.objects):
     if o.name.startswith(('barn', 'door')) and o != root and o.parent is None: o.parent = root
 for o, s in zip(DR, (-1, 1)): place(o, F, lambda t, s=s: T(.12, s * (.51 + 1.04 * (back((t - BARN) / .22, 1.2) if t > BARN else 0) * (1 - ss(END - .75, END - .3, t))), 0) @ R('x', s * .05 * ring(t - BARN - .2, 3, 6)))
-for k_, (y, z, h, cl) in enumerate([(0, 1.0, 1.0, 'FF3D9A')]):
-    o = mesh('glow', [(-1.6, -1.6, 0), (-1.6, 1.6, 0), (-1.6, 1.6, 2.2), (-1.6, -1.6, 2.2)], [(0, 1, 2, 3)], mats=[mat('glow', C(cl), emit=1.6)]); o.parent = root
+o = mesh('glow', [(-.75, -1.5, 0), (-.75, 1.5, 0), (-.75, 1.5, 2.3), (-.75, -1.5, 2.3)], [(0, 1, 2, 3)], mats=[mat('glow', C('3A0F4F'), rough=.5)]); o.parent = root
+BULB = [(mat('bulb%d' % i, C('1A0A20'), emit=1., emitcol=C(h)), h) for i, h in enumerate(('FF3D9A', 'FFC23A', '35D6FF', 'FF7A3C'))]; X, q = uv_sphere(.062, 14, 10); BM = [mesh('bulb%d' % i, X, q, mats=[m]) for i, (m, _) in enumerate(BULB)]; bm0 = bpy.data.objects.new
+for o in BM: o.location = (0, 0, -5)
+for i in range(9):
+    for j in range(8): o = inst(BM[int(math.hypot(i - 4, j - 3.2) + .3) % 4], np.eye(4)); o.parent = root; o.matrix_parent_inverse = Matrix(); o.matrix_basis = Matrix(T(-.68, (i - 4) * .235, .22 + j * .235).tolist())
+for i, (m, _) in enumerate(BULB):
+    b_ = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): t = f / FPS; b_.default_value = STEP2(t) * (.5 + 1.3 * (.5 + .5 * math.sin(3.665 * (t - D) - i * 1.57))); b_.keyframe_insert('default_value', frame=f)
 de = egg(mat('mirror', C('E9ECFF'), rough=.12, metal=1.), .40, 'disco'); de.data.polygons.foreach_set('use_smooth', np.zeros(len(de.data.polygons), bool)); place(de, F, lambda t: T(*(BX + V(.10, 0, 1.28))) @ R('z', 1.4 * t) @ S(back((t - BARN - .1) / .3) * (1 - ss(END - .75, END - .4, t))) if t > BARN + .1 else None)
 def dance(o, h, n=1, off=0, amt=STEP3, piv=0., lean=0., ph=0.):
     M0 = np.array(o.matrix_world) if o.matrix_world.translation.length else T(*o.location) @ R('z', o.rotation_euler[2]); M0 = T(*o.location) @ R('z', o.rotation_euler[2]) @ S(*o.scale)
@@ -210,6 +216,9 @@ def keyed(o, fn):
     for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): o.data.energy = fn(f / FPS); o.data.keyframe_insert('energy', frame=f)
 keyed(lamp('SUN', 'sun', (0, 0, 9), (-4.2, 5.0, 2.2), (1., .93, .80), 4.6, .05), lambda t: mix(4.6, .12, NIGHT(t)))
 keyed(lamp('AREA', 'key', (3.4, -2.6, 3.0), (0, 0, .9), (1., .90, .80), 0, 1.6), lambda t: 330 * NIGHT(t))
+keyed(lamp('SUN', 'moon', (0, 0, 9), (-5, 3, 3), C('8E7BFF'), 0, .2), lambda t: 1.6 * STEP3(t) * (.85 + .15 * kick(t, 5)))
+ce = ST['cloudmat'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): ce.default_value = mix(.62, .10, NIGHT(f / FPS)); ce.keyframe_insert('default_value', frame=f)
 MAG, CYA, YEL = C('FF2E93'), C('19D3FF'), C('FFC23A'); sway = lambda t, p=0: .5 + .5 * math.sin(2 * math.pi * (t - D) / 3.43 + p)
 keyed(lamp('AREA', 'magenta', (-1.8, -3.0, 2.2), (0, 0, .8), MAG, 0, 1.2), lambda t: NIGHT(t) * (190 + 130 * kick(t, 5)) * mix(.55, 1.2, sway(t)))
 keyed(lamp('AREA', 'cyan', (-1.6, 3.2, 2.3), (0, 0, .8), CYA, 0, 1.2), lambda t: NIGHT(t) * (190 + 130 * kick(t, 5)) * mix(.55, 1.2, sway(t, 3.14)))
@@ -222,16 +231,16 @@ for i, (y, z, cl) in enumerate([(-1.6, 2.7, MAG), (-.9, 3.4, CYA), (.0, 3.95, YE
 # ---------- the camera: one move
 O_ = BEATS[0]
 KE = [(0, (1.02, -1.62, .44)), (.45, (1.05, -1.66, .47)), (.95, (.78, -2.0, .85)), (E0 - .22, (-.42, -2.85, .86), 'e'), (E0 + .55, (-.50, -2.75, .88)), (W['but'] + .15, (-.35, -2.75, .88)), (C2 - .02, (1.18, -2.25, .82), 'e'), (GULP - .05, (1.22, -2.15, .80)), (GULP + .55, (1.35, -2.0, .95)), (W['it2'] + .05, (1.75, -1.75, .95)), (W['beat'] - .02, (2.10, -1.08, .98), 'e'), (D, (2.02, -1.02, .98)),
-      (D + .16, (3.75, -1.52, .92), 'o'), (at(88.05), (3.35, -1.60, .78)), (at(88.45), (4.3, -1.3, 1.05), 'o'), (at(89.5), (4.1, -1.05, 1.05)), (THREW + .1, (3.45, -1.25, 1.05)), (at(90.75), (2.55, -1.10, 1.42)), (at(92.3), (2.10, -1.05, 1.48)), (CARE + .12, (5.6, -2.5, 1.55), 'e'), (at(95.0), (5.2, -1.9, 1.35)), (at(95.8), (3.1, -1.35, .80), 'e'), (BEER - .2, (3.1, -1.55, .85)), (END - .10, (1.02, -1.62, .44), 'e'), (END, (1.02, -1.62, .44))]
-KA = [(0, (.80, 0, .40)), (.45, (.76, 0, .42)), (.95, (.50, 0, .88)), (E0 - .22, (-.56, 0, .84), 'e'), (E0 + .55, (-.66, 0, .86)), (W['but'] + .15, (-.50, 0, .86)), (C2 - .02, (.72, .05, .72), 'e'), (GULP - .05, (.72, .05, .62)), (GULP + .22, (.45, 0, .98)), (W['it2'] + .05, (.28, 0, .92)), (W['beat'] - .02, (.12, 0, .93), 'e'), (D, (.12, 0, .93)),
-      (D + .16, (-.10, .02, 1.26), 'o'), (at(88.05), (-.05, .02, 1.16)), (at(88.45), (-.3, .05, 1.42), 'o'), (at(89.5), (-.3, .05, 1.38)), (THREW + .1, (-.15, .02, 1.22)), (at(90.75), (-.95, .06, 1.62)), (at(92.3), (-1.0, .06, 1.62)), (CARE + .12, (-.9, .10, 1.62), 'e'), (at(95.0), (-.8, .10, 1.58)), (at(95.8), (-.05, .0, 1.02), 'e'), (BEER - .2, (.0, 0, 1.05)), (END - .10, (.80, 0, .40), 'e'), (END, (.80, 0, .40))]
+      (D + .16, (3.75, -1.52, .92), 'o'), (at(88.05), (3.35, -1.60, .78)), (at(88.45), (4.3, -1.3, 1.05), 'o'), (at(89.5), (4.1, -1.05, 1.05)), (THREW + .1, (3.45, -1.25, 1.05)), (at(90.75), (2.55, -1.10, 1.42)), (at(92.3), (2.10, -1.05, 1.48)), (CARE + .12, (6.2, -3.2, 1.85), 'e'), (at(95.0), (5.7, -2.7, 1.6)), (at(95.8), (3.1, -1.35, .80), 'e'), (BEER - .2, (3.1, -1.55, .85)), (END - .10, (1.02, -1.62, .44), 'e'), (END, (1.02, -1.62, .44))]
+KA = [(0, (.80, 0, .40)), (.45, (.76, 0, .42)), (.95, (.50, 0, .88)), (E0 - .22, (-.42, 0, .84), 'e'), (E0 + .55, (-.55, 0, .86)), (W['but'] + .15, (-.50, 0, .86)), (C2 - .02, (.72, .05, .72), 'e'), (GULP - .05, (.72, .05, .62)), (GULP + .22, (.45, 0, .98)), (W['it2'] + .05, (.28, 0, .92)), (W['beat'] - .02, (.12, 0, .93), 'e'), (D, (.12, 0, .93)),
+      (D + .16, (-.10, .02, 1.26), 'o'), (at(88.05), (-.05, .02, 1.16)), (at(88.45), (-.3, .05, 1.42), 'o'), (at(89.5), (-.3, .05, 1.38)), (THREW + .1, (-.15, .02, 1.22)), (at(90.75), (-.95, .06, 1.62)), (at(92.3), (-1.0, .06, 1.62)), (CARE + .12, (-1.2, .55, 1.72), 'e'), (at(95.0), (-1.1, .50, 1.68)), (at(95.8), (-.05, .0, 1.02), 'e'), (BEER - .2, (.0, 0, 1.05)), (END - .10, (.80, 0, .40), 'e'), (END, (.80, 0, .40))]
 FO = [(0, 37), (.95, 40), (W['it2'], 40), (W['beat'], 38), (D, 37), (D + .16, 46, 'o'), (at(90.2), 45), (at(90.75), 42), (at(92.3), 38), (CARE + .1, 45, 'e'), (BEER - .2, 45), (END - .10, 37, 'e'), (END, 37)]
 def cam(t):
     e, a = keys(t, KE), keys(t, KA); n = NIGHT(t); q = .030 * math.exp(-5 * (t - D)) if t > D else .006 * bump(t, W['it2'], W['beat'], D - .02, D); e = e + V(0, math.sin(t * 61), math.sin(t * 53 + 1)) * q + V(0, 0, -.018) * kick(t, 9) * n; return e, a, float(keys(t, FO)), .02 * math.sin(1.83 * (t - D)) * n, float(np.linalg.norm(e - a))
 cm_ = camera(F, cam, 5.6)
 
 # ---------- the sung words, standing in front of everything, lit by the same lamps
-font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'TitanOne-Regular.ttf')); tmat = mat('words', C('FFD21F'), rough=.35, coat=.5, emit=.55); tw_ = mat('words2', C('FFFFFF'), rough=.35, coat=.5, emit=.55); edge = mat('edge', C('4A1260'), rough=.4, emit=.12); DEP = 1.35
+font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'TitanOne-Regular.ttf')); tmat = mat('words', C('7A4E00'), rough=.35, coat=.4, emit=.92, emitcol=C('FFCF1A')); tw_ = mat('words2', C('FFFFFF'), rough=.35, coat=.5, emit=.55); edge = mat('edge', C('4A1260'), rough=.4, emit=.12); DEP = 1.35
 for g in J['lines']:
     rows = g['rows']; h = g.get('h', .135); y0 = g.get('y', .33); off = at(g['off'])
     for r, row in enumerate(rows):
@@ -244,7 +253,7 @@ for g in J['lines']:
             nxt = min([q for rw in rows for _, q in rw if at(q) > ts + .01] or [g['off']]); nxt = at(nxt) if nxt != g['off'] else off
             def wd_(t, ts=ts, cx=cx, yy=yy, i=i, fit=fit, sz=sz):
                 if t < ts - .05 or t > off: return None
-                s = fit * back((t - ts + .05) / .13, 2.6) * (1 - ss(off - .05, off, t)) * (1 + .055 * kick(t, 8)); hot = 1 + .10 * bump(t, ts - .03, ts + .03, ts + .12, ts + .25); return T(cx, yy + .012 * hop(t, 1.)[0], -DEP) @ R('y', .05 * math.sin(2 * t + i)) @ R('x', -.10) @ R('z', .03 * math.sin(5 * t + i * 2) * 0) @ T(0, sz * .35, 0) @ S(s * hot) @ T(0, -sz * .35, 0)
+                s = fit * back((t - ts + .05) / .13, 2.6) * (1 - ss(off - .05, off, t)) * (1 + .055 * kick(t, 8)); hot = 1 + .10 * bump(t, ts - .03, ts + .03, ts + .12, ts + .25); return S(1, 1, 1) @ T(cx, yy + .012 * hop(t, 1.)[0], -DEP * .4245 / math.tan(math.radians(float(keys(t, FO))) / 2)) @ R('y', .05 * math.sin(2 * t + i)) @ R('x', -.10) @ R('z', .03 * math.sin(5 * t + i * 2) * 0) @ T(0, sz * .35, 0) @ S(s * hot) @ T(0, -sz * .35, 0)
             place(o, F, wd_)
             me = o.data
             for f in sorted({h_ for x_ in F for h_ in (x_ - 1, x_, x_ + 1)}): pass

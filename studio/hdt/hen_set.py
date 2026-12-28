@@ -65,15 +65,15 @@ def field(day):
     for i in range(26): x = -3.1 + i * .30 + rng.normal(0, .06); inst(SF, T(x, 2.35 + rng.uniform(0, .5), 0) @ R('z', -1.25 + rng.normal(0, .25)) @ S(rng.uniform(1.0, 1.35))); SFS.append(bpy.context.collection.objects[-1])
     L = [cuboid((0, 0, 1.0), (.62, .42, .36), C('F2A7A0'))] + [cuboid((x, y, .32), (.04, .04, .34), W) for x in (-.5, .5) for y in (-.32, .32)] + [cuboid((x, 0, 1.55), (.42, .55, .03), C('4F7FA8'), R('y', a)) for x, a in ((-.34, -.62), (.34, .62))] + [cuboid((0, -.43, .95), (.15, .02, .20), C('47202B')), cuboid((0, -.62, .45), (.12, .34, .015), W, R('x', .9))] + [cuboid((0, -.44, 1.2), (.22, .02, .03), W)]
     v, f, c = merge(L); o = mesh('coop', v, f, c, [wood], smooth=False); o.location = (1.35, 3.6, 0); o.rotation_euler[2] = -.25
-    for i, (x, y, s) in enumerate([(-2.6, 5.4, 1.), (-.4, 6.6, 1.15), (3.4, 5.6, .95), (5.2, 7.2, 1.2), (-5.0, 7.5, 1.2), (-8.5, 4.6, 1.3), (-8.0, -3.8, 1.2), (-9.5, -6, 1.5)]):
+    for i, (x, y, s) in enumerate([(-2.6, 5.4, 1.), (-.4, 6.6, 1.15), (3.4, 5.6, .95), (5.2, 7.2, 1.2), (-5.0, 7.5, 1.2), (-8.5, 4.6, 1.3), (-8.0, -3.8, 1.2), (-9.5, -6, 1.5), (-5.4, 4.6, 1.25), (-7.0, 6.4, 1.4), (-5.6, -3.4, 1.15)]):
         v, f = puff(rng, .95 * s, 9, 1.); g = np.array(C(('4FA63A', '6BBB3F', '3F9A4B')[i % 3])); lf_ = plume(v, f, np.tile(g * 1.1, (len(v), 1)), .10 * s, .30 * s, .20 * s, lambda p: V(.2, -.2, -1), lambda p: True, i, .13, .35); o = mesh('tree', *merge([(v, f, g * .75), lf_]), [mat('leaves%d' % i, rough=.6, sss=.05)]); o.location = (x, y, 1.95 * s); X, q = lathe([(.16 * s, 0), (.11 * s, .6), (.10 * s, 1.6 * s)], 14); t = mesh('trunk', X, q, mats=[mat('bark', C('8A5A3A'), rough=.9)]); t.location = (x, y, 0); TR += [o, t]
-    for i, (x, y, rx, rz, h) in enumerate([(-6, 15, 11, 3.2, '86C748'), (7, 17, 12, 4.2, 'A2D65A'), (0, 24, 16, 6.2, '6FB85B'), (-17, 4, 9, 3.4, '86C748'), (-19, -6, 9, 4.2, 'A2D65A'), (-26, 0, 14, 6.5, '6FB85B')]):
+    for i, (x, y, rx, rz, h) in enumerate([(-6, 15, 11, 3.2, '86C748'), (7, 17, 12, 4.2, 'A2D65A'), (0, 24, 16, 6.2, '6FB85B'), (-17, 4, 9, 3.4, '86C748'), (-19, -6, 9, 4.2, 'A2D65A'), (-26, 0, 14, 6.5, '6FB85B'), (-13, 9.5, 5.5, 3.0, 'A2D65A'), (-13, -9, 5.5, 3.0, '86C748'), (-22, 14, 9, 5.6, '86C748')]):
         X, q = uv_sphere(1, 48, 28); HL.append(mesh('hill', X[:, [1, 0, 2]] * [rx, rx * .6 if i < 3 else rx, rz] + [x, y, -.4], q, mats=[mat('hill%d' % i, C(h), rough=.9, noise=.12, nscale=1.2)]))
-    cm = mat('cloud', C('FFFFFF'), rough=1., emit=.28, emitcol=(.75, .88, 1))
+    cm = mat('cloud', C('8A8A8A'), rough=1., emit=.62, emitcol=(.93, .97, 1))
     CL = []
     for x, y, z, s in ((-3.5, 20, 9.2, 1.7), (3.6, 22, 11.5, 2.2), (-.5, 24, 14.5, 1.4), (-20, 6, 9, 2.), (-22, -5, 12, 2.2)):
         v, f = puff(rng, s, 8, .7); o = mesh('cloud', v, f, mats=[cm]); o.location = (x, y, z); o.rotation_euler[2] = 0 if y > 15 else 1.57; CL.append(o)
-    return dict(clouds=CL, sun=SFS, trees=TR, hills=HL, coop=[bpy.data.objects['coop']], fence=[bpy.data.objects['fence']])
+    return dict(cloudmat=cm, clouds=CL, sun=SFS, trees=TR, hills=HL, coop=[bpy.data.objects['coop']], fence=[bpy.data.objects['fence']])
 
 
 def barn():

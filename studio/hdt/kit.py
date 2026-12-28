@@ -121,7 +121,7 @@ class Body:
                 fr = a + i / sub
                 if any((q in near) for q in (math.floor(fr), math.ceil(fr), math.floor(fr) - 1, math.ceil(fr) + 1)): fh.seek(32 + i * s.n * 12); fh.write(np.asarray(pose(fr / FPS, s.P.copy()), '<f4').tobytes())   # the rest stays a hole in the file
             fh.truncate(32 + n * s.n * 12)
-        m = s.ob.modifiers.new('cache', 'MESH_CACHE'); m.cache_format = 'PC2'; m.filepath = p; m.interpolation = 'LINEAR'; m.time_mode = 'FRAME'; m.play_mode = 'SCENE'; m.frame_start = a; m.frame_scale = sub; m.forward_axis = 'POS_Y'; m.up_axis = 'POS_Z'; s.file = p
+        m = s.ob.modifiers.new('cache', 'MESH_CACHE'); m.cache_format = 'PC2'; m.filepath = p; m.interpolation = 'LINEAR'; m.time_mode = 'FRAME'; m.play_mode = 'SCENE'; m.frame_start = a * sub; m.frame_scale = sub; m.forward_axis = 'POS_Y'; m.up_axis = 'POS_Z'; s.file = p
 
 
 def mesh(name, v, f, col=None, mats=(), midx=None, smooth=True, link=True):
