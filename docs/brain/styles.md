@@ -1721,3 +1721,9 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - `murray_hill_guy` (Subway Maintenance, the beat enters at 16.12 s = the matts come home, the bass at 18.79 = the chant), `west_village_girl` (Talk, 17.09 = the curtain opens). Drops with nobody singing over them are few: the list is Won't Be the Same Again 27.0, Talk 17.09, Subway Maintenance 16.12.
 - Voice: Kokoro am_onyx, free, kept in `studio/whatif/reads`. No ElevenLabs credits.
 - Not in nightly.yaml: a film made once is booked once, by hand. Captions: `whatif-<name>.txt`.
+- Second versions (`*_v2`, Dylan: "a little more connected/easier to keep track of"): one person tells one story about one stranger, 9 beats of about 3 s, the camera stays in a room. The voice is Chatterbox (`studio/whatif/tell.py`, read on runners by `whatif_read.yml`): her = `tired`, him and Staten Island = `guy_dry`. `studio/whatif/cut.py` cuts the told blocks into shots; a flat line is read again and swapped in there. `"js"` in a film's json borrows another film's pictures.
+
+## pigeon (@nyc.daily.aesthetic, 2026-12-28, a sample until Dylan has seen it): one guy, seen by the pigeon that lives on his ledge
+`studio/pigeon/` (Blender as a module, Cycles: `city.py` avenue, `folk.py` the man, `bird.py` beak, wings, feet, `shots.py` the eight shots) drawn by `pigeon_try.yml` (a push to `pigeon-render` with a changed `studio/pigeon/want.json`; the parts come back on `pigeon-out-<id>`), finished by `studio/pigeon_video.py` (grade, eyelids, clock, words, song). No voice. 36 s, Myth of Sisyphus, the drop lands with the drop.
+- The beak is rendered in a scene of its own over the city with the same sun. Cost is mostly the denoiser: prefilter FAST, 12 samples, 720 wide, about 40-70 s a frame on a runner.
+- Faces go dark red in warm light: `folk.man(near=True)` (paler, no painted stubble, no lenses or lashes) and `folk.facelight` (a light only he receives) for the close, dim shots.
