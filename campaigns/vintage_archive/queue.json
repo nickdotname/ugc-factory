@@ -146,16 +146,16 @@
         {
           "account": "vintage_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9090f2e1-20a6-438f-a7c5-7c516a7a4024",
           "last_error": null,
           "scheduled_for": "2026-12-29T16:20:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
