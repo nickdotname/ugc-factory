@@ -10482,6 +10482,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s08_fluid_657825.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "fluid",
+   "seed": 657825,
+   "window": [
+    176.13,
+    187.04
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "candy",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1D1OwzAUAOAkJ4jjXiC2xd78dW7iMMFAlajqCkKVECtSegAqOrAwISFWWOjSCXVFYukJkCoWFo6B7cQhEUFJWwWiNzzb8s+X50TRVaUQOlCBeHRdBR2H0pBGlAUwjYDnPIK+wZq85yhLeGBH5hBY0PYh6EKRY+QT5OO0iVjTgojnBkAYBS7rySbuJcPLscg1NsT3GrAhTQeaXFljp1IAPyQLRd8gSi5ScIEKFy253JJrkLugcEHp4kbpcs5en0YLkk30JuNpkruiKIxbcnVqXHazelkMktcrjOOQZi7s3n++X3/IiV7CXd1WXerG95D8Vi9sB9/30D54Xt092v1K16Toou256u5hs++LXDyMTm9I2gwOV+v5suxy/9AFdnTtH0uXTW7f5lcvDVy92T/cw1pXbymOlLrw+QI3djmVrmK9TIT5z3MHlyJc6Sy2IHI4JHtphKYuvu/P/8b2rqxepjcbThMkXTFznWzv+gI2ze/Y",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.68,
+    "bass": 0.55,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_40.mp4"
   }
  ],
  "odds": {
