@@ -4768,6 +4768,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_claw_203288.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "claw",
+   "seed": 203288,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.5551,
+    "t1": 106.51509999999999,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 15.5603,
+    "what": "it's always the last coin",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "it's always the last coin",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqN1EtT21YYBuBF/wLOvjM2ewaLtNmFYplMugL7SDZkEZB1JLubgHWzuyqWLdks2o5Bliw27YCvLBISzMUskoUvQDaZiZ1M8E/If+gnYShtppeZd85ofDZ+5nvPN7XomYKsuqeTe1Or96Zik/A9G5thxKATYWYWe5PzoWRwDs7V+cl10rsSJDZocp30FzGZqjTSvXahX1MMJHCn0c5Zetjm9nQBo/Jhk+/s8x1bNlCSbyjdndSwzA9lAZNZVc5qttnQsjylcqymS5opURvBXYzUMMeEMfuMZCWksmEhoiOVm54OMD+cjt5ejs7PRxcnly3uxfLE88fjPKU9v0Z844Q9X/8/10NwAcp1LX4zmUHe1aA/wxHryFuU0I2resd1Ju9Zt67UuSVXUJJrKMOd1Mf8Ue7apWRLZc3A4h0XCS7OcYWuXY4xIEQ0MuO6nlyO3l65rvpFi3uzNPHisdfJku9pxPdb9CbhG84/uaQgI1GMeH8WTzDBEBOcE5zT57q8rgvm5br6J4VWO1UBVz3aaYMrMayDywJXN88fNhXnylKGtjIs8F0gk4aq5Eq2ZuQNBQk8knWppEt4g2phtBXGoRiH14IsjglhPxORiXVqepYQlk8/j64+f/o0OjfrtfxBgjhYIg6ixO9R4qeoD3Tj0P/qQtcuZ14L4Lo/B1GD36nkBLjGPaSIDAWudvq4mu6205XreTXNytgF81JO6vGB64IeDm1qb9N1IXBJNTmXK5R0VuCQlJdEJSytUxWYVwx6yOWeUSwXU9GcQEvEGrjI2JJ1cXo6uji/PDa1dONVmnyZGKeY8L174nu37HsDifr+7lr907Xg9jApjl3QQJiXCgEX6V+ZJzIcCfPKRMR4qw09LB+dQg8Nth2HHn4oxw8tgRcLAzvebcY7NrgMvA/vSxnYMEGBZ3O7qVxdMavlnI62Kdm0JPhRSnItnhViMlLl3Bot0OIWFciK4ZkNcFGxpVrdMq/6x42qlE3Uu5tyd5M7LODDArf3oysauzz/6XLCzixQ3r+6vDCpIkduUHdcxyfQwwrbdF1NHlxxsfDejnf2G70yuCpjV5lu5eFK281rdaUipks62nNcosohEVwpUWAVcGXX6BgtbtPhrDBHbmDXZWq6dtWrWQYL3x9svXeTox3f62XPa0BBD29di1+4Vj0L7AzDBt2Ay8M4eyMkOC5vBvmdBvJkhiKSFLL0WqLXhh4metAoU9lrpwdn6ffNLEY1zQIX9DAOV6xOQwkHO/zAhqvSFo9MpWoo+nFY4LFmYkPzy1uyIaMsi3GRk1QcwKJAw7wCAQb7V0jEy5omXRzX9ZwU+lY72rE+Nq2+bfbhrPtef3+7Hr9wXb8vZvLhtctZGlBFt4fuMlSDobFrniiCCzvvy5RvXH1R4LRbF/xDq1J2Xftx58pKDexUZwfWvgHvaztPvbQd10lM4LBp5OM9eezC0km5WhXlMOe4DEGRt/LECsnGNXDRr2z6kF18UOqBq6r4mUA1r/UbMK+J54+8vzz66ucHE38AWZr5cg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "offers": {
