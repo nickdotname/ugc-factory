@@ -12,10 +12,11 @@
   "id": "igo-1381d13b-b9a8-4e90-bef8-42e0bebceeed",
   "scheduled_for": "2026-12-28T01:30:00+00:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-tries-2026-12-27/fbb4fec0-af0b-4d51-95ee-fdb67cc6c06e.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "taken back 2026-12-27: one second over the flash limit; a softened copy is booked instead"
 }
