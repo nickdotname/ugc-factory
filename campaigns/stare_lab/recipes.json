@@ -4724,6 +4724,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s07-s09_stare_506748.mp4",
+   "song": "prologue",
+   "section": "s07-s09",
+   "style": "stare",
+   "seed": 506748,
+   "window": [
+    148.5,
+    209.24
+   ],
+   "plan": {
+    "t0": 148.5,
+    "t1": 163.233,
+    "switch": 10.23
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "beach",
+    "length": "short",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrr6EAFnTMhAMKDcmYAmW0zOBvAaOpMi7aOrAkruUBo9axlHZltJ20mQ5Fl24zaqTdjp97IbT/R2zajsvx5HRBVHK+peF5ZXjFtbeWNuZ3X52Ren9sxbRbPh/NAxP1hP8+3WRVT1ngdgaKKGWC7u1Z1UBHg9lcHRwMYTenUQPLXqqU4/VWLxV9V1+d2XpubeX1tBZ39BfHajA64v2Bc0vx1E6u/poL8VUmqv9rLgSAtHUR2UB9QI75I8lfnzEHor5uj/qKLvyA5C1ZWIJcbiNyHXLzs3rUKoQyismsVCKycOXMWhlT3bhDYtWrV6t1Aqd1wsANhILzIQoDB5C8Qe0D9BQBKma+G",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.66,
+    "bass": 0.57,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_38.mp4"
   }
  ],
  "odds": {
@@ -4767,10 +4804,8 @@
   "stare": {
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
     "both": 2.0,
-    "none": 1.0,
-    "tag": 7.0
+    "tag": 4.0
    },
    "length": {
     "long": 1.0,
@@ -4851,9 +4886,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
     "both",
-    "none",
     "tag"
    ],
    "audio": [
@@ -5000,26 +5033,24 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "stare": null,
    "stillswim": null,
    "afterglow": null,
-   "hue": 2,
+   "hue": 22,
    "measure": 7
   },
   "subjects": {
    "stare": null,
    "stillswim": 7,
    "afterglow": 4,
-   "hue": 2,
+   "hue": 22,
    "measure": 7
   },
   "extra": [
    "afterglow",
-   "hue",
    "measure",
-   "stare",
    "stillswim"
   ],
   "winners": [
