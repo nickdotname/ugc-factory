@@ -179,7 +179,7 @@ def test_registered():
     assert re.search(r'style: \(lowpoly\|tripintro\|blox\|mind[|)]', (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8'))   # Kokoro is installed
     assert "'mind': ['topic', 'kind', 'pace', 'voice', 'look']" in (Path(ROOT) / 'scripts' / 'dash_data.py').read_text(encoding='utf-8')
     camp = yml.safe_load((Path(ROOT) / 'campaigns' / 'psy_station' / 'config.yaml').read_text(encoding='utf-8'))
-    assert camp['selection']['style_quota'].get('mind') == 1 and camp['video']['max_duration_sec'] >= 89
+    assert camp['selection']['style_quota'].get('mind') is None and camp['video']['max_duration_sec'] >= 89
 
 
 def fake_speak(per_char):
