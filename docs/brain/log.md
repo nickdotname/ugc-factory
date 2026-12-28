@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28 (Dylan): on those pages a reply answers the comment first, always, and the song is said in passing: the first reply under a post tags the band, later ones only give the title ("song's Talk btw").
 - 2026-12-28: comment replies name the song every time on the pages where people don't think of the song (8bit.tests, races, petri, physics, the illusion pages, earth, fourier, zoom, how.does.that, tiny code), in three plain wordings (Dylan); one reply a post elsewhere, as before.
 - 2026-12-28: `trial_mix` on @physics.bounce.lab and @tiny.code.loops too (Dylan).
 - 2026-12-28: `trial_mix` on an account (@what.if.town first): trials and normal reels take turns at the send, so the profile always has something new. Four trials on 12-27 left it looking dead.

@@ -354,5 +354,15 @@ def test_reels_of_his_face_are_his_to_answer(tmp_path, monkeypatch):
 def test_passive_pages_name_the_song_every_time_in_changing_words():
     """2026-12-28, Dylan: "make sure we still respond w the song name"."""
     assert R.SONG_ALWAYS <= set(R.ACCOUNTS) and "tests8_ig" in R.SONG_ALWAYS and not R.SONG_ALWAYS & (R.BAND | R.TRIALS_ONLY)
-    got = {R.song_credit("tests8_ig", "Talk", str(i)) for i in range(9)}
-    assert len(got) == 3 and all("Talk by @close__quarters" in t and "🎧" in t for t in got)
+    got = {R.song_credit("tests8_ig", "Talk", str(i), again=True) for i in range(9)}
+    assert len(got) == 3 and all(t.startswith("🎧") and "Talk" in t and "@" not in t for t in got)
+    assert R.song_credit("tests8_ig", "Talk") == "🎧 the song is Talk by @close__quarters"
+
+
+def test_the_answer_comes_before_the_song(monkeypatch):
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "he has a family to think about")
+    for song in (True, "again"):
+        got = R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=song)
+        assert got.startswith("he has a family to think about 🎧") and "Talk" in got
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "SKIP")
+    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song="again") is None    # nothing to say: no song on its own
