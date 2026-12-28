@@ -10245,6 +10245,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s03_illusion_517782.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 517782,
+   "window": [
+    73.93,
+    80.48
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "pct",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNVFsSgjAMLFX/CeMBYLkAEi/g0Av4wf2vYvqkIjjqOGi+2my3k81LqWeGlsdxRB3vBVG59E4DDU2s2hK5c5cdqALaPoP6BPUZa0v7RFeh5A0AdqxSO10APUCzbPyjLhckM/ujMUYqEoqyN+LH0SxASpHGcB62VqUhYYiu8fpCVguSBvOqbXlqRUTe31S2ZBFqUEYosHg1Vz/XJUU5TW9MJ/HHYA8miQpQE2/3rH/UJf1JNGtgcwkeGTEpZWpmOQfIsbYu1rt9qOnJfNExQYMsjTRf+VRuZwXx2erKt9ZqemVSAH/sw3yVfjPYZViFLziDZqzv2g1AjjUo",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.62,
+    "bass": 0.8,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_illusion_470787.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 470787,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "question": "do you see its face / or its back? | 15 dots. / the rest is you",
+    "flipto": "towards",
+    "seconds": 15.87,
+    "flip_at": 4.63,
+    "second_flip_at": null,
+    "closer_at": 12.87
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ember",
+    "flipto": "towards",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrVlNENwyAMRA0s4EsXiCNlgIiMQCdo2X+V9qNqyMcR1Aop8R8Y6+7JNiI8HOKa8jPFBZ8bjyKrcEoKVdx20mCgEkrVvUqn+J1LSi5UuCrmXTcukWnO6Z6n8WvDUKjBj6xwhxwW9swq0h2xDrn0Ty5ci2u/X++20r543rFgJ+eyQc/GhVvMj7ixNP8bZcK4Q/BRRHVKL8elDavXEi/VkxVd",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -10267,10 +10339,8 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
     "both": 2.0,
-    "none": 1.0,
-    "tag": 7.0
+    "tag": 4.0
    },
    "ask": {
     "dare": 3.0,
@@ -10290,8 +10360,8 @@
    "palette": {
     "acid": 1.0,
     "bone": 0.0,
-    "candy": 2.0,
-    "ember": 1.0,
+    "candy": 1.0,
+    "ember": 2.0,
     "ice": 1.0
    }
   },
@@ -10447,9 +10517,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
     "both",
-    "none",
     "tag"
    ],
    "level": [
@@ -10824,7 +10892,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": null,
    "illusion": null,
@@ -10850,12 +10918,12 @@
    "still": null,
    "lift": null,
    "hollow": 4,
-   "spinodd": 3,
+   "spinodd": null,
    "freeze": 3,
    "finespin": 7,
    "shadowplay": 4,
    "mirrorshape": 5,
-   "turbine": 5
+   "turbine": null
   },
   "extra": [
    "finespin",
@@ -10873,7 +10941,9 @@
    "depth",
    "illusion",
    "lift",
-   "still"
+   "spinodd",
+   "still",
+   "turbine"
   ]
  }
 }
