@@ -44,6 +44,16 @@
    "views": 23193
   },
   {
+   "handle": "8bit.tests",
+   "song": "Talk",
+   "style": null,
+   "what": null,
+   "posted": "2026-12-27T21:41:34.981609Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/7e55ee66-d465-40d5-bab3-888ec4f7d968.mp4",
+   "score": 198.7,
+   "views": 19870
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Passage (Waiting)",
    "style": "rink",
@@ -57,23 +67,13 @@
   },
   {
    "handle": "8bit.tests",
-   "song": "Talk",
-   "style": null,
-   "what": null,
-   "posted": "2026-12-27T21:41:34.981609Z",
-   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/7e55ee66-d465-40d5-bab3-888ec4f7d968.mp4",
-   "score": 183.8,
-   "views": 18378
-  },
-  {
-   "handle": "8bit.tests",
    "song": "Passage (Waiting)",
    "style": "oddone",
    "what": "choir · shut · one",
    "posted": "2026-12-28T00:26:29.216504Z",
    "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4",
-   "score": 140.9,
-   "views": 14086
+   "score": 154.4,
+   "views": 15438
   },
   {
    "handle": "psychedelic.station",
@@ -82,8 +82,8 @@
    "what": null,
    "posted": "2026-12-28T01:06:59.057005Z",
    "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4",
-   "score": 121.7,
-   "views": 1374,
+   "score": 121.8,
+   "views": 1383,
    "shares": 10,
    "saves": 7
   }
