@@ -4,7 +4,7 @@ on:
   push:
     branches: [claude/project-thread-kvk11m]
     paths: ['.github/workflows/clay_sharp_try.yml', 'studio/animkit/skills/clay/clay.html']
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   draw:
     runs-on: ubuntu-latest
@@ -31,6 +31,7 @@ jobs:
             time python studio/show_video.py $S 6 "$PWD/out/x.mp4" $V --frames 3,8,20,33,45,60 --sheet "$PWD/out/${{ matrix.what }}.png"
             find /tmp -name '*.png' -path '*snaps*' -exec cp {} out/ \;
           fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "${{ matrix.what }}", path: out}
+          cp -r out "$RUNNER_TEMP/o"; cd "$RUNNER_TEMP" && git clone -q --depth 1 -b claude/project-thread-kvk11m "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" b && cd b
+          git config user.name ugc-factory; git config user.email "ugc-factory@users.noreply.github.com"
+          mkdir -p clay_try && cp -r "$RUNNER_TEMP/o" "clay_try/${{ matrix.what }}" && git add -f clay_try && git commit -q -m "clay try: ${{ matrix.what }}"
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase; done
