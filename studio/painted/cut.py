@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""From the readings (read.py, every take) to the script's lines: the chosen take of each, cut on its words, evened out, with what the mouth does.
+    cut.py READ_DIR          writes reads/script.json and reads/<line>.flac"""
+import json, os, re, sys
+import numpy as np, soundfile as sf
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
+CLERK, GUY, OLD = 'flat', 'guy_dry', 'elder'
+# line: (take, first word, last word + 1)
+PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a0', 0, 3), 'c2': (CLERK + '-a0', 3, 8), 'c3': (CLERK + '-b0', 0, 3), 'c4': (CLERK + '-b0', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c0', 0, 8), 'g4': (GUY + '-b2', 6, 9),
+        'c7': (CLERK + '-d0', 0, 5), 'g5': (GUY + '-c1', 0, 8), 'g6': (GUY + '-c1', 8, 14), 'c8': (CLERK + '-d0', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e0', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f0', 0, 9)}
+SR = 48000
+
+
+def env(y, sr, fps=30):
+    n = int(np.ceil(len(y) / sr * fps)); return np.array([np.sqrt(np.mean(y[max(0, int((i - .3) * sr / fps)):int((i + 1.3) * sr / fps)] ** 2) + 1e-12) for i in range(n)])
+def shape(w):
+    w = re.sub('[^a-z]', '', w.lower()); v = re.findall('[aeiouy]+', w); v = v[0] if v else 'e'; return -.8 if v[0] in 'ou' or w[:1] == 'w' else .6 if v[0] in 'ei' else .1
+
+
+def main(d):
+    from scipy.signal import resample_poly, butter, sosfilt
+    T = {}; [T.update({r['f']: r for r in json.load(open(os.path.join(d, f)))}) for f in sorted(os.listdir(d)) if f.endswith('.json')]; out = {}
+    for i, (f, a, b) in PICK.items():
+        r = T[f]; y, sr = sf.read(os.path.join(d, f + '.flac'), dtype='float32'); W = r['words']; y0 = W[a][1]; y1 = W[b - 1][2]; e = env(y, sr, 100); on = lambda t: e[min(len(e) - 1, max(0, int(t * 100)))]
+        lo = W[a - 1][2] - .02 if a else 0; hi = W[b][1] + .02 if b < len(W) else len(y) / sr
+        if a: k = np.arange(int((W[a - 1][1] + .5 * (W[a - 1][2] - W[a - 1][1])) * 100), int((W[a][1] + .10) * 100) + 1); y0 = k[np.argmin(e[np.minimum(k, len(e) - 1)])] / 100 + .01                      # the quietest moment between the two words
+        else: y0 = max(0, np.flatnonzero(e > .012)[0] / 100 - .03)
+        if b < len(W): k = np.arange(int((W[b - 1][2] - .08) * 100), int((W[b][1] + .06) * 100) + 1); y1 = k[np.argmin(e[np.minimum(k, len(e) - 1)])] / 100
+        else: q = np.flatnonzero(e > .010); y1 = min(q[-1] / 100 + .06, y1 + .35)
+        x = y[int(y0 * sr):int(y1 * sr)].copy(); m = int(.012 * sr); x[:m] *= np.linspace(0, 1, m); m = int(.05 * sr); x[-m:] *= np.linspace(1, 0, m); q = np.flatnonzero(env(x, sr, 100) > .010); s0 = max(0, q[0] / 100 - .02); x = x[int(s0 * sr):int(min(len(x) / sr, q[-1] / 100 + .08) * sr)]; y0 += s0
+        x = resample_poly(x, SR, sr).astype('f4'); x = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), x).astype('f4'); v = env(x, SR, 50); x *= .105 / np.sqrt(np.mean(np.sort(v)[len(v) // 2:] ** 2)); x = np.tanh(x * 1.1) / 1.1; ev = env(x, SR); j = np.clip((ev / .16) ** .75, 0, 1); j[ev < .012] = 0; words = [(w, round(s - y0, 3), round(t - y0, 3)) for w, s, t in W[a:b]]; wd = []
+        for n in range(len(j)):
+            t = n / 30; c = next((w for w in words if w[1] - .03 <= t <= w[2] + .03), None); wd.append(shape(c[0]) if c and j[n] > .05 else 0.)
+            if c and re.match("[mbp]", c[0].lower()) and t < c[1] + .05: j[n] *= .15
+            if c and re.search("[mbp][^a-z]*$", c[0].lower()) and t > c[2] - .05: j[n] *= .3
+        wd = np.convolve(np.pad(wd, 1, 'edge'), [.25, .5, .25], 'valid'); sf.write(os.path.join(HERE, 'reads', i + '.flac'), x, SR); out[i] = dict(take=f, dur=round(len(x) / SR, 3), words=words, jaw=[round(float(q), 2) for q in j], wide=[round(float(q), 2) for q in wd]); print(i, f, out[i]['dur'], ' '.join(w[0] for w in words), 'edge level %.3f %.3f' % (abs(x[:400]).max(), abs(x[-2400:-1200]).max()))
+    y, sr = sf.read(os.path.join(d, OLD + '-l22.flac'), dtype='float32'); W = T[OLD + '-l22']['raw']; e1 = W[4][2] + .10 if len(W) > 4 else 2.; y = y[max(0, int((W[0][1] - .05) * sr)):int(e1 * sr)].copy(); m = int(.12 * sr); y[-m:] *= np.linspace(1, 0, m); x = resample_poly(y, SR, sr).astype('f4'); x *= .09 / np.sqrt(np.mean(x ** 2)); sf.write(os.path.join(HERE, 'reads', 'l1.flac'), x, SR); ev = env(x, SR); out['l1'] = dict(take=OLD + '-l22', dur=round(len(x) / SR, 3), words=[], jaw=[round(float(q), 2) for q in np.clip(ev / .2, 0, 1)], wide=[]); print('l1', out['l1']['dur'])
+    v, sr = sf.read(os.path.join(HERE, '..', 'songs', 'prologue', 'stems', 'Vocals.ogg'), dtype='float32', always_2d=True); v = v.mean(1)[int(110.56 * sr):int(126.1 * sr)]; ev = env(v, sr); out['voc'] = dict(dur=0, jaw=[round(float(q), 2) for q in np.clip((ev / np.percentile(ev, 92)) ** 1.2, 0, 1)])
+    json.dump(out, open(os.path.join(HERE, 'reads', 'script.json'), 'w'))
+
+
+if __name__ == '__main__': main(sys.argv[1])

@@ -26,7 +26,7 @@ class Cam:
 class Painter:
     def __init__(s, W=1080, H=1920, seed=1): s.W, s.H, s.L, s.seed, s.A = W, H, lib(), seed, None; s.k = W / 1080.
 
-    def size(s, S, ppm): return S * np.where(S < .9, np.clip(ppm / (720 * s.k), .5, 1) ** .9, 1)          # small people get a small brush
+    def size(s, S, ppm): return S * np.where(S < .9, np.clip(ppm / (900 * s.k), np.where(S < .66, .34, .5), 1) ** .9, 1)          # small people get a small brush
 
     def need(s, V, F, S, cams):
         """How much paint each triangle wants (its size on the picture), from the closest any of these cameras sees it."""
@@ -65,4 +65,4 @@ class Painter:
         far = np.clip((cam.f / zz[i]) / (240 * k), .5, 1.15) ** .45; L = lay[i, 0] * k * S * gr * fore * far * (1 + .22 * J[:, 0].clip(-1.5, 1.5) * .6); wd = lay[i, 1] * k * S * gr * far
         st = np.stack([x[i] + jit * 1.6 * k * S * j2, y[i] + jit * 1.6 * k * S * j3, np.cos(an), np.sin(an), np.maximum(L, 2.2 * k), np.maximum(wd, 1.1 * k), col[:, 0], col[:, 1], col[:, 2], zc[i], tol[i] * 1.2, np.full(len(i), .94), .22 * J[:, 3], lay[i, 3] * np.minimum(S, 1.2) ** .5], 1).astype('f4')
         o = np.lexsort((A['order'][i], l - .0 * S)); st = np.ascontiguousarray(st[o]); sd = np.ascontiguousarray((h[o] ^ A['id'][i][o].astype(np.uint64)).astype(np.uint32)); img = np.ascontiguousarray(base); ht = np.zeros((H, W), 'f4')
-        s.L.paint(P(st), P(sd), len(st), P(z), W, H, P(img), P(ht)); s.L.light(P(img), P(ht), W, H, f_(.36), f_(.30)); s.z, s.count = z, len(st); return img
+        s.L.paint(P(st), P(sd), len(st), P(z), W, H, P(img), P(ht)); s.L.light(P(img), P(ht), W, H, f_(.50), f_(.34)); s.z, s.count = z, len(st); return img

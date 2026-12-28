@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Frames -> film: the subtitles and the credit over the paint, the voices, the room, the foley and the song.
+    finish.py FRAMES_DIR OUT.mp4 [--sound ONLY.wav]"""
+import json, os, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import numpy as np, soundfile as sf
+import timeline as T
+SR, FPS = 48000, 30; W, H = 1080, 1920
+FONT = os.path.join(HERE, 'fonts'); SUBS = {'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
+
+
+def bed(n):
+    """The sound of the place: a low room, the lamps' hum, drawers far away."""
+    r = np.random.default_rng(2); from scipy.signal import butter, sosfilt
+    x = r.normal(size=(n, 2)).astype('f4'); lo = sosfilt(butter(2, [60, 420], 'band', fs=SR, output='sos'), x, axis=0); t = np.arange(n) / SR; hum = .4 * np.sin(2 * np.pi * 120 * t) + .25 * np.sin(2 * np.pi * 240 * t + .3 * np.sin(1.1 * t)); return .010 * lo / lo.std() * (1 + .25 * np.sin(.7 * t))[:, None] + .0016 * hum[:, None]
+def noise(d, lo, hi, dec, seed=0, att=.002):
+    from scipy.signal import butter, sosfilt
+    n = int(d * SR); x = np.random.default_rng(seed).normal(size=n); x = sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x); t = np.arange(n) / SR; x = x / (np.abs(x).max() + 1e-9) * np.exp(-t / dec) * np.minimum(1, t / att); return x
+def ding():
+    t = np.arange(int(1.6 * SR)) / SR; return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((2093, .5, .5), (4310, .35, .28), (5630, .2, .2), (7900, .12, .1))) * np.minimum(1, t / .001)
+def thud(seed, f=110): t = np.arange(int(.3 * SR)) / SR; return .8 * np.sin(2 * np.pi * f * t * (1 - .5 * t)) * np.exp(-t / .05) + .5 * np.pad(noise(.12, 300, 2600, .025, seed), (0, len(t) - int(.12 * SR)))
+def slide(d, seed): x = noise(d, 220, 1500, 9, seed, .08); t = np.linspace(0, 1, len(x)); return x * np.sin(np.pi * t) ** .6 * (1 + .5 * np.sin(2 * np.pi * 23 * t * d))
+def step(seed): return .6 * noise(.10, 120, 900, .022, seed) + .3 * noise(.05, 1500, 4000, .01, seed + 1)
+
+
+def hall_verb(x, wet=.16, d=1.1, seed=4):
+    from scipy.signal import fftconvolve, butter, sosfilt
+    n = int(d * SR); t = np.arange(n) / SR; r = np.random.default_rng(seed).normal(size=(n, 2)) * np.exp(-t / (d / 5))[:, None]; r = sosfilt(butter(1, [200, 4200], 'band', fs=SR, output='sos'), r, axis=0); r /= np.sqrt((r ** 2).sum(0)); m = x.mean(1) if x.ndim == 2 else x; w = np.stack([fftconvolve(m, r[:, c])[:len(m)] for c in (0, 1)], 1); return (x if x.ndim == 2 else x[:, None]) + wet * w
+
+
+def mix_():
+    n = round(T.N / FPS * SR); di = round(T.DROP * SR); dry = np.zeros((n, 2)); fx = np.zeros((n, 2))
+    def put(b, x, t, g=1., pan=0.):
+        i = int(t * SR); x = x[:max(0, n - i)]; b[i:i + len(x), 0] += x * g * np.sqrt((1 - pan) / 2) * 1.414; b[i:i + len(x), 1] += x * g * np.sqrt((1 + pan) / 2) * 1.414
+    for i, who, _g, _x in T.LINES:
+        y, sr = sf.read(os.path.join(HERE, 'reads', i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3}[who])
+    L = T.T; put(fx, ding(), .06, .10, -.05); r = np.random.default_rng(1)
+    for k in range(11): put(fx, thud(20 + k, 95 + 7 * (k % 4)), L['c2'][0] - .10 + .05 + .045 * k + .22, .16 * r.uniform(.6, 1.1), .1)
+    put(fx, slide(.75, 5), L['c3'][0] + .1, .13, .1); put(fx, thud(7, 130), L['c3'][0] + .85, .16)
+    a = L['c5'][1] + .2; k = 0                                                            # their steps down the hall, and the clerk gliding
+    w = np.pi / 5.4; t = a + .1
+    while t < L['l1'][0] + .85: put(fx, step(40 + k), t, .13, -.2); t += w; k += 1
+    put(fx, slide(1.5, 9), a, .05, .3)
+    for q in range(5): put(fx, thud(60 + q, 170), L['l1'][0] + .15 + .33 * q, .05, .4)     # the drawer that cannot keep it in
+    put(fx, slide(.9, 12), T.DROP - 1.0, .14, .2); put(fx, thud(13, 90), T.DROP - .12, .10)
+    y = hall_verb(dry, .13) + hall_verb(fx, .35) + bed(n); lvl = 1.55; y *= lvl; y[di:] *= 0; m = int(.012 * SR); y[di - m:di] *= np.linspace(1, 0, m)[:, None]; y = np.tanh(y * .9) / .9
+    s, sr = sf.read(os.path.join(HERE, '..', 'songs', T.SONG, 'master.ogg'), always_2d=True); from scipy.signal import resample_poly; from math import gcd; g = gcd(SR, sr); s = resample_poly(s[int(T.S_IN * sr) - sr // 10:int((T.S_END + 1) * sr)], SR // g, sr // g, axis=0)[SR // 10:]; s = s[:n - di]; m = int(.004 * SR); s[:m] *= np.linspace(0, 1, m)[:, None]; m = int(.10 * SR); s[-m:] *= np.linspace(1, 0, m)[:, None]; pk = np.abs(s).max(); y[di:di + len(s)] += s * min(1, .97 / pk); return y
+
+
+def titles():
+    """[(from, to, picture)] laid over the paint."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    f = lambda name, s: ImageFont.truetype(os.path.join(FONT, name), s); out = []
+    def card(lines, font, y, fill=(255, 255, 255), a=255, gap=1.22):
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh = Image.new('L', (W, H), 0); d, e = ImageDraw.Draw(im), ImageDraw.Draw(sh)
+        for i, l in enumerate(lines): x = (W - d.textlength(l, font=font)) / 2; yy = y + i * font.size * gap; e.text((x, yy + 2), l, font=font, fill=255, stroke_width=5); d.text((x, yy), l, font=font, fill=fill + (a,), stroke_width=0)
+        sh = sh.filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(200, int(v * 1.1))); b = Image.new('RGBA', (W, H), (8, 4, 24, 0)); b.putalpha(sh); return np.asarray(Image.alpha_composite(b, im)).astype('f4')
+    def wrap(s, font, mw=760):
+        d = ImageDraw.Draw(Image.new('L', (8, 8))); L = [[]]
+        for w in s.split(): L[-1].append(w); (len(L[-1]) > 1 and d.textlength(' '.join(L[-1]), font=font) > mw) and (L[-1].pop(), L.append([w]))
+        return [' '.join(q) for q in L]
+    q = f('title.ttf', 74); out.append((0, 2.55, card(['what if everything', 'you ever lost', 'is in one place?'], q, 300, gap=1.14)))
+    for i, who, _g, text in T.LINES:
+        if who == 'laugh': continue
+        fo = f('italic.ttf' if who == 'clerk' else 'plain.ttf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
+        for p in parts: st.append(a + ws[k][1]); k += len(p.split())
+        for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, 1392)))
+    out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('credit.ttf', 34), 1478, (255, 246, 226)))); return out
+
+
+def main(a):
+    d, out = a[0], a[1]; wav = tempfile.mktemp(suffix='.wav'); sf.write(wav, mix_(), SR)
+    if '--sound' in a: os.replace(wav, a[a.index('--sound') + 1]); return
+    import cv2; F = sorted(int(f[:5]) for f in os.listdir(d) if f[:5].isdigit()); a0 = F[0]; assert F == list(range(a0, F[-1] + 1)), 'frames missing: %s' % sorted(set(range(a0, F[-1] + 1)) - set(F))[:20]; t = titles(); ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-ss', '%.4f' % (a0 / FPS), '-i', wav, '-t', '%.4f' % (len(F) / FPS), '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE); th = []
+    for f in F:
+        im = cv2.imread(os.path.join(d, '%05d.jpg' % f)).astype('f4'); s = f / FPS
+        for u, v, c in t:
+            if u <= s < v: k = min(1, (v - s) / .12) * (min(1, (s - u) / .08 + .35) if u > 0 else 1); al = c[..., 3:] / 255 * k; im = im * (1 - al) + c[..., 2::-1] * al
+        im = (im + .5).clip(0, 255).astype('u1'); ff.stdin.write(im.tobytes()); 
+        if (f - a0) % max(1, len(F) // 40) == 0: th.append(cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA))
+    ff.stdin.close(); assert ff.wait() == 0; th += [th[0] * 0] * (-len(th) % 10); cv2.imwrite(out[:-4] + '_sheet.jpg', np.vstack([np.hstack(th[i:i + 10]) for i in range(0, len(th), 10)]), [1, 90])
+
+
+if __name__ == '__main__': main(sys.argv[1:])

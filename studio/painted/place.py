@@ -81,9 +81,9 @@ def ledger(p, yaw=0.):
 
 def umbrella(op=0., spin=0., col=None, L=.86):
     """One black umbrella (they are all the black one): op 0 shut .. 1 open. Its point is up, its handle hangs at the bottom; 0 is the middle."""
-    col = rgb('#1c1640') if col is None else col; n = 32; a = np.linspace(0, 2 * np.pi, n, endpoint=False) + spin; k = np.linspace(0, 1, 9); R = mix(.055 * np.sin(np.pi * np.clip(k * .86 + .05, 0, 1)) + .012, .56 * np.sin(k * np.pi * .47), op); rib = np.abs(np.cos(4 * (a - spin))); Z = mix(.40 - .60 * k, .40 - .26 * (1 - np.cos(k * np.pi * .47)) * 1.5, op); X = []
+    col = rgb('#241b56') if col is None else col; n = 32; a = np.linspace(0, 2 * np.pi, n, endpoint=False) + spin; k = np.linspace(0, 1, 9); R = mix((.068) * np.sin(np.pi * np.clip(k * .86 + .05, 0, 1)) + .012, .56 * np.sin(k * np.pi * .47), op); rib = np.abs(np.cos(4 * (a - spin))); Z = mix(.40 - .60 * k, .40 - .26 * (1 - np.cos(k * np.pi * .47)) * 1.5, op); X = []
     for i in range(9): sc = 1 - (1 - rib ** .5) * .10 * k[i] ** 2; X.append(np.stack([R[i] * np.cos(a) * sc, R[i] * np.sin(a) * sc, Z[i] + op * .05 * (1 - rib) * k[i] ** 2], 1))
-    X = np.concatenate(X); C = np.broadcast_to(col, X.shape) * (1 + .9 * np.tile(rib ** 6, 9))[:, None]; C = mix(C, rgb('#5a3fd0'), .28 * np.tile(np.sin(4 * (a - spin)) ** 2, 9)[:, None]); D = np.stack([np.cos(np.tile(a, 9)), np.sin(np.tile(a, 9)), -.8 + 0 * X[:, 0]], 1); h = -.42; t = np.linspace(0, np.pi * 1.05, 9)
+    X = np.concatenate(X); C = mix(np.broadcast_to(col, X.shape), rgb('#8f7af0'), (.6 * np.tile(rib ** 8, 9))[:, None]); C = mix(C, rgb('#4a34b8'), .30 * np.tile(np.sin(4 * (a - spin)) ** 2, 9)[:, None]); D = np.stack([np.cos(np.tile(a, 9)), np.sin(np.tile(a, 9)), -.8 + 0 * X[:, 0]], 1); h = -.42; t = np.linspace(0, np.pi * 1.05, 9)
     return join([Mesh(X, grid_faces(9, n, True), C, unit(D), .6), tube([(0, 0, .47), (0, 0, h)], .010, rgb('#e8d8c0') * .7, 7, .4), tube(np.stack([.045 - .045 * np.cos(t), 0 * t, h - .06 - .045 * np.sin(t)], 1).tolist()[::1], .015, WOOD, 8, .4), tube([(0, 0, h + .02), (0, 0, h - .06)], .015, WOOD, 8, .4)]).at(None, k=L)
 
 

@@ -5,7 +5,7 @@ SONG, S_IN, S_BAR, S_END = 'prologue', 110.56, 110.73, 126.02          # the son
 #        id   who      gap before, words
 LINES = [('g1', 'guy', .30, "Hi. I lost an umbrella."), ('c1', 'clerk', .30, "You've lost eleven."), ('g2', 'guy', .40, "Um, just the black one."), ('c2', 'clerk', .30, "They're all the black one."),
          ('c3', 'clerk', .75, "While you're here."), ('c4', 'clerk', .30, "The summer you were nine."), ('g3', 'guy', .85, "I didn't know I lost that."), ('c5', 'clerk', .35, "Nobody does. They come in about the umbrella."),
-         ('l1', 'laugh', .55, ""), ('g4', 'guy', -.35, "Wait. That's my grandpa."), ('c7', 'clerk', .35, "The night shift loves him."), ('g6', 'guy', .55, "Is there, like, a storage fee?"), ('c8', 'clerk', .45, "You've been paying it."),
+         ('l1', 'laugh', .55, ""), ('g4', 'guy', -.35, "Wait. That's my grandpa."), ('c7', 'clerk', .35, "The night shift loves him."), ('g5', 'guy', .50, "I can't carry all this. I took the bus."), ('g6', 'guy', .55, "Is there, like, a storage fee?"), ('c8', 'clerk', .45, "You've been paying it."),
          ('g7', 'guy', 1.30, "And this one?"), ('c9', 'clerk', .40, "That's you. The one who kept drawing."), ('g8', 'guy', .90, "Is he mad at me?"), ('c10', 'clerk', .45, "No. He thinks you went to get a pencil.")]
 HUSH = 1.45                                                     # after the last word, before the song
 try: R = json.load(open(os.path.join(HERE, 'reads', 'script.json')))
