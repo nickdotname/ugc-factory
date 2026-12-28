@@ -40,7 +40,7 @@ class Hall:
         """open_: how far each drawer is out (m); lit: how much light comes out of each."""
         V, E, C = s.m.V, s.m.E, s.m.C
         if open_ is not None: V = V + s.nrm[s.id] * np.asarray(open_)[s.id][:, None]
-        if lit is not None: E = np.asarray(lit)[s.id]; C = mix(C, C / C.max(1, keepdims=True), np.clip(E, 0, 1)[:, None] * .5)
+        if lit is not None: q = np.asarray(lit)[s.id]; E = E + q; C = mix(C, C / C.max(1, keepdims=True), np.clip(q, 0, 1)[:, None] * .5)
         o = [Mesh(V, s.m.F, C, s.m.D, s.m.S, E), s.back, s.glow] + ([s.floor] if floor else [])
         if lamps: o += s.lamps
         return join(o)

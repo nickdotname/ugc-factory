@@ -60,7 +60,7 @@ jobs:
     if: contains(fromJSON('["stills","film","part"]'), needs.plan.outputs.what)
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: {fail-fast: false, max-parallel: 12, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    strategy: {fail-fast: false, max-parallel: 10, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """From the readings (read.py, every take) to the script's lines: the chosen take of each, cut on its words, evened out, with what the mouth does.
     cut.py READ_DIR          writes reads/script.json and reads/<line>.flac"""
-import json, os, re, sys
+import json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 CLERK, GUY, OLD = 'flat', 'guy_dry', 'elder'
 # line: (take, first word, last word + 1)
-PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a0', 0, 3), 'c2': (CLERK + '-a0', 3, 8), 'c3': (CLERK + '-b0', 0, 3), 'c4': (CLERK + '-b0', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c0', 0, 8), 'g4': (GUY + '-b2', 6, 10),
-        'c7': (CLERK + '-d0', 0, 5), 'g5': (GUY + '-c1', 0, 9), 'g6': (GUY + '-c1', 9, 15), 'c8': (CLERK + '-d0', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e0', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f0', 0, 9)}
-SR = 48000
+PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a3', 0, 3), 'c2': (CLERK + '-a3', 3, 8), 'c3': (CLERK + '-b1', 0, 3), 'c4': (CLERK + '-b1', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c2', 0, 8), 'g4': (GUY + '-b2', 6, 10),
+        'c7': (CLERK + '-d2', 0, 5), 'g5': (GUY + '-c1', 0, 9), 'g6': (GUY + '-c1', 9, 15), 'c8': (CLERK + '-d2', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e2', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f4', 0, 9)}
+SR = 48000; TUNE = {GUY: (.8, 1.0), CLERK: (-3.2, 1.08)}          # semitones (the whole throat: a bigger animal), and how much slower it talks
 
 
 def env(y, sr, fps=30):
@@ -28,7 +28,8 @@ def main(d):
         if b < len(W): k = np.arange(int((W[b - 1][2] - .08) * 100), int((W[b][1] + .06) * 100) + 1); y1 = k[np.argmin(e[np.minimum(k, len(e) - 1)])] / 100
         else: q = np.flatnonzero(e > .010); y1 = min(q[-1] / 100 + .06, y1 + .35)
         x = y[int(y0 * sr):int(y1 * sr)].copy(); m = int(.012 * sr); x[:m] *= np.linspace(0, 1, m); m = int(.05 * sr); x[-m:] *= np.linspace(1, 0, m); q = np.flatnonzero(env(x, sr, 100) > .010); s0 = max(0, q[0] / 100 - .02); x = x[int(s0 * sr):int(min(len(x) / sr, q[-1] / 100 + .08) * sr)]; y0 += s0
-        x = resample_poly(x, SR, sr).astype('f4'); x = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), x).astype('f4'); v = env(x, SR, 50); x *= .105 / np.sqrt(np.mean(np.sort(v)[len(v) // 2:] ** 2)); x = np.tanh(x * 1.1) / 1.1; ev = env(x, SR); j = np.clip((ev / .16) ** .75, 0, 1); j[ev < .012] = 0; words = [(w, round(s - y0, 3), round(t - y0, 3)) for w, s, t in W[a:b]]; wd = []
+        st, slow = TUNE[f.split('-')[0]]; q = 2 ** (st / 12); a_, b_ = [os.path.join(tempfile.gettempdir(), 'cut_%s.wav' % z) for z in 'ab']; sf.write(a_, x, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', 'asetrate=%d,aresample=%d,atempo=%.4f' % (round(sr * q), SR, 1 / (q * slow)), b_], check=True); x, _ = sf.read(b_, dtype='float32')
+        W = [(w, y0 + (s - y0) * slow, y0 + (t - y0) * slow) for w, s, t in W]; x = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), x).astype('f4'); v = env(x, SR, 50); x *= .105 / np.sqrt(np.mean(np.sort(v)[len(v) // 2:] ** 2)); x = np.tanh(x * 1.1) / 1.1; ev = env(x, SR); j = np.clip((ev / .16) ** .75, 0, 1); j[ev < .012] = 0; words = [(w, round(s - y0, 3), round(t - y0, 3)) for w, s, t in W[a:b]]; wd = []
         for n in range(len(j)):
             t = n / 30; c = next((w for w in words if w[1] - .03 <= t <= w[2] + .03), None); wd.append(shape(c[0]) if c and j[n] > .05 else 0.)
             if c and re.match("[mbp]", c[0].lower()) and t < c[1] + .05: j[n] *= .15
