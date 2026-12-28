@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:33:43.285969Z",
+  "generated_at": "2026-12-28T13:26:59.037144Z",
   "items": [
     {
       "id": "54bcaf46-b366-426a-bf64-1fe2f63485a5",
@@ -1393,6 +1393,96 @@
         "kw": "line"
       },
       "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a7c8e966-fd3e-4da3-8ee2-7ffaa481c516",
+      "scheduled_for": "2026-12-30T12:20:00-05:00",
+      "rendered_at": "2026-12-28T13:26:59.037144Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/a7c8e966-fd3e-4da3-8ee2-7ffaa481c516.mp4",
+      "caption": "the same fifteen dots walk both ways\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.383,
+        "anchor_y": 0.599,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f764ca39-aed2-46ca-8ce8-ba0e8170ab22",
+      "scheduled_for": "2026-12-30T13:33:20-05:00",
+      "rendered_at": "2026-12-28T13:26:59.037144Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/f764ca39-aed2-46ca-8ce8-ba0e8170ab22.mp4",
+      "caption": "the drawing has no front. you gave it one\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_23.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.289,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
       "posts": [],
       "captions": {},
       "titles": {},
