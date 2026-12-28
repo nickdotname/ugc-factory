@@ -8,8 +8,8 @@
    "what": "flour · rows",
    "posted": "2026-12-27T18:37:20.124949Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/12fa06e3-3bb1-40dd-855a-881d41f6fb93.mp4",
-   "score": 2968.1,
-   "views": 296809
+   "score": 3132.0,
+   "views": 313196
   },
   {
    "handle": "digital.petri.dish",
@@ -30,8 +30,8 @@
    "what": "cottage · edges",
    "posted": "2026-12-28T02:17:39.171971Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4",
-   "score": 111.7,
-   "views": 11168
+   "score": 542.6,
+   "views": 54260
   },
   {
    "handle": "tiny.code.loops",
@@ -62,8 +62,8 @@
    "what": "orchard · rows",
    "posted": "2026-12-27T22:57:48.554906Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4",
-   "score": 46.0,
-   "views": 4603
+   "score": 53.5,
+   "views": 5353
   },
   {
    "handle": "psychedelic.station",
@@ -78,16 +78,14 @@
    "saves": 3
   },
   {
-   "handle": "tiny.code.loops",
-   "song": "Won't Be the Same Again",
-   "style": "tinycode",
-   "what": "sort · editor",
-   "posted": "2026-12-28T00:36:30.659897Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-25/97655c2c-0068-41ed-95cc-0e2bf4f742eb.mp4",
-   "score": 38.9,
-   "views": 1486,
-   "shares": 0,
-   "saves": 6
+   "handle": "algorithm.races",
+   "song": "Evil Close Quarters",
+   "style": "league",
+   "what": "studio",
+   "posted": "2026-12-28T03:31:35.696728Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-27/7d0db812-5dd7-424b-87b4-6d959f822f1b.mp4",
+   "score": 40.8,
+   "views": 4082
   }
  ]
 }
