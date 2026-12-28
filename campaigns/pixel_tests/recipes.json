@@ -7357,6 +7357,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s01_follow_448300.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "follow",
+   "seed": 448300,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "who ate the hot chilli",
+    "t0": 24.958,
+    "t1": 48.564,
+    "answer": 5,
+    "moves": [
+     5.902,
+     6.885,
+     7.869,
+     8.852,
+     9.836,
+     10.82,
+     11.311,
+     11.803,
+     12.295,
+     12.787,
+     13.279,
+     13.77,
+     15.738
+    ],
+    "question": [
+     15.738,
+     19.672
+    ]
+   },
+   "knobs": {
+    "thing": "chilli",
+    "cast": "hippo",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "print": "eNrtlbFu2zoUhp+zL9DGeYC6ll8gojT3liLlsTYpkWMV+zb0Fscpak2xpaBApjYihe6xvPSnHKO4yx2Kdiug4RyQJs/H//zH48ZET8voyUSP+rwxrDbMmqhRZKcjR0XyTiRU0IugWSZCSiETIcKpjvel6h7UvuRPZtyUvNt8as2ixiEGS9l3spJnrMLSEkuViVdU4fwIOw/Be3qGbQHubZfr2+At5eNHPW7M7HPuPpJZoc99qi/nb6bT9PzbBGmw42cFH2z1C6Tf9GiXjraTwdcU6aD/XiC+w4dg0gfp+L9c0d5zseYKd0W2zG6pICK8RBlLvt8kUtKZ3xl3Ju8eMlvyvQKXvAdmzvdGroxfcg+53cQeeSlrxQ8Kz5XgoXAyfvJUZpaDiznOuzhq/BLKIJWRlSEuAoisdGL52OlwOwlaFtaarrRYcYAEz1zpb+Pq8p9ce7B4vWR11MuzYMNRr8W98cg9Fz/wzNfPvV52Ca7M+vrBJW7KuFN07WsmTgHQM1ru9XIpsRq8YpcinV+qpGZByyETUs91PRnc/QG9+j48FQ+uo17lkStHDI2aYx+qzHmQnsuIeQkFE6sCjwDJ4sgqsdJRyxe1krUmLQ8eNcGeWi1ueNiDBFbRQkGpUx/yP9WHR676J1feqdye/OXQe1dJ7y9RG+44zqS+eAW9FmvD2hxc87VijjGrReENBaUip8Jd7y+IdZ8mlXr2FyQrEJ+4ql/mMp7L/Zss/Oigs8w/L8XcyBJKw3/gLwV/yfrkr1tgZtCLFt5f/Nl62nOtkTJYD8VDGuxhVYm51Peh8f3ZeOSxyxHIG0MsA4iocDs8qMU1/JWQSs+n6FXiKbYnrru/XKYfWX7O9314JemFH/UXaJslW/s5L98l+AuID2HuyjndsDYEl5Ab1YUofjY18SHDDFnMS+5yHF6Mrnj7iln1fogDc/ShXJdRPw+vRzn78pLU+YehGjtCMOpn4CLgKt5wgqWKf3idnrfDcKWKYRp+Gg62k9EzV/r/XD8Acke0Ow==",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
