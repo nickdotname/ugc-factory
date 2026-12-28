@@ -9669,6 +9669,81 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s05_rink_165939.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "rink",
+   "seed": 165939,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "t0": 104.64,
+    "land": 14.83,
+    "drive_px": 8613,
+    "px_s": 561,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "day",
+    "tracks": "hearts",
+    "line": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNq908Fu00AQBuB3qd8gDi8QORJVOZJwgCvpG7CW2hMHoGp7BTmIO9R5gcTLlYp0pkegtWeOcEi8PqMmKrNrOzE5VCC1tayVtau15pt/1+v4XsvfarXdWL6e1/Jk3PKDoDfoPx8Ej7syo44AU4SM1Euv+xQ0EGYyo3tPVHKmIQV9BvGpUvuoAXUKMI13lYL6Gb8dqD3QKeqphgzUC6XtNNrxi/J3EgByP0n8juc/PEjGJ9HHg3bHFuM96PtB1++4OqXgTlvqdB++XXU1Nwi2eO8mV3fDRXNCarqQMmy69Pdw7QJSr0MhVM+pLOnKlaJ6tftuv3Lpb8rfPgG3SxrlXJG4hrXL7/bbd+hCzMRlQueSMuKJIuJeX+m04TqihmudF8jSHjZcSmeVC8W1o23TpFG1K56IK7oP1zHhnDFnm9czRGKck5lLXmHlAnIuLl3ShEZeaPM6/MslxzjRoJGs6xFkF29kI83AurajZNp0DW7VFWy42LlC55L2SsOvl2RdGeqL4acPjL+sS9ouLpqzc6Fzkc3rENG5cOZcxHJbgYzLCziXRjHXLj2NVy6vfbv36yaXWZrz3BQL65JJmtkEP4vr2FAGIuWFc11Gk5HEVboY7XFFnrFzGQkO2eBP6zK5wdyYq1Ve8Z2dww0XN1xULA2vXUYiwLwoXbw0ct6K0kX89b3W56Z08e9omCBfORcbCZ1M8Q+uwT26ioaraLpEpDMuXVI8/AiBa9eCxyOuXfYPbK4rl2vUyjWarF3toPe/rj9pGS7D",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_rink_514612.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "rink",
+   "seed": 514612,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.3,
+    "land": 15.23,
+    "drive_px": 8613,
+    "px_s": 547,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "night",
+    "tracks": "chaos",
+    "line": "3",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNrF0zFv00AUAODkH5Cj7MimzKRyKczU/QFINHsZcp471C8jU+48o5K7LJFInIA9VKLxVRAmVKc7avg5vPOd1YvaDh0I0pNl+9nn9917bjxqNu6LFvF2fB1tgpdkl3bH0PkI5EWz+ZxBKlgq4ByaxGdTEU+FPo58b4/jCWBMYrLj68d0SooPnvdK9KeY5fFM4poxvj7DRTgbeY2tTpxyvEM/d/SnSfDuOAzeBqaSlr9PPL/19P5SHxS3XHTco+M1Fzvna64z15W4Loqp17Ur5aRNBifWRUeksXUIhYhTCd+sK3Rdz/axjH/m0s3qTnoeurYB5gkdnIp5grsZOy7y0nG1fVpYV4SpPV67MEUwZV1n6OpAKbXrV+16fxAcbch1069tDoWkheTXXLuUccnKlVjXXLuiNVdiXFAkuCYowT4JSKV2PaFy2e9OZM+4Hu8eHruucHOuUtLpV2lduNXxjP1glQsLdlyycmXGxZR2scpFVQZKgspMv/gKN2rI73T5wcZcfDWMsAzjusiwVHaRm34J7ZL8UmqXGrC+gKJ2FeiSvNSuSOUw56Dy2jXUrt/WFToussE5XHflrEzYlXXxqwz/FH5duYrsOw6byo1LrOLuKR6NawGXCSwXd7r+1xzyVXbLtbAuM1HWhU05gWXt+iO/9Ie162evzHqOK7pxhQduv7w35IGuvwjuvCw=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
