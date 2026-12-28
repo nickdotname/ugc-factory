@@ -18,6 +18,9 @@ pages (static cards). Force one with `CQ_KNOBS='{"opener":"typed"}'`; draw one o
 
 **The vocal always stays (2026-12-26).** From 12-18 a target could ask for `audio: instrumental` and one of its videos in four lost the vocal; Dylan: "I think we honestly just turn that off". The switch is gone from `nightly.py` and every target, and `tests/test_vocals_stay.py` keeps it out. Without a vocal by design: `stare` and `afterglow` (their own mix is the format), and Recess, Passage and Epilogue, which have none.
 
+**Since 2026-12-27** a TAGGED style (`credit.TAGGED`: satisfy, oddone, illusion, hue, stare, track, duel, tinycode) offers only `persistent | both | tag`, tag in half; the cleaning races
+name @close__quarters in their credit line (`onewait.Base.NAMED`). The rest of this section is the other styles.
+
 **Song credit (`credit` knob, 2026-12-07, `studio/credit.py`).** The posts go out as each account's own "original audio"
 (no tappable song), so the screen is where a viewer finds the song. Audit before the change: every active picture style
 already drew a small credit ('♪ song — close quarters', lower case, 26-36 px: angle, depth, ebru, hue, measure, stare,

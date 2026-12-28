@@ -187,6 +187,7 @@ class Video:
         nb = self.cyc / beat                                                 # beats in a loop
         self.jl = int(round(beat * max(1, round(nb * 0.25))))                            # hit on a beat a quarter of the way in
         self.jh = int(round(self.jl + beat * max(1, round(nb * 0.35))))                  # crosses the line on a beat further on
+        self.lead = max(0, self.jl - int(round(beat)))                                   # frame 0 is one beat before the hit (2026-12-27): the thing is near and it flies within a second, not after two
         kinds = [self.kind]
         if self.mode == 'three' and reps >= 2: kinds += rw.sample([k for k in THINGS if k not in ('car', self.kind)], reps - 1)
         else: self.mode = 'loop'
@@ -389,7 +390,7 @@ class Video:
                     cv2.fillPoly(img, [np.round(proj(w, cz) * 8).astype(np.int32)], col, cv2.LINE_AA, 3)
 
     def frame(self, i):
-        j = i % self.cyc; self.use(i // self.cyc)
+        q = i + self.lead; j = q % self.cyc; self.use(q // self.cyc)          # the clip ends where it began: still a seamless loop
         cz = self.speed * j / FPS; k = float(self.kick[min(i, self.n - 1)])
         img = self.street(cz)
         if self.people: self.draw_people(img, j, cz)
@@ -409,7 +410,7 @@ class Video:
         txt = Image.fromarray(rgb.astype(np.uint8)); x = int((W - lay.size[0]) / 2)
         from PIL import ImageFilter
         im.paste((10, 40, 20), (x, y0), lay.filter(ImageFilter.MaxFilter(9))); im.paste(txt, (x, y0), lay)
-        sub = ASKS[self.ask].upper() if self.mode == 'loop' else 'PAUSE IT IN THE LINE  \u00b7  TRY %d OF %d' % (i // self.cyc + 1, len(self.throws))
+        sub = ASKS[self.ask].upper() if self.mode == 'loop' else 'PAUSE IT IN THE LINE  \u00b7  TRY %d OF %d' % (q // self.cyc % len(self.throws) + 1, len(self.throws))
         d.text((W / 2, y0 + 190), sub, font=self.f_sub, fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(20, 20, 20))
         d.text((W / 2, H * 0.80), self.credit, font=self.f_small, fill=(245, 245, 245), anchor='mm', stroke_width=2, stroke_fill=(30, 30, 30))
         return np.asarray(im)
