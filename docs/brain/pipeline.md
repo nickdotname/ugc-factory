@@ -16,6 +16,7 @@ All times New York (UTC−5 in winter). Back to [[README]].
 | 01:30 | 06:30 | `metrics.yml` | every account's per-post numbers → `campaigns/<c>/posts.json` (Buffer too: the only run that spends Buffer requests; campaigns whose accounts all post directly skip Buffer) |
 | every 3 h | 00:30 03:30 09:30 12:30 15:30 18:30 21:30 | `metrics.yml --instagram-only` | the Instagram accounts' numbers, so the dashboard and [[learning]] are never more than a few hours behind |
 | by hand | | `canvas.yml` | Spotify Canvas loops for the 15 tracks (`studio/canvas.py`) into a release `canvas-<date>-<run>`; [[spotify-canvas]] |
+| by hand | | `read_comments.yml` | what people wrote under a few of our own posts, most liked first, without their names (`scripts/read_comments.py`; input: Instagram media ids). Reads only; for the shows whose next episode is the top comment |
 | Mon 04:41 | 09:41 Mon | `footage.yml` | grows the public-domain footage library ([[footage]]) |
 | Mon/Thu | | `retro.yml` | PS2-style clips made on Kaggle GPUs for retro.vibes.arcade |
 
@@ -58,6 +59,14 @@ moving render to 08:30 UTC, after studio).
 - A render that fails validation (clip too short) frees its slot for another (`cli.py`, `freed_slots`).
 - A rendered file over the 100 MB cap is encoded once more at the bitrate that fits (`_fit_size`, 2026-12-22). It used to be refused and
   picked again at the next render: one finished 80 s `spirit` story cost psychedelic.station a slot in five renders running.
+- **Several styles can share one slot** (2026-12-28): a `style_quota` key may name them, `"boarding|socks|phonebook|crossing|checkout": 1`.
+  Render gives the slot to the one posted longest ago that has a new video (level: in the order written); booking never puts two of them on
+  one day, nor one of them twice within 4 days (`TURN_DAYS`, src/variety.py); the nightly makes one of them a night, the one made longest ago,
+  so a video that fails is asked for again the next night. Each keeps its own target with `per_night: 1`.
+- **A format can start on a day** (2026-12-28): `posts_from: 2027-01-02` on its nightly target. It is made from three nights before, nothing of
+  it is booked before that day, and until then its slot is left out of what render makes, because its first days are booked by hand.
+  `shown: [any]` says which subjects those hand-booked films had, so that the nightly begins with another. Films booked by hand are not in
+  history.json: neither turn counts them, only the order of the key does.
 - **A new style's first video goes to the front** (`_debut_styles`, 2026-12-22): a style in the page's `style_quota` that the page has never
   posted, and whose nightly target is not paused, is rendered even when the backlog is full (at most 2 a run), and top-up books one of
   it before the older clips. posts_per_day is unchanged. Before, `hollow` and `spinodd` waited behind 12 carried clips.
