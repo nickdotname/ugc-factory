@@ -18,10 +18,10 @@
    "what": "groove · scoop · lagoon · star",
    "posted": "2026-12-27T21:26:53.201238Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/cfa0a3d8-67e3-4145-8081-10ab621b3428.mp4",
-   "score": 785.3,
-   "views": 72928,
-   "shares": 0,
-   "saves": 14
+   "score": 1186.7,
+   "views": 107866,
+   "shares": 4,
+   "saves": 19
   },
   {
    "handle": "algorithm.races",
@@ -32,6 +32,18 @@
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4",
    "score": 542.6,
    "views": 54260
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Passage (Waiting)",
+   "style": "rink",
+   "what": "pond · loops",
+   "posted": "2026-12-28T02:57:04.179444Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-26/e05aaffa-f2a7-47fb-97e5-0a85c83047c7.mp4",
+   "score": 126.9,
+   "views": 6686,
+   "shares": 7,
+   "saves": 1
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -76,18 +88,6 @@
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4",
    "score": 53.5,
    "views": 5353
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Subway Maintenance",
-   "style": "cover_ascii",
-   "what": "whale",
-   "posted": "2026-12-28T00:32:09.151156Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-25/a14e0a03-9163-4a15-92ac-4b9caafd4e62.mp4",
-   "score": 49.0,
-   "views": 901,
-   "shares": 0,
-   "saves": 10
   }
  ]
 }
