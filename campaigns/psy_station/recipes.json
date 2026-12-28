@@ -11988,6 +11988,85 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s03-s06_spirit_504180.mp4",
+   "song": "prologue",
+   "section": "s03-s06",
+   "style": "spirit",
+   "seed": 504180,
+   "window": [
+    69.4,
+    148.99
+   ],
+   "plan": {
+    "t0": 69.4,
+    "t1": 122.45,
+    "script": "theatre",
+    "trial": true
+   },
+   "knobs": {
+    "script": "theatre",
+    "being": "moon",
+    "place": "rooftop",
+    "spirit": "silver",
+    "spiritvoice": "nicole",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNo9VG1sE3Uc7pg4/bZe58pHenft8Jv32g0/uF5vfVFJYH0Dg2Hr9e66gQbaddfJUNwLvXZGjeztrsAXZaztosag23otMWYwxjriFwcZ22JMhCAyvkIizP9t0+TJP8/ze+7//z2/XPJTilP5W2VtZUqdybZ0bvOydq+cX8jmb03ltTI4gavMFpTZrAI+XtQtJZdVAV8AdVWZyailde16h6ToUs6XSjcvUF97AumCMpkp/OKmPjUhMXs6pyq5AhpzG3EakdLpXDY/F0X7PWS/Oz2ugr75G8mWhCiPp+X8lN56QZUVVe9VnCqAPCt66+0A2qPy1gdZPe292yBwfqEAbmmrtys7llrlqDP+h6rm//lrxuY6yIECjuF1FlBhSYIlcBIAxQIk7kR4JxEhEc6JMk4UZmgYR3ACcaAoTBKDDALjJrzJDyyn10c4UYxFh0nwDk31URhhanvdchCuqz77dl0MxZsMX9ZU4QRpirAIQ7TajGEUgQ7ShANBKOPB3RCOUaYICeEEQ5ocGIIcokwO0sRY4VZ0F4bqITETSAg1IyCtxWEyOlCoGa2yQLU6dtXuhaoAANlC1Y6EjLqEjFvSiKC4Y8c12gwO2FS77SIQQxMMVl2LVYMu/mR0Zlys1SUKMQjnFQYO6RbsQGGauHw4UIvtqoWt0CEUt7O+N/TuSDtt4qhBntU7YlErh7SbjafMBsyCvj2HnH3VcPYVw9kaA85EHQ0GXdYY2uopiIVO1utWWzXaxVjDbrTNbDj5smEXhhjD9ZZttNfrnGtg4g1wzAwqcLzRnzrMDzfiQEY8wbGPUtO9/NUmvM/slztSV86Iy0fZ8434oFfIDOVXvuV/e4cdbvKPHS+uXlv762LiTid/xTtaulb555r28MzYdMfw6SPjkxllduiK1jMh2eHjnWO5jyauoHFPMC41DivvjeS8XMAa423h7kZutIkbsDK8DePMzMA+ZuA1DPwvpt4S2wf32XFfHcbYoPYGnLPhHNpM1MFtDXAccBvmNFkY295wDZ7wWmLmvbGa2vDLllN7qn/YY+nT5d6YGfp0PxY2b0kz3P8eRhkPmXRpidn9YmhGTbaG91jiZr8UHOuVH14s+M6bcQ7h7OyPB/hvKJujy+agiMQRfr6TPxVsYATS6WUvv8sve6xx3hpjqa43I3fe57+K0jHRigfIQa//csjaL7oHBIphyUgj1SfSkVSoS3TeOTbYF7Jxgtsf9wiFodlpb7tQT7Ttq/7+wEs/H9j9x36Hzt8B/KVfD+z+fT8TsTGJhtZEgy9h93XbwoI9LgF4ulKe/ih9vsc93OMZSR8eUemrJ9xzve7rnx1ZvtA594Hrt49Df35++P6lzgUt8NNR/sYJ4caHyadZdfGD+dUz849Pj54TxeJ3Dza/eApQFLul47kXn+h8c2giFUoIx3asW1K8m+ZefPyg0jtfOT0q0Bz/1oPHvfNa7/ysGNGt7VuXplN2YN3Zks/uSZxA+55/svXIxWlJt5Zf6PLZisjxlA/haJJzsZwLnAg4+ZA8mZFGQqTOo2tPNjceZuWJHlbsqaw/2Xiho7JSqNzNbmxubj7L5svr2mKpsqHXQWHtUUlbW19dXdIqS5vP14uVpfFMoXgzo5SWKnfT2g0j582gcbe2OFWczTD71bX7HaJakNKqfJ5SCgVhMMiLkjwqSucEWU6mUsnu7miLAEppOa1K56KBLhfLhwIJMZAIBSKuFpBcENhIMMAHWY5ieZefdwHeEnEhYZrgaMJHE2EacDDmjmzd5vq85FZRHx881QUkRfhcwaHSxsa6thwFdeHzJxv/LK39vaRMiGxHtnKvtPF8XZlMyyPBBN8hXSgvLpZyuTQRSgqflYvTSWUyKQ+4pGxZu5mW1bwyLrOCvuGVSVmSZSFOs0ISyPGxpNQVAhnYhCilkmAop48inCSAvnsJE+xEAcEJk4OoAysabFqwKTECbGP0X1IQuUk=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.68,
+    "bass": 0.63,
+    "other": 0.25
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05-s08_spirit_180167.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05-s08",
+   "style": "spirit",
+   "seed": 180167,
+   "window": [
+    99.48,
+    184.87
+   ],
+   "plan": {
+    "t0": 99.48,
+    "t1": 153.39,
+    "script": "dreamer",
+    "trial": true
+   },
+   "knobs": {
+    "script": "dreamer",
+    "being": "tv",
+    "place": "room",
+    "spirit": "violet",
+    "spiritvoice": "echo",
+    "paper": "sky",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNpdVUlMG1cYxgtVq0otM/aMUaU0zJsFaC72zDO2oZHwLDYQqJjNNqGJsMc2UBFo8JKQCxEYQxepKSRESS4kDaTKiVQJadVLaKseeiJSpS6n0PaQ9OZTr31jmyqq9Ovp+973/duzZYssrhFAe+uC6gU8BFGWUgnKXMFFBtjBUnx0XGVBk4Ix4gdaazc1m8YyHJYzKUtBNuHepze+Lsc0AkM2rVt6PvvlT5tAZXCNAztnr/9+Q9QIHBW3Tugv5nYKLIWoRvDXTpZ+zQuoo8pSpUFjc7y6aQANG6K1Me77meT9ss7Q7tvvk0/nfLXP4g9myINQ6/4sWVtsry2StVnXh6eIQyQtkn/28P2ce+ssWZsja0MiTYtBoJEBNI/KgKtuoLFUhuRRI/GdfpFFEqiuYBpB3bUloFGnNXskCkkoF1aSCNvPwoBCxMhfAw2p+N79v29VK6btRFl7ZzZ/iTUwZZ0svTiXzRB16pMfz2S3g3aWWaE1Vvhm7SKaRwycJf8YY7+a4fbPEQ9mgTpM2Hst+mqzxM9ApM746nt5H6L3BN7P63sdDtnviYfIQ7SvLUFDMfNTcjYmWwqjKwh4Kwl0QkuxPDKc6IXFhGzFYCogizH3nYhSd867ISz0RL207TQxSYqVxiY3S8ipUAyUQvL2eN4wkBPKOl2JGHsmqqzAbEKK8Y9O5VARaPdS9G7pqhyTdUVA1JSzPSbqK+hBqPV414fY7wZoK4hP9LqunHIfDLuf9dITYfdur3t3xH0w4nrAubYitvRkxP0k4iwNgNFO11afa7cPTiZQfaiGvVcVe3jdPl1X+mDR3kuCMiyEogxjD58KZIVYlMFUL0TDVwhYmkzcuzlVNJCkZ5Pm5geTj29eqm7EeBoUuqS9cfOuIshpnO+UypfyOwsJDcZ4RSicyG0Pl/dyCqpvJPi7vcaPY7Ld2ojpXVIxYhTt1whCQ9ZZoQiRLWavPCBVBk00nmAFaSNe/njh+hdxtL5nNOzaGnbvDrv3Q4KN+9xPhl12hFs6nC8F/jJ2dOBYwGOH38YOWqHRhy0FHX4nonTUgwc8gupBZgeAQIJAgBhlS+g7IIiMoOIY5cGCCVmjKSmIUbggQxlJUhBJbYwiR3FHAHnwNsopSCi32a6FhoIfbwyAAs1vp+j1GLX99XuPw980ODqcmN/jeGl4hJ0dR7YO2ukHTXM/7uynnR3gSPIgCVHMA+WJZjWKwzSKblamcTluSP11TNHVT9Z+u7XakJw0/2hkdW+0mcV3G//M5I7mAfq7ue1Glp92MvD5Qs7ZQTv8HicPLr+NHbyGRVH3EHZ4HKsdx569iiHb5TfbajZtu93GeCItT9+w8bPXocsQto617R/DasdaHvqhkU+aKwNiJSwshelSPF+aMla6pcqAvJy0SkgaNK5FstWkWeb0cjy7Oli4Hi6tJs8nuOWp0PJH4Y211IU1dn2MuzPJZGKMFRe0KXZ9mtPMsFRgV3Qyk+C0EpfbOc2nTDXrFXUyIIekea/GkFGdxLKsZhDRIAhYJJ9BP0wcZfkCFoewgKjKYRbBZziQ5rA0iSJQx44JEkdUJ0GmeU+lbcxbZINi6U50tqVfqUfjpoFbG7QOWo8MR6H+h/8v6bmeJrZ84qW8JZLyko8qdBrVgcI0rc+U5fmwWE1tDGO7rfFSKQU3wjvl+FJvi/fpnPfbi/pCUlohL7cMu/8a2LG6AsvtgTJ07Y5IK53RSnu06OPTIU+lK32h8/wkeT5D4BNecZpbn2aXUuj/iVNT6IXZjMrNa8S/purDuw==",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.72,
+    "bass": 0.7,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12810,13 +12889,13 @@
     "valve": 0.0
    },
    "place": {
-    "room": 4.0,
-    "forest": 2.0,
-    "desert": 1.0,
+    "room": 1.0,
+    "forest": 6.0,
+    "desert": 4.0,
     "rooftop": 2.0,
     "lake": 1.0,
     "cave": 2.0,
-    "beach": 1.0
+    "beach": 3.0
    }
   },
   "gags": {
@@ -13253,13 +13332,13 @@
     "valve"
    ],
    "spirit": [
-    "jade",
-    "teal",
+    "cyan",
+    "rose",
     "violet"
    ],
    "spiritvoice": [
-    "fable",
-    "emma"
+    "echo",
+    "nicole"
    ],
    "paper": [
     "teal",
