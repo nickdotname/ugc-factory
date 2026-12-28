@@ -41,7 +41,7 @@ class Video(Base):
         x = self.o[:, -1, 0].copy(); y = self.o[:, -1, 1].copy()
         for i in range(1, len(x)): x[i] = x[i - 1] + (x[i] - x[i - 1]) * .045; y[i] = y[i - 1] + (y[i] - y[i - 1]) * .045
         self.cam = []
-        for f in range(self.n): u = ease((f - 36) / 70) * (1 - ease((f - self.hit + 34) / 40)); v = ease((f - self.hit - 6) / 34); z = 1 + .15 * u + .06 * v; hx, hy = 5.4 / z, 9.6 / z; self.cam.append((float(np.clip(5.4 + (x[f] - 5.4) * .25 * u, hx, 10.8 - hx)), float(np.clip(9.6 + (y[f] + 2.2 - 9.6) * .8 * u + .5 * v, hy, 1.05 + hy)), 100 * z))
+        for f in range(self.n): u = ease((f - 36) / 70) * (1 - ease((f - self.hit + 34) / 40)); v = ease((f - self.hit - 6) / 34); z = 1 + .10 * u + .06 * v; hx, hy = 5.4 / z, 9.6 / z; self.cam.append((float(np.clip(5.4 + (x[f] - 5.4) * .04 * u, hx, 10.8 - hx)), float(np.clip(9.6 + (y[f] + 2.2 - 9.6) * .8 * u + .5 * v, hy, 1.05 + hy)), 100 * z))
 
     def rewind(self):
         d = os.path.join(HERE, 'toys', 'plates'); rd = lambda k: cv2.imread(os.path.join(d, 'board_%s.jpg' % k))[..., ::-1].astype(np.float32) / 255; A, B = rd('sun') ** 2.2, rd('shade') ** 2.2; h, w = A.shape[:2]; q = self.q = w / 10.8; la = Image.new('L', (w, h)); D = ImageDraw.Draw(la)      # burnt into the wood

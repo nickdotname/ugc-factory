@@ -111,7 +111,8 @@ def film(seed, after):
 
 
 DEEP = .36; BUTTON = (9.22, 12.62, .30)
-def height(path, q=66):
+def height(path, q=110):
     """How deep the wood is cut, for board.py: round-bottomed ways, flat floors with round corners, a soft edge."""
-    m = carve(q, pegs=False); m = cv2.copyMakeBorder(m, int(1.4 * q), int(1.4 * q), int(.8 * q), int(.8 * q), cv2.BORDER_REPLICATE) > 127; d = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) / q; o = cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 5) / q; u = np.clip(d / DEEP, 0, 1); z = -DEEP * np.sqrt(np.clip(1 - (1 - u) ** 2, 0, 1)); z[~m] = -.045 * np.clip(1 - o[~m] / .06, 0, 1) ** 2; z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.0); np.save(path, z)
+    k = 5; Q_ = q * k; m = carve(Q_, pegs=False); h, w = m.shape; m = cv2.GaussianBlur(cv2.copyMakeBorder(m, int(1.4 * q) * k, int(1.4 * q) * k, int(.8 * q) * k, int(.8 * q) * k, cv2.BORDER_REPLICATE), (0, 0), 3) > 127          # worked out five times as fine, or the edge comes out in steps
+    d = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) / Q_; o = cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 5) / Q_; u = np.clip(d / DEEP, 0, 1); z = -DEEP * np.sqrt(np.clip(1 - (1 - u) ** 2, 0, 1)); z[~m] = -.045 * np.clip(1 - o[~m] / .06, 0, 1) ** 2; z = cv2.resize(z.astype(np.float32), (m.shape[1] // k, m.shape[0] // k), interpolation=cv2.INTER_AREA); np.save(path, cv2.GaussianBlur(z, (0, 0), .8))
     np.save(path.replace('.npy', '_pegs.npy'), np.array([(x, y, PEG, -DEEP - .02, .20, 0) for x, y in PEGS] + [(BUTTON[0], BUTTON[1] + .12, .0001 + BUTTON[2] * .0 + .22, -DEEP, .02, 1)] + [(BIN[0] + .02, BIN[3] + .05, .10, -.3, .16, 0), (BIN[2] - .02, BIN[3] + .05, .10, -.3, .16, 0)]))
