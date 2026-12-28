@@ -606,7 +606,6 @@ targets:
     style: artstory
     paused: true               # until Dylan has seen the sample. One story so far (studio/artstory/works.json), so stay paused and book it by hand until there are more
     experiment: true
-    trial: true
     per_night: 1
     weekly: 1
     join: 34
