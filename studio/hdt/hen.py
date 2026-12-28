@@ -248,7 +248,7 @@ for g in J['lines']:
         obs = []
         for w, ts in row:
             c = bpy.data.curves.new(w, 'FONT'); c.body = w; c.font = font; c.size = h * g.get('big', [1] * 9)[r]; c.extrude = c.size * .10; c.bevel_depth = c.size * .022; c.bevel_resolution = 2; c.align_x = 'CENTER'; c.align_y = 'BOTTOM_BASELINE'; c.materials.append(tmat); o = bpy.data.objects.new(w, c); bpy.context.collection.objects.link(o); c2 = c.copy(); c2.offset = c.size * .045; c2.extrude = c.size * .16; c2.bevel_depth = c.size * .012; c2.materials.clear(); c2.materials.append(edge); o2 = bpy.data.objects.new(w + '_', c2); bpy.context.collection.objects.link(o2); o2.parent = o; o2.location = (0, 0, -c.size * .13); o2.visible_shadow = False; obs.append((o, at(ts), c.size))
-        bpy.context.view_layer.update(); wd = [o.dimensions.x for o, _, _ in obs]; sp_ = obs[0][2] * .24; tot = sum(wd) + sp_ * (len(wd) - 1); fit = min(1., .49 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * g.get('big', [1] * 9)[j] for j in range(1, r + 1))
+        bpy.context.view_layer.update(); wd = [o.dimensions.x for o, _, _ in obs]; sp_ = obs[0][2] * g.get('gap', [.24] * 9)[r]; tot = sum(wd) + sp_ * (len(wd) - 1); fit = min(1., .49 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * g.get('big', [1] * 9)[j] for j in range(1, r + 1))
         for i, ((o, ts, sz), w_) in enumerate(zip(obs, wd)):
             cx = x + w_ * fit / 2; x += (w_ + sp_) * fit; o.parent = cm_; o.visible_shadow = False
             nxt = min([q for rw in rows for _, q in rw if at(q) > ts + .01] or [g['off']]); nxt = at(nxt) if nxt != g['off'] else off

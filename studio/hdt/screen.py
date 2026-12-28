@@ -32,7 +32,7 @@ class Screen:
             for r, row in enumerate(rows):
                 obs = []
                 for w, ts in row: z = h * big[r]; o = s.text(w, z, s.wm, z * .10, 0., 'BOTTOM_BASELINE'); o.data.bevel_depth = z * .022; o.data.bevel_resolution = 2; o2 = s.text(w, z, s.we, z * .16, z * .045, 'BOTTOM_BASELINE'); o2.parent = o; o2.location = (0, 0, -z * .13); obs.append((o, at(ts), z))
-                bpy.context.view_layer.update(); wd = [o.dimensions.x for o, _, _ in obs]; gp = obs[0][2] * .24; tot = sum(wd) + gp * (len(wd) - 1); fit = min(1., .49 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * big[j] for j in range(1, r + 1))
+                bpy.context.view_layer.update(); wd = [o.dimensions.x for o, _, _ in obs]; gp = obs[0][2] * .36; tot = sum(wd) + gp * (len(wd) - 1); fit = min(1., .49 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * big[j] for j in range(1, r + 1))
                 for (o, ts, z), b in zip(obs, wd):
                     cx = x + b * fit / 2; x += (b + gp) * fit; o.parent = s.ob
                     place(o, s.F, lambda t, ts=ts, cx=cx, yy=yy, fit=fit, z=z: None if t < ts - .05 or t > off else (lambda k: S(DEP / 1.35) @ T(cx * k, (yy + .010 * pulse(t)) * k, -1.35) @ S(k) @ R('x', -.10) @ T(0, z * .35, 0) @ S(fit * back((t - ts + .05) / .13, 1.6) * (1 - ss(off - .05, off, t)) * (1 + .045 * pulse(t))) @ T(0, -z * .35, 0))(math.tan(math.radians(s.cam(t)[2]) / 2) / .4245))
