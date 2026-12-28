@@ -370,6 +370,11 @@
    "story": [
     "speedup"
    ]
+  },
+  "remade": {
+   "game": [
+    "moth"
+   ]
   }
  },
  "nightly": [
@@ -4600,6 +4605,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_remade_565285.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "remade",
+   "seed": 565285,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 70.53647647058823,
+    "land": 14.57,
+    "eaten": 53,
+    "end": 1.8,
+    "mid": 5.5,
+    "wake": 0.28,
+    "awake": 3,
+    "tries": 3792,
+    "places": 110,
+    "lamps": 239
+   },
+   "knobs": {
+    "game": "moth",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqtlL1uE0EQx5M38C7Qc3MfEaVn7mzS3lhKoGQvEhGi8rlCVPgaJKhwCpDoCB11aGgTHgE/AjwCL8F/9s6xJT4kEKexvd6Z3fv/ZmZ3b7S/t2POucQ7Bxvtj7ynlBIiJo8xpzQY+eR6nKYJ/c5Ff3Ilbrzjok1kLT4hh4Ubc1A1jG9HkZDm9mF7o7+zkadRP3AGiA3x+3+4bvifueosumKkEtUHWid4r3f2Xq8lRyVmkPG3XKNb3JYsMSHulurYEVHP1TElnlzPdadtc24xEyWtJtwKuV58LsuKNdlw5dyVO1yZBN5y1Tm22HClFIi2XNF1zQX8f+PapM/DHMVxKdiZ7EnxkXHsy5s0zzngXd5x4kLO84mKUFuSyzhUHHJRBCRecwmFhokC02UEly0sxFyYL3RuwYz2xg42n0ufKLiWQmHCfU/Gl+PxdjAGc6ZQ7Nn2BEvKdlS2M7TTMUyuB4ljyxhIN164bNsb1jPYHHW0PCDVmM9obvH2lzKqC8U3ilUbC6MW3dFJmBrOcqpc6IM8YuYMhLaSdqqIBClWLSeK5ZYcCEEG0Bil5Q0ZsDEiM0usaWTTaJqh8/rxu5i7h8E52iIjbos/dn39Zqhk4o0LjVqchMyIGMHgyqyXKBca2yWA/GvGtTdXiCLDgZoLyIXUBZo5dakJnldi+1SM+raWAZ5zygX3mIjEKqwdMPtVCEaWMnMpuitmmMa0A+mkFK20KVnjKWiqWXvUtOiQaqbVrDlu35+2Z5gRgoDu4WJ11HQz0akuDxff3q6/vlmFSpaHzeXjz98/fb5cmGt1v7t6cfHl+SKUNJ/qq8Pm6snZaiZ2Bu/qs6m8u9co4ygJvHMwVoK0hNi0sJoJausMglMVU2uXYeKSX/Wh/UH5kAoZHo5mXKU08VsymVUKrg5cuWpkPD9dnvdcE+2O2x2uZv1yvX7TDVyPzr5/+Aiu0HM9vfj6ehFipw1clbkGruOmd7WRawnXRFCUbhJLhg2n1rcoWVcJ7pD+wreb+fdctOGiyPUDaPkvgg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
@@ -4964,6 +5009,11 @@
    "story": [
     "speedup"
    ]
+  },
+  "remade": {
+   "game": [
+    "moth"
+   ]
   }
  },
  "odds": {
@@ -5048,11 +5098,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
+   "remade": null,
    "arcade3d": null,
    "boss": 5,
-   "jump": null,
+   "jump": 4,
    "claw": null,
    "carts": null,
    "insides": null,
@@ -5062,6 +5113,7 @@
    "arcadetake": 6
   },
   "subjects": {
+   "remade": 0,
    "arcade3d": 5,
    "boss": 5,
    "jump": 4,
@@ -5074,11 +5126,10 @@
    "arcadetake": 6
   },
   "extra": [
-   "arcadetake",
-   "boss",
-   "brick",
+   "arcade3d",
    "claw",
-   "jump"
+   "jump",
+   "remade"
   ],
   "winners": []
  }
