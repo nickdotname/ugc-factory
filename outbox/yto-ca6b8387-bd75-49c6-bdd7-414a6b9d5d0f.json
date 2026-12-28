@@ -1,5 +1,5 @@
 {
-  "attempts": 0,
+  "attempts": 1,
   "caption": "Long grass forgives nothing\n\nSong: Prologue: Before by Close Quarters, from the album EDUCATION\nhttps://listen.closequarters.vip\n\n#algorithms #computerscience #lawnmower",
   "channel_id": "UC4A1zSZprqGQZ4dYbMn3Gww",
   "created_at": "2026-12-27T12:35:39.440722+00:00",
@@ -7,7 +7,9 @@
   "id": "yto-ca6b8387-bd75-49c6-bdd7-414a6b9d5d0f",
   "notify_subscribers": false,
   "scheduled_for": "2026-12-28T00:00:00+00:00",
-  "status": "queued",
+  "status": "publishing",
   "title": "Long grass forgives nothing",
+  "upload_size": 2527553,
+  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnGsUJzIK8EzzrYzjofbS4izjEsj-KoR9lsFKT8_-zEv9EeFcdXBBDILNrbbfE-welLFOFbDYaUy05gZOFTqAxpdqKJVQnSbXyGFJqnD5kM",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4"
 }
