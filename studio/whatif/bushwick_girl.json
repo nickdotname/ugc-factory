@@ -1,0 +1,218 @@
+{
+"title": "hooking up with a girl in",
+"big": "bushwick",
+"credit": "♪ Won't Be the Same Again · @close__quarters",
+"song": "wont-be-the-same-again",
+"drop": 27.0,
+"drop_shot": "piece",
+"beat": 0.85714,
+"song_db": -4.5,
+"voice_db": -13.5,
+"voice": "am_onyx",
+"speed": 1.27,
+"gap": 0.16,
+"film": [
+{
+"id": "title",
+"half": 4,
+"clock": "",
+"words": []
+},
+{
+"id": "birth",
+"half": 6,
+"clock": "9:15 pm",
+"words": [
+"she",
+"needs",
+"your",
+"*birth",
+"*time.",
+"your",
+"*mom's",
+"involved",
+"now."
+],
+"break": 5,
+"cue": {
+"mom": 6
+}
+},
+{
+"id": "tarot",
+"half": 5,
+"clock": "9:50 pm",
+"words": [
+"she",
+"pulled",
+"a",
+"*tarot",
+"card.",
+"she",
+"put",
+"it",
+"*back."
+],
+"break": 5,
+"cue": {
+"back": 8
+}
+},
+{
+"id": "cats",
+"half": 5,
+"clock": "10:20 pm",
+"words": [
+"three",
+"cats.",
+"one",
+"*hates",
+"you,",
+"*specifically."
+],
+"break": 2,
+"cue": {
+"hates": 3
+}
+},
+{
+"id": "ex",
+"half": 5,
+"clock": "10:45 pm",
+"words": [
+"her",
+"*ex",
+"lives",
+"here.",
+"he's",
+"on",
+"the",
+"*lease."
+],
+"break": 4,
+"cue": {
+"lease": 7
+}
+},
+{
+"id": "poem",
+"half": 4,
+"clock": "11:30 pm",
+"words": [
+"she",
+"read",
+"you",
+"a",
+"*poem.",
+"it's",
+"about",
+"*him."
+],
+"break": 5,
+"cue": {
+"him": 7
+}
+},
+{
+"id": "clap",
+"half": 3,
+"clock": "11:34 pm",
+"words": [
+"he",
+"*clapped."
+]
+},
+{
+"id": "piece",
+"half": 5,
+"clock": "1:00 am",
+"words": [
+"it's",
+"one",
+"in",
+"the",
+"morning.",
+"you're",
+"in",
+"her",
+"*performance."
+],
+"break": 5
+},
+{
+"id": "watch",
+"half": 5,
+"clock": "1:40 am",
+"words": [
+"eleven",
+"people",
+"came.",
+"one",
+"is",
+"her",
+"*therapist."
+],
+"break": 3,
+"cue": {
+"therapist": 6
+}
+},
+{
+"id": "trust",
+"half": 5,
+"clock": "2:40 am",
+"words": [
+"she",
+"said",
+"\"trust",
+"me.\"",
+"she",
+"had",
+"*scissors."
+],
+"break": 4,
+"cue": {
+"scissors": 6
+}
+},
+{
+"id": "bangs",
+"half": 3,
+"clock": "7:10 am",
+"words": [
+"you",
+"have",
+"*bangs."
+]
+},
+{
+"id": "lease",
+"half": 5,
+"clock": "7:25 am",
+"words": [
+"she",
+"moved",
+"upstate.",
+"you're",
+"on",
+"the",
+"*lease."
+],
+"break": 3,
+"cue": {
+"lease2": 6
+}
+},
+{
+"id": "end",
+"half": 3,
+"clock": "7:48 am",
+"words": [
+"the",
+"*L",
+"isn't",
+"running."
+]
+}
+]
+}

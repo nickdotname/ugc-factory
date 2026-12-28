@@ -33,7 +33,7 @@ def spec(F):
 
 def page(F, name, work):
     sys.path.insert(0, str(KIT)); import anim
-    anim.prepare(SK / 'page.html', spec(F), F['dur'], work, True); shutil.copy(SK / 'kit.js', work / 'kit.js'); shutil.copy(SK / 'films' / f'{name}.js', work / 'film.js')
+    anim.prepare(SK / 'page.html', spec(F), F['dur'], work, True); [shutil.copy(SK / f, work / f) for f in ('kit.js', 'sets.js')]; shutil.copy(SK / 'films' / f'{name}.js', work / 'film.js')
 
 
 def sound(F, out):
@@ -44,7 +44,7 @@ def sound(F, out):
         x, r = sf.read(F['dir'] / f"{s['id']}.ogg", dtype='float32'); x = np.interp(np.arange(0, len(x) / r, 1 / SR), np.arange(len(x)) / r, x); q = x[np.abs(x) > .02]; x *= 10 ** (s.get('db', F['voice_db']) / 20) / np.sqrt((q ** 2).mean()); j = int((s['at'] + s.get('late', .03)) * SR); x = x[:n - j]; v[j:j + len(x)] += x
     tmp = Path(out).with_suffix('.v.wav'); sf.write(tmp, v, SR)
     # the voice only: no rumble, some presence, even loudness. The song is not touched by any of it.
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', tmp, '-af', 'highpass=f=85,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=5,acompressor=threshold=0.08:ratio=4:attack=4:release=80:makeup=2', '-f', 'f32le', '-ac', '1', '-'], capture_output=True, check=True).stdout; tmp.unlink()
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', tmp, '-af', f'highpass=f=85,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=5,acompressor=threshold=0.08:ratio=4:attack=4:release=80:makeup=2,volume={F.get("voice_up", 3)}dB', '-f', 'f32le', '-ac', '1', '-'], capture_output=True, check=True).stdout; tmp.unlink()
     v = np.frombuffer(p, np.float32)[:n]; v = np.pad(v, (0, n - len(v))); mix = song + v[:, None]; over = np.abs(mix).max(1) > .97
     if over.any():                                  # where the sum would clip, the voice gives way, not the song
         g = np.minimum(1, (.97 - np.abs(song).max(1)) / np.maximum(np.abs(v), 1e-6)); from scipy.ndimage import minimum_filter1d, uniform_filter1d; g = uniform_filter1d(minimum_filter1d(np.clip(g, .1, 1), 480), 480); mix = song + (v * g)[:, None]

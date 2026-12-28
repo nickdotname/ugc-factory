@@ -1,0 +1,59 @@
+{
+"voice": "am_onyx",
+"speed": 1.27,
+"gap": 0.16,
+"lines": [
+{
+"id": "title",
+"say": "Hooking up with a guy, in Bushwick."
+},
+{
+"id": "bus",
+"say": "He said it's right off the L. It was a bus."
+},
+{
+"id": "mattress",
+"say": "His mattress is on the floor. By choice."
+},
+{
+"id": "kitchen",
+"say": "Six roommates. One lives in the kitchen."
+},
+{
+"id": "movie",
+"say": "He put on a movie. It's a field."
+},
+{
+"id": "landlord",
+"say": "He explained landlords for an hour."
+},
+{
+"id": "dad",
+"say": "His dad is one."
+},
+{
+"id": "band",
+"say": "It's two in the morning. Band practice."
+},
+{
+"id": "songs",
+"say": "Four guys. Five songs."
+},
+{
+"id": "cry",
+"say": "He asked for honest feedback. Then he cried."
+},
+{
+"id": "milk",
+"say": "He charged you for the oat milk."
+},
+{
+"id": "tote",
+"say": "You left with a tote bag. It's his ex's."
+},
+{
+"id": "end",
+"say": "The L isn't running."
+}
+]
+}

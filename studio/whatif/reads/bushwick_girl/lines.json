@@ -1,0 +1,59 @@
+{
+"voice": "am_onyx",
+"speed": 1.27,
+"gap": 0.16,
+"lines": [
+{
+"id": "title",
+"say": "Hooking up with a girl, in Bushwick."
+},
+{
+"id": "birth",
+"say": "She needs your birth time. Your mom's involved now."
+},
+{
+"id": "tarot",
+"say": "She pulled a tarot card. She put it back."
+},
+{
+"id": "cats",
+"say": "Three cats. One hates you, specifically."
+},
+{
+"id": "ex",
+"say": "Her ex lives here. He's on the lease."
+},
+{
+"id": "poem",
+"say": "She read you a poem. It's about him."
+},
+{
+"id": "clap",
+"say": "He clapped."
+},
+{
+"id": "piece",
+"say": "It's one in the morning. You're in her performance."
+},
+{
+"id": "watch",
+"say": "Eleven people came. One is her therapist."
+},
+{
+"id": "trust",
+"say": "She said, trust me. She had scissors."
+},
+{
+"id": "bangs",
+"say": "You have bangs."
+},
+{
+"id": "lease",
+"say": "She moved upstate. You're on the lease."
+},
+{
+"id": "end",
+"say": "The L isn't running."
+}
+]
+}
