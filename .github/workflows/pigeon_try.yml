@@ -1,0 +1,53 @@
+# Draws the pigeon film (studio/pigeon) with Blender on runners: a push to the branch pigeon-render whose studio/pigeon/want.json changed says what:
+# {"id": "a1", "w": 540, "spp": 10, "jobs": [{"shot": 3, "at": "0.9,2.0"}, {"shot": 1, "from": 0, "to": 52}]}. What it drew comes back on the branch
+# pigeon-out, one folder an id (stills, or the parts studio/pigeon_video.py puts together). Nothing is posted.
+name: pigeon try
+on:
+  push:
+    branches: [pigeon-render]
+    paths: [studio/pigeon/want.json]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", id: "${{ steps.p.outputs.id }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "jobs=$(jq -c '. as $a | [.jobs[] | {shot, w: $a.w, spp: $a.spp, args: (if .at then "--at \(.at)" else "--from \(.from) --to \(.to)" end), name: "s\(.shot)_\(.from // 0)"}]' studio/pigeon/want.json)" >> "$GITHUB_OUTPUT"
+          echo "id=$(jq -r .id studio/pigeon/want.json | tr -cd 'a-z0-9')" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    env: {SHOT: "${{ matrix.job.shot }}", ARGS: "${{ matrix.job.args }}", NAME: "${{ matrix.job.name }}", WI: "${{ matrix.job.w }}", SPP: "${{ matrix.job.spp }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          [[ "$SHOT" =~ ^[1-8]$ && "$ARGS" =~ ^--(at|from)\ [0-9.,]+(\ --to\ [0-9]+)?$ && "$WI" =~ ^[0-9]+$ && "$SPP" =~ ^[0-9]+$ ]] || exit 1
+          bash scripts/apt_install.sh ffmpeg libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1
+          pip install -q "bpy==5.3.1" opencv-python-headless scipy pillow
+          python studio/planet/mhdata.py 2>/dev/null
+          mkdir -p out; read -ra A <<< "$ARGS"
+          python -u studio/pigeon/shots.py "$SHOT" "out/$NAME" "${A[@]}" --w "$WI" --spp "$SPP" 2>&1 | grep -E "built|still|shot |Error|error|File|line" ; ls -la out; [ -n "$(ls out)" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ env.NAME }}-${{ strategy.job-index }}", path: out}
+  keep:
+    needs: [plan, draw]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write, actions: read}
+    env: {ID: "${{ needs.plan.outputs.id }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh run download "$GITHUB_RUN_ID" -D "$RUNNER_TEMP/v" && mkdir -p "$RUNNER_TEMP/o/$ID" && find "$RUNNER_TEMP/v" -type f -exec cp {} "$RUNNER_TEMP/o/$ID/" \;
+          cd "$RUNNER_TEMP/o" && git init -q -b pigeon-out && git config user.name ugc-factory && git config user.email "ugc-factory@users.noreply.github.com" && git add -A && git commit -q -m "pigeon $ID [skip ci]"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && git push -q -f origin pigeon-out
