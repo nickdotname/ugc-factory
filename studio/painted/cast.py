@@ -38,10 +38,10 @@ def lids(c, R, up, lo, turn=0.0, n=21, m=9, wide=1.52, col=SKIN, edge=None, tilt
     return out
 
 
-def eye(c, R, yaw, pitch, iris=IRIS, k=.50, S=.32, white=WHITE, slot=False):
+def eye(c, R, yaw, pitch, iris=IRIS, k=.50, S=.32, white=WHITE, slot=False, shine=.11):
     """An eyeball looking along (yaw, pitch), its iris and pupil painted on."""
     a = np.linspace(0, np.pi, 34)[:, None]; b = np.linspace(0, 2 * np.pi, 32, endpoint=False)[None]; X = np.stack([np.sin(a) * np.cos(b), -np.cos(a) * np.ones_like(b), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); t = np.repeat(a[:, 0], 32); C = np.broadcast_to(white, X.shape).copy(); f = t < k; C[f] = iris * .9; C[(t < k) & (t > k * .82)] = iris * .28; g = (t < k * .75) & (t > k * .5); C[g] = iris * 1.5
-    p = (np.hypot(X[:, 0] * .45, X[:, 2] * 1.6) < k * .5) & (t < k * .85) if slot else t < k * .50; C[p] = rgb('#07050c'); Q = rot('z', yaw) @ rot('x', -pitch); D = np.stack([-X[:, 2], 0 * X[:, 0], X[:, 0]], -1); m = Mesh(X * R @ Q.T + c, grid_faces(34, 32, True), C, unit(D + 1e-6) @ Q.T, S); h = c + unit(np.array([-.30 + .5 * np.sin(yaw), -1, .30 + .5 * pitch])) * R * .97; return [m, ball(h, R * .11, (1, 1, 1), 10, .22, 1.2)]
+    p = (np.hypot(X[:, 0] * .45, X[:, 2] * 1.6) < k * .5) & (t < k * .85) if slot else t < k * .50; C[p] = rgb('#07050c'); Q = rot('z', yaw) @ rot('x', -pitch); D = np.stack([-X[:, 2], 0 * X[:, 0], X[:, 0]], -1); m = Mesh(X * R @ Q.T + c, grid_faces(34, 32, True), C, unit(D + 1e-6) @ Q.T, S); h = c + unit(np.array([-.30 + .5 * np.sin(yaw), -1, .30 + .5 * pitch])) * R * .97; return [m, ball(h, R * shine, (1, 1, 1), 10, .22, 1.2)]
 
 
 class Guy:
@@ -57,7 +57,7 @@ class Guy:
         V, F = carve(_hair, (-1.25, -1.35, -.6), (1.25, 1.45, 1.65), .05, 'guyhair'); D = np.stack([.5 * V[:, 0] + .8 * noise(V, 2.2), V[:, 1] * .4 + .6 * noise(V, 2.7, 3), -.9 + .3 * noise(V, 1.7, 5)], 1); s.hair = Mesh(V, F, HAIR[None] * (1 + .55 * noise(V, 3.7, 1))[:, None] + rgb('#4a3aa8') * .35 * np.clip(noise(V, 2.9, 7), 0, 1)[:, None], unit(D), .62)
         s.hands = {k: hand(k) for k in ('rest', 'open', 'hold', 'point')}
 
-    def face(s, jaw=0., wide=0., lid=.55, low=.35, brow=0., sad=.5, gaze=(0, 0), smile=0., press=0.):
+    def face(s, jaw=0., wide=0., lid=.55, low=.35, brow=0., sad=.5, gaze=(0, 0), smile=0., press=0., far=False):
         """jaw 0..1, wide -1 (oo) .. 1 (ee), lid 0 shut .. 1 open, brow -1..1, sad: inner ends up."""
         V = s.HV.copy(); x, y, z = V.T; zm = -.672; ax = np.abs(x); ang = -.055 + .30 * jaw; lowr = sm(zm + .004, zm - .012, z) * sm(.30, -.30, y) * sm(-1.75, -1.2, z); h = np.array([0, .05, -.30]); a = ang * lowr; yy, zz = y - h[1], z - h[2]; ny = yy * np.cos(a) - zz * np.sin(a) * -1; nz = zz * np.cos(a) - yy * np.sin(a) * -1; V[:, 1] = h[1] + ny; V[:, 2] = h[2] + nz
         m = np.exp(-((ax / .42) ** 4 + ((z - zm) / .24) ** 2)) * sm(-.4, -.7, y); V[:, 0] *= 1 + m * (.16 * wide - .05 * jaw); V[:, 1] += -m * .09 * np.clip(-wide, 0, 1); cor = np.exp(-(((ax - .28) / .15) ** 2 + ((z - zm) / .16) ** 2)) * sm(-.4, -.7, y); V[:, 2] += cor * .09 * smile; V[:, 0] += np.sign(x) * cor * .04 * smile; up = np.exp(-((ax / .22) ** 2 + ((z - zm - .07) / .07) ** 2)) * (y < -.7) * (z > zm); V[:, 2] += up * .045 * np.clip(jaw * 1.6, 0, 1)
@@ -65,12 +65,12 @@ class Guy:
         out.append(tube(np.array([[t, -.905 + .9 * t * t, -.668] for t in np.linspace(-.2, .2, 9)]), np.stack([np.full(9, .035), np.full(9, .045)], -1), WHITE * .9, 8, .35)); j = ang; c, q = np.cos(j), np.sin(j)
         tg = np.array([[0, -.35, -.86], [0, -.60, -.80 + .02 * jaw], [0, -.62 - .18 * min(1, jaw * 2), -.79 + .02 * jaw]]) - h; tg = np.stack([tg[:, 0], tg[:, 1] * c + tg[:, 2] * q, tg[:, 2] * c + tg[:, 1] * q], 1) + h; out.append(tube(tg, np.array([[.15, .06], [.15, .06], [.10, .05]]), rgb('#d2525a'), 10, .4))
         for sg in (-1, 1):
-            c = EYE * (sg, 1, 1); out += eye(c, ER, gaze[0], gaze[1]); u = mix(-.30, .62, lid) + .25 * gaze[1]; l = mix(-.30, -.55, low); out += lids(c, ER, max(u, l + .01), l, col=mix(SKIN, BAG, .33), tilt=-sg * .35 * (sad - .3))
+            c = EYE * (sg, 1, 1); out += eye(c, ER, gaze[0], gaze[1], k=.64, shine=.02, S=.36, iris=IRIS * .45) if far else eye(c, ER, gaze[0], gaze[1]); u = mix(-.30, .62, lid) + .25 * gaze[1]; l = mix(-.30, -.55, low); out += lids(c, ER, max(u, l + .01), l, col=mix(SKIN, BAG, .33), tilt=-sg * .35 * (sad - .3))
             t = np.linspace(0, 1, 9); bx = sg * (.13 + .50 * t); bz = .40 + .10 * brow + .10 * sad * (1 - t) - .10 * sad * t + .06 * np.sin(t * np.pi) + .03 * brow; by = -.995 + .30 * t ** 1.6; r = np.stack([.045 + 0 * t, .075 * np.sin(np.pi * (.18 + .75 * t))], -1); out.append(tube(np.stack([bx, by, bz], 1), r, HAIR * 1.1, 8, .38))
         return join(out)
 
-    def pose(s, at=(0, 0, 0), yaw=0., head=(0, 0, 0), lean=0., hands=((.27, -.12, .92), (-.27, -.12, .92)), grip=('rest', 'rest'), wrist=((0, 0, 0), (0, 0, 0)), walk=None, bob=0., legs=True, face={}, breathe=0., child=0.):
-        """hands: where the wrists are (x, y, z from his feet); head: yaw, pitch, roll; walk: phase of the step or None."""
+    def pose(s, at=(0, 0, 0), yaw=0., head=(0, 0, 0), lean=0., hands=((.27, -.12, .92), (-.27, -.12, .92)), grip=('rest', 'rest'), wrist=((0, 0, 0), (0, 0, 0)), walk=None, bob=0., legs=True, face={}, breathe=0., child=0., big=1.):
+        """hands: where the wrists are (x, y, z from his feet); head: yaw, pitch, roll; walk: phase of the step or None; big: a bigger head, for the far shots."""
         out = []; top = 1.46 + .008 * breathe + bob; th = np.linspace(0, 2 * np.pi, 44, endpoint=False); zz = np.linspace(0, 1, 22); L = lambda z: np.array([0, -1, 0]) * lean * sm(.8, 1.6, z)[..., None] * .5
         rx = np.interp(zz, [0, .3, .62, .85, .95, 1], [.375, .315, .272, .262, .20, .085]); ry = np.interp(zz, [0, .3, .62, .85, .95, 1], [.29, .235, .205, .185, .14, .085]); hem = .56; Z = hem + (top - hem) * zz; fold = 1 + (.055 * np.sin(7 * th[None] + 1.2 * np.sin(3 * zz[:, None])) + .03 * np.sin(12 * th[None] + 2)) * np.clip(1.1 - zz[:, None], 0, 1) ** 1.3
         sw = 0 if walk is None else np.sin(walk); X = np.stack([rx[:, None] * np.cos(th) * fold, ry[:, None] * np.sin(th) * fold + .03 * sw * (1 - zz[:, None]) * np.sign(np.cos(th)), np.broadcast_to(Z[:, None], (22, 44))], -1); X = X + L(X[..., 2]); C = COAT[None] * (1 + .22 * np.sin(7 * th[None, :, None] + 1.2 * np.sin(3 * zz[:, None, None]) + .6)) + 0; C = mix(C, COAT2, np.clip(.5 * noise(X, 5.0, 2) + .1, 0, 1)[..., None]); pl = np.abs(np.arctan2(X[..., 0], -X[..., 1])) < .10; C[pl] = COAT2 * 1.0; fall = np.stack([.12 * np.cos(th)[None] + 0 * X[..., 0], .12 * np.sin(th)[None] + 0 * X[..., 0], -np.ones(X.shape[:2])], -1); out.append(Mesh(X.reshape(-1, 3), grid_faces(22, 44, True), C.reshape(-1, 3), unit(fall).reshape(-1, 3), .85))
@@ -86,7 +86,7 @@ class Guy:
         if legs:
             for i, sg in enumerate((1, -1)):
                 ph = 0 if walk is None else walk + i * np.pi; fy = 0 if walk is None else -.27 * np.cos(ph); fz = 0 if walk is None else .10 * np.clip(np.sin(ph), 0, 1); hip = np.array([sg * .105, 0, .82 + bob]); ft = np.array([sg * .12, fy, .09 + fz]); kn = mix(hip, ft, .5) + np.array([0, -.05 - .10 * np.clip(np.sin(ph), 0, 1) * (walk is not None), 0]); out.append(tube(spline([hip, kn, ft + [0, 0, .20]], 9), .083, rgb('#34419a'), 14, .8)); out.append(tube(spline([ft + [0, .0, .30], ft + [0, .0, .12], ft + [0, .015, .02]], 7), np.array([.092, .088, .082, .08, .078, .08, .085]), rgb('#ff8a2b'), 14, .7)); out.append(ball(ft + np.array([0, -.075, -.035]), (.072, .155, .062), rgb('#ff8a2b'), 16, .7, D=(0, 1, 0)))
-        hy, hpt, hr = head; R = rot('z', hy) @ rot('x', hpt) @ rot('y', hr); hk = s.K * (1 + .45 * child); f = s.face(**face); piv = np.array([0, .12, -1.0]); out.append(f.at(None, -piv).at(R, neck + np.array([0, .012, .035]) , hk)); m = join(out)
+        hy, hpt, hr = head; R = rot('z', hy) @ rot('x', hpt) @ rot('y', hr); hk = s.K * (1 + .45 * child) * big; f = s.face(**face); piv = np.array([0, .12, -1.0]); out.append(f.at(None, -piv).at(R, neck + np.array([0, .012, .035]) , hk)); m = join(out)
         if child: m = m.at(None, k=1 - .42 * child)
         return m.at(rot('z', yaw), at)
 

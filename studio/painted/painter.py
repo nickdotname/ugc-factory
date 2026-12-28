@@ -26,7 +26,7 @@ class Cam:
 class Painter:
     def __init__(s, W=1080, H=1920, seed=1): s.W, s.H, s.L, s.seed, s.A = W, H, lib(), seed, None; s.k = W / 1080.
 
-    def size(s, S, ppm): return S * np.where(S < .9, np.clip(ppm / (900 * s.k), np.where(S < .66, .34, .5), 1) ** .9, 1)          # small people get a small brush
+    def size(s, S, ppm): return S * np.where(S < .9, np.clip(ppm / (900 * s.k), np.where(S < .66, .17, .5), 1) ** np.where(S < .66, 1.25, .9), 1)          # small people get a small brush
 
     def need(s, V, F, S, cams):
         """How much paint each triangle wants (its size on the picture), from the closest any of these cameras sees it."""
@@ -34,7 +34,7 @@ class Painter:
         for cam, VV in zip(cams, V):
             q = cam.to(VV); t = q[F]; z = t[..., 2]; zm = z.mean(1); a, b = VV[F[:, 1]] - VV[F[:, 0]], VV[F[:, 2]] - VV[F[:, 0]]; n = np.cross(a, b); ar = np.linalg.norm(n, axis=1); c = VV[F].mean(1) - cam.eye; d = np.linalg.norm(c, axis=1); cos = np.abs((n * c).sum(1)) / np.maximum(ar * d, 1e-9)
             x = cam.f * t[..., 0] / np.maximum(z, .05); y = cam.f * t[..., 1] / np.maximum(z, .05); mx, my = s.W * .5 + 90, s.H * .5 + 90; see = (z.max(1) > .05) & (x.min(1) < mx) & (x.max(1) > -mx) & (y.min(1) < my) & (y.max(1) > -my)
-            g = np.where(see, (cam.f / np.maximum(zm, .12)) ** 2 * np.maximum(cos, .12), 0); Sf = np.maximum(s.size(S[F].mean(1), np.sqrt(g)), .08); best = np.maximum(best, .5 * ar * g / Sf ** 2)
+            g = np.where(see, (cam.f / np.maximum(zm, .12)) ** 2 * np.maximum(cos, .12), 0); Sf = np.maximum(s.size(S[F].mean(1), np.sqrt(g)), .055); best = np.maximum(best, .5 * ar * g / Sf ** 2)
         return best
 
     def plant(s, V, F, D, S, cams):

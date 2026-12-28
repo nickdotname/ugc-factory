@@ -10,11 +10,11 @@ on:
     branches: [painted-talk-try]
 permissions:
   contents: read
-concurrency: {group: "painted-${{ github.sha }}", cancel-in-progress: false}
+concurrency: {group: painted-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", args: "${{ steps.p.outputs.args }}"}
+    outputs: {what: "${{ steps.p.outputs.what }}", old: "${{ steps.p.outputs.old }}", jobs: "${{ steps.p.outputs.jobs }}", args: "${{ steps.p.outputs.args }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,13 +24,17 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re, sys
-          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part') else 'none'; jobs = []; args = ''
+          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch') else 'none'; jobs = []; args = ''
           if what == 'read': jobs = [x for x in w[1:] if re.fullmatch(r'[a-z_]+', x)]
           elif what == 'keep': args = w[1] if re.fullmatch(r'\d+', w[1]) else ''
           elif what != 'none':
               sys.path.insert(0, 'studio/painted'); import timeline as T
               num = [x for x in w[1:] if re.fullmatch(r'\d+', x)][-2:] or ['60', '24']; args = ' '.join(num); N = T.N; f = []
-              if what == 'stills': f = [min(N - 1, round(float(t) * 30)) for t in w[1].split(',') if re.fullmatch(r'[\d.]+', t)]; k = min(12, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]
+              if what == 'patch':                      # "patch RUN 0-58,154-207 40 8": those frames again, over an earlier film run's
+                  print('old=' + str(int(w[1])))
+                  for x in w[2].split(','):
+                      a, b = map(int, x.split('-')); k = max(1, round((b - a) / 60)); jobs += ['%d-%d' % (a + (b - a) * i // k, a + (b - a) * (i + 1) // k) for i in range(k)]
+              elif what == 'stills': f = [min(N - 1, round(float(t) * 30)) for t in w[1].split(',') if re.fullmatch(r'[\d.]+', t)]; k = min(12, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]
               else:
                   a, b = 0, N
                   if what == 'part': a, b = [round(float(x) * 30) for x in w[1].split('-')]; b = min(b, N)
@@ -57,10 +61,10 @@ jobs:
         with: {name: "read-${{ matrix.v }}", path: out, retention-days: 3}
   draw:
     needs: plan
-    if: contains(fromJSON('["stills","film","part"]'), needs.plan.outputs.what)
+    if: contains(fromJSON('["stills","film","part","patch"]'), needs.plan.outputs.what)
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: {fail-fast: false, max-parallel: 10, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -77,7 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions: {contents: write, actions: read}
-    env: {T: "${{ github.token }}", GH_TOKEN: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", OLD: "${{ needs.plan.outputs.args }}"}
+    env: {T: "${{ github.token }}", GH_TOKEN: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", OLD: "${{ needs.plan.outputs.args }}", BASE: "${{ needs.plan.outputs.old }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -88,7 +92,7 @@ jobs:
             read|keep) mkdir -p out/read; cp -r in/*/. out/read/;;
             stills) mkdir -p out/stills; cp in/*/*.jpg in/*/*.log out/stills/;;
             *) bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
-               mkdir -p out/film frames; cp in/*/*.jpg frames/; cat in/*/*.log > out/film/draw.log; python3 studio/painted/finish.py frames "out/film/$WHAT.mp4"
+               mkdir -p out/film frames; if [ -n "$BASE" ]; then gh run download "$BASE" -p 'draw-*' -D base; cp base/*/*.jpg frames/; rm -rf base; fi; cp in/*/*.jpg frames/; cat in/*/*.log > out/film/draw.log; python3 studio/painted/finish.py frames "out/film/$WHAT.mp4"
                pip install -q faster-whisper && python3 -c "
           from faster_whisper import WhisperModel
           for x in WhisperModel('small.en', compute_type='int8').transcribe('out/film/$WHAT.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > out/film/heard.txt || true;;

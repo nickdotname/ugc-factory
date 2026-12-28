@@ -58,13 +58,15 @@ def titles():
     def wrap(s, font, mw=760):
         d = ImageDraw.Draw(Image.new('L', (8, 8))); L = [[]]
         for w in s.split(): L[-1].append(w); (len(L[-1]) > 1 and d.textlength(' '.join(L[-1]), font=font) > mw) and (L[-1].pop(), L.append([w]))
-        return [' '.join(q) for q in L]
+        L = [' '.join(q) for q in L]
+        if len(L) == 2: w = s.split(); k = min(range(1, len(w)), key=lambda k: abs(d.textlength(' '.join(w[:k]), font=font) - d.textlength(' '.join(w[k:]), font=font))); L = [' '.join(w[:k]), ' '.join(w[k:])]      # no word alone on the second row
+        return L
     q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card(['what if everything', 'you ever lost', 'is in one place?'], q, 300, gap=1.14)))
     for i, who, _g, text in T.LINES:
         if who == 'laugh': continue
         fo = f('Inter-SemiBoldItalic.otf' if who == 'clerk' else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
-        for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, 1392)))
+        for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, {'c5': 1500, 'c8': 1500, 'c10': 1376}.get(i, 1392))))
     out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
 
 
