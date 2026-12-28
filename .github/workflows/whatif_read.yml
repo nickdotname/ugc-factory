@@ -1,5 +1,6 @@
 # The people of the whatif films tell their stories (studio/whatif/tell.py: Chatterbox, free, invented voices). Runs only on a push to
-# whatif-read that changes studio/whatif/tell/want.txt: one line a job, "<script in studio/whatif/tell> <voice>". Readings: the run's artifacts.
+# whatif-read that changes studio/whatif/tell/want.txt: one line a job, "<script in studio/whatif/tell> <voice>".
+# The readings come back on the same branch in studio/whatif/tell/out (as the show's do). A line "run <id>" keeps the readings of a finished run again, without reading.
 name: whatif read
 on:
   push:
@@ -10,13 +11,16 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {jobs: "${{ steps.p.outputs.jobs }}"}
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", run: "${{ steps.p.outputs.run }}"}
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: grep -E '^[a-z0-9_]+ [a-z_]+$' studio/whatif/tell/want.txt | jq -Rsc 'split("\n") | map(select(. != ""))' | sed 's/^/jobs=/' >> "$GITHUB_OUTPUT"
+        run: |
+          RUN=$(sed -nE 's/^run ([0-9]+)$/\1/p' studio/whatif/tell/want.txt | head -1); echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          grep -E '^[a-z0-9_]+ [a-z_]+$' studio/whatif/tell/want.txt | jq -Rsc 'split("\n") | map(select(. != ""))' | sed 's/^/jobs=/' >> "$GITHUB_OUTPUT"
   read:
     needs: plan
+    if: needs.plan.outputs.run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy: {fail-fast: false, max-parallel: 3, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
@@ -34,3 +38,18 @@ jobs:
           echo "name=${SCRIPT}-${VOICE}" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with: {name: "${{ env.name }}", path: out}
+  keep:
+    needs: [plan, read]
+    if: always() && needs.plan.result == 'success' && (needs.read.result != 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: write, actions: read}
+    env: {RUN: "${{ needs.plan.outputs.run }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash scripts/apt_install.sh ffmpeg
+          gh run download "${RUN:-$GITHUB_RUN_ID}" -D "$RUNNER_TEMP/v"; mkdir -p studio/whatif/tell/out
+          for d in "$RUNNER_TEMP"/v/*/; do n=$(basename "$d"); s=${n%-*}; for w in "$d"*.wav; do ffmpeg -v error -y -i "$w" -c:a flac "studio/whatif/tell/out/$s.$(basename "$w" .wav).flac"; done; for j in "$d"*.json; do cp "$j" "studio/whatif/tell/out/$s.$(basename "$j")"; done; done
+          git config user.name ugc-factory; git config user.email "ugc-factory@users.noreply.github.com"
+          git add -f studio/whatif/tell/out && git commit -q -m "whatif, read [skip ci]" && git push -q origin HEAD:whatif-read
