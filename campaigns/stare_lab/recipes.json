@@ -196,6 +196,11 @@
     "pair",
     "ring",
     "ten"
+   ],
+   "line": [
+    "none of these fish\nare moving",
+    "nothing here\nis moving",
+    "not one fish here\nis moving"
    ]
   }
  },
@@ -4761,6 +4766,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_38.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_stillswim_26804.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "stillswim",
+   "seed": 26804,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.81,
+    "land": 11.73,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "reef",
+    "line": "nothing here\nis moving",
+    "shoal": "pair",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrFlMFO2zAYx19mPELyCI37AKN27y31uaOpuxttSZ1yWp2WOtck1SDcBuIw7psEnLYLTLvDU+yLEzspaoWEViH9ZX2f/1HkX/7O17wMSSybl+cgKJRCojZJJGmypHNJI1kHxdBKGqg6k+8UhUTRoCZoLRgU+1ALWrrCR4LXIw4rCnjvuJ8VoEVnPMFjr3Og2t6kAW17rN2AO3kBGk2QmKCRbqv7pfpORc23czFb+HntzKg1JJagxf4MW0fYFoaLl1yCt8YdzYU/uU633dhXB255dvfAaR1qV7BdcQHIXLHEhiWj0/XAcKEZ3QOuWc7FX+EyJ583FBdu5Fyu4jJ5if7u8iJJxkU0FFnjYubkkNeHI2QNdV5fMLSbuYI1rm7bLvMCrrb9sZrX6F24/CrX3hDrewh5EWuIt3Idv7iHOi/P6brVvNj75BX7KN4yN6L1uRG9mBusOjdGrpkbOJsbxg043g1XXUHlKv8v85etvp/8LpA//7i5eP578XSXWat0+vMe2pNfxaeAV6Fs2qjUYnl2HSKhQgzTxz/p48M5/5ZZZ3fpw226vJa75iIbuWK9xiGOCi54vnM1pVd+bpFkCi3WERMgKrm4t+AF1ylbfWXJKesry5MsWTJ3wf8L1z88JkX6",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_stillswim_670728.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "stillswim",
+   "seed": 670728,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 126.2,
+    "land": 10.7,
+    "hz": 1.88,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "dusk",
+    "line": "none of these fish\nare moving",
+    "shoal": "meet",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNq9VbFu2zAQ/boW7d4Izp5GPO9WeOwakyLd0RYpObNEKulcyUj32P2C/k3vbMMtkGYJ6gDE4cg7Cvfwnh79+MUn5Slyss/TIadEheR8TUudtuGYixWCT7AC4ROuIFuhWmG2AmU6yDyYKOYT4QNmc7gOqMXn+QR1gKsSdBBLEJzrD7MS5vh+KUB7yAyV8vkkp9LFrcioJD7NJtxZlBRFUXJbQStw5HMjXlr+dbh6te2d793Q0xaHBzskNdxzNHHRbBemt6OzPqj66aEeMK3DaNEkFbdK1zg0jDFuvsYB4toOgYZ0dnC6tqOVVLIDnUJahLGEs+CqHWNJR1x/LWgtEqLWAkeVd1a1Lm8RTafyqEySHiTxlVfqJqLHwgueRMeprqFFZmEWphQrl68kD5x71LX0Iue8wpsAHmdanIWvI0fPcfX43TFrnSN0FGVXq66RhM5EJ6MzCSNKH5XsXBkxOh2R+aJm4quzxJfyceoj8K0STVAyUknSLR1QtvQR8KrwEt8UV+LZ/sQFI2J0jIsnJL46ZL4IF/OldMcTTnUE4quze+4SbysnWx6YOqmB+GId5nSL+FLavzFfRx2Soo46rKyqXtBhTr6BRXXUIeESJx3OSIfqpEO2lIMOryu8pmYozqND59Ph/3LPdOh2m8U+cs/28X4c1fjYs5mk9f2vtaFSU1Op2f3on3BzN+7If/rFuFvoxu3b1Pjz2/gE40O/JbdJ5DZON3bXsNs028dmgPEubeqDDuEY/ycu9Q9c7PO4d3j2+SVkzJfNlgefD8yXnuT0f12cfP6SqLy8CswX3wp4pT8SX/Q63AKa6uDz9DrkJuC7W8F8sc+/EtdvLFWafQ==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_39.mp4"
   }
  ],
  "odds": {
@@ -5029,6 +5108,11 @@
     "pair",
     "ring",
     "ten"
+   ],
+   "line": [
+    "none of these fish\nare moving",
+    "nothing here\nis moving",
+    "not one fish here\nis moving"
    ]
   }
  },
