@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:32:55.132523Z",
+  "generated_at": "2026-12-28T13:25:29.749782Z",
   "items": [
     {
       "id": "23f438db-50dd-457c-8836-38c79f82e94a",
@@ -122,6 +122,49 @@
       "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ebb7e77f-0691-44e7-9c19-ee876608df5d",
+      "scheduled_for": "2026-12-29T18:15:00-05:00",
+      "rendered_at": "2026-12-28T13:25:29.749782Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-28/ebb7e77f-0691-44e7-9c19-ee876608df5d.mp4",
+      "caption": "he paid for that\n🎧 Suspended – @close__quarters #nyc #newyork #animation #3danimation",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.691,
+        "anchor_y": 0.525,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
       "posts": [],
       "captions": {},
       "titles": {},
