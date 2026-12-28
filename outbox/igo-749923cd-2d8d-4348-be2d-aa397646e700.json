@@ -11,10 +11,11 @@
   "id": "igo-749923cd-2d8d-4348-be2d-aa397646e700",
   "scheduled_for": "2026-12-28T12:26:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7aebbc56-a06c-44b4-9779-22f8d5732317.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-27: pi and prime races retired from the page (135-163 views)"
 }
