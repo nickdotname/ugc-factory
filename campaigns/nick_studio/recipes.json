@@ -4252,6 +4252,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "fixation",
+   "file": "fixation_s01_skit_106951.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "skit",
+   "seed": 106951,
+   "window": [
+    162.086,
+    171.51
+   ],
+   "plan": {
+    "t0": 162.086,
+    "t1": 171.51,
+    "hit": 167.857,
+    "moment": "fixation.3",
+    "line": "Too busy, too focused on rapping",
+    "explicit": true,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "fixation.3",
+    "script": "fixation.3#1",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqdVG9MW1UU7xehBdpmxjmiMuKWzBl1aDSTReSDyWAmgMYEmDyiJi5t4T0mRugfYPpK/0CBYZN1LawdczLaUgphccqA9pVIsvKn68PEQDug1CWUsonwYZTXDFbvfa8ti4l+MLl5Oeeee865v3d+9xflayk+HuXjFDSgDb5RuKNdP3zDX6SbLlL4T8jXeX2x3RXv3mZgdzO21+cvXlpevGv/M7AZi01/DtPDbNVIVq2bh9MV8FNjSqYOxcPdzwml3wFbC+xwxjeWD8Xxjjzc95qyLzvRlycfKWZuglPpiirdVWmT3AdS+Nrjw9c4WxfFxXIqTRnOsHDuX23tkPuytbamy/5K83SpgOLKKd7iks12skMvON/ry6HbPYUr+r9xpaotb+zjetWn2sd1UCD6PoErvc58piWJaypPeTkbT+BqHimqjePi4d3lV6z5uI8Lo5kTAFdneY0c3N93zMgJ9uS6zwFco8W6sTpTw4DKnSWnMmbvoXpfsa7gWy0IIRESCZFYhEQjLvAFLhZfLnTN2+izt085TH4vuu6NxTZ2yeVdcilGOTo2/lpess2Yxj2LdxvugAqDW2lHkW0XkyuuZG2lGpFVFwpc6q0bOZKZviEkBKIum0mvOPQBskrAk9SAv6hOfZpAYXeyMaAbKbDD/ai1rcU28pnKovaC/erp8l9zWFt81m8vHEXXZEE+tLd4rGHO25N5rDkeK8hjTXCevZmlbzUeAXYwjTXgsEYTY4r+k4fwv/nz6Hll09GMQGBv07sbCNPRhYxa90uKqez4gECW9aPEn+fj/QWtyXmtpQjOXmOYgIe5zbfPSvZ5+Hqd+WkelsAzUR7eX9p96ua1M7bmqcP47U9V5V/0cLYuHLLLKbYhnK7gBDuf6WoBZJtt97RP9LDvi9azFICHG2Pj7GDn84N693/ycB9XDs00LiQhoKKPvqE74+upF/VTJ/BEOg4eURJX9yftSVwLKYJcEk+8L4WlTBNO4spT6pI85DZb4jzUjr53SSMwdpVAHvo/bmTPQR6+YgJkawaEBzxMnWiSfKUdrbBUaXvYwWpDsS7MnV0asQPIKYTWX4IDEtZsE2BhkEUrSGgF3aeiU2TRiMxgDWLbBBrSiCVSsViKzpPArYnI1BIpcxJdKFMLy5SFpUwIWwWHCWSeLgLLurCQN2E7ezNFaMiFhgfATrfJItWT2M6AodyLRfvdhVewHadB4LCclWnGz6HrNkupCYnIfgDE4x5oPmZCVu1otAyQ7fpBJ7rtKheT+k5WkP0OvMMjERYVgpBKQHdn3te2C0Kjn1X8lUHXWPWLRmQAuIzAlRggLqlBIhZ7sX3s/77ogtIuDRYBBpFrJtHHepmZkIpdDWP1GCX7udDYWj+ERJxSNfljPuvSSQJ5NARmcXymLJjSBnI116+y5zU/vc+S9g0C1JlzFzVdQmWZ0eGZbettf9dqE+o1RmJxwzErVEsrfhcWtDo2iEXHLeHpegKAYnAxisF8mZEldaMD6kbgyebyHukB0vEk7IS6seyZsXto3XAhIXBzV8d8AhHVNpdiooUCytGtijeFKoJxsQf192Qtcd2IkIbzfZrLREKsnL7CAdh6x9bWLZksOTKZK4MVHoqDjDiktmGPrQ8qvwzlH5jjHDALiOp5Y5Xn5T+4LHGHtf3OSvW0YxicTG95eGHmbyyZ5RY=",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4468,11 +4507,14 @@
   "skit": {
    "moment": [
     "notta-problem.1",
-    "myth-of-sisyphus.1"
+    "myth-of-sisyphus.1",
+    "fixation.2",
+    "fixation.3"
    ],
    "script": [
     "notta-problem.1#1",
-    "myth-of-sisyphus.1#1"
+    "myth-of-sisyphus.1#1",
+    "fixation.3#1"
    ],
    "room": [
     "mint",
@@ -4587,10 +4629,11 @@
   },
   "skit": {
    "moment": [
-    "myth-of-sisyphus.1"
+    "fixation.2",
+    "fixation.3"
    ],
    "script": [
-    "myth-of-sisyphus.1#1"
+    "fixation.3#1"
    ],
    "room": [
     "mint",
@@ -4601,7 +4644,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": null,
    "skit": null,
@@ -4612,9 +4655,7 @@
    "skit": 1,
    "type": 3
   },
-  "extra": [
-   "sides"
-  ],
+  "extra": [],
   "winners": []
  }
 }
