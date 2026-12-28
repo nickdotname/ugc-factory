@@ -133,11 +133,12 @@ def test_a_showing_too_young_to_count_is_not_counted(tmp_path, monkeypatch) -> N
     assert _match(config, [_item("talk", "new.mp4")], [NOW], history, outbox) == [("new.mp4", NOW)]
 
 
-def test_only_the_dish_has_its_own_wait() -> None:
+def test_only_the_dish_and_the_toys_have_their_own_wait() -> None:
+    """The toys: three of them at one a day (2026-12-28), so each comes round every third day."""
     import yaml
     with open(cli.NIGHTLY_FILE, encoding="utf-8") as fh:
         rows = yaml.safe_load(fh)["targets"]
-    assert [(t["campaign"], t["style"], t["copies_apart"]) for t in rows if "copies_apart" in t] == [("petri_dish", "satisfy", 1)]
+    assert [(t["campaign"], t["style"], t["copies_apart"]) for t in rows if "copies_apart" in t] == [("nostalgia", "toys", 2), ("petri_dish", "satisfy", 1)]
 
 
 def test_two_copies_in_one_batch_are_kept_apart_too(tmp_path, monkeypatch) -> None:

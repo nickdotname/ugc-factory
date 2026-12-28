@@ -51,3 +51,11 @@ def test_no_two_cars_touch_and_all_get_through():
     if not shutil.which('gcc'): pytest.skip('no compiler')
     import crossing as X
     for plan in X.RULES: R = X.drive(plan, 4000); assert np.isfinite(R['last']) and X.touch(R) > 1.7
+
+
+def test_the_dead_bulb_is_never_ruled_out_and_the_race_is_close():
+    import bulbs as X
+    for win, other in (('half', 'eight'), ('eight', 'half')):
+        dead = X.race(4, win); R = {p: X.Run(p, dead, 4) for p in ('one', 'half', 'eight', 'random')}; assert R[win].done[-1] + 1 == R[other].done[-1] < R['one'].done[-1]
+        for q in R.values():
+            assert all(dead[j] in left and lit == (not a <= dead[j] < b) for j, a, b, lit, left in q.tests) and all(q.tests[d - 1][4] == [dead[j]] for j, d in enumerate(q.done))

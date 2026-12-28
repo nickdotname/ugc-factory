@@ -70,3 +70,6 @@ checkout:
 socks:
   - [matching socks, laundry, sorting algorithm, algorithms]
   - [hash table, sorting, algorithm race, coding]
+bulbs:
+  - [string lights, binary search, algorithms, computer science]
+  - [christmas lights, troubleshooting, algorithm race, coding]

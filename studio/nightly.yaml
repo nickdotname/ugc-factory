@@ -1440,6 +1440,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: algo_races     # studio/bulbs_video.py (2026-12-28): four strings of lights, one dead bulb in each, four ways to find it
+    style: bulbs
+    paused: true             # until Dylan has seen the sample. When it goes live: per_night 1 and its name in the shared slot (style_quota "boarding|socks|...|bulbs")
+    trial: true
+    experiment: true
+    per_night: 0
+    join: 24
   - campaign: algo_races     # studio/poolbot_video.py (2026-12-27): vacuum's race on the bottom of a green pool
     style: poolbot
     paused: false            # live 2026-12-27: Dylan saw the sample ("it's all good")
