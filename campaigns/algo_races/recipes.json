@@ -433,6 +433,10 @@
     "bounce+edges+nearest+rows",
     "bounce+edges+rows+spiral",
     "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   }
  },
@@ -7014,6 +7018,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_plow_619458.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "plow",
+   "seed": 619458,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "t0": 35.51,
+    "land": 13.93,
+    "winner": "rows",
+    "second": "edges",
+    "dock": "left",
+    "steps": 398,
+    "at_the_line": {
+     "nearest": 0.996,
+     "rows": 1.0,
+     "edges": 0.999,
+     "bounce": 0.736
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "shop",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+edges+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1M9OFDEYAPDsIzC+gNtZve9OeQB32kBiPJCdVqMnw+4USDwhdEBOxoUuf05ItKNelMQw8wAosz6AceaOibtXo4HhrF78OrtKPIDGBGi+fIeZtP1+X9OWLlulk6JssxanjLO7dsmmoj0l2nxeCn+Os3v93mFfracmb5I4O+p9VmG33/sSOjeOegepXMvyH4l+iaeWlWwzGUDm4kE3+dBVz0yWsyTLj/LvcTfL828hvp71DjL9OsgOuvoV6R/m2X4nfpenH3WpjFDNtpBtVVHplGr/PU520TtdI3qqCxcOXhgXXypclBtXm0excY1yFWwxMi7hi78YwQjWkiQxrk4U623Gl7Kh62vMxbEr3VfJRbjUhnFFb0Pj2uLGJTtaG5d6nspHnNyOwIWpNC5C5NyprvEQXMwXaj0Bl1Adf47J1Th9f+6u1UQqHe0GpGFc6kkALjaJwUU4L1zaqWPsUtoyrtYkPnbtxf4spiKgTcYXQg6zxjrpfgAuOgONOm+X/MMVsymd7Iqha5MaV8O4mM+JZ3TgqrgEN4gZ7rEr2ouMq8kYuKQkZpYgtwrXtAIXbfKLcskVxYSUK6aq4DFlDcrhPfl1Xn9xRUNXQeNDF/d/uzj8YkwqdRYuy8aE+dRjsO+IDWWDiC1LATrChT8vBi6vgel9SjzSnqHbAxeDYOBy606lTjDBLrBczKZDvRPKxUjvaOiAQXmUNWnhMn1g3Cc3pXyIqQcLUspF8kadrQvZdh07hAxcCNmwFxkrXBMWqlpl2xm4RhCCcEYL1zV0qWojxxm4HDgD8FJz3VAVqq05joPKaKRsWcghVydJrYaueGrCQGANVHE/LSz/n+snrev8gQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -7120,6 +7172,12 @@
    }
   },
   "mower": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "plow": {
    "floor": {
     "plain": 2.0,
     "name": 1.0
@@ -7529,14 +7587,14 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
     "bounce+edges+nearest+rows",
     "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   }
  },
