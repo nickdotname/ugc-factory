@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:36:11.500179Z",
+  "generated_at": "2026-12-28T11:32:55.132523Z",
   "items": [
     {
       "id": "23f438db-50dd-457c-8836-38c79f82e94a",
@@ -79,6 +79,49 @@
       "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "78bf9902-3603-47a9-a99c-25ee8dbce5f0",
+      "scheduled_for": "2026-12-29T12:45:00-05:00",
+      "rendered_at": "2026-12-28T11:32:55.132523Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-28/78bf9902-3603-47a9-a99c-25ee8dbce5f0.mp4",
+      "caption": "somebody is always having a bath up there\n🎧 Notta Problem – @close__quarters #newyorkcity #nyclife #animation #pigeons",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.387,
+        "anchor_y": 0.307,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 11500,
       "posts": [],
       "captions": {},
       "titles": {},
