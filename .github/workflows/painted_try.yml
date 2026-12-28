@@ -1,0 +1,70 @@
+# The painted conversations of @psychedelic.station (studio/painted). Runs only on pushes to painted-talk-try; the first line of the commit message says what:
+#   "read guy_soft flat ..."            the free voices, every take (artifacts read-*)
+#   "stills SHOT:0.5,1.2 ... 60 24"     single pictures at seconds of the film ("stills 0.5,3.2,8 60 24": scale %, samples)
+#   "film 60 24"  /  "part 12.0-15.5 60 24"
+# Results are the run's artifacts, two days. Nothing is posted.
+name: painted-try
+on:
+  push:
+    branches: [painted-talk-try]
+permissions:
+  contents: read
+concurrency: {group: painted-try, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", args: "${{ steps.p.outputs.args }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, re, sys
+          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('read', 'stills', 'film', 'part') else 'none'; jobs = []; args = ''
+          if what == 'read': jobs = [x for x in w[1:] if re.fullmatch(r'[a-z_]+', x)]
+          elif what != 'none':
+              sys.path.insert(0, 'studio/painted'); import timeline as T
+              num = [x for x in w[1:] if re.fullmatch(r'\d+', x)][-2:] or ['60', '24']; args = ' '.join(num); N = T.N; f = []
+              if what == 'stills': f = [min(N - 1, round(float(t) * 30)) for t in w[1].split(',') if re.fullmatch(r'[\d.]+', t)]; k = min(8, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]
+              else:
+                  a, b = 0, N
+                  if what == 'part': a, b = [round(float(x) * 30) for x in w[1].split('-')]; b = min(b, N)
+                  k = max(1, min(16, (b - a) // 12)); c = [a + (b - a) * i // k for i in range(k + 1)]; jobs = ['%d-%d' % (c[i], c[i + 1]) for i in range(k)]
+          print('what=' + what); print('jobs=' + json.dumps(jobs)); print('args=' + args)
+          P
+  read:
+    needs: plan
+    if: needs.plan.outputs.what == 'read'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {v: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          python -u studio/painted/read.py ${{ matrix.v }} out
+      - uses: actions/upload-artifact@v4
+        with: {name: "read-${{ matrix.v }}", path: out, retention-days: 3}
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what != 'none' && needs.plan.outputs.what != 'read'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: .github/workflows/painted_try.yml}
+      - run: |
+          set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy scikit-image "bpy>=4.2,<5"
+          python3 studio/painted/render.py --frames "${{ matrix.f }}" --out out ${{ needs.plan.outputs.args }} | grep -E "@@|rror|Trace|File|line"
+      - uses: actions/upload-artifact@v4
+        with: {name: "draw-${{ strategy.job-index }}", path: out, retention-days: 2, if-no-files-found: error}
