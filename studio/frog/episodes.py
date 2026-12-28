@@ -10,14 +10,16 @@ THE SECRET (not before level 4): the fly only ever lands on buttons because it i
 E = {1: dict(song='myth-of-sisyphus', **{'from': 22.59}, beats=52.6, light='day', start='farm', seed=5, pop=32, fall=44, land=48,
              jumps=[(0, 6, 4), (6, 9, 1), (9, 12, 1), (12, 16, 1.2), (16, 20, 1.2), (20, 24, 1.2), (24, 28, 1.2), (28, 32, 1.2)],
              say=dict(want='all he wants<br>is that FLY', ate='he ate the<br>JUMP button', next="he can't stop<br>jumping"),
-             fx=[('pop', 0, .5), ('pop', 2, .5)] + [('boing', q, .35) for q in (4, 7, 10)] + [('whoosh', q, .5) for q in (13.2, 17.2, 21.2, 25.2, 29.2)] + [('crack', 32, .9), ('click', 36.5, .7), ('hit', 40, .8), ('hic', 41.05, .9), ('boing', 41.5, .8), ('boing', 42.5, .8), ('boing', 43.25, .8), ('thud', 48, .9), ('boing', 48.5, .9), ('boing', 51.2, .9)])}
-CAPTION = {1: "level 1. he just wanted the fly. now the game has no jump button\n\n\U0001f3a7 {name} \u2013 @close__quarters #retrogaming #lowpoly #indiegame #ps2"}
+             fx=[('pop', 0, .5), ('pop', 2, .5)] + [('boing', q, .35) for q in (4, 7, 10)] + [('whoosh', q, .5) for q in (13.2, 17.2, 21.2, 25.2, 29.2)] + [('crack', 32, .9), ('click', 36.5, .7), ('hit', 40, .8), ('hic', 41.05, .9), ('boing', 41.5, .8), ('boing', 42.5, .8), ('boing', 43.25, .8), ('thud', 48, .9), ('boing', 48.5, .9), ('boing', 51.2, .9)]),
+     2: dict(song='wont-be-the-same-again', **{'from': 7.06}, beats=60, light='dusk', start='garden', seed=5, pop=70, fall=71, land=72, jumps=[(0, 70, 1)],
+             say=dict(want="he can't stop<br>JUMPING", ate='he ate<br>PAUSE', next='everything stopped.<br>except them', last='...and her'),
+             fx=[('boing', q, .35) for q in (1, 2.4, 5.5, 11.5, 17.5, 23.5)] + [('crack', q, .8) for q in (3, 6, 12, 18, 24, 36, 36.5, 37, 37.5)] + [('thud', q, .5) for q in (4, 8, 14, 20, 28, 29, 30, 31)]
+             + [('pop', 14.8, .6), ('boing', 35.6, .9), ('whoosh', 38, .5), ('click', 41.8, .7), ('hit', 44, .8), ('pop', 46, .5), ('pop', 48, .5), ('pop', 50, .5), ('pop', 52, .5), ('hic', 53.4, .7)])}
+CAPTION = {1: "level 1. he just wanted the fly. now the game has no jump button\n\n\U0001f3a7 {name} \u2013 @close__quarters #retrogaming #lowpoly #indiegame #ps2",
+           2: "level 2. he ate the jump button. now it goes off by itself\n\n\U0001f3a7 {name} \u2013 @close__quarters #retrogaming #lowpoly #indiegame #ps2"}
 # What comes next (outlines; nothing here is built).
+# Level 2 ends on her: he steps on the frozen bed, and the old lady who slept through everything opens her eyes. She is the first thing he wakes up.
 NEXT = {
-    2: dict(title="HE CAN'T STOP JUMPING", start='market', want='the fly, who has found a shop with a low ceiling',
-            tension="The button is inside him and goes off by itself, a jump a beat, each a little higher: through a shelf, a floor, somebody's dinner party, a roof. On every way up he passes the fly by one tongue's length. The corner of the screen shows how high the next jump will be, and the ceiling is lower than that.",
-            drop='The fly sits down on the PAUSE button. At the top of the jump, upside down, he gets it. It is the button. Everything stops in the air: plates, soup, the people. Not him and not the fly.',
-            cliff='LEVEL 3: "he ate PAUSE". He hangs there. He looks at the soup. He puts one foot on it, and it holds.'),
     3: dict(title='EVERYTHING STOPPED EXCEPT THEM', start='beach', want='the fly, at the top of a frozen world he can climb',
             tension="No jumps: he has to walk. Up a wave that stopped breaking, over gulls, a ball, a spilled drink, a man in the middle of a sneeze. Every step wakes that thing up for one beat, so he can never stand still, and what he has woken starts to come after him.",
             drop='The fly sits down on the height counter, on the 0. He eats the 0. The counter says " m". The game no longer knows where the ground is.',
