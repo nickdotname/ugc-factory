@@ -22816,6 +22816,73 @@
    },
    "lyrics_proven": false,
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "full_ride",
+   "file": "full-ride_s02_bandworlds_465827.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "bandworlds",
+   "seed": 465827,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     35.97,
+     48.2
+    ],
+    "materials": [
+     "oil",
+     "glass",
+     "wood",
+     "neon",
+     "paper",
+     "real",
+     "thread",
+     "clay"
+    ],
+    "people": [
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "oil",
+    "pal": "1",
+    "walk": "sway",
+    "drop": "late",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     35.97,
+     48.2
+    ]
+   ],
+   "clip": "hook_31.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23254,8 +23321,7 @@
   },
   "bandworlds": {
    "take": {
-    "dance": 1.0,
-    "film": 1.0
+    "dance": 1.0
    },
    "words": {
     "none": 0.0,
@@ -23582,8 +23648,7 @@
   },
   "bandworlds": {
    "take": [
-    "dance",
-    "film"
+    "dance"
    ],
    "opens": [
     "oil",
