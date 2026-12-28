@@ -5137,7 +5137,7 @@
     {
       "date": "2026-12-28",
       "scope": "lifetime",
-      "fetched_at": "2026-12-28T06:39:33.510888Z",
+      "fetched_at": "2026-12-28T21:41:55.363371Z",
       "window_start": "2026-11-15T00:00:00Z",
       "window_end": "2026-12-29T00:00:00Z",
       "service": "tiktok",
@@ -5196,7 +5196,7 @@
     {
       "date": "2026-12-28",
       "scope": "rolling",
-      "fetched_at": "2026-12-28T06:39:33.510888Z",
+      "fetched_at": "2026-12-28T21:41:55.363371Z",
       "window_start": "2026-11-28T00:00:00Z",
       "window_end": "2026-12-28T00:00:00Z",
       "service": "tiktok",
