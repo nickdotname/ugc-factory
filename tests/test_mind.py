@@ -172,14 +172,14 @@ def test_registered():
     yml = pytest.importorskip('yaml')
     cfg = yml.safe_load((Path(ROOT) / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))
     t = [x for x in cfg['targets'] if x.get('style') == 'mind']
-    assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and not t[0].get('paused') and t[0]['per_night'] == 1   # live 2026-12-20
+    assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and not t[0].get('paused') and t[0]['per_night'] == 0   # live 2026-12-20, off 2026-12-28 (median 133)
     assert t[0]['dice'] == {'kind': {'mind': 2, 'drug': 2, 'mystery': 1}, 'stage': {'cards': 1, 'room': 0}, 'look': {'stick': 1, 'sims': 0}}      # stick figures since 2026-12-23: half the page's posts without the two dolls; the room staging waits for Dylan's look at the sample
     assert 'mind' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8').split('tripintro|memory|tubes|blox|onetake|lyricworld|')[1][:6]
     assert re.search(r"^SPEAKS = \{[^}]*'mind'", nightly, re.M)
     assert re.search(r'style: \(lowpoly\|tripintro\|blox\|mind[|)]', (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8'))   # Kokoro is installed
     assert "'mind': ['topic', 'kind', 'pace', 'voice', 'look']" in (Path(ROOT) / 'scripts' / 'dash_data.py').read_text(encoding='utf-8')
     camp = yml.safe_load((Path(ROOT) / 'campaigns' / 'psy_station' / 'config.yaml').read_text(encoding='utf-8'))
-    assert camp['selection']['style_quota'].get('mind') == 1 and camp['video']['max_duration_sec'] >= 89
+    assert camp['selection']['style_quota'].get('mind') is None and camp['video']['max_duration_sec'] >= 89
 
 
 def fake_speak(per_char):

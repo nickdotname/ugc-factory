@@ -4608,6 +4608,154 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_inside_157043.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "inside",
+   "seed": 157043,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "t0": 0.4209,
+    "t1": 14.504233333333334,
+    "route": [
+     "bedroom",
+     "book",
+     "tank",
+     "play",
+     "globe",
+     "bedroom"
+    ],
+    "seen": {
+     "1 book": [
+      2.542,
+      3.583
+     ],
+     "2 tank": [
+      4.708,
+      5.083
+     ],
+     "3 play": [
+      7.417,
+      8.042
+     ],
+     "4 globe": [
+      10.458,
+      11.333
+     ],
+     "5 bedroom": [
+      12.792,
+      12.917
+     ]
+    },
+    "line": "a yellow duck is hiding in every toy",
+    "trial": true
+   },
+   "knobs": {
+    "route": "book",
+    "hunt": "duck",
+    "words": "hunt",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_corner_732015.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "corner",
+   "seed": 732015,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 64.8253,
+    "t1": 80.6623,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "bl",
+    "land": 13.2373,
+    "what": "don't blink"
+   },
+   "knobs": {
+    "room": "bedroom",
+    "corner": "bl",
+    "line": "don't blink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNp11EtPG1cUwHEb0X1moFK7w/fapClZlLkzBjdUghnPGBoqBY/Hg2hUNX7yCFLAD4xapFBjmxB2PBvIqjSxE8gqobFZNoXgoWsiwUeo+hl67vhJpVhX1tjHsv3T/9h8UOHhBBQccOLJpeLtdXioxGR3UP6jDx07dDkRZTUdj8X+vBmDJzX6emfGFdjAMtb8ckLXYgIRMeIw6sYsJ5ARxnKtxdLRYrnGIFVgzGsrHNZBR/C8jVg7WOStjiyVkWRDmCOY8BzC8OFfopBD1LjRRG9CdXAhWVIdBHtC+Yg/MY7Wb20pM6O5yezZfiHtipwdpoSVrdLPeWO1eLZbNnbypdUiH/OYp4e6pjKnw+t82qOlBXdQOPkOnQujWnYCa1H8fZMrQF2bNZdMXXYEtAFwwZdnay4rdXW0oJE2+pA1Rx0Vi7XZRUcSAhU9HEtdLhRzElX0xHuT1KW4vQ4Je3z5iJ5JobXbKW3RA66L/cLsjcjlYcqxkitOl4zVvHFgGPv50uNCzeWh1abWT4f34Fr5ReC9wmGf7djulyNRDL3A1QUuRQs4yT1wBTeITGouGqvaqxaFnkYvS1Ovtn5sMXtZr/RCCBN6E6GXFHKhkFPVxNEw7SXGZbcKLh1c0cS4bePbLf+MZ24ya+xsz3yh/f0m1f4oV1ooG7tvz/YNYxdc9V4eGe4X9j70Qa9BedFORuwnw+hEnvBvzkMvMlXppWizVVeGCFdcYt3FNlwS7WWxOekeIjtujFhWbLgsjAM4AIP3IXQPCfRSBeLjdF9vGHrFFbfokOx+2isxxywNzWkzSnIyW3ySm/nMffZ6vHV5uUhdeQNcL2kvOeSXzZ+YHNfl6d8+9K3R6wdt+E778U3mTbWXH9+Nvesy9xB6wR72qtTlu9KL/X8vKys19WLABSPWapLBBSP2K7YyMl10EU2XFHdxCaca5vTQdXBJS4pbckh82JePRrMRJvN1JnJPSI5lCyvJh9Q137q1XJwuX+xsGU/LxpPt0uO8Rn/4Hn5pkLoW9s7NXtrDdnKn/fwbclzpFY7y99PvutKVXvxHXNVeA5U/hzaLjWUlnjHroP4WxmbHA9YqGUYib2n0AhdrAxntxSKZxG6goJMEOT3YE/Z2EnCJnxJ72J2P6pkI9NLCAQF6bT+KgMt4PdG6Of8eXC9z5adG+dcc9NLCfi1o7iHttXbclSZep/xjO/T6q6kXuTtb71VxJahLqbtoLOqykwG2qVfFVf3yeABisdWRyDM2zPbXXRCLxxzG3QjJUsJFkooPevl6wmpnpZePD7sL0VQuySSGkpEAHwHXSmTxc/lob/6TzeW30+XLF9mjp8bRdo72gpsKfz0KLKTbdGGv4DZdzXtI7tf3UGnq1XChblRzMR91iYBquJCNrY8kmQvxkoSR3csgj/T7IPNsSM2IeqgnFLwu+RQp1unjOrXixNyzMXb9Vtz/YCw5ubm9srw0XPjXeKGvPn//w8U/B6eXry4uD4rFn57/B2Ml8Kw=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_corner_20952.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "corner",
+   "seed": 20952,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4943,
+    "t1": 146.8083,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "bl",
+    "land": 13.7143,
+    "what": "will it hit the corner?"
+   },
+   "knobs": {
+    "room": "attic",
+    "corner": "bl",
+    "line": "will it hit the corner?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp91MtPG0ccwHEbJXd2zSG94d01UlUOZR+mEJDCvmxSDqn3YZdHleLZtamCVLDXOFYPafEL6AUFGxLgVJoYkvaUQGx6TAiwnJtWuP9B27+hM2sbjKLUGllr/S778XdmFMOvwAV6eNXHT+ROxtbgTyPBiVHpYIw51iNGPi4aMXIi92YsB1JBc1GWEnJpcLrMcbysS1ZYsyieIWm4aI+XIUMjuKuzAx+hXJ04zVFYZ4erGy03CUdY49nVjdHi5cjl6VIEgiZJBn4Egu8XrUHCCigGH0mNpgROAJKocAIZMCpGOJkmEoHH/tVgLJM/O9xdHDDP9tPccqH6XdX+sWo/t+1nldpKLar5Qs7iRYr/fPF4aDEkUkCBLm5/iDiQJVXXJeRKvO5NKBoLpv3stB+6Sj6Wl+VLF016Gy4eczVeuNONXN0XL++Qmz/dyOXF6VtNV1RiorIEJFYQCf4zdX+cOZownoDIk1ErGhRBQMoGRCZoVGKRXJrIjm/Kq8GFTL7+G3L97bhOZk/trVf2tn3+HLoqUZmLalxI4xS4Jtf+HN6J6pw1zYoh9t0wfRzWrVhMS8WYSeQCaORnv77iklou2ql2EQXzYpe9CMJLkvyIu+nyYn0s5Wr1wjwehfHSJMFTtMDCXkL2Jr02oJTYeHnUUvxCMqBGfQwVBxVTT8aJbLAozQVSmXxtc33uY7X+c7xrCbqq9na1vn16ulKBD4oj4lVOMThlauePIbQPwRzFfEEdoV4yaPV68UmrF3QNhByXpDkuutkL95JXovRd6eXhR/COPqo5Yq+MFAFuQZaB3zx0qflxJh8xUkrcCjouWVT9KqOru6kZq0AAc1lelc1Mfm+vOHdDPHsdv1ZIV2ft862KvdXYhxWgS8ChAUNWZx2Xxhl3PeSdLuTSdWCGkWuyzTWNXDkf1e4iaKLlujxE6OVRFNwNzxdyYU5H0hmR7oujh3oRBKwNPzTqlRsU8sFkQYjnHVdWVkGPwppqxYwZKa+hF+V5DroeLace3GD+ehG/tl6szp6eb67b2+f2443aSjUZlpIaujqAiVzvGr2+7YKu34eZt3oYLMQ0K8beS7y84lJyXNMFzxe6MVq9+L62XiyJopA+7FN4b3jaRh1w5Ops64VcaBs7vYTSbaY0qpXUSC5oRPvFLNyHftGX0ipmJGlhwJyRfmCNTH5jSYOu+ouZ6+X0Mez1rADP1+mjQm1lNxnWYC9B41TYa+qnt0MPQ6pPvYtcR73o3nD2YRierzfvu6R2F/5B18U+hCMUqzlyd+OeWy0XIrGoGOqllm+LG5FcQYmnggboB9mABv9s2GvXjKcszDDuy/OsnskXl83vPxIPd+5fL8Nedn0vf7htH25AVyUZEJMSFZI4VZPUqYdHvYvwYlTvvOe69/8uB0U4+7AP+6CLhmT8YkR4G884cnGCwQkCQ1AhLz8ADr7EjyezT0Nh2MsaAGpALfk1ukerxtOlGTwbXPA/GDe/KW8sFedv7v5r12Jbr46/Ov/nl9P6r/D7pLby9D8wjQQP",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "menu": {
@@ -5168,14 +5316,14 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": 2,
    "defrag": null,
    "liminal": 5,
    "inside": null,
    "corner": 3,
-   "onenight": null,
+   "onenight": 3,
    "memory": 17,
    "memorytake": null,
    "dream": 3
@@ -5193,9 +5341,7 @@
   },
   "extra": [
    "corner",
-   "inside",
-   "memory",
-   "onenight"
+   "inside"
   ],
   "winners": []
  }

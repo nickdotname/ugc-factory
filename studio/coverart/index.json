@@ -13,6 +13,18 @@
    "h": 1600
   },
   {
+   "key": "bootprint",
+   "title": "Bootprint on the Moon",
+   "artist": "Buzz Aldrin, Apollo 11, NASA",
+   "year": "1969",
+   "source": "NASA Image and Video Library",
+   "licence": "Public Domain (NASA)",
+   "page": "https://images.nasa.gov/details/as11-40-5877",
+   "asset": "bootprint.jpg",
+   "w": 1265,
+   "h": 1600
+  },
+  {
    "key": "earthrise",
    "title": "Earthrise",
    "artist": "William Anders, Apollo 8, NASA",
@@ -62,6 +74,42 @@
    "asset": "irises.jpg",
    "w": 1270,
    "h": 1599
+  },
+  {
+   "key": "jupiter",
+   "title": "Jupiter Portrait",
+   "artist": "Cassini, NASA/JPL/Space Science Institute",
+   "year": "2000",
+   "source": "NASA Image and Video Library",
+   "licence": "Public Domain (NASA)",
+   "page": "https://images.nasa.gov/details/PIA04866",
+   "asset": "jupiter.jpg",
+   "w": 1280,
+   "h": 1600
+  },
+  {
+   "key": "moon_man",
+   "title": "Buzz Aldrin on the Moon",
+   "artist": "Neil Armstrong, Apollo 11, NASA",
+   "year": "1969",
+   "source": "NASA Image and Video Library",
+   "licence": "Public Domain (NASA)",
+   "page": "https://images.nasa.gov/details/as11-40-5903",
+   "asset": "moon_man.jpg",
+   "w": 1600,
+   "h": 1561
+  },
+  {
+   "key": "saturn",
+   "title": "The Greatest Saturn Portrait",
+   "artist": "Cassini, NASA/JPL/Space Science Institute",
+   "year": "2004",
+   "source": "NASA Image and Video Library",
+   "licence": "Public Domain (NASA)",
+   "page": "https://images.nasa.gov/details/PIA06193",
+   "asset": "saturn.jpg",
+   "w": 1600,
+   "h": 817
   },
   {
    "key": "scream",

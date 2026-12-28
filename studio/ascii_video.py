@@ -30,7 +30,7 @@ SCENES = ['planet', 'boulder', 'jelly', 'aurora', 'daisies', 'galaxy', 'goldfish
 # 2026-12-02 (38 posts): wild (137, 139 views; 2.45 s watched, 83% skipped) and boulder (188, 178, 147; weights.json 0.93)
 # are retired too (nightly.yaml); hoops came back (963 on 11-30) and goes up to 3.
 # 2026-12-06 (docs/brain/reviews/2026-12-06.md): jelly (n=6, median 179) and goldfish (n=4, 170) retired too.
-WEIGHTS = [0, 0, 0, 0, 0, 4, 0, 0, 4, 5, 3, 4]
+WEIGHTS = [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4]   # 2026-12-27: court, bridge, hoops retired (76-80% gone in 3 s)
 PIXEL = {'bridge': 1, 'court': 2, 'hoops': 3, 'subway': 4}     # scene -> its world number
 
 if __name__ == '__main__':

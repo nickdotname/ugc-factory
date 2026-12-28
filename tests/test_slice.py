@@ -41,7 +41,7 @@ def test_live_in_the_postcards_slot():
     t = [t for t in yaml.safe_load((REPO / "studio/nightly.yaml").read_text())["targets"] if t["style"] == "slice"]
     assert len(t) == 1 and t[0]["campaign"] == "nyc_daily" and not t[0]["paused"] and t[0]["per_night"] == 1
     c = yaml.safe_load((REPO / "campaigns/nyc_daily/config.yaml").read_text())
-    assert c["selection"]["style_quota"] == {"held": 1, "nycdata": 1, "slice": 1} and c["posting"]["posts_per_day"] == 2
+    assert c["selection"]["style_quota"] == {"held": 1, "slice": 1} and c["posting"]["posts_per_day"] == 2
 
 
 def test_never_the_same_block_two_nights_running():

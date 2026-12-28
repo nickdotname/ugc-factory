@@ -127,7 +127,19 @@
     "n186",
     "n187",
     "n188",
-    "n189"
+    "n189",
+    "n190",
+    "n191",
+    "n192",
+    "n193",
+    "n194",
+    "n195",
+    "n196",
+    "n197",
+    "n198",
+    "n199",
+    "n200",
+    "n201"
    ],
    "look": [
     "dusk",
@@ -2880,6 +2892,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s02_notes_220100.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "notes",
+   "seed": 220100,
+   "window": [
+    27.33,
+    36.06
+   ],
+   "plan": {
+    "caption": "its 11am",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n197",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNrtjzuOwjAURUuq8ZR0SUc5WcKrUr8G6hTQW4L0kcCiDgJCy8AGAogVsAGkWcFoGgIVP/s5BgkDuxi5u0dHutIRhELj3MDmBj92E440PPEO4oXDElY32Lx2j+CNQmFHQU/DzARLhbGCDlkMlsaPiWeaZyVfG1xIjCnq62Rc4sJ8tlQ0IT55Kj+/YkuCPemWfm5Y440UfBuW/0XhFZtWaW96YLVzFEq0arBn09/EYl1Ct/DSPasck9oFm/Q1KFi6TaonHkpo77y0+BCuy3W5Ltfluv511wN+bupu",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -2917,7 +2968,6 @@
  "offers": {
   "notes": {
    "line": [
-    "n162",
     "n163",
     "n164",
     "n165",
@@ -2928,7 +2978,6 @@
     "n173",
     "n174",
     "n176",
-    "n178",
     "n179",
     "n180",
     "n181",
@@ -2938,7 +2987,19 @@
     "n186",
     "n187",
     "n188",
-    "n189"
+    "n189",
+    "n190",
+    "n191",
+    "n192",
+    "n193",
+    "n194",
+    "n195",
+    "n196",
+    "n197",
+    "n198",
+    "n199",
+    "n200",
+    "n201"
    ],
    "kind": [
     "song",
@@ -2985,7 +3046,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "notes": null
   },

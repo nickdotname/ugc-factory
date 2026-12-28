@@ -180,6 +180,6 @@ def test_live_on_algorithm_races_with_its_own_slot():
     yaml = pytest.importorskip("yaml")
     with open(REPO / "studio" / "nightly.yaml") as fh: y = yaml.safe_load(fh)
     t = [t for t in y["targets"] if t.get("campaign") == "algo_races" and t.get("style") == "fight"]
-    assert len(t) == 1 and not t[0].get("paused") and t[0]["per_night"] == 2
+    assert len(t) == 1 and not t[0].get("paused") and t[0]["per_night"] == 1
     with open(REPO / "campaigns" / "algo_races" / "config.yaml") as fh: c = yaml.safe_load(fh)
-    assert c["selection"]["style_quota"].get("fight") == 2 and c["posting"]["posts_per_day"] == 10  # 2026-12-25 experiments: + 1 race2. 2026-12-23 experiments: + 1 race2 again. 2026-12-22 experiments: + 1 race2
+    assert c["selection"]["style_quota"].get("fight") == 1 and c["posting"]["posts_per_day"] == 11  # 2026-12-28: + 1 object race. 2026-12-25 experiments: + 1 race2. 2026-12-23 experiments: + 1 race2 again. 2026-12-22 experiments: + 1 race2

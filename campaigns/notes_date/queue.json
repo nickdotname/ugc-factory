@@ -1,49 +1,6 @@
 {
-  "generated_at": "2026-12-27T11:55:15.336121Z",
+  "generated_at": "2026-12-28T13:25:07.696906Z",
   "items": [
-    {
-      "id": "429b0846-5849-4609-9c53-bb18520190bc",
-      "scheduled_for": "2026-12-26T12:04:00-05:00",
-      "rendered_at": "2026-12-26T09:32:56.295301Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-26/429b0846-5849-4609-9c53-bb18520190bc.mp4",
-      "caption": "nobody tell them\n🎧 Evil Close Quarters – @close__quarters #situationship #mixedsignals #relatable",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.648,
-        "anchor_y": 0.258,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "964eee27-b7fa-40c1-9fa1-b416737db751",
       "scheduled_for": "2026-12-26T17:34:00-05:00",
@@ -79,7 +36,17 @@
       "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "date_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

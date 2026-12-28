@@ -65,6 +65,9 @@ PIECES = {
     'sorted_starry_night': ('unsort', False, 2), 'sorted_irises': ('unsort', False, 2), 'sorted_fuji_red': ('unsort', False, 2),
     # 2026-12-22: the last two pictures of the still set, so that set can go (a painting that only breathes: 125 views at the median, 9 posts, 74% skipped, best 402)
     'sorted_water_lilies': ('unsort', False, 2), 'sorted_water_pitcher': ('unsort', False, 2),
+    # 2026-12-27: ten more, from the art library
+    'sorted_grande_jatte': ('unsort', False, 3), 'sorted_bedroom': ('unsort', False, 3), 'sorted_van_gogh': ('unsort', False, 3), 'sorted_parliament': ('unsort', False, 3), 'sorted_haystacks': ('unsort', False, 3), 'sorted_monet_garden': ('unsort', False, 3), 'sorted_sudden_shower': ('unsort', False, 3), 'sorted_tiger': ('unsort', False, 3), 'sorted_twilight': ('unsort', False, 3), 'sorted_poppies': ('unsort', False, 3),
+    'sorted_two_sisters': ('unsort', False, 3), 'sorted_mousme': ('unsort', False, 3), 'sorted_farmhouse': ('unsort', False, 3), 'sorted_apples': ('unsort', False, 3), 'sorted_watering_can': ('unsort', False, 3), 'sorted_argenteuil': ('unsort', False, 3),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }

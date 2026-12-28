@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:55:21.196121Z",
+  "generated_at": "2026-12-28T13:25:18.951887Z",
   "items": [
     {
       "id": "fe6ba801-6816-4978-a3a4-c4978a667684",
@@ -134,6 +134,96 @@
       "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
         "kw": "line"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f4c16d6b-bbc6-46d6-b482-e0470483655a",
+      "scheduled_for": "2026-12-28T12:05:00-05:00",
+      "rendered_at": "2026-12-28T11:33:27.678923Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-28/f4c16d6b-bbc6-46d6-b482-e0470483655a.mp4",
+      "caption": "Monet's water lilies, from its own palette, in ASCII\nnothing added, nothing taken away\nascii art · creative coding · generative art · python art\n🎧 Passage (Waiting) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.517,
+        "anchor_y": 0.593,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3bbd9197-7c04-426b-877c-51ee95babea9",
+      "scheduled_for": "2026-12-28T15:45:00-05:00",
+      "rendered_at": "2026-12-28T11:33:27.678923Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-28/3bbd9197-7c04-426b-877c-51ee95babea9.mp4",
+      "caption": "Vermeer's Woman with a Water Pitcher, from its own palette, in ASCII\nnothing added, nothing taken away\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.583,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Epilogue: Dismissal by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
       },
       "cover_at_ms": 8000,
       "posts": [],

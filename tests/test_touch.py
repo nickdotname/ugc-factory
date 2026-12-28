@@ -28,7 +28,7 @@ def test_wired_and_no_bait():
         assert "'touch'" in next(l for l in src.splitlines() if l.startswith(name + ' = ')), name
     cfg = yaml.safe_load((REPO / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))
     t = [x for x in cfg['targets'] if x['style'] == 'touch']
-    assert len(t) == 1 and t[0]['campaign'] == 'glitch_archive' and t[0]['per_night'] == 1
+    assert len(t) == 1 and t[0]['campaign'] == 'glitch_archive' and t[0]['per_night'] == 0
     bank = (REPO / 'campaigns' / 'glitch_archive' / 'captions' / 'touch.txt').read_text(encoding='utf-8')
     blocks = [b.strip() for b in bank.split('---') if b.strip()]
     assert len(blocks) >= 8 and not any(BAIT.search(b.splitlines()[0]) for b in blocks) and all('🎧 {name}' in b for b in blocks)

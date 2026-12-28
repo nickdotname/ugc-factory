@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-26, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-27, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | algorithm.races | Talk | 194026 |  |  | - | plow fuel · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4) |
-| 2 | algorithm.races | Prologue: Before | 85626 |  |  | - | mower campsite · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4) |
-| 3 | digital.petri.dish | Fixation | 62909 | 1 | 4 | - | satisfy groove · scoop · lilac · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/ddbd175d-8ade-4959-990c-ba25ff510744.mp4) |
-| 4 | algorithm.races | Won't Be the Same Again | 43055 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
-| 5 | algorithm.races | Notta Problem | 29843 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
-| 6 | digital.petri.dish | Hair of the Dog | 17737 | 0 | 4 | - | satisfy groove · scoop · cocoa · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4) |
-| 7 | psychedelic.station | Epilogue: Dismissal | 905 | 19 | 4 | - | tripintro grace · Family dinner / the roast is staring · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4) |
-| 8 | psychedelic.station | Epilogue: Dismissal | 1410 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
+| 1 | algorithm.races | Prologue: Before | 415868 |  |  | - | vacuum flour · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/12fa06e3-3bb1-40dd-855a-881d41f6fb93.mp4) |
+| 2 | digital.petri.dish | Epilogue: Dismissal | 235547 | 7 | 38 | - | satisfy groove · scoop · lagoon · star | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/cfa0a3d8-67e3-4145-8081-10ab621b3428.mp4) |
+| 3 | algorithm.races | Full Ride | 56328 |  |  | - | mower cottage · edges | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4) |
+| 4 | algorithm.races | Won't Be the Same Again | 23193 |  |  | - | mower orchard · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4) |
+| 5 | digital.petri.dish | Passage (Waiting) | 12440 | 7 | 2 | - | rink pond · loops | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-26/e05aaffa-f2a7-47fb-97e5-0a85c83047c7.mp4) |
+| 6 | 8bit.tests | Talk | 18378 |  |  | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-27/7e55ee66-d465-40d5-bab3-888ec4f7d968.mp4) |
+| 7 | 8bit.tests | Passage (Waiting) | 14086 |  |  | - | oddone choir · shut · one | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4) |
+| 8 | psychedelic.station | Won't Be the Same Again | 1374 | 10 | 7 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4) |

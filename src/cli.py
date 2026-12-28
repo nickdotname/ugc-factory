@@ -26,6 +26,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 import os
 import re
+import statistics
 import sys
 import uuid
 from datetime import date, datetime, timedelta
@@ -191,7 +192,9 @@ from src.selector import (
     tuple_hash,
 )
 from src import lookalike
-from src.variety import REST_DAYS, Look, Style, cast_of, clash, read_subjects, since as variety_since, spread
+from src.variety import (
+    REST_DAYS, TURN_DAYS, Look, Style, alternate, cast_of, clash, read_subjects, shared_slot, since as variety_since, spread, turns,
+)
 from src.vcs import GitVcs, NullVcs, Vcs, VcsError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -737,7 +740,8 @@ def _render(
 
     # Demand-driven: top the backlog up to the configured depth rather than
     # adding a fixed batch every night regardless of what is still waiting.
-    target = config.posting.posts_per_day * config.posting.max_backlog_days
+    # a format that has not started yet leaves its slot open: it is being filled by hand until then (_not_yet)
+    target = _made_a_day(config, _filled_until(config, today)) * config.posting.max_backlog_days
     # A carried clip the same-subject guard will hold back tomorrow books nothing, so it does not fill the backlog:
     # counted as carried, it stopped render making anything else and the account went quiet (2026-12-05:
     # the.loose.change's one clip was the same layout as the day before; held, carried, nothing new for two days).
@@ -786,7 +790,7 @@ def _render(
     if config.selection.auto_fill and not args.count:
         debuts = _debuts_to_make(config, full_history, carried, {
             name: res.library.hooks for name, res in resources.items()
-        })
+        }, today)
         if len(debuts) > count:
             log.info("debut_styles", styles=debuts, instead_of=count)
             count = len(debuts)
@@ -1785,6 +1789,9 @@ def _topup_fanout(
         moved = _space_booked(config, account, publisher, channel, load_history(history_path), clock.now(), alog)
         if moved:
             vcs.commit(moved, f"copies a week apart {account.name}")
+        swapped = _alternate_booked(config, account, publisher, channel, load_history(history_path), clock.now(), alog)
+        if swapped:
+            vcs.commit(swapped, f"no test twice in a row {account.name}")
         state = publisher.queue_state(channel)
         # An account we post to directly has no ten-post limit: that is Buffer's free plan, and what is held is our own
         # outbox. Its cap is the campaign's posting.max_buffer_queue, which until 2026-12-21 this never read (#489 raised
@@ -2077,6 +2084,10 @@ def _hold_days(config: CampaignConfig, subjects: Mapping[str, Mapping[str, str]]
     live = _live_subjects(config, subjects)
     per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
     share = _style_shares(config.slug)
+    turn = {s: len(shared_slot(key)) for key in config.selection.style_quota or {} for s in shared_slot(key)}
+    if any(n > 1 for n in turn.values()):           # styles that share a slot split it, and take no share from the others
+        split = {s: v / turn.get(s, 1) for s, v in share.items()}
+        share = {s: v / sum(split.values()) for s, v in split.items()} if split else {}
     everyone = len({v for vs in live.values() for v in vs})
     campaign_days = min(float(nights), max(everyone - 1, 0) / per_day)
 
@@ -2152,14 +2163,58 @@ def _copies_apart(config: CampaignConfig) -> dict[str, timedelta]:
             for t in _nightly_targets(config.slug) if t.get("copies_apart") is not None}
 
 
+#: How many of a video's own last showings say whether showing it again so soon still pays, how old a post is before its
+#: views say anything (scripts/page_health.py SETTLED), and how far back the page's usual views are read.
+_PAYS_SHOWINGS, _PAYS_AGE, _PAYS_MONTH = 3, timedelta(days=1.5), timedelta(days=30)
+#: A video people come back for beats the page's usual by this much; less, and it waits its week like every other.
+_PAYS_TIMES = 2.0
+
+
+def _copy_wait(
+    config: CampaignConfig, history: History, account: str, prints: Mapping[tuple[str, str], tuple[str, str]],
+    now: datetime, outbox_dir: Path, log: StructuredLogger,
+) -> Callable[[tuple[str, str]], timedelta]:
+    """What to ask how long a copy of a given print waits on this account: _COPY_SPACING, or the style's own `copies_apart`
+    for as long as it pays. It stops paying for a video when the middle one of its last three counted showings drew under
+    twice the page's usual views; that video then waits the full week, and every later showing is counted the same way, so
+    one that picks up again goes back to its short wait. (Dylan, 2026-12-26, on digital.petri.dish's sand: "If it works it
+    works. If it's not let's space it".) A video with fewer than three counted showings has the short wait."""
+    by_hand = _copies_apart(config)
+    if not by_hand:
+        return lambda look: _COPY_SPACING
+    views: dict[str, float] = {}
+    for pid, post in load_posts(posts_path(_campaign_dir(config.slug))).posts.items():
+        seen = post.value("views")
+        if seen is not None and post.account == account and post.sent_at and now - _PAYS_MONTH <= post.sent_at <= now - _PAYS_AGE:
+            views[pid] = seen
+    usual = statistics.median(views.values()) if views else 0.0
+    shown = [(look, views[pid]) for _, look, pid in _shown_prints(history, account, prints, now - _PAYS_MONTH, outbox_dir) if pid in views]
+    told: set[tuple[float, ...]] = set()
+
+    def wait(look: tuple[str, str]) -> timedelta:
+        short = by_hand.get(look[0].split(" ", 1)[0])
+        if short is None:
+            return _COPY_SPACING
+        last = [v for other, v in shown if _is_copy(look, other)][-_PAYS_SHOWINGS:]
+        if len(last) < _PAYS_SHOWINGS or statistics.median(last) >= _PAYS_TIMES * usual:
+            return short
+        if tuple(last) not in told:
+            told.add(tuple(last))
+            log.info("copy_stopped_paying", account=account, subject=look[0], views=last, usual=usual)
+        return _COPY_SPACING
+
+    return wait
+
+
 def _too_close(
-    apart: Mapping[str, timedelta], when: datetime, look: tuple[str, str] | None, others: Iterable[tuple[datetime, tuple[str, str]]],
+    wait: Callable[[tuple[str, str]], timedelta], when: datetime, look: tuple[str, str] | None,
+    others: Iterable[tuple[datetime, tuple[str, str]]],
 ) -> bool:
     """Whether a clip shown at `when` would look like one of `others` shown too short a time before or after it."""
     if not look:
         return False
-    wait = apart.get(look[0].split(" ", 1)[0], _COPY_SPACING)
-    return any(abs(when - t) < wait and _is_copy(look, other) for t, other in others)
+    near = [t for t, other in others if abs(when - t) < _COPY_SPACING and _is_copy(look, other)]
+    return bool(near) and min(abs(when - t) for t in near) < wait(look)
 
 
 def _is_copy(a: tuple[str, str] | None, b: tuple[str, str] | None) -> bool:
@@ -2199,9 +2254,10 @@ def _without_repeats(
     after their last post (2026-12-07: ascii.terminal.dreams 0 of 8 booked, glitch.archive.exe 0 of 2)."""
     subject, nights = _studio_subjects()
     subjects = _clip_subjects(config, subject) if subject and nights > 0 else {}
-    prints, apart = _clip_prints(config), _copies_apart(config)
+    prints = _clip_prints(config)
     if not subjects and not prints:
         return list(ready[:need])
+    wait = _copy_wait(config, history, account, prints, now, outbox_dir or REPO_ROOT / OUTBOX_DIR, log)
     # What looks like a video the account showed within a week waits the whole week, however few subjects the style has
     # (2026-12-26: the hold below had shrunk to a day for a style with two films, and the L train went out twice in two days).
     alike = [(t, look) for t, look, _ in _shown_prints(
@@ -2245,7 +2301,7 @@ def _without_repeats(
         seen = order.setdefault(style, [])
         look = prints.get((item.creative, hook))
         goes = at or now
-        if _too_close(apart, goes, look, alike):
+        if _too_close(wait, goes, look, alike):
             log.info("copy_held_back", item_id=item.id, subject=subj, slot=at.isoformat() if at else None)
             continue
         if subj and (blocked or (gap and subj in seen[-gap:])):
@@ -2372,8 +2428,9 @@ def _match_slots(
     # Of the clips clear for a slot, the one least like the posts on either side of it (2026-12-23, src/variety.py clash:
     # same scene or cast, then colour, then style); the first in line when nothing tells them apart. It only chooses the
     # order: a slot is filled whenever it was filled before.
-    looks = _clip_looks(config)
+    looks = _in_families(config, _clip_looks(config))
     caps = _hand_caps(config)
+    weigh = 2 if config.selection.never_in_a_row is None else 5      # more than the colour's 4
     shown = _shown_looks(history, account, looks, now - timedelta(days=REST_DAYS + 1), outbox_dir or REPO_ROOT / OUTBOX_DIR)
 
     def seen_again(item: QueueItem, slot: datetime) -> tuple[int, int]:
@@ -2381,7 +2438,7 @@ def _match_slots(
         near = [x for x in shown if abs(x[0] - slot) <= timedelta(hours=36)]
         before = max((x for x in near if x[0] <= slot), key=lambda x: x[0], default=None)
         after = min((x for x in near if x[0] > slot), key=lambda x: x[0], default=None)
-        beside = sum(clash(look, x[1]) for x in (before, after) if x is not None)
+        beside = sum(clash(look, x[1], weigh) for x in (before, after) if x is not None)
         # the company most of the waiting clips share goes first when it can, or it is all that is left at the day's end
         same = sum(1 for i in waiting if look.cast and looks.get((i.creative, hook_of(i)), Look()).cast == look.cast)
         return beside, 0 if 2 * same > len(waiting) else 1
@@ -2393,12 +2450,35 @@ def _match_slots(
 
     # Never what looks like a video the account shows within a week of the slot, on either side of it (src/lookalike.py): a
     # subject's hold shrinks with a short menu, this does not, and it leaves the slot open when nothing else is waiting.
-    prints, apart = _clip_prints(config), _copies_apart(config)
+    prints = _clip_prints(config)
+    wait = _copy_wait(config, history, account, prints, now, outbox_dir or REPO_ROOT / OUTBOX_DIR, log)
     alike = [(t, look) for t, look, _ in _shown_prints(
         history, account, prints, now - _COPY_SPACING, outbox_dir or REPO_ROOT / OUTBOX_DIR)] if prints else []
 
+    # A format whose first days are booked by hand waits for its own first day; styles that share a slot get no more than
+    # that slot on one day, and none of them twice in TURN_DAYS days, whatever is waiting (_shared_turn).
+    plain = _clip_looks(config)
+    starts = _starts(config)
+    groups = [(set(shared_slot(k)), n) for k, n in (config.selection.style_quota or {}).items() if "|" in k]
+    sent = [(t, x.style) for t, x in _shown_looks(
+        history, account, plain, now - timedelta(days=TURN_DAYS + 2), outbox_dir or REPO_ROOT / OUTBOX_DIR)] if groups else []
+
+    def day_of(when: datetime) -> date:
+        return (when.astimezone(config.zone) - timedelta(hours=config.posting.start_hour)).date()
+
+    def not_its_turn(item: QueueItem, slot: datetime) -> bool:
+        style, day = plain.get((item.creative, hook_of(item)), Look()).style, day_of(slot)
+        if style in starts and day < starts[style]:
+            return True
+        return any(
+            style in members and (
+                sum(1 for t, s in sent if s in members and day_of(t) == day) >= n
+                or any(s == style and abs((day_of(t) - day).days) < TURN_DAYS for t, s in sent)
+            ) for members, n in groups
+        )
+
     def copies(item: QueueItem, slot: datetime) -> bool:
-        return _too_close(apart, slot, prints.get((item.creative, hook_of(item))), alike)
+        return _too_close(wait, slot, prints.get((item.creative, hook_of(item))), alike)
 
     booked: dict[str, datetime] = {}
     for slot in slots:
@@ -2413,7 +2493,7 @@ def _match_slots(
         for item in [i for i in waiting if i not in capped] + (capped if slot - now <= _LAST_CALL else []):
             if item in capped and (clear or spare):
                 break
-            if copies(item, slot):
+            if not_its_turn(item, slot) or copies(item, slot):
                 continue
             subj = about(item)
             days = hold.get(_subject_style(subj), 0.0) if subj else 0.0
@@ -2438,6 +2518,7 @@ def _match_slots(
         out.append(chosen)
         booked[chosen.id] = slot
         shown.append((slot, looks.get((chosen.creative, hook_of(chosen)), Look())))
+        sent.append((slot, plain.get((chosen.creative, hook_of(chosen)), Look()).style))
         if (mark := prints.get((chosen.creative, hook_of(chosen)))) is not None:
             alike.append((slot, mark))
         subj = about(chosen)
@@ -2462,9 +2543,10 @@ def _space_booked(
     lineup entry) are never touched. Returns the outbox files it wrote."""
     if not isinstance(publisher, InstagramPublisher):
         return []
-    prints, apart = _clip_prints(config), _copies_apart(config)
+    prints = _clip_prints(config)
     if not prints:
         return []
+    wait = _copy_wait(config, history, account.name, prints, now, publisher.outbox.directory, log)
     pinned = {pid for e in history.entries if e.lineup_id for pid in e.post_ids.values()}
     rows = _shown_prints(history, account.name, prints, now - _COPY_SPACING, publisher.outbox.directory)
     taken = set(publisher.scheduled_slots(channel))
@@ -2481,7 +2563,7 @@ def _space_booked(
     touched: list[Path] = []
     for when, look, pid in rows:
         post = publisher.outbox.load(pid)
-        if not _too_close(apart, when, look, kept) or post is None or post.get("status") != "queued" or when < now + _MOVE_LEAD or pid in pinned:
+        if not _too_close(wait, when, look, kept) or post is None or post.get("status") != "queued" or when < now + _MOVE_LEAD or pid in pinned:
             kept.append((when, look))
             continue
         made = _RENDER_DAY.search(str(post.get("video_url") or ""))
@@ -2495,7 +2577,7 @@ def _space_booked(
             for d in range(1, RENDER_RETENTION_DAYS + 1)
             for m in sorted(range(-360, 361, 20), key=abs)
         )
-        new = next((o for o in options if o <= last and free(o) and not _too_close(apart, o, look, others)), None)
+        new = next((o for o in options if o <= last and free(o) and not _too_close(wait, o, look, others)), None)
         taken.discard(when)
         if new is None:
             post.update(status="cancelled", error="not posted: it looks like a video this page shows within a week")
@@ -2506,6 +2588,60 @@ def _space_booked(
             kept.append((new, look))
             log.info("copy_moved", post_id=pid, subject=look[0], was=when.isoformat(), now_at=new.isoformat())
         touched.append(publisher.outbox.save(post))
+    return touched
+
+
+def _in_families(config: CampaignConfig, looks: dict[tuple[str, str], Look]) -> dict[tuple[str, str], Look]:
+    """The looks with every style named by the family it reads as (selection.never_in_a_row); unchanged where that is off."""
+    family = config.selection.never_in_a_row
+    return {k: replace(v, style=family.get(v.style, v.style)) for k, v in looks.items()} if family else looks
+
+
+def _alternate_booked(
+    config: CampaignConfig, account: AccountConfig, publisher: Publisher, channel: str, history: History,
+    now: datetime, log: StructuredLogger,
+) -> list[Path]:
+    """Let the posts booked for one day trade times until no style runs twice in a row (selection.never_in_a_row, off
+    unless set). Every time stays taken, so the page stays full; posts made by hand, timed by hand or about to go out keep
+    theirs, and no trade brings two lookalikes within a week. Returns the outbox files it wrote."""
+    if config.selection.never_in_a_row is None or not isinstance(publisher, InstagramPublisher):
+        return []
+    looks, prints = _in_families(config, _clip_looks(config)), _clip_prints(config)
+    wait = _copy_wait(config, history, account.name, prints, now, publisher.outbox.directory, log)
+    marks = _shown_prints(history, account.name, prints, now - _COPY_SPACING, publisher.outbox.directory)
+    print_of = {pid: mark for _, mark, pid in marks}
+    booked: list[tuple[datetime, str, str, bool]] = []                             # when, post id, style, may move
+    for entry in history.entries:
+        pid = entry.post_ids.get(account.name)
+        post = publisher.outbox.load(pid) if pid else None
+        if not pid or post is None or post.get("status") != "queued":
+            continue
+        when = datetime.fromisoformat(str(post["scheduled_for"])).astimezone(config.zone)
+        hook = (entry.variants.get(account.name) or {}).get("hook") or entry.hook
+        look = looks.get((entry.creative, hook), Look())
+        booked.append((when, pid, look.style, bool(look.style) and not entry.lineup_id and when >= now + _MOVE_LEAD))
+    known = {t for t, *_ in booked}
+    booked += [(t.astimezone(config.zone), "", "", False) for t in publisher.scheduled_slots(channel) if t not in known]      # made by hand
+    touched: list[Path] = []
+    days: dict[date, list[tuple[datetime, str, str, bool]]] = {}
+    for row in sorted(booked, key=lambda x: x[0]):
+        days.setdefault(row[0].date(), []).append(row)
+    for day, rows in days.items():
+        mine = {pid for _, pid, _, _ in rows}
+        elsewhere = [(t, mark) for t, mark, pid in marks if pid not in mine]
+
+        def may(k: int, slot: int, rows: list[tuple[datetime, str, str, bool]] = rows,
+                elsewhere: list[tuple[datetime, tuple[str, str]]] = elsewhere) -> bool:
+            return rows[k][3] and rows[slot][3] and not _too_close(wait, rows[slot][0], print_of.get(rows[k][1]), elsewhere)
+
+        order = alternate([style for _, _, style, _ in rows], may)
+        for slot, k in enumerate(order):
+            post = publisher.outbox.load(rows[k][1]) if slot != k else None
+            if post is not None:
+                post["scheduled_for"] = rows[slot][0].isoformat()
+                touched.append(publisher.outbox.save(post))
+        if any(slot != k for slot, k in enumerate(order)):
+            log.info("booked_day_reordered", day=day.isoformat(), styles=[rows[k][2] for k in order])
     return touched
 
 
@@ -3483,7 +3619,7 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 # 2026-12-19: `progress` first (satisfy-counter.txt: lines about the counter are only true of a video that has one; it beats
 # the scene's bank) and `kind` last (illusion-walker.txt). A value with no captions/<style>-<value>.txt changes nothing.
 # field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
-BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play", "verse", "question", "night", "stunt")   # stunt: stunt-<stunt>.txt (2026-12-24: each caption names its film); night: held-<night>.txt (2026-12-23: the 7 must not post under #ltrain); play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
+BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play", "verse", "question", "night", "stunt", "mode", "game", "toy")   # mode: breakdown-<mode>.txt (2026-12-27: "everything but one part taken away" was posted on a video of five rooms); stunt: stunt-<stunt>.txt (2026-12-24: each caption names its film); night: held-<night>.txt (2026-12-23: the 7 must not post under #ltrain); play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
@@ -3725,7 +3861,9 @@ def _style_boost(config: CampaignConfig) -> dict[str, dict[str, float]] | None:
 MAX_DEBUTS = 2
 
 
-def _debut_styles(config: CampaignConfig, history: History, waiting: Container[str] = ()) -> list[str]:
+def _debut_styles(
+    config: CampaignConfig, history: History, waiting: Container[str] = (), today: datetime | None = None,
+) -> list[str]:
     """Styles in the page's quota that it has never posted; ``waiting`` are items rendered and not booked yet.
 
     A new style used to queue behind everything rendered before it: rotation.illusions had 12 clips carried over for 9
@@ -3734,6 +3872,8 @@ def _debut_styles(config: CampaignConfig, history: History, waiting: Container[s
     target in studio/nightly.yaml is paused (waiting for the owner's eye) is never hurried.
     """
     live = {str(t.get("style")) for t in _nightly_targets(config.slug) if not t.get("paused")}
+    if today is not None:
+        live -= _not_yet(config, _filled_until(config, today))
     styles = _clip_styles(config)
     shown = {
         styles.get(e.creative, {}).get(hook)
@@ -3751,6 +3891,7 @@ def _serial_styles(config: CampaignConfig) -> set[str]:
 
 def _debuts_to_make(
     config: CampaignConfig, history: History, carried: Sequence[QueueItem], hooks: Mapping[str, Sequence[str]],
+    today: datetime | None = None,
 ) -> list[str]:
     """The debut styles with a clip in the library and none rendered yet, at most MAX_DEBUTS."""
     if not config.selection.style_quota:
@@ -3764,7 +3905,104 @@ def _debuts_to_make(
     unmade = {styles.get(name, {}).get(hook) for name, clips in hooks.items() for hook in clips
               if (name, hook) not in used and hook not in retired.get(name, {})}
     serial = _serial_styles(config)
-    return [s for s in _debut_styles(config, history) if s in (unmade if s in serial else stock)][:MAX_DEBUTS]
+    return [s for s in _debut_styles(config, history, today=today) if s in (unmade if s in serial else stock)][:MAX_DEBUTS]
+
+
+def _starts(config: CampaignConfig) -> dict[str, date]:
+    """style -> the first day it may post, for a new format whose first days are booked by hand (`posts_from:` on its
+    studio/nightly.yaml target; studio/nightly.py starts making it a few nights before)."""
+    out: dict[str, date] = {}
+    for t in _nightly_targets(config.slug):
+        if t.get("posts_from"):
+            out[str(t["style"])] = date.fromisoformat(str(t["posts_from"]))
+    return out
+
+
+def _not_yet(config: CampaignConfig, day: date) -> set[str]:
+    """The styles that do not post on `day` yet."""
+    return {style for style, start in _starts(config).items() if day < start}
+
+
+def _filled_until(config: CampaignConfig, now: datetime) -> date:
+    """The last day a render now makes videos for."""
+    return now.astimezone(config.zone).date() + timedelta(days=int(config.posting.max_backlog_days))
+
+
+def _made_a_day(config: CampaignConfig, day: date) -> int:
+    """posts_per_day, less the quota slots whose every style is still to start on `day`."""
+    early = _not_yet(config, day)
+    waiting = sum(n for key, n in (config.selection.style_quota or {}).items() if early and set(shared_slot(key)) <= early)
+    return max(1, config.posting.posts_per_day - waiting)
+
+
+def _shared_turn(
+    config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]], now: datetime,
+    carried: Sequence[QueueItem] = (),
+) -> CampaignConfig:
+    """The quota with every shared slot ("boarding|socks|crossing": 1) given to one of its styles for this render, the one
+    shown longest ago that has a new video and has rested TURN_DAYS; the others stay in it at 0, so nothing else books
+    them either. A video of the slot that is made and not booked yet is its turn already taken. A style that has not
+    started (`posts_from`) is at 0 too. Any other quota is returned as it is."""
+    quota = config.selection.style_quota
+    today = now.astimezone(config.zone).date()                       # from render to render, as the history has it
+    early = _not_yet(config, _filled_until(config, now))
+    if not quota or not (early or any(len(shared_slot(key)) > 1 for key in quota)):
+        return config
+    styles = _clip_styles(config)
+    last: dict[str, str] = {}
+    for entry in history.entries:
+        if style := styles.get(entry.creative, {}).get(entry.hook):
+            last[style] = max(last.get(style, ""), entry.timestamp.astimezone(config.zone).date().isoformat())
+    stock: set[str] = set()
+    for name, (library, hist) in pools.items():
+        posted = {h for e in hist.entries for h in entry_hooks(e)}
+        stock |= {styles.get(name, {}).get(h, "") for h in library.hooks if h not in posted}
+    waiting = Counter(styles.get(i.creative, {}).get(i.parts.get("hook", ""), "") for i in carried)
+    out: dict[str, int] = {}
+    for key, n in quota.items():
+        members = shared_slot(key)
+        if len(members) == 1:
+            out[key] = 0 if key in early else n
+            continue
+        ready = [
+            s for s in turns(members, last)
+            if s in stock and s not in early and (s not in last or (today - date.fromisoformat(last[s])).days >= TURN_DAYS)
+        ]
+        mine = ready[:max(0, n - sum(waiting[s] for s in members))]
+        out.update({s: 1 if s in mine else 0 for s in (*mine, *(m for m in members if m not in mine))})
+    return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": out})})
+
+
+def _subject_turn(
+    config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]],
+) -> dict[str, tuple[AssetLibrary, History]]:
+    """The pools with, of every style whose nightly target says what was booked by hand first (`shown:`), only the new clips of
+    the subject shown longest ago: its films go round in turn, one toy after another, and the first of the nightly's own is not
+    the one booked by hand the day before."""
+    by_hand = {str(t["style"]): [str(s) for s in t["shown"]] for t in _nightly_targets(config.slug) if t.get("shown") and not t.get("paused")}
+    if not by_hand:
+        return dict(pools)
+    looks = _clip_looks(config)
+    last: dict[str, str] = {}
+    for entry in history.entries:
+        look = looks.get((entry.creative, entry.hook), Look())
+        if look.subject:
+            last[look.subject] = max(last.get(look.subject, ""), entry.timestamp.isoformat())
+    new: dict[str, dict[str, list[tuple[str, str]]]] = {}
+    for name, (library, hist) in pools.items():
+        posted = {h for e in hist.entries for h in entry_hooks(e)}
+        for hook in library.hooks:
+            look = looks.get((name, hook), Look())
+            if look.style in by_hand and look.subject and hook not in posted:
+                new.setdefault(look.style, {}).setdefault(look.subject, []).append((name, hook))
+    wait: dict[str, dict[str, str]] = {}
+    for style, subjects in new.items():
+        order = {f"{style} {s}": k + 1 for k, s in enumerate(by_hand[style])}
+        turn = min(sorted(subjects), key=lambda s: (last.get(s, ""), order.get(s, 0)))
+        for subject, clips in subjects.items():
+            for name, hook in clips if subject != turn else ():
+                wait.setdefault(name, {})[hook] = "not its turn"
+    return _without_retired(pools, wait)
 
 
 def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
@@ -3780,7 +4018,7 @@ def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
 
 def _varied_quota(
     config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]], today: datetime,
-    carried: Sequence[QueueItem] = (),
+    carried: Sequence[QueueItem] = (), shared: Container[str] = (),
 ) -> CampaignConfig:
     """The day's quota with no style over its week (src/variety.py `spread`): the slots of a style that has shown all its
     subjects in the last seven days go to the page's other styles, as far as there are clips, and never fewer posts in
@@ -3790,7 +4028,9 @@ def _varied_quota(
 
     `carried`: videos rendered before and not booked yet. They are part of the same day, so a style's quota is what is
     still missing of it (2026-12-23: psychedelic.station carried a holo and a harmo over, and its five new ones were then
-    the first five of the quota, four of them with the two dolls)."""
+    the first five of the quota, four of them with the two dolls).
+
+    `shared`: styles that share one slot and take turns (_shared_turn has chosen): never more than that slot."""
     quota = config.selection.style_quota
     if not quota:
         return config
@@ -3817,7 +4057,8 @@ def _varied_quota(
         stock[style] += stock[spare]
     waiting = Counter(styles.get(i.creative, {}).get(i.parts.get("hook", ""), "") for i in carried)
     share = {str(t.get("style")): int(t.get("per_night") or 0) for t in _nightly_targets(config.slug) if not t.get("paused")}
-    base = {**{s: n for s, n in share.items() if n > 0}, **quota}
+    base = {s: n for s, n in {**{s: n for s, n in share.items() if n > 0}, **quota}.items() if n or quota.get(s) != 0}
+    may_grow = {s for s in may_grow if s not in shared}
     plan = spread({
         s: Style(base=n, seen=seen[s], allowed=None if allowed.get(s) is None else int(allowed[s]), hard=s in caps,
                  subjects=None if subjects.get(s) is None else int(subjects[s]),
@@ -3825,7 +4066,11 @@ def _varied_quota(
         for s, n in base.items()
     }, min(config.posting.posts_per_day, sum(base.values())))
     # a style with nothing in the library keeps its number, so that render still says it came up short
-    new = {s: max(0, plan[s] - waiting[s]) if stock[s] or waiting[s] or config.selection.repeats else quota[s] for s in quota}
+    new = {
+        s: quota[s] if s in shared or s not in plan
+        else max(0, plan[s] - waiting[s]) if stock[s] or waiting[s] or config.selection.repeats else quota[s]
+        for s in quota
+    }
     order = sorted(quota, key=lambda s: last.get(s, ""))
     return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": {s: new[s] for s in order}})})
 
@@ -3994,6 +4239,9 @@ def _day_picks(
 ) -> list[tuple[str, Any]]:
     """The `count` clips render turns into posts: the page's style quota first, then the ordinary selector."""
     picks: list[tuple[str, Any]] = []
+    shared = {s for key in config.selection.style_quota or {} for s in shared_slot(key) if "|" in key}
+    config = _shared_turn(config, full_history, pools, today, carried)
+    pools = _subject_turn(config, full_history, pools)
     # The quota's slots first (selection.style_quota), then the ordinary
     # selector fills what is left against pools that already hold them.
     if config.selection.style_quota:
@@ -4002,7 +4250,7 @@ def _day_picks(
         turned = _quota_turn(config, today)
         styles = _clip_styles(config)
         for asked in (
-            _varied_quota(turned, full_history, pools, today, carried), _varied_quota(turned, full_history, pools, today), turned,
+            _varied_quota(turned, full_history, pools, today, carried, shared), _varied_quota(turned, full_history, pools, today, (), shared), turned,
         ):
             if len(picks) >= count:
                 break
@@ -5438,6 +5686,29 @@ def _paused_campaign_hold(log: Any) -> Callable[[dict[str, Any]], str | None]:
     return hold
 
 
+#: Instagram gives a page trial reels at about this many followers.
+TRIAL_FROM = 200
+
+
+def _trial_first(accounts: list[Any], env: dict[str, str], path: Path = Path("cqdash/followers.json")) -> Callable[[dict[str, Any]], bool]:
+    """Whether a held post goes out as a trial reel although nothing marked it (2026-12-27, Dylan: "Any account that hits
+    200 needs to use trial reels immediately"): the page has the trial lane and, by its last count, 200 followers. Films
+    booked by hand (they carry ``about``) and carousels go out as they were booked: a series has to show on the profile."""
+    try:
+        seen = json.loads(path.read_text(encoding="utf-8")).get("accounts", {})
+    except (OSError, ValueError):
+        seen = {}
+    big = set()
+    for a in accounts:
+        days = seen.get(a.name) or {}
+        if a.trial_lane and days and (days[max(days)].get("followers") or 0) >= TRIAL_FROM:
+            big.add(_account_channel(a, env))
+    return lambda item: (
+        str(item.get("channel_id")) in big and not item.get("about")
+        and not item.get("image_urls") and not item.get("collaborators")
+    )
+
+
 def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
     """Send every held Instagram post whose slot has arrived.
 
@@ -5498,10 +5769,14 @@ def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
                 print(f"{name}: {state.depth} held, next due {state.next_due}")
             continue
         publisher.checkpoint = checkpoint
+        more: dict[str, Any] = {
+            "trial_first": _trial_first(accounts, env),
+            "trial_mix": {_account_channel(a, env) for a in accounts if a.trial_mix},
+        } if isinstance(publisher, InstagramPublisher) else {}
         try:
             changed = publisher.publish_due(
                 channel_ids=set(names), send_next=bool(getattr(args, "now", False)),
-                hold=_paused_campaign_hold(log),
+                hold=_paused_campaign_hold(log), **more,
             )
         except VcsError as exc:
             # A claim was refused: another run holds that post. Everything sent

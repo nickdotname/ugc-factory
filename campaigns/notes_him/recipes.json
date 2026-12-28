@@ -282,7 +282,19 @@
     "m277",
     "m278",
     "m279",
-    "m280"
+    "m280",
+    "m281",
+    "m282",
+    "m283",
+    "m284",
+    "m285",
+    "m286",
+    "m287",
+    "m288",
+    "m289",
+    "m290",
+    "m291",
+    "m292"
    ],
    "look": [
     "citrus",
@@ -3625,43 +3637,83 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_notes_him_564803.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 564803,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "caption": "love u mom",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m253",
+    "kind": "friend",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNrtjzsOgkAURZfAEqaR2kL6V7CAF3UBw4QFgAm9wcgC8LMBE90AcQUm7ofPfBgoHMBES1uT6c7Jvc0pqVvjoga/gTUHt6LeyD6HsMJZjW+W4I1sPqGCYwMf1rASGApMFJ46WnCSKJrp7a2Lnj0sJWaKnnV07+mDE6Zw39KrufXABGGS7Nr5pYPCsCAbRQ560GlKJxVOIJ1YkbQdNDY8am50YumYyej3lJe2y3bZLttlu/6yK/ix6wWK4qwm",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
   "notes_him": {
    "line": [
     "m241",
-    "m243",
     "m244",
     "m245",
-    "m247",
-    "m249",
-    "m250",
     "m251",
     "m253",
     "m254",
     "m256",
     "m257",
-    "m258",
     "m260",
     "m261",
     "m262",
     "m263",
-    "m264",
     "m265",
-    "m266",
     "m267",
-    "m268",
-    "m269",
     "m270",
     "m271",
     "m272",
     "m273",
-    "m274",
-    "m276",
     "m277",
     "m278",
-    "m280"
+    "m280",
+    "m281",
+    "m282",
+    "m283",
+    "m284",
+    "m285",
+    "m286",
+    "m287",
+    "m288",
+    "m289",
+    "m290",
+    "m291",
+    "m292"
    ],
    "kind": [
     "song",
@@ -3891,7 +3943,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "notes_him": null,
    "punch_him": null,

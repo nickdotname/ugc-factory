@@ -93,11 +93,52 @@ def test_a_style_may_have_its_own_wait(tmp_path, monkeypatch) -> None:
     assert _match(config, [_item("talk", "l2.mp4")], [NOW - DAY / 2, NOW], history, outbox) == [("l2.mp4", NOW)]
 
 
-def test_only_the_dish_has_its_own_wait() -> None:
+def _page_with_showings(tmp_path, monkeypatch, copies: list[float], others: list[float]):
+    """The page showed its dish (l0, l1, ... all one picture) every other day with these views, and other videos with those."""
+    names = [f"l{k}.mp4" for k in range(len(copies))]
+    config = _with_prints(tmp_path, monkeypatch, {**{n: _film(1, k) for k, n in enumerate(names)}, "new.mp4": _film(1, 20)})
+    monkeypatch.setattr(cli, "_nightly_targets", lambda slug: [{"style": "held", "per_night": 1, "copies_apart": 1}])
+    outbox, entries, posts = tmp_path / "outbox", [], {}
+    rows = [(n, v, NOW - (2 * (len(copies) - k)) * DAY + DAY / 2) for k, (n, v) in enumerate(zip(names, copies))]
+    rows += [(f"other{k}.mp4", v, NOW - (3 + k) * DAY) for k, v in enumerate(others)]
+    for k, (clip, views, when) in enumerate(rows):
+        entries.append(_booked(outbox, "talk", clip, f"igo-{k}", "published", when))
+        posts[f"igo-{k}"] = {"post_id": f"igo-{k}", "service": "instagram", "account": "ascii_ig", "sent_at": when.isoformat(),
+                             "metrics": [{"type": "views", "name": "Views", "value": views}]}
+    (tmp_path / "campaigns" / "fix" / "posts.json").write_text(json.dumps({"posts": posts}), encoding="utf-8")
+    return config, History(entries=entries), outbox
+
+
+@pytest.mark.parametrize("copies,days", [
+    ([900, 60000, 2000, 50000], 0),       # the middle one of the last three is far over twice the usual: a day is enough
+    ([60000, 50000, 1000, 900, 60000], 6),       # it was good, the last three were not: a week from its last showing, 1.5 days ago
+    ([1000, 900], 0),                     # two showings say nothing yet
+])
+def test_a_short_wait_lasts_as_long_as_it_pays(tmp_path, monkeypatch, copies, days) -> None:
+    config, history, outbox = _page_with_showings(tmp_path, monkeypatch, copies, [1000] * 9)
+    slots = [NOW + k * DAY for k in range(9)]
+    got = _match(config, [_item("talk", "new.mp4")], slots, history, outbox)
+    assert got == [("new.mp4", NOW + days * DAY)]
+
+
+def test_a_showing_too_young_to_count_is_not_counted(tmp_path, monkeypatch) -> None:
+    config, history, outbox = _page_with_showings(tmp_path, monkeypatch, [60000, 50000, 40000], [1000] * 9)
+    path = tmp_path / "campaigns" / "fix" / "posts.json"
+    for k in (1, 2):                      # two more, a few hours old and hardly seen yet
+        history = History(entries=[*history.entries, _booked(outbox, "talk", "l0.mp4", f"igo-y{k}", "published", NOW - DAY - k * DAY / 8)])
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["posts"][f"igo-y{k}"] = {"post_id": f"igo-y{k}", "service": "instagram", "account": "ascii_ig",
+                                      "sent_at": (NOW - DAY - k * DAY / 8).isoformat(), "metrics": [{"type": "views", "name": "Views", "value": 5}]}
+        path.write_text(json.dumps(data), encoding="utf-8")
+    assert _match(config, [_item("talk", "new.mp4")], [NOW], history, outbox) == [("new.mp4", NOW)]
+
+
+def test_only_the_dish_and_the_toys_have_their_own_wait() -> None:
+    """The toys: three of them at one a day (2026-12-28), so each comes round every third day."""
     import yaml
     with open(cli.NIGHTLY_FILE, encoding="utf-8") as fh:
         rows = yaml.safe_load(fh)["targets"]
-    assert [(t["campaign"], t["style"], t["copies_apart"]) for t in rows if "copies_apart" in t] == [("petri_dish", "satisfy", 1)]
+    assert [(t["campaign"], t["style"], t["copies_apart"]) for t in rows if "copies_apart" in t] == [("nostalgia", "toys", 2), ("petri_dish", "satisfy", 1)]
 
 
 def test_two_copies_in_one_batch_are_kept_apart_too(tmp_path, monkeypatch) -> None:
@@ -227,3 +268,30 @@ def test_every_new_look_knob_is_one_its_renderer_offers() -> None:
 def test_nightly_keeps_a_print_of_every_video() -> None:
     src = (Path(cli.__file__).resolve().parents[1] / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "print=_look.print_of(out)" in src and "kn = last_one(style, menu, kn, rec)" in src and "kn = new_look(" in src
+
+
+def test_posts_booked_for_one_day_trade_times_until_no_test_runs_twice(tmp_path, monkeypatch) -> None:
+    config = _with_prints(tmp_path, monkeypatch, {"l1.mp4": _film(1), "l2.mp4": _film(3), "seven.mp4": _film(6)}, per_day=4)
+    looks = {("talk", "l1.mp4"): cli.Look(style="odd"), ("talk", "l2.mp4"): cli.Look(style="scene"), ("talk", "seven.mp4"): cli.Look(style="kick")}
+    monkeypatch.setattr(cli, "_clip_looks", lambda c: dict(looks))
+    out = tmp_path / "outbox"; day = NOW + 2 * DAY
+    rows = [_hold(out, "igo-1", "l1.mp4", day), _hold(out, "igo-2", "l2.mp4", day + timedelta(hours=1)), _hold(out, "igo-3", "seven.mp4", day + timedelta(hours=2))]
+    pub = _publisher(out); args = (SimpleNamespace(name="ascii_ig"), pub, "ch", History(entries=rows), NOW, _log()[0])
+    times = lambda: {i["id"]: datetime.fromisoformat(i["scheduled_for"]) for i in pub.outbox.items()}
+    before = times()
+    assert cli._alternate_booked(config, *args) == [] and times() == before                             # off unless the page asks for it
+    config = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    assert len(cli._alternate_booked(config, *args)) == 2                                               # two posts trade, the third stays
+    got = times(); assert sorted(got.values()) == sorted(before.values())                              # every time is still taken
+    assert sorted(got, key=lambda k: got[k])[1] == "igo-3" and cli._alternate_booked(config, *args) == []
+
+
+def test_a_trade_never_brings_two_copies_within_a_week(tmp_path, monkeypatch) -> None:
+    config = _with_prints(tmp_path, monkeypatch, {"l1.mp4": _film(1), "l2.mp4": _film(3), "seven.mp4": _film(6), "seven-old.mp4": _film(6, 9)}, per_day=4)
+    looks = {("talk", "l1.mp4"): cli.Look(style="odd"), ("talk", "l2.mp4"): cli.Look(style="scene"), ("talk", "seven.mp4"): cli.Look(style="kick")}
+    monkeypatch.setattr(cli, "_clip_looks", lambda c: dict(looks))
+    config = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    out = tmp_path / "outbox"; day = NOW + 2 * DAY; last = day + timedelta(hours=2)
+    rows = [_booked(out, "talk", "seven-old.mp4", "igo-0", "published", last - cli._COPY_SPACING),         # a week before the 7's own time, no more
+            _hold(out, "igo-1", "l1.mp4", day), _hold(out, "igo-2", "l2.mp4", day + timedelta(hours=1)), _hold(out, "igo-3", "seven.mp4", last)]
+    assert cli._alternate_booked(config, SimpleNamespace(name="ascii_ig"), _publisher(out), "ch", History(entries=rows), NOW, _log()[0]) == []

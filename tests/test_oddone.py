@@ -88,7 +88,8 @@ def test_levels_come_up_one_video_in_three_and_the_old_looks_are_untouched(OV):
     import yaml
     for s in range(40): assert make(OV, seed=s, kind='clocks').level == 'one'
     t = next(t for t in yaml.safe_load((REPO / 'studio' / 'nightly.yaml').read_text())['targets'] if t.get('style') == 'oddone')
-    assert t['dice']['level'] == {'one': 2, 'three': 1} and t['dice']['kind']['clocks'] >= 2 and t['dice']['kind']['arrows'] >= 2
+    assert t['dice']['level'] == {'one': 2, 'three': 1}
+    assert set(t['retire']['kind']) == {'clocks', 'arrows'} and not t['dice']['kind']['clocks'] and not t['dice']['kind']['arrows']      # worn out, they rest (docs/brain/reviews/2026-12-27-8bit.md)
     try:                                                          # once they are on, bars always has them; the winners keep both
         OV.K.DICE['level'] = {'one': 1.0, 'three': 1.0}
         assert {make(OV, seed=s, kind='bars').level for s in range(12)} == {'three'}

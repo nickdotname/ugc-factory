@@ -42,6 +42,11 @@ PINNED = [
          commons='File:Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg'),
     dict(key='earthrise', title='Earthrise', artist='William Anders, Apollo 8, NASA', year='1968', nasa='as08-14-2383'),
     dict(key='blue_marble', title='The Blue Marble', artist='Apollo 17 crew, NASA', year='1972', nasa='as17-148-22727'),
+    # 2026-12-27, glitch.archive.exe: whole things on black that anybody knows at once, like the Blue Marble (`bytes`, 1,524)
+    dict(key='jupiter', title='Jupiter Portrait', artist='Cassini, NASA/JPL/Space Science Institute', year='2000', nasa='PIA04866'),
+    dict(key='saturn', title='The Greatest Saturn Portrait', artist='Cassini, NASA/JPL/Space Science Institute', year='2004', nasa='PIA06193'),
+    dict(key='moon_man', title='Buzz Aldrin on the Moon', artist='Neil Armstrong, Apollo 11, NASA', year='1969', nasa='as11-40-5903'),
+    dict(key='bootprint', title='Bootprint on the Moon', artist='Buzz Aldrin, Apollo 11, NASA', year='1969', nasa='as11-40-5877'),
     dict(key='education', title='EDUCATION', artist='Close Quarters', year='2026', band=True,
          spotify='https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z'),
 ]

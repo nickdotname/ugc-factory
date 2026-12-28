@@ -341,3 +341,28 @@ def test_the_model_is_told_what_the_video_is():
     about = json.loads((Path(__file__).resolve().parent.parent / "studio" / "reply_context.json").read_text(encoding="utf-8"))
     assert all(20 < len(v) < 260 for v in about.values()) and "missed spot" in about["vacuum"]
     assert len(R.post_context()) > 500
+
+
+def test_reels_of_his_face_are_his_to_answer(tmp_path, monkeypatch):
+    (tmp_path / "outbox").mkdir()
+    for k, about in (("a", "Dylan of Close Quarters, filmed on a boat"), ("b", "a synth pattern on a grid"), ("c", None)):
+        (tmp_path / "outbox" / ("igo-%s.json" % k)).write_text(json.dumps({"media_id": k, "trial": True, "about": about}), encoding="utf-8")
+    monkeypatch.setattr(R, "REPO", str(tmp_path))
+    assert R.trial_ids() == {"b", "c"}
+
+
+def test_passive_pages_name_the_song_every_time_in_changing_words():
+    """2026-12-28, Dylan: "make sure we still respond w the song name"."""
+    assert R.SONG_ALWAYS <= set(R.ACCOUNTS) and "tests8_ig" in R.SONG_ALWAYS and not R.SONG_ALWAYS & (R.BAND | R.TRIALS_ONLY)
+    got = {R.song_credit("tests8_ig", "Talk", str(i), again=True) for i in range(9)}
+    assert len(got) == 3 and all(t.startswith("🎧") and "Talk" in t and "@" not in t for t in got)
+    assert R.song_credit("tests8_ig", "Talk") == "🎧 the song is Talk by @close__quarters"
+
+
+def test_the_answer_comes_before_the_song(monkeypatch):
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "he has a family to think about")
+    for song in (True, "again"):
+        got = R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=song)
+        assert got.startswith("he has a family to think about 🎧") and "Talk" in got
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "SKIP")
+    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song="again") is None    # nothing to say: no song on its own

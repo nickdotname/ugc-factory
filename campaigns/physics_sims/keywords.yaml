@@ -32,6 +32,12 @@ dominoes:
 smash:
   - [physics simulation, glass breaking simulation, satisfying, countdown]
   - [breaking glass, oddly satisfying, music visualizer, simulation]
+crush:
+  - [physics simulation, doubling, satisfying, squeeze simulation]
+  - [oddly satisfying, will it burst, simulation, exponential growth]
+ring:
+  - [physics simulation, doubling, satisfying, exponential growth]
+  - [oddly satisfying, will it burst, simulation, music visualizer]
 burst:
   - [physics simulation, glass breaking simulation, satisfying, countdown]
   - [oddly satisfying, contact physics, doubling, 3d simulation]

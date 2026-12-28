@@ -44,7 +44,7 @@ ACCOUNTS = {
     'physics_ig': ('17841446623528158', 'physics.bounce.lab'),
     'earth_ig': ('17841434102536869', 'earth.data.live'),
     'retro_ig': ('17841464864158066', 'retro.vibes.arcade'),
-    'rocket_ig': ('17841474364662873', 'rocket.league.lit'),
+    'rocket_ig': ('17841474364662873', 'anime.vs.science'),
     'vintage_ig': ('17841450664049438', 'sonic.dancer'),
     'nyc_ig': ('17841417506734646', 'nyc.daily.aesthetic'),
     'tinycode_ig': ('17841456251449087', 'tiny.code.loops'),
@@ -74,6 +74,9 @@ BAND = {'close_quarters_ig'}            # the band's own account doesn't tag its
 # A person's own account: only the trial reels this engine posted there are answered (2026-12-22, Dylan: "gpt is still
 # responding on my Instagram. It should only do it for trial reels"). Anything he posts himself is his to answer.
 TRIALS_ONLY = {'dylancantor23_ig'}
+# 2026-12-27, Dylan: "let's not have the gpt respond on the trial reels of my face. I will respond to those personally". Such a
+# post is booked with an `about` that begins with these words; nothing under it is answered, song questions included.
+HIS_FACE = 'Dylan of Close Quarters'
 
 
 OUR_IDS = {i for i, _ in ACCOUNTS.values()}
@@ -94,6 +97,10 @@ PER_RUN, PER_HOUR, PER_DAY = 10, 30, 200  # 2026-12-17 evening (Dylan: "make sur
 AI_SHARE = 1.0                          # every comment goes to the model (it still SKIPs spam, hate, bots); was 0.6
 AI_PER_HOUR, AI_PER_DAY = 30, 200       # was 12, 70; model-written replies per account (was 3, 12) (also count against PER_HOUR / PER_DAY)
 SONG_PER_POST = 1                       # 2026-12-24 (Dylan: "too botty"): the song line follows one reply under a post, not every one (it did from 2026-12-17). Song questions always get it
+# 2026-12-28, Dylan: "for 8bit tests and the more passive videos where the song isn't that involved make sure we still respond w the
+# song name". On these pages people watch the puzzle, the race or the machine and never think of the song, so every reply names it.
+# Same day: the answer to their comment always comes first and the title must not push: the first reply tags the band, later ones only say the title in passing.
+SONG_ALWAYS = {'tests8_ig', 'races_ig', 'petri_ig', 'physics_ig', 'illusions_ig', 'eyetrick_ig', 'earth_ig', 'fourier_ig', 'zoom_ig', 'toon_ig', 'tinycode_ig'}
 AI_MIN_AGE = dt.timedelta(minutes=8)    # don't answer within minutes: an instant answer reads as a bot
 AI_MODEL = 'gpt-5-mini'
 MAX_AGE = dt.timedelta(days=30)         # was 7; older comments are passed over (was 3)
@@ -167,7 +174,7 @@ def trial_ids():
         try:
             with open(f) as fh: d = json.load(fh)
         except Exception: continue
-        if d.get('media_id') and d.get('trial') is True and not d.get('trial_refused'): out.add(str(d['media_id']))
+        if d.get('media_id') and d.get('trial') is True and not d.get('trial_refused') and not str(d.get('about') or '').startswith(HIS_FACE): out.add(str(d['media_id']))
     return out
 
 
@@ -187,7 +194,7 @@ VOICE = {   # how each page talks; anything missing is a page posting short musi
     'psychedelic_station_ig': 'a psychedelic visuals page', 'nostalgia_ig': 'a VHS / liminal nostalgia page',
     'math_ig': 'a math animation page', 'glitch_ig': 'a glitch art page', 'ascii_ig': 'an ASCII art page',
     'physics_ig': 'a physics simulation page', 'earth_ig': 'an earth data visualisation page',
-    'retro_ig': 'a retro game graphics page', 'rocket_ig': 'a Rocket League clips page', 'vintage_ig': 'a vintage film archive page',
+    'retro_ig': 'a retro game graphics page', 'rocket_ig': 'a page of anime-style fights between famous scientists, where commenters pick who fights next', 'vintage_ig': 'a vintage film archive page',
     'nyc_ig': 'a New York City aesthetic page', 'tinycode_ig': 'a tiny code art page', 'cinema_ig': 'an ASCII cinema page',
     'petri_ig': 'a digital sand and artificial life page', 'illusions_ig': 'an optical illusion page',
     'races_ig': 'an algorithm race page', 'tests8_ig': 'an 8-bit quiz page', 'notes_ig': 'a notes-app thoughts page',
@@ -261,10 +268,12 @@ def ai_prompt(account, caption, comment, title, about=None, said=(), game=None, 
                ('You already replied under this video with: %s. Do not sound like those.' % ' / '.join('"%s"' % t for t in list(said)[-6:])) if said else ''))
 
 
-def song_credit(account, title):
+def song_credit(account, title, comment_id='', again=False):
     """What follows every model reply: the song, so each answer also tells them what they are hearing."""
     band = account in BAND or account == 'dylancantor23_ig'
     if band: return ('🎧 the song is %s, from our album EDUCATION' % title) if title else '🎧 the song is from our album EDUCATION'
+    if title and again:                                                 # the page was already tagged under this post: just the title, said in passing
+        return ("🎧 song's %s btw", "🎧 song's %s", '🎧 %s is the song btw')[sum(map(ord, str(comment_id))) % 3] % title
     return ('🎧 the song is %s by @close__quarters' % title) if title else '🎧 the song is by @close__quarters'   # 2026-12-17 (Dylan): say "the song is ...", plainly
 
 
@@ -294,7 +303,7 @@ def ai_reply(account, caption, comment, title, comment_id, key, game=None, about
         text = ask_model(prompt + '\nYour last try was "%s", which %s. Write a different one, or SKIP.' % (str(text or '')[:140], why), key)
         a, why = check(text)
     if not a: return None
-    return (a + ' ' + song_credit(account, title)) if song else a
+    return (a + ' ' + song_credit(account, title, comment_id, again=song == 'again')) if song else a
 
 
 def ask_model(prompt, key):
@@ -487,7 +496,7 @@ def run(dry=False, now=None):
                         if game and not str(c.get('text') or '').strip():      # a picture with no words: their winning frame
                             k = s['wins'].get(mid, 0); text = win_reply(game, mid, k, titles.get(mid)); s['wins'][mid] = k + 1
                         else: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key, game=game, about=context.get(mid),
-                                              said=[t.split('🎧')[0].strip() for t in said], song=named < SONG_PER_POST)
+                                              said=[t.split('🎧')[0].strip() for t in said], song=True if named < SONG_PER_POST else 'again' if account in SONG_ALWAYS else False)
                     except Exception as exc:
                         print('model reply failed on %s: %s' % (handle, str(exc)[:120])); held = True; continue
                     kind = 'ai'

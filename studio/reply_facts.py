@@ -89,7 +89,7 @@ def where(rec, comment):
 # ---------------------------------------------------------------- every other style
 
 # the knob that says which sort of video it is: reply_context.json may have a sentence of its own for "style:value"
-KIND = dict(illusion='kind', stare='kind', tests8='test', timing='test', race='topic', race2='topic', cs='topic', sides='game', artplay='play', fluid='scene',
+KIND = dict(oddscene='scene', playtest='test', illusion='kind', stare='kind', tests8='test', timing='test', race='topic', race2='topic', cs='topic', sides='game', artplay='play', fluid='scene',
             physics='scene', satisfy='scene', earth='scene', nyc='kind', hue='kind', math='topic')
 # the knob that names what is in the picture, where it is a word a person would use and gives no puzzle away. The other knobs are
 # our own words for looks ("scatter", "swirl", "three"), and the model took them for things in the video
@@ -109,7 +109,7 @@ def names(codes, table):
 def details(style, rec):
     """Sentences that are true of this one video."""
     kn, plan = rec.get('knobs') or {}, rec.get('plan') or {}; out = []
-    if style in ('vacuum', 'mower', 'plow'): n = names(kn.get('lineup') or kn.get('order'), CLEAN); out += ['The plans racing here: ' + n] if n else []
+    if style in ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest'): n = names(kn.get('lineup') or kn.get('order'), CLEAN); out += ['The plans racing here: ' + n] if n else []
     elif style == 'mazedash': n = names(plan.get('lineup'), MAZE); out += ['The runners here: ' + n] if n else []
     elif style == 'mazerun' or (style == 'race' and kn.get('topic') == 'paths'): n = names(kn.get('maze') or kn.get('lineup'), PLANS); out += ['Racing here: ' + n] if n else []
     elif style == 'sides' and len(plan.get('sides') or ()) == 2: out.append('Left is the %s, right is the %s' % tuple(plan['sides']))

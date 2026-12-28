@@ -4384,6 +4384,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_madeof_633208.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "madeof",
+   "seed": 633208,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.9763,
+    "land": 12.63,
+    "work": "wave",
+    "grains": 359600,
+    "shares": {
+     "tan": 39.3,
+     "cream": 20.3,
+     "pale teal": 17.0,
+     "brown": 6.9,
+     "blue": 16.5
+    },
+    "lift": 3.6
+   },
+   "knobs": {
+    "work": "wave",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqNlcF22jgUhp9hTpPZY6Czt5PpdBuZJO0WyYbOFsmGbssVkG5rmTJ7iyeInScI9OXml0wI7clp63OPj2wd4H76//sjhFCJFLgGPB4INaLt2miFN7FMpJ5WFqVJjIrmrt5vqv3dfbM09vNu+0U9bB73m/tG07q02d3jt029X1daKTWrtyv3wTKnclWvDWW50ZpIcJWSHs9NNjdKYG21tAsySppMNiUe8Z7TiPhbw/8hV28k63aOFXaDzlkY9iJU51XAeiGK+ztqiHv/sBbHy3OJRBql/KPjUjPboC3B+bU0edGsUJUloT5Ue6MfvlbNylAit+s6mdndqmpIqpHRs9pOC5sbSqnMzZpUmekskzrDLplxYXKSt6RHRTktTEZacmxZ4iVNKJX8RtIQzYdhFxXIax51A9YNcMfLYT/klwzFun7dv0IdAPvMb/2aixyXVYILx0V1y6UcV0OENUjBVS6MmFXgqsGVkMoLx5URtnRuFiS1oiSV+ELgELhGJK8dY7koSs9FijfQTjt2cTOhmwl6i7qogK65lawVKzyDIuzA5dUZ+jroBcafccnvuJbmyNUcuf6tmsUzF1RLPlZPehGMVDu9HJeZVTAq3hDESgS4inFRjeY4O5U6E5YaXDF8uDeOCwt5I2UcRj3fObgS3kiWDIMQaOdXnivmF06vl7iu+MWB63S+REoA0dJxuVnAcM3sFnKkLYWrOic9q4wUuzvHBSMBmVquBem8cCx+jSbVBwPhHGMKLkneh9V4Tombr3LhykgOInCVnotyQvOueizqhc2cNZ/AFcZhJ/yTs78m8SWPL5kzZ7/F8ZP1xNWuYZh65go/Hb/DwljEAmwvY6yblW2+Vjh8/t4p1TiQyk4Y3Uo7dSdf3FL8Zk5jg4hASyKOIYEaG4y/JcnfoV/WGJJvDU2YHDD2mos45APXsIsCDNEZzNbJBA/OWRz8EUVheC4HVx0DhV5FQdDxfmOtCr75Ex+eQLGT0ICUv+NDan04NTvk4Qa5AXfdPxzkK2hUbJdVOfWP2MpNOfWHkxdOkbxoh0hNuBqTGRUmhQl99qayzOdOIPHsQ3KHg96iow/dWIEu6DgfYr56nusnPuy94EN0AtfRc85bu0TOK3FLbc477y1N+Xn38JTz+BfYrm328fHbf8h5/EeQS9Hvc17/mPPkc16+lPM+En3Cu/qb/5DzwZkbvagXBcecvzjJ+af6H1NbjG4=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "suspended",
+   "file": "suspended_s06_madeof_366582.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "madeof",
+   "seed": 366582,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 140.0476,
+    "land": 10.77,
+    "work": "bedroom",
+    "grains": 360590,
+    "shares": {
+     "brown": 34.4,
+     "blue-grey": 27.3,
+     "orange": 21.8,
+     "green": 15.3,
+     "red": 1.2
+    },
+    "lift": 20.5
+   },
+   "knobs": {
+    "work": "bedroom",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lc9y2zYQxq/xMXHautOTKCudXKmmlnpLSFuUb4lAi1RPsQjqjy/qWFxY7rEWwOkDkOgTlHoE9+n6AZRUNbWr2cEsCBDcH3b3UxiGPLS/c+afh2EktCBKeXju8yuuZmU5U4qHfo9ysZwEUkVZLkhMlRhmorvWeDLJ8misguvyaFF+Q9R/KLrj9dtF+eJzLsbq7bLsjouTz/KEKBjDl51r2RmrYSKDREVJGS9lkIX41lQZm/A0UurnSsUqjRUPFPddztopc+GEvuu8dtunrnvqOseO6zTaTsOzI554e2u64f5Xc+H8SRqGrOaiudYrlYbMv+C5kODKZ1LwEJ/Op0vV/00HRHilv9bRpz+PFuoKUd1ubsrH2aI4yczSpXz8tdzMiwoBDwcqluVI6hnxHucdwmm4FsEZDbmmJKcEDrvwkqaJ3MXYdFjLbTcdr+lgxMNBy2XvPPbOBG/81geYYTG+t106fYorRbae4NIrKS5lNZMaXCNVzdbV5YO+lAhej9ZVdA0uvePaxIviaG25CnBVcwkuHmX/cJmdlN/JfEKGK2UbwbXgYoJSQZwektJuGiJwpQNQNMDovrbxI/gf3Jpl0PoAujpN8P+XyxbmU1xqJDermqusJks9KvLYcs1LPR1v7ssq5Wn8ABCTo3tluaxfc8UZTtBzczmoiRQ5uiNT1ZypSfKXQkmgWjJ+7nktD2i2opyk5RJz18fgalgub8vVrLmsHXJZZB4rBKxnCof7PQSvymmGEV+s5ojNWHWv9FxtttGW1UpifNxPsQ3+KrNTWW+7/a58tEtm2708XLJPdkvbQ2R1uDTNylhWN4W5jbnkfaknnJDoaUYXoUJ+h2hGElc8vyMRK9w7upL9pMUVQ8ZZhyj09My8C9NT8vvWWRlStOuW63d8SDJUYD2dyzzxsiDDizKGFJB/xs3hU1KmhBguhGIlUqaJh32kbPCHoqRbUtIOkYg3DPcZ+qbMUFq4WKSg3WzIN+/drwe+8xK15558ZMcNar13vnLcVw2Ti9au8P6dFDvdJmtbljv/mTo86K/pXjdIBKSida0bYpJQ51adGd0QQ/ifim9/IdtfspPI7nXxfYIpdcbybJydjelH9FdCQQYZlL2EX9T9RYf9hZuBbkD02lY3bH/ZtoLoPdtf7nP9dajz/AudX1mdp//o/N1O56Pndf7oQOdf7HS+v9P5ntF5WNnf6jz+O6DtOA286qZSM0URdJ6430bHGdvpfN16e5239vILnf8bV/2HXw==",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -5337,18 +5421,18 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "madeof": null,
    "spot": null,
    "zoom": 267,
-   "artplay": 3
+   "artplay": 2
   },
   "subjects": {
    "madeof": 9,
    "spot": 100,
    "zoom": 267,
-   "artplay": 3
+   "artplay": 2
   },
   "extra": [
    "artplay",

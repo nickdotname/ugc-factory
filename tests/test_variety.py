@@ -110,6 +110,7 @@ def test_every_page_makes_as_many_as_its_per_night_says_whatever_it_showed() -> 
             continue
         rec = json.loads(path.read_text(encoding="utf-8"))
         ts = [t for t in cfg["targets"] if t["campaign"] == camp]
+        quota = (yaml.safe_load((ROOT / "campaigns" / camp / "config.yaml").read_text(encoding="utf-8")).get("selection") or {}).get("style_quota") or {}
         want = Counter()
         for t in ts:
             if not t.get("paused"):
@@ -117,9 +118,11 @@ def test_every_page_makes_as_many_as_its_per_night_says_whatever_it_showed() -> 
         clips = [e for e in rec.get("nightly", []) if e.get("clip")]
         busy = [{"creative": e["creative"], "hook": e["clip"], "timestamp": "2026-12-24T09:00:00Z"} for e in clips[-60:]] * 5
         for history in ([], busy):
-            got = N["tonight_counts"](ts, rec, history, [p for p in posts if p.get("campaign") == camp], weights.get(camp) or {}, "2026-12-24")["counts"]
-            assert sum(got.values()) == sum(want[s] for s in got), camp
-            assert all(got[s] <= want[s] + 2 for s in got), camp
+            for day in ("2026-12-24", "2027-01-02"):              # before and after a format's first day (posts_from), one of the styles that share a slot
+                got = N["tonight_counts"](ts, rec, history, [p for p in posts if p.get("campaign") == camp], weights.get(camp) or {}, day, quota)["counts"]
+                off = N["resting"](ts, rec, {k: n for k, n in quota.items() if "|" in k}, day)
+                assert all(got[s] == 0 for s in off if s in got) and sum(got.values()) == sum(want[s] for s in got if s not in off), camp
+                assert all(got[s] <= want[s] + 2 for s in got), camp
 
 
 def test_a_story_told_leaves_its_slot_to_the_others() -> None:
@@ -321,3 +324,26 @@ def test_the_share_of_posts_that_come_back() -> None:
     d = D.date(2026, 12, 1)
     keys = [(d + timedelta(days=k), v) for k, v in enumerate("abab" + "c")]
     assert V.returns(keys, 3) == pytest.approx(2 / 5) and V.returns(keys, 1) == 0 and V.returns([(d, "")], 7) is None
+
+
+# --- never one style twice in a row (2026-12-27) ---------------------------------------------------------------------
+
+def test_a_day_of_one_test_is_mixed_with_the_others() -> None:
+    from src.variety import alternate
+    anywhere = lambda k, slot: True
+    day = ["tap", "missed", "odd", "odd", "odd", "follow", "odd", "missed"]            # @8bit.tests, 2026-12-27
+    got = [day[k] for k in alternate(day, anywhere)]
+    assert sorted(got) == sorted(day) and all(a != b for a, b in zip(got, got[1:]))
+    assert alternate(["a", "b", "a", "b"], anywhere) == [0, 1, 2, 3]                    # a day that is fine is left alone
+    assert alternate(["a", "a", "a"], anywhere) == [0, 1, 2]                            # nothing to mix it with
+    assert alternate(["a", "a", "b"], lambda k, slot: k == slot) == [0, 1, 2]           # none of them may move
+    assert alternate(["", "", "a"], anywhere) == [0, 1, 2]                              # posts made by hand are next to anything
+
+
+def test_booking_puts_the_style_first_where_the_page_asks_for_it(tmp_path, monkeypatch) -> None:
+    recipes = [_clip(1, "odd", "purple dark"), _clip(2, "odd", "green dark"), _clip(3, "scene", "blue dark"), _clip(4, "kick", "purple mid"), _clip(5, "missed", "purple mid")]
+    config = _page(tmp_path, monkeypatch, recipes, [])
+    mixed = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    assert _order([_item(k) for k in (1, 2, 3, 4, 5)], config, History())[:2] == [1, 3]              # to the old order these are two different things
+    got = _order([_item(k) for k in (1, 2, 3, 4, 5)], mixed, History())
+    assert sorted(got) == [1, 2, 3, 4, 5] and all(not {a, b} <= {1, 2, 3} for a, b in zip(got, got[1:]))

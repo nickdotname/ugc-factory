@@ -9103,8 +9103,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-310d9d1e-7057-4388-8af5-804c42dda3d8",
+      "post_ids": {
+        "physics_ig": "igo-310d9d1e-7057-4388-8af5-804c42dda3d8"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9136,8 +9138,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c6c54e00-d959-44b5-833b-a70c68fd8192",
+      "post_ids": {
+        "physics_ig": "igo-c6c54e00-d959-44b5-833b-a70c68fd8192"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9169,8 +9173,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-17e81c0a-f458-420d-bf52-13cc9c1c3a18",
+      "post_ids": {
+        "physics_ig": "igo-17e81c0a-f458-420d-bf52-13cc9c1c3a18"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9239,8 +9245,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-cde74a43-5b0e-499a-bc80-15d2ebea3ca3",
+      "post_ids": {
+        "physics_ig": "igo-cde74a43-5b0e-499a-bc80-15d2ebea3ca3"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9274,8 +9282,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c69b10a7-1700-4fdc-9875-504f2fdfa1b6",
+      "post_ids": {
+        "physics_ig": "igo-c69b10a7-1700-4fdc-9875-504f2fdfa1b6"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9344,8 +9354,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-af3b7cdf-9a43-4c29-8b82-ef64fbdca02b",
+      "post_ids": {
+        "physics_ig": "igo-af3b7cdf-9a43-4c29-8b82-ef64fbdca02b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9449,8 +9461,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3a74a465-398a-4b6d-bd34-37219e52aa67",
+      "post_ids": {
+        "physics_ig": "igo-3a74a465-398a-4b6d-bd34-37219e52aa67"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9484,8 +9498,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-91a64bd1-16cd-47c5-b351-b9fdf5240a7e",
+      "post_ids": {
+        "physics_ig": "igo-91a64bd1-16cd-47c5-b351-b9fdf5240a7e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9554,8 +9570,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3518d012-284b-4e9f-86b3-ee12bf3f0d5f",
+      "post_ids": {
+        "physics_ig": "igo-3518d012-284b-4e9f-86b3-ee12bf3f0d5f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -9723,6 +9741,391 @@
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "6a30b4e4f7bb8ca3dbf55c62a74bf9406205e8dee8f87bf0dde3c94cb4283174",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "5f6a488e-820a-4ae0-8b70-9eb860c1bdc4",
+      "hook": "hook_44.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every load is as big as everything before it\n🎧 Prologue: Before – @close__quarters #physics #satisfying #simulation #oddlysatisfying #marbles",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.644,
+        "anchor_y": 0.63,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "92536103cd0b99d7ba96fd06677a9c47905e1e918f9ca16ed6efd69ba4a89bca",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "31962c43-091c-46da-9049-dc26447efdd6",
+      "hook": "hook_29.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it goes up on a beat and passes through the outline on a later one\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.33,
+        "anchor_y": 0.491,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "8f64d037f7c571c479562b2466b29c5e045ca2d4b13d35ff4451dac3009e11a5",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "51bdaf3a-2e2f-4908-bd87-b6c34f640e72",
+      "hook": "hook_40.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a new colour every bar, until it's exactly full\n🎧 Prologue: Before – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.507,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "1a023d2cf3dbdf5394bf7dcb72ca763466ea1628d7c1016a1f7b30b345507475",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "1a648840-3808-41b4-9c99-395dade70ff3",
+      "hook": "hook_46.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it leaves every floor at the same speed\n🎧 Prologue: Before – @close__quarters #physics #satisfying #simulation #oddlysatisfying #ball",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.536,
+        "anchor_y": 0.291,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "ae4f6bfd7322ac51f2d6359d63f0a8122ee9f65cfbed466f6b089cf0cae41254",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "6965a8c0-3dc1-48ae-8220-dfb9d7e06071",
+      "hook": "hook_27.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "each ring breaks on a drum hit\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.581,
+        "anchor_y": 0.507,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "b2f4db71020bcbcaed43b7357fec9e92acf81456d97a338799fb6b3fc136fa24",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "1140e6b2-ffb7-4a3b-9928-39faf16d764b",
+      "hook": "hook_39.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a ball, a wall and the kick drum of Prologue: Before\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.262,
+        "anchor_y": 0.448,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "d7ab9b2f-7880-4d56-a0f9-822ef265c1c7",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the throw lands on a beat. the fit is a frame long.\n🎧 Full Ride – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.566,
+        "anchor_y": 0.352,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "5700606b0ce5afad88b2ce4747dd7e6e3dd724ae515211c92870b354cff60d80",
+      "timestamp": "2026-12-28T09:34:30.833704Z",
+      "item_id": "e9c97e4e-81c5-4010-aad4-7af1a6e46eca",
+      "hook": "hook_33.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one frame where it fits the red line\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.625,
+        "anchor_y": 0.505,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "c28a06fb4dff5b7a9d2cc323119cc3500852085fa2c843dfb498029765fea648",
+      "timestamp": "2026-12-28T11:33:23.829721Z",
+      "item_id": "686a9a84-33e2-44c4-a02b-84636e9f43f3",
+      "hook": "hook_41.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the outline is traced from one frame of the throw\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.642,
+        "anchor_y": 0.389,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "3393face1309c4d0c6307798f98e19e28b649ad08fadddc2c670e11f96182887",
+      "timestamp": "2026-12-28T11:33:23.829721Z",
+      "item_id": "e0415e10-d85a-4598-aa37-4e3e91a77a3a",
+      "hook": "hook_43.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.525,
+        "anchor_y": 0.395,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "535fc444c94b67e335589fc0d920e947c6965788fa95f010f34262c12d4c0cdb",
+      "timestamp": "2026-12-28T11:33:23.829721Z",
+      "item_id": "3b5c16c9-9cee-4872-8b00-30a1699ac66a",
+      "hook": "hook_42.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the timing is set by the song\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.668,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,

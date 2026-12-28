@@ -1,5 +1,5 @@
 {
-  "attempts": 0,
+  "attempts": 2,
   "audio_id": null,
   "audio_name": "Passage (Waiting) \u2013 Close Quarters",
   "audio_volume": null,
@@ -7,14 +7,15 @@
   "channel_id": "17841436062088232",
   "cover_at_ms": 5000,
   "created_at": "2026-12-26T02:49:22.114521+00:00",
+  "error": "Instagram could not process the video: Error: Media upload has failed with error code 2207085",
   "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
   "id": "igo-31bcd546-052d-4062-8872-6ad3473f968f",
   "scheduled_for": "2026-12-27T17:52:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
-  "trial": false,
-  "trial_graduation": null,
-  "trial_optional": false,
+  "status": "failed",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-26/486ae803-31a2-4e4f-a118-338248cbae8d.mp4",
   "video_volume": null
 }

@@ -147,3 +147,16 @@ The Almanac's list (almanac.com, birth-month-flowers-and-their-meanings): April 
 July larkspur or water lily; August poppy or gladiolus; September aster or morning glory; October marigold or cosmos; November chrysanthemum. The engine is
 studio/coverviz/bloom.py. Post each month's in the two weeks before the month begins.
 - retro `carts`, the sequel to `lane` (2026-12-23): **ONE MORE LANE 2: PARKING**. Same city, seen the morning after. The 48 lanes are empty, the one resident has a car, and the button now says "add parking". Every lot needs a road to it, every road needs a lot; the last lot goes where his house is. "Parking: 11,000. People: 0. Still no spaces near the entrance."
+
+## Dylan's references, 2026-12-27 (looked at frame by frame)
+
+- **A box that closes** (@visualanimationss DhSynEbIhH3, 101K likes in 4 days, 29 s): two arms fold shut round one ball, every close makes more
+  (1, 9, 21, 45, 85, 287, 633, 1,251), the limit stands under the count from frame 0 ("max 1,999"), the ring glows orange at 1,999 and bursts at 2,000.
+  For physics.bounce.lab, beside `burst`: the limit on screen from the start is what ours lacks. Our own mechanism, a close a bar, the burst on the drop.
+- **A song drawn by equations** (@graph.beats DhZiC1zBlZK, 18K likes, 44 s): one part at a time on a polar graph with its formula (1/6 .. 5/6), then all together (6/6).
+  For our own songs with their stems: tiny.code.loops or fourier.reveal.
+- **One flight through toy worlds** (@nortprodctns DhVC-OZhQmA, 542 likes, 19 s): city, rainbow road, tiny planets, slot machines, clockwork, a whale, clouds, back to the city. Look for retro.vibes.arcade; costly.
+- **Inside the track** (@dunchyk, a techno producer, 27.5K followers; his two pinned ones have 2M and 1M views, his others mostly hundreds to a few thousand). 24 s: a claim about the
+  viewer's own body ("your head drops on the kick, this sound lifts it back"), one line drawing that moves with that part, the part alone, without it, all of it, a question, the next one.
+  Our nearest is `breakdown` (dylancantor23, its best style). For a band page or sonic.dancer, on our own stems.
+- **Step inside a painting** (Dylan: "I think that series could do well"): `walkin`, PR #710. The next painting needs its own measured scene.

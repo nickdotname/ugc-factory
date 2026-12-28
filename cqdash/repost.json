@@ -1,93 +1,91 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "posts": [
   {
    "handle": "algorithm.races",
-   "song": "Talk",
-   "style": "plow",
-   "what": "fuel · greedy",
-   "posted": "2026-12-26T22:24:59.814055Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4",
-   "score": 1940.3,
-   "views": 194026
-  },
-  {
-   "handle": "algorithm.races",
    "song": "Prologue: Before",
-   "style": "mower",
-   "what": "campsite · greedy",
-   "posted": "2026-12-26T21:08:16.636185Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4",
-   "score": 856.3,
-   "views": 85626
+   "style": "vacuum",
+   "what": "flour · rows",
+   "posted": "2026-12-27T18:37:20.124949Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/12fa06e3-3bb1-40dd-855a-881d41f6fb93.mp4",
+   "score": 4158.7,
+   "views": 415868
   },
   {
    "handle": "digital.petri.dish",
-   "song": "Fixation",
+   "song": "Epilogue: Dismissal",
    "style": "satisfy",
-   "what": "groove · scoop · lilac · rings",
-   "posted": "2026-12-26T16:07:31.868875Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/ddbd175d-8ade-4959-990c-ba25ff510744.mp4",
-   "score": 653.1,
-   "views": 62909,
-   "shares": 1,
-   "saves": 4
+   "what": "groove · scoop · lagoon · star",
+   "posted": "2026-12-27T21:26:53.201238Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/cfa0a3d8-67e3-4145-8081-10ab621b3428.mp4",
+   "score": 2563.5,
+   "views": 235547,
+   "shares": 7,
+   "saves": 38
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Full Ride",
+   "style": "mower",
+   "what": "cottage · edges",
+   "posted": "2026-12-28T02:17:39.171971Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4",
+   "score": 563.3,
+   "views": 56328
   },
   {
    "handle": "algorithm.races",
    "song": "Won't Be the Same Again",
-   "style": "vacuum",
-   "what": "kitchen",
-   "posted": "2026-12-26T17:30:03.028363Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4",
-   "score": 430.6,
-   "views": 43055
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Notta Problem",
-   "style": "vacuum",
-   "what": "hall · greedy",
-   "posted": "2026-12-27T00:48:27.948319Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4",
-   "score": 298.4,
-   "views": 29843
+   "style": "mower",
+   "what": "orchard · rows",
+   "posted": "2026-12-27T22:57:48.554906Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4",
+   "score": 231.9,
+   "views": 23193
   },
   {
    "handle": "digital.petri.dish",
-   "song": "Hair of the Dog",
-   "style": "satisfy",
-   "what": "groove · scoop · cocoa · petals",
-   "posted": "2026-12-26T18:42:30.953062Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4",
-   "score": 193.4,
-   "views": 17737,
-   "shares": 0,
-   "saves": 4
+   "song": "Passage (Waiting)",
+   "style": "rink",
+   "what": "pond · loops",
+   "posted": "2026-12-28T02:57:04.179444Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-26/e05aaffa-f2a7-47fb-97e5-0a85c83047c7.mp4",
+   "score": 188.4,
+   "views": 12440,
+   "shares": 7,
+   "saves": 2
   },
   {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
-   "style": "tripintro",
-   "what": "grace · Family dinner / the roast is staring · mustard",
-   "posted": "2026-12-26T18:31:28.687193Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4",
-   "score": 177.1,
-   "views": 905,
-   "shares": 19,
-   "saves": 4
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
+   "handle": "8bit.tests",
+   "song": "Talk",
    "style": null,
    "what": null,
-   "posted": "2026-12-26T21:51:32.500630Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4",
-   "score": 134.1,
-   "views": 1410,
-   "shares": 14,
-   "saves": 2
+   "posted": "2026-12-27T21:41:34.981609Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/7e55ee66-d465-40d5-bab3-888ec4f7d968.mp4",
+   "score": 183.8,
+   "views": 18378
+  },
+  {
+   "handle": "8bit.tests",
+   "song": "Passage (Waiting)",
+   "style": "oddone",
+   "what": "choir · shut · one",
+   "posted": "2026-12-28T00:26:29.216504Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4",
+   "score": 140.9,
+   "views": 14086
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Won't Be the Same Again",
+   "style": null,
+   "what": null,
+   "posted": "2026-12-28T01:06:59.057005Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4",
+   "score": 121.7,
+   "views": 1374,
+   "shares": 10,
+   "saves": 7
   }
  ]
 }

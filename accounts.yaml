@@ -217,6 +217,7 @@ accounts:
     post_type: reel
     trial_reels: false
     trial_lane: true           # Dylan, 2026-12-15: this page has trial reels. What the trial lane marks goes out as a trial
+    trial_mix: true            # 2026-12-28 Dylan: yes to the same turns as @what.if.town; the profile had shown nothing new for a day
     trial_graduation: SS_PERFORMANCE
     title_strategy: derive
 
@@ -256,13 +257,15 @@ accounts:
     trial_graduation: SS_PERFORMANCE
     title_strategy: derive
 
-  # ── Rocket League Lit (@rocket.league.lit) ───────────────────────────
+  # ── Anime vs Science (@anime.vs.science, was @rocket.league.lit until 2026-12-28) ──
+  # History's scientists in anime-style 3D fights to our songs, made by hand and posted with post_file.yml
+  # (campaign rocket_league, whose account this is); the top comment picks who fights next. Until 2026-12-02:
   # Our own Rocket League clips to the songs, played straight or cut on the
   # bar (studio/rocket_video.py, campaign rocket_league; library kept by
   # studio/rocket_lib.py). Linked to the Facebook Page "Rocket League Lit".
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-22.
   - name: rocket_ig
-    handle: "rocket.league.lit"
+    handle: "anime.vs.science"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -325,6 +328,7 @@ accounts:
     post_type: reel
     trial_reels: false
     trial_lane: true           # Dylan, 2026-12-15: this page has trial reels. What the trial lane marks goes out as a trial
+    trial_mix: true            # 2026-12-28 Dylan: yes to the same turns as @what.if.town; the profile had shown nothing new for a day
     trial_graduation: SS_PERFORMANCE
     title_strategy: derive
 
@@ -508,6 +512,7 @@ accounts:
     post_type: reel
     title_strategy: derive
     trial_lane: true           # Dylan, 2026-12-16: the page reached 200 followers, so it has trial reels now
+    trial_mix: true            # 2026-12-28 Dylan: "It should be doing a mix probably". Trials here 230 typical (n=8), normal reels 533 (n=19)
     trial_reels: false         # normal reels; only what the trial lane marks goes out as a trial (studio/nightly.yaml `trial:`)
     trial_graduation: SS_PERFORMANCE   # and a trial that does well joins the profile by itself
 

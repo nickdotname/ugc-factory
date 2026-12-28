@@ -78,6 +78,19 @@ jobs:
       - name: Install dependencies
         run: pip install -q -r requirements.txt
 
+      # What was booked before its format was dropped gives its slot back, and the top-up below fills it (2026-12-27).
+      - name: Swap out dropped formats
+        if: ${{ (inputs.campaign == '' || inputs.campaign == matrix.campaign) && inputs.dry_run != 'true' && inputs.dry_run != true }}
+        continue-on-error: true
+        run: |
+          python scripts/swap_dead.py "${{ matrix.campaign }}"
+          git diff --quiet -- outbox && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outbox
+          git commit -q -m "swapped out dropped formats: ${{ matrix.campaign }} [skip ci]"
+          bash scripts/push_retry.sh
+
       - name: Top up Buffer queue
         if: ${{ inputs.campaign == '' || inputs.campaign == matrix.campaign }}
         env:

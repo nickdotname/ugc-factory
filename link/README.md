@@ -27,7 +27,7 @@ dashboard editor on 2026-12-03.
 | `/physics` | physics.bounce.lab | | `/date` | situationship.notes |
 | `/earth` | earth.data.live | | `/lowpoly` | what.if.town |
 | `/retro` | retro.vibes.arcade | | `/college` | dining.hall.philosopher |
-| `/rocket` | rocket.league.lit | | `/eyetrick` | eye.trick.lab |
+| `/rocket` | anime.vs.science | | `/eyetrick` | eye.trick.lab |
 | `/loose` | the.loose.change | | `/fourier` | fourier.reveal |
 | `/vintage` | vintage.media.archive | | `/her` | crying.in.trader.joes |
 | `/nyc` | nyc.daily.aesthetic | | `/him` | grip.tape.thoughts |

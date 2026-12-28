@@ -132,7 +132,11 @@
     "scream",
     "wheat_cypresses",
     "starry_night",
-    "water_lilies"
+    "water_lilies",
+    "jupiter",
+    "saturn",
+    "moon_man",
+    "bootprint"
    ]
   }
  },
@@ -3828,6 +3832,125 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_bytes_332710.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "bytes",
+   "seed": 332710,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.19,
+    "t1": 141.28,
+    "photo": "wheat_cypresses",
+    "title": "Wheat Field with Cypresses",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 634547,
+    "edits": [
+     [
+      305378,
+      177,
+      29
+     ],
+     [
+      435191,
+      114,
+      178
+     ],
+     [
+      233143,
+      27,
+      104
+     ],
+     [
+      359792,
+      166,
+      31
+     ],
+     [
+      179220,
+      114,
+      117
+     ],
+     [
+      318305,
+      109,
+      32
+     ],
+     [
+      118534,
+      235,
+      243
+     ],
+     [
+      246387,
+      63,
+      28
+     ],
+     [
+      405840,
+      50,
+      249
+     ],
+     [
+      101038,
+      205,
+      85
+     ],
+     [
+      211893,
+      197,
+      59
+     ],
+     [
+      65178,
+      188,
+      83
+     ],
+     [
+      169758,
+      142,
+      191
+     ],
+     [
+      296839,
+      53,
+      240
+     ],
+     [
+      37704,
+      7,
+      200
+     ],
+     [
+      172582,
+      20,
+      76
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "wheat_cypresses",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNqt1H1ME2ccB/CabX9MoaHzDxERZzteFCKhL2OhTgYtsBITlI5mQRI2WingNiJv12NoM0R61wW6gNDeVcBF6NtVY0RW6JUxJxJqT8FInKAgmg0IcyJMGC0t3RXRiLrELXvyzeX5454/Pvk+zw/tR2WNMGzCYD0q02hRowlEMFgHYHo4V8wnF4vHZnOtmBGFEI0MgqQlGSBiQrswrAsj+gCOANfiDtyKYziRIeSheoTodowSd2TH+IwwWR6KYTYCbeczmKzkXNB8BbcNYyKJSCSFbP0aGWiSVQNkkG+7TPkNpswGKaCAQTVcrofyGiFpGZBXTZy04+UNxkwybY7CqWXV1LJ8cll+y1MzPGoe8ahueWr7R5uGr56028xX7mjthNlOHiHMt+GXXPBLLhYXx5+6gBUXrrUQFZZVV/fMmHvmmserbAPOjIyduf1wwO1tGpKGSWSZfViFfaziBvzmPv5bQm3FzatHJsc+qAPCi4CKW47URmtFLyJosAqQkRq9/Wu1vaDR+oXBXmO0KwGDslqdrzD8iP9ug3Vogc5UoCPkLm/TkrfF6W1xec8u3SXcA9dcM2ddd7uXBgh3D+EZIJZ6HO4em2+PvmZfut1iC1fcwZWcD0z/JS1nIrpoIb5qYU+ALrrYmW1xFuqdhcfv+wunssuscJcWLZ0LCbi+lfmISpndRiO/41TKIJU2HrLuXvS6cT/KoB/l+hbKufWUc8GUUxt8+T6I8t3blFPrydDqNjMrw+mVEbTDgdsvcEuqUyRlKZLclFLZgeOtuyUWQZVGUKxPFXbsZV3mlvzAFbdyhe27Wb0f8oa4zPYo1qVIZjuX7AskXUYMXHEhq32VrekrzmpqiEzv2JneGpR+PjCmN+SjIeq+X6mfz4cEnKYmLB7q1CKd+jTJPb/EibRSp9zgUqn/3PXu/a28R1TaXDR9dtsTF302+p25eNq4P2XQn3IjivbTBtrFrZRzG8jQL0XRz0fSLwZv/zmK1Zd1sC31k7YDvNa4g1NyQ2e+GgHJGMzNwy5Vp7t5+I/m/ge1nS4V5FLZ3SrLtNywKNc4VRqXXLG4mmcuGelSKyEIkUGorCEDOQ7weSxy0cmElwLCwJhjm2KKNsVUbgqoW59wITihN3j/5eCA+i1Ch3za0zLibpme31XyoMXg6blNxikXPt6jWDhk1Bq72rJ9lusheQrk02okvy5xIy0mNKIeZH2WElbFeWNf8sb9YEQdGF4JhhblhdXBO9oQwQlY0Ap9fMKWdZMQnDClnjbFncbj573Zf80UPvamkfHtx45OerPJzW/eryZnji7O1E48/HJi7IjvC3c+dalR0IjBJpNypS+bBcmV+PpiJ4kyshy2LhSCyfelAUr4SiP+bG6wyfdlc+C4A8Md5NxQ6lFbNzF6Z2VucIDn50ZSbjmohsgbzoihMxh8uJ7H5uQymEwy/NjSJEYim85k0HkcjjCJnc5+T8hgkD8IRRyxIra4LLZYE1dv2Flp2FFpCPpGvfmwIrwYSBarI4oU4TnA+2IpXyIirypHLOLkkEdESaVrXIjP9eQe4mtd+H9whb7gAv/ZVfKii/Fql2aNS6J4zpW86kp/hev/7StUusYl+jd9MV6rryeusjWu1b7+BpSRWYg=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -3879,14 +4002,18 @@
   },
   "bytes": {
    "photo": {
-    "blue_marble": 4.0,
+    "blue_marble": 6.0,
     "earthrise": 0.0,
-    "great_wave": 5.0,
-    "irises": 3.0,
-    "scream": 4.0,
-    "wheat_cypresses": 3.0,
-    "starry_night": 3.0,
-    "water_lilies": 2.0
+    "great_wave": 2.0,
+    "irises": 1.0,
+    "scream": 2.0,
+    "wheat_cypresses": 1.0,
+    "starry_night": 2.0,
+    "water_lilies": 1.0,
+    "jupiter": 6.0,
+    "saturn": 4.0,
+    "moon_man": 6.0,
+    "bootprint": 4.0
    }
   }
  },
@@ -4013,12 +4140,16 @@
     "scream",
     "wheat_cypresses",
     "starry_night",
-    "water_lilies"
+    "water_lilies",
+    "jupiter",
+    "saturn",
+    "moon_man",
+    "bootprint"
    ]
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": null,
    "glitch": null,
@@ -4033,8 +4164,7 @@
   },
   "extra": [
    "bytes",
-   "glitch",
-   "touch"
+   "glitch"
   ],
   "winners": []
  }

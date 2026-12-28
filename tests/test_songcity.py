@@ -52,5 +52,5 @@ def test_live_in_producers_place_as_trial_reels():
     targets = {x['style']: x for x in rd('studio/nightly.yaml')['targets'] if x['campaign'] == 'cq_producer'}
     t = targets['songcity']; assert not t['paused'] and t['per_night'] == 1 and t['trial'] is True and targets['producer']['per_night'] == 0
     c = rd('campaigns/cq_producer/config.yaml'); q = c['selection']['style_quota']
-    assert q == {'breakdown': 1, 'sides': 1, 'songcity': 1} and sum(q.values()) == c['posting']['posts_per_day'] == 3
+    assert q == {'breakdown': 2, 'songcity': 1} and sum(q.values()) == c['posting']['posts_per_day'] == 3
     wf = (REPO / '.github/workflows/studio.yml').read_text(); assert wf.count('songcity') >= 2        # the 3D kit and the separator

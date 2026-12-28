@@ -6070,6 +6070,152 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
+      "buffer_post_id": "igo-b9dbd8af-eb8d-454a-a8b9-96f61c2a3939",
+      "post_ids": {
+        "close_quarters_ig": "igo-b9dbd8af-eb8d-454a-a8b9-96f61c2a3939"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "f5c570db0b86b43dc05090bfb9d15fbec3b95cd0e23d965dbd71da266b79e57e",
+      "timestamp": "2026-12-28T09:35:30.862654Z",
+      "item_id": "a8a914b0-4e99-47dd-a593-93dfe0eb838e",
+      "hook": "hook_32.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a heartbreak, made from scratch\n\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "a heartbreak, made from scratch\n\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Fixation — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.491,
+        "anchor_y": 0.375,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-6688baad-de25-40f8-b6c7-8a87229a6e82",
+      "post_ids": {
+        "close_quarters_ig": "igo-6688baad-de25-40f8-b6c7-8a87229a6e82"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-28T09:35:30.862654Z",
+      "item_id": "bfd00bef-4942-4474-9bc6-16de0dbdeab1",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Talk, one part, then everything at once\nTalk – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "Talk, one part, then everything at once\nTalk – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.75,
+        "anchor_y": 0.317,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-ae0b16c9-23fb-4717-a2a3-6a4f6bddfd0e",
+      "post_ids": {
+        "close_quarters_ig": "igo-ae0b16c9-23fb-4717-a2a3-6a4f6bddfd0e"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "554085c74feb2ac28268ec2a8f4f289348d802c8070011f55bc15d3f610b710e",
+      "timestamp": "2026-12-28T13:26:23.480372Z",
+      "item_id": "951463d2-810a-4875-96e7-93e6c389dd21",
+      "hook": "hook_31.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one take of us dancing to Full Ride. the world didn't hold still\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "one take of us dancing to Full Ride. the world didn't hold still\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Full Ride — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.683,
+        "anchor_y": 0.562,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-28T13:26:23.480372Z",
+      "item_id": "9e5b64c6-bb7b-40ae-a91c-725478b4768d",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every part of Suspended soloed in front of a crowd that only answers what is playing\nSuspended – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "every part of Suspended soloed in front of a crowd that only answers what is playing\nSuspended – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Suspended — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.536,
+        "anchor_y": 0.34,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
       "buffer_post_id": null,
       "post_ids": {},
       "overlay": null,

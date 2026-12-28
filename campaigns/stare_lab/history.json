@@ -4845,8 +4845,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3069922d-11a4-457c-b7b2-70a0c9c3971d",
+      "post_ids": {
+        "eyetrick_ig": "igo-3069922d-11a4-457c-b7b2-70a0c9c3971d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4915,8 +4917,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-8c5145c0-88aa-4779-b215-059f764c2b42",
+      "post_ids": {
+        "eyetrick_ig": "igo-8c5145c0-88aa-4779-b215-059f764c2b42"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5020,8 +5024,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-7b65cd4c-d34f-4a6d-99af-41f8e06132a5",
+      "post_ids": {
+        "eyetrick_ig": "igo-7b65cd4c-d34f-4a6d-99af-41f8e06132a5"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5092,8 +5098,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-fb955ca0-1e61-4ce7-9b14-0c62340629f4",
+      "post_ids": {
+        "eyetrick_ig": "igo-fb955ca0-1e61-4ce7-9b14-0c62340629f4"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5196,6 +5204,253 @@
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-74e69635-f6b4-42ac-afb8-aa10085b0a8c",
+      "post_ids": {
+        "eyetrick_ig": "igo-74e69635-f6b4-42ac-afb8-aa10085b0a8c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "8f64d037f7c571c479562b2466b29c5e045ca2d4b13d35ff4451dac3009e11a5",
+      "timestamp": "2026-12-28T09:33:52.790025Z",
+      "item_id": "322efd6b-7173-473a-a48f-6cf6d2e4f3b9",
+      "hook": "hook_40.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the film is black and white. the colours are yours\n🎧 Prologue: Before – @close__quarters #opticalillusion #afterimage #illusion #perception #blender3d",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.623,
+        "anchor_y": 0.628,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c28a06fb4dff5b7a9d2cc323119cc3500852085fa2c843dfb498029765fea648",
+      "timestamp": "2026-12-28T09:33:52.790025Z",
+      "item_id": "84887ffe-b0ac-4fc5-a858-46ee1cded511",
+      "hook": "hook_41.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you'll see two colours even after the reveal\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.43,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-28T09:33:52.790025Z",
+      "item_id": "453e4002-a60d-4ac4-8d0f-1aa47324a638",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the rim gets bright a moment before the body on one side and a moment after on the other\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.403,
+        "anchor_y": 0.358,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-eb785f43-3604-45db-a0d8-67c94989df53",
+      "post_ids": {
+        "eyetrick_ig": "igo-eb785f43-3604-45db-a0d8-67c94989df53"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "b2f4db71020bcbcaed43b7357fec9e92acf81456d97a338799fb6b3fc136fa24",
+      "timestamp": "2026-12-28T09:33:52.790025Z",
+      "item_id": "e46331ff-a808-4b52-bc82-64cf36f9fde4",
+      "hook": "hook_39.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it is called perpetual motion. two researchers described it in 2018\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.621,
+        "anchor_y": 0.521,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-3a0def02-d091-405b-bc09-f2e22ddebae4",
+      "post_ids": {
+        "eyetrick_ig": "igo-3a0def02-d091-405b-bc09-f2e22ddebae4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "bd85afe50c6dd1c5b17cf0b759693a57e26a7c73b53710f8268c1dc17eb36245",
+      "timestamp": "2026-12-28T09:33:52.790025Z",
+      "item_id": "aff5a26f-61eb-43fb-b16c-b77948d52a45",
+      "hook": "hook_38.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the dot is there so your eyes have somewhere to rest\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.579,
+        "anchor_y": 0.517,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "0e128126db27bfc8f27ce8b486490d22afdc5106304276c9a738d4178e7064c3",
+      "timestamp": "2026-12-28T09:33:52.790025Z",
+      "item_id": "28e91d77-333f-46e4-a7d7-21d8b0326982",
+      "hook": "hook_21.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "knowing doesn't help. it still looks different\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.719,
+        "anchor_y": 0.374,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c888119df569bf9fd45616c24f0280353c93f46a78a4878020a7c28d3cfd2a46",
+      "timestamp": "2026-12-28T11:33:35.633215Z",
+      "item_id": "f2853481-c970-43f6-9dd9-b9301060c1d7",
+      "hook": "hook_37.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one eyedropper, two pixels, one code\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.523,
+        "anchor_y": 0.372,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
       },
       "buffer_post_id": null,
       "post_ids": {},

@@ -63,6 +63,7 @@ def relief(hm, k=1.0, light=(-0.55, -0.65)):
 
 class Base:
     STYLE, SECS = '', (10, 16)
+    NAMED = None                           # the band's page in the credit line ('@close__quarters'), on the formats strangers come for
     AFTER = 2                              # seconds on screen after the bar line the wait ends on
 
     def __init__(self, song_dir, seed, t0, t1):
@@ -77,18 +78,18 @@ class Base:
         self.t1 = t0 + self.n / FPS
         self.B = [f for _, f in B if f < self.n]; self.bars = [f for b, f in B if b % 4 == 0 and f < self.n]
         self.kick = audio.hits(a['kicks'], a['n'], 7.0)
-        s = a['song']; self.credit = '\u266a %s \u00b7 %s' % (s.get('title', self.slug), s.get('artist', 'Close Quarters'))
+        s = a['song']; self.credit = '\u266a %s \u00b7 %s' % (s.get('title', self.slug), self.NAMED or s.get('artist', 'Close Quarters'))
         self.first = None; self.plan(random.Random(seed))
 
     def rewind(self): pass                                                              # a renderer that keeps a state per frame starts over
 
-    def type(self, img, items, credit=(210, 210, 216), cy=1486):
+    def type(self, img, items, credit=(210, 210, 216), cy=1486, face='DejaVuSansMono-Bold.ttf', size=26):
         """Words over the picture: (text, font, size, colour, x, y[, stroke]) and the song, small, at the foot."""
         im = Image.fromarray(img); d = ImageDraw.Draw(im)
         for it in items:
             t, f, s, col, x, y = it[:6]; ft = fit(t, f, s, 940)
             d.multiline_text((x, y), t, font=ft, fill=tuple(col), anchor='mm', align='center', spacing=10, stroke_width=it[6] if len(it) > 6 else 0, stroke_fill=(0, 0, 0))
-        fc = fit(self.credit, 'DejaVuSansMono-Bold.ttf', 26, 780)
+        fc = fit(self.credit, face, size, 780)
         d.text((W / 2, cy), self.credit, font=fc, fill=tuple(credit), anchor='mm', stroke_width=2 if sum(credit) > 380 else 0, stroke_fill=(0, 0, 0))
         return np.asarray(im)
 

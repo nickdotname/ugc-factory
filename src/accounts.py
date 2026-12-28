@@ -102,6 +102,9 @@ class AccountConfig(StrictModel):
     #: A trial Instagram refuses is posted as a normal reel on a direct account, and not posted at all on a Buffer one
     #: (Buffer hears the refusal at the slot, hours after we handed the post over, and leaves it in `error`).
     trial_lane: bool = False
+    #: Trials and normal reels take turns, so the profile never looks empty (2026-12-28, Dylan on @what.if.town: "It should
+    #: be doing a mix probably": four trials in a day, and the page showed nothing new).
+    trial_mix: bool = False
     trial_graduation: TrialGraduation = TrialGraduation.MANUAL
     #: Which key slot opens this account. Several accounts under one Buffer
     #: login share a slot; a separate login needs its own.

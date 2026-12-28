@@ -3518,6 +3518,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_notes_her_653300.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 653300,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "caption": "help",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h192",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNr7w3/gteymVe7Loot32Mw/8Idv4y3tJV1h272bT/zm3/BKdtJOy6lVpTu8+xf85Jt4Q6d5RcS0rNIVP/gbXsgVXbcpWR7RVllfcEw6cKtW8FKrkFbPtu88gVtlgrZoOy+xCtkWX/CNL3CLjvNhW5erPqHf+ROvajsdtja+bOdyNT7xm3zQF3vnL3YuT2LdvuqD2fYmT/xcj+Q7g9j+Ll/8XK/keHzyN/nsb/IYyM72WDJf5KO/yuM4U6D4kpXeH+JFP8WpXs4x3zLTu+U8K5D7KNZ8c5fXlBM+f0b9NeqvUX+N+mvUX8PaXwCK3Uqu",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3611,7 +3651,6 @@
     "h178",
     "h179",
     "h180",
-    "h181",
     "h182",
     "h183",
     "h185",
@@ -3627,7 +3666,6 @@
     "h196",
     "h197",
     "h198",
-    "h199",
     "h201",
     "h203",
     "h204",
@@ -3794,7 +3832,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "notes_her": null,
    "punch_her": null,

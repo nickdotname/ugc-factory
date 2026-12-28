@@ -1,6 +1,7 @@
 """Hero scene: a subway platform, seen from where you stand waiting. A train comes in, its doors open, riders step off
 and on, one on each beat, and it leaves. Our own picture, drawn in 3D by the code below (studio/coverviz/space.py).
 The panel shows the code under the rule.
+2026-12-27: the train is already in the tunnel mouth at frame 0, braking (it used to be a dark, empty platform for two seconds).
 
 Built 2026-12-09. The subway was the page's best-watched subject (554 views against 214 typical) and it was a pixel
 world, not ASCII. This is that subject drawn for the letters: the platform edge, the rails and the row of lamps all
@@ -35,7 +36,7 @@ def train(u):
     # where the front is: in, a wait with the doors open, out
     ease = lambda v: v * v * (3 - 2 * v)
     if u < .34:
-        return STOP + 70 * (1 - ease(u / .34)) ** 1.6, 0
+        return STOP + 24 * (1 - u / .34) ** 1.6, 0
     if u < .72:
         open_ = min(1, (u - .34) / .05, (.72 - u) / .05)
         return STOP, open_

@@ -10410,6 +10410,362 @@
    },
    "lyrics_proven": true,
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s04_physics_416123.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "physics",
+   "seed": 416123,
+   "window": [
+    87.15,
+    93.7
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "sunset",
+    "trail": "long",
+    "hook": "none",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNq9VUFy2zAMJJw+gIDcO0HKdxOUe66luPfE7geaSV6QH7SHvqTTZxagaKuZ9tBLxfF4liJIYRdLyLl/HaiD7M8mGwMRkRl05r2uWoAC/XGHTz2zYnQe8GknWZcAPALrFkJGCwsNY/B2ZEBwADPWMQ3D9NGtMzyBn98LlqFoYlh5dTxFnlIMM6+tnA+lMCoR7OT1lM6iIhivaVfGXiY2BQLpFpkSz1zYpGoHGq/74X4tXoEWPVVtzTw0XqK4JDFeCIWd1nHm5TXVbceJuWJj9H43senDyquXn18j/5XXivXKiXI1ntXL1I45mi1zL8IQt6KrTHQp5jTuosZLYunj64dxSuQ7+vFyfh6ibQwul6hVvhRRrAceiwbTMV95HU5r+pBvPmwiWxq5dHp9bGq3Br48gAen66y+fRd9LYReSQUVQ7Wx42vpl6Pq83nIMJT9KqwAcqTmkw3lKmwWy+Mmct67XD3m5/hEbtM4uo7UnMxq2vj500X2bszA2yKMzw/GaDwMnmi81eu0Vr1qnuaZ2g8zV5Gp+jBcjRrc3CFbTZWXs5yzqnFnvBzhIyMrx6Bq4LdsDeS4t+DvLxfl1SQC+F+87mjBm9oGq9M81bYMlq0+zBX7ZqQWYx8Fwt+2o/cLtibv3jiwmRzevD+mId58SClKQv/HvajW9di+Nctz734B2HhMSw==",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.68,
+    "bass": 0.82,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_39.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s05_physics_51750.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "physics",
+   "seed": 51750,
+   "window": [
+    102.59,
+    110.46
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "sunset",
+    "trail": "long",
+    "hook": "ask",
+    "duo": "none",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNq9lUtywjAMhi067CVD95Ghe+KErguhFwDO0BP0/tNfEmHClOmu8TCMH7LkT6+k9NeQTYch7AsmySJMNifBXAXDlixSBVsmyJx0Xb6rKGOfcOnSlaPdIywVt+yiiTU4XZiSxvVjmYhijtH1/fCR/mk8cCV/Z8wJ86RYiu9ncMn1rOwsBUfrbbVTcwVOD9WYgVb8uroH8H9nhEJ1rrv+YX86HebnIueyneBS8deyx8sRauPyCzm+FV3ViNewKRC+aMRLigedx3jxbPGyzMvPufiBC+kJ50+4Uok8fNmcP7cVOM6FuLX7fXU9jcerTvIw0nh+Lkubkav14sJO7ENGxImyHItLEZ5NFyVZFXstSun1FE6wI7mpCj9AV+Sh1azZTaXvu10K02YqRyn/C1cz4QonH1szFnNebtXjZa2F6LADgocAkVrltCAQ4cHeK8grEQ7RFs65FR3xsuhoqzrXPPECVzPlQtR05PI0aziaAGmToofYg9WOjAsyOQ/v169z8bbZDUV45DJVC5mH61ZWPBaX/9KkCgJnKly9kzNPLnpXGeXto6Ai9yJ9MsgUlk1fdi5jJrJqnlpkT9q78O/xA2r6PT8=",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.85,
+    "bass": 0.83,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s08_fluid_657825.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "fluid",
+   "seed": 657825,
+   "window": [
+    176.13,
+    187.04
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "candy",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1D1OwzAUAOAkJ4jjXiC2xd78dW7iMMFAlajqCkKVECtSegAqOrAwISFWWOjSCXVFYukJkCoWFo6B7cQhEUFJWwWiNzzb8s+X50TRVaUQOlCBeHRdBR2H0pBGlAUwjYDnPIK+wZq85yhLeGBH5hBY0PYh6EKRY+QT5OO0iVjTgojnBkAYBS7rySbuJcPLscg1NsT3GrAhTQeaXFljp1IAPyQLRd8gSi5ScIEKFy253JJrkLugcEHp4kbpcs5en0YLkk30JuNpkruiKIxbcnVqXHazelkMktcrjOOQZi7s3n++X3/IiV7CXd1WXerG95D8Vi9sB9/30D54Xt092v1K16Toou256u5hs++LXDyMTm9I2gwOV+v5suxy/9AFdnTtH0uXTW7f5lcvDVy92T/cw1pXbymOlLrw+QI3djmVrmK9TIT5z3MHlyJc6Sy2IHI4JHtphKYuvu/P/8b2rqxepjcbThMkXTFznWzv+gI2ze/Y",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.68,
+    "bass": 0.55,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_40.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s10_stopit_511153.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "stopit",
+   "seed": 511153,
+   "window": [
+    228.49,
+    239.4
+   ],
+   "plan": {
+    "things": [
+     "tv"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "tv",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "desert",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrFlM1OwkAYRZ9KeQBLCXU7w99WiuiaQolbO/1hS7QzsDQWZrZaoO2aoPShnBZrSxS0BjT5Mrlf0i5OztwpPNyUnuJxB213UHsetJfjq+XYWjHLueurjmU4luqQBWPm1DTuTXPCRoE5Z2Q16s8Ze2FkRojHKP9gHfDVZME68INXxn+hC0KoTymjnk+m1LQoezSusR16xBx2qmWlplG9qnUV2ZY0BM/AiYCgoIsAxiPHJygCuSig6ORZgDyUmjzDovC+JhlEIRqeC5+53F9wERunXN4EbnP5Gy5MKGN+GKxDz8MYXZYUvaxjFVWLF6tap1uBcgWiemeygarKciXh4mslwyVmuEQwFTNc58OdXHl9uS2VpL6EU5z6mvVUy/e8DJefcBHUk7SepBsqMtqdVUNBCdc8xpGjNeXSRZjhAllfMPUl7PN16Hu4xZXx5XBfkm4jZdpqzuvNja9uQ9O/9VW+zfpa/NCX+wf9wsfuV+kf+hUetl/H8pWrXx9cufsFdvXrmO9hrn6F+fsF9/Try/fwDeVlaeI=",
+   "playing": {
+    "vocals": 0.46,
+    "drums": 0.63,
+    "bass": 0.56,
+    "other": 1.0
+   },
+   "lyrics_proven": true,
+   "clip": "hook_43.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s09_stopit_223222.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "stopit",
+   "seed": 223222,
+   "window": [
+    191.79,
+    198.34
+   ],
+   "plan": {
+    "things": [
+     "mushroom",
+     "donut"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "mushroom",
+    "sky": "golden",
+    "ask": "timing",
+    "duo": "santa",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNrN079S2zAAx/En6laeAKelQzcrdpgjWS4rkWyuYyLZaceCLcPYw8GGGSy5W+8KibdOXF+mchI7Bvq/9K4acsmS0+d++oaXb/3rk+T2Ynp9Esoyn39QtxfJ9XkyL/PiMg/TaZAmXhomKgtFEs4SMUtCkckym5+rRa4WZXaWq3meqUSqPJMimNY/9T/JIokp4u6xKqvFJacuJy4BflgVnGAeOIhSxF4LbkERkMAj714uPj+R1I0FgcAG8nh7xhDoQ6CPRcQErI9pEDcyeuD+MY3u9/Cea/EdV9Z15a1LqlJ9dPOVq8xFSvvhuXYVb2J5RLZ62MlypYSMGerD/tgeDkR1xTkygxF+xhE6iDkmcId7PKAQIAAo5oIt79bvfALAH0J+y/WNvU4FPm1d3N6PBo3rBoxf0Eyp9V7Sy2asqqrVXpHPOUYMT/Ve1Q2JfdPCJvRrFxnw8VM0eeagA0HsUewZvsfpCOht9F4RWolg99Z3XNb+Y7ge7pVs9ioCvte4ypxZI0CnK9fiCpJdc0u/YP0OC8Fs8n7b5st3SDHkrrEVUOTGDHNmwdTx9F61y+OCdFzNXrRLsB/PVfcVa1d2p69y05dcttb0pcpSStH2NU/rjdq+jlyqTbov9CqMTuxPMdV96VfIuAMdJ2JL0e5zNgFjy1vddLKH42MLrjY0e8DpDbuQv9qrdeVd17qvpavtq3alTV9lVZw5pO2rcA4d4xf6gv+4r5+41n3VLpXN+Kov7Up9Gnnrvr4U9BBbTV+UDfr7xv/TV+tKNq6bpq/lXm1f2jW/Gt7pa2fTF8fDti/+477AH/b1FX3+eyk=",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.72,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_42.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_stopit_46475.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "stopit",
+   "seed": 46475,
+   "window": [
+    167.17,
+    181.98
+   ],
+   "plan": {
+    "things": [
+     "plane",
+     "umbrella",
+     "snowman",
+     "sofa",
+     "cone"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "plane",
+    "sky": "noon",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "print": "eNql1D1TE0EcBvDe0tovYC+j1kJi63gvMGOZ3btYItn/Xmouu5drdXIvoXOEe0mrzCRLqbEgnRKCk8oZcuFLuLm8cIyAg2xBwqTZ3zzPPptf996edNyhePtzr/q1HZ6KMDtKM9E8Sev9L6F3GAb9kO9bh2ngxIEfhVEUBqI+FMFpJ50O2pMjd9TrnolkJMTFIMziyKNWdNT9dSymx7wZIawfBImYkJJOohbVgIvMJwqCqgcN0HbrYKCSRmKPY6SqSAWD+Q11djSU/1Xnh2yol2dzR/37KOvF75s3u6yDgusLv3T5CeNpcCpyl+BAu6NBMhrMXOdA3ST+3kkvxmLq22VuUD8cjXtZbL9UoNEA6kuXYSp2CcwqxyYFTOyy4nAmXVIClHl4cbmiCxcJW7vF/w7WCq45+WaXO3Ptr1z1Q9x4zlZ5gfdw+3G6yOuHuv30oR/PXR1VV1tOKl29b5UNDTQzlC5plBkZO4gyR7oaGpY/lXSpTsBEuKI6jEFtdnkwGSXqpUhbXJgV85pH+V95ubf00M97OFq6hlJxnJylM9fQcdxe87vono3FRY+ZLd7A6SRwDoBSwqmDTSfyAWuEmQTXCFg+I9gwCdQ06UK5yyNFwrKHN+eF79jD+uGlq/6ZFF3YTJYuAQQH3YXL2VewlbSz3JV5tRJQJ571cBrbZaRjkDSZF5gKVrFh5XkZxC4hh3NAi7w4ueZ9gfqvc7+8kmVebnaUjHpxX8i85ONqnydPXgbhSceoYSsatH+rpaqjA9UMpz0d0/fraB2BjQ3pmvhSUJIVxQzyHmqyh3zZQ2PVwyuuKz3UK/fZjdv30M2WezgU6YVIpvkeTqjZ7CWn892Id9eIb+N0OpYWz3pRrnoG5fKtaVts9wn2AH96lgBCHn1hUUbetOZ5zT62Xp+UK0uX8vHRqw9riyuj8mv7+bsiyNu4ztXHHx9UVq5mXwmigouvduPK+9JZuHQJuRvg9uYu2gJVg4XrHMmMDCvJdyMgcig0oJDvho7wDpJG2WeZF9EwpXy1G9f3cONuPfwDqZ96xw==",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.63,
+    "bass": 0.69,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s05_stopit_251171.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 251171,
+   "window": [
+    109.85,
+    116.4
+   ],
+   "plan": {
+    "things": [
+     "piano"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "piano",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "none",
+    "world": "town",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrtk0Fv0zAYhn9DEXDg1k7ixKlROcCNOUWaONE4HUfEnLJ7GiflOIk43XXS7PSI6Gp7R7SNOEcOU+Oe4bL/gtNmWoQqUdAmLnyy4nz6ZMmP3/cllKVCyUzJryKhjAmpCp0XucpMO02jMzk6l+bLuYhmYnwh05k61ELluVbz01ybuiRsojJplj6JEI6oOlVKSTaz3j2jWcqvrnRxhg+ebrMxTwhb/MBeYHf2qaDURU57y2q3LT5m2AfNew2zWg8RXBaCTvXnWKtR80HZAavV3mqZgrUCANw0DiCbcrEbrjHLUlVxzZW/w5PDiis8ARml+tLbfp6Kaei/ykjEyUHjxePAC80o7kecHVmuOzCnyDAkCXeHgYfLU3gIPQgxJsde7bputcc2/E05v3IBYIEdseJKPsPmfSBVySXoNIRv7UdLLjETYQw7vZVe2SQXnxqvnyz1mnNVqF7HKrkw5oTrQnAp5RdEPvCXXqQXuriA7hsqjoIB44vvMbQRiagZhQnz9lx3F4vj2HAZdfAgZh9XRKh+66DO1fc34drUh6NrvQir+9B1BlJVeulvqDMcmVcxPhSC2L1+l9HSh+fGKKjj7wtmfBjvOahrRhNecqF+14HvY1Jx4TgMalzXeuE61+4fcyX/83Xr+QruJl/Zkusf5itYly/37vMVrc9X97byFazLF/zLfP0EG61PJw==",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.74,
+    "other": 0.14
+   },
+   "lyrics_proven": false,
+   "clip": "hook_41.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_burst_274779.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "burst",
+   "seed": 274779,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 131.4593,
+    "land": 7.63,
+    "balls": 8192,
+    "first": 64,
+    "load": 242178.1,
+    "lift": 4.1,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "poolballs",
+    "palette": "lagoon",
+    "run": "steps",
+    "count": "8192",
+    "side": "-1",
+    "line": "same glass. double the balls.\nwatch the front",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNpVlE1v20YQhu/9C7n3A70Xju9NbN8TW07RS9NYlIFcCpui5ARoIotL0rfI4s6u3Ys/pN2lgLZxLHGXCtACdSySOqe2pBxbo0D+Q4du3KLCgJgZktA8+77DL6rgt+jiLizi9fmaQ+VCA0otWGyQj23wdslKkyw0yNwzG2+VQll6AXMvyCc28w5JuQ1zz+DT0PaVHjguEGK1gFRVPgxHW+LiSXjhuH6SZ8okuY73w6Cvxpc6yaPh22h8wWrJzHADKnf2piKU+UiyaJrns+RcVqI87/uz2SxJ8+SM5VmemGz/jGFpRbMkBidkySRPX7F8xCZpXmZJnvore7nXm76bzsaTfLFBP8Q2XknpQ0JLLYIlQpW3yco2RdiFBq11pH8IpRdksQULTUCulTbcfk5uI+xzMteA+gE4QH0u4iAGTzh74RQZd0Sg9YrvXtTpJdf80LbAqH7We8ssornMLCrHZ6kPk94g9l3P2n/PQroeiqGZDs/syv77FRfGaVbyp+42Gb4RvEPrMnO2adQVdTW4fGj3zsWyo3fU1I+6ccOu8Wxhm5Z24TooQpW24d8SAUttUm6SolloKpCrdiQKNVtQaoPVxr7AfKklUfFSSy4d/j8O2NJLuXSi/ilHAWgu5Di93O+OdmQyNiOIzBtuVM4z8+73136aizCKRkNn1FNTc9kjzuHaeDS03nCWTH0zdn7zg7/G7/7gveT9HS+xuobFxu9M9kxGapOSP/Gl8bugOu6CTZcf2ffX6LJNlh+S8saj5Ueu47rVjc2FTft+ccutVrFPVjY312zCqEu+u3e3KqouIS5ZW3OXH0K5HrO2zUDgOS91BQO5tp55NnUa8m65i0cD9VhS6kNor3YZH9jrulrrzqJMV5viSZqxtmRi1jvPtlLVS0VN6J2u4ZneizOVJaYKgZASOlsgm16uwA6q/hm3fVI79XmcJWfckkkgUHpdF1pJalGwWqgRLcRqC5SgyK+jsgsWNpuFXlbz+lZboGF4X1SOoHIkal3phGCFcrUtV49lIXFL1F/J+qnyX8nKkaz1swenpmaU31VMMH5i1gdKGhUbBV0zf2rYQHkD7vR58FLVpK718ZVCTyekSugImWSsf2jGQVdzLYu59WXoSURkSMnMcGYyk+gs0kaZfIarmU9n179xnt+4DoMs/GfCa1si2rUPLexvi0oofaH9ToGALHXkorJyLEq7+kHH1NGioUYcZFnXmVFCHenVI/PVSE/2Uxxx9URWBiaNBDrQnKj5I6USOYqUlvn8AfMYEIFMKhq7509pTKWDwpp88rr5tgSMCQmQDcVVmd755t6Xa0Cebvz59catX5PPf1afHZpKB7zv1Uc/mls/Jbd+KeJanRuW69zaLXbnQ9m84cL9aoPflf9wFfsVShSrgpuF63bIVg9hcbdYovkDOY9iHcsKJh2IA5rux5dcCoCrx83LQMRcqNf06ol7sUUxj/fcq8cbKCjat1BLSo6qRhr9pFGZjtQMAzCX2EEheSxVYUt8OObSJDLlujguIMhPAxAc/9TF2YqvQfFBgDm26bk3ZUeePvi2UyZeCA6W0u5vued14AMT9CX17EENnLYMuiaIbRzJaTOmUiMMo+DhJErjwIIAJgbn4cRrKWMMThtz6h+r9QQnF7En0KXc6NEeFZ5k/eIRrVwfDRAX9tJ7bq1vcOEwHwUkbqi6MXmSjjgRbRkl2SzR2B+4YEWYi/MtEjfV6hH7G8sICWE=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_44.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s03_smash_548361.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "smash",
+   "seed": 548361,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 69.4,
+    "land": 12.97,
+    "floors": 30,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "hits": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq1VUuO2zAMle0cQJTd+a1MZdIC3UnOols7OUGa9gAzTQ/QRbMv0M+6QIA5Q2/SK/Q0fdQnTjKYAmlRgyAoUZTeE0VaF5qy6ELROFSqUN20w+dZ7EMXlZqzwPZGc8VcERcyhNyb4Co0Zvj6jklnF//4zhRdEs6icXTV+sZt5s7XrVYKSOzlFucGG1HEhO8UoX4avH5ahFc38gqBKoUc8ILtDAUbpyfKLroKhUl3tfBYAHtiVzP78NkOtxYrZVlNDjcQN6x43ck+ideLzAv3VrOIOQP8Wbz0freQFGCmBD7TjHZNq5q4lgwK8pvXrqHeEE1omNmfuw68chTFKNmzssuFzINLW+rFq6/rQbeBo+QL4XQWftIUcgzBcB9Lj3hR/MBNkZGDXNCwHSjUFnTYJLn3JDmiINdvfV4J/fApghwXsxwtABYuIFFKvFffrDgE4cEyReOHqwj3FuSf8lWmfLXy9nS68PDYuBrLDbqP3lhEF6mICDAa+2vnAQP7QPvGeqCKl1nS0lPMF4RRX22sL5Xr67/mi/b54oMsHElNwzS4aiEyvNzi4fXTtPLjXcoXJof5dJjbgSVf8HY+5Qv3xpfv2eR3aMZ3eJQvgC8KeULFab4OyjA0upN+OPLK8xR0mUBCY2hNrGuy6Hs1D4Y3U+ZGKh2u7mZna4aBZsiGtx9ESz+UHWBrS2lzHw0VYEx8tPXELWfDejYsb90xWv0H8H/PK9ZySRlhLAEdwMchB8rJZZNLCGYXx0ZnQe1Zv27conbQOM1frDbPV5tZ/64NzcrQ2sY+H34Q11+Y9jjpTU+Pwf8GVaKEpw==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_46.mp4"
   }
  ],
  "odds": {
@@ -10498,11 +10854,11 @@
     "none": 1.0
    },
    "world": {
-    "town": 2.0,
+    "town": 3.0,
     "desert": 1.0,
-    "neon": 2.0,
-    "snow": 2.0,
-    "moon": 1.0
+    "neon": 0.0,
+    "snow": 1.0,
+    "moon": 0.0
    },
    "opener": {
     "none": 1.0,
@@ -11006,7 +11362,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": null,
    "tubes": 3,
@@ -11017,6 +11373,7 @@
    "stopit": null,
    "marble": 10,
    "smoke": 3,
+   "crush": 3,
    "burst": null,
    "smash": null
   },
@@ -11030,12 +11387,13 @@
    "stopit": null,
    "marble": 10,
    "smoke": 3,
+   "crush": 0,
    "burst": 4,
    "smash": null
   },
   "extra": [
    "burst",
-   "dominoes",
+   "crush",
    "fluid",
    "physics",
    "smash",
