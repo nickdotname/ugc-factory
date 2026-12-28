@@ -217,7 +217,7 @@ def keyed(o, fn):
     for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): o.data.energy = fn(f / FPS); o.data.keyframe_insert('energy', frame=f)
 keyed(lamp('SUN', 'sun', (0, 0, 9), (-4.2, 5.0, 2.2), (1., .93, .80), 4.6, .05), lambda t: mix(4.6, .12, NIGHT(t)))
 keyed(lamp('AREA', 'key', (3.4, -2.6, 3.0), (0, 0, .9), (1., .90, .80), 0, 1.6), lambda t: 330 * NIGHT(t))
-keyed(lamp('SUN', 'moon', (0, 0, 9), (-5, 3, 3), C('8E7BFF'), 0, .2), lambda t: 2.6 * STEP3(t) * (.85 + .15 * kick(t, 5)))
+keyed(lamp('SUN', 'moon', (0, 0, 9), (-5, 3, 3), C('8E7BFF'), 0, .2), lambda t: 3.6 * STEP3(t) * (.85 + .15 * kick(t, 5)))
 ce = ST['cloudmat'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 for f in sorted({g for x in F for g in (x - 1, x, x + 1)}): ce.default_value = mix(.62, .10, NIGHT(f / FPS)); ce.keyframe_insert('default_value', frame=f)
 MAG, CYA, YEL = C('FF2E93'), C('19D3FF'), C('FFC23A'); sway = lambda t, p=0: .5 + .5 * math.sin(2 * math.pi * (t - D) / 3.43 + p)
