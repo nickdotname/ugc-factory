@@ -22,9 +22,9 @@ API = 'https://www.googleapis.com/youtube/v3/'
 KEEP_DAYS = 14          # YouTube's terms: figures are not kept past 30 days
 DAYS, LONGEST, TOP = 30, 90, 12
 NICHES = {   # page: three searches. Order = turn; the pages still looking for their format come round first
-    'retro': ['retro game animation', 'brick breaker satisfying', 'maze chase animation'],
+    'retro': ['brick breaker balls satisfying', 'snake game satisfying', 'falling blocks 3d animation'],
     'nostalgia': ['childhood toys nostalgia', 'marble run', '2000s toys you forgot'],
-    'zoom': ['painting story', 'art history explained shorts', 'inside a famous painting'],
+    'zoom': ['art history facts painting', 'van gogh painting story', 'hidden detail famous painting'],
     'sonic': ['close your eyes headphones test', 'hearing test sound', 'music theory trick'],
     'glitch': ['datamosh', 'glitch effect video', 'pixel sorting'],
     'nyc': ['new york at night', 'nyc subway moment', 'new york city facts'],
@@ -94,7 +94,8 @@ def scout(page: str, tok: str, now: dt.datetime) -> list[dict]:
     ids: list[str] = []
     after = (now - dt.timedelta(days=DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
     for q in NICHES[page]:
-        for it in get('search', tok, part='id', q=q, type='video', videoDuration='short', order='viewCount', publishedAfter=after, maxResults=25):
+        for it in get('search', tok, part='id', q=q, type='video', videoDuration='short', order='viewCount', publishedAfter=after,
+                      maxResults=25, regionCode='US', relevanceLanguage='en'):
             if it['id'].get('videoId') and it['id']['videoId'] not in ids:
                 ids.append(it['id']['videoId'])
     videos: list[dict] = []
