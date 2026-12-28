@@ -192,7 +192,9 @@ from src.selector import (
     tuple_hash,
 )
 from src import lookalike
-from src.variety import REST_DAYS, Look, Style, alternate, cast_of, clash, read_subjects, since as variety_since, spread
+from src.variety import (
+    REST_DAYS, TURN_DAYS, Look, Style, alternate, cast_of, clash, read_subjects, shared_slot, since as variety_since, spread, turns,
+)
 from src.vcs import GitVcs, NullVcs, Vcs, VcsError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -738,7 +740,8 @@ def _render(
 
     # Demand-driven: top the backlog up to the configured depth rather than
     # adding a fixed batch every night regardless of what is still waiting.
-    target = config.posting.posts_per_day * config.posting.max_backlog_days
+    # a format that has not started yet leaves its slot open: it is being filled by hand until then (_not_yet)
+    target = _made_a_day(config, _filled_until(config, today)) * config.posting.max_backlog_days
     # A carried clip the same-subject guard will hold back tomorrow books nothing, so it does not fill the backlog:
     # counted as carried, it stopped render making anything else and the account went quiet (2026-12-05:
     # the.loose.change's one clip was the same layout as the day before; held, carried, nothing new for two days).
@@ -787,7 +790,7 @@ def _render(
     if config.selection.auto_fill and not args.count:
         debuts = _debuts_to_make(config, full_history, carried, {
             name: res.library.hooks for name, res in resources.items()
-        })
+        }, today)
         if len(debuts) > count:
             log.info("debut_styles", styles=debuts, instead_of=count)
             count = len(debuts)
@@ -2081,6 +2084,10 @@ def _hold_days(config: CampaignConfig, subjects: Mapping[str, Mapping[str, str]]
     live = _live_subjects(config, subjects)
     per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
     share = _style_shares(config.slug)
+    turn = {s: len(shared_slot(key)) for key in config.selection.style_quota or {} for s in shared_slot(key)}
+    if any(n > 1 for n in turn.values()):           # styles that share a slot split it, and take no share from the others
+        split = {s: v / turn.get(s, 1) for s, v in share.items()}
+        share = {s: v / sum(split.values()) for s, v in split.items()} if split else {}
     everyone = len({v for vs in live.values() for v in vs})
     campaign_days = min(float(nights), max(everyone - 1, 0) / per_day)
 
@@ -2448,6 +2455,28 @@ def _match_slots(
     alike = [(t, look) for t, look, _ in _shown_prints(
         history, account, prints, now - _COPY_SPACING, outbox_dir or REPO_ROOT / OUTBOX_DIR)] if prints else []
 
+    # A format whose first days are booked by hand waits for its own first day; styles that share a slot get no more than
+    # that slot on one day, and none of them twice in TURN_DAYS days, whatever is waiting (_shared_turn).
+    plain = _clip_looks(config)
+    starts = _starts(config)
+    groups = [(set(shared_slot(k)), n) for k, n in (config.selection.style_quota or {}).items() if "|" in k]
+    sent = [(t, x.style) for t, x in _shown_looks(
+        history, account, plain, now - timedelta(days=TURN_DAYS + 2), outbox_dir or REPO_ROOT / OUTBOX_DIR)] if groups else []
+
+    def day_of(when: datetime) -> date:
+        return (when.astimezone(config.zone) - timedelta(hours=config.posting.start_hour)).date()
+
+    def not_its_turn(item: QueueItem, slot: datetime) -> bool:
+        style, day = plain.get((item.creative, hook_of(item)), Look()).style, day_of(slot)
+        if style in starts and day < starts[style]:
+            return True
+        return any(
+            style in members and (
+                sum(1 for t, s in sent if s in members and day_of(t) == day) >= n
+                or any(s == style and abs((day_of(t) - day).days) < TURN_DAYS for t, s in sent)
+            ) for members, n in groups
+        )
+
     def copies(item: QueueItem, slot: datetime) -> bool:
         return _too_close(wait, slot, prints.get((item.creative, hook_of(item))), alike)
 
@@ -2464,7 +2493,7 @@ def _match_slots(
         for item in [i for i in waiting if i not in capped] + (capped if slot - now <= _LAST_CALL else []):
             if item in capped and (clear or spare):
                 break
-            if copies(item, slot):
+            if not_its_turn(item, slot) or copies(item, slot):
                 continue
             subj = about(item)
             days = hold.get(_subject_style(subj), 0.0) if subj else 0.0
@@ -2489,6 +2518,7 @@ def _match_slots(
         out.append(chosen)
         booked[chosen.id] = slot
         shown.append((slot, looks.get((chosen.creative, hook_of(chosen)), Look())))
+        sent.append((slot, plain.get((chosen.creative, hook_of(chosen)), Look()).style))
         if (mark := prints.get((chosen.creative, hook_of(chosen)))) is not None:
             alike.append((slot, mark))
         subj = about(chosen)
@@ -3831,7 +3861,9 @@ def _style_boost(config: CampaignConfig) -> dict[str, dict[str, float]] | None:
 MAX_DEBUTS = 2
 
 
-def _debut_styles(config: CampaignConfig, history: History, waiting: Container[str] = ()) -> list[str]:
+def _debut_styles(
+    config: CampaignConfig, history: History, waiting: Container[str] = (), today: datetime | None = None,
+) -> list[str]:
     """Styles in the page's quota that it has never posted; ``waiting`` are items rendered and not booked yet.
 
     A new style used to queue behind everything rendered before it: rotation.illusions had 12 clips carried over for 9
@@ -3840,6 +3872,8 @@ def _debut_styles(config: CampaignConfig, history: History, waiting: Container[s
     target in studio/nightly.yaml is paused (waiting for the owner's eye) is never hurried.
     """
     live = {str(t.get("style")) for t in _nightly_targets(config.slug) if not t.get("paused")}
+    if today is not None:
+        live -= _not_yet(config, _filled_until(config, today))
     styles = _clip_styles(config)
     shown = {
         styles.get(e.creative, {}).get(hook)
@@ -3857,6 +3891,7 @@ def _serial_styles(config: CampaignConfig) -> set[str]:
 
 def _debuts_to_make(
     config: CampaignConfig, history: History, carried: Sequence[QueueItem], hooks: Mapping[str, Sequence[str]],
+    today: datetime | None = None,
 ) -> list[str]:
     """The debut styles with a clip in the library and none rendered yet, at most MAX_DEBUTS."""
     if not config.selection.style_quota:
@@ -3870,7 +3905,104 @@ def _debuts_to_make(
     unmade = {styles.get(name, {}).get(hook) for name, clips in hooks.items() for hook in clips
               if (name, hook) not in used and hook not in retired.get(name, {})}
     serial = _serial_styles(config)
-    return [s for s in _debut_styles(config, history) if s in (unmade if s in serial else stock)][:MAX_DEBUTS]
+    return [s for s in _debut_styles(config, history, today=today) if s in (unmade if s in serial else stock)][:MAX_DEBUTS]
+
+
+def _starts(config: CampaignConfig) -> dict[str, date]:
+    """style -> the first day it may post, for a new format whose first days are booked by hand (`posts_from:` on its
+    studio/nightly.yaml target; studio/nightly.py starts making it a few nights before)."""
+    out: dict[str, date] = {}
+    for t in _nightly_targets(config.slug):
+        if t.get("posts_from"):
+            out[str(t["style"])] = date.fromisoformat(str(t["posts_from"]))
+    return out
+
+
+def _not_yet(config: CampaignConfig, day: date) -> set[str]:
+    """The styles that do not post on `day` yet."""
+    return {style for style, start in _starts(config).items() if day < start}
+
+
+def _filled_until(config: CampaignConfig, now: datetime) -> date:
+    """The last day a render now makes videos for."""
+    return now.astimezone(config.zone).date() + timedelta(days=int(config.posting.max_backlog_days))
+
+
+def _made_a_day(config: CampaignConfig, day: date) -> int:
+    """posts_per_day, less the quota slots whose every style is still to start on `day`."""
+    early = _not_yet(config, day)
+    waiting = sum(n for key, n in (config.selection.style_quota or {}).items() if early and set(shared_slot(key)) <= early)
+    return max(1, config.posting.posts_per_day - waiting)
+
+
+def _shared_turn(
+    config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]], now: datetime,
+    carried: Sequence[QueueItem] = (),
+) -> CampaignConfig:
+    """The quota with every shared slot ("boarding|socks|crossing": 1) given to one of its styles for this render, the one
+    shown longest ago that has a new video and has rested TURN_DAYS; the others stay in it at 0, so nothing else books
+    them either. A video of the slot that is made and not booked yet is its turn already taken. A style that has not
+    started (`posts_from`) is at 0 too. Any other quota is returned as it is."""
+    quota = config.selection.style_quota
+    today = now.astimezone(config.zone).date()                       # from render to render, as the history has it
+    early = _not_yet(config, _filled_until(config, now))
+    if not quota or not (early or any(len(shared_slot(key)) > 1 for key in quota)):
+        return config
+    styles = _clip_styles(config)
+    last: dict[str, str] = {}
+    for entry in history.entries:
+        if style := styles.get(entry.creative, {}).get(entry.hook):
+            last[style] = max(last.get(style, ""), entry.timestamp.astimezone(config.zone).date().isoformat())
+    stock: set[str] = set()
+    for name, (library, hist) in pools.items():
+        posted = {h for e in hist.entries for h in entry_hooks(e)}
+        stock |= {styles.get(name, {}).get(h, "") for h in library.hooks if h not in posted}
+    waiting = Counter(styles.get(i.creative, {}).get(i.parts.get("hook", ""), "") for i in carried)
+    out: dict[str, int] = {}
+    for key, n in quota.items():
+        members = shared_slot(key)
+        if len(members) == 1:
+            out[key] = 0 if key in early else n
+            continue
+        ready = [
+            s for s in turns(members, last)
+            if s in stock and s not in early and (s not in last or (today - date.fromisoformat(last[s])).days >= TURN_DAYS)
+        ]
+        mine = ready[:max(0, n - sum(waiting[s] for s in members))]
+        out.update({s: 1 if s in mine else 0 for s in (*mine, *(m for m in members if m not in mine))})
+    return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": out})})
+
+
+def _subject_turn(
+    config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]],
+) -> dict[str, tuple[AssetLibrary, History]]:
+    """The pools with, of every style whose nightly target says what was booked by hand first (`shown:`), only the new clips of
+    the subject shown longest ago: its films go round in turn, one toy after another, and the first of the nightly's own is not
+    the one booked by hand the day before."""
+    by_hand = {str(t["style"]): [str(s) for s in t["shown"]] for t in _nightly_targets(config.slug) if t.get("shown") and not t.get("paused")}
+    if not by_hand:
+        return dict(pools)
+    looks = _clip_looks(config)
+    last: dict[str, str] = {}
+    for entry in history.entries:
+        look = looks.get((entry.creative, entry.hook), Look())
+        if look.subject:
+            last[look.subject] = max(last.get(look.subject, ""), entry.timestamp.isoformat())
+    new: dict[str, dict[str, list[tuple[str, str]]]] = {}
+    for name, (library, hist) in pools.items():
+        posted = {h for e in hist.entries for h in entry_hooks(e)}
+        for hook in library.hooks:
+            look = looks.get((name, hook), Look())
+            if look.style in by_hand and look.subject and hook not in posted:
+                new.setdefault(look.style, {}).setdefault(look.subject, []).append((name, hook))
+    wait: dict[str, dict[str, str]] = {}
+    for style, subjects in new.items():
+        order = {f"{style} {s}": k + 1 for k, s in enumerate(by_hand[style])}
+        turn = min(sorted(subjects), key=lambda s: (last.get(s, ""), order.get(s, 0)))
+        for subject, clips in subjects.items():
+            for name, hook in clips if subject != turn else ():
+                wait.setdefault(name, {})[hook] = "not its turn"
+    return _without_retired(pools, wait)
 
 
 def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
@@ -3886,7 +4018,7 @@ def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
 
 def _varied_quota(
     config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]], today: datetime,
-    carried: Sequence[QueueItem] = (),
+    carried: Sequence[QueueItem] = (), shared: Container[str] = (),
 ) -> CampaignConfig:
     """The day's quota with no style over its week (src/variety.py `spread`): the slots of a style that has shown all its
     subjects in the last seven days go to the page's other styles, as far as there are clips, and never fewer posts in
@@ -3896,7 +4028,9 @@ def _varied_quota(
 
     `carried`: videos rendered before and not booked yet. They are part of the same day, so a style's quota is what is
     still missing of it (2026-12-23: psychedelic.station carried a holo and a harmo over, and its five new ones were then
-    the first five of the quota, four of them with the two dolls)."""
+    the first five of the quota, four of them with the two dolls).
+
+    `shared`: styles that share one slot and take turns (_shared_turn has chosen): never more than that slot."""
     quota = config.selection.style_quota
     if not quota:
         return config
@@ -3923,7 +4057,8 @@ def _varied_quota(
         stock[style] += stock[spare]
     waiting = Counter(styles.get(i.creative, {}).get(i.parts.get("hook", ""), "") for i in carried)
     share = {str(t.get("style")): int(t.get("per_night") or 0) for t in _nightly_targets(config.slug) if not t.get("paused")}
-    base = {**{s: n for s, n in share.items() if n > 0}, **quota}
+    base = {s: n for s, n in {**{s: n for s, n in share.items() if n > 0}, **quota}.items() if n or quota.get(s) != 0}
+    may_grow = {s for s in may_grow if s not in shared}
     plan = spread({
         s: Style(base=n, seen=seen[s], allowed=None if allowed.get(s) is None else int(allowed[s]), hard=s in caps,
                  subjects=None if subjects.get(s) is None else int(subjects[s]),
@@ -3931,7 +4066,11 @@ def _varied_quota(
         for s, n in base.items()
     }, min(config.posting.posts_per_day, sum(base.values())))
     # a style with nothing in the library keeps its number, so that render still says it came up short
-    new = {s: max(0, plan[s] - waiting[s]) if stock[s] or waiting[s] or config.selection.repeats else quota[s] for s in quota}
+    new = {
+        s: quota[s] if s in shared or s not in plan
+        else max(0, plan[s] - waiting[s]) if stock[s] or waiting[s] or config.selection.repeats else quota[s]
+        for s in quota
+    }
     order = sorted(quota, key=lambda s: last.get(s, ""))
     return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": {s: new[s] for s in order}})})
 
@@ -4100,6 +4239,9 @@ def _day_picks(
 ) -> list[tuple[str, Any]]:
     """The `count` clips render turns into posts: the page's style quota first, then the ordinary selector."""
     picks: list[tuple[str, Any]] = []
+    shared = {s for key in config.selection.style_quota or {} for s in shared_slot(key) if "|" in key}
+    config = _shared_turn(config, full_history, pools, today, carried)
+    pools = _subject_turn(config, full_history, pools)
     # The quota's slots first (selection.style_quota), then the ordinary
     # selector fills what is left against pools that already hold them.
     if config.selection.style_quota:
@@ -4108,7 +4250,7 @@ def _day_picks(
         turned = _quota_turn(config, today)
         styles = _clip_styles(config)
         for asked in (
-            _varied_quota(turned, full_history, pools, today, carried), _varied_quota(turned, full_history, pools, today), turned,
+            _varied_quota(turned, full_history, pools, today, carried, shared), _varied_quota(turned, full_history, pools, today, (), shared), turned,
         ):
             if len(picks) >= count:
                 break

@@ -2,7 +2,7 @@
 import pytest
 import ast, os, re, sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(REPO, 'studio'))
-SRC = open(os.path.join(REPO, 'studio', 'nightly.py'), encoding='utf-8').read()
+with open(os.path.join(REPO, 'studio', 'nightly.py'), encoding='utf-8') as fh: SRC = fh.read()
 
 
 def defs(*names):

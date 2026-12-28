@@ -230,8 +230,9 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
         "raymarch": (("ascii-planet", "ascii-boulder", "ascii-jelly"), ("raymarch", "3d")),
     },
     "algo_races": {
-        "sorts": (("race-sorts", "sinksort"), ("sort",)),
-        "paths": (("race-paths", "mazerun", "mazedash"), ("maze", "path", "search")),
+        "sorts": (("race-sorts", "sinksort", "socks"), ("sort",)),
+        "paths": (("race-paths", "mazerun", "mazedash"), ("maze", "path")),
+        "lookup": (("race-paths", "mazerun", "mazedash", "phonebook"), ("search",)),
         "pi": (("race2-pi",), ("pi", "archimedes")),
         "primes": (("race2-primes",), ("prime", "sieve")),
     },

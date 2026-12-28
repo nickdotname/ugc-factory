@@ -31,7 +31,10 @@ targets:
     join: 22                   # it takes the 19 s round its song's drop itself
   - campaign: nostalgia        # studio/toys_video.py (2026-12-27, Dylan: "different toys that people remember"): the water ring toy, one ring left; it goes on at the drop
     style: toys
-    paused: true               # Dylan has seen the ring toy and said yes; on once a second toy exists (one toy a day would be the same video again). Then one of corner's two slots. No Blender at night (its still is in studio/toys/plates): ~20 minutes on two cores
+    paused: false              # 2026-12-28: Dylan approved the ring toy, the bracelets and the marble run. One a day in one of corner's two slots, the three in turn
+    posts_from: 2027-01-02     # booked by hand until 01-01 (water, bands, marble); made here from the night of 12-30
+    shown: [water, bands, marble]
+    copies_apart: 2            # three toys at one a day: each comes round every third day. No Blender at night (the still is in studio/toys/plates): ~20 minutes on two cores
     experiment: true
     per_night: 1
     join: 22
@@ -745,7 +748,7 @@ targets:
     style: corner           # Paused until Dylan has seen the sample; then it takes memorytake's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 2               # 2026-12-27: 1 -> 2, memory's slot: 163 / 190 / 238, the page's best and the only one here with a question in it
+    per_night: 1               # 2026-12-28: 2 -> 1, the other slot to toys. 2026-12-27: 1 -> 2, memory's slot: 163 / 190 / 238, the page's best and the only one here with a question in it
     join: 20
   - campaign: nostalgia     # studio/onenight_video.py (2026-12-21): PICK WHERE YOU WAKE UP. Four places in a grid on frame 0, a stake, a count from
     style: onenight         # three, then each place: two comforts and one quiet wrong detail. Paused until Dylan has seen the sample; then it
@@ -1393,6 +1396,58 @@ targets:
     trial: true
     experiment: true
     per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/phonebook_video.py (2026-12-27): one phone book, three names, four ways to look them up
+    style: phonebook
+    paused: false            # 2026-12-28: Dylan approved all five; the first film of each is booked by hand 12-28 to 01-01
+    posts_from: 2027-01-02   # the nightly's own start on this day (made from the night of 12-30); one a day of the five, in turn: style_quota "boarding|socks|..."
+    shown: [half]              # the winner of the film booked by hand
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/boarding_video.py (2026-12-27): one small plane, 48 people, four ways to let them on
+    style: boarding
+    paused: false            # 2026-12-28: Dylan approved all five; the first film of each is booked by hand 12-28 to 01-01
+    posts_from: 2027-01-02   # the nightly's own start on this day (made from the night of 12-30); one a day of the five, in turn: style_quota "boarding|socks|..."
+    shown: [any]              # the winner of the film booked by hand
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/crossing_video.py (2026-12-27): one crossing, 32 cars, four rules
+    style: crossing
+    paused: false            # 2026-12-28: Dylan approved all five; the first film of each is booked by hand 12-28 to 01-01
+    posts_from: 2027-01-02   # the nightly's own start on this day (made from the night of 12-30); one a day of the five, in turn: style_quota "boarding|socks|..."
+    shown: [ring]              # the winner of the film booked by hand
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/checkout_video.py (2026-12-27): one shop, 30 shoppers, four ways to stand in line
+    style: checkout
+    paused: false            # 2026-12-28: Dylan approved all five; the first film of each is booked by hand 12-28 to 01-01
+    posts_from: 2027-01-02   # the nightly's own start on this day (made from the night of 12-30); one a day of the five, in turn: style_quota "boarding|socks|..."
+    shown: [one]              # the winner of the film booked by hand
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/socks_video.py (2026-12-27): one pile, twelve pairs, four ways to pair it
+    style: socks
+    paused: false            # 2026-12-28: Dylan approved all five; the first film of each is booked by hand 12-28 to 01-01
+    posts_from: 2027-01-02   # the nightly's own start on this day (made from the night of 12-30); one a day of the five, in turn: style_quota "boarding|socks|..."
+    shown: [colour]              # the winner of the film booked by hand
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/bulbs_video.py (2026-12-28): four strings of lights, one dead bulb in each, four ways to find it
+    style: bulbs
+    paused: true             # until Dylan has seen the sample. When it goes live: per_night 1 and its name in the shared slot (style_quota "boarding|socks|...|bulbs"), and a `bulbs:` line in keywords.yaml
+    trial: true
+    experiment: true
+    per_night: 0
     join: 24
   - campaign: algo_races     # studio/poolbot_video.py (2026-12-27): vacuum's race on the bottom of a green pool
     style: poolbot

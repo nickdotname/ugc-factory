@@ -110,6 +110,7 @@ def test_every_page_makes_as_many_as_its_per_night_says_whatever_it_showed() -> 
             continue
         rec = json.loads(path.read_text(encoding="utf-8"))
         ts = [t for t in cfg["targets"] if t["campaign"] == camp]
+        quota = (yaml.safe_load((ROOT / "campaigns" / camp / "config.yaml").read_text(encoding="utf-8")).get("selection") or {}).get("style_quota") or {}
         want = Counter()
         for t in ts:
             if not t.get("paused"):
@@ -117,9 +118,11 @@ def test_every_page_makes_as_many_as_its_per_night_says_whatever_it_showed() -> 
         clips = [e for e in rec.get("nightly", []) if e.get("clip")]
         busy = [{"creative": e["creative"], "hook": e["clip"], "timestamp": "2026-12-24T09:00:00Z"} for e in clips[-60:]] * 5
         for history in ([], busy):
-            got = N["tonight_counts"](ts, rec, history, [p for p in posts if p.get("campaign") == camp], weights.get(camp) or {}, "2026-12-24")["counts"]
-            assert sum(got.values()) == sum(want[s] for s in got), camp
-            assert all(got[s] <= want[s] + 2 for s in got), camp
+            for day in ("2026-12-24", "2027-01-02"):              # before and after a format's first day (posts_from), one of the styles that share a slot
+                got = N["tonight_counts"](ts, rec, history, [p for p in posts if p.get("campaign") == camp], weights.get(camp) or {}, day, quota)["counts"]
+                off = N["resting"](ts, rec, {k: n for k, n in quota.items() if "|" in k}, day)
+                assert all(got[s] == 0 for s in off if s in got) and sum(got.values()) == sum(want[s] for s in got if s not in off), camp
+                assert all(got[s] <= want[s] + 2 for s in got), camp
 
 
 def test_a_story_told_leaves_its_slot_to_the_others() -> None:

@@ -27,6 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from src.errors import ConfigError
 from src.models import DEFAULT_CREATIVE
 from src.platforms import Service
+from src.variety import shared_slot
 
 
 class DedupeDimension(str, Enum):
@@ -604,6 +605,8 @@ class SelectionConfig(StrictModel):
     #: A boost (``favour_styles``) only tilts the odds, and a song's measured
     #: medians tilt them back: 27 cutouts sat unposted for four nights behind
     #: the band style they were meant to replace. A quota is a promise.
+    #: A key may name several styles, ``{"boarding|socks|crossing": 1}``: they
+    #: share the slot and take turns, the one posted longest ago first.
     style_quota: dict[str, int] | None = None
 
     #: Never one style twice in a row on this page (2026-12-27, @8bit.tests: four Odd One Outs one after another, twice).
@@ -650,13 +653,16 @@ class SelectionConfig(StrictModel):
     @classmethod
     def _quota_is_whole_slots(cls, v: dict[str, int] | None) -> dict[str, int] | None:
         for style, slots in (v or {}).items():
-            if not style.strip():
+            if not all(shared_slot(style)):
                 raise ValueError("selection.style_quota has an empty style name")
             if slots < 1:
                 raise ValueError(
                     f"selection.style_quota[{style!r}] is {slots}; a style with "
                     f"no slots is left out, not set to 0"
                 )
+        named = [s for key in v or {} for s in shared_slot(key)]
+        if twice := sorted({s for s in named if named.count(s) > 1}):
+            raise ValueError(f"selection.style_quota names {twice} more than once")
         return v or None
 
     @field_validator("dedupe_on")

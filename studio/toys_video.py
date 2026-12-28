@@ -17,6 +17,7 @@ import water as T
 
 COLOURS = {'sun': ('#ff3d2e', ['#19b7c9', '#ffd21f', '#ff7a1c', '#ffffff', '#2f7bff', '#ffd21f', '#ff5fa8']), 'pink': ('#ffd21f', ['#2fd3b2', '#ffffff', '#ff7a1c', '#2f7bff', '#ff5fa8', '#ffffff', '#2fd3b2'])}      # the last ring; the others, left peg then right
 LINES = {'never': 'the last one\nnever goes on', 'left': 'one ring left'}
+TOYS = ['water', 'bands', 'marble']
 CAM = (0.0, 4.35, 48.0, 9.9); LEAD_BEATS = 23
 
 
@@ -34,7 +35,7 @@ class Video(Base):
         self.SECS = (1, self.drop - t0 + self.AFTER + .5); super().__init__(song_dir, seed, t0, self.drop + self.AFTER + 5)
 
     def plan(self, r):
-        D = self.land = int(round((self.drop - self.t0) * FPS)); n = self.n = min(self.a['n'], D + int(self.AFTER * FPS)); near = lambda f: min(self.B, key=lambda b: abs(b - f)); self.toy = K.pick('toy', ['water'], r); self.colour = K.pick('colour', ['sun'], r); self.line = K.pick('line', sorted(LINES), r)
+        D = self.land = int(round((self.drop - self.t0) * FPS)); n = self.n = min(self.a['n'], D + int(self.AFTER * FPS)); near = lambda f: min(self.B, key=lambda b: abs(b - f)); self.toy = K.pick('toy', TOYS, r); self.colour = K.pick('colour', ['sun'], r); self.line = K.pick('line', sorted(LINES), r)
         press = [-18, near(82), near(180), near(D - 98)]; last = near(D + 98); s = None
         for k in range(8):
             s = T.story(self.seed + 100 * k, press, D, last, n + 30, tries=150)
@@ -86,4 +87,7 @@ class Video(Base):
         return np.asarray(Image.alpha_composite(im, la).convert('RGB'))
 
 
-if __name__ == '__main__': main(Video)
+if __name__ == '__main__':
+    import importlib; toy = K.pick('toy', TOYS, random.Random(int(sys.argv[2]))); K.FORCED['toy'] = toy          # each film asks again, with the whole menu: the nightly reads the last one asked
+    if toy != 'water': Video = importlib.import_module('toys_' + toy).Video
+    main(Video)
