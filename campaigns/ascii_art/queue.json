@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:35:21.873395Z",
+  "generated_at": "2026-12-28T13:27:10.732091Z",
   "items": [
     {
       "id": "d43d7d49-b6bd-4ed6-a181-eb6322b779d5",
@@ -534,24 +534,24 @@
       "last_error": null
     },
     {
-      "id": "b37872d1-2be4-494f-86ea-a5c5a5696b24",
+      "id": "f5779521-e863-4931-ab2e-210ce779d4c7",
       "scheduled_for": "2026-12-28T12:50:00-05:00",
-      "rendered_at": "2026-12-28T11:35:21.873395Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/b37872d1-2be4-494f-86ea-a5c5a5696b24.mp4",
-      "caption": "bowling in ASCII, a strike on the bar line\nthe whole picture is letters, and the code that draws it runs underneath\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "rendered_at": "2026-12-28T13:27:10.732091Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/f5779521-e863-4931-ab2e-210ce779d4c7.mp4",
+      "caption": "you already know every shape in this. they're on your keys\nevery line of the court runs to one vanishing point; the code is underneath\n🎧 Fixation – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_14.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.403,
-        "anchor_y": 0.47,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.713,
+        "anchor_y": 0.587,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -560,28 +560,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-957e428a-77b2-430a-a303-7d63d9ef6eaa",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T19:26:00-05:00"
-        }
-      ],
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -688,59 +678,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9b118de6-bacf-4bce-a99e-5178c4b34803",
-      "scheduled_for": "2026-12-28T19:26:00-05:00",
-      "rendered_at": "2026-12-28T11:35:21.873395Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/9b118de6-bacf-4bce-a99e-5178c4b34803.mp4",
-      "caption": "a carousel in ASCII, one turn every four bars\nthe whole picture is letters, and the code that draws it runs underneath\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_21.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.36,
-        "anchor_y": 0.311,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c0270efb-c43d-4af4-87d6-0971972741dd",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T21:38:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
