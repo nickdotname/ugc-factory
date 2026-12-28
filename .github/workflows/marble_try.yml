@@ -1,0 +1,52 @@
+# Frames of `marbleplay` (studio/marbleplay, @nostalgia.hub.vhs) made in Blender, for review. Runs only on pushes to marble-farm-try; the commit
+# message says what: "stills 3,60,140 50 24" (frames, scale %, samples) or "film 0-662 100 48". Results: branch marble-out, a folder per run. Nothing is posted.
+name: marble-try
+on:
+  push:
+    branches: [marble-farm-try]
+permissions:
+  contents: write
+concurrency: {group: marble-try, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}"}
+    steps:
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, re
+          w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film', w[0]) and re.fullmatch(r'[\d,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
+          if w[0] == 'stills': f = w[1].split(','); k = min(8, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]
+          else: a, b = map(int, w[1].split('-')); K = min(28, b - a); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % x for x in zip(e, e[1:])]
+          print('jobs=' + json.dumps(jobs)); print('scale=' + w[2]); print('spp=' + w[3])
+          P
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "studio/marbleplay\nscripts"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy
+          time python3 -W ignore studio/marbleplay/scene.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E --line-buffered "@@|Error|error|File|line"
+      - name: to marble-out
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true; mkdir -p up; N=$(echo '${{ matrix.frames }}' | tr ',' '_' | cut -c1-40)
+          if [[ '${{ matrix.frames }}' == *-* ]]; then A=$(ls out | head -1 | tr -dc 0-9); ffmpeg -v error -y -framerate 30 -start_number $((10#$A)) -i out/f%04d.jpg -c:v libx264 -crf 9 -preset medium -pix_fmt yuv420p "up/c$A.mp4"; else cp out/*.jpg up/; fi
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch marble-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b marble-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            mkdir -p "$RUNNER_TEMP/o/$GITHUB_RUN_ID" && cp up/* "$RUNNER_TEMP/o/$GITHUB_RUN_ID/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "marble frames" && git push -q origin marble-out) && exit 0
+            sleep $((i * 3 + RANDOM % 7))
+          done; exit 1

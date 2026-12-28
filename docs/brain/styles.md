@@ -1714,6 +1714,18 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **The light is our own ray tracer**, `studio/remade/light.c` through `real.py`: a wall in the sun or the moon, a window's shadow, one bounce, blocks, balls, soft shapes, flat pieces, fur, small lamps and big ones. 3 to 7 CPU seconds a frame at 1080 x 1920, where Blender took 40 at half size. Needs gcc, no Blender.
 - Next, all on the same wall and tracer: **3 ONE MORE APPLE** (the snake fills the board; the last cell on the drop, and it breathes out), **4 WHAT WILL IT BE** (own falling shapes make a heap; the light turns and it is a room), **5 IT ONLY HAS TO CROSS** (eight lanes, a duck, then seven more), **6 DON'T TOUCH THAT ONE** (one square left, a field of flowers under it).
 
+## marbleplay (@nostalgia.hub.vhs, 2026-12-28, a sample until Dylan has seen it): one marble plays the song, and jumps the gap on the drop
+`studio/marbleplay/` (Blender) and `studio/marbleplay_video.py CHUNKS OUT.mp4` (joins, colour, words, the untouched song). 22 s, Won't Be the Same Again from 12.209 s. The camera is right behind it from frame 0.
+- `design.py`: nothing is animated by hand. The song is counted in eighths; on the bars and cups the marble flies free from hit to hit, so the song says where the next bar stands; on a track the speed is chosen and the track's height follows from it (7/10 v^2 + g z). Order: 17 xylophone bars, a wooden bend with bells and spoons (every loud eighth), 15 cups, tins and drums, a blue spiral with clackers, a crest it hardly gets over in the song's hush, the ramp (eighth 69), the button (71, the drop).
+- `scene.py`: the room, glass, wood, pile carpet, lens and shutter. `--sim pour.npz` drops the 830 others once (Bullet: 530 at 71, 150 over the bars at 80, 150 over the cups at 87); `--sim hidden` lists the frames where something stands between the lens and the marble.
+- Drawn on Actions: `marble_try.yml`, push to `marble-farm-try`, message `stills 0,60 45 24` or `film 0-662 80 20`; results on branch `marble-out`. About 1 to 2 minutes a frame there. Move a bar, the button or the tip and the pour has to be simulated again.
+- Another song = other hits: `T0`, `E8`, the eighths of each part and of the hush in `design.py`.
+
+## sheep (@retro.vibes.arcade, 2026-12-28, a sample until Dylan has seen it): GET 1 SHEEP IN THE BARN
+`studio/sheep_video.py OUT.mp4 [--beats 0,1.4,28 --sheet x.png]`, page `studio/animkit/skills/worlds/sheep.js` on arcade3d's kit (not in arcade3d's own list). 21.6 s, Talk from beat 0, drop at beat 28. A goat butts a sheep at the open door; it comes back size 2, 4, 9, rolls up the yard, goes over the sky while the counter climbs, lands 4,000 big: BARN IN SHEEP 1/1, CLOSE ENOUGH. The wool blows off and it is frame 0 again.
+- The camera is one function of the beat, averaged over half a beat (`CAM`): no shot begins with a jerk. The game's few sounds lie 16 dB down on the song, which stays as it is.
+- A next one is another line of the same kind: one animal, one door, a counter that turns round on the drop.
+
 ## toys (@nostalgia.hub.vhs, approved 2026-12-28: by hand to 01-01, one a day from 2027-01-02, water / bands / marble in turn): a toy everybody had, doing the one thing it did
 `studio/toys_video.py SONG_DIR SEED OUT.mp4` (knobs `toy`, `colour`, `line`). First `water`: every ring is on but one; press after press it touches a peg and slides off; it goes on at the drop; one more press and they all come off. About 18 s.
 - The rings are simulated (`studio/toys/rings.c`: weight, drag, hits); `water.py` tries presses, stage by stage, and keeps the ones that nearly do it. The search takes a few minutes; it exits 3 when a seed has no story.
