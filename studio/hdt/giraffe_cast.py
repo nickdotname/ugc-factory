@@ -26,7 +26,7 @@ def warp(p, P, s=None, li=None, lw=None, swell=None):
     if k.any():
         u = s[k][:, None]; c = (2 * u ** 3 - 3 * u ** 2 + 1) * h0 + (u ** 3 - 2 * u ** 2 + u) * m0 + (3 * u ** 2 - 2 * u ** 3) * h1 + (u ** 3 - u ** 2) * m1; tg = (6 * u ** 2 - 6 * u) * h0 + (3 * u ** 2 - 4 * u + 1) * m0 + (-6 * u ** 2 + 6 * u) * h1 + (3 * u ** 2 - 2 * u) * m1; tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
         Rb, Rh = B[:3, :3], H[:3, :3]; n = 16; f = s[k] * n; i0 = np.clip(f.astype(int), 0, n - 1); fr = (f - i0)[:, None, None]; tab = np.stack([slerp_s(Rb, Rh, i / n) for i in range(n + 1)]); M = tab[i0] * (1 - fr) + tab[i0 + 1] * fr
-        a = np.einsum('nij,j->ni', M, d / np.linalg.norm(d)); v = np.cross(a, tg); cc = np.einsum('ni,ni->n', a, tg)[:, None]; off = P[k] - (NB + d * u); th = p.get('neckfat', 1.) ; ax = d / np.linalg.norm(d); al = (off @ ax)[:, None] * ax; off = al + (off - al) * th; w = np.einsum('nij,nj->ni', M, off); bend = np.clip(4 * u * (1 - u) * 1.5, 0, 1); r = w * cc + np.cross(v, w) + v * np.einsum('ni,ni->n', v, w)[:, None] / (1 + cc + 1e-6); O[k] = c + w * (1 - bend) + r * bend
+        a = np.einsum('nij,j->ni', M, d / np.linalg.norm(d)); v = np.cross(a, tg); cc = np.einsum('ni,ni->n', a, tg)[:, None]; off = P[k] - (NB + d * u); th = 1 + (p.get('neckfat', 1.) - 1) * np.clip(u * 3, 0, 1) ** 2 * np.clip((1 - u) * 5, 0, 1) ** 2; ax = d / np.linalg.norm(d); al = (off @ ax)[:, None] * ax; off = al + (off - al) * th; w = np.einsum('nij,nj->ni', M, off); bend = np.clip(4 * u * (1 - u) * 1.5, 0, 1); r = w * cc + np.cross(v, w) + v * np.einsum('ni,ni->n', v, w)[:, None] / (1 + cc + 1e-6); O[k] = c + w * (1 - bend) + r * bend
     past = (P - NH) @ d > 0; m = past & (s > .99); O[m] = ap(H @ T(-NH), P[m])
     for i in range(4):
         q = (li == i) & (lw > 0)
@@ -69,7 +69,7 @@ class Giraffe(Body):
         for i in range(17): q = NB + (NH - NB) * (.06 + .055 * i); n = V(-.96, 0, .25); r = .150 + (.08 - .150) * (.06 + .055 * i); fr = frame(q + n * (r - .012), n + V(0, 0, .35), (0, 1, 0)); X, q2 = uv_sphere(1, 12, 10); s.add('mane', ap(fr, X * [.055, .016, .034]), q2, C('7A3B17'), 2)
     def pose(s, p, P):
         O = P.copy(); g = lambda k, d=0.: p.get(k, d); a, b = s.tag['skin'][0]; X = P[a:b]
-        if not hasattr(s, 'w'): s.w = (neck_s(X), *leg_w(X)); s.n0 = normals(X, np.array([q for q in s.f if max(q) < b]))
+        if not hasattr(s, 'w'): s.w = (neck_s(X), *leg_w(X)); s.n0 = normals(X, np.array([q for q in s.f if max(q) < b])); from scipy.spatial import cKDTree; ix = cKDTree(X).query(X, 6)[1]; s.n0 = s.n0[ix].sum(1); s.n0 /= np.linalg.norm(s.n0, axis=1, keepdims=True) + 1e-9
         Y = X.copy(); fat, hw = g('fat'), g('headfat')
         if fat: k = np.clip((X[:, 2] - .55) / .3, 0, 1) * np.clip((1.75 - X[:, 2]) / .3, 0, 1); Y += s.n0 * (fat * k)[:, None]
         if hw: Y += s.n0 * (hw * np.clip((X[:, 2] - 1.93) / .12, 0, 1))[:, None]

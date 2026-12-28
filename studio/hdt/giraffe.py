@@ -29,8 +29,8 @@ def big(t):
     early = n in ('tall', 'heart', 'twice', 'ankle', 'sock', 'thirst', 'split', 'flood', 'valve', 'bones', 'nerve')
     if early: p.update(horn=0., ear=0., mane=0., tail=0.)
     if n == 'tall':                                                             # a loaf of clay shoots up; the head goes empty
-        g = float(keys(u, [(0, .10), (.12, .02), (.75, 1.06, 'o'), (1.0, 1.0)])); wob = ring(u - .62, 2.6, 2.6) * .16; e = ss(w(0, 'brain') + .10, w(0, 'blood') + .25, t); leg = mix(.40, 1, g); hz = mix(.62, 1, g); body = T(0, 0, (leg - 1) * .93)
-        h0 = NB + V(0, 0, (leg - 1) * .93); hd = h0 + (NH - NB) * mix(.36, 1., g) + V(wob, 0, 0); p.update(body=body, leg=leg, fat=.05 * (1 - g), neckfat=mix(1.45, 1, g), head=T(hd + V(.24 * e, 0, -.34 * e * e)) @ R('y', wob * 1.2 + .95 * e) , t0=1.1, t1=.9, i_brain=ss(w(0, 'its') - .1, w(0, 'its') + .1, t), lids=mix(.25, .97, e), gaze=(0, -.7 * e), eyes=1.12 - .1 * e)
+        g = float(keys(u, [(0, .06), (.12, .0), (.75, 1.05, 'o'), (1.0, 1.0)])); wob = ring(u - .62, 2.6, 2.6) * .16; e = ss(w(0, 'brain') + .10, w(0, 'blood') + .25, t); leg = mix(.62, 1, g); hz = mix(.62, 1, g); body = T(0, 0, (leg - 1) * .93)
+        h0 = NB + V(0, 0, (leg - 1) * .93); hd = h0 + (NH - NB) * mix(.60, 1., g) + V(wob, 0, 0); p.update(body=body, leg=leg, fat=.018 * (1 - g), neckfat=mix(1.25, 1, g), head=T(hd + V(.24 * e, 0, -.34 * e * e)) @ R('y', wob * 1.2 + .95 * e) , t0=1.1, t1=.9, i_brain=ss(w(0, 'its') - .1, w(0, 'its') + .1, t), lids=mix(.25, .97, e), gaze=(0, -.7 * e), eyes=1.12 - .1 * e)
         p['pale'] = e
     if n in ('heart', 'twice'):
         k = back((t - w(0, 'heart') + .30) / .28, 2.6); pu = max(0, math.sin(2 * math.pi * t * 1.9)) ** 3 * min(1, k); r = ss(0, .75, u) if n == 'twice' else 0; low = 1 - r
@@ -51,7 +51,7 @@ def big(t):
     if n in ('hot', 'patch'): p.update(lids=.62 if n == 'hot' else mix(.62, .30, ss(.2, 1., u)), head=UP(.10 * (n == 'hot') + br, 0, -.03 * (n == 'hot')), earup=-.3 if n == 'hot' else .25 * ring(u - .2, 3, 3))
     if n == 'night': p.update(lids=mix(.35, .97, ss(w(8, 'naps') - .2, w(8, 'standing'), t)), head=UP(.22 * ss(w(8, 'naps'), w(8, 'up') + .2, t) + .03 * math.sin(t * 3)), gaze=(.5 * bump(t, P0[8] - .1, P0[8], w(8, 'so'), w(8, 'naps')), 0), wag=0)
     if n == 'birth': e = ss(w(8, 'birth') - .1, w(8, 'birth') + .1, t); p.update(lids=mix(.9, .05, e), eyes=1 + .15 * e, low=.35 * e, head=UP(-.06 * e + .01 * math.sin(t * 50) * e), earup=.6 * e, gaze=(0, .0))
-    if n in ('drop', 'up'): p.update(head=UP(.35 * ss(.5, 1.1, u) if n == 'drop' else .55), lids=.42, gaze=(0, .4))
+    if n in ('drop', 'up'): p.update(tail=1. if n == 'drop' else .001, head=UP(.35 * ss(.5, 1.1, u) if n == 'drop' else .55), lids=.42, gaze=(0, .4))
     if t >= D:                                                                  # the song: she nods along, eats, stands in the light
         b = bob(t); p.update(body=T(0, 0, -.045 * b) @ R('y', .015 * b), head=UP(.18 * b - .06, .02 * b, -.05 * b), lids=.45, earup=.25 * b, wag=.7 * math.sin(math.pi * (t - D) / .667))
         if n == 'plate': m = math.sin(2 * math.pi * (t - D) / .333); p.update(head=UP(.22 + .10 * m, .10, -.02 + .02 * m), lids=.55, gaze=(0, .3))
@@ -164,7 +164,7 @@ for i in range(46):
 HU = [(ell((0, 0, 1.42), (.13, .115, .15)), C('B7D3E8'), 0), (cap((0, 0, 1.10), (0, 0, 1.32), .062), C('B7D3E8'), .05), (cap((0, -.20, .98), (0, .20, .98), .10), C('B7D3E8'), .10), (ell((0, 0, .72), (.15, .22, .30)), C('B7D3E8'), .08), (ell((.13, 0, 1.40), (.035, .03, .035)), C('B7D3E8'), .02)]; v, f_, c = sculpt(HU, (-.35, -.42, .45), (.35, .42, 1.70), .015); hum, hd_ = skin('manskin'); hd_['xray'].default_value = 1.; hu = mesh('man', v, f_, c, [hum]); hb = []
 for i in range(7): X2, q2 = uv_sphere(1, 16, 12); hb.append((X2 * [.036, .044, .0125] + [-.01, 0, 1.115 + i * .034], q2, BONE)); hb.append((X2 * [.020, .010, .008] + [-.05, 0, 1.108 + i * .034], q2, BONE))
 for s_ in (-1, 1): X2, q2 = uv_sphere(1, 16, 16); an = np.arccos(np.clip(X2[:, 0], -1, 1)); hb.append((X2 * .026 + [.112, s_ * .045, 1.45], q2, np.where((an < .55)[:, None], C('2A1A12'), C('FFFFFF'))))
-hbo = mesh('manbones', *merge(hb), [mat('manbone', rough=.4, emit=.15)]); HM = lambda t: (lambda u: T(.86 , -.05, 1.02 - .9 * (1 - back((t - w(4, 'same') + .12) / .24, 1.5))) @ R('z', -2.6) if shot(t)[0] == 'bones' and t > w(4, 'same') - .13 else None)(0); place(hu, F, HM); place(hbo, F, HM)
+hbo = mesh('manbones', *merge(hb), [mat('manbone', rough=.4, emit=.15)]); HM = lambda t: (lambda u: T(.86 , -.05, .46 - .9 * (1 - back((t - w(4, 'same') + .12) / .24, 1.5))) @ R('z', -2.6) if shot(t)[0] == 'bones' and t > w(4, 'same') - .13 else None)(0); place(hu, F, HM); place(hbo, F, HM)
 # lunch: a branch with thorns, a tongue
 br_ = [tube(curve([(.9, .1, -.25), (.35, .03, -.03), (0, 0, .05), (-.16, 0, .16)]), np.linspace(.030, .012, 40), 10, C('7A4A2C'))]; r = np.random.default_rng(6); pth = curve([(.9, .1, -.25), (.35, .03, -.03), (0, 0, .05), (-.16, 0, .16)], 40)
 for i in range(26): p = pth[4 + i % 34 if i < 34 else 5] + 0; p = pth[4 + int(i * 1.35)]; a = i * 2.4; dr_ = V(-.25, math.cos(a), math.sin(a)); fr_ = frame(p, dr_, (1, 0, 0)); br_.append((ap(fr_, lathe([(.009, 0), (.005, .06), (.0008, .115)], 8)[0][:, [2, 0, 1]]), lathe([(.009, 0), (.005, .06), (.0008, .115)], 8)[1], C('FBF3DF')))
@@ -186,7 +186,7 @@ def lionhead():
     for j in range(54): a = 6.283 * j / 27 + (j // 27) * .11; d = V(-.35 - .35 * (j // 27), math.cos(a), math.sin(a)); L.append((ap(frame(V(-.03 - .06 * (j // 27), math.cos(a) * .10, math.sin(a) * .10), d, (1, 0, 0)), lv), lf, np.array(M) * (1.15 if j % 2 else .85)))
     return merge(L)
 lh = mesh('lion', *lionhead(), [mat('lionm', rough=.6, bump=.15, bscale=50)]); X2, q2 = uv_sphere(.030, 16, 12); le = mesh('lioneyes', np.concatenate([X2 + V(.128, y * .062, .035) for y in (-1, 1)]), q2 + [tuple(a + len(X2) for a in f_) for f_ in q2], mats=[mat('lioneye', C('FFE36B'), emit=3.)])
-LI = [(1.02, -.35, .16, 2.5), (.78, .95, .20, -2.3)]
+LI = [(.86, -.75, .20, -2.35), (1.02, -.15, .26, -2.5)]
 for i, (x, y, z, a) in enumerate(LI):
     H_, E_ = inst(lh, np.eye(4)), inst(le, np.eye(4)); fn = lambda t, x=x, y=y, z=z, a=a, i=i: (lambda k: T(x + .35 * (1 - k), y, z) @ R('z', a) @ R('y', .15) @ S(1.0) if shot(t)[0] == 'night' else None)(ss(-.05 + .12 * i, .25 + .12 * i, shot(t)[1])); place(H_, F, fn); place(E_, F, fn)
 lh.location = le.location = (0, 0, -9)
@@ -232,28 +232,28 @@ lit(lamp('SPOT', 'spotl', (-1.4, -2.6, 5.2), (.1, -.2, 1.), (1, .92, .72), 0, .1
 def cam(t):
     n, u = shot(t); L = LEN[n]; k = clamp(u / L); e_ = k * k * (3 - 2 * k)
     m = lambda a, b, q=None: mix(np.array(a, float), np.array(b, float), e_ if q is None else q); H = big(t).get('head', T(NH))[:3, 3]
-    if n == 'tall': g = float(keys(u, [(0, 0), (.12, 0), (.85, 1, 'o')])); e = ss(w(0, 'brain') - .1, w(0, 'blood') + .3, t); return m((1.55, -2.25, .95), (1.35, -4.3, 1.45), g) * (1 - e) + V(1.75, -2.65, 2.0) * e, m((.30, 0, .74), (.18, 0, 1.16), g) * (1 - e) + V(.50, 0, 1.78) * e, 34, 0, 0
+    if n == 'tall': g = float(keys(u, [(0, 0), (.12, 0), (.85, 1, 'o')])); e = ss(w(0, 'brain') - .1, w(0, 'blood') + .3, t); return m((1.45, -2.3, 1.15), (1.35, -4.3, 1.45), g) * (1 - e) + V(1.75, -2.65, 2.0) * e, m((.30, 0, 1.0), (.18, 0, 1.16), g) * (1 - e) + V(.50, 0, 1.78) * e, 34, 0, 0
     if n == 'heart': return m((1.05, -2.25, 1.28), (.85, -1.85, 1.18)), m((.20, 0, 1.12), (.19, 0, 1.06)), 34, 0, 0
     if n == 'twice': return m((1.0, -2.3, 1.25), (1.45, -3.2, 1.75), ss(0, .7, u)), m((.22, 0, 1.2), (.38, 0, 1.62), ss(0, .7, u)), 34, 0, 0
     if n in ('ankle', 'sock'): return (m((.95, -1.75, .38), (.80, -1.55, .30)), m((.05, 0, .30), (.07, 0, .26)), 38, 0, 0) if n == 'ankle' else (m((.80, -1.55, .30), (1.15, -2.7, .75)), m((.07, 0, .26), (.02, 0, .55)), 38, 0, 0)
-    if n == 'thirst': return m((1.65, -4.4, 1.35), (1.75, -3.6, .85), ss(.1, 1., u)), m((.35, 0, 1.12), (.62, 0, .72), ss(.1, 1., u)), 34, 0, 0
+    if n == 'thirst': return m((1.65, -4.4, 1.35), (1.75, -3.6, .85), ss(.1, 1., u)), m((.35, 0, 1.12), (.80, 0, .70), ss(.1, 1., u)), 34, 0, 0
     if n == 'split': return m((2.2, -3.5, .85), (2.6, -3.1, .75)), m((.55, 0, .62), (.55, 0, .52)), 36, 0, 0
     if n == 'flood': return m((1.75, -2.35, .80), (1.55, -1.75, .62)), m((.92, 0, .52), (1.0, 0, .36)), 34, 0, 0
     if n == 'valve': return m((1.30, -2.45, .95), (1.20, -2.05, .90)), m((.76, 0, .66), (.72, 0, .66)), 36, 0, 0
     if n == 'bones': q = ss(w(4, 'same') - .2, w(4, 'same') + .1, t); return m((1.30, -2.75, 1.70), (1.45, -3.0, 1.70), q), m((.40, 0, 1.64), (.56, 0, 1.62), q), 32, 0, 0
     if n == 'nerve': return m((1.35, -3.3, 1.75), (1.25, -3.6, 1.62)), m((.42, 0, 1.62), (.34, 0, 1.56)), 33, 0, 0
-    if n == 'tongue': return m((1.55, -1.75, 2.10), (1.42, -1.50, 2.05)), m((.86, 0, 2.02), (.88, 0, 2.02)), 36, 0, 0
+    if n == 'tongue': return m((1.55, -1.75, 2.10), (1.42, -1.50, 2.05)), m((.96, 0, 2.0), (1.0, 0, 2.0)), 36, 0, 0
     if n == 'hot': return m((1.7, -4.2, 1.35), (1.55, -3.9, 1.35)), V(.15, 0, 1.18), 36, 0, 0
     if n == 'patch': a = -1.20 + .62 * e_; return V(.1 + 4.2 * math.cos(a), 4.2 * math.sin(a), 1.35 - .25 * e_), V(.10, 0, 1.18), 36, 0, 0
     if n == 'night': return m((1.9, -4.4, 1.05), (1.7, -4.0, 1.15)), m((.25, 0, 1.22), (.25, 0, 1.25)), 38, 0, 0
     if n == 'birth': return m((1.75, -1.35, 2.20), (1.50, -1.05, 2.18)), V(.56, 0, 2.07), 36, 0, 0
     if n == 'drop': q = ss(w(9, 'two') - .02, w(9, 'two') + .40, t); sh_ = .02 * ring(t - w(9, 'two') - .40, 9, 7); return m((-.35, -3.9, 1.35), (-.45, -2.9, .62), q) + V(0, 0, sh_), m((-.30, 0, 1.12), (-.66, 0, .46), q) + V(0, 0, sh_), 36, 0, 0
     if n == 'up': return m((.35, -1.9, .34), (.25, -2.0, .46)), m((-.62, 0, .32), (-.66, 0, .50)), 36, 0, 0
-    if n == 'song': return m((.8, -4.9, 1.05), (.5, -4.7, 1.15)), m((.10, 0, 1.22), (.10, 0, 1.26)), 38, 0, 0
+    if n == 'song': return m((.8, -4.9, 1.05), (.5, -4.7, 1.15)), m((.10, 0, 1.50), (.10, 0, 1.52)), 42, 0, 0
     if n == 'plate': return m((2.0, -2.6, 2.05), (1.8, -2.25, 1.98)), m((.80, 0, 1.92), (.82, 0, 1.92)), 40, 0, 0
-    return m((.7, -5.0, 1.0), (.4, -4.3, .95)), m((.08, 0, 1.30), (.05, 0, 1.15)), 38, 0, 0
+    return m((.7, -5.0, 1.0), (.4, -4.3, .95)), m((.08, 0, 1.72), (.05, 0, 1.55)), 44, 0, 0
 def cam2(t): e, a, fv, ro, _ = cam(t); return e, a, fv, ro + .01 * math.sin(t * 1.3), float(np.linalg.norm(e - a))
-CMO = camera(F, cam2, 7.)
+CMO = camera(F, cam2, 18.)
 
 # ---------- labels, the sung words
 from screen import Screen
@@ -270,13 +270,13 @@ label('heart', on((.17, -.07, 1.03), 'b'), (.30, -.22), w(0, 'heart') - .1, C_['
 label('2x', on((.42, -.06, 1.75)), (.26, -.10), w(0, 'twice') + .12, C_['ankle'], .060)
 label('tight skin', on((.23, -.16, .22)), (.26, .22), w(1, 'compression') - .1, C_['thirst'])
 gap = lambda t: V(1.16, 0, .20)
-label('gap', gap, (.22, .20), w(2, 'reach') - .15, C_['split'])
+label('gap', gap, (-.26, -.10), w(2, 'reach') - .15, C_['split'])
 label('valves', on((.41, -.05, 1.60)), (.28, .22), w(3, 'valves') - .05, w(3, 'park') - .08)
 label('1 litre', on((.45, -.06, 1.72)), (.28, .20), w(3, 'park') - .05, C_['bones'], .046)
 for j in range(7): label(str(j + 1), on(NB + (NH - NB) * ((j + .5) / 7) + V(-.05, -.02, 0)), (-.20, .0), w(4, 'seven') + .085 * j, C_['nerve'], .034)
 label('throat', on((.60, 0, 1.99), 'h'), (.24, -.14), w(5, 'throat') - .1, w(5, 'by') + .0)
 label('heart', on((.17, -.07, 1.03), 'b'), (.32, -.06), w(5, 'heart') - .1, w(5, 'four') - .05)
-label('4.5 m', on(NB + (NH - NB) * .5 + V(.09, -.02, 0)), (.28, .04), w(5, 'four') - .02, C_['tongue'], .055)
+label('4.5 m', on(NB + (NH - NB) * .5 + V(.09, -.02, 0)), (-.26, .24), w(5, 'four') - .02, C_['tongue'], .055)
 label('2 m', lambda t: V(RX, .40, 2 * M_), (-.0 + .30, .20), w(9, 'two') - .05, C_['up'], .055)
 
 SC.sung(J['lines'], at, bob)

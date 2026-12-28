@@ -212,7 +212,7 @@ def cam(t):
     if n == 'show': return V(mix(-3.6, -2.7, e_), -.05, .10) + V(0, 0, sh_), V(1.2, 0, .10), 66, .10 * math.sin(1.6 * u)
     q = ss(0, 1, clamp(u / (LEN['cold'] - .55))); return PO + m((2.7, -1.7, .30), (.50, -2.15, .16), q), PO + m((.10, -.05, .20), (.06, -.40, .02), q), mix(40, 32, q), 0
 def cam2(t): e, a, fv, ro = cam(t); d = np.linalg.norm(np.asarray(a) - e); n = shot(t)[0]; d = {'fly': 2.2, 'back': 3.6, 'cm': 2.4, 'shed': 1.1, 'walk': 1.9, 'show': 2.1, 'face': .75}.get(n, d); return e, a, fv, ro, d
-CMO = camera(F, cam2, 9.); SC = Screen(F, cam2, CMO)
+CMO = camera(F, cam2, 18.); SC = Screen(F, cam2, CMO)
 dl = lambda y, z: (lambda t: V(.33 * (1 - min(1, math.hypot(y, z))) ** 1.25 - .02, y, z))
 SC.label('1 cm', dl(0, .98), (.30, .10), w(1, 'centimetre') - .15, C_['thin'], .060); SC.label('1 cm', dl(0, -.98), (.0, .0), 1e6, 1e6 + 1)
 SC.label('eardrum', dl(.0, .55), (.14, .30), w(1, 'paper') - .25, C_['shed'])

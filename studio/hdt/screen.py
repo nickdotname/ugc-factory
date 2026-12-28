@@ -11,7 +11,7 @@ class Screen:
         c = bpy.data.curves.new(w, 'FONT'); c.body = w; c.font = s.font; c.size = size; c.extrude = ex; c.offset = off; c.align_x = 'CENTER'; c.align_y = base; c.materials.append(m); o = bpy.data.objects.new(w, c); bpy.context.collection.objects.link(o); o.visible_shadow = False; return o
     def at(s, t, p):
         e, a, fv, ro, _ = s.cam(t); z = np.asarray(a, float) - e; z /= np.linalg.norm(z); x = np.cross(z, (0, 0, 1)); x /= np.linalg.norm(x); y = np.cross(x, z); d = np.asarray(p, float) - e; u, v = d @ x / (d @ z), d @ y / (d @ z); c, k = math.cos(ro), math.sin(ro); return V(u * c + v * k, -u * k + v * c)
-    def label(s, w, anchor, off, t0, t1, size=.040, DEP=.55):
+    def label(s, w, anchor, off, t0, t1, size=.040, DEP=1.):
         """off: where the word stands from the thing, in halves of the picture's height. DEP: near the lens, so that nothing gets in front."""
         o = s.text(w, size, s.lm, .0005); o2 = s.text(w, size, s.lo, .0004, size * .075); o2.parent = o; o2.location = (0, 0, -.002); X, q = lathe([(.0022, 0), (.0022, .84), (.0075, .84), (.0001, 1.)], 12); ar = mesh('arrow', X, q, mats=[s.lm]); X, q = lathe([(.0044, -.01), (.0044, .82), (.0112, .815), (.0002, 1.03)], 12); ab = mesh('arrowb', X * [1, .3, 1], q, mats=[s.lo])
         for z in (o, ar, ab): z.parent = s.ob; z.visible_shadow = z.visible_diffuse = z.visible_glossy = False
