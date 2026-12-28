@@ -1,4 +1,136 @@
 {
-  "generated_at": "2026-12-27T11:55:10.757639Z",
-  "items": []
+  "generated_at": "2026-12-28T09:35:10.327220Z",
+  "items": [
+    {
+      "id": "63ac0034-2fa6-461f-b942-efde3aea88a8",
+      "scheduled_for": "2026-12-28T12:52:00-05:00",
+      "rendered_at": "2026-12-28T09:35:10.327220Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-28/63ac0034-2fa6-461f-b942-efde3aea88a8.mp4",
+      "caption": "same gear, a different hole, a different flower\ngeometric drawing · satisfying drawing · math art · gear drawing\n🎧 Full Ride – @close__quarters #satisfyingart #geometry #mathart #drawing #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.426,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7486041f-00e7-42e5-a1c4-3ea2a38e1e24",
+      "scheduled_for": "2026-12-28T16:32:00-05:00",
+      "rendered_at": "2026-12-28T09:35:10.327220Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-28/7486041f-00e7-42e5-a1c4-3ea2a38e1e24.mp4",
+      "caption": "one pen at the start. count them at the end\n🎧 Hair of the Dog – @close__quarters #fourier #math #maps #geography #mathvisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.415,
+        "anchor_y": 0.65,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Hair of the Dog by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "29e0a2da-bac2-4f01-83e9-af4670092bbd",
+      "scheduled_for": "2026-12-28T20:12:00-05:00",
+      "rendered_at": "2026-12-28T09:35:10.327220Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-28/29e0a2da-bac2-4f01-83e9-af4670092bbd.mp4",
+      "caption": "forty-eight machines, started at different times, done on the same beat\n🎧 Full Ride – @close__quarters #fourier #math #maps #geography #mathvisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.319,
+        "anchor_y": 0.656,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
