@@ -22782,6 +22782,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "fixation",
+   "file": "fixation_s01_gags_103841.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "gags",
+   "seed": 103841,
+   "window": [
+    80.58,
+    92.4
+   ],
+   "plan": {
+    "t0": 80.58,
+    "t1": 92.4,
+    "trial": true
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "bakery",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23065,7 +23099,15 @@
   },
   "gags": {
    "verse": [
-    "hair"
+    "hair",
+    "bakery"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   },
   "rhymes": {
@@ -23218,6 +23260,15 @@
    "words": {
     "none": 0.0,
     "sung": 1.0
+   }
+  },
+  "gags": {
+   "opener": {
+    "none": 3.0,
+    "glass": 1.0,
+    "phone": 1.0,
+    "balloon": 1.0,
+    "dominoes": 0.0
    }
   }
  },
@@ -23500,7 +23551,14 @@
   },
   "gags": {
    "verse": [
-    "hair"
+    "bakery"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   },
   "rhymes": {
@@ -23557,7 +23615,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "band": null,
    "lofi": 4,
@@ -23567,7 +23625,8 @@
    "gags": null,
    "rhymes": null,
    "bandworlds": null,
-   "breakdown": null
+   "breakdown": null,
+   "lyricmat": null
   },
   "subjects": {
    "band": 8,
@@ -23578,7 +23637,8 @@
    "gags": 0,
    "rhymes": 1,
    "bandworlds": 7,
-   "breakdown": 3
+   "breakdown": 3,
+   "lyricmat": 0
   },
   "extra": [
    "bandworlds",
