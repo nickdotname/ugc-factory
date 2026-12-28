@@ -95,9 +95,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ae0b16c9-23fb-4717-a2a3-6a4f6bddfd0e",
           "last_error": null,
           "scheduled_for": "2026-12-29T18:20:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "Talk, one part, then everything at once\nTalk – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
