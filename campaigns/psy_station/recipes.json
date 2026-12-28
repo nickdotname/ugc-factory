@@ -11693,6 +11693,179 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_tripintro_224986.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "tripintro",
+   "seed": 224986,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.56,
+    "t1": 111.06,
+    "trial": true
+   },
+   "knobs": {
+    "place": "funeral",
+    "plot": "gone",
+    "message": "Mood: Inappropriate / grandma: awake?",
+    "wallpaper": "rose",
+    "flavor": "realm",
+    "angle": "close",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_tripintro_868851.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "tripintro",
+   "seed": 868851,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "t0": 101.28,
+    "t1": 116.28
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "slides",
+    "message": "You take a huge hit / before the math test",
+    "wallpaper": "sky",
+    "flavor": "mandala",
+    "angle": "game",
+    "entities": "jesters",
+    "duo": "elf",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_tripintro_445991.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "tripintro",
+   "seed": 445991,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "t0": 92.6,
+    "t1": 115.1,
+    "trial": true
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "second",
+    "message": "Reality -50 / vibes +500",
+    "wallpaper": "mustard",
+    "flavor": "realm",
+    "angle": "low",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "full_ride",
+   "file": "full-ride_s01_tripintro_135576.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 135576,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "t1": 22.58
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "prediction",
+    "message": "Social -50 / pass the potatoes",
+    "wallpaper": "mustard",
+    "flavor": "mandala",
+    "angle": "close",
+    "entities": "place",
+    "duo": "santa",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12733,16 +12906,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / off to the DMT realm",
-    "Fun +1000 / reality: loading...",
-    "Third eye: OPEN / please do not disturb",
-    "You close your eyes / and the room melts",
-    "You hear colours / Fun: maxed out",
-    "Reality -50 / vibes +500",
-    "The walls breathe / just a little",
-    "Leaving the body / back in 3 minutes",
-    "Mind: expanding / please wait...",
-    "Ego: deleted / vibes: immaculate"
+    "You take a huge hit / family dinner in 5 min",
+    "Social -50 / pass the potatoes",
+    "Family dinner / the roast is staring"
    ],
    "wallpaper": [
     "teal",
@@ -12782,11 +12948,11 @@
     "jesters"
    ],
    "plot": [
-    "breathing",
-    "haunted",
-    "lamp",
-    "oven",
-    "second"
+    "gravy",
+    "grace",
+    "seconds",
+    "prediction",
+    "selfmodel"
    ],
    "acts": [
     "one",
@@ -13096,38 +13262,33 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": null,
-   "tripintro": 20,
+   "tripintro": null,
    "triptake": null,
    "medium": null,
-   "harmo": 7,
-   "mind": 32,
-   "spirit": null,
+   "harmo": 3,
+   "mind": 3,
+   "spirit": 17,
    "holo": 14,
-   "gags": null,
-   "lyricmat": null,
    "psy": 9,
    "tale": null
   },
   "subjects": {
    "sides": 2,
-   "tripintro": 20,
+   "tripintro": null,
    "triptake": null,
    "medium": 6,
-   "harmo": 3,
+   "harmo": null,
    "mind": 32,
    "spirit": 17,
    "holo": 3,
-   "gags": 0,
-   "lyricmat": 0,
    "psy": 9,
    "tale": 0
   },
   "extra": [
    "harmo",
-   "holo",
    "medium",
    "mind",
    "spirit",
@@ -13135,6 +13296,8 @@
    "triptake"
   ],
   "winners": [
+   "harmo",
+   "tripintro",
    "triptake"
   ]
  }
