@@ -202,6 +202,8 @@ VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused targ
 VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the samples): +50,000 or x2, 100 blocks x2 or one x3: the hopeless side wins on a bar line
 VISUAL.update(finespin='finespin_video.py', stillswim='stillswim_video.py')   # 2026-12-26, rotation.illusions and eye.trick.lab, paused until Dylan has seen the samples
 VISUAL['freeze'] = 'freeze_video.py'   # rotation.illusions (2026-12-23, paused target until Dylan has seen the sample): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
+VISUAL['remade'] = 'remade_video.py'   # retro.vibes.arcade (2026-12-27, paused until Dylan has seen the sample): an old kind of game that turns into a real, lit thing while it is played; wayin: a field of blocks behind three walls with one gap each; moth: a maze whose lamps are eaten
+VISUAL['toys'] = 'toys_video.py'       # nostalgia.hub.vhs (2026-12-27, paused until Dylan has seen the sample): a toy everybody had, doing the one thing it did; first the water ring toy with one ring left
 VISUAL['crush'] = 'crush_video.py'   # physics.bounce.lab (live 2026-12-27, Dylan: "This is all good"): an octopus squeezes what is in the ring; what she catches becomes two
 VISUAL['ring'] = 'ring_video.py'       # physics.bounce.lab (2026-12-27, live: Dylan, after two reels he sent): a machine doubles what is in a ring on the beat until it goes on the drop
 VISUAL['restore'] = 'restore_video.py'   # zoom.into.art (2026-12-27, live: Dylan): a painting under brown varnish, a cotton swab, the face last
@@ -1018,6 +1020,7 @@ WHOLE |= {'finespin', 'stillswim'}; OWN_CREDIT |= {'finespin', 'stillswim'}; SUB
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'shadowplay', 'mirrorshape'}; OWN_CREDIT |= {'shadowplay', 'mirrorshape'}; SUBJECT.update(shadowplay='toy', mirrorshape='pair')      # 2026-12-24, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'afterglow'}; OWN_CREDIT |= {'afterglow'}; OWN_SOUND |= {'afterglow'}; SUBJECT.update(afterglow='place')      # 2026-12-24, whole beats to the song's drop; its sound is stare's own mix (no vocal, the drums held until the drop)
+WHOLE |= {'remade', 'toys'}; OWN_CREDIT |= {'remade', 'toys'}; SUBJECT.update(remade='game', toys='toy')      # 2026-12-27; both run to their song's own drop (ring_video.DROPS), whatever stretch they are given
 WHOLE |= {'ring', 'restore', 'crush'}; OWN_CREDIT |= {'ring', 'restore', 'crush'}; SUBJECT.update(ring='thing', restore='work', crush='palette')      # 2026-12-27; ring runs to its song's own drop (ring_video.DROPS), whatever stretch it is given
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first

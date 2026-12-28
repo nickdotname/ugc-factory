@@ -27,7 +27,7 @@ HASHTAG = re.compile(r"(?<![\w#])#\w+")
 #: The kw knob's options, drawn evenly.
 KW_MODES: tuple[str, ...] = ("none", "line", "brackets")
 #: Knobs a keyword key can be split by: `<style>-<value>` beats `<style>` for a clip whose recipe has that value.
-KW_KNOBS: tuple[str, ...] = ("scene", "kind", "topic", "test", "reel", "source", "place", "field", "format")
+KW_KNOBS: tuple[str, ...] = ("scene", "kind", "topic", "test", "reel", "source", "place", "field", "format", "game", "toy")
 KEYWORDS_FILE = "keywords.yaml"
 #: A keyword line is 3-6 plain search terms.
 KW_MIN_TERMS, KW_MAX_TERMS = 3, 6
