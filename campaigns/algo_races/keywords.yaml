@@ -61,3 +61,12 @@ phonebook:
 boarding:
   - [plane boarding, boarding methods, simulation, algorithms]
   - [airplane, queue, algorithm race, coding]
+crossing:
+  - [roundabout, traffic lights, traffic simulation, algorithms]
+  - [four way stop, driving, algorithm race, coding]
+checkout:
+  - [checkout line, queue theory, simulation, algorithms]
+  - [grocery store, waiting in line, algorithm race, coding]
+socks:
+  - [matching socks, laundry, sorting algorithm, algorithms]
+  - [hash table, sorting, algorithm race, coding]

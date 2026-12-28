@@ -1406,6 +1406,27 @@ targets:
     experiment: true
     per_night: 0
     join: 24
+  - campaign: algo_races     # studio/crossing_video.py (2026-12-27): one crossing, 32 cars, four rules
+    style: crossing
+    paused: true             # until Dylan has seen the sample; see phonebook
+    trial: true
+    experiment: true
+    per_night: 0
+    join: 24
+  - campaign: algo_races     # studio/checkout_video.py (2026-12-27): one shop, 30 shoppers, four ways to stand in line
+    style: checkout
+    paused: true             # until Dylan has seen the sample; see phonebook
+    trial: true
+    experiment: true
+    per_night: 0
+    join: 24
+  - campaign: algo_races     # studio/socks_video.py (2026-12-27): one pile, twelve pairs, four ways to pair it
+    style: socks
+    paused: true             # until Dylan has seen the sample; see phonebook
+    trial: true
+    experiment: true
+    per_night: 0
+    join: 24
   - campaign: algo_races     # studio/poolbot_video.py (2026-12-27): vacuum's race on the bottom of a green pool
     style: poolbot
     paused: false            # live 2026-12-27: Dylan saw the sample ("it's all good")

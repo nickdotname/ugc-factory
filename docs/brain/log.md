@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-27 (Dylan: "keep doing other visual races ... with actual objects", then "Love all these other ideas as well!"): five races with everyday objects for algorithm.races, all **paused** until he has seen the samples: `phonebook`, `boarding`, `crossing`, `checkout`, `socks` (studio/realrace.py: finish on the song's biggest lift, render in parts that go on after a restart; studio/stage3d.py: the small 3D stage). Each shown race is picked to be close, and [[styles]] says how often each method really wins. [[styles]]
 - 2026-12-27 (night): Dylan saw the brick wall, the moth maze and the ring toy ("Yea these are good"): remade live on retro.vibes.arcade in insides' place; toys waits for its second toy. Frog Game level 2 booked.
 - 2026-12-27 (evening, Dylan: "old games in a modern restyling", "different toys that people remember", and then a maze chase with a character of our own): **`remade`** (retro.vibes.arcade: `wayin`, blocks behind three walls and one ball; `moth`, a moth that eats the lamps of a maze) and **`toys`** (nostalgia.hub.vhs: the water ring toy, one ring left), both **paused** until he has seen the samples; a ray tracer of our own instead of Blender. [[reviews/2026-12-27-remade]], [[styles]]
 - 2026-12-27 (night): Dylan saw artstory and gears ("These are good"): gears live on fourier.reveal, one a day in mystery's place, the fuller wheels leading; the Van Gogh story booked by hand on zoom.into.art; tiny.code.loops draws its picture at full width.

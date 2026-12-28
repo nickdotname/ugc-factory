@@ -1,5 +1,6 @@
 """algorithm.races' races with everyday objects: the phone book and the plane. The rules that make them honest."""
-import os, sys
+import os, shutil, sys
+import pytest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(REPO, 'studio'))
 import boarding as B
 import phonebook as P
@@ -30,3 +31,23 @@ def test_everybody_sits_once_and_nobody_passes_in_the_aisle():
 
 def test_the_same_people_with_the_same_bags_board_every_plane():
     logs = [B.board(p, 4)[1] for p in ('back', 'any')]; assert all(logs[0][k]['bag'] == logs[1][k]['bag'] for k in logs[0])
+
+
+def test_the_shop_serves_everybody_once_and_one_line_keeps_its_order():
+    import checkout as C
+    for plan in ('one', 'short', 'items', 'express'):
+        R = C.run(plan, 5); assert R['last'] < 60 and len(R['done']) == C.N
+        for f in R['F'][::20]: at = [q[4] for q in f if q[2] == 2]; assert len(at) == len(set(at))      # one shopper at a till
+
+
+def test_every_pair_of_socks_is_a_pair():
+    import socks as X
+    for plan in ('twin', 'table', 'colour'):
+        R = X.run(plan, 3); assert len(R['pairs']) == X.PAIRS and all(a // 2 == b // 2 for _, a, b, _ in R['pairs']) and len({a // 2 for _, a, _, _ in R['pairs']}) == X.PAIRS
+
+
+def test_no_two_cars_touch_and_all_get_through():
+    np = pytest.importorskip('numpy')
+    if not shutil.which('gcc'): pytest.skip('no compiler')
+    import crossing as X
+    for plan in X.RULES: R = X.drive(plan, 4000); assert np.isfinite(R['last']) and X.touch(R) > 1.7
