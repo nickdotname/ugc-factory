@@ -333,6 +333,7 @@ Every like and comment gives the band one dollar.
 
 
 
+
 # Day 7 (2026-12-28). Nobody voted on day 6 (four likes, no comments), so Gary votes: stay married. Half the building makes the band HIS landlords; they
 # fine him with his own rules (day 2's dogs, day 4's kayak, day 5's scream), buy suits with it and turn into him. Their half is the bottom one, with
 # the hole, the pipe and the boiler; the song is "68 degrees", which is what a New York landlord owes a tenant by day. The flood lifts day 4's
@@ -366,7 +367,7 @@ def _E7():
     E += [
     [("They spend it all on suits.", S('two', set='sun', cast=DUO('proud', 'proud'), stamp=('SUITS', 'yellow', 'suits'), debt=(4, 'suits', 'THE BAND HAS'), sfx=[('win', 'suits', .7)])),
      ("And clipboards.", S('twoV', set='coral', clip=BOTH, cast=DUO('phone', 'phone'), look=dict(red=[0, 0], blue=[0, 0]), sfx=[('pop', .15), ('pop', .4)])),
-     ("By lunch, they give a pigeon a ticket.", S('P7', prop='pigeon:', clip=BOTH, fine=1.2, cast=dict(red=P('phone', -.62, .3, .3), blue=P('phone', .62, .3, -.3)), look=dict(red=[.3, -1], blue=[-.3, -1]), sfx=[('hit', 'ticket')])),
+     ("By lunch, they give a pigeon a ticket.", S('P7', prop='pigeon:', clip=BOTH, foc=1.05, fine=1.2, cast=dict(red=P('phone', -.62, .3, .3), blue=P('phone', .62, .3, -.3)), look=dict(red=[.3, -1], blue=[-.3, -1]), sfx=[('hit', 'ticket')])),
      ("By dinner, they have mustaches.", S('two', set='plum', stache=1, clip=BOTH, cast=DUO('arms', 'arms'), sfx=[('pop', 'mustaches'), ('boing', 'mustaches', .6)], hold=.1)),
      ("They turned into Gary.", S('trio', set='sea', stache=2, cast=dict(red=P('blank', -.70, .1, .12), gary=P('freeze', 0, .45, 0), blue=P('blank', .70, .1, -.12)), move=(0, 0, -.5), stamp=('3 GARYS', 'yellow', 'Gary'), sfx=[('boom', 'Gary')], hold=.5))]]
     st['stache'] = 1
