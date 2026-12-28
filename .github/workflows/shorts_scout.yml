@@ -1,0 +1,48 @@
+name: shorts scout
+
+# What is blowing up on YouTube Shorts in three of our niches a day, through YouTube's own API (scripts/shorts_scout.py).
+# Writes cqdash/shorts.json; posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: pages to look at (blank = today's three)
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 12 * * *"
+  push:
+    branches: [scout-try]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-scout
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Look
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          PAGES: ${{ inputs.pages }}
+        run: python scripts/shorts_scout.py $PAGES
+      - name: Keep the list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cqdash/shorts.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "shorts scout [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 4)); done
+          exit 1
