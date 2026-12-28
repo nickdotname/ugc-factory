@@ -7412,6 +7412,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_timing_265764.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "timing",
+   "seed": 265764,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "caption": "keep the beat",
+    "source": "stems",
+    "hits": [],
+    "final": 1183,
+    "traps": [],
+    "levels": [
+     7.062,
+     13.935,
+     24.202
+    ],
+    "half_time": true,
+    "trial": true
+   },
+   "knobs": {
+    "test": "blackout",
+    "palette": "night",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrllM1u00AQx+30Bbx2cs9udnuu1x9wpF47vWdtBy7lENupuDZN1UOFBFXVA+oJpJ5AlSj9kHoC9VIkrhxQHwAp8AIoj5Awa5MC4kOVipAQq/FqdrU7tuc3/9EMXTNqWrOGsKnhGrItZZye7FtiKY8lLWJ32C+wQ0XmOZI5scc7dRzUsahzp3Iadsz47fTFgC1K5dsxPdzcC2Bf0q2HbO90tP2QcdnALuN3J+NHr8sILSLo+Zvx+gPKBVXxJQ2k8kkYJkU3StNs2I6yqJukw/52nm4UeT5MXBF7cebFg7aTRHAYDHbgLuEt4lBl4HBL+8XAhpqJjdSxhWpPN5COjC++ZswMfKRjYmJcLpHuxG3R81BTLeGlofQc4fJbuqabxDaRaUHMKghZ0FHzh3frCCETzQZcIC1OSItgDEtDPTrCSENI+824Mq84bwehJ0LP6ShYdmUVr4QFd7qHAxaUvILEe7t5JCQDXmcHPkA5euIHkhHPX7s/me5+kJICLx56o4+T4+duycuNkyjPI5X5MEqKfsWrrXglw5XtvNjoZxUvf8bLu+TlXI8XQpfp/UO87L/Cq1kDZFjxqh/vWwaeI2HixhGICNlzmFOnQwkAWrSUrABNZ6av1D8c+rZsVPrKlo8GPaCp9PV4a/74dJSvlvpyGF+ePv30rtSXBak+v5hW+oI8q8yDvgKK3ehbfaWgr5Wf6mvGS15XX/8Sr/+mDqu+AXUIc5ImIk3gwxBXZcNDV1lVh50GmCpF1efneTwv760PemXP7zGx1n6/0+cxPXt18/xivHOwJHqMRDeS3emzyVisMhxQ+P3ReHry0q/qUGTdYgsSwnj4tQ6/6xv51fuG+Rmp/Bqn",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
