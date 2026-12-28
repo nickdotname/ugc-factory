@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-ca6b8387-bd75-49c6-bdd7-414a6b9d5d0f",
   "notify_subscribers": false,
+  "published_at": "2026-12-28T00:01:42.149574+00:00",
   "scheduled_for": "2026-12-28T00:00:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "Long grass forgives nothing",
   "upload_size": 2527553,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnGsUJzIK8EzzrYzjofbS4izjEsj-KoR9lsFKT8_-zEv9EeFcdXBBDILNrbbfE-welLFOFbDYaUy05gZOFTqAxpdqKJVQnSbXyGFJqnD5kM",
+  "video_id": "n-NYvXGHk-s",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4"
 }
