@@ -468,6 +468,41 @@
     "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
+  },
+  "sweeper": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "avenue",
+    "cafe",
+    "corner",
+    "market",
+    "park",
+    "plaza"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
   }
  },
  "nightly": [
@@ -7144,6 +7179,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s05_sweeper_596453.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "sweeper",
+   "seed": 596453,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "t0": 102.3,
+    "land": 13.13,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 455,
+    "at_the_line": {
+     "greedy": 1.0,
+     "spiral": 0.602,
+     "nearest": 0.994,
+     "rows": 0.993
+    },
+    "missed": 9,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "market",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF1EGO0zAUBuAzVAwLlpNMqNqlHdopEgua15mGJbEz6SybxClrarsXGDsXGIPEEtE5AnfhNNhNSqOKbhCUX5EiK7Hzvjwnvd7pXABNU2pDoPcc5SNUBFESoOQKfxwIM+EPMTexKvrT7XBpxmQ7fL/tT9cDbq65WKzNtSKA1i+nxSsoRhEA5C9yM8jXg+RxUuT9tyZO1JyYONe3aD1QnyaKv+NP45qm7YKPw+W3gNpCLr1dLnt/J13XRUgIEIDGRRZazQVvXdFvXBlXmS7C1gV0Zl1FXwrGyrjjuqF6xXS1d2Var/6bixy5Aui6SCzUXPNMWBcJMZmBPRoXGe9ct0xUDCiYReuSfEbijouCuD+rC0641H1+cM21yJxLd12kdTHG6F3Vuu6YvqFy07rkRrFq78pKM0rFoji7q1aZKBeicYmNa4R5fXCxSgi3D3cucuhX16WllOyX67OU+thVMVGeeR/WciP43iXtgDG1d8mVrVAeXLB33bYuJjsuG+ua141L1vb7ShoXq6pzuOjuzQN2FVqXlOWqdj+HxiVSc8pFjlyy40q7rrKSzmX7Zbco+2euZ5ikzLIgwtZV0JkFer57Qpk5F4kwD1EZwPcvH8wDPL35+mOyJJlzkcQjPiqucDmzs0IP7ab5GDC2J89HdgRhxDBqSvYCAqMEI+S7Gzzs4jdX/sz1E0jMoO8=",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -7262,6 +7345,12 @@
    }
   },
   "poolbot": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "sweeper": {
    "floor": {
     "plain": 2.0,
     "name": 1.0
@@ -7708,6 +7797,41 @@
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
     "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
+  },
+  "sweeper": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "avenue",
+    "cafe",
+    "corner",
+    "market",
+    "park",
+    "plaza"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   }
