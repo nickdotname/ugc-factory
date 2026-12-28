@@ -6,8 +6,8 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 CLERK, GUY, OLD = 'flat', 'guy_dry', 'elder'
 # line: (take, first word, last word + 1)
-PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a0', 0, 3), 'c2': (CLERK + '-a0', 3, 8), 'c3': (CLERK + '-b0', 0, 3), 'c4': (CLERK + '-b0', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c0', 0, 8), 'g4': (GUY + '-b2', 6, 9),
-        'c7': (CLERK + '-d0', 0, 5), 'g5': (GUY + '-c1', 0, 8), 'g6': (GUY + '-c1', 8, 14), 'c8': (CLERK + '-d0', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e0', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f0', 0, 9)}
+PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a0', 0, 3), 'c2': (CLERK + '-a0', 3, 8), 'c3': (CLERK + '-b0', 0, 3), 'c4': (CLERK + '-b0', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c0', 0, 8), 'g4': (GUY + '-b2', 6, 10),
+        'c7': (CLERK + '-d0', 0, 5), 'g5': (GUY + '-c1', 0, 9), 'g6': (GUY + '-c1', 9, 15), 'c8': (CLERK + '-d0', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e0', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f0', 0, 9)}
 SR = 48000
 
 

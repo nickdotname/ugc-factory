@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import timeline as T
 SR, FPS = 48000, 30; W, H = 1080, 1920
-FONT = os.path.join(HERE, 'fonts'); SUBS = {'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
+FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
 
 
 def bed(n):
@@ -20,7 +20,7 @@ def ding():
     t = np.arange(int(1.6 * SR)) / SR; return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((2093, .5, .5), (4310, .35, .28), (5630, .2, .2), (7900, .12, .1))) * np.minimum(1, t / .001)
 def thud(seed, f=110): t = np.arange(int(.3 * SR)) / SR; return .8 * np.sin(2 * np.pi * f * t * (1 - .5 * t)) * np.exp(-t / .05) + .5 * np.pad(noise(.12, 300, 2600, .025, seed), (0, len(t) - int(.12 * SR)))
 def slide(d, seed): x = noise(d, 220, 1500, 9, seed, .08); t = np.linspace(0, 1, len(x)); return x * np.sin(np.pi * t) ** .6 * (1 + .5 * np.sin(2 * np.pi * 23 * t * d))
-def step(seed): return .6 * noise(.10, 120, 900, .022, seed) + .3 * noise(.05, 1500, 4000, .01, seed + 1)
+def step(seed): return .6 * noise(.10, 120, 900, .022, seed) + .3 * noise(.10, 1500, 4000, .01, seed + 1)
 
 
 def hall_verb(x, wet=.16, d=1.1, seed=4):
@@ -59,13 +59,13 @@ def titles():
         d = ImageDraw.Draw(Image.new('L', (8, 8))); L = [[]]
         for w in s.split(): L[-1].append(w); (len(L[-1]) > 1 and d.textlength(' '.join(L[-1]), font=font) > mw) and (L[-1].pop(), L.append([w]))
         return [' '.join(q) for q in L]
-    q = f('title.ttf', 74); out.append((0, 2.55, card(['what if everything', 'you ever lost', 'is in one place?'], q, 300, gap=1.14)))
+    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card(['what if everything', 'you ever lost', 'is in one place?'], q, 300, gap=1.14)))
     for i, who, _g, text in T.LINES:
         if who == 'laugh': continue
-        fo = f('italic.ttf' if who == 'clerk' else 'plain.ttf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
+        fo = f('Inter-SemiBoldItalic.otf' if who == 'clerk' else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
         for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, 1392)))
-    out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('credit.ttf', 34), 1478, (255, 246, 226)))); return out
+    out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('LiberationSans-Regular.ttf', 34), 1478, (255, 246, 226)))); return out
 
 
 def main(a):

@@ -30,7 +30,7 @@ jobs:
           elif what != 'none':
               sys.path.insert(0, 'studio/painted'); import timeline as T
               num = [x for x in w[1:] if re.fullmatch(r'\d+', x)][-2:] or ['60', '24']; args = ' '.join(num); N = T.N; f = []
-              if what == 'stills': f = [min(N - 1, round(float(t) * 30)) for t in w[1].split(',') if re.fullmatch(r'[\d.]+', t)]; k = min(8, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]
+              if what == 'stills': f = [min(N - 1, round(float(t) * 30)) for t in w[1].split(',') if re.fullmatch(r'[\d.]+', t)]; k = min(12, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]
               else:
                   a, b = 0, N
                   if what == 'part': a, b = [round(float(x) * 30) for x in w[1].split('-')]; b = min(b, N)
