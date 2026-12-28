@@ -132,6 +132,6 @@ class Video(Board):
     def words(self, o, f):
         im = Image.fromarray(o); d = ImageDraw.Draw(im, 'RGBA'); a = 1 - ease((f - 84) / 12); T = F['text']
         if a > 0: d.text((W / 2, 232), 'it eats the light', font=pixfont(92), fill=(*T, int(255 * a)), anchor='mm'); d.text((W / 2, 1482), 'they need the dark', font=pixfont(66), fill=(*F['bat'], int(255 * a)), anchor='mm', stroke_width=0)
-        b = ease((f - 100) / 12) * (1.0 if f >= self.land else ease((self.cam[f][3] - 1700) / 180))
+        b = ease((f - 100) / 12) * (ease((f - self.land - 11) / 9) if f >= self.land else ease((self.cam[f][3] - 1700) / 180))
         if b > .02: d.text((W / 2, 232), '%d' % self.count[f], font=pixfont(120), fill=(*T, int(255 * b)), anchor='mm', stroke_width=4, stroke_fill=(14, 8, 18, int(150 * b)))
         d.text((W / 2, 1560), self.credit, font=fit(self.credit, 'DejaVuSansMono-Bold.ttf', 30, 860), fill=(236, 206, 170), anchor='mm', stroke_width=4, stroke_fill=(18, 12, 22)); return np.asarray(im)

@@ -121,7 +121,7 @@ class Video(Base):
         return self.words(np.ascontiguousarray(o), f)
 
     def words(self, o, f):
-        im = Image.fromarray(o); d = ImageDraw.Draw(im, 'RGBA'); u = ease((f - self.real.max() + 24) / 24.0); col = mix(FLAT['text'], (70, 44, 28), u); n = '{:,}'.format(self.left[f]); z = self.cam[f][3]; a = 1.0 if f >= self.land else ease((z - 1700) / 180)
+        im = Image.fromarray(o); d = ImageDraw.Draw(im, 'RGBA'); u = ease((f - self.real.max() + 24) / 24.0); col = mix(FLAT['text'], (70, 44, 28), u); n = '{:,}'.format(self.left[f]); z = self.cam[f][3]; a = ease((f - self.land - 9) / 9) if f >= self.land else ease((z - 1700) / 180)
         if a > .02: d.text((W / 2, 236), n, font=pixfont(120), fill=(*col, int(255 * a)), anchor='mm')
         if f < 75: d.text((W / 2, 1478), 'one way in', font=pixfont(66), fill=mix(FLAT['bg'], FLAT['text'], 1 - ease((f - 62) / 12)), anchor='mm')
         d.text((W / 2, 1560), self.credit, font=fit(self.credit, 'DejaVuSansMono-Bold.ttf', 30, 860), fill=mix((150, 200, 150), (72, 46, 30), u), anchor='mm', stroke_width=int(round(5 * u)), stroke_fill=mix(FLAT['bg'], (238, 228, 210), u)); return np.asarray(im)
