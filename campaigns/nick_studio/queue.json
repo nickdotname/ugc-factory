@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-28T11:34:13.755536Z",
+  "generated_at": "2026-12-28T13:25:08.861246Z",
   "items": [
     {
-      "id": "768269f4-0cad-4293-88b8-039978b7a3f5",
+      "id": "86b9b973-30fc-45c2-a9c6-a571da064ca9",
       "scheduled_for": "2026-12-28T17:30:00-05:00",
-      "rendered_at": "2026-12-28T09:33:57.577383Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-28/768269f4-0cad-4293-88b8-039978b7a3f5.mp4",
-      "caption": "every band has one of these conversations\nFixation – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
+      "rendered_at": "2026-12-28T13:25:08.861246Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-28/86b9b973-30fc-45c2-a9c6-a571da064ca9.mp4",
+      "caption": "nobody was hurt. nobody was helped\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.63,
-        "anchor_y": 0.272,
+        "anchor_x": 0.275,
+        "anchor_y": 0.526,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "fixation",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Fixation by @close__quarters, off EDUCATION",
+      "first_comment": "this is Notta Problem, from the album EDUCATION by @close__quarters",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b325fad08f19e7bb3fc3787",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T17:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "every band has one of these conversations\nFixation – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Fixation — Close Quarters · EDUCATION"
+        "instagram": "nobody was hurt. nobody was helped\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
