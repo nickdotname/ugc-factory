@@ -1,22 +1,82 @@
 [
  {
-  "name": "v3-1a",
-  "text": "[hushed] Everything you're about to hear in the next few seconds... is just ELECTRICITY."
+  "name": "v3-2a",
+  "text": "[curious] To see what they disagreed about, you only need ONE idea. If you push electricity back and forth through a speaker 110 times a second, you get a low note. DOUBLE it, and you get the same note, one octave up."
  },
  {
-  "name": "v3-1b",
-  "text": "[bright] There's no string in there, no drum, and nobody's BLOWING into anything. It's a synthesizer, and it can make sounds that don't belong to anything... at ALL."
+  "name": "v3-2b",
+  "text": "[storytelling] Now say you want it to play a TUNE. In the fifties, you'd set a knob for each note, record them one at a time, [amused] then cut up the tape with a RAZOR blade and stick them together in order."
  },
  {
-  "name": "v3-1c",
-  "text": "[amused] So it's a pretty STRANGE thing to stick a piano on. [animated] Piano keys are there to throw HAMMERS at strings, and there aren't any hammers in here... or any strings."
+  "name": "v3-2c",
+  "text": "[amused] It works, but it takes FOREVER. [intrigued] So around 1960, a few engineers start writing about a way for electricity to turn the knob FOR you. You run a second wire into the machine, and you never HEAR what's on it. All it does is say how high the note should be."
  },
  {
-  "name": "v3-1d",
-  "text": "[storytelling] In the early sixties, two people in America were building this machine at the SAME time, and neither one knew about the other. [playful] One of them put the piano keys on... and the other one WOULDN'T."
+  "name": "v3-2d",
+  "text": "Every time you add one volt, the note goes up an octave. So zero, one, two, three volts gets you 110... 220... 440... 880."
  },
  {
-  "name": "v3-1e",
-  "text": "[playful, quick] The keys won, by a LOT. But I want you to hear BOTH machines, and at the end, you can tell ME if the right one won."
+  "name": "v3-2e",
+  "text": "[intrigued] And that means whatever you hook up to that wire... gets to play the tune. So what do you put on the OTHER end?"
+ },
+ {
+  "name": "v3-3a",
+  "text": "[storytelling] It's late 1963, and Bob Moog is at a conference for music teachers in Rochester, New York. He's a physics student who builds THEREMINS, which you play by waving your hands near two antennas, without touching ANYTHING."
+ },
+ {
+  "name": "v3-3b",
+  "text": "[amused] Business is... slow. [brighter] Then a music professor named Herb Deutsch walks in, and they get talking about a little electronic studio that a musician could OWN. By the next summer, they're building one."
+ },
+ {
+  "name": "v3-3c",
+  "text": "In San Francisco, two composers, Morton Subotnick and Ramon Sender, are SICK of cutting tape. They've dreamed up a machine that turns LIGHT into sound, using a spinning wheel full of holes, and they need somebody to build it."
+ },
+ {
+  "name": "v3-3d",
+  "text": "[amused] That's Don Buchla. He builds them the wheel, and the next day he comes back with a DIFFERENT box and says the wheel isn't the right way to go. So he gets five hundred dollars out of a grant, and starts on a machine of his OWN."
+ },
+ {
+  "name": "v3-3e",
+  "text": "[hushed] So they're about twenty-four hundred miles apart, and they've both landed... on the SAME wire."
+ },
+ {
+  "name": "v3-4a",
+  "text": "Moog asks around about what to put on the end of it. Vladimir Ussachevsky, who runs the big electronic music studio at Columbia, tells him to SKIP the keyboard. [amused] Deutsch says to put it ON, because having a piano didn't stop Schoenberg from writing some of the STRANGEST music of the century."
+ },
+ {
+  "name": "v3-4b",
+  "text": "So Moog takes one out of an electronic organ. Every key adds a TWELFTH of a volt, and twelve of them gets you ONE volt, which is your octave."
+ },
+ {
+  "name": "v3-4c",
+  "text": "[firm] Buchla WON'T do it. [animated] He says a keyboard was invented to throw hammers at strings, and he doesn't see a reason to borrow it. He also calls it DICTATORIAL, because once you're looking at black and white keys, they've already picked your notes FOR you."
+ },
+ {
+  "name": "v3-4d",
+  "text": "So his has metal plates that you touch, and YOU decide what each one does. It can be a normal note, or one that sits in BETWEEN the keys of a piano, or it can change something else, like how LOUD a sound is."
+ },
+ {
+  "name": "v3-4e",
+  "text": "[amused] To be fair, he later said it was a MYTH that he hated keyboards. He'd studied one himself, and he figured other people already had that covered."
+ },
+ {
+  "name": "v3-5a",
+  "text": "[intrigued] Then he does something ELSE with that wire, which is take the person OFF the end of it. He builds a row of up to sixteen knobs, each one with its own voltage, and a light runs along the row. Every time it lands on a knob, you hear that note."
+ },
+ {
+  "name": "v3-5b",
+  "text": "[excited] He was trying to save himself sixteen cuts in the tape. But when it gets to the end, it goes BACK to the beginning, and if you speed it up... you get THIS."
+ },
+ {
+  "name": "v3-5c",
+  "text": "That's a SEQUENCER, and a lot of dance music still runs on one."
+ },
+ {
+  "name": "v3-5d",
+  "text": "[playful] He's also got a box that picks its voltages at RANDOM. He called it a source... of UNCERTAINTY."
+ },
+ {
+  "name": "v3-5e",
+  "text": "[sly] Columbia bought three of his machines, and the way Buchla tells it, the professor in charge put TAPE over that part so the students couldn't get at it. That was USSACHEVSKY, the same guy who told Moog to skip the keyboard. So he didn't want the piano picking the notes, and he didn't want the DICE picking them either."
  }
 ]
