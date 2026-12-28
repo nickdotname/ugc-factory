@@ -1714,3 +1714,9 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - The toy is a still, drawn once in Blender (`studio/toys/plate.py`, pictures in `studio/toys/plates/`); rings, bubbles and moving light are drawn over it (`glow.c`), about 2 CPU seconds a frame. A new colour = two new stills.
 - No brand, logo or licensed character on any of them; the word on screen is a plain one, people name it themselves.
 - Next: **2 WHAT SHAPE IS IT** (rubber bracelets let go and spring into what they are; Dylan's own example, though its twelve reels stop at 67.6K), **3 THE LAST MARBLE** (one glass marble against nine on a carved track; the 316M format), **4 NOT THAT ONE** (the bouncy ball you wanted is right at the chute), **5 STILL UP THERE** (a sticky hand lets go of the ceiling finger by finger), **6 HOLD IT STILL** (something comes through the pins).
+
+## whatif (@nyc.daily.aesthetic, 2026-12-28, samples until Dylan has seen them): one place, one bad night
+`studio/whatif_video.py`; films in `studio/animkit/skills/whatif/films/`, people and places in `kit.js` and `sets.js` beside them. ~24 s, about 11 jokes, the last picture is the first. [[playbooks/whatif-film]]
+- `bushwick_guy`, `bushwick_girl` (Won't Be the Same Again, drop at 27.0 s = the band / the performance), `staten_island` (Talk, drop at 17.09 s = it comes back). No singer in either stretch, so only one voice speaks.
+- Voice: Kokoro am_onyx, free, kept in `studio/whatif/reads`. No ElevenLabs credits.
+- Not in nightly.yaml: a film made once is booked once, by hand. Captions: `whatif-<name>.txt`.

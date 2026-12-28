@@ -1,0 +1,11 @@
+{"voice":"am_onyx","speed":1.25,"gap":0.18,"lines":[
+{"id":"title","say":"What if Staten Island disappeared?"},
+{"id":"one","say":"Day one. Nobody noticed."},
+{"id":"captain","say":"Day three. The ferry captain said, huh."},
+{"id":"tourists","say":"Tourists still ride it. It's free."},
+{"id":"count","say":"The city counted the boroughs. Four. Sounds right."},
+{"id":"wet","say":"Your coworker came in wet. Nobody asked."},
+{"id":"back","say":"Day thirty one. It came back."},
+{"id":"jersey","say":"It was in New Jersey. The parking's better."},
+{"id":"either","say":"Nobody noticed that, either."},
+{"id":"end","say":"So it left."}]}

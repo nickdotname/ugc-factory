@@ -28,7 +28,7 @@ def spec(F):
         end = s['at'] + s['half'] * F['beat'] / 2; brk = s.get('break', 0); t1 = t0 + starts[brk] - .03 if brk else end      # a line in two breaths: the first half leaves when the second starts
         for i, (w, a) in enumerate(zip(words, starts)): says.append(dict(w=w.strip('*'), y=w.startswith('*'), at=round(t0 + a, 3), off=round(t1 if brk and i < brk else end, 3)))
         for k, i in s.get('cue', {}).items(): cue[k] = round(t0 - s['at'] + starts[i], 3)
-    return dict(title=F['title'], big=F['big'], credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
+    return dict(title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
 
 
 def page(F, name, work):

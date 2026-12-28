@@ -1,0 +1,161 @@
+{
+"title": "what if",
+"big": "staten island",
+"after": "disappeared",
+"credit": "♪ Talk · @close__quarters",
+"song": "talk",
+"drop": 17.09,
+"drop_shot": "back",
+"beat": 0.98361,
+"song_db": -1.5,
+"voice_db": -13.5,
+"voice_up": 3.5,
+"voice": "am_onyx",
+"speed": 1.25,
+"gap": 0.18,
+"film": [
+{
+"id": "title",
+"half": 4,
+"clock": "",
+"words": []
+},
+{
+"id": "one",
+"half": 5,
+"clock": "day 1",
+"words": [
+"day",
+"one.",
+"nobody",
+"*noticed."
+],
+"break": 2
+},
+{
+"id": "captain",
+"half": 6,
+"clock": "day 3",
+"words": [
+"day",
+"three.",
+"the",
+"ferry",
+"captain",
+"said",
+"*\"huh.\""
+],
+"break": 2,
+"cue": {
+"huh": 6
+}
+},
+{
+"id": "tourists",
+"half": 5,
+"clock": "day 5",
+"words": [
+"tourists",
+"still",
+"ride",
+"it.",
+"it's",
+"*free."
+],
+"break": 4,
+"cue": {
+"free": 5
+}
+},
+{
+"id": "count",
+"half": 6,
+"clock": "day 9",
+"words": [
+"the",
+"city",
+"counted",
+"the",
+"boroughs.",
+"*four.",
+"sounds",
+"*right."
+],
+"break": 5,
+"cue": {
+"right": 7
+}
+},
+{
+"id": "wet",
+"half": 6,
+"clock": "day 14",
+"words": [
+"your",
+"coworker",
+"came",
+"in",
+"*wet.",
+"nobody",
+"*asked."
+],
+"break": 5,
+"cue": {
+"wet": 4
+}
+},
+{
+"id": "back",
+"half": 4,
+"clock": "day 31",
+"words": [
+"day",
+"thirty-one.",
+"it",
+"came",
+"*back."
+],
+"break": 2
+},
+{
+"id": "jersey",
+"half": 5,
+"clock": "day 31",
+"words": [
+"it",
+"was",
+"in",
+"*new",
+"*jersey.",
+"the",
+"parking's",
+"*better."
+],
+"break": 5,
+"cue": {
+"parking": 6
+}
+},
+{
+"id": "either",
+"half": 4,
+"clock": "day 31",
+"words": [
+"nobody",
+"noticed",
+"*that,",
+"either."
+]
+},
+{
+"id": "end",
+"half": 3,
+"clock": "day 32",
+"words": [
+"so",
+"it",
+"*left."
+]
+}
+]
+}
