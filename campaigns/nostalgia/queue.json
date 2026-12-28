@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:33:08.602082Z",
+  "generated_at": "2026-12-28T13:26:22.881645Z",
   "items": [
     {
       "id": "2d887822-4983-42c5-ae3e-dfe48831fe7d",
@@ -103,59 +103,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "163625f6-5f04-46c7-b715-5294429ab43e",
-      "scheduled_for": "2026-12-28T16:12:00-05:00",
-      "rendered_at": "2026-12-28T09:37:06.114853Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-28/163625f6-5f04-46c7-b715-5294429ab43e.mp4",
-      "caption": "every toy box had a way in\n🎧 Recess (Rewind) – @close__quarters #nostalgic #throwback #miniature #corememory",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.252,
-        "anchor_y": 0.556,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6c766972-ac86-42dc-9df2-913d0c1021b2",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T16:12:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
