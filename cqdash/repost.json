@@ -8,8 +8,8 @@
    "what": "flour · rows",
    "posted": "2026-12-27T18:37:20.124949Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/12fa06e3-3bb1-40dd-855a-881d41f6fb93.mp4",
-   "score": 4135.9,
-   "views": 413588
+   "score": 4151.4,
+   "views": 415143
   },
   {
    "handle": "digital.petri.dish",
@@ -30,8 +30,18 @@
    "what": "cottage · edges",
    "posted": "2026-12-28T02:17:39.171971Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4",
-   "score": 560.0,
-   "views": 56004
+   "score": 562.0,
+   "views": 56195
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Won't Be the Same Again",
+   "style": "mower",
+   "what": "orchard · rows",
+   "posted": "2026-12-27T22:57:48.554906Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4",
+   "score": 195.1,
+   "views": 19509
   },
   {
    "handle": "digital.petri.dish",
@@ -44,16 +54,6 @@
    "views": 8815,
    "shares": 7,
    "saves": 2
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Won't Be the Same Again",
-   "style": "mower",
-   "what": "orchard · rows",
-   "posted": "2026-12-27T22:57:48.554906Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4",
-   "score": 141.3,
-   "views": 14132
   },
   {
    "handle": "8bit.tests",
