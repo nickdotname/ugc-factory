@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:55:21.678478Z",
+  "generated_at": "2026-12-28T09:34:15.327452Z",
   "items": [
     {
       "id": "aa78c834-7ad0-4576-ba5c-bb6bf1ccc636",
@@ -385,59 +385,6 @@
       "last_error": null
     },
     {
-      "id": "777ec305-d5b5-4a4c-89a3-73f74188223c",
-      "scheduled_for": "2026-12-27T12:55:00-05:00",
-      "rendered_at": "2026-12-27T09:35:59.336004Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-27/777ec305-d5b5-4a4c-89a3-73f74188223c.mp4",
-      "caption": "every shape here is drawn by the lines above it\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #mathart #python #geometricart #bauhaus",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.73,
-        "anchor_y": 0.487,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a23374cf-3d82-4b16-8faa-15997a9da5f2",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T21:43:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "38b4bcb0-b67c-427f-aebd-8f34be9df2b4",
       "scheduled_for": "2026-12-27T15:07:00-05:00",
       "rendered_at": "2026-12-26T09:35:23.917166Z",
@@ -543,61 +490,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "54a3672a-7aab-411b-a60d-3de5a92f01c0",
-      "scheduled_for": "2026-12-27T19:31:00-05:00",
-      "rendered_at": "2026-12-27T11:51:33.954778Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-27/54a3672a-7aab-411b-a60d-3de5a92f01c0.mp4",
-      "caption": "no shaders, no 3D software. just these lines.\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.399,
-        "anchor_y": 0.368,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b11fd3f1-11bb-47e7-9786-fae2242b7e30",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T17:19:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -760,6 +652,49 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3d3cfef3-d6c9-47f6-98b8-742a8a944bc0",
+      "scheduled_for": "2026-12-28T17:19:00-05:00",
+      "rendered_at": "2026-12-28T09:34:15.327452Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-28/3d3cfef3-d6c9-47f6-98b8-742a8a944bc0.mp4",
+      "caption": "a few lines of python and some flat colour\n🎧 Epilogue: Dismissal – @close__quarters #generativeart #creativecoding #codeart #bauhaus #swissdesign",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.652,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
