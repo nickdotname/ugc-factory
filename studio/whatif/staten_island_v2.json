@@ -70,7 +70,7 @@
 },
 {
 "id": "tourists",
-"half": 5,
+"half": 6,
 "clock": "day 5",
 "words": [
 "tourists",
@@ -86,15 +86,15 @@
 },
 "cut": [
 [
-"b",
-7,
-12
+"staten_island_b.guy_dry-b2",
+0,
+5
 ]
 ]
 },
 {
 "id": "count",
-"half": 8,
+"half": 7,
 "clock": "day 9",
 "words": [
 "the",
@@ -145,7 +145,7 @@
 },
 {
 "id": "back",
-"half": 4,
+"half": 5,
 "clock": "day 31",
 "words": [
 "day",
@@ -157,7 +157,7 @@
 "break": 2,
 "cut": [
 [
-"d",
+"staten_island_b.guy_dry-d2",
 0,
 4
 ]
