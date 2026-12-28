@@ -396,7 +396,7 @@ targets:
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     style: harmo
     experiment: true
-    per_night: 1               # 2026-12-24: one slot to the day's lyric film (gags). 2026-12-23: 1 -> 2, no dolls in it (see tripintro)
+    per_night: 2   # 2026-12-28: was 1, three of its last four past 1,270, and no dolls in it. Before that:               # 2026-12-24: one slot to the day's lyric film (gags). 2026-12-23: 1 -> 2, no dolls in it (see tripintro)
     weekly: 3                  # 2026-12-27 page pass. Was 7
     retire: {ratio: ['1:3']}   # 125 / 150 / 155; 1:1 did 142 / 1,314 / 1,415
     join: 20
@@ -417,7 +417,7 @@ targets:
     cast: dolls
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
                                 # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
-    per_night: 2   # 2026-12-28: was 1, 5 of the last 7 at 700 or more, watched 17 s. Before that:   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
+    per_night: 1   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
     # thin-film + contour-line surface, worlds dissolving behind it on the bars, colours stepping on the
