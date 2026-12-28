@@ -10688,6 +10688,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_41.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_burst_274779.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "burst",
+   "seed": 274779,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 131.4593,
+    "land": 7.63,
+    "balls": 8192,
+    "first": 64,
+    "load": 242178.1,
+    "lift": 4.1,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "poolballs",
+    "palette": "lagoon",
+    "run": "steps",
+    "count": "8192",
+    "side": "-1",
+    "line": "same glass. double the balls.\nwatch the front",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNpVlE1v20YQhu/9C7n3A70Xju9NbN8TW07RS9NYlIFcCpui5ARoIotL0rfI4s6u3Ys/pN2lgLZxLHGXCtACdSySOqe2pBxbo0D+Q4du3KLCgJgZktA8+77DL6rgt+jiLizi9fmaQ+VCA0otWGyQj23wdslKkyw0yNwzG2+VQll6AXMvyCc28w5JuQ1zz+DT0PaVHjguEGK1gFRVPgxHW+LiSXjhuH6SZ8okuY73w6Cvxpc6yaPh22h8wWrJzHADKnf2piKU+UiyaJrns+RcVqI87/uz2SxJ8+SM5VmemGz/jGFpRbMkBidkySRPX7F8xCZpXmZJnvore7nXm76bzsaTfLFBP8Q2XknpQ0JLLYIlQpW3yco2RdiFBq11pH8IpRdksQULTUCulTbcfk5uI+xzMteA+gE4QH0u4iAGTzh74RQZd0Sg9YrvXtTpJdf80LbAqH7We8ssornMLCrHZ6kPk94g9l3P2n/PQroeiqGZDs/syv77FRfGaVbyp+42Gb4RvEPrMnO2adQVdTW4fGj3zsWyo3fU1I+6ccOu8Wxhm5Z24TooQpW24d8SAUttUm6SolloKpCrdiQKNVtQaoPVxr7AfKklUfFSSy4d/j8O2NJLuXSi/ilHAWgu5Di93O+OdmQyNiOIzBtuVM4z8+73136aizCKRkNn1FNTc9kjzuHaeDS03nCWTH0zdn7zg7/G7/7gveT9HS+xuobFxu9M9kxGapOSP/Gl8bugOu6CTZcf2ffX6LJNlh+S8saj5Ueu47rVjc2FTft+ccutVrFPVjY312zCqEu+u3e3KqouIS5ZW3OXH0K5HrO2zUDgOS91BQO5tp55NnUa8m65i0cD9VhS6kNor3YZH9jrulrrzqJMV5viSZqxtmRi1jvPtlLVS0VN6J2u4ZneizOVJaYKgZASOlsgm16uwA6q/hm3fVI79XmcJWfckkkgUHpdF1pJalGwWqgRLcRqC5SgyK+jsgsWNpuFXlbz+lZboGF4X1SOoHIkal3phGCFcrUtV49lIXFL1F/J+qnyX8nKkaz1swenpmaU31VMMH5i1gdKGhUbBV0zf2rYQHkD7vR58FLVpK718ZVCTyekSugImWSsf2jGQVdzLYu59WXoSURkSMnMcGYyk+gs0kaZfIarmU9n179xnt+4DoMs/GfCa1si2rUPLexvi0oofaH9ToGALHXkorJyLEq7+kHH1NGioUYcZFnXmVFCHenVI/PVSE/2Uxxx9URWBiaNBDrQnKj5I6USOYqUlvn8AfMYEIFMKhq7509pTKWDwpp88rr5tgSMCQmQDcVVmd755t6Xa0Cebvz59catX5PPf1afHZpKB7zv1Uc/mls/Jbd+KeJanRuW69zaLXbnQ9m84cL9aoPflf9wFfsVShSrgpuF63bIVg9hcbdYovkDOY9iHcsKJh2IA5rux5dcCoCrx83LQMRcqNf06ol7sUUxj/fcq8cbKCjat1BLSo6qRhr9pFGZjtQMAzCX2EEheSxVYUt8OObSJDLlujguIMhPAxAc/9TF2YqvQfFBgDm26bk3ZUeePvi2UyZeCA6W0u5vued14AMT9CX17EENnLYMuiaIbRzJaTOmUiMMo+DhJErjwIIAJgbn4cRrKWMMThtz6h+r9QQnF7En0KXc6NEeFZ5k/eIRrVwfDRAX9tJ7bq1vcOEwHwUkbqi6MXmSjjgRbRkl2SzR2B+4YEWYi/MtEjfV6hH7G8sICWE=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_44.mp4"
   }
  ],
  "odds": {
