@@ -96,14 +96,27 @@ def nolegs(h):
     P, L, arg, F, _w = _arrays(h); b = PB.BONES; leg = np.isin(arg, [b.index(x) for x in b if x.startswith(('thigh', 'shin', 'foot'))]) | (P[:, 2] < L['waist'] - .2); HR.hide_body(h, {tuple(vs) for vs, _t, g in F if g == 'body' and any(leg[v] and abs(P[v][0]) < .3 and P[v][2] < L['waist'] for v in vs)})
 
 
-def man(shirt=(116, 166, 224), name='him', full=True, sub=1, tuck=True):
-    c = dict(SK['row']); c['name'] = name; h = MO.extra(c, name, (0, 0, 0), top=None, sub=sub); n0 = set(bpy.data.objects); HR.garment(h, 'shirt', shirt, sleeve='long', tuck=tuck)
+def man(shirt=(116, 166, 224), name='him', full=True, sub=1, tuck=True, near=False):
+    """near: seen from close in poor light (6, 8): paler, no beard painted under the beard, no lenses, so that skin, beard and eyes stay apart"""
+    c = dict(SK['row']); c['name'] = name; c.update(dict(skin='fair', beard=False) if near else {}); h = MO.extra(c, name, (0, 0, 0), top=None, sub=sub); n0 = set(bpy.data.objects); HR.garment(h, 'shirt', shirt, sleeve='long', tuck=tuck)
     for o in set(bpy.data.objects) - n0:                                                                                  # a tucked shirt has no ribbed hem
         if tuck and o.name.startswith(name + '_detail'):
             import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < h.L['waist'] + .045 and abs(v.co.x) < .23 and not abs(v.co.x) < .0155], context='VERTS'); b.to_mesh(o.data); b.free()
     collar(h, shirt)
     if full: trousers(h, (44, 48, 66)); shoes(h)
-    beard(h, (132, 56, 20)); PC.glasses(h); h.dress = shirt; return h
+    beard(h, (120, 52, 18) if near else (132, 56, 20)); rod = PC.cylinder_between; PC.cylinder_between = (lambda a, b, r, m, n=6: rod(a, b, r * .55, m, n)) if near else rod; PC.glasses(h); PC.cylinder_between = rod
+    if near:                                                                                                              # thin rims, no lenses, no lashes: from two metres those are what makes eyes into dark holes
+        m = bpy.data.materials[name + '_lash']; t = m.node_tree; t.nodes.clear(); t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0], t.nodes.new('ShaderNodeOutputMaterial').inputs[0])
+        for o in list(h.rig.children):
+            if o.name.startswith('lens'): o.hide_render = True
+    h.dress = shirt; return h
+
+
+def facelight(h, loc, at, power, col=(1.0, .93, .86), size=.5):
+    """a light that falls on him and on nothing else"""
+    o = PC.area(loc, at, power, col, size); c = bpy.data.collections.new('only him')
+    for x in h.rig.children_recursive: c.objects.link(x)
+    o.light_linking.receiver_collection = c; return o
 
 
 def lanyard(h, col=(.62, .16, .04)):
