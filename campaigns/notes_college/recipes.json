@@ -192,7 +192,47 @@
     "c188",
     "c189",
     "c190",
-    "c191"
+    "c191",
+    "c192",
+    "c193",
+    "c194",
+    "c195",
+    "c196",
+    "c197",
+    "c198",
+    "c199",
+    "c200",
+    "c201",
+    "c202",
+    "c203",
+    "c204",
+    "c205",
+    "c206",
+    "c207",
+    "c208",
+    "c209",
+    "c210",
+    "c211",
+    "c212",
+    "c213",
+    "c214",
+    "c215",
+    "c216",
+    "c217",
+    "c218",
+    "c219",
+    "c220",
+    "c221",
+    "c222",
+    "c223",
+    "c224",
+    "c225",
+    "c226",
+    "c227",
+    "c228",
+    "c229",
+    "c230",
+    "c231"
    ],
    "look": [
     "citrus",
@@ -203,7 +243,8 @@
     "lilac",
     "mint",
     "sky",
-    "tangerine"
+    "tangerine",
+    "lawn"
    ],
    "ink": [
     "black",
@@ -212,7 +253,8 @@
    "face": [
     "round",
     "strong",
-    "tall"
+    "tall",
+    "plain"
    ],
    "kind": [
     "song",
@@ -243,6 +285,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_college": {
@@ -251,11 +296,15 @@
     "fixation.2",
     "fixation.3",
     "suspended.1",
-    "suspended.4"
+    "suspended.4",
+    "myth-of-sisyphus.1",
+    "myth-of-sisyphus.2"
    ],
    "setup": [
     "fixation.1#1",
-    "suspended.1#1"
+    "suspended.1#1",
+    "myth-of-sisyphus.1#1",
+    "myth-of-sisyphus.1#2"
    ],
    "kind": [
     "pov",
@@ -2493,33 +2542,567 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_notes_college_561631.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 561631,
+   "window": [
+    46.05,
+    54.05
+   ],
+   "plan": {
+    "caption": "who's in the group chat called \"bio???\":",
+    "kind": "list"
+   },
+   "knobs": {
+    "line": "c189",
+    "kind": "list",
+    "look": "mint",
+    "ink": "black",
+    "face": "tall",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.35,
+    "bass": 0.25,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_punch_college_135255.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "punch_college",
+   "seed": 135255,
+   "window": [
+    53.574,
+    61.17
+   ],
+   "plan": {
+    "caption": "12 pages due at midnight. it's 9",
+    "kind": "statement",
+    "t0": 53.574,
+    "t1": 61.17,
+    "cue": 2.38,
+    "hit": 55.954,
+    "moment": "myth-of-sisyphus.1",
+    "line": "I'm not alright, I ain't pushing up this boulder by tonight,",
+    "explicit": true,
+    "page": "college",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "myth-of-sisyphus.1",
+    "setup": "myth-of-sisyphus.1#1",
+    "kind": "statement",
+    "look": "mint",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_unsent_college_914774.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "unsent_college",
+   "seed": 914774,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "did you eat my leftovers",
+    "page": "college",
+    "t0": 34.9514,
+    "t1": 49.08473333333333,
+    "hit": 8.863
+   },
+   "knobs": {
+    "script": "college1",
+    "look": "sky",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s06_edit_college_323126.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "edit_college",
+   "seed": 323126,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "my essay, due 11:59",
+    "page": "college",
+    "t0": 109.2784,
+    "t1": 124.67840000000001,
+    "hit": 11.538,
+    "trial": true
+   },
+   "knobs": {
+    "script": "college3",
+    "look": "lilac",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple bright",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_notes_college_431649.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 431649,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "caption": "present",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c194",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "fixation",
+   "file": "fixation_s01_notes_college_853655.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 853655,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "caption": "long day",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "c205",
+    "kind": "two-beat",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_notes_college_806739.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 806739,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "its over right",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c195",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_notes_college_381641.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 381641,
+   "window": [
+    86.93,
+    95.82
+   ],
+   "plan": {
+    "caption": "the carpet and everything",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c204",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.66,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_notes_college_833179.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "notes_college",
+   "seed": 833179,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "please",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c210",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_notes_college_454418.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "notes_college",
+   "seed": 454418,
+   "window": [
+    119.57,
+    128.46
+   ],
+   "plan": {
+    "caption": "too late to ask",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c209",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.72,
+    "bass": 0.83,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_notes_college_825144.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 825144,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "if u see him tell him i said hi",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c230",
+    "kind": "friend",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_notes_college_889651.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 889651,
+   "window": [
+    103.41,
+    118.22
+   ],
+   "plan": {
+    "caption": "it looks so good in here",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c216",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_notes_college_378640.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "notes_college",
+   "seed": 378640,
+   "window": [
+    198.81,
+    204.74
+   ],
+   "plan": {
+    "caption": "who was that",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c225",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.64,
+    "bass": 0.84,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_notes_college_619372.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "notes_college",
+   "seed": 619372,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "caption": "again??",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c217",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
   "notes_college": {
    "look": {
-    "lilac": 2.0,
-    "mint": 2.0,
-    "sky": 2.0,
-    "tangerine": 2.0
+    "lawn": 1.0
    },
    "ink": {
-    "black": 2.0,
-    "white": 3.0
+    "black": 1.0,
+    "white": 1.0
    },
    "face": {
-    "round": 3.0,
-    "strong": 2.0,
-    "tall": 1.0
+    "plain": 1.0
    },
    "reveal": {
     "beat": 3.0,
     "none": 1.0
    },
    "set": {
-    "card": 2.0,
+    "card": 1.0,
     "poster": 0.0,
-    "block": 1.0
+    "block": 0.0
    },
    "paper": {
     "white": 3.0,
@@ -2574,134 +3157,38 @@
  "offers": {
   "notes_college": {
    "line": [
-    "c060",
-    "c063",
-    "c064",
-    "c065",
-    "c066",
-    "c067",
-    "c069",
-    "c070",
-    "c071",
-    "c073",
-    "c074",
-    "c075",
-    "c076",
-    "c077",
-    "c078",
-    "c079",
-    "c080",
-    "c081",
-    "c082",
-    "c083",
-    "c084",
-    "c085",
-    "c086",
-    "c087",
-    "c088",
-    "c089",
-    "c090",
-    "c091",
-    "c092",
-    "c093",
-    "c094",
-    "c095",
-    "c096",
-    "c097",
-    "c098",
-    "c099",
-    "c100",
-    "c101",
-    "c102",
-    "c103",
-    "c104",
-    "c105",
-    "c106",
-    "c107",
-    "c108",
-    "c109",
-    "c110",
-    "c111",
-    "c112",
-    "c113",
-    "c114",
-    "c115",
-    "c116",
-    "c117",
-    "c118",
-    "c119",
-    "c120",
-    "c121",
-    "c122",
-    "c123",
-    "c124",
-    "c125",
-    "c126",
-    "c127",
-    "c128",
-    "c129",
-    "c130",
-    "c131",
-    "c132",
-    "c133",
-    "c134",
-    "c135",
-    "c136",
-    "c137",
-    "c138",
-    "c139",
-    "c140",
-    "c141",
-    "c142",
-    "c143",
-    "c144",
-    "c145",
-    "c146",
-    "c147",
-    "c148",
-    "c149",
-    "c150",
-    "c151",
-    "c152",
-    "c153",
-    "c154",
-    "c155",
-    "c156",
-    "c157",
-    "c158",
-    "c159",
-    "c160",
-    "c161",
-    "c162",
-    "c163",
-    "c164",
-    "c165",
-    "c166",
-    "c167",
-    "c168",
-    "c169",
-    "c170",
-    "c171",
-    "c172",
-    "c173",
-    "c174",
-    "c175",
-    "c176",
-    "c177",
-    "c178",
-    "c179",
-    "c180",
-    "c181",
-    "c182",
-    "c183",
-    "c184",
-    "c185",
-    "c186",
-    "c187",
-    "c188",
-    "c189",
-    "c190",
-    "c191"
+    "c192",
+    "c193",
+    "c196",
+    "c197",
+    "c198",
+    "c199",
+    "c200",
+    "c201",
+    "c202",
+    "c203",
+    "c206",
+    "c207",
+    "c208",
+    "c211",
+    "c212",
+    "c213",
+    "c214",
+    "c215",
+    "c217",
+    "c218",
+    "c219",
+    "c220",
+    "c221",
+    "c222",
+    "c223",
+    "c224",
+    "c225",
+    "c226",
+    "c227",
+    "c228",
+    "c229",
+    "c231"
    ],
    "kind": [
     "song",
@@ -2711,19 +3198,14 @@
     "two-beat"
    ],
    "look": [
-    "lilac",
-    "mint",
-    "sky",
-    "tangerine"
+    "lawn"
    ],
    "ink": [
     "black",
     "white"
    ],
    "face": [
-    "round",
-    "strong",
-    "tall"
+    "plain"
    ],
    "reveal": [
     "beat",
@@ -2747,15 +3229,19 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_college": {
    "moment": [
-    "suspended.1",
-    "suspended.4"
+    "myth-of-sisyphus.1",
+    "myth-of-sisyphus.2"
    ],
    "setup": [
-    "suspended.1#1"
+    "myth-of-sisyphus.1#1",
+    "myth-of-sisyphus.1#2"
    ],
    "kind": [
     "pov",
@@ -2828,5 +3314,26 @@
     "lilac"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "notes_college": null,
+   "punch_college": null,
+   "sign_college": null,
+   "unsent_college": null,
+   "edit_college": null
+  },
+  "subjects": {
+   "notes_college": 0,
+   "punch_college": 0,
+   "sign_college": 0,
+   "unsent_college": 5,
+   "edit_college": 4
+  },
+  "extra": [
+   "notes_college"
+  ],
+  "winners": []
  }
 }

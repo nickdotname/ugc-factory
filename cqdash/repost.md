@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-22, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-26, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Myth of Sisyphus | 24805 | 0 | 3 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4) |
-| 2 | digital.petri.dish | Notta Problem | 20608 | 0 | 0 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/eec92f16-5d84-4b09-8bb3-74fc2ed70eef.mp4) |
-| 3 | earth.data.live | Myth of Sisyphus | 1506 | 9 | 1 | - | track paper · rainbow | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-21/38a3c903-5c14-4b5c-9c7a-4767b6b659c6.mp4) |
-| 4 | tiny.code.loops | Epilogue: Dismissal | 608 | 4 | 8 | - | tinycode voronoi | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/818b174b-4a1e-4135-9b16-5df9aaebaf6e.mp4) |
-| 5 | tiny.code.loops | Evil Close Quarters | 1099 | 4 | 5 | - | tinycode julia | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/c0bbfc69-bafa-439d-9160-975ae0d5962a.mp4) |
-| 6 | ascii.terminal.dreams | Prologue: Before | 327 | 4 | 4 | - | cover_ascii nighttrain | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4) |
-| 7 | tiny.code.loops | Epilogue: Dismissal | 147 | 4 | 2 | - | tinycode sunflower | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/a0e5257b-96e7-4146-b227-ba5b79050311.mp4) |
-| 8 | ascii.terminal.dreams | Recess (Rewind) | 655 | 3 | 2 | - | cover_ascii rally | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/a02c7ab7-e7f6-42ff-98a9-d450c97fd047.mp4) |
+| 1 | algorithm.races | Talk | 195036 |  |  | - | plow fuel · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4) |
+| 2 | algorithm.races | Prologue: Before | 90704 |  |  | - | mower campsite · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4) |
+| 3 | digital.petri.dish | Fixation | 64022 | 1 | 4 | - | satisfy groove · scoop · lilac · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/ddbd175d-8ade-4959-990c-ba25ff510744.mp4) |
+| 4 | algorithm.races | Won't Be the Same Again | 51091 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
+| 5 | algorithm.races | Notta Problem | 30990 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
+| 6 | psychedelic.station | Epilogue: Dismissal | 1444 | 27 | 5 | - | tripintro grace · Family dinner / the roast is staring · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4) |
+| 7 | digital.petri.dish | Hair of the Dog | 18281 | 0 | 4 | - | satisfy groove · scoop · cocoa · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4) |
+| 8 | earth.data.live | Suspended | 12087 | 1 | 5 | - | track iss · paper · rainbow | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-25/dd00d191-54ed-492e-94ad-0b16c4d88b3b.mp4) |

@@ -1,0 +1,71 @@
+# The tests that need the renderers' own libraries (numpy, cv2, librosa ...). preflight's "tests" job has none of them, so
+# about 100 test files skip themselves there, and a renderer could be broken for days with every check green (2026-12-23:
+# studio/glass hid studio/coverviz/glass.py, found by hand). This runs the same suite with studio/requirements.txt
+# installed. Not a required check: nothing waits for it. No secrets, renders nothing to keep, commits nothing.
+name: studio-tests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "26 13 * * *"     # after the night's renders (05:30-10:00 UTC) and their re-runs
+  pull_request:
+    paths:                    # a change to this job itself is tried on its own pull request
+      - ".github/workflows/studio-tests.yml"
+
+concurrency:
+  group: studio-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  studio-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            studio/requirements.txt
+
+      # the same packages as studio.yml, so what passes here is what the night has
+      - name: Install ffmpeg and fonts
+        uses: ./.github/actions/apt
+        with:
+          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri mesa-vulkan-drivers
+
+      - name: Install dependencies
+        run: pip install -q -r requirements-dev.txt -r studio/requirements.txt
+
+      # Each test file in a process of its own, as the night runs each renderer: folders share module names (ink.py, stage.py).
+      # Its own numba cache too: two processes writing librosa's at once break it, and the next to read it crashes (traps.md, 2026-11-23)
+      - name: The whole suite, renderers included
+        run: |
+          mkdir -p /tmp/t
+          ls tests/test_*.py | grep -v test_acceptance | xargs -P "$(nproc)" -I{} bash -c '
+            f=/tmp/t/$(basename {} .py); export NUMBA_CACHE_DIR=$f.numba; python -W ignore -m pytest -q -p no:warnings -rfEs --tb=short {} > $f.txt 2>&1; c=$?
+            # 5: every test in the file skipped itself; the next step looks at why
+            if [ $c != 0 ] && [ $c != 5 ]; then touch $f.failed; fi'
+          grep -h "^SKIPPED" /tmp/t/*.txt | sort -u || true
+          for f in /tmp/t/*.failed; do
+            [ -e "$f" ] || continue
+            bad=1; echo "::group::$(basename "$f" .failed)"; grep -v '^{"ts"' "${f%.failed}.txt" | tail -80; echo "::endgroup::"
+            grep -hE "^(FAILED|ERROR)" "${f%.failed}.txt" | cut -c1-300 | sed 's/^/::error::/' || true
+          done
+          echo "$(ls /tmp/t/*.txt | wc -l) files"; [ -z "$bad" ]
+
+      # importorskip() also skips when a renderer itself cannot be imported, which here is a failure, not a reason to skip.
+      # Only what studio.yml installs apart (Blender, Remotion) may be missing.
+      - name: Nothing skipped for a missing module
+        if: always()
+        run: |
+          bad=$(grep -hoE "could not import '[^']+'.*" /tmp/t/*.txt | grep -vE "'(bpy|remotion)'" | sort -u || true)
+          [ -z "$bad" ] || { echo "::error::tests skipped because a module did not import"; echo "$bad"; exit 1; }

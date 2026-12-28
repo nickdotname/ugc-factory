@@ -65,7 +65,7 @@ accounts:
   names: [her_ig]
 
 posting:
-  posts_per_day: 2            # 5 until docs/brain/reviews/2026-11-26: every notes page at 2 while its numbers are still blind
+  posts_per_day: 1  # 2026-12-27 (Dylan), was 2            # 5 until docs/brain/reviews/2026-11-26: every notes page at 2 while its numbers are still blind
   start_hour: 12             # NY. The five text pages are staggered so none posts in the same minutes as another
   end_hour: 0
   max_buffer_queue: 10
@@ -76,14 +76,14 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: false                # tokens checked with ig-check 2026-11-24
+  paused: true   # 2026-12-27, Dylan: stopped (no new follower since 12-23, two likes a card). Was                # tokens checked with ig-check 2026-11-24
   dry_run: false
 
 video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60
@@ -163,7 +163,6 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {unsent_her: 1, penletter: 1}   # 2026-12-22 new format live (Dylan); one slot a day, the rest as before
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

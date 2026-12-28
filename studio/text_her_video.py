@@ -15,9 +15,9 @@ T.BANK = os.path.join(HERE, 'notes', 'her.txt')
 T.RECIPES = os.path.join(T.REPO, 'campaigns', 'notes_her', 'recipes.json')
 T.PREFIX = 'h'
 T.HANDLE = 'crying.in.trader.joes'
-T.LOOK_W = {'rainbow': 3, 'citrus': 2, 'blush': 2, 'sorbet': 2}
-T.INK_W = {'white': 3, 'black': 2}
-T.FACE_W = {'strong': 3, 'round': 2}
+T.LOOK_W = {'spectrum': 1}      # one gradient, every post (2026-12-24)
+T.INK_W = {'white': 1, 'black': 1}
+T.FACE_W = {'plain': 1}
 
 if __name__ == '__main__':
     T.run()

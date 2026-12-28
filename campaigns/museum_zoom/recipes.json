@@ -911,6 +911,24 @@
     "proverbs8",
     "proverbs9"
    ]
+  },
+  "gags": {
+   "verse": [
+    "neon"
+   ]
+  },
+  "madeof": {
+   "work": [
+    "starry",
+    "impression",
+    "monalisa",
+    "pearl",
+    "poppies",
+    "sunflowers",
+    "milkmaid",
+    "wave",
+    "bedroom"
+   ]
   }
  },
  "nightly": [
@@ -4050,6 +4068,322 @@
     "nga:45867"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s02_gags_532194.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "gags",
+   "seed": 532194,
+   "window": [
+    148.87,
+    161.97
+   ],
+   "plan": {
+    "t0": 148.87,
+    "t1": 161.97,
+    "route": [
+     "neon"
+    ],
+    "stunts": [],
+    "what": "gags"
+   },
+   "knobs": {
+    "verse": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_artplay_264236.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "artplay",
+   "seed": 264236,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "play": "swap",
+    "hook": "they swap palettes on the drop"
+   },
+   "knobs": {
+    "play": "swap",
+    "work": "aic:19339",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:19339",
+    "nga:72328"
+   ],
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s03-s04_madeof_67460.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "madeof",
+   "seed": 67460,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 72.171,
+    "land": 13.77,
+    "work": "monalisa",
+    "grains": 360636,
+    "shares": {
+     "near-black": 38.1,
+     "pale green": 18.3,
+     "dark green": 13.0,
+     "brown": 23.7,
+     "gold": 6.9
+    },
+    "lift": 3.3
+   },
+   "knobs": {
+    "work": "monalisa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_artplay_33781.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "artplay",
+   "seed": 33781,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "one painting, five ways"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "aic:60812",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:60812"
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_madeof_467250.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "madeof",
+   "seed": 467250,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "land": 12.43,
+    "work": "starry",
+    "grains": 359916,
+    "shares": {
+     "near-black": 27.4,
+     "deep blue": 25.8,
+     "mid blue": 28.7,
+     "pale grey": 14.0,
+     "yellow": 4.1
+    },
+    "lift": -2.4
+   },
+   "knobs": {
+    "work": "starry",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_madeof_25393.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "madeof",
+   "seed": 25393,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "t0": 157.4661,
+    "land": 10.77,
+    "work": "milkmaid",
+    "grains": 360612,
+    "shares": {
+     "near-black": 22.9,
+     "brown": 29.2,
+     "pale grey": 37.1,
+     "blue": 8.5,
+     "yellow": 2.3
+    },
+    "lift": 6.5
+   },
+   "knobs": {
+    "work": "milkmaid",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_madeof_976432.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "madeof",
+   "seed": 976432,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 3.8644,
+    "land": 12.13,
+    "work": "sunflowers",
+    "grains": 359916,
+    "shares": {
+     "pale yellow": 42.8,
+     "gold": 25.9,
+     "ochre": 24.3,
+     "green": 6.7,
+     "blue": 0.3
+    },
+    "lift": 4.9
+   },
+   "knobs": {
+    "work": "sunflowers",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lNFOIzcUhl+hQ9Ku2l7NhHYFQpXwDNCwUqWuHZIMUAmwExJ6VWJnl3CVEOdi96YktbnehUxeoM3wACDmAVop2TfYV2hfoVKPPQmwUnclazT2n4nO5/Of38dBgAPfLD/nB0GB9YRgBySH/AATVpWqygVjBBPy01/T8HyyeysqLCAk2ezHy+fTAmUg7f6ZLLfjlbep9G/r7fjr83+qnB+Yr95t/xp/dyOt9H7lzfudN5NvOXxFS50o3xlvdniBBAXCKlxuMcEoLStdH/GaZiVNv5eSYX2MJEXiwOPYdTOel0NexnMWXM9xPNdBrnnCOYKVsyvj+jOowH9uuYDFUAS+5SKl3qgpGSW+T4KiiGuduCY5o4Afh/3xcltbruv68C7fjpe6okKD3dvk6Gr81WAkOCdkWutMVi6T/IAXqKg2uqUzlT9TBUqLUheFOJSiwjkj+kU3+Y3oLoV/IBvHCnmmfqh8weHr+57nIM+BLRw+X0S2XoRyrnm3y7BkPXy//QiX/8ClR705V0mmXKYpmKj6YLx5lnIZqdyOyyqVdOtqvGy5Dow0OR0mLxXfoiDJWjeqdRU0hTAaDiSYocKgX7rZeDekI0ml4Myw/4LnXHJjX2VXLZfzMS5sevSIK/d/XEBht4YLbrUp7rmSlopfynnxQ9hGfMaVtIZ3cylqDSfwy5SrLCevI8tlb6Mmx3UVMete00HgoqxArnscuC4k6zU5L51JKDuLjK88V23sD7OrKuXK2srXMPZNUz7geugXWNENQhW31N2Jik8UIwSesDVPQUkYJa/Mik807BIDEpn6m5xsD61k0CRIryIofgJbI9l3YAGJkeTUbk+NBC2TxYYqcXXY6MJAVbmsUG592DvsiaqIBBNVycJoqqisaV7kmhO60fAXfYYBh/iei6EXi74PIJ7T+LJ98MWPanHVyyAH2LOr+Mkeyq5yz4XbA4rImIHS0BLZawdvGN5WNOoJtsXoNrwPkxMF55zibpFCbWqL03VK1il8ayosEErIRZPTspYca8FIWfca6PpC4iUtjxElGH0OvXfBkR60Y8GBi7Vz5ERP96AXvvuZl3HdJ3sNsN/avpNBMFkGAVIs56K52Ujqw4yLHkzoznz4idxIfZjOV1GoCk99WNi+mv58Na1fGbNt0STsx5v9aM04Suz8Du9JOEil6dFl/OwyhkZQIuH82SVIxoeEqHwnWmrLb8jchw3+oQ/NfGEDAi1IfQjUsO7nCyQb3p/04WOuec4Lm/P+LOeFrgoB9cEQ7d5O6/1k5490iCbhQ84HuzfJ5jzn8Szn/67Y+Upz/oebVJrOcp7ZnD82OZ9/lPMVm/NhpI9iXtbc5jzFiGOP2mWMCGg2AGc5n0YlRL1tWSoB13+MHC3U",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_madeof_828873.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "madeof",
+   "seed": 828873,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.3602,
+    "land": 12.4,
+    "work": "poppies",
+    "grains": 359863,
+    "shares": {
+     "off-white": 33.3,
+     "green": 50.3,
+     "blue": 7.5,
+     "soft orange": 6.4,
+     "red": 2.5
+    },
+    "lift": 9.8
+   },
+   "knobs": {
+    "work": "poppies",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lE1y20YQhc+Qsr3wEiCV7EGmJJd3BPibnTngn5dCA6S0FRoivQ1noDhrY2hlL0D2ASTKF0h0qbwBaZKlKEZ1oXpmUIX+pl8/3/fDgW+epvCaPo14lSomLD0aUDLL9EylTKKdFH+tH26Lh6/361W2+vPx8Uv+8O3x8et9kTK3A+7lt3/kxSVz7+Kmt8zHSz1bqmGQT5Z3k6UeBtkoDtuB6sY3vd+z7oUa+DyiLCI9jdWQkohWl1JHjH+FY0U9TV1FHSVO2K1YbsUuw3IqjvXScaqImvXCdqvONipOrer0d8uq7e+ekssfkIpC8rdcfKaLKxX6QrQovVLFXBWLTId+OMnu5/L2c1YsFA9Itk/5TaxGsRpQOLn4+8OWC0frlQRaPgpUm5Ipc5dVbwlG6iRqKtOZVFGckJdEsWaRcsBDEh1Wp2XxFYTNA1ErufDGZv/IEb+6CLCY/KiBMCwmd8sjg/YMVxj6B1yrK73nujrg+pDdXm+5kJtYZAVu+728O5dY4ksc5efZ/fkn5EVCNGY1ltlE6hlTi8IRp5cyjTghgeLxgU6II/JbPnUC1FZDF8A1pLjulM2ynZeo391ylSz9owboNm1C/gOuxLRL7Lj0XEOG4IIgi4Xccr3PNizYeYYLDTrfc20xEwjMQN3gdCZxd+GQ9CWnCZf9CtbKcCXTmFpCGK6y8oqtImLP4T64LOeVW3IJUTf9Krmcp1x1k+NfeibzhcxmkDflC1MPltjkick3oaNwXzxYzrPdMo/ozjTlO+bk8IjzuSzK5d2ZCsdxhpiha3Fm5hrzq8ACOlymOtPpTCkkU0wWr1WAfXGiUCed0KZg8bbgQZ+brlt37BdOIYU4Cdwjj95Z4hcyX+KblnCOGgbqzISestdFovQcIRV52NxA4XpFr8zLynXgcgftYzlm2WH3OOaxSqeMi/U9D8Vg8FUoTJu7qNot4ENvFAcuNT33ZyE8RzTdmumFhYuFtGoVC2Xbrxqu/RO057xW/M76dNywX/dPbcurl9qr75pyoMNy3PZ2cZA/N190OF/wCoYs2yEEub4uHq7vC0nFxwI54vazBoWec4a+T3EbgscXsDv0BTZCbVIdLGO8ZUvQUDCSTiDbgd80OkxhhpCZv9chpsn3UFit9l2HZqxsy7VLHWK+qiXX/+qwsbkBEIQHXDTk1WU5YQc+D1KvnayMz6/W1/B5pY3PFw/f/tn7/G/5+mNRpHLv8+MDnx/tfH5pfL7zQ58fsm9MnqnN/jH91+eBXHvi89WnPv8vG3Kitg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -4982,6 +5316,44 @@
     "proverbs8",
     "proverbs9"
    ]
+  },
+  "gags": {
+   "verse": [
+    "neon"
+   ]
+  },
+  "madeof": {
+   "work": [
+    "starry",
+    "impression",
+    "monalisa",
+    "pearl",
+    "poppies",
+    "sunflowers",
+    "milkmaid",
+    "wave",
+    "bedroom"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "madeof": null,
+   "spot": null,
+   "zoom": 267,
+   "artplay": 3
+  },
+  "subjects": {
+   "madeof": 9,
+   "spot": 100,
+   "zoom": 267,
+   "artplay": 3
+  },
+  "extra": [
+   "artplay",
+   "madeof"
+  ],
+  "winners": []
  }
 }

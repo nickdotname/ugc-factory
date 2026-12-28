@@ -58,7 +58,7 @@ class PublishRequest(BaseModel):
     #: default for a channel posting many times a day, on is a reach lever
     #: for one posting a few.
     notify_subscribers: bool = False
-    #: Instagram only, and only when posting to it directly: publish as a
+    #: Instagram only, directly or through Buffer: publish as a
     #: trial reel, which is shown to people who do not follow the account and
     #: kept off its profile until it is graduated. ``trial_graduation`` is
     #: Instagram's own switch for who decides that — ``MANUAL`` (in the app)
@@ -68,7 +68,8 @@ class PublishRequest(BaseModel):
     #: A trial reel that may go out as a normal reel instead: one the trial lane made (studio/nightly.yaml ``trial:``)
     #: on an account that otherwise posts normal reels. Instagram offers trial reels account by account and the API
     #: does not say to whom, so a refusal sends the reel the ordinary way. Never set for an account that posts trials
-    #: only (accounts.yaml ``trial_reels``): there a refused trial stays unposted.
+    #: only (accounts.yaml ``trial_reels``): there a refused trial stays unposted. Never set for an account that posts
+    #: through Buffer either, whose publisher has no such second try.
     trial_optional: bool = False
     #: Instagram only: where in the video its cover frame is, in milliseconds
     #: (Instagram's ``thumb_offset``). None leaves it to Instagram: frame 0.
@@ -108,6 +109,7 @@ class PublishRequest(BaseModel):
             "scheduled_for": self.scheduled_for.isoformat(),
             "post_type": self.post_type.value,
             "service": self.service.value,
+            "trial": self.trial,
             "text_chars": len(self.text),
             "title_chars": len(self.title) if self.title else 0,
         }

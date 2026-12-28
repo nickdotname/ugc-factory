@@ -6,13 +6,14 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 STUDIO = REPO / "studio"
 sys.path.insert(0, str(STUDIO))
+OWN_FOLDER = "penletter"        # tests/conftest.py: its own ink.py, not another format's
 LETTERS = sorted(p for p in (STUDIO / "penletter" / "letters").glob("*.py") if p.stem != "__init__")
 
 
 def test_wired_and_paused():
     yaml = pytest.importorskip("yaml")
     ts = [t for t in yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if t.get("style") == "penletter"]
-    assert [t["campaign"] for t in ts] == ["notes_her"] and not any(t["paused"] for t in ts)
+    assert [t["campaign"] for t in ts] == ["notes_her"] and all(t["per_night"] == 0 for t in ts)      # 2026-12-24: still cards only
     n = (STUDIO / "nightly.py").read_text(encoding="utf-8")
     for name in ("WHOLE", "OWN_SOUND", "OWN_CREDIT", "SUBJECT"):
         assert "'penletter'" in re.search(r"^%s = \{[^\n]*" % name, n, re.M).group(0), name

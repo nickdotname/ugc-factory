@@ -22213,6 +22213,575 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s03_bandworlds_638799.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "bandworlds",
+   "seed": 638799,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     60.43,
+     69.61
+    ],
+    "materials": [
+     "thread",
+     "oil",
+     "real",
+     "neon",
+     "clay",
+     "glass"
+    ],
+    "people": [
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "thread",
+    "pal": "0",
+    "walk": "orbit",
+    "drop": "middle",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     60.43,
+     69.61
+    ]
+   ],
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s07_breakdown_435328.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "breakdown",
+   "seed": 435328,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "Talk, taken down to one part.",
+    "window": [
+     142.99,
+     164.63
+    ],
+    "parts": [
+     "VOCALS",
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "strip",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      3.93
+     ],
+     [
+      "NO VOCALS",
+      3.93,
+      7.87
+     ],
+     [
+      "BASS + DRUMS",
+      7.87,
+      11.8
+     ],
+     [
+      "BASS",
+      11.8,
+      15.73
+     ],
+     [
+      "FULL MIX",
+      15.73,
+      21.6
+     ]
+    ],
+    "lift_db": {
+     "G1": -3.3,
+     "G2": -1.6,
+     "G3": 7.2
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "coral",
+    "look": "stage",
+    "order": "bass-drums-vocals",
+    "mode": "strip",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_bandworlds_258804.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "bandworlds",
+   "seed": 258804,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     85.73,
+     99.45
+    ],
+    "materials": [
+     "clay",
+     "glass",
+     "thread",
+     "neon",
+     "oil",
+     "thread",
+     "oil",
+     "clay",
+     "real",
+     "glass",
+     "wood",
+     "neon"
+    ],
+    "shots": [
+     "pla_b",
+     "pla_g",
+     "pla_h",
+     "pla_i",
+     "pla_j",
+     "pla_k",
+     "pla_l",
+     "pla_m",
+     "pla_j",
+     "pla_o",
+     "pla_p",
+     "pla_q"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "film",
+    "opens": "clay",
+    "pal": "2",
+    "walk": "push",
+    "drop": "middle",
+    "words": "sung",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     85.73,
+     99.45
+    ]
+   ],
+   "clip": "hook_50.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_breakdown_455732.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 455732,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "Silver and Gold, one part at a time.",
+    "window": [
+     73.11,
+     94.93
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "breakdown",
+    "sections": [
+     [
+      "FULL",
+      0.0,
+      2.23
+     ],
+     [
+      "DRUMS",
+      2.23,
+      8.77
+     ],
+     [
+      "BASS",
+      8.77,
+      15.27
+     ],
+     [
+      "FULL",
+      15.27,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "DRUMS": 10.0,
+     "BASS": 0.3
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "dusk",
+    "look": "stage",
+    "order": "drums-bass-vocals",
+    "mode": "breakdown",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_fixation_b1-0_bandworlds_917340.mp4",
+   "song": "fixation",
+   "section": "fixation_b1-0",
+   "style": "bandworlds",
+   "seed": 917340,
+   "window": [
+    92.55,
+    108.55
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     97.11,
+     109.11
+    ],
+    "materials": [
+     "paper",
+     "neon",
+     "oil",
+     "real",
+     "thread",
+     "clay"
+    ],
+    "people": [
+     "b",
+     "a"
+    ],
+    "own_credit": true,
+    "footage": [
+     "fixation_b1",
+     "fixation_a1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "paper",
+    "pal": "0",
+    "walk": "orbit",
+    "drop": "middle",
+    "words": "sung",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.87,
+    "bass": 0.72,
+    "other": 0.52
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_b1",
+     97.11,
+     109.11
+    ],
+    [
+     "fixation_a1",
+     71.11,
+     83.11
+    ]
+   ],
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_breakdown_336623.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 336623,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus, built up one part at a time.",
+    "window": [
+     79.11,
+     96.74
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "build",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      5.33
+     ],
+     [
+      "DRUMS + BASS",
+      5.33,
+      10.57
+     ],
+     [
+      "FULL MIX",
+      10.57,
+      17.6
+     ]
+    ],
+    "lift_db": {
+     "G0": 3.1,
+     "G1": 2.4
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "mint",
+    "look": "gig",
+    "order": "drums-bass-vocals",
+    "mode": "build",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_wbtsa_b1-5_bandworlds_221428.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "wbtsa_b1-5",
+   "style": "bandworlds",
+   "seed": 221428,
+   "window": [
+    120.92,
+    136.92
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     123.64,
+     137.35
+    ],
+    "materials": [
+     "wood",
+     "neon",
+     "paper",
+     "thread",
+     "clay",
+     "glass",
+     "real",
+     "oil"
+    ],
+    "people": [
+     "b",
+     "a"
+    ],
+    "own_credit": true,
+    "footage": [
+     "wbtsa_b1",
+     "wbtsa_a2"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "wood",
+    "pal": "2",
+    "walk": "orbit",
+    "drop": "late",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.81,
+    "bass": 0.55,
+    "other": 0.34
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "wbtsa_a2",
+    "wbtsa_b1"
+   ],
+   "segments": [
+    [
+     "wbtsa_b1",
+     123.64,
+     137.35
+    ],
+    [
+     "wbtsa_a2",
+     147.64,
+     161.35
+    ]
+   ],
+   "clip": "hook_51.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_breakdown_166871.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "breakdown",
+   "seed": 166871,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "Talk, one part first.",
+    "window": [
+     46.6,
+     64.3
+    ],
+    "parts": [
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "solo",
+    "sections": [
+     [
+      "BASS",
+      0.0,
+      9.83
+     ],
+     [
+      "FULL MIX",
+      9.83,
+      17.67
+     ]
+    ],
+    "lift_db": {
+     "G0": 7.6
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "ember",
+    "look": "car",
+    "order": "bass-drums-vocals",
+    "mode": "solo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrFlIGNgzAMReNOEJsFgn0DlMIALeFW6Ah3K3T82gmltMqhIrVcFBlbJMEv38a52dgxs0wRfg3DcYrA+aeJWJNa9aEmZNYQAwCSOtyYBW9W4pk0DOSwokbEfNuVFoCugQDj+aO1TNrYtT27t4xXufSdDstZHzlDZMlcZm9cabLEnxw6FDool97AbVeNWORCkr7VG7BvbcmVnKSXOZoYZLF0eoRg6kDArBcdOtpraHphQ6qdgSzr9d9c+MBFj1xjHVb9eTUXSOKSz9Th95wL/+4vXO6v4SKndf2lRc5tZ4d4d4f9OJczqNf7K3MV+wvL/VXg8ttwFftrN9UhzepQ4m91XFeHJS7YkguW+mv8b1Tx8h6uNZJdAQEJS2o=",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22517,6 +23086,39 @@
     "arcs",
     "straight"
    ]
+  },
+  "bandworlds": {
+   "take": [
+    "dance",
+    "film"
+   ],
+   "opens": [
+    "oil",
+    "glass",
+    "thread",
+    "clay",
+    "paper",
+    "neon",
+    "wood"
+   ],
+   "pal": [
+    "0",
+    "1",
+    "2"
+   ],
+   "walk": [
+    "sway",
+    "orbit",
+    "push"
+   ],
+   "drop": [
+    "late",
+    "middle"
+   ],
+   "words": [
+    "none",
+    "sung"
+   ]
   }
  },
  "odds": {
@@ -22606,6 +23208,16 @@
    "thread": {
     "arcs": 2.0,
     "straight": 1.0
+   }
+  },
+  "bandworlds": {
+   "take": {
+    "dance": 1.0,
+    "film": 1.0
+   },
+   "words": {
+    "none": 0.0,
+    "sung": 1.0
    }
   }
  },
@@ -22909,6 +23521,69 @@
     "arcs",
     "straight"
    ]
+  },
+  "bandworlds": {
+   "take": [
+    "dance",
+    "film"
+   ],
+   "opens": [
+    "oil",
+    "glass",
+    "thread",
+    "clay",
+    "paper",
+    "neon",
+    "wood"
+   ],
+   "pal": [
+    "0",
+    "1",
+    "2"
+   ],
+   "walk": [
+    "sway",
+    "orbit",
+    "push"
+   ],
+   "drop": [
+    "late",
+    "middle"
+   ],
+   "words": [
+    "none",
+    "sung"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "band": null,
+   "lofi": 4,
+   "cursor": 3,
+   "cutout": null,
+   "mv": null,
+   "gags": null,
+   "rhymes": null,
+   "bandworlds": null,
+   "breakdown": null
+  },
+  "subjects": {
+   "band": 8,
+   "lofi": 4,
+   "cursor": 3,
+   "cutout": 0,
+   "mv": 0,
+   "gags": 0,
+   "rhymes": 1,
+   "bandworlds": 7,
+   "breakdown": 3
+  },
+  "extra": [
+   "bandworlds",
+   "breakdown"
+  ],
+  "winners": []
  }
 }

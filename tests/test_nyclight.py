@@ -52,7 +52,7 @@ def test_both_formats_are_wired_and_paused():
     ts = {t["style"]: t for t in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"]}
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     for style, camp in (("nyclight", "nyc_daily"), ("unmosh", "glitch_archive"), ("sign_her", "notes_her"), ("sign_him", "notes_him"), ("sign_date", "notes_date"), ("sign_college", "notes_college")):
-        assert ts[style]["campaign"] == camp and (ts[style].get("trial") is True if style in ("sign_her", "sign_him") else ts[style]["paused"] is True)      # 2026-12-21: two signs on test, trial reels only
+        assert ts[style]["campaign"] == camp and (ts[style]["per_night"] == 0 if style.startswith("sign_") else ts[style]["paused"] is True)      # 2026-12-24: the notes pages are still cards only
         assert (style.startswith("sign_") or "VISUAL['%s'] = '%s_video.py'" % (style, style) in src) and (REPO / "studio" / (style + "_video.py")).exists()
         text = (REPO / "campaigns" / camp / "captions" / (style + ".txt")).read_text(encoding="utf-8")
         assert text.count("{name}") >= 5 and not re.search(r"\b(comment|follow|tag|save|share|link in bio)\b", text, re.I)

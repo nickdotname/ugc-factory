@@ -1,0 +1,21 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Silver and Gold – Close Quarters",
+  "audio_volume": null,
+  "caption": "Alan Turing proposed this kind of pattern-making in 1952, in a paper on how living things get their shapes\n🎧 Silver and Gold – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart",
+  "channel_id": "17841475752719438",
+  "cover_at_ms": 3000,
+  "created_at": "2026-12-27T13:12:27.270657+00:00",
+  "error": "its format was dropped after it was booked; the slot goes to a live one",
+  "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
+  "id": "igo-a625a674-4617-4ab6-899b-ccf697442c6f",
+  "scheduled_for": "2026-12-28T18:30:40-05:00",
+  "share_to_feed": true,
+  "status": "cancelled",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-27/1a647a70-40ed-4e2b-a224-f300e88baa20.mp4",
+  "video_volume": null
+}

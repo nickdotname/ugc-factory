@@ -251,6 +251,22 @@
     "santa",
     "elf",
     "none"
+   ],
+   "world": [
+    "farm",
+    "fish",
+    "kart",
+    "pause",
+    "snow"
+   ],
+   "look": [
+    "a",
+    "b"
+   ],
+   "hook": [
+    "0",
+    "1",
+    "2"
    ]
   },
   "arcadetake": {
@@ -306,6 +322,53 @@
    ],
    "view": [
     "clear"
+   ]
+  },
+  "jump": {
+   "hero": [
+    "frog",
+    "chicken",
+    "penguin",
+    "pig"
+   ],
+   "light": [
+    "day",
+    "dusk",
+    "morning"
+   ],
+   "start": [
+    "garden",
+    "beach",
+    "market",
+    "farm"
+   ],
+   "beyond": [
+    "levels",
+    "gumballs",
+    "giant"
+   ],
+   "line": [
+    "every jump is\n10x higher",
+    "one button.\n10x higher every time",
+    "jump 8 breaks the game",
+    "how high does\nthis game go?"
+   ]
+  },
+  "claw": {
+   "prize": [
+    "red",
+    "blue"
+   ],
+   "line": [
+    "three coins. will it hold on?",
+    "last three coins. go",
+    "it's always the last coin",
+    "please. just this once"
+   ]
+  },
+  "insides": {
+   "story": [
+    "speedup"
    ]
   }
  },
@@ -2689,6 +2752,1854 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_arcade3d_796161.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "arcade3d",
+   "seed": 796161,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "t1": 137.378,
+    "route": [
+     "farm"
+    ],
+    "stunts": [],
+    "what": "farm (radish): one of them won't grow"
+   },
+   "knobs": {
+    "world": "farm",
+    "look": "b",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_boss_62661.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "boss",
+   "seed": 62661,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 105.8917,
+    "t1": 122.5217
+   },
+   "knobs": {
+    "boss": "cart",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_boss_464182.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "boss",
+   "seed": 464182,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 121.7771,
+    "t1": 140.1341
+   },
+   "knobs": {
+    "boss": "vending",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_jump_82555.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "jump",
+   "seed": 82555,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "t0": 0.4209,
+    "t1": 17.468899999999998,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, beach, giant: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "dusk",
+    "start": "beach",
+    "beyond": "giant",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_claw_905034.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "claw",
+   "seed": 905034,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "t0": 17.83,
+    "t1": 35.334999999999994,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 15.1049,
+    "what": "it's always the last coin",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "it's always the last coin",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_insides_789782.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "insides",
+   "seed": 789782,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": {
+    "t0": 0.0,
+    "t1": 21.526,
+    "what": "speedup",
+    "song": "evil-close-quarters"
+   },
+   "knobs": {
+    "story": "speedup",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_arcadetake_144801.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "arcadetake",
+   "seed": 144801,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "t0": 35.5701,
+    "t1": 55.6871,
+    "route": [
+     "bedroom",
+     "park",
+     "store",
+     "court",
+     "rooftop"
+    ],
+    "stunts": [
+     "loop",
+     "push",
+     "whip",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "light": "golden",
+    "grade": "sa",
+    "tag": "summer",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_arcade3d_778267.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "arcade3d",
+   "seed": 778267,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.9763,
+    "t1": 67.512,
+    "route": [
+     "pause"
+    ],
+    "stunts": [],
+    "what": "pause (terracotta): what they do when you press pause"
+   },
+   "knobs": {
+    "world": "pause",
+    "look": "a",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_boss_146612.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "boss",
+   "seed": 146612,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "t0": 104.4288,
+    "t1": 123.21279999999999
+   },
+   "knobs": {
+    "boss": "printer",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_boss_718741.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "boss",
+   "seed": 718741,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.5551,
+    "t1": 105.0581,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "microwave",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_jump_189045.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "jump",
+   "seed": 189045,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.1239,
+    "t1": 90.88990000000001,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, farm, gumballs: one button. 10x higher every time"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "morning",
+    "start": "farm",
+    "beyond": "gumballs",
+    "line": "one button.\n10x higher every time",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_jump_151818.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "jump",
+   "seed": 151818,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "t0": 70.1623,
+    "t1": 87.0623,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "pig, market, levels: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "pig",
+    "light": "dusk",
+    "start": "market",
+    "beyond": "levels",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_claw_600104.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "claw",
+   "seed": 600104,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.8839,
+    "t1": 36.0599,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "red",
+    "land": 15.7763,
+    "what": "three coins. will it hold on?",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "red",
+    "line": "three coins. will it hold on?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_arcadetake_476278.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "arcadetake",
+   "seed": 476278,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.3602,
+    "t1": 17.8842,
+    "route": [
+     "court",
+     "bedroom",
+     "stoop",
+     "diner",
+     "store"
+    ],
+    "stunts": [
+     "push",
+     "loop",
+     "roll",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "court",
+    "pace": "five",
+    "light": "snow",
+    "grade": "sa",
+    "tag": "levels",
+    "duo": "santa",
+    "audio": "instrumental",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_arcadetake_706685.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "arcadetake",
+   "seed": 706685,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.0112,
+    "t1": 72.73920000000001,
+    "route": [
+     "stoop",
+     "park",
+     "court",
+     "diner",
+     "store"
+    ],
+    "stunts": [
+     "whip",
+     "roll",
+     "loop",
+     "push"
+    ]
+   },
+   "knobs": {
+    "open": "stoop",
+    "pace": "five",
+    "light": "night",
+    "grade": "vc",
+    "tag": "take",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_boss_53099.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "boss",
+   "seed": 53099,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.3335,
+    "t1": 105.8425,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "clock",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_jump_336219.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "jump",
+   "seed": 336219,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "t0": 35.5094,
+    "t1": 55.3054,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, garden, giant: how high does this game go?",
+    "trial": true
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "dusk",
+    "start": "garden",
+    "beyond": "giant",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_claw_600662.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "claw",
+   "seed": 600662,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 138.539,
+    "t1": 157.05399999999997,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 16.1146,
+    "what": "three coins. will it hold on?"
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "three coins. will it hold on?",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_brick_337810.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "brick",
+   "seed": 337810,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.77
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s06_brick_871777.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "brick",
+   "seed": 871777,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 35,
+    "seconds": 15.53
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_brick_358437.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "brick",
+   "seed": 358437,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.9
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "scatter",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_arcadetake_767792.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "arcadetake",
+   "seed": 767792,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.0637,
+    "t1": 22.8597,
+    "route": [
+     "store",
+     "bedroom",
+     "stoop",
+     "park",
+     "court",
+     "rooftop"
+    ],
+    "stunts": [
+     "push",
+     "whip",
+     "orbit",
+     "roll",
+     "loop"
+    ]
+   },
+   "knobs": {
+    "open": "store",
+    "pace": "six",
+    "light": "golden",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "elf",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s04_arcadetake_192555.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "arcadetake",
+   "seed": 192555,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 78.0727,
+    "t1": 101.67869999999999,
+    "route": [
+     "park",
+     "bedroom",
+     "stoop",
+     "store",
+     "court",
+     "rooftop"
+    ],
+    "stunts": [
+     "push",
+     "roll",
+     "loop",
+     "whip",
+     "orbit"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "park",
+    "pace": "six",
+    "light": "snow",
+    "grade": "cold",
+    "tag": "take",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_boss_818201.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "boss",
+   "seed": 818201,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.1381,
+    "t1": 74.18010000000001
+   },
+   "knobs": {
+    "boss": "cart",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_jump_519096.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "jump",
+   "seed": 519096,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.8135,
+    "t1": 58.796499999999995,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, beach, gumballs: jump 8 breaks the game"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "day",
+    "start": "beach",
+    "beyond": "gumballs",
+    "line": "jump 8 breaks the game",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_claw_300417.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "claw",
+   "seed": 300417,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.4169,
+    "t1": 95.1089,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "red",
+    "land": 16.2917,
+    "what": "it's always the last coin"
+   },
+   "knobs": {
+    "prize": "red",
+    "line": "it's always the last coin",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_brick_356022.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "brick",
+   "seed": 356022,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.83
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01_brick_228165.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "brick",
+   "seed": 228165,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 15.57
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "scatter",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_brick_953113.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "brick",
+   "seed": 953113,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 14.2
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_arcadetake_835028.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "arcadetake",
+   "seed": 835028,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 109.9229,
+    "t1": 127.0659,
+    "route": [
+     "diner",
+     "store",
+     "court",
+     "stoop",
+     "rooftop"
+    ],
+    "stunts": [
+     "push",
+     "whip",
+     "orbit",
+     "roll"
+    ]
+   },
+   "knobs": {
+    "open": "diner",
+    "pace": "five",
+    "light": "night",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "elf",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s07_arcadetake_764290.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "arcadetake",
+   "seed": 764290,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 141.0235,
+    "t1": 160.6955,
+    "route": [
+     "bedroom",
+     "park",
+     "diner",
+     "stoop",
+     "rooftop"
+    ],
+    "stunts": [
+     "whip",
+     "push",
+     "orbit",
+     "loop"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "light": "golden",
+    "grade": "vc",
+    "tag": "take",
+    "duo": "elf",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_boss_410444.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "boss",
+   "seed": 410444,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.9229,
+    "t1": 81.4369
+   },
+   "knobs": {
+    "boss": "vending",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_jump_11588.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "jump",
+   "seed": 11588,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4943,
+    "t1": 149.9233,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, market, levels: one button. 10x higher every time"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "dusk",
+    "start": "market",
+    "beyond": "levels",
+    "line": "one button.\n10x higher every time",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s05_jump_908005.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "jump",
+   "seed": 908005,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "t0": 103.6464,
+    "t1": 125.3024,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, farm, giant: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "morning",
+    "start": "farm",
+    "beyond": "giant",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_claw_465017.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "claw",
+   "seed": 465017,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "t0": 151.0657,
+    "t1": 168.8947,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 15.4286,
+    "what": "please. just this once",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "please. just this once",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_brick_483386.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "brick",
+   "seed": 483386,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 14.13,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "sweep",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_brick_6759.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "brick",
+   "seed": 6759,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 14.13,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "scatter",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_brick_330317.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "brick",
+   "seed": 330317,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 14.17
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "zigzag",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s06_arcadetake_56524.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "arcadetake",
+   "seed": 56524,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "t0": 119.3841,
+    "t1": 142.99110000000002,
+    "route": [
+     "court",
+     "stoop",
+     "bedroom",
+     "park",
+     "store",
+     "rooftop"
+    ],
+    "stunts": [
+     "roll",
+     "whip",
+     "push",
+     "loop",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "court",
+    "pace": "six",
+    "light": "snow",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "santa",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_boss_331612.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "boss",
+   "seed": 331612,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.3,
+    "t1": 140.5
+   },
+   "knobs": {
+    "boss": "printer",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNp9lEtz2mYUhpsuug6up5OtYy7psoC4TFfhIrB3QRLgJpugGzhpFwF0sdN2WnTFTbuoLYHIZNVaGIF3TQDZ6aqtMfYP8C3r1In7C9ppPxmPnVW/eRdHR6MZPd97zluQbhXOhUsR/KKO4BPJYZEvampRkyNlOVLjwhOV2SguR/tWHWgw4BE2Wnm6cbRtA7V/dJcbc7s9pz4aqtfDUfGpPd5y1G7Py7VAPMzKIhaAkrrCnRyzFMuaX58oDVZe6uzoHLOsjvucvGyM986/sq2hZcj1jiJR7JLdMal2g3Ndc713zQUO9pnq99+8OLMBNJlCSRgl4ASRTKDJTNXniPEVmAvAS11wKcUqEwaYEygc1IyDCf5fbCxU9GgZqLl4vL/3dreeYaOgX13ujO0OUw1luLlGvbO+wJi8YcpR0WgOu/ZG1x72tl+M2GG7iSUSVEkZ7Pek0pBfTQTiQSybHT0PsJzKyEVGKgapHA7BBOUIvRNC8NkY6omjEIJCH6KQP+GJYRCChWKJYDwLx1AojsEoCcUy7guuCZroFLhaGmxZg/5Cpc4PWhuyTEtKkVkx1hVMymEEnMRpGlDH0Fni4dbZ2T4DLkGJ/CIGM59a434RvBK+H0o8Lz2wd/RIWcX697Sjfevs1YmgR9YNmSmpzVbn7CDdtwxqxRo+zw43T4Q8bX4LD7esja29498gHINmwrl2u9gwDCQbiiFuBPw/KLAQQngQCkZQD+gQpNMhSCgOHrOgCaHgBsgQYJxY80i+5VhwWUykpBy/ZMcvZw5LyZ8Xs2Ixq7HArOjpZud00zrd7tT06Ooz+81LR6f9aFnJn760gA67aq1Jx6GAtsQiiUDlLmd+tfcHl9OWlb/HqrlE7/aa60v0zjPbrNMHPetwu3PYM0bd5k6D2mh1ZJYF5koP1GrGNTPluv7+jN+b6OuzBc/UHc/U7WlXOZoVislaHqrlg7V0sDaXW+OvFCO8l7pN+q7sI7yaHhY5WuKLkujNcKVaPik4IhHMV5DTFSni3Anjy3ALo97wbH9f1MAV+cyWcby19tdrluFL+BPryG6Of/337b69u8mPNjg8FFDAeWL/2bNM6SYRYYhkfPS0eWQbJJUdODurArS+wQ1azYFlAK1xqQqXEorwailVITxgDoEQEowfNKljiMdxDfd8kpmeiXvioKbg/+EqsA5XlaXJqhdMaZkOlakwwdAI6QObpTUWpHZLeR7JLFt9HdO/2Ov9nsclH8nSuy1G45iBweFSTlrpjEeJcdfqf1fS1SKJBvAwht1tng45gg0UvNcLnpur93hNTols8P6NnMjl1pXUOk8TyJRYojWeXi3CFdKNZ6FaCRbOufxBjz/pyWDnUBjkx2CwYkQBQE37UWdKwQJeQREfvcPldHAmRbC5Cy46X6mGEDKEM6EM6RtvWaKeBvsC5jPzuHPYp9o/nGhrXhAv5op6vEuNGmR7RRXq9VHXWr9n/vNq77DLyxt1koovSiz70Djo1CUpcP+DAAEFzGVl1OEqWZemcnqd67eabTnr/5g265xZV8BQITCE52EB+EUCd9yxhDuDQYDLDwKEOI8REvh1xYUQUOEq298NfOcRvwx8MHJg3UDuaRevqmakzKbKMsj8MK509Tyupwk9T0ihSOvgS+CmaT/WXkRjpa62My90V16/+Vz4yStxc0JjvvJgcdWcFxrpcjotmPBqI11R0rViUuAjldJclc0JjcA3N5ICnRXQnJuHyynXJA+Tj1I4FSxAkDOEIM+ZUNwJQCcPHTTEHT/HJHmOqXj+Aytw64Q=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s04_boss_126449.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "boss",
+   "seed": 126449,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "t0": 87.2775,
+    "t1": 107.5325,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "microwave",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNpdletvU3UYx19pDGoQmC7RIdnas46LmvVceorBuXPfNJP13DpYMtdzaQcBQ09PT4vi3HpZ5yTK1q4boDio64h75RywvXFR2QV8YeILLvIawwZ/gNASf6djkNh8cvI8v9/vJH1+z/f7nEC6IVBBSePKkxgEuJHHlYycigVHB0OpeAikiZgnEeeyGTaXaTHy3uRYK3gaox7e8hpjrckpL0jdpFPQGU2XtKAkqAj5wam5PTPzu/vzu/qjCCW8/H1p0xdU9celTQntoDXftDB19I/HvQsXPdbq17+WNi+u/XK3/GJ27OTSnRNLdz6/Ud785xxn1TncMAxTTQulTclocL/2/H7hufdLmxemGF1jBN2jRHFjwKNqIs1TCGlDUTQ1ezYze7qlABjnlj7lIoe4n8+AFDz1Qkwyg5KpixQnp5Q6H+oAEI46N4TUVX4kpsKNblOFBzrS98fM6ykRRlGhbaV4ZPn2uVsC6eAFpDw+oAvkgOBwMwzJaSqCEDSqBlk1yigipOoxNYKmMn5eQyMaE8sxvMQIGsqrqMIivIiRPMrrDC8iBAWpGipoGCGggoqC84SIqSpK+KoaGQasgLdUDaslIVKAeIn1ma6nBJ7GUVcg2hCIySlL1ixZ1dlA2hUOYgEVAh0hKbRRavCZ9SRNaG64yl0VSBFzL3TP1RRAsaDjy++O3ur65xqFUGyDcfLCg5NLay8VYIQyBnrmqmC185sVEoZxjyALc4fzYw0qaEdEoM0DIRO0GGwh6DadVlg4QKM+EYLbMV5EVRX8W3QYxbY4wW0w9opOqwEHKTGgXrJSIy/YRbkpcJLpj7kAQGP9QGYbsU0GT8TlnCWblhwJsokYNuJHDbmCH7N31xnERzL4yGCFjAc8+3GHjdcxDNjXd3N7382a7kvbjw2jsLL72L3q5lTbqYev04G3pNWuiRu9Pz5qmih0OB71/vRwR+FR7wTYGt5rTQ1lrnyVe7jD3mrctgUQ2WFv9e3pXnyj+1LNsXtv9hX8W/sannFq19aJemdYcnYzVX1eR2C9Nen/gduOq/grHQtGoqwygD+p1/IoOh6WoWd0Dms1w7d3hc2afrWZKL03P39kZvSTm6s76fA7fz2e/vdx10r56PmsDJf3Xh4qWtaJ86s7RaPptzyejFa3r709s5xnwi634aoLA3YiSdkRdiGGhBocxfNYGH2lnYKaBcjHOhy6s/1VFDQLQBBO3rcNdApokuedQN5AS27B7iZobm4oDpyVjTHZQ9zdPGKwsOGxSXwoJ1rE0R7dlEWVFQ0/mfSSOZxPe3jBRS17w3/vm9H2FSZDdLLr9/lBtdRWLLeIBoautS3OD0S1tgtJCVaOjNxG3RGvmsARXmaNFltawDWKjk1OYkA2isaYJsoHWcX2FxZLh4CuSM0WnsLRwE284gRmsf2FQDxIbX9BtiYrRgPeJPiqWhoD/rJ1KDFuHuJViJAYn1pP2LzWDNA2/FVZUWKyFrUBI47QPUkT82n166RicsTuaeVw71Vz7+iD6ctmRzBisaWu+6vfLs51Tq75o+hHV8tDYw/Olcvfza6ctkodhq9eEDt/WDs4Xvx8doqtVb3Ja22zV760ivFoc7U4ddwqAuKhXNLJ9/hzg8FUmr4cl0CZ2Tg7edzvk1BwA+BCwDABtgKlgTIB4K5UBaolqkBd6157OtiVZ4HNxuTfSAe8lan+JDVBnMdzRa7yOZhOFb2jPZFiqNVnec/cOmyOH1q+/llq0mOMn01dac1ODy0ttyaK3lSGA1+HZIgRMlxiik3GWrJFJhkTk5nWBOdIDLZENI7OcdmLdQEXnQxKkXbOOMD01zvUIAPUhaUYRUVJqSI8AcxJDEwwu4mhICnYK24aJSTnMESD6fEfz4mWeA==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s10_jump_120510.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "jump",
+   "seed": 120510,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 249.18640000000002,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "penguin, garden, giant: every jump is 10x higher",
+    "trial": true
+   },
+   "knobs": {
+    "hero": "penguin",
+    "light": "day",
+    "start": "garden",
+    "beyond": "giant",
+    "line": "every jump is\n10x higher",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqFkctvE1cUxkn5Dwh40RWlBCdBlSgJGCdUosSP2KGt8vD4EVhA4hnPOFRCdmzP2FkUv23YGHv8ZFFijx+TLAJ2bGMbKSQucROSVZESBFlQqUJAsugmIVT0zsQloaqo9NPV9517zrlzzrjTmdjq2u2ttcr2xoMt2p2uTL5d2yEcDrvc4XA6Q9fKdLlr7mx/rmegeqGLlBiqZxnbxm+b6+x3oAN2iXp0QCx0OUK4M+wKLYRDTdctJk8B64cgc3Ex6eLORzKG+EKsdt95PqQIl9JJ7GJtMVpQtyZohFLycoQiSaDzmNCvgAIx+3jUEFedGsdEtqrkkZRfxCC/SWJzSVPagfGYK4912p/GUk9JvwTkSFeLKl1IElC231KdzmJiq4LrD3XoPkzxEdtrS2DM7Y3K2zL9a7nyauPBu42ldyCyVhev1h+8Xl/a4Q8K1wTdTheOp3CENOFOJ2IMh0LuEAjRpYVSJAFF6FIpk4FNTpfReCwdAhtzU2qZtozcUgixEgyrBcrws1U6ks6sb7rb5aZSygnDiPFmOdslfPb6sWwYEg5Dz18/FiJuxCps7xcKtYuLvyFA7CAYgNplsg8W6Buby7tssWwux1h7e2s59nIiWivHXi7H2Hkn3i5NsKKy55xkN/ABMPXS9hoSZTfDLmHiBbHEitjqs8mVRQ+9zqxlczpqmvYicbMmXynOR4lCVJMzi7NY97RZHse744Q0G1HaquJ4pUBF5AmvMkeLrWnxND2YwyTxkiob6Yl7B38p9iQWBnO0Io5Lqs8rb97/9ebxRD5zIcGZGfkE3JxZnjMfm/onclfLmRr5dEm9cG/aLPb/VVkCvMIFhTNaYHl+nDd+gzeHZfssnIdaXs5LBJMxm4dJqEa8GmZ2Qmc5M2NBC9NeRY6A4t5rlu5qFHyuR5Ezq4r7Dn/WcGI/OPcd3s9w4iMOCCDBMHTgXN02fN3YcOLfOf/J3rTGy431br2nGq9oj15uOnLuYMNJ7WmwpZxb48MO/azk3CNECeLVD3Oin1SHprRiPy6/OV47pcj2DoJlHrurjRRCnCkVs+Ep7S4ze+3IXhvEjbsQxuQeCmZnCnelPK6U2Vn4mHkLwMieDI9uOPMmKG/RAJH1dmddvDYFjxGeZp+neej6WB/efMfd7AM4pdwnUka4uD5Pi98kvwWEt8Xn6dZhZ3wm7p0g97qBMyQVV8OiPnHTbE/r7P2OK5ozVm/HbPxgr7TlxbwSlN+JtFxDOF98dTbz/jtgZ4v8P5+Yfbd/vJdu/vb7S3a6dWUsuDJGrlwNMmLnBHZsRwRrRKjocQWv1iM1s6O972jyErky4sgP6udhNYwOr4xYqQ69A4L0gi/PH3cYPh8l1QKBJoJY27tO9yalo05DNExp1KLzVOtwUGk0hWBSpac6dRTfQKoMpBImO4byHTaKP0oODuT4VwLHdYVOa5Lf//s3J+eYK31Squ+/0Paw6Ui+U8fAHzp55ID++BDQ02yEaumjOm31W9aiogAm86NQQCkKoHKKEVAAlflxOEDAARxhfiMqB1cJcAVQyAI4sGJqxzIlMj8Bk6gMWBKUKEVMJi4GQaYP29bhdpBMZyHzkAhSozBZfxG2a2ASh+2o3F5vCNlRJGCS29jmo3OigAayayAShdkrNgerZ+5SjzA5CQxiPuBvtfJSjw==",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_claw_261881.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "claw",
+   "seed": 261881,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.6599,
+    "t1": 66.0819,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "red",
+    "land": 16.0219,
+    "what": "three coins. will it hold on?",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "red",
+    "line": "three coins. will it hold on?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNp91E1zEnccB/BD30EHeq+F9OyQrcZbk/W/sU4vWXaXgB4U2Cc8FfYp2IuB7MJ6aDUJCyEXR3n20NhJCMGDTgeCxIszJtrIS/A99PdfIMYcOvOdnWH2wme+3/1dpr2XzxL8cT753eWoG9o7z1MxdZJ5wZdaDKYoEp5RaiaJfHcpYjWEkmg2KaCVajN92LUHNaPAKuJBuPcyfdLVKzlFYLd2W1LvudQr6wU2JTalft7ag5+GIiB903B0vb6b1zSUlayCQKoSv76AYgKnW0yQ5h7MBKLo+prAK2HLzLALxKW1ewejt0ejN29Gw85Rx9m55fnr5iR3QjOPlv04Ef8Txvv9eRc9M7963rV45voZXIByXfSVmQzri1KzGZFIsr4zV/or10ujUgJXyXUZ/ZZeBVdp7Mrv5aYuwankwKWIE1dmAaUEVrfYYBS7YghleezSVq+DS7l9NHU1hh3rdcSzc9OHE/HfWfY/CbuJ+HeY8yi3r3OuJehLc4P78sSoYIwiFfz0ui6f65qFv4Fdg469112pgqsZ7nXBlThpTF0tudcy8CvsMgu21C9h14bhWELNyVsavLI2RVIz+I0gp2ms5TDxaOjRT4EMxSgsk7qhqb8RgevfKrcOPo8+fT49Hf1bbzQbLxLEiwjxIozzIOwHHc4t/+vQBdfV8zuk1S87XBK8gAKaQpFZ5AHOZIfsbIYDVzdf76T73XTV7au/1dgDV3O8w3pxSz5uYbLUlAZsRS1LJ7hKa2PFsnitnrdMdk10wMVrfCXGaTpnWYyyFEqiwDoVz/JsdplX7hI/oEvKL6XhwcHo6PSoUzTvD5+m0d+JSZ7K/ne3/e8ABYn4v3IxcxPUWV/CmcsDCwRa1nVBX0mKyIgoyRGpZVXe6+Lva78DOyzwXRnvsIV3KKn2cVmefl8FoSz1baO/LfVziqxyz/K4r1peM9m2rLUNUshpG+BaMa0thqZDjylyfTFe4IUsy5BLRABcN+uNUnE0HB60TfNe5+Sh3nso7trCri1WfndF44S9/+OKjstyr8cS5/vKhXwgWhfRKvQ1dW3td6CUKt/Crg+uS1bt99jV3C/BDqvCc+waGKqZn7pYZ9fWsUtviySX4ycuO04vYNfjxXhV0zcYkqSJAAWuopOzPg07pQIfj9Q/lHOH07S3QeR95Za1c9F1bodRL82jmIrcvtAS58FH40rQdfky7g6hr4xAwA5LuXoC7ka/mzjkFclxKt308cv0+9aawO5bJXDJx89leCXHN/gVCfp6X4ZX1mNZKwpmzdZr/BruK8ibbFVFgs7W83BAQqll8tFVJSvqmzxJL6AACqTmdMvSht2jnKMF58z2duljqzQoFwfwbPhffTmPF+8GvfrFFYURahz0pYBL8IyPYZYKjl3JRWJdmriK+tQ1MOECiFNXQWNL1a2Ja6Diu9Gzx64CuNbTepmp6LZYV6G+9n3zJGFVFQR3w8lrA7vmGDy4FNHYTJC7ETKAZrPXLHD98yvzjOPpOedwu/ixyUcJspbPDZqu64bvzxvf/HHN8x9WxvTM",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_brick_362949.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "brick",
+   "seed": 362949,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 15.83,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNpjUGBiwI2UXNyMQ9wUDZgYFIUVnVQUDYUhaHOP5eE5lpfngMjFXV5H9ngf2RsDInd5leyIbb3hk9QR03ojtmSzmlGymlICE5AEIkEDhMkCiswIixSZBBSQpZiEHYXhUhARAUNhAbxOJQmR4a+gUvWgVo2kVnWgB0s2woxSEgX6SwDJI4KGUDdj9RecDfHgQPlr8SzLo7sjoP4qElF0VWdQVQd5sBDJNEWYwyBRYMiEJ75g4iaChgMXXx3mzRXmU6ojjuy0aC5XhzpYVV3RAeFCUAqEO14RPVJw+UvQ0AQlHRpQz18muP3Vpb6px3Jzt8XidvXmMlUlE+MpxSKO7uoCCogEBklsAoQSG3YpRWFhB3rnr0lV6ouq1Dd1gchJhZAQMDYyFEZ2oQBxkYI3HSoLOdLJX4KGzEAkoCYK8lcjwhnGJsZK8MSmiJHYFEn2F7RIpEN8GYlAPAXyF4YzjJD8JUBSpMCkFI1NFI1VlGC5UlDJVJACfwEAxY3E0w==",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s07_brick_14591.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "brick",
+   "seed": 14591,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 13.6
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNpjEGBkwI2UVFyNXVwFFRgZBIWUlJQEFYUEFQWBaIuN8xEb56tgcom543adphO6k07oNJ3UKhIUMUxTSypTSwKSqQr4DBfEY6+SEqpKQQZBQUa8TiUJofpLGZe/WiUCWyUDIf6C6hULIugvwrYrKdPSXy5gfwkKguJLEMVfPmB/WQROlYQh8SAiYwQPQna/kpEyreNLETO+rIwXWxlPhsWXkZCiIqlWCArilBI2FqRLOlREzl/WzkAfbYb5KxgkqahEyF/ERp+QspICI73yFyQdQv0FlHKUgvnLgFEJ6i8loL8E8McCsfEopGRAa39hyV9wBe3dFWB/KRkB/aVspEQ9qyGp1NiAPvGF7i+oMqT4It8uZWNBJaQUKGyCiC9gOhEUEiSldAUASZ54vw==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_brick_268736.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "brick",
+   "seed": 268736,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 14.1,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "scatter",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNq9lLFuhTAMRTFBnRts6A+EHQaYk4WubKywsTIyvk94f/wMFJEUhSK1RTpCSFeAD7Yjglz4IdFkoiG+B6NiQ5IpmOHjOW0MycjU6WNgkrGMugzyOuqYUhb726DA9/3N6InQjkKNUAjIcUMEf4PlVaxSuPDNq6W+pnGgsU3GKtTzs1GnQl0di4cfvOYoNsqK/tnL3y9kqQ3svyoE98/7+gVOhFaE3KxbvMjyatPHbLRepamor2KthOV13hRwIvSPqAJzs9ewMKXPVhoFmqeOvUppjhXi+RKBd/W4ZeLe/ULqJ5aSmgV3r7DJwKB0KwSnXxhc2C+O1iG8Yw5nr1Vqsctp+dDnm+PFY3P1cLgSAc/hfV5oec0cvY7DdrpEqxeFmlH7udH85tx4ATzOr5U=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s06_arcadetake_336578.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "arcadetake",
+   "seed": 336578,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.1866,
+    "t1": 152.1866,
+    "route": [
+     "stoop",
+     "court",
+     "store",
+     "park",
+     "diner",
+     "rooftop"
+    ],
+    "stunts": [
+     "orbit",
+     "push",
+     "roll",
+     "whip",
+     "loop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "stoop",
+    "pace": "six",
+    "light": "night",
+    "grade": "sa",
+    "tag": "levels",
+    "duo": "elf",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNpVU0tvG1UU/g0p5MEGyTOxXdjl3utM+tgwc2fGTneeOzN2ipCw52GnlSoxrzx4COKZSQo7ao+d0B11YlOxgzQNa5SmSGxYVKj8AKASe9RS7kwMgatPR98597N9v3OOXQ44M7nGbO692ZzzmtIpLjizFGn6581OcrERzjWSQs55ffhEXzBVFUupuHtJcWYFfjq3VaRK4BTBUMx9cwk0ZnLNAlCKauey8MnsQmNWaC4Khix06KdmcmGZhJjtIMaVBWeJdMvEuAK33iDdOgkraq/u91atIeUidOltRbh32RguG/w8o+QFgyO9ZfOQMDRNKwVgLJEzngEo55wR5pmo3z7H9n/4YD1KWv2KG1fc/rXdFyftKKlpnq3atWiwlglaNCaj9Sho+0m7N/ms7SetaLvVXbejfisKWqale2viVrkdxbqhakTDoYSIKRkGghASDAWcHghYmjIsxEjAMDvsWQRnxCSQSNhToJAHsKDCeWAuH8D8gjMN3EWgLGJbgbAAnDmejqY5vXA8Ho3p2R0NdsfjvZQcfzUeDbbHew+fPuqPKnf69TujSv+XR76nE0uzTF3xKn5c2zl4P9i31ZPN+PB2fPf3iHZ7eMNONrz+h0fDunf0Wf9o1fdVbe+nTa9Mvr1uuotCvPGdFSjGJWs/MK2WQd0oeSBgZHIadYnLQRwEgqz4Gk9E3KtbJsFGgffKVlRLpxlZglEktJ6s+r266ZX43grtqJm0rcQWyJtBr2aGdOjXt/dbJrXz+OGovxPEtuotD8Z7x6Pd+GDdi3RjvDsYVTrJ5c4BR/yV0WjbosfUiScTqjl82//1U78rE68eP9kIwhX/yWYcSiReDQ434mFdOGxZRLZGe36vRlxOoE8NdnaPIs0oAbpXphyMHw6knkX9erpKH2/t3LdD7NG30Z+QVNXUiIpNmWRQTRGn89LS1DtDmcpoqngcCctmT1M8OUvLRlS3oFL6F0hBUDgH3dSYa5jFZgDmGQlDbNumhXiGHk8AT7vY4xkHAkRxLcJVhlz1GJbJvYKOu7A6C7qIoXuFKrG5SL68YpKCgFgAFnmjKIRY8BWeLpjHKQIEwjwQCwpZMiK6lpxBOONgJUoqhlESIszvr4RJ3UvqYVwzLKqRjaRsJBU3kpvJskcJvY2oF0pokZIMLkfovzgsq2FN7bxz8OBm7+RmfLIZDNvWyx+fPb5x7+h696gSRLdOX3x9uO0H9sZxZIsv/3j+7O7p8y/6D3as7q2f/7ofP/jo9GiA/br22wejsGb9cDrYKjHgohrRx8m4WmS/vz14d26KLzENlm1c1e/gqbcuTC1MX2DYVz7WckoJLORx5ImAQ03aY8QKJcgj2JRFpYQF2nIRZsB8CQqpgIIBeajgdCZ0Dook8oglmAUFUYGMuyZ3ArmzpodrutuikXKZ8jCQaDGpONGSk3Cia0tuIKW7oYmuLrmW5NqiIyFXFw0buZrocLBRQE2pVM3TNzBOianmKdgqSsHns5SSEstnsZoC0qjglNNlySqTqGS3WWQVMb1VJkWUianB9Ev+kaGJcrJ3KW/63DkC2f0/krKbzleW3TW9k/qyrHYrjKUw0DPvmteSaDfM7bQPn5elji6F62qnJTbL2ClLrimZbsm1mS0O0c4onN5czDXmcHU6V51hAGKqr+YAmqpOT1VhZhmkrquZd9oEgNiJTRFlIzvjmZIaRNQymhhPCZzYFFObfwOhLWfV",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "offers": {
@@ -2934,6 +4845,22 @@
     "santa",
     "elf",
     "none"
+   ],
+   "world": [
+    "farm",
+    "fish",
+    "kart",
+    "pause",
+    "snow"
+   ],
+   "look": [
+    "a",
+    "b"
+   ],
+   "hook": [
+    "0",
+    "1",
+    "2"
    ]
   },
   "arcadetake": {
@@ -2989,6 +4916,53 @@
    ],
    "view": [
     "clear"
+   ]
+  },
+  "jump": {
+   "hero": [
+    "frog",
+    "chicken",
+    "penguin",
+    "pig"
+   ],
+   "light": [
+    "day",
+    "dusk",
+    "morning"
+   ],
+   "start": [
+    "garden",
+    "beach",
+    "market",
+    "farm"
+   ],
+   "beyond": [
+    "levels",
+    "gumballs",
+    "giant"
+   ],
+   "line": [
+    "every jump is\n10x higher",
+    "one button.\n10x higher every time",
+    "jump 8 breaks the game",
+    "how high does\nthis game go?"
+   ]
+  },
+  "claw": {
+   "prize": [
+    "red",
+    "blue"
+   ],
+   "line": [
+    "three coins. will it hold on?",
+    "last three coins. go",
+    "it's always the last coin",
+    "please. just this once"
+   ]
+  },
+  "insides": {
+   "story": [
+    "speedup"
    ]
   }
  },
@@ -3064,6 +5038,48 @@
     "golden": 2.0,
     "snow": 1.0
    }
+  },
+  "arcade3d": {
+   "hook": {
+    "0": 3.0,
+    "1": 1.0,
+    "2": 1.0
+   }
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "arcade3d": null,
+   "boss": 5,
+   "jump": null,
+   "claw": null,
+   "carts": null,
+   "insides": null,
+   "familiar": 6,
+   "brick": 3,
+   "listen": 6,
+   "arcadetake": 6
+  },
+  "subjects": {
+   "arcade3d": 5,
+   "boss": 5,
+   "jump": 4,
+   "claw": 2,
+   "carts": 0,
+   "insides": 1,
+   "familiar": 6,
+   "brick": 3,
+   "listen": 6,
+   "arcadetake": 6
+  },
+  "extra": [
+   "arcadetake",
+   "boss",
+   "brick",
+   "claw",
+   "jump"
+  ],
+  "winners": []
  }
 }

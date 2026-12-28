@@ -231,7 +231,7 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     },
     "algo_races": {
         "sorts": (("race-sorts", "sinksort"), ("sort",)),
-        "paths": (("race-paths", "mazerun"), ("maze", "path", "search")),
+        "paths": (("race-paths", "mazerun", "mazedash"), ("maze", "path", "search")),
         "pi": (("race2-pi",), ("pi", "archimedes")),
         "primes": (("race2-primes",), ("prime", "sieve")),
     },
@@ -257,8 +257,8 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
         "group": (("illusion-group",), ("gestalt", "pattern")),
     },
     "stare_lab": {
-        "stare": (("stare", "stare-colour", "stare-spiral", "stare-chaser"), ("stare",)),
-        "afterimage": (("stare-colour", "stare-chaser"), ("afterimage",)),
+        "stare": (("stare", "stare-colour", "stare-spiral", "stare-chaser", "afterglow"), ("stare",)),
+        "afterimage": (("stare-colour", "stare-chaser", "afterglow"), ("afterimage",)),
         "spiral": (("stare-spiral",), ("spiral", "motion aftereffect", "waterfall")),
         "chaser": (("stare-chaser",), ("lilac", "chaser")),
         "munker": (("hue-munker",), ("munker",)),

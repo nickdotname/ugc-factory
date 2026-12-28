@@ -156,6 +156,8 @@ def trial_ids():
     for f in glob.glob(os.path.join(REPO, 'outbox', 'igo-*.json')):
         d = load(f, {})
         if d.get('trial') in (True, 'True', 'true'): out |= {str(d[k]) for k in ('id', 'media_id') if d.get(k)}
+    for f in glob.glob(os.path.join(REPO, 'campaigns', '*', 'history.json')):    # trials sent through Buffer (the.loose.change) have no outbox file
+        for h in load(f, {}).get('entries') or []: out |= {str(p) for p in h.get('trial_post_ids') or ()}
     return out
 
 

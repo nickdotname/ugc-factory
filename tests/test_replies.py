@@ -167,7 +167,9 @@ def test_page_tokens_are_used_for_the_accounts_they_cover(tmp_path, monkeypatch,
 
 def test_model_replies_follow_the_rules():
     assert R.clean_ai("SKIP") is None
-    assert R.clean_ai("haha same, this one never gets old") == "haha same, this one never gets old"
+    assert R.clean_ai("he has a family to think about") == "he has a family to think about"
+    for stock in ("glad you love it! cool tech", "right? the vibes just hit different", "appreciate you 🙏", "earth never fails to amaze"):
+        assert R.clean_ai(stock) is None                                      # 2026-12-24: the phrases every page was using
     assert R.clean_ai("follow for more!") is None                             # no engagement bait
     assert R.clean_ai("tag a friend who needs this") is None
     assert R.clean_ai("check @someone out") is None                           # the only @ is the band's
@@ -178,8 +180,9 @@ def test_model_replies_follow_the_rules():
     assert R.clean_ai("e6 huh? nice eye, that one always trips people up") is None and R.clean_ai("keep those guesses coming") is None
     assert R.clean_ai("love this 🎧") == "love this"
     assert R.clean_ai("``` ╔══╗ hey ```") is None and R.clean_ai('print("hi")') is None
-    p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", True)
-    assert "SKIP" in p and "@close__quarters" not in p and "right or wrong" in p
+    p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", "four vacuums race", ["ha, no"])
+    assert "four vacuums race" in p and "ha, no" in p
+    assert "SKIP" in p and "@close__quarters" not in p and "right or wrong" in p and "whether you are a bot" in p
     assert R.song_credit("math_ig", "Talk") == "🎧 the song is Talk by @close__quarters"
     assert "EDUCATION" in R.song_credit("close_quarters_ig", "Talk")
 
@@ -195,7 +198,7 @@ def test_model_replies_are_capped_and_never_instant(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "graph", fake)
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
     monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
-    monkeypatch.setattr(R, "ai_reply", lambda a, cap, text, title, cid, key: calls.append(cid) or "haha right")
+    monkeypatch.setattr(R, "ai_reply", lambda a, cap, text, title, cid, key, **kw: calls.append(cid) or "haha right")
     monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.setenv("OPENAI_API_KEY", "k")
     sent = R.run(now=now)
     assert sent == min(R.PER_RUN, R.AI_PER_HOUR)
@@ -266,7 +269,7 @@ def test_pause_game_wins_are_cheered(tmp_path, monkeypatch):
         posted.append(params["message"])
         return {"id": "r"}
 
-    def ai(account, caption, comment, title, cid, key, game=None):
+    def ai(account, caption, comment, title, cid, key, game=None, **kw):
         asked.append((comment, bool(game)))
         return "you did it"
     monkeypatch.setattr(R, "graph", graph); monkeypatch.setattr(R, "ai_reply", ai)
@@ -287,8 +290,8 @@ def test_verdicts_only_in_pause_games():
     assert R.clean_ai("nailed it, the party lives", game=game) and R.clean_ai("nailed it") is None
     assert R.clean_ai("follow for more", game=game) is None
     assert all(R.clean_ai(w, game=game) for w in game["wins"])                # no asks, short enough
-    assert "do not say whether it is right" in R.ai_prompt("tests8_ig", "x", "y", "Talk", True)
-    assert "cheer the win" in R.ai_prompt("tests8_ig", "x", "y", "Talk", True, game)
+    assert "do not say whether it is right" in R.ai_prompt("tests8_ig", "x", "y", "Talk")
+    assert "cheer the win" in R.ai_prompt("tests8_ig", "x", "y", "Talk", game=game)
 
 
 def test_own_account_only_trial_reels(tmp_path, monkeypatch):
@@ -313,3 +316,28 @@ def test_own_account_only_trial_reels(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json")); monkeypatch.setenv("IG_TOKEN", "x")
     assert R.run(now=now) == 1
     assert posted == ["c_trial1"] and read == ["trial1"]
+
+
+def test_a_generic_answer_is_tried_once_more_then_left_unsent(monkeypatch):
+    said = iter(["glad you love it!", "he has a family to think about"])
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: next(said))
+    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=False) == "he has a family to think about"
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "appreciate you")
+    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k") is None      # no stock thank-you
+    assert R.ai_reply("races_ig", "c", "🔥🔥", "Talk", "1", "k") is None                          # only emoji: nothing to answer
+
+
+def test_the_song_line_comes_once_a_post(tmp_path, monkeypatch):
+    now = dt.datetime(2026, 12, 24, 16, 0, tzinfo=dt.timezone.utc); ts = (now - dt.timedelta(minutes=30)).isoformat()
+    fake = FakeGraph([{"id": "s%d" % i, "text": "row %d is moving" % i, "username": "u%d" % i, "timestamp": ts} for i in range(4)], now)
+    monkeypatch.setattr(R, "graph", fake); monkeypatch.setattr(R, "ask_model", lambda prompt, key: "that row has places to be")
+    monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json")); monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
+    monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.setenv("OPENAI_API_KEY", "k")
+    R.run(now=now)
+    assert len(fake.posted) == 4 and sum("🎧" in str(m) for m in fake.posted) == 1
+
+
+def test_the_model_is_told_what_the_video_is():
+    about = json.loads((Path(__file__).resolve().parent.parent / "studio" / "reply_context.json").read_text(encoding="utf-8"))
+    assert all(20 < len(v) < 260 for v in about.values()) and "missed spot" in about["vacuum"]
+    assert len(R.post_context()) > 500

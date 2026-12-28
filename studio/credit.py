@@ -69,6 +69,7 @@ LOOK = {
     'satisfy':  dict(line=True, size=30, cy=1476),
     'sandart':  dict(line=True, size=30, cy=1476),                      # under chladni's note line (y 1418)
     'soapfilm': dict(line=True, size=30, cy=1476),
+    'oddone':   dict(line=True, size=30, cy=452),                       # 2026-12-23: the default sat on row 9 of its grid; this is the tag's row, over the grid
     'cane':     dict(line=True, size=30, cy=1476),
     'hollow':   dict(line=True, size=30, cy=1476),
     'reveal':   dict(line=True, size=30, cy=1470),
@@ -97,7 +98,7 @@ TAGGED = {'satisfy': dict(size=40, cy=1476), 'oddone': dict(size=34, cy=452, who
           # 2026-12-22: each in the place and the type its own credit already has, only bigger, and naming the band's page
           'illusion': dict(size=38), 'hue': dict(size=34), 'stare': dict(size=36), 'track': dict(size=34), 'duel': dict(size=34), 'tinycode': dict(size=30)}      # the pages with the audience
 HANDLE = '@close__quarters'
-CARDLESS = ('type', 'math', 'race', 'tests8')   # inline credit and a full page of type: no card, no knob
+CARDLESS = ('type', 'math', 'race', 'tests8', 'oddscene', 'playtest')   # inline credit and a full page of type: no card, no knob
 DEFAULT = dict(face='head', line=True, size=30, cy=1470)
 FACES = {'head': ('Montserrat-ExtraBold.ttf', 44, 'Figtree.ttf', 30), 'mono': ('DejaVuSansMono-Bold.ttf', 40, 'DejaVuSansMono-Bold.ttf', 28)}
 _FONTS = {}
@@ -117,8 +118,10 @@ def _font(name, size):
 
 
 def menu(style):
-    """The credit options a style offers, or [] for the text pages."""
-    return [] if style in TEXT_STYLES else list(MODES) + (['tag'] if style in TAGGED else [])
+    """The credit options a style offers, or [] for the text pages. Four of the 20 biggest posts (12-10 to 12-27) never named the
+    band and six did only in the last 2.4 s, past the median watch; `none` was no better watched on any of these pages taken together."""
+    if style in TAGGED: return ['persistent', 'both', 'tag']      # 2026-12-27: named from the first second. `none` and `end` are gone from the pages with the audience
+    return [] if style in TEXT_STYLES else list(MODES)
 
 
 def handle(seed, line):
@@ -143,7 +146,7 @@ class Credit:
     """One video's credit. mode is 'persistent' for a style with no knob (and then nothing is recorded or drawn)."""
 
     def __init__(self, style, seed, n, song_dir, own=None, switch=True, card=True, look=None):
-        self.style, self.n = style, max(1, int(n))
+        self.style, self.n = style, max(1, int(n)); self.songcard = os.environ.get('CQ_SONGCARD') == 'on'
         self.title, self.artist = song_of(song_dir)
         self.own = (style not in OWN_NONE) if own is None else own
         opts = menu(style)
@@ -154,7 +157,7 @@ class Credit:
             self.mode = 'persistent'; self.active = False; return
         import knobs as K
         r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)      # own dice: the other knobs come out as before
-        self.mode = K.pick('credit', opts, r, weights=[7 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
+        self.mode = K.pick('credit', opts, r, weights=[4 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
         self.active = True
         self.look = {**DEFAULT, **LOOK.get(style, {}), **(look or {})}
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))
@@ -164,6 +167,7 @@ class Credit:
 
     # -- when -----------------------------------------------------------------------------------------------------
     def card_on(self, i):
+        if self.songcard and self.mode != 'tag': return False             # the song card is this video's end card (studio/songcard.py)
         return self.active and self.mode in ('end', 'both', 'tag') and i >= self.start
 
     def small(self, i):
@@ -171,7 +175,7 @@ class Credit:
         if not self.active: return True
         if self.mode == 'none' or self.mode == 'end': return False
         if self.mode == 'tag': return i < self.start + FADE_IN // 2
-        if self.mode == 'both' and i >= self.start + FADE_IN // 2: return False   # the card takes its place once it is half in
+        if self.mode == 'both' and not self.songcard and i >= self.start + FADE_IN // 2: return False   # the card takes its place once it is half in
         return True
 
     def alpha(self, i):

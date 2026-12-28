@@ -5,6 +5,9 @@
 # anyone's religion, race or body, no "tag someone", no numbers presented as facts. Add new blocks at the END so the
 # ids (d001, d002, ...) of the old ones do not move; a retired line leaves its block empty (a blank line between two
 # ---) for the same reason. Sharper, not more explicit: no named object or act, nothing aimed at another woman.
+# 2026-12-24 (Dylan: "sounding like human kids around my age, 16-28"): every line before this day is retired. A line is about the
+# READER's own life (texting, phones, friends, being tired), typed like a text (js, lowkey, no full stops, run-ons), a confession or
+# a brag, NOT a joke with a setup and a twist and not an anecdote. Its caption is in captions.json. docs/brain/reviews/2026-12-24-notes-voice.md
 ---
 
 ---
@@ -36,9 +39,7 @@
 ---
 
 ---
-my friends: he's toxic
 
-me, already wearing his hoodie: and?
 ---
 
 ---
@@ -62,7 +63,15 @@ me, already wearing his hoodie: and?
 ---
 
 ---
-he said he's not looking for anything serious. me neither. we've seen each other 9 days in a row
+
+---
+
+---
+
+---
+
+---
+
 ---
 
 ---
@@ -106,7 +115,9 @@ he said he's not looking for anything serious. me neither. we've seen each other
 ---
 
 ---
-lowkey proud of how fast i can find my shoes in the dark
+
+---
+
 ---
 
 ---
@@ -138,7 +149,7 @@ lowkey proud of how fast i can find my shoes in the dark
 ---
 
 ---
-your friends know about me. my friends know about you. the only two people who don't know are us
+
 ---
 
 ---
@@ -148,367 +159,342 @@ your friends know about me. my friends know about you. the only two people who d
 ---
 
 ---
-the 5 stages of him:
 
-1. "you're so easy to talk to"
-2. meets the dog
-3. a very busy week at work
-4. likes a story from the void
-5. "hey stranger"
 ---
-every roster has:
 
-1. the hot one who can't read
-2. the sweet one i'm not calling back
-3. the one with the couch
-4. my ex, on loan
-5. a guy named "dave roof bar"
 ---
-who's in my situationship:
 
-1. me
-2. him
-3. his roommate, somehow always there
-4. my best friend, by speakerphone
-5. his ex's shampoo
 ---
-types of texts i get after 1am:
 
-1. "you up"
-2. "you home"
-3. a thumbs up to something from monday
-4. "sorry wrong person" (it wasn't)
-5. his location. no words
 ---
-my friends when i say i'm seeing him again:
 
-1. "ok i support you" (doesn't)
-2. "send his address"
-3. just the sigh
-4. "is he bringing his friend"
-5. the one who's also seeing him again
 ---
-how it ends, ranked:
 
-5. a talk
-4. a text
-3. a really long haircut
-2. he moves to denver
-1. it doesn't. see you thursday
 ---
-things he left at my place:
 
-1. a charger
-2. one sock
-3. a book he's "definitely going to finish"
-4. 3 of my friends' phone numbers
-5. every thursday
 ---
-the walk home, by hour:
 
-2am: empowered
-7am: sunglasses
-9am: ran into a coworker
-11am: he made pancakes
-4pm: we live here now
 ---
-every girl has slept with:
 
-1. a drummer
-2. a guy with one towel
-3. "an entrepreneur"
-4. someone her friends still do an impression of
-5. number 4 again
 ---
-i asked for one of these. guess what i got:
 
-1. breakfast
-2. a plan for saturday
-3. my name said correctly
-4. a fun fact about his fantasy team
 ---
-he introduced me to his roommate as "this is, yeah"
+
 ---
-my contact name in his phone is my first name and the app we met on. since april
+
 ---
-found a hair tie at his place that isn't mine. put mine next to it. let them talk
+
 ---
-he said "drive safe" like a husband and then didn't text for 6 days
+
 ---
-we finally had the "what are we" talk and decided on wings
+
 ---
-told him i'm super chill about it. i know his blood type
+
 ---
-he left his charger here. the long one. nobody leaves the long one by accident
+
 ---
-shaved above the knee for a man who said "we'll see how tonight goes"
+
 ---
-he got up to get me water after and i started picking out our dog
+
 ---
-no curtains, no top sheet, one pillow. best night of my life. i'm sick about it
+
 ---
-i don't even like him like that
 
-anyway here's everything he's ever said to me, in order
 ---
-we said last time was the last time
 
-last time was tuesday
 ---
-him: i'm really focusing on myself right now
 
-him, 1:14am: outside
 ---
-he calls it "hanging out". my downstairs neighbor calls it something else
+
 ---
-my neighbor left a note about the noise and he wants to frame it
+
 ---
-ran into him at the grocery store and neither of us knew where to put our hands. i've seen this man naked
+
 ---
-met his mom in a towel. she was lovely
+
 ---
-he made me eggs. i've told nine people
+
 ---
-my friends call him gray sweatpants. he's met them four times. nobody's corrected it
+
 ---
-he said i could leave a toothbrush here and pulled out a 4 pack
 
-so now i have questions
 ---
-deleted his number so now it's just a number i know by heart
+
 ---
-he double texted. i have the power now and i don't know where to put it
+
 ---
-got a "good morning" at 2pm. i'll take it
+
 ---
-"we should do this more often" he said, looking for his pants
+
 ---
-i leave an earring at his place so i have to come back. i've run out of earrings
+
 ---
-wore the good underwear to a dentist appointment because he said "maybe later"
+
 ---
-broke it off in person. in his bed. then again that thursday
+
 ---
-"how did you two meet"
 
-(we both said something different)
 ---
-can't break up with him because we'd have to be dating first. so i'm just stuck here being hot
+
 ---
-matched with him again on a different app. he super liked me
 
-i'm in his bed
 ---
-his location says he's on a date. his wallet is on my kitchen counter
+
 ---
-he "doesn't do sleepovers"
 
-he has a side
 ---
-i'm the girl he's "not really seeing anyone" about
+
 ---
-"wyd"
 
-recovering from you
+---
 
-"so nothing"
 ---
-asked him to zip up my dress and we missed the reservation
+
 ---
-his ex is so pretty that honestly i'd leave him for her
+
 ---
-told him "don't fall in love with me" and he said "ok"
 
-ok? that fast?
 ---
-bad texter. great hands. i'm weighing it
+
 ---
-he says he's bad at communicating. he's extremely clear after midnight
+
 ---
-it's a 14 minute walk to his place. 9 if he says please
+
 ---
-i don't want him to be my boyfriend. i want him to ask so i can say "let me think about it"
+
 ---
-he sent a voice memo. forty seconds. i got in the shower
+
 ---
-my mom asked if i'm seeing anyone and i said "not with the lights on"
+
 ---
-he's been here since friday. it's monday. his car has two tickets. we're not dating
+
 ---
-he cooked, i did the dishes, we fought about the thermostat. casual
+
 ---
-he said "you're trouble" to a girl who was asleep by 9:40 with a heating pad
+
 ---
-my situationship has a situationship. she seems nice
+
 ---
-he posted a sunset and there's my foot. hard launch
+
 ---
-he called me by the dog's name. at least i'm in the rotation
+
 ---
-it's not serious but i have a shelf. it's the bottom shelf. there's a drill on it
+
 ---
-"i'm not even his type" i say, in his boxers, eating his leftovers
+
 ---
-we agreed to stop sleeping together. great talk. really brought us closer. we slept together
+
 ---
-he has his ex's name tattooed on his ribs. i say hi to her
+
 ---
-my uber driver said "this address again" and turned on sad music
+
 ---
-said "i should go" at 10, 11:30 and 2. it's breakfast
+
 ---
-saved my number under a peach emoji. flattering. also not my name
+
 ---
-blocked him everywhere. he sent me $1 with the note "hi"
+
 ---
-told my friends it's over. told him it's over. told the hoodie it can stay
+
 ---
-you told me "never again" on sunday. it's wednesday and i can hear his tv
+
 ---
-you said you're at the gym. the gym is in his building. on his floor. in his bed
+
 ---
-you called him "the guy" for four months so we wouldn't get attached. we're attached
+
 ---
-you talked about him for 20 minutes and never said one good thing. you were glowing
+
 ---
-we made you a slideshow about why he's bad for you. you were texting him during it
+
 ---
-he said "my place is a mess" and it was one cup
+
 ---
-he has a guest robe. how many guests
+
 ---
-he keeps a spare contact case by the sink. he doesn't wear contacts
+
 ---
-he said "borrow some socks" and the drawer was all women's socks
+
 ---
-there's a candle by his bed and it's burned way down
+
 ---
-his dog knows which side is mine
+
 ---
-his dog stopped barking at me and i think that's the most serious thing we've done
+
 ---
-his roommate said "morning" and used my name. so i've been discussed
+
 ---
-his roommate made my coffee right and i've never told him how i take it
+
 ---
-his mom called and he picked up. no shirt, me right there. "nothing, just laundry"
+
 ---
-his mom liked my post. we're not dating
+
 ---
-he introduced me as his friend and held my hand under the table all night
+
 ---
-he held my hand in public and we both looked at it
+
 ---
-he said "text me when you're home". i live upstairs
+
 ---
-we live in the same building. i put on real shoes so it counts as going out
+
 ---
-he walked me to the train and waited with me. i missed two on purpose
+
 ---
-he fell asleep first so i read his bookshelf. four books. one's for a blender
+
 ---
-he talks in his sleep. last night he said "no, the blue one". who's the blue one
+
 ---
-i recorded his snoring to complain about it and now i can't sleep without it
+
 ---
-we broke his bed and he said "should we go look at beds". nobody's ever asked me anything that serious
+
 ---
-i went over to end it. i had notes. he'd made soup
+
 ---
-brought all his stuff back in a bag. i'm wearing some of it. i'm still here
+
 ---
-i said "i should let you sleep" and he lifted the blanket
+
 ---
-he put his hand on my back to get past me in the kitchen and i've been useless since
+
 ---
-he took his watch off. i had a 9am
+
 ---
-he texted "need anything from the store" and i had to go stand outside
+
 ---
-he bought oat milk. he hates oat milk. he said it was on sale
+
 ---
-two glasses in his sink and i'm not washing mine. let her see it
+
 ---
-he put a fire emoji on my story. he was in it. he was the fire
+
 ---
-he said "we're adults, we can talk about it" and then it was quiet for a whole pizza
+
 ---
-he said "i don't want to hurt you" while standing on my foot
+
 ---
-he said "you deserve better" like he was sending someone over
+
 ---
-he said he needs space. it's a studio. i was half the furniture
+
 ---
-he's not ready for a relationship but what are we doing for halloween
+
 ---
-he's moving in three weeks. i'm helping him pack. i put a bra in with the pans
+
 ---
-he moved away and we said we'd be chill about it. i know his weather
+
 ---
-saw his name on a stranger's phone at the bar. different guy. i had to sit down anyway
+
 ---
-drunk called him and he picked up on the first ring. now we both have a problem
+
 ---
-"lol what are you up to" at 11:52. i shaved at 9. i'm not stupid
+
 ---
-told him i was in the area. i'd taken two trains
+
 ---
-said i'd stay for one episode. i've seen the finale. i don't know his last name
+
 ---
-been sleeping with him since august and he just told me he's a twin
+
 ---
-he's 6'1 lying down. i've never seen him do anything else
+
 ---
-his doorman said "back already". i forgot my phone. i've been forgetting my phone for nine days
+
 ---
-his neighbor held the elevator for me at 7am and said "good for you"
+
 ---
-he left the bathroom light on for me and i almost said something crazy
+
 ---
-we don't text during the day. we're like raccoons
+
 ---
-he said "wear that again" so now i own three
+
 ---
-he asked if i was cold and i lied
+
 ---
-i know how he takes his eggs and what his back looks like. i don't know his job
+
 ---
-he gave me a key "just for the weekend". it was a long weekend. it's november
+
 ---
-i faked a yawn so he'd say stay. he said "drive safe". so now i'm driving. awake
+i hate when he's dry for 3 days and then sends one good text and im like omg we're so back
 ---
-what i told the girls:
+"are you guys dating"
 
-1. we just talked
-2. ok we kissed
-3. ok i stayed over
-4. ok i've been here since friday
-5. who told you about the cat
+um we have a streak
+---
+stop asking me how its going with him i dont know either he hasnt told me
+---
+he said goodnight at 9:30 and then liked a reel at 1. ok
+---
+im not even mad i just wanna know what i did and why and when and who told him
+---
+i told my friends its over so now i have to like him in secret
 ---
-his apartment, rated:
+him: wyd
 
-1. bed: 10
-2. water pressure: 10
-3. him: 10
-4. hand soap: there isn't any
+me who has been waiting for that text since tuesday: nm hbu
 ---
-signs it's casual:
+i dont chase i js happen to be active every time he is
+---
+if he likes my story im gonna be so normal about it
 
-1. i have a mug there
-2. the mug has my name on it
-3. his niece made the mug
+he liked it
+---
+we dont label it because one of us is scared and the other one is him
+---
+i know his whole schedule and he doesnt know my last name
+---
+he texted me first today so im actually engaged
+---
+i deleted his number but i know it so like. what was the point
+---
+i keep saying im over it to people who didnt ask
+---
+me explaining to my friends why this time is different
+---
+he takes 6 hours to reply and i take 6 hours and 1 minute so he knows
+---
+i hate that he's funny. it would be so much easier if he wasnt funny
+---
+he said "we'll see" about saturday so im going to go lay down
 ---
-every thursday:
+i dont want him back i js want him to be a little sad every time it rains
+---
+someone said his name and it wasnt even him it was a different matt
+---
+im so good at being chill until i like someone and then im a detective
+---
+he said im different and i didnt ask from who because i know from who
+---
+my favorite thing is when he sends me a song and i get to think about it for 5 business days
+---
+do i miss him or is it just 11pm
+---
+i cant believe i liked someone who says "k"
+---
+he watched my story in 14 seconds but my text is still on delivered
+---
+i want someone to be obsessed with me but like the right amount
+---
+"just be honest with him"
 
-7pm: not going
-9pm: not going
-10pm: a shower. for me
-11pm: his elevator
+ok and then he'd know
+---
+its crazy how one "lol" from him and im planning things again
 ---
-names he's had in my phone:
+i wasnt gonna text him and then i did and now i have to put my phone in the other room
+---
+me and him are nothing btw but if he goes there with someone else i will need a week off
+---
+i dont even like him that much i js think about him from when i wake up
+---
+he said he's bad at texting. then who is he always texting
+---
+nobody told me you could miss someone you see every week
+---
+im waiting for him to text so i can not answer
+---
+he's home for break so he's in love with me again
+---
+i sent the risky text and then i took a shower so its not my problem
+---
+he called me bro and i havent been the same
+---
+i should stop
 
-1. his name
-2. his name and a heart
-3. do not
-4. DO NOT
-5. his name and a heart
+anyway he's picking me up at 8
+---
+i asked what are we and he said tired

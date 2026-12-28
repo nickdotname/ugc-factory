@@ -4,7 +4,7 @@ All times New York (UTC−5 in winter). Back to [[README]].
 
 | when (NY) | UTC | job | what it does |
 |---|---|---|---|
-| every 5 min | */5 | `publish.yml` | sends due Instagram posts from `outbox/`, posts first comments, answers "what song is this?" comments, and with `OPENAI_API_KEY` some other comments with a short model reply, once a quarter hour (`studio/replies.py`, state in `replies/state.json`), refreshes `cqdash/data.json`, starts the jobs below on the minutes listed |
+| every 5 min | */5 | `publish.yml` | sends due Instagram posts from `outbox/`, posts first comments, answers "what song is this?" comments, and with `OPENAI_API_KEY` some other comments with a short model reply, once a quarter hour (`studio/replies.py`, what each video shows in `studio/reply_facts.py` + `studio/reply_context.json`, state in `replies/state.json`), refreshes `cqdash/data.json`, starts the jobs below on the minutes listed |
 | 00:52 | 05:52 | `earthdata.yml` | satellites, flights, earthquakes for [[styles#earth]] |
 | 01:45 | 06:45 | `studio.yml` | `studio/nightly.py`: new videos for every target in `studio/nightly.yaml` → each song's clip library (GitHub release `assets-<campaign>-<song>`). On runs with a `notes*` target it also installs node 22 and `remotion/` (npm and the Chrome Headless Shell cached) for the text pages' `engine: remotion` half ([[remotion]]); if that fails the pages are drawn with PIL |
 | 01:45 | 06:45 | `studio.yml` × 7 | the heavy pages (`own_runner` in `studio/nightly.yaml`: what.if.town, the.loose.change, nyc, physics, psychedelic.station, nostalgia, algorithm.races) each on a runner of their own, beside the plain nightly (2026-12-20) |
@@ -44,10 +44,12 @@ moving render to 08:30 UTC, after studio).
   comment never fails the post). Each post makes two commits: `publishing <id>` (the claim, pushed before
   Instagram is asked to publish) and `published <id>` (the result). A post left at `publishing` is asked about,
   never sent again.
-- @the.loose.change (`nickdotname_ig`) still posts through **Buffer** (`BUFFER_API_KEY_2`).
+- @the.loose.change (`nickdotname_ig`) still posts through **Buffer** (`BUFFER_API_KEY`). Buffer sends trial reels too: the show
+  (`post_file.yml`) is a regular reel, everything the nightly makes there is a trial ([[learning]]).
 - Slots: `upcoming_slots` per campaign; `topup` refuses minutes another campaign or the network already holds
   on the same account (`publisher.scheduled_slots`), so two posts never land on one minute.
   A day is full at `posts_per_day` posts for the account (lineup posts with an `at:` are exempt).
+  A top-up fills today and tomorrow. By hand, `days` (2 to 4) fills further ahead on the Instagram accounts: `gh workflow run topup.yml -f dry_run=false -f days=3`.
 - Posting windows are daytime (9–23 NY, per campaign). Nothing posts overnight by design.
 
 ## Failure handling worth knowing

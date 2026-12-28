@@ -1,0 +1,12 @@
+{
+ "_": "YouTube channels the connect page offers and the secret each one's token goes to. Ids and names are public.",
+ "channels": [
+  {
+   "id": "UC4A1zSZprqGQZ4dYbMn3Gww",
+   "name": "Algorithm Races",
+   "handle": "algorithmraces",
+   "page": "algorithm.races",
+   "secret": "YT_REFRESH_TOKEN_1"
+  }
+ ]
+}

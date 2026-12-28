@@ -75,8 +75,22 @@ void ball(vec3 p,inout vec3 r){ vec3 q=p-uBall.xyz; float R=uBall.w, d=length(q)
 void words(vec3 p,inout vec3 r){ if(uTd<=0.) return; vec3 q=p-uTc; q=vec3(dot(q,uTr),dot(q,uTu),dot(q,uTn)); vec3 a=abs(q)-vec3(uTs,uTd); float b=length(max(a,0.)); if(b>.06){ if(b<r.x) r=vec3(b,0,0); return; }
   vec2 k=clamp(q.xy/uTs,-1.,1.)*.5+.5; float s=texture(uTxt,k).r; vec2 w=vec2(s+.022,abs(q.z)-uTd+.022); float d=min(max(w.x,w.y),0.)+length(max(w,0.))-.022; U(r,d*.92,22.,60.); }
 //WORLD
+//PROPS
 bool noW=false;                                                  // the words throw no shadow: it only muddies the faces
-vec3 map(vec3 p){ vec3 r=vec3(60.,0,0); chr(p,0,r); chr(p,1,r); ball(p,r); if(!noW) words(p,r); world(p,r); return r; }
+vec3 map(vec3 p){ vec3 r=vec3(60.,0,0); chr(p,0,r); chr(p,1,r);
+#ifndef NOBALL
+  ball(p,r);
+#endif
+  if(!noW) words(p,r);
+#ifdef PROPS
+  props(p,r);                                                    // the nightly film's things and places (studio/lyricmat)
+#endif
+#ifdef GWORLD
+  gworld(p,r);
+#else
+  world(p,r);
+#endif
+  return r; }
 float mapd(vec3 p){ return map(p).x; }
 vec3 nrm(vec3 p,float t){ float e=.0012+.0006*t; vec2 k=vec2(1,-1); return normalize(k.xyy*mapd(p+k.xyy*e)+k.yyx*mapd(p+k.yyx*e)+k.yxy*mapd(p+k.yxy*e)+k.xxx*mapd(p+k.xxx*e)); }
 vec3 limb(vec3 p,vec3 a,vec3 b){ vec3 y=normalize(b-a), x=normalize(cross(y,abs(y.x)>.8?vec3(0,0,1):vec3(1,0,0))), z=cross(x,y), q=p-a; return vec3(dot(q,x),dot(q,y),dot(q,z)); }
@@ -102,7 +116,11 @@ void main(){
   if(!hit){ oN=vec4(-rd,FAR+1.); oL=vec4(rd,0); oS=vec4(1,1,1,0); return; }
   { float id0=h.y; for(int i=0;i<2;i++){ vec3 q=map(ro+rd*t); if(q.x<.03){ t+=q.x*.9; h=q; } } }
   vec3 p=ro+rd*t, n=nrm(p,t), L=p; float id=h.y; int part=int(h.z+.5); float ex=0.;
-  if(id<20.){ int c=part>=20?1:0, o=c*15; part-=c*20; if(part==1){ L=(p-J[o+1])*TR[c]; if(c==0&&id==4.&&L.z>.05&&abs(L.x)<.1) id=6.; }
+  if(part>=90){ L=p+vec3(0,0,uS); vec3 an=abs(n); if(id<21.||id>=22.) L=an.y>max(an.x,an.z)?L.xzy:an.x>an.z?L.zyx:L; }      // a place is painted flat on whichever side of a thing faces us
+#ifdef PROPS
+  else if(part>=80) L=propL(p,part-80);
+#endif
+  else if(id<20.){ int c=part>=20?1:0, o=c*15; part-=c*20; if(part==1){ L=(p-J[o+1])*TR[c]; if(c==0&&id==4.&&L.z>.05&&abs(L.x)<.1) id=6.; }
     else if(part==2) L=(p-J[o+2])*HD[c]; else if(part<8){ int s=(part-4)/2; bool lo=(part&1)==1; L=limb(p,J[o+9+s*3+(lo?1:0)],J[o+10+s*3+(lo?1:0)]); if(lo) L.y+=.36; }
     else if(part<10) { int s=part-8; vec3 z=FD[c*2+s], x=normalize(cross(vec3(0,1,.01),z)), y=cross(z,x), q=p-J[o+11+s*3]; L=vec3(dot(q,x),dot(q,y),dot(q,z)); if(L.y<-.1) ex=1.; }
     else { int s=(part-10)/2; bool lo=(part&1)==1; L=limb(p,J[o+3+s*3+(lo?1:0)],J[o+4+s*3+(lo?1:0)]); if(lo) L.y+=.3; }

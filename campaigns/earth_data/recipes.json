@@ -298,6 +298,21 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "drops": {
+   "place": [
+    "alps",
+    "montana",
+    "bohemia",
+    "africa",
+    "pennsylvania"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
   }
  },
  "nightly": [
@@ -6552,6 +6567,2350 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s04_track_959154.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "track",
+   "seed": 959154,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "magnetic north will not stay still",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": 148.27,
+    "lap_frames": 323.08,
+    "seconds": 12.9
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "pole",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_track_755316.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "track",
+   "seed": 755316,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "one day of the Hubble telescope",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 23 Dec 2026, 12:44 UTC",
+    "facts": {
+     "n": "28.5\u00b0",
+     "s": "28.5\u00b0",
+     "n2": "28.5\u00b0"
+    },
+    "lon0": 92.59,
+    "lap_frames": 20.03,
+    "seconds": 12.07,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "hubble",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s01_under_959731.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "under",
+   "seed": 959731,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "place": "tonga",
+    "quakes": 18811,
+    "deepest": 701,
+    "t0": 7.74,
+    "t1": 32.34
+   },
+   "knobs": {
+    "place": "tonga",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_drops_915103.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "drops",
+   "seed": 915103,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "place": "montana",
+    "apart": 180,
+    "km": [
+     1927.1173232286142,
+     2811.9,
+     5606.8
+    ],
+    "ends": [
+     [
+      46.25,
+      -124.06
+     ],
+     [
+      56.935,
+      -92.74
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 53.011,
+    "t1": 74.011
+   },
+   "knobs": {
+    "place": "montana",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_people_347738.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "people",
+   "seed": 347738,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "land": "japan",
+    "squares": 110,
+    "share": 3.517,
+    "t0": 105.805,
+    "t1": 127.105
+   },
+   "knobs": {
+    "land": "japan",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_drain_843951.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "drain",
+   "seed": 843951,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "route": "atlantic",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 181.877,
+    "t1": 209.377
+   },
+   "knobs": {
+    "route": "atlantic",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_fits_580579.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "fits",
+   "seed": 580579,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 123.2922,
+    "t1": 149.2346,
+    "host": "australia",
+    "pieces": [
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Japan",
+     "Norway",
+     "Germany",
+     "Poland",
+     "Romania",
+     "United Kingdom",
+     "Greece",
+     "Iceland",
+     "Portugal"
+    ],
+    "landings": [
+     79,
+     153,
+     228,
+     303,
+     380,
+     421,
+     457,
+     495,
+     536,
+     579,
+     620,
+     658,
+     698
+    ]
+   },
+   "knobs": {
+    "host": "australia",
+    "inks": "pop",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_duel_82534.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "duel",
+   "seed": 82534,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "pair": "truck_stops",
+    "mode": "duel",
+    "reveal": 398,
+    "winner": "pilot",
+    "tally": [
+     14,
+     25
+    ],
+    "seconds": 17.17,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "truck_stops",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_duel_702730.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "duel",
+   "seed": 702730,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "pair": "lighthouses_volcanoes",
+    "mode": "duel",
+    "reveal": 415,
+    "winner": "lighthouses",
+    "tally": [
+     33,
+     11
+    ],
+    "seconds": 17.47,
+    "source": "Lighthouses: OpenStreetMap (ODbL); Volcanoes: OpenStreetMap (ODbL), 2026"
+   },
+   "knobs": {
+    "pair": "lighthouses_volcanoes",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_duel_121624.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "duel",
+   "seed": 121624,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "pair": "dollar2",
+    "mode": "duel",
+    "reveal": 453,
+    "winner": "dollar_general",
+    "tally": [
+     40,
+     9
+    ],
+    "seconds": 18.33,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "dollar2",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_track_508587.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "track",
+   "seed": 508587,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "where the noon sun is straight overhead",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -52.56,
+    "lap_frames": 320.43,
+    "seconds": 12.8
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_track_617104.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "track",
+   "seed": 617104,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "one day of the space station",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 24 Dec 2026, 12:50 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0"
+    },
+    "lon0": -50.58,
+    "lap_frames": 23.08,
+    "seconds": 14.1,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_track_340612.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "track",
+   "seed": 340612,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 24 Dec 2026, 12:50 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.2\u00b0",
+     "n2": "39.1\u00b0"
+    },
+    "lon0": 137.65,
+    "lap_frames": 316.74,
+    "seconds": 12.9
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "michibiki",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_under_745015.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "under",
+   "seed": 745015,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "place": "banda",
+    "quakes": 13345,
+    "deepest": 676,
+    "t0": 0.421,
+    "t1": 22.154,
+    "trial": true
+   },
+   "knobs": {
+    "place": "banda",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_drops_250345.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "drops",
+   "seed": 250345,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "place": "africa",
+    "apart": 212,
+    "km": [
+     1670.5,
+     3129.8,
+     5223.5
+    ],
+    "ends": [
+     [
+      13.077,
+      14.527
+     ],
+     [
+      -6.069,
+      12.465
+     ],
+     [
+      31.444,
+      30.385
+     ]
+    ],
+    "t0": 35.57,
+    "t1": 57.003,
+    "trial": true
+   },
+   "knobs": {
+    "place": "africa",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_people_272886.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "people",
+   "seed": 272886,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "land": "france",
+    "squares": 785,
+    "share": 3.633,
+    "t0": 17.83,
+    "t1": 39.763
+   },
+   "knobs": {
+    "land": "france",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_drain_725946.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "drain",
+   "seed": 725946,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "route": "pacific",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 2.064,
+    "t1": 29.63
+   },
+   "knobs": {
+    "route": "pacific",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_fits_940958.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "fits",
+   "seed": 940958,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 90.2995,
+    "t1": 115.4119,
+    "host": "africa",
+    "pieces": [
+     "China",
+     "India",
+     "Argentina",
+     "Mexico",
+     "Peru",
+     "France",
+     "Spain",
+     "Japan",
+     "Germany",
+     "Italy",
+     "United Kingdom"
+    ],
+    "landings": [
+     99,
+     201,
+     309,
+     414,
+     520,
+     545,
+     571,
+     599,
+     624,
+     650,
+     676
+    ]
+   },
+   "knobs": {
+    "host": "africa",
+    "inks": "pop",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_duel_162544.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "duel",
+   "seed": 162544,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "pair": "groceries",
+    "mode": "duel",
+    "reveal": 423,
+    "winner": "whole_foods",
+    "tally": [
+     21,
+     22
+    ],
+    "seconds": 17.63,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "groceries",
+    "palette": "night",
+    "order": "sweep",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_duel_314773.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "duel",
+   "seed": 314773,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "pair": "corner",
+    "mode": "duel",
+    "reveal": 439,
+    "winner": "seven_eleven",
+    "tally": [
+     27,
+     20
+    ],
+    "seconds": 17.9,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "corner",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_duel_406104.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "duel",
+   "seed": 406104,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "pair": "most_costco",
+    "mode": "most",
+    "reveal": 365,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 17.2,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_costco",
+    "palette": "night",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_track_969609.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "track",
+   "seed": 969609,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "one day of a satellite that maps the Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0"
+    },
+    "lon0": -65.09,
+    "lap_frames": 24.9,
+    "seconds": 13.9,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "landsat",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_track_940617.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "track",
+   "seed": 940617,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "where Tiangong goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0"
+    },
+    "lon0": 47.93,
+    "lap_frames": 26.47,
+    "seconds": 15.57
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_track_553735.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "track",
+   "seed": 553735,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "caption": "ISS vs Tiangong, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0"
+    },
+    "lon0": 90.7,
+    "lap_frames": 22.22,
+    "seconds": 13.47
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "stations",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_under_942793.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "under",
+   "seed": 942793,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "place": "japan_deep",
+    "quakes": 13307,
+    "deepest": 645,
+    "t0": 0.36,
+    "t1": 28.427
+   },
+   "knobs": {
+    "place": "japan_deep",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_drops_953372.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "drops",
+   "seed": 953372,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "place": "pennsylvania",
+    "apart": 180,
+    "km": [
+     439.3,
+     956.6,
+     3705.7
+    ],
+    "ends": [
+     [
+      39.569,
+      -76.098
+     ],
+     [
+      46.815,
+      -71.194
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 54.712,
+    "t1": 83.312,
+    "trial": true
+   },
+   "knobs": {
+    "place": "pennsylvania",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_people_354182.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "people",
+   "seed": 354182,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "land": "australia",
+    "squares": 27,
+    "share": 0.126,
+    "t0": 22.86,
+    "t1": 49.927
+   },
+   "knobs": {
+    "land": "australia",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_drain_923362.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "drain",
+   "seed": 923362,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "route": "atlantic",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 123.353,
+    "t1": 151.353
+   },
+   "knobs": {
+    "route": "atlantic",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_fits_607258.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "fits",
+   "seed": 607258,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 59.8473,
+    "t1": 79.212,
+    "host": "brazil",
+    "pieces": [
+     "India",
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Germany"
+    ],
+    "landings": [
+     99,
+     199,
+     299,
+     396,
+     448,
+     497
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "host": "brazil",
+    "inks": "cool",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s09_duel_785795.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "duel",
+   "seed": 785795,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "pair": "chicken2",
+    "mode": "duel",
+    "reveal": 442,
+    "winner": "kfc",
+    "tally": [
+     37,
+     13
+    ],
+    "seconds": 19.43,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "chicken2",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01_duel_230942.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "duel",
+   "seed": 230942,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "pair": "chicken",
+    "mode": "duel",
+    "reveal": 519,
+    "winner": "chick_fil_a",
+    "tally": [
+     29,
+     20
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "chicken",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s03_duel_862230.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "duel",
+   "seed": 862230,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "pair": "most_waffle_house",
+    "mode": "most",
+    "reveal": 493,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_waffle_house",
+    "palette": "paper",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s03_track_578496.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "track",
+   "seed": 578496,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "caption": "where the noon sun is straight overhead",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -8.14,
+    "lap_frames": 327.27,
+    "seconds": 13.13
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_track_817688.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "track",
+   "seed": 817688,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "caption": "where magnetic north has been since 1590",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": -125.06,
+    "lap_frames": 322.22,
+    "seconds": 12.67
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "pole",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_track_524391.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "track",
+   "seed": 524391,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "one day of the Hubble telescope",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "28.5\u00b0",
+     "s": "28.5\u00b0",
+     "n2": "28.5\u00b0"
+    },
+    "lon0": -41.1,
+    "lap_frames": 16.28,
+    "seconds": 10.17,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "hubble",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s07_under_713929.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "under",
+   "seed": 713929,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "place": "andes",
+    "quakes": 6149,
+    "deepest": 627,
+    "t0": 150.005,
+    "t1": 167.471
+   },
+   "knobs": {
+    "place": "andes",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s04_drops_272951.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "drops",
+   "seed": 272951,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "place": "bohemia",
+    "apart": 216,
+    "km": [
+     813.544099441569,
+     1134.0704631529295,
+     2309.0
+    ],
+    "ends": [
+     [
+      53.93,
+      14.28
+     ],
+     [
+      53.97,
+      8.6
+     ],
+     [
+      45.248,
+      29.698
+     ]
+    ],
+    "t0": 88.914,
+    "t1": 106.381,
+    "trial": true
+   },
+   "knobs": {
+    "place": "bohemia",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_people_531712.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "people",
+   "seed": 531712,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "land": "uk",
+    "squares": 315,
+    "share": 4.598,
+    "t0": 78.381,
+    "t1": 102.081
+   },
+   "knobs": {
+    "land": "uk",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s03-s04_drain_596835.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "drain",
+   "seed": 596835,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "route": "pacific",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 68.237,
+    "t1": 83.97,
+    "trial": true
+   },
+   "knobs": {
+    "route": "pacific",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_fits_543552.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "fits",
+   "seed": 543552,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "t0": 142.08452222222223,
+    "t1": 164.30674444444446,
+    "host": "usa",
+    "pieces": [
+     "Mexico",
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Germany",
+     "Poland",
+     "United Kingdom"
+    ],
+    "landings": [
+     89,
+     178,
+     267,
+     356,
+     444,
+     489,
+     533,
+     578
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "host": "usa",
+    "inks": "cool",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s06_duel_362595.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "duel",
+   "seed": 362595,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "pair": "bowls",
+    "mode": "duel",
+    "reveal": 519,
+    "winner": "chipotle",
+    "tally": [
+     8,
+     42
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "bowls",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_duel_231291.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "duel",
+   "seed": 231291,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "pair": "cheap_groceries",
+    "mode": "duel",
+    "reveal": 480,
+    "winner": "aldi",
+    "tally": [
+     36,
+     9
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "cheap_groceries",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01_duel_332298.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "duel",
+   "seed": 332298,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "pair": "diners2",
+    "mode": "duel",
+    "reveal": 519,
+    "winner": "ihop",
+    "tally": [
+     36,
+     12
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "diners2",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_track_949008.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "track",
+   "seed": 949008,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0"
+    },
+    "lon0": 90.7,
+    "lap_frames": 22.22,
+    "seconds": 13.3
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlVFy4yAQRCEn8Aw+gGHIPwj0L+QLJM7975IeBMpXamtrq1Yql0qDLNxP3TM25veDmD0HH8gHczuW7HnT+sgtUhrXsldpzqK0wktFyVlQ4Myt8sY2WdwyDyas6C1jH4TSerGPvolex+PaWJKllkTjx25kbzQ1/PPxR65cOQ1JvCtL2FA5zh1zX1VfFgfGFnnDs0xewEg5jqeyU5yDC4DJnVxlL2W7gIsA1QYXdNrs1KPuVxc8uRIfbobNzlsiLQ4QQIXpl3eUTy5WrnyFX1lzyDOHrkVdSd0vBWS7KBfU8ga1Tj7wrAMLJ8Fi9+tNy8mi3zy5DHIIv+wVfoGrzv66875KE4Iqiy5z8lq5aX+pI9piI4daJgUfXNpTbm7iaIl0cpV6UQ4jHBk5XN6h3L1W6TmkfOcG8Ud/MSUNGKeRQyST+twgr5j93DcBFz7n3CjXzI3Dr8FVYlGD3vXNv8XwXMPnnbSJLC2atMmlRKTlMQ976X/mBlpvcrHm8L/0FxEkBGKi2/F6f+Y8SS3PtbwGlzxr+VpD5+JFgv4FCPe5gS0QNu5zg7pZOiHPHPrJZQz8kjSFeFXCj7/Q/g3b6VqR",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_track_907307.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "track",
+   "seed": 907307,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.1\u00b0",
+     "n2": "39.1\u00b0"
+    },
+    "lon0": 25.57,
+    "lap_frames": 328.08,
+    "seconds": 12.97
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "michibiki",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrVlF1qhDAUhYlLyHUFk2SeR4nxdbRUfTQWSh+NMxuI3UG78SaOJrEgVArFwiUc8kPuxzkJugDaKFxmpJsLXR+TsVuFoaEfDfSTlnlstBbQAkoEjLXVSpj9WGZGYHWGPkYJiwrB3+tpCXAb48JsY7idrpMMF7NGCeUvFVfUN3Pd7HNv/YKrCbgYqDzkIoPnikoBfcD1VJEHV8otl/zPXIMg3q/M+3U7oF/fc0hH4bisdjksq3UOD8dltVq4dE7HfOayL+gMi1+4tFxYLlzdmkuyI3I5v7Sgzi/LJTxXt+ICaY5scN1fj8FVB36tue5vVO/n+iu/Tik5pdyOP8gh0T6HZBBhDp8/680cun/+AvY/bH0z0U6uL/it9u4=",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s06_track_60362.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "track",
+   "seed": 60362,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "this satellite photographs all of Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0"
+    },
+    "lon0": -65.09,
+    "lap_frames": 16.36,
+    "seconds": 10.1
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "landsat",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlMFuozAQhgWPYPMGHu85RBiuhErgI1CpIrdC9rK3LnmBNn2Dtg+8/9gG9tCs1MOmkg+eGJL58v2eaCejK0tURvVhidJ9mJI4kD+VfUOzVY/uya6gl0LOg0SZGvm7kGNOFxvtEtHlovshRkvPSZRqlHLUcir4rZbwmGi1aP2XGNGFPX4oO9XZSEszFJcUXW/1S+sTrl2ynjLXqwPhlnQyWwM0dJXquMv1mwUdc5Va9JbmQj4yV1xqRp4bx5XEVS5BGrgIaH4f7TPm6jYucTOuqaHz0fvi3uaGLkfniwU5XwNztYyJUj2By4DLKcv5rZbiA05XX1ocFl+ea7wVV0pq+Q/lydJ5CFxwd7GE+KHcQwf2aJ59yZ4peDlfa+kFyb6WG5dRiOKVHN7O131jlhw6rqNB9trAZd6OiCWeVxB3HvSlUcwFlZog2uVQInh3tZryNczisOTwG+/XaTCvWw7VGVyuTA0uFI70++DnBgIJLnI5FH3B02YKvkTfqNEs90v/w1f8n3O4zcOfQ/2+5TBD5x4TvqBgssZxKRc8RsM83BsO4eKLpwSgOh2k8zz8Bi6xV6rKVKVEyOHw8PErewpXA1CGw+bmfG8xDxU3n6BtUOC6+bnBSWOuOvjispbrnK/CbMTK7uus/auZMvlS838A8LwE1g==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_under_396828.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "under",
+   "seed": 396828,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "place": "tonga",
+    "quakes": 18811,
+    "deepest": 701,
+    "t0": 185.047,
+    "t1": 208.747
+   },
+   "knobs": {
+    "place": "tonga",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtlM1z20QYxrUucNau5BmO1mrlXuPdlZyrrZUd3ItdybHacEhqp3YCF39gAtMDDk5Kj2ZwYXInA9demvrICfireNcf4MzAhOnknT34lfVqn98+z6xh/Hc9kEIIVRZRZ1+3ppspeVbDtw4JcoLsJLWOAr3qzGqk2Ulr1Wbq7OEszc+qy9ZHvGf3oQ3sowppsOKsZQ++yk4qQd8j6gqm8qMrb/SK1N3iLLX7Lfj9ZOaRci/4NvUGrWy/ajWYN+h5gzTbhzYgqsmO/EypopU0fLfBSMNHO8hAzCorskMM07ij1lyuVOrWc5OgHCGlit1fch16mVIre95bt3WWn6T5ycmy9az4Feh5OKvagxYJz/LANTzb/b71ZMby5yAVnvf2pt8BiDdpAaYWP1Wy5LNnkd+v2Ec+eyytEsM5EIwME98t+876QAkZqlAo4ELYIdjBUPq71CoIq8CJQzE2Pur8enq9GCfJ7hfUIcqLj4N26Doc/oIXlms1hzf1L3tlqFSRkBHEAzpMqOCuLLsIdsMYaRz0/kTI3B51bKWkSoArUtjmIePCpcLlgvHFZ/NFq5P48bjaefno8s/Pr9+dXr7cP1ahev11d7m+HLcjGVMuKKeUMtdxMCxTa4Rt0NL3W9lotiEXuvS5URhzBRd4m8t4fy68mTaR6WTXXEmUOHZZsbJyeeKH4MiGKzwuxpe10c3Bxc3T6Y/VDqdOuyrbRdEuhgl4SQhXXjl2tWc5pP32PhEDFg49SDJ2XDlM5aAin/ko29RcSQQLeIk+P1eEAufQPfh1u7D2a51D84HDLQeCp9NI8C8H14uT6TiIk93R+NHopjZ9dzC/FA61nOGeHAKXT3XgCAaPH8esUCCgDZsIu144YGpCIGrwIdZ5UX2TBjPKmt3uRTd9fXXy8xmrY+wKEUoZK1ogG657Q9vmMjKaC07dWar96WC+OL0YVzpJEAPX29r0j0/nCdVc7d0lF1txEc2VMF7YqLLs8NxT35CVTuK/qLwJ2CEyPtRhkNHzfRVCWKkl9JUlBDW3/UL34pe5fW9k/r43dD2vdsZ7U+A6DuJmbfR7bfRWcb68IpyPxQ97srx+lRSYW47yOk4rVYS05zVa3yi0n+7/VkU5hLKhcqmMzrqdBOewpuJcX8c7GHb9h+t/+/UXhKP5fg==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_drops_450591.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "drops",
+   "seed": 450591,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "place": "alps",
+    "apart": 216,
+    "km": [
+     518.3,
+     1253.2,
+     2894.9
+    ],
+    "ends": [
+     [
+      44.96,
+      12.515
+     ],
+     [
+      51.96,
+      4.152
+     ],
+     [
+      45.248,
+      29.698
+     ]
+    ],
+    "t0": 119.862,
+    "t1": 143.562
+   },
+   "knobs": {
+    "place": "alps",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNo9lEFy2zYUhke+gcgcwCLoeGsRIJNlbACU3VUsApCyNQlQWsaWSDnLdCrR7S6uE2mmm3amk0lukF6hl+oPKQ0Gw3kgQAkfvvcguZCjxmktlXaVlnnTOmcK4YwlVLjZdvdpY6xqlV/QNg6trpfsBSLrCiVzPLmbblqrWGbNpJH+B5eCi65tdmtrRuv2juvcdqtN66zmAmvausWfSs5Jatu2YUlCE9LrR5RJcUGjYSSuox+tHxFKKUmifr8fYEhoFCXBoO/nBgGJKOJgEOHpf2EYBAP0fjtr2tlm17Zffv3y9ckapbWx3XzT3X/ShdD1atV1rVs6bSnTNaCsxc6drhgVjIuUCzZqdo3HIZRR4MyabqF0QdkFY1cb92bTzbe71YYxtW2X23ef//3j226p2Mumm3/657dvXx82rqA8Ff7g0ASPIorPaaqx/2gw2GP5FmH/QUJjji4ZBx5oBSvQMdQ8iUjCyAUjfkFdw4/DofluLRMaItrabepGXlAz33YP211rO6tZ1hgvq3HTRgslhWLSbuplN1trzsHo3U3XTlrgpVwBpMNirQjV8oZi1mhNE8qEo5S7C68giFVecMaKJKJ9iEmIP/kokmN4Ef1B/+AI7WAEawL/Fo8fL4NgiDAhfnaw/zwhhMtS55WRlU6VSRVim+9TLi80AjPr4Ku+87HUrkYGLR1OSO7X+I7T4ppJtXVu9aQ9nRD2ag0JSLlYKJzz0kACR1Z7qJFuKuVFg4spYxqjwGv92RMuPCzFMjnGrPA799s/yNpzBX6WDA9EEfNxEp6z8Nx/iDfhq/joVRpey6xynks5WZq0crLQ6Z4IT8SmRll0BnVXqFS62jW1dX7z3PuSQmMq3RcUilCaB1kKltsv00VnV8AnlLNUVS+s4JQxzZhYXOqPTklpXzxS8VKtp/bzfGOKGXxxJnxuRbDmfREqg6H3Ba5gSHpDgmHQp0dnYe8sBgtJkkNMhiy8TuPXiMMjIJ8BLT79cH/66LL34vntfXaLeJWV9fP396c/16eP9aT9zpUWDnaMdoi9O4kbQIEuFb6bnz6awqBEPOPlElDTp4fZk8VUe/WLWZgUipG3qVhCJ4NifMurkf44cfJGxBS1QaGCcUbPIYKIawJfwTE5Gga9AUHd7AWR3nEINUdnJLzAVcN6qCePhiENX4fknPT8MMQ5xG/z+HaaFoaVs/Tt6NndhI3lCf6rkM/fz/a+HvJbGY+BPBst6tHvOr4QI+vzJysBAq561VTygMmV0dVGIAfqtNw7vVwgE6ZPKwwZ49a4tHRv/m5Nock4VUKelD57g2EcJJhHmkXhORFjqBb73EMq4iULzoLecdA78dlPXrEjDM9C1LIrZPg6BiD7vzbYOS4JnX2YZo/z7PHd6Ol+8lf+7HaC2yVFTpaT8GYCrnbTyRuZjqdpZcxyZSoHKbCc3dRZ6UFS2bS6lOK7u9xVrXL5nckWdbZQ8mqdlw5c8z9HWFNNDDCR9mkpwrGMC31SqpOmisA1xGVGkiELEqLHVBQSJdM/DmgsBPdcuAsjXx5+81JI3J04vu/dWFxQ+lBF/l5V/wHKDeVT",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_people_951888.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "people",
+   "seed": 951888,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "land": "usa",
+    "squares": 401,
+    "share": 2.224,
+    "t0": 162.825,
+    "t1": 186.525,
+    "trial": true
+   },
+   "knobs": {
+    "land": "usa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1MFy2jAQAFCJ/IBXTu72rrmDJfcMtuReC9iGXAueNr2lIYdOL51p/qTtF/QHszKGQpocOtMkGo1HDLK0z7uSEE+3M11Xtua2NvxLgsIYABGC3d9SBFIo8s9AwTihPMu+yexu5b6v3vz8+vb3Slx8ae4+uu2n8sdVdq0AeY4x14mMoHvrqS54KxX77vcKQAa7+eL/tEdcSiH26+9jEFJhnqgxqZGEkTKbZb1tzDqjRSaUse0Hty71wuFE+nB1RvMExrR/Xe0GcJ4WhEWSFsNcBiJWmJLWunMBSHh2Fzx0cbSo5wan7AImVvWyYdfG6coBadsuLbsqRxOvUGmm+SOkD13iPK32Ll4fsXMlGl/IBb1Lwp98DdBuSpoRRGwEmzX1bWM3rip0NZFkG9t6o515giSDKVcjHhce8PMiP3HRqSt4DdcZuxo9713F3tUW2I4kmtKxq7bV9OAifeIC71JxGnIpco/9+Qo1Uoqk4cVdsItK9C7Dp6ZzpcO6d+VY8IkjV3Oy2FV4iwx9JuxUHZVxN34V1+Ivl5AY7TcaxOyy73sXDF19u3Sbsp6pNOIEZe26tG3jPw67FLvMriZPXGGZzIhvS8odL6t8IRrSBqLnvA8fcQmI1WFibZfucyajLs7QuO3S3Vyad93BUaa5uSx/XTVb511xSIsVX/UHF982fjBwdOQC79K965Cvf2n3A76bBA==",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s07_drain_937328.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "drain",
+   "seed": 937328,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "route": "atlantic",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 141.024,
+    "t1": 156.757
+   },
+   "knobs": {
+    "route": "atlantic",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "print": "eNotlM1u20YQx+vkBQrrBQpI6AMUonttEZMyChSwHWmXstODrY8V5eSQmBRXtnJIYn6s7PTQhCuunKBAgYoUlebWWqIM5FrJyhPY7gPESfoI7lAusIc/d2aH85uZ3YW0gv3j5l9t/Iu08HX7eBid/t1VXNH+vdntuNkSJrbb9cMm9dnTpdSaJBFf1Hhqaym1nny6lSp5KKXuKpktKYUafr1ze21Jerh0e10ZtYJzMK1Jt1cl9/HJtBWkVqVbq1IKm6BjMK0mJrLHGbbwQylbIbJOyG4hrXJcUuRdJbst31rNCI3LEGRNWlzN3Frp+NsKxEytZRa/zyi7amYrSQP0wlcLi9/Afnbxu8UvvvziNI5n7z9REZ3OLrrH8fjd9fhPgvbi98OgdjQTUURtErGAlRSpjBAVgz4/7XgAAmkM3n6cdYdNgNWx3Dofs55QE1NmW8IsEFpHbM95VUdUqtR00lsJJqUO0UIyR04X/XifT1shpJ2pufGrcPr8ZAomZMaHYXwUTPeD1LZCWgGUAnQfKJAZ1bnQPFe1Eqg8IoWKVKia67kbxiQsqnz+9/rz1Rlqnc/GZ5fvrv/5MMbPFHYcD95+Op1G5AAjC4+jcNYRpwG0T2HdHtMCyvrihSLvTEX9pJnHyHG7g7OoyWeiJxOXvb66vhp1H1yxdQXtjcY/XwH+2PFS2L2MT8CHqR5bk+T7F6DFBmeqlVqX5Hq/2w78ek+AaS8UtFOlfsT8dIFAy8gzpWab2S0pq4Uutd16EP0mS/UQyjKq87gVRq3R2dEcf16B9+P4cjabvYkHg9FxN2ScMuHPXp9/Hk/G7b4EZbbp5ZuJ2Bl1XyjZKsmUUcR4GhpBXPJUkeqB2FqSGtT1SDqPxWEAfUQ6gpah1mj6aN6vNSm7MzpvBdm5hoZevD6Z7io3Wm4NIZMkYBlqSMaCizzKlBQEM7CLSKUSHeBMCcHZNPirvEvM5OC6BDvAi27ib8sp1XcNkozEXTm9lr28mI5fncWvRhdvPw4Gw2i/bx72+8f9yzfTwfPJBadmO5JNN+KmVCGZCjn3anI9yMzTiIQPm+LJktyggpvo0RJ6PIFU6Qucms/VxZMlwAc0SFscDSE98jS5mMh0zxwzUyZwE+edCsfMRw1KOQW0TM0bNH1iEShptkwY9thGQB4lLIRyVvREoZrExybVeL9my9tJfVDDoU2HzEsql+TLOIgP7eA+Hz4YXvR70d7JuTD4htHZcKL9Yfx86tNKsGlxza7kqg1SsDbtSa1qaGat4/rtxlAznFrVtZsiagRqnmNKX9ZqwgXtOlS8JIrZDlnFcbrEpq7DRL/Ki6zZJ3zTdkzGtYrvMOxUz9pGp2l2mq7oUSq8cWsYNqu2VuVqgcLQ/jQBYRUrXLEotlg96GuGUSAUkFULlomqyLRZzWNFy0X5CmGiyGfHoaHc0Vfyxornk7vl3DKMQBnLonpHzxU6ZgG0jsulnGzhZV0BLes3PkridoCXyzlZR1LDJLpasHGiS0humOigaHVIwSDJTIEpxLqpOn0HwSlLLfOVvHevZ6DENAGQPQfeig48iiqHqzo4HI1ZA3BcpCdoxd6nXz8EpAwsoui52GtunsA+VS2aAzQPeGHVlANY0HX6Q2B8u6zn5tkWA0NJkjxQZcg/rN4BDVy6ki0Xjf99FHg8ZFuV5yzZu7JUUo0EEFgUwJH6tAJupQRNKmE93LANjAySnB1pViNn+DudBpL0OZeVK4zqNvyLbxqh1vCPhqN9S/8xmB1N4sPR7I/JlOYHpiVqltB63dZwoln+DabqNe9NOrictK/o+QlUmc7pXHzQVL3/AB/2CrU=",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s10_fits_659908.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "fits",
+   "seed": 659908,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 248.7321,
+    "host": "australia",
+    "pieces": [
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Japan",
+     "Norway",
+     "Germany",
+     "Poland",
+     "Romania",
+     "United Kingdom",
+     "Greece",
+     "Iceland",
+     "Portugal"
+    ],
+    "landings": [
+     65,
+     131,
+     196,
+     262,
+     327,
+     360,
+     393,
+     425,
+     458,
+     491,
+     524,
+     556,
+     589
+    ]
+   },
+   "knobs": {
+    "host": "australia",
+    "inks": "cool",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrV0ztT20AQAGCdf4G1h3vp9tRLRrJbC/zAQxMbZGQ7DeAHLk3GhpSQMKElZpi0BCa94/yC/LLsnawYh9DQZKK50eydXvvdrgyDGdl0GIxlgVnA9BS3cFDrD6q9qASQr6Dngws0mMWHxy0MJXgIJc5sDp6PRzE2pL4K0OzmfnZ5A9XULuTm3Y15ACEHlzOXm16ReVI/pabM40Dvp8DSn7aYOgss71c2Q0GxkaWvo8ijqWJjlS3F6kgyf3ZklxZ9J4nM9KkM2BBVe9rFmAiw4YMHNOhmvlUhFw8RQqkgnpQfOnIsFdMCiu8u3+KhZtr14NtZbl7ULlDnsE4u00MzsdBiCUwXUhenrwsbxKYvXLXDJAWBwkNNVkmaNphJwmtFWTtY9sml9UH7qV39fokZEIAtgSBUI5djs4oNR576nKpWApYPnB+d4J6KgswOnMVoctp17h2C8L33rU9TZ76rdsAFZxzI8S6/wGQHmJUhKbN9ZXSVUe2SSy5BLlRTlYmC2MuYmQDKpWO9nlz6k/zyoBuiWn/aIldG1wshHwibaFKEEps7wcOB6j3qomDYutupfG2r5POdQX84edfJfa9R8oXH8+H5VXC/y8eSiWrxsubcdDeIXNJNYmX4YZHZmBZLZWiSS6Qu3T9k+e3SI20qZRTETBYTo2mZzyxrK/S2xDV4A8q11yIXesoFeX+0aBcWcdJ7UBtW7naizx1OzK3uNDqZHHecRQyhU3g8+zK6Kszq8kYyHNZuT4JZO7ooJr1nWIBHdfrXktrR1HQzlD+xtreXffg31yrhxJLGAl7h0vVaujyUvZODWeo6GF63+63ZSLma3Wn88arXDh7IFZDr+lWu8n75H7ni6hPXWTtauvZi5erHS9etckWTmrzBxNW6jVcuG/yXXfhfuVS9LgurevWqz1xQ9svKte1vlszXuX4Bpc36Uw==",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_duel_103115.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "duel",
+   "seed": 103115,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "pair": "quakes_tornadoes",
+    "mode": "duel",
+    "reveal": 493,
+    "winner": "tornadoes",
+    "tally": [
+     16,
+     35
+    ],
+    "seconds": 21.0,
+    "source": "Earthquakes: USGS; Tornadoes: NOAA SPC, 2026"
+   },
+   "knobs": {
+    "pair": "quakes_tornadoes",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrt081Kw0AQAGDyBs7U4rWZKfVqdjZ6tUmTBzBr4tG/Q3uueQCRPoDoA7s/wURLRRDai8tASJbMzsfMRkcQ7YqR+KVFcQTQXphWUblZ6luIx7lJkKTWd4gxEEKMhLF7RMikmBICQJuEFduwX2ACERAryd2uyw8xIDHGFI7rVjjabihy2ba3/h47XGnnIu+i4ILYVfjFha5gIxJcOPHVajFK8xyDK59lPO9c0bByAO+CA7iUd90T9S7fr3HGojkrgbzrPFtIoasyuGS361u/SEno+N5d7F08cLlRjE4y+XQBbE6r64cyXTd0BtFYiV4YKX/jsl0+zBz+5Cr4yrokuOqnJl3f8KVz2ddWGju9wVWdZpxN+zmEfg7pYHPYuXDLtZkZ5+LeVb4NXHpVPjuXQqhmvQuGLj+HtPd+2Zo5IRz0CxPGxLuOVaWL4sX2S9u/TJrX7bJ5XzrXiEy6MMWqfGWbPwZQU9FV4RuElNnp7a4eTuvi0Ya/lf+uQXwAuCfMNA==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_duel_262707.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "duel",
+   "seed": 262707,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "pair": "most_ihop",
+    "mode": "most",
+    "reveal": 508,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_ihop",
+    "palette": "night",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrV1MFOg0AQBuDwBp3BB7AzcLcOcLbtGnsF3AeoTbibNOm5J1/bGXYra6KJxmiE/BBmd2fhSwjZArLPkgtLJVu9ipYAxOJ4RXANmVYLS1hJt2xZAeoUyqVE6yLmsbTFgACo47aDbZg8CygMhsRjmn1f/jBfd4kvO2eum+CSYvOhi+bn6n3qqjvh6HJ6X2wkcdF3XUSEei7/2qUoTbUeXfm9QurOBReSq7Tsq8QlOCtX2eLF5ZuDL9YUXHXvmyc3Exelrjq6iCfXULejiwdzHXzsmpVLX3tyXZ2Cq9lbV7kddscXLWNX7ndnKe6sC5c8hoyZi28jMPxtIPkk/qvrNLnw8eH5zUUxv+B6Bf+Zn7M=",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s04_duel_422201.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "duel",
+   "seed": 422201,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "pair": "diners",
+    "mode": "duel",
+    "reveal": 526,
+    "winner": "ihop",
+    "tally": [
+     13,
+     36
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "diners",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1M1SgzAQAOAB0Rlv7Kb1TDZ4LyT1bK3Atfgz6M1x9ORFx59z+wbe9BF8Bd/ODVCh2voz40gmByAJ2Y/d4PjgrOpCc9uPtYoV3z5tTp83p0SF2AXayo+RMEpQIgXgDtAJqg4OGJ5PUehIu4qvbR8ZtEOkYk121L4fJCAplFRtZ9v71oA8EwDnt7Y5/h/1n7iI8JNLHGgcDCuXyFO1Z8QotC7fiHzYuALEeKWLpzWWDlyqzheHV7n8TOTGO6tdPXaNEn6yxCUXXPZJa3cigqALF2Dp0iQ/urzr1LqCkFetT1MxyXZmBgc8NOT0ifFYlS5exS6Ovwm+7Yo7ciF/9jJfEhTQ1y7vXDeu7PyltJQufelFS/LF9c0nsZvzpWy+lPnOlXlnmXdx5JYuZianNy+uXOpyWudLx1yI0JmryhfKRVfWuGZF/6bo311g7TrZvnp8Xatda5P0fmMCreDr+KGsQ/nfLlBaR9R2uY2r6M+Yxv+Nlus2aVwPB5c0d+XZuFfnC6PQHalyGtehCQ+TMDd1fSLxfwR+E/wbbzazLg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -6961,6 +9320,59 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "drops": {
+   "place": [
+    "alps",
+    "montana",
+    "bohemia",
+    "africa",
+    "pennsylvania"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "sides": 2,
+   "track": null,
+   "under": null,
+   "drops": null,
+   "people": null,
+   "drain": null,
+   "fits": null,
+   "duel": null,
+   "earth": null
+  },
+  "subjects": {
+   "sides": 2,
+   "track": null,
+   "under": 4,
+   "drops": 5,
+   "people": 9,
+   "drain": 2,
+   "fits": 4,
+   "duel": null,
+   "earth": 0
+  },
+  "extra": [
+   "drain",
+   "drops",
+   "duel",
+   "fits",
+   "people",
+   "track",
+   "under"
+  ],
+  "winners": [
+   "duel",
+   "track"
+  ]
  }
 }

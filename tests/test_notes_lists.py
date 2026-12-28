@@ -28,19 +28,26 @@ def test_banks_have_lists_no_repeats_and_no_bait():
             assert not BAIT.search(b), b
             key = " ".join(re.findall(r"[a-z0-9']+", b.lower()))
             assert key not in seen, (name, seen.get(key), b); seen[key] = name
-    for name in BANKS:
-        assert sum(bool(LIST.search(b)) for b in blocks(name)) >= 3, name
-    assert not any("?" in b.replace('?"', "") for b in blocks("him")[-60:])           # no questions put to the viewer
+    # 2026-12-24: the role lists are retired with the rest of the joke lines
+    assert not any("?" in b.replace('?"', "") for b in blocks("him")[-40:])           # no questions put to the viewer
 
 
-def test_nightly_gives_lists_a_share():
+def test_every_line_has_a_throwaway_caption_and_reads_like_a_text():
+    import json
+    caps = json.loads((REPO / "studio" / "notes" / "captions.json").read_text(encoding="utf-8"))
+    for name, pre in dict(BANKS, lines="n").items():
+        ids = ["%s%03d" % (pre, k + 1) for k, b in enumerate(blocks(name)) if b.strip()]
+        assert len(ids) >= 30 and all(caps.get(i) and len(caps[i]) <= 60 for i in ids), name
+        assert not any(b.rstrip().endswith(".") or b[:1].isupper() for b in blocks(name) if b.strip()), name
+
+
+def test_nightly_still_picks_a_fresh_line():
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     ns = {"re": re, "os": __import__("os"), "HERE": str(REPO / "studio"), "BANKED": {"notes_date": ("date.txt", "d")}}
     a = src.index("def fresh_line("); exec(src[a:src.index("def punch_moments(", a)], ns)
-    lists = {"d%03d" % (k + 1) for k, b in enumerate(blocks("date")) if LIST.search(b)}
-    got = [ns["fresh_line"]("notes_date", [], random.Random(s)) in lists for s in range(400)]
-    assert 0.3 < sum(got) / 400 < 0.5
-    assert ns["fresh_line"]("notes_date", sorted(lists), random.Random(1)) not in lists
+    ids = ["d%03d" % (k + 1) for k, b in enumerate(blocks("date")) if b.strip()]
+    assert ns["fresh_line"]("notes_date", ids[:-1], random.Random(1)) == ids[-1]
+    assert ns["fresh_line"]("notes_date", [], random.Random(2)) in ids
 
 
 @pytest.mark.parametrize("name", sorted(BANKS))

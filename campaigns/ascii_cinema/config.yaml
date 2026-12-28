@@ -83,7 +83,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60
@@ -163,6 +163,7 @@ funnel:
 
 selection:
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
+  style_quota: {cover: 3}   # 2026-12-27 (Dylan: "continue pushing it in that direction"; docs/brain/reviews/2026-12-27-crowds.md): the paintings that put themselves back together, 6 of 6 past 1,200; stunt (122, 123) off.    # 2026-12-24 (Dylan: "These are all great!"): one real stunt a day, the rest `cover`
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
   hook_cooldown_days: 10     # a video is not reposted for ten days

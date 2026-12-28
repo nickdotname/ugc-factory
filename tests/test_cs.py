@@ -10,7 +10,7 @@ REPO = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope='module')
 def kit():
     pytest.importorskip('cairocffi'); pytest.importorskip('cv2')
-    sys.path.insert(0, str(REPO / 'studio' / 'csviz'))
+    sys.path[:0] = [str(REPO / 'studio' / 'csviz'), str(REPO / 'studio')]
     import core
     return core
 

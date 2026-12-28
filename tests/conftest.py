@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -158,3 +159,25 @@ def logger() -> StructuredLogger:
 @pytest.fixture
 def renderer(config: CampaignConfig, logger: StructuredLogger) -> FfmpegRenderer:
     return FfmpegRenderer(config, logger)
+
+
+@pytest.fixture(autouse=True)
+def _own_folder(request: pytest.FixtureRequest):
+    """A test file that says ``OWN_FOLDER = "spheres"`` gets studio/spheres's own modules.
+
+    A renderer runs alone, with its folder first on the path. A whole test run is one process, and seven folders have an
+    ``ink.py`` or a ``stage.py``: whichever was imported first answered for all of them (2026-12-23)."""
+    folder = getattr(request.module, "OWN_FOLDER", None)
+    if folder is None:
+        yield
+        return
+    here = Path(__file__).resolve().parents[1] / "studio" / folder
+    own = {p.stem for p in here.iterdir()}
+    mine = lambda: [m for m in sys.modules if m.split(".")[0] in own]  # noqa: E731
+    others, path = {m: sys.modules.pop(m) for m in mine()}, list(sys.path)
+    sys.path.insert(0, str(here))
+    yield
+    for m in mine():
+        del sys.modules[m]
+    sys.modules.update(others)
+    sys.path[:] = path

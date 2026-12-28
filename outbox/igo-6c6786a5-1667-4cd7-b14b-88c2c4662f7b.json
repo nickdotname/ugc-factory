@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Hair of the Dog \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "math you can watch\n\ud83c\udfa7 Hair of the Dog \u2013 @close__quarters #generativeart #creativecoding #codeart #tinycode",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 2500,
+  "created_at": "2026-12-26T01:26:27.834580+00:00",
+  "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
+  "id": "igo-6c6786a5-1667-4cd7-b14b-88c2c4662f7b",
+  "scheduled_for": "2026-12-28T19:31:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/4e39caf0-62ce-4dec-bed2-4e87987bbe43.mp4",
+  "video_volume": null
+}

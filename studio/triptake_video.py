@@ -9,7 +9,7 @@ song's title, band and album are a framed print, a hymn board, the chalkboard, a
 The trip's perception pass (breathing, drift, tracers, form constants, tunnel vision, a hue step on every beat) is
 light in the first place and all the way on by the last; every stunt folds the picture into a kaleidoscope that opens
 out on the landing. The game message box ('You take a huge hit / off to the DMT realm') opens it, as on the trips.
-No voice; the song (nightly's `audio: instrumental` may swap the vocal out). The song card is nightly's end card.
+No voice; the plain song, vocal and all. The song card is nightly's end card.
 
     python studio/triptake_video.py SONG_DIR SEED OUT.mp4               (CQ_WINDOW="t0,t1")
     python studio/triptake_video.py SONG_DIR SEED X --frames auto --sheet OUT.png

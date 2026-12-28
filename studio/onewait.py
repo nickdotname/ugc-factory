@@ -21,6 +21,7 @@ for _p in (os.path.join(HERE, 'mathviz'), HERE):
     if _p not in sys.path: sys.path.insert(0, _p)
 import beat as audio
 import knobs as K
+import loopend
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 TAIL = 8                                   # the last frames fade into frame 0: the replay has no seam
@@ -62,31 +63,33 @@ def relief(hm, k=1.0, light=(-0.55, -0.65)):
 
 class Base:
     STYLE, SECS = '', (10, 16)
+    NAMED = None                           # the band's page in the credit line ('@close__quarters'), on the formats strangers come for
+    AFTER = 2                              # seconds on screen after the bar line the wait ends on
 
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.song_dir, self.seed, self.t0 = song_dir, seed, t0
         a = self.a = audio.load(self.slug, t0, min(t1, t0 + self.SECS[1] + 6))
         B = [(b, int(round(f))) for b, f in a['beats'] if 0 <= f < a['n']]
         lo, hi = self.SECS[0] * FPS, self.SECS[1] * FPS
-        ends = [f for b, f in B if b % 4 == 0 and lo <= f + 2 * FPS <= hi]            # the bar line the wait ends on; two seconds after it
+        ends = [f for b, f in B if b % 4 == 0 and lo <= f + self.AFTER * FPS <= hi]   # the bar line the wait ends on; AFTER seconds after it
         if not ends or len(B) < 12: print('not rendered: %.1f s has no bar line to land on (%s)' % (t1 - t0, self.slug)); sys.exit(3)
-        self.land = ends[-1]; self.n = min(a['n'], self.land + 2 * FPS + TAIL)
+        self.land = ends[-1]; self.n = min(a['n'], self.land + int(self.AFTER * FPS) + TAIL)
         if self.n - self.land < 30: print('not rendered: nothing after the bar line'); sys.exit(3)
         self.t1 = t0 + self.n / FPS
         self.B = [f for _, f in B if f < self.n]; self.bars = [f for b, f in B if b % 4 == 0 and f < self.n]
         self.kick = audio.hits(a['kicks'], a['n'], 7.0)
-        s = a['song']; self.credit = '\u266a %s \u00b7 %s' % (s.get('title', self.slug), s.get('artist', 'Close Quarters'))
+        s = a['song']; self.credit = '\u266a %s \u00b7 %s' % (s.get('title', self.slug), self.NAMED or s.get('artist', 'Close Quarters'))
         self.first = None; self.plan(random.Random(seed))
 
     def rewind(self): pass                                                              # a renderer that keeps a state per frame starts over
 
-    def type(self, img, items, credit=(210, 210, 216), cy=1486):
+    def type(self, img, items, credit=(210, 210, 216), cy=1486, face='DejaVuSansMono-Bold.ttf', size=26):
         """Words over the picture: (text, font, size, colour, x, y[, stroke]) and the song, small, at the foot."""
         im = Image.fromarray(img); d = ImageDraw.Draw(im)
         for it in items:
             t, f, s, col, x, y = it[:6]; ft = fit(t, f, s, 940)
             d.multiline_text((x, y), t, font=ft, fill=tuple(col), anchor='mm', align='center', spacing=10, stroke_width=it[6] if len(it) > 6 else 0, stroke_fill=(0, 0, 0))
-        fc = fit(self.credit, 'DejaVuSansMono-Bold.ttf', 26, 780)
+        fc = fit(self.credit, face, size, 780)
         d.text((W / 2, cy), self.credit, font=fc, fill=tuple(credit), anchor='mm', stroke_width=2 if sum(credit) > 380 else 0, stroke_fill=(0, 0, 0))
         return np.asarray(im)
 
@@ -94,7 +97,7 @@ class Base:
         o = self.picture(i)
         if self.first is None and i == 0: self.first = o.astype(np.float32)
         if i >= self.n - TAIL and self.first is not None:
-            a = (i - (self.n - TAIL) + 1) / (TAIL + 1); o = (o.astype(np.float32) * (1 - a) + self.first * a).astype(np.uint8)
+            a = (i - (self.n - TAIL) + 1) / (TAIL + 1); o = loopend.turn(o, self.first, a)
         return o
 
     def record(self):

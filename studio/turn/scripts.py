@@ -1,0 +1,100 @@
+"""The scripts of style `turn` (studio/turn_video.py, 2026-12-23): a true physics fact told straight, one sentence that turns it on
+the viewer, a quiet moment, and the opening fact again as the way back. Research: docs/brain/reviews/2026-12-23-fakeout.md.
+
+    S[id] = dict(page, look (the shader in studio/turn/, None = written, not drawn yet), tint (the one colour), voice, fact (what the
+            opening claims, in our words), src [(who, where)], lines [(part, text, speed, seconds of nothing after it)])
+    part    fact | turn | quiet | back.  The song comes in after the last `back` line; the longest silence is before the first one.
+
+House rules for a new one: the fact is true and has its source here. The turn is a scene with an object in it (a curtain, a cereal
+aisle, a stapler), never a feeling named. No line that would look right on a poster, no advice, no "you've got this". Nothing about
+harming oneself. No asks. Half of them should be a bit funny. None for the four notes pages (Dylan, 2026-12-23). Read it out loud: if a friend would not say it, cut it."""
+
+S = {
+    'sun': dict(page='psy_station', look='sun', tint='amber', voice='am_michael',
+        fact='energy made in the core of the Sun takes about 170,000 years to diffuse out (mean step 0.09 cm), then light takes 8 min 19 s to Earth',
+        src=[('Mitalas & Sills 1992, ApJ 401:759', 'https://ui.adsabs.harvard.edu/abs/1992ApJ...401..759M/abstract'),
+             ('1 au / c = 499.0 s; 1 au = 92.96 million miles', 'IAU 2012 resolution B2')],
+        lines=[('fact', 'If you were light, born in the middle of the Sun,', 1.05, .10),
+               ('fact', "you'd need a hundred and seventy thousand years to get out.", 1.05, .30),
+               ('fact', "You'd hit something every millimeter.", 1.05, .45),
+               ('fact', "Then one day, you're out. And it's ninety-three million miles in eight minutes.", 1.08, .25),
+               ('fact', 'Past Mercury. Past Venus. Down through one cloud, onto one street,', 1.05, .10),
+               ('fact', 'and into the back of a curtain.', 1.0, 1.5),
+               ('turn', "It's your curtain.", .95, .55),
+               ('turn', "It's been shut since Tuesday. You told your sister you had a cold.", 1.0, 1.7),
+               ('back', "That one's wasted. It's fine.", .98, .55),
+               ('back', "Tomorrow's set off a hundred and seventy thousand years ago.", 1.0, .35),
+               ('back', 'It gets here at seven.', .95, .25)]),
+    'slinky': dict(page='toon_edits', look='slinky', tint='ice', voice='af_heart',
+        fact='let go of a hanging slinky and the bottom stays still until the collapse reaches it (about 0.3 s); the centre of mass falls at g from the release',
+        src=[('Cross & Wheatland 2012, Am. J. Phys. 80:1051', 'https://arxiv.org/abs/1208.4629'),
+             ('only gravity acts on it after the release, so the centre of mass is in free fall', "Newton's second law")],
+        lines=[('fact', 'If you hang a slinky up, and let go of the top, the bottom doesn\'t fall.', 1.05, .30),
+               ('fact', 'It stays in the air. Nothing is holding it.', 1.02, .40),
+               ('fact', "It just hasn't heard yet. The news has to come down one ring at a time.", 1.05, .75),
+               ('turn', 'You were fine at the airport.', 1.0, .50),
+               ('turn', 'You were fine in the car.', 1.0, .60),
+               ('turn', "Then it's a Thursday, you're in the cereal aisle,", 1.0, .20),
+               ('turn', 'and it gets there.', .92, 2.0),
+               ('back', 'Somebody did the math on it, though.', 1.0, .30),
+               ('back', 'Average out the whole slinky, and it was moving from the second you let go.', 1.0, .55),
+               ('back', 'So were you.', .92, .25)]),
+    'balls': dict(page='toon_edits', look=None, tint='orange', voice='af_heart',
+        fact='a light ball dropped on top of a heavy one leaves at up to three times the speed it came in, nine times the height (perfect bounces, a much heavier ball below)',
+        src=[('HyperPhysics, double ball drop', 'https://hyperphysics.gsu.edu/hbase/doubal.html')],
+        lines=[('fact', 'Put a tennis ball on top of a basketball, and drop them both.', 1.05, .3),
+               ('fact', 'The basketball stops. On paper, the tennis ball goes nine times as high as you dropped it.', 1.05, .7),
+               ('turn', 'You came home in June and lay down on the kitchen floor.', 1.0, .5),
+               ('turn', "Your brother is six foot four. He didn't say anything. He lay down too.", 1.0, 1.6),
+               ('back', 'It only works if the big one hits the floor first.', 1.0, .4),
+               ('back', 'Nine times.', .95, .25)]),
+    'popcorn': dict(page='cq_band', look=None, tint='gold', voice='am_michael',
+        fact='of 50 kernels, 17 had popped after five minutes at 170 C and 48 at 180 C',
+        src=[('Virot & Ponomarenko 2015, J. R. Soc. Interface 12:20141247', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489')],
+        lines=[('fact', 'At a hundred and seventy degrees, two out of three kernels of popcorn are just sitting there.', 1.05, .3),
+               ('fact', 'At a hundred and eighty, ninety-six percent of them have gone.', 1.05, .7),
+               ('turn', "You've been standing next to the coats for two hours.", 1.0, .4),
+               ('turn', "You're holding somebody else's drink.", 1.0, 1.4),
+               ('back', "There's nothing wrong with the corn.", 1.0, .3),
+               ('back', "It's ten degrees.", .95, .2)]),                  # the drop of the song is the pan going
+    'stars': dict(page='nostalgia', look=None, tint='green', voice='af_heart',
+        fact='a phosphorescent star stores light and gives it back; when it goes dark it charges again from any lamp',
+        src=[('strontium aluminate and zinc sulfide phosphors', 'https://en.wikipedia.org/wiki/Strontium_aluminate')],
+        lines=[('fact', "When a glow in the dark star goes dark, it isn't used up.", 1.05, .3),
+               ('fact', 'Nobody has turned the light on. A few minutes of lamp, and it starts again.', 1.05, .7),
+               ('turn', "Yours are still on the ceiling. It's your dad's office now. There's a printer where the bed was.", 1.0, .4),
+               ('turn', 'You put them up in the right order. You had a book.', 1.0, 1.6),
+               ('back', 'Last night he went in there to look for a stapler.', 1.0, .5),
+               ('back', 'It took him a while.', .95, .25)]),               # he switches the light off: the whole sky is there
+    'yoyo': dict(page='nostalgia', look=None, tint='red', voice='af_heart',
+        fact='a yo-yo at the end of its string keeps spinning (it sleeps); a tug makes the string grip the axle and it climbs back',
+        src=[('HowStuffWorks, how yo-yos work', 'https://science.howstuffworks.com/yo-yo.htm')],
+        lines=[('fact', "A yo-yo at the bottom of its string hasn't stopped. It's still spinning down there.", 1.05, .3),
+               ('fact', "It can't climb, because the string is loose around the axle.", 1.05, .7),
+               ('turn', 'There were four of you, and a handshake with eleven steps.', 1.0, .4),
+               ('turn', "The last thing in the chat is happy birthday man. That was two birthdays ago.", 1.0, 1.6),
+               ('back', "A yo-yo doesn't need a speech. It needs one tug.", 1.0, .4),
+               ('back', 'You send them step one.', .95, .25)]),
+    'clock': dict(page='psy_station', look=None, tint='red', voice='am_michael',
+        fact='the first tick after your eyes land on a clock seems longer, by up to half a second: the brain back-dates what it sees to the start of the eye movement',
+        src=[('Yarrow et al. 2001, Nature 414:302', 'https://doi.org/10.1038/35104551'), ('chronostasis', 'https://en.wikipedia.org/wiki/Chronostasis')],
+        lines=[('fact', 'The first second you look at a clock is longer than the rest.', 1.05, .3),
+               ('fact', 'Your eyes jump, your brain loses the jump, and it pastes the clock over the hole.', 1.05, .7),
+               ('turn', 'On Sunday everyone was at the table, and you looked up from your phone.', 1.0, .4),
+               ('turn', 'Your grandfather was peeling an orange in one piece.', 1.0, 1.6),
+               ('back', 'Everybody else got a second of that.', 1.0, .3),
+               ('back', 'You got longer.', .95, .25)]),
+    'dominoes': dict(page='lowpoly_stories', look=None, tint='yellow', voice='af_heart',
+        fact='a domino can knock over one about 1.5 times its size, so 29 of them take you from 5 mm to the Empire State Building',
+        src=[('Whitehead 1983, Am. J. Phys. 51:182; S. Morris in Smithsonian, 2013', 'https://www.smithsonianmag.com/smart-news/just-twenty-nine-dominoes-could-knock-down-the-empire-state-building-2232941/')],
+        lines=[('fact', 'What if you knocked over a domino as tall as a grain of rice?', 1.08, .2),
+               ('fact', 'Each one can take down one half as big again. The twenty-ninth is the Empire State Building.', 1.08, .7),
+               ('turn', 'Red has owed Blue one text since October.', 1.0, .4),
+               ('turn', "It's the size of a grain of rice. It says hey.", 1.0, 1.4),
+               ('back', 'Blue writes back in four seconds. Finally. I still have your toaster.', 1.05, .4),
+               ('back', 'Twenty-eight to go.', 1.0, .25)]),
+}
+DRAWN = [k for k, s in S.items() if s['look']]
+
+
+def of_page(page): return [k for k in DRAWN if S[k]['page'] == page]

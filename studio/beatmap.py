@@ -2,6 +2,10 @@
 """Measure each song's real beat grid from its drums and store it in song.json.
 
     python studio/beatmap.py [SLUG ...]
+    python studio/beatmap.py SLUG@90        the tempo given by hand, for a song whose stored tempo is a wrong guess
+
+Only +-6 BPM around the stored tempo is searched, so a guess that heard dotted notes (119 for a song played at 90, 4/3 of it) is never put
+right here: beat_fit then says "tracked" with an R under .35, and nothing cut on those beats is on the music.
 
 The tempo prep_song.py stored came from a generic beat tracker and was often a few BPM off (152 for a song played
 at 156), so anything timed to "beat 32" drifted a whole beat away from the music within a few bars. This finds the
@@ -28,7 +32,16 @@ def fit(hits, guess):
     return bpm, ph, R, float(np.median(dev) * 1000)
 
 
-def song_map(slug):
+def fit16(main, snares, bpm):
+    """The grid at a tempo given by hand, from the sixteenths (a rap beat's kicks often miss the eighths): the tempo to .01 within half a BPM, then
+    which of the four sixteenths is the beat: the one the snares sit on, which on a backbeat are beats 2 and 4."""
+    cand = np.arange(bpm - 0.5, bpm + 0.505, 0.01); R = [abs(np.exp(2j * np.pi * main * b / 15.0).mean()) for b in cand]; j = int(np.argmax(R))
+    b = float(cand[j]); g = 15.0 / b; ph = (np.angle(np.exp(2j * np.pi * main / g).mean()) / (2 * np.pi)) * g % g
+    med = float(np.median(np.abs(((main - ph + g / 2) % g) - g / 2)) * 1000); at = np.round((snares - ph) / g).astype(int) % 4
+    return b, ph + g * int(np.argmax(np.bincount(at, minlength=4))), R[j], med
+
+
+def song_map(slug, given=None):
     sd = os.path.join(SONGS, slug); song = json.load(open(os.path.join(sd, 'song.json')))
     path = os.path.join(sd, 'stems', 'Drums.ogg'); dur = sf.info(path).duration
     y, sr = beat.read(path, 0, dur); t, st = beat.onsets(y, sr); kinds = beat.drum_kinds(y, sr, t)
@@ -36,7 +49,10 @@ def song_map(slug):
     main = np.sort(np.r_[kicks, snares]); off0 = float(song.get('stems_start_sec') or 0)
     bpm, ph, R, med = fit(main, float(song.get('tempo') or 120))
     spb = 60.0 / bpm
-    if R >= 0.35 and med <= 9.0:                                  # one steady grid: the record was made to a click
+    if given:
+        bpm, ph, R, med = fit16(main, snares, given); spb = 60.0 / bpm; beats = np.arange(ph % spb, dur, spb); how = 'grid'
+        if R < 0.35: raise ValueError('the drums do not sit on %.2f BPM (R %.2f)' % (given, R))
+    elif R >= 0.35 and med <= 9.0:                                # one steady grid: the record was made to a click
         # which eighth is the beat: the one more kicks and snares land on
         on = np.abs(((main - ph + spb / 2) % spb) - spb / 2) < spb / 4
         b0 = ph if on.mean() >= 0.5 else ph + spb / 2
@@ -73,7 +89,8 @@ def song_map(slug):
 if __name__ == '__main__':
     slugs = sys.argv[1:] or sorted(d for d in os.listdir(SONGS) if os.path.exists(os.path.join(SONGS, d, 'stems', 'Drums.ogg')))
     for s in slugs:
+        s, _, given = s.partition('@')
         j = json.load(open(os.path.join(SONGS, s, 'song.json'))); old = j.get('tempo')
-        try: j = song_map(s)
+        try: j = song_map(s, float(given) if given else None)
         except Exception as exc: print('%-24s failed: %s' % (s, exc)); continue
         print('%-24s tempo %s -> %.2f  first downbeat %.3f s  %s' % (s, old, j['tempo'], j['offset_sec'], j['beat_fit']))

@@ -175,7 +175,47 @@
     "h170",
     "h171",
     "h172",
-    "h173"
+    "h173",
+    "h174",
+    "h175",
+    "h176",
+    "h177",
+    "h178",
+    "h179",
+    "h180",
+    "h181",
+    "h182",
+    "h183",
+    "h184",
+    "h185",
+    "h186",
+    "h187",
+    "h188",
+    "h189",
+    "h190",
+    "h191",
+    "h192",
+    "h193",
+    "h194",
+    "h195",
+    "h196",
+    "h197",
+    "h198",
+    "h199",
+    "h200",
+    "h201",
+    "h202",
+    "h203",
+    "h204",
+    "h205",
+    "h206",
+    "h207",
+    "h208",
+    "h209",
+    "h210",
+    "h211",
+    "h212",
+    "h213"
    ],
    "look": [
     "citrus",
@@ -184,7 +224,8 @@
     "orchid",
     "rainbow",
     "blush",
-    "sorbet"
+    "sorbet",
+    "spectrum"
    ],
    "ink": [
     "black",
@@ -192,7 +233,8 @@
    ],
    "face": [
     "round",
-    "strong"
+    "strong",
+    "plain"
    ],
    "kind": [
     "song",
@@ -223,6 +265,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_her": {
@@ -236,7 +281,8 @@
    "setup": [
     "evil-close-quarters.1#1",
     "evil-close-quarters.1#2",
-    "full-ride.4#1"
+    "full-ride.4#1",
+    "full-ride.2#1"
    ],
    "kind": [
     "pov",
@@ -267,6 +313,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_her": {
@@ -2963,32 +3015,531 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s01_punch_her_521772.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "punch_her",
+   "seed": 521772,
+   "window": [
+    58.766,
+    65.99
+   ],
+   "plan": {
+    "caption": "2am, three years deep, thumb shaking",
+    "kind": "statement",
+    "t0": 58.766,
+    "t1": 65.99,
+    "cue": 2.14,
+    "hit": 60.906,
+    "moment": "full-ride.2",
+    "line": "That girl go through my insta yeah she stalking",
+    "explicit": true,
+    "page": "her"
+   },
+   "knobs": {
+    "moment": "full-ride.2",
+    "setup": "full-ride.2#1",
+    "kind": "statement",
+    "look": "rainbow",
+    "ink": "black",
+    "face": "strong",
+    "set": "block",
+    "paper": "white",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_sign_her_954816.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "sign_her",
+   "seed": 954816,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "came in for, eggs",
+    "sting": "left with, 3 candles, a plant, no eggs",
+    "scene": "aisle",
+    "page": "her",
+    "t0": 37.21,
+    "t1": 45.9407,
+    "hit": 2.3333333333333335,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "her3",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_sign_her_751644.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "sign_her",
+   "seed": 751644,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "flowers",
+    "sting": "who got me these, me, i acted surprised",
+    "scene": "aisle",
+    "page": "her",
+    "t0": 39.8135,
+    "t1": 48.254,
+    "hit": 2.1333333333333333,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "her5",
+    "hue": "white",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_unsent_her_785264.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "unsent_her",
+   "seed": 785264,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "flights are $480 lol",
+    "page": "her",
+    "t0": 94.3311,
+    "t1": 105.6311,
+    "hit": 6.89
+   },
+   "knobs": {
+    "script": "her5",
+    "look": "sorbet",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_edit_her_223166.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "edit_her",
+   "seed": 223166,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "caption": "budget for tonight",
+    "page": "her",
+    "t0": 2.0637,
+    "t1": 17.6637,
+    "hit": 11.308,
+    "trial": true
+   },
+   "knobs": {
+    "script": "her1",
+    "look": "citrus",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_notes_her_720395.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 720395,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "or anyone",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h200",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s03_notes_her_29738.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 29738,
+   "window": [
+    69.69,
+    84.96
+   ],
+   "plan": {
+    "caption": "dont take it personally",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h207",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.75,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_notes_her_406319.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "notes_her",
+   "seed": 406319,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "caption": "please",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h184",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_notes_her_407220.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "notes_her",
+   "seed": 407220,
+   "window": [
+    181.63,
+    199.18
+   ],
+   "plan": {
+    "caption": "happy birthday tho",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h177",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.18,
+    "bass": 0.43,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_notes_her_14724.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "notes_her",
+   "seed": 14724,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "caption": "it adds up",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h188",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_notes_her_423544.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 423544,
+   "window": [
+    58.39,
+    65.25
+   ],
+   "plan": {
+    "caption": "real jeans",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h202",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.44,
+    "bass": 0.76,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_notes_her_133579.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "notes_her",
+   "seed": 133579,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "next week tho",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h199",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_notes_her_683111.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "notes_her",
+   "seed": 683111,
+   "window": [
+    168.55,
+    175.41
+   ],
+   "plan": {
+    "caption": "maybe thursday",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h181",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
   "notes_her": {
    "look": {
-    "blush": 2.0,
-    "citrus": 2.0,
-    "rainbow": 3.0,
-    "sorbet": 2.0
+    "spectrum": 1.0
    },
    "ink": {
-    "black": 2.0,
-    "white": 3.0
+    "black": 1.0,
+    "white": 1.0
    },
    "face": {
-    "round": 2.0,
-    "strong": 3.0
+    "plain": 1.0
    },
    "reveal": {
     "beat": 3.0,
     "none": 1.0
    },
    "set": {
-    "card": 2.0,
+    "card": 1.0,
     "poster": 0.0,
-    "block": 1.0
+    "block": 0.0
    },
    "paper": {
     "white": 3.0,
@@ -3024,6 +3575,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   },
   "sign_her": {
@@ -3048,98 +3605,40 @@
  "offers": {
   "notes_her": {
    "line": [
-    "h081",
-    "h082",
-    "h084",
-    "h085",
-    "h086",
-    "h087",
-    "h088",
-    "h089",
-    "h090",
-    "h091",
-    "h092",
-    "h093",
-    "h094",
-    "h095",
-    "h096",
-    "h097",
-    "h098",
-    "h099",
-    "h100",
-    "h101",
-    "h102",
-    "h103",
-    "h104",
-    "h105",
-    "h106",
-    "h107",
-    "h108",
-    "h109",
-    "h110",
-    "h111",
-    "h112",
-    "h113",
-    "h114",
-    "h115",
-    "h116",
-    "h117",
-    "h118",
-    "h119",
-    "h120",
-    "h121",
-    "h122",
-    "h123",
-    "h124",
-    "h125",
-    "h126",
-    "h127",
-    "h128",
-    "h129",
-    "h130",
-    "h131",
-    "h132",
-    "h133",
-    "h134",
-    "h135",
-    "h136",
-    "h137",
-    "h138",
-    "h139",
-    "h140",
-    "h141",
-    "h142",
-    "h143",
-    "h144",
-    "h145",
-    "h146",
-    "h147",
-    "h148",
-    "h149",
-    "h150",
-    "h151",
-    "h152",
-    "h153",
-    "h154",
-    "h155",
-    "h156",
-    "h157",
-    "h158",
-    "h159",
-    "h160",
-    "h161",
-    "h162",
-    "h163",
-    "h164",
-    "h165",
-    "h166",
-    "h167",
-    "h168",
-    "h169",
-    "h170",
-    "h171",
-    "h172",
-    "h173"
+    "h174",
+    "h175",
+    "h176",
+    "h178",
+    "h179",
+    "h180",
+    "h181",
+    "h182",
+    "h183",
+    "h185",
+    "h186",
+    "h187",
+    "h189",
+    "h190",
+    "h191",
+    "h192",
+    "h193",
+    "h194",
+    "h195",
+    "h196",
+    "h197",
+    "h198",
+    "h199",
+    "h201",
+    "h203",
+    "h204",
+    "h205",
+    "h206",
+    "h208",
+    "h209",
+    "h210",
+    "h211",
+    "h212",
+    "h213"
    ],
    "kind": [
     "song",
@@ -3149,18 +3648,14 @@
     "two-beat"
    ],
    "look": [
-    "blush",
-    "citrus",
-    "rainbow",
-    "sorbet"
+    "spectrum"
    ],
    "ink": [
     "black",
     "white"
    ],
    "face": [
-    "round",
-    "strong"
+    "plain"
    ],
    "reveal": [
     "beat",
@@ -3184,6 +3679,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_her": {
@@ -3193,7 +3691,7 @@
     "full-ride.4"
    ],
    "setup": [
-    "full-ride.4#1"
+    "full-ride.2#1"
    ],
    "kind": [
     "pov",
@@ -3224,6 +3722,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_her": {
@@ -3288,5 +3792,28 @@
     "sorbet"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "notes_her": null,
+   "punch_her": null,
+   "penletter": null,
+   "sign_her": null,
+   "unsent_her": null,
+   "edit_her": null
+  },
+  "subjects": {
+   "notes_her": 0,
+   "punch_her": 0,
+   "penletter": 1,
+   "sign_her": 12,
+   "unsent_her": 5,
+   "edit_her": 4
+  },
+  "extra": [
+   "notes_her"
+  ],
+  "winners": []
  }
 }

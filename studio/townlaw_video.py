@@ -18,8 +18,8 @@ import knobs as K
 import blox_video as BV
 import townlaw_stories as L
 
-VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric', 'crowd': 'am_onyx', 'kid': 'am_liam'}
-SPEED = {'n': 1.2, 'red': 1.1, 'blue': 1.08, 'crowd': 1.0, 'kid': 1.05}
+VOICES = {'kim': 'af_heart', 'green': 'am_michael', 'dave': 'am_onyx', 'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric', 'crowd': 'am_onyx', 'kid': 'am_liam'}
+SPEED = {'kim': 1.0, 'green': 1.0, 'dave': 1.0, 'n': 1.2, 'red': 1.1, 'blue': 1.08, 'crowd': 1.0, 'kid': 1.05}
 LEAD = .25                                          # the first song beat: frame 0 is in the air, the first landing is on it
 GAP = .07
 

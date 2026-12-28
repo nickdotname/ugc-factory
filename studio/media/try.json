@@ -1,0 +1,12 @@
+[
+ {
+  "name": "fruit",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "season": "summer",
+   "scene": "fruit"
+  }
+ }
+]

@@ -33,7 +33,7 @@ def test_wired_and_paused():
     ts = {t["style"]: t for t in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if t.get("style")}
     for form in ("unsent", "edit"):
         for page, camp in PAGES.items():
-            t = ts["%s_%s" % (form, page)]; assert t["campaign"] == camp and not t["paused"]
+            t = ts["%s_%s" % (form, page)]; assert t["campaign"] == camp and t["per_night"] == 0      # 2026-12-24: still cards only
             assert (REPO / "studio" / ("%s_%s_video.py" % (form, page))).exists()
             assert (REPO / "campaigns" / camp / "captions" / ("%s_%s.txt" % (form, page))).read_text(encoding="utf-8").count("{name}") >= 5
 

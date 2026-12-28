@@ -14,6 +14,10 @@ on:
         description: plan the pushes without contacting Buffer
         type: boolean
         default: true
+      days:
+        description: how many days after today to fill on the Instagram accounts (1 = tomorrow, as every scheduled run; at most 4)
+        required: false
+        default: "1"
   # No cron: publish.yml's clock dispatches this at 4am, 10am and 4pm New York. A cron here as well ran two top-ups
   # at once (2026-11-26 08:56 and 09:01 UTC), and both booked the same videos.
 
@@ -74,6 +78,19 @@ jobs:
       - name: Install dependencies
         run: pip install -q -r requirements.txt
 
+      # What was booked before its format was dropped gives its slot back, and the top-up below fills it (2026-12-27).
+      - name: Swap out dropped formats
+        if: ${{ (inputs.campaign == '' || inputs.campaign == matrix.campaign) && inputs.dry_run != 'true' && inputs.dry_run != true }}
+        continue-on-error: true
+        run: |
+          python scripts/swap_dead.py "${{ matrix.campaign }}"
+          git diff --quiet -- outbox && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outbox
+          git commit -q -m "swapped out dropped formats: ${{ matrix.campaign }} [skip ci]"
+          bash scripts/push_retry.sh
+
       - name: Top up Buffer queue
         if: ${{ inputs.campaign == '' || inputs.campaign == matrix.campaign }}
         env:
@@ -122,13 +139,28 @@ jobs:
           YT_REFRESH_TOKEN_14: ${{ secrets.YT_REFRESH_TOKEN_14 }}
           YT_REFRESH_TOKEN_15: ${{ secrets.YT_REFRESH_TOKEN_15 }}
           YT_REFRESH_TOKEN_16: ${{ secrets.YT_REFRESH_TOKEN_16 }}
+          YT_REFRESH_TOKEN_17: ${{ secrets.YT_REFRESH_TOKEN_17 }}
+          YT_REFRESH_TOKEN_18: ${{ secrets.YT_REFRESH_TOKEN_18 }}
+          YT_REFRESH_TOKEN_19: ${{ secrets.YT_REFRESH_TOKEN_19 }}
+          YT_REFRESH_TOKEN_20: ${{ secrets.YT_REFRESH_TOKEN_20 }}
+          YT_REFRESH_TOKEN_21: ${{ secrets.YT_REFRESH_TOKEN_21 }}
+          YT_REFRESH_TOKEN_22: ${{ secrets.YT_REFRESH_TOKEN_22 }}
+          YT_REFRESH_TOKEN_23: ${{ secrets.YT_REFRESH_TOKEN_23 }}
+          YT_REFRESH_TOKEN_24: ${{ secrets.YT_REFRESH_TOKEN_24 }}
+          YT_REFRESH_TOKEN_25: ${{ secrets.YT_REFRESH_TOKEN_25 }}
+          YT_REFRESH_TOKEN_26: ${{ secrets.YT_REFRESH_TOKEN_26 }}
+          YT_REFRESH_TOKEN_27: ${{ secrets.YT_REFRESH_TOKEN_27 }}
+          YT_REFRESH_TOKEN_28: ${{ secrets.YT_REFRESH_TOKEN_28 }}
+          YT_REFRESH_TOKEN_29: ${{ secrets.YT_REFRESH_TOKEN_29 }}
+          YT_REFRESH_TOKEN_30: ${{ secrets.YT_REFRESH_TOKEN_30 }}
           YT_DAILY_UPLOADS: "100"
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          TOPUP_DAYS: ${{ inputs.days }}
         run: |
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
           python -m src.cli topup \
-            --campaign "${{ matrix.campaign }}" \
+            --campaign "${{ matrix.campaign }}" --days "${TOPUP_DAYS:-1}" \
             ${{ inputs.dry_run == true && '--dry-run' || '' }}

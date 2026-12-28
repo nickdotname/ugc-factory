@@ -161,8 +161,23 @@ repo (the release `cover-art` holds the first two; uploads from a branch run wer
 | earthrise, blue_marble | Apollo 8 (1968), Apollo 17 (1972) | NASA Image and Video Library | Public domain (NASA, US government work) |
 | education | the EDUCATION cover | Close Quarters' own artwork (Spotify oEmbed, 300 px) | own work. **It shows both of us**: a band piece (`band: true`), heavily processed and capped on ascii.cinema.tty, as it is on close__quarters |
 
+`studio/madeof/scans/` (the `madeof` style): nine 1,800 px public-domain scans from Wikimedia Commons, page and licence of each in `studio/madeof/works.json`, kept in the repo because the percentages belong to exactly these files.
+
 The Met's collection API answered 410 Gone on 2026-12-07 (art.py's `met>` queries are affected too). The code scenes
 (`starry`, `wave`, `earthrise`) use no picture at all. zoom.into.art's library (studio/art, CC0 museum scans) is
 readable too (`fuji_red`, `awa`, `ryogoku` in coverviz/picture.py, off by weight). The band pieces' footage: the lofi
 cut-outs (`dance`) and the Paris montage in band-video (`paris`, and glitch's `source: band`, cut once into upright 8 s
 pieces in studio/mv/cache/).
+
+## Stunt cuts (2026-12-24)
+
+`studio/stunts/<key>.mp4`: five short pieces of four silent films (1920-1928) for ascii.cinema.tty's `stunt`, 3 MB in all, kept in the repo
+because a cloud session cannot upload release assets. Each is three grey pictures stacked: the film, the person, the danger. Which
+copy, its licence and dates: [[styles]], "Stunts".
+## The ground under `journeys` (2026-12-24)
+`studio/data/journeys`, made by `scripts/build_journeys.py` (workflow `journeys-try`): a strip 120 E to 60 W, 15 to 63 N at 40 pixels a degree from NOAA ETOPO 2022 (public domain) and NASA Black Marble 2016 city lights through NASA GIBS (free to use, credit NASA); `world_lights.webp`, the whole world's; `buoy.json`, NOAA Global Drifter Program buoy 300234060018400 (US government data).
+
+## The ground under `rise` and `pangea` (2026-12-24)
+Made by `scripts/build_journeys2.py` (workflow `journeys-try`).
+- `studio/data/rise`: four places, a 64 km and a 600 km square each. Copernicus DEM GLO-30 / GLO-90, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Pictures: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. `_reach`: the lowest sea level that gets to a cell from the open sea.
+- `studio/data/pangea`: Scotese, C. R. and Wright, N. M. (2018), PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic, CC BY 4.0, https://doi.org/10.5281/zenodo.5460860, made smaller; `newyork_past.json` from the PALEOMAP rotation model in the same record, with pyGPlates.

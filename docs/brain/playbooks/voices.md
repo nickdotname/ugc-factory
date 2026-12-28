@@ -10,8 +10,10 @@ heard the samples**: then set `live=True` for that page (psychedelic.station: `t
 | page | narrator | runner-up | why |
 |---|---|---|---|
 | @the.loose.change, the show | Ed - Sarcastic Funny Narrator | Chris - Dry Sarcastic | the reading Dylan called perfect (Chatterbox) measures 3.85 words/s, median pitch 159 Hz, spread 6.1 semitones; Ed is the nearest (3.5, 147, 5.5). Chris is the drier, flatter one (3.6, 137, 4.1) |
+| @retro.vibes.arcade, the arcade show (`quest`) | Sorrel, mood `bored` | Kokoro af_sarah, free | she is a person in the story, the help line of a 1998 game; she must not sound like the clay show. 3.93 words/s, 461 credits for day 1 |
 | @what.if.town, blox | Drew - Casual, Curious & Fun (Red and the narration), Warren - Effortless and Cool (Blue) | Lawrence - Bright and Informative | the stories are Red's, told in the first person: a young man telling a friend, not an announcer. Blue is lazier |
 | @psychedelic.station, tripintro and mind | Matthew George - Soul soothing & Dreamy | Hollis - Calm British Sleep Storyteller | the voice is the tripper's own thought: low, close, small pitch movement. Sorrel = the aunt and the mother, Jesse = the teacher and the father |
+| the `tale` stories (psychedelic.station) | a cast each: `VOICES` in studio/tale/scripts.py | none | read once by studio/tale/read.py and kept in studio/tale/reads; not read at night |
 
 Stay free: spirit (three voices in one conversation and a being whose voice changes: Kokoro), blox's one-line parts, hue.
 Pages that are silent stay silent: the pages with the views (illusions, odd one out, data) ask you to look, not to listen.
@@ -51,6 +53,7 @@ The branch `voice-cache`: `reads/<day>/<page>.<key>.<credits>.json` (text, setti
 and the ledger. Never delete it.
 
 ## The show, a day
+**Not in use.** The show is read by Chatterbox (`show day`, step `read`); Dylan turned Ed down for it on 2026-12-26 ("This is the wrong voice"). What follows is only for the day Dylan asks for a change.
 1. Write E[n]. 2. Run the workflow **show voice** (day, n). 3. On any machine with GITHUB_TOKEN and GITHUB_REPOSITORY:
 `show_video.py SONG n day.json --script --n N`, then `python studio/show/eleven_read.py day.json studio/show/voice/dayN` (free: it is kept).
 4. `show_video.py ... --voices studio/show/voice/dayN` as before. If it exits 3, read the episode with `read.py chatter`.
@@ -64,4 +67,4 @@ and the ledger. Never delete it.
 video is always a trial reel (`trial: {reader: [eleven]}` in `studio/nightly.yaml`). A read that fails is recorded as `free`.
 Compare them with the page's free-voice **trials** (about 30% of its other videos), not with its regular posts: a trial starts from strangers.
 To finish: move the winner into `roles`, set `live=True`, drop `trial=` and the `trial:` line.
-The show cannot do this: the.loose.change posts through Buffer, which has no trial reels.
+The show does not do this: it is always a regular reel (the.loose.change can send trials through Buffer since 2026-12-23, [[learning]], but only its other videos do).

@@ -45,6 +45,12 @@ PIECES = {
     'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
     # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 8 in its own month, else 0
     'narcissus': ('narcissus', False, 8), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
+    # ---- 2026-12-23: fourteen new places and events (scenery.py). Live since 2026-12-23. @ascii.terminal.dreams only.
+    'stormsea': ('stormsea', False, 8), 'waterfall': ('waterfall', False, 8), 'nightmarket': ('nightmarket', False, 8), 'whale': ('whale', False, 8), 'escalator': ('escalator', False, 8),
+    'snowglobe': ('snowglobe', False, 8), 'campfire': ('campfire', False, 8), 'merrygoround': ('merrygoround', False, 8), 'planewindow': ('planewindow', False, 8), 'balloons': ('balloons', False, 8),
+    'countdown': ('countdown', False, 0),      # 2026-12-26: New Year's Eve, 5 4 3 2 1 and the year in fireworks; by name only, Dec 30 to Jan 1
+    'volcano': ('volcano', False, 8), 'coaster': ('coaster', False, 8), 'tornado': ('tornado', False, 8), 'bowling': ('bowling', False, 8),
+    # ----
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,
@@ -59,6 +65,9 @@ PIECES = {
     'sorted_starry_night': ('unsort', False, 2), 'sorted_irises': ('unsort', False, 2), 'sorted_fuji_red': ('unsort', False, 2),
     # 2026-12-22: the last two pictures of the still set, so that set can go (a painting that only breathes: 125 views at the median, 9 posts, 74% skipped, best 402)
     'sorted_water_lilies': ('unsort', False, 2), 'sorted_water_pitcher': ('unsort', False, 2),
+    # 2026-12-27: ten more, from the art library
+    'sorted_grande_jatte': ('unsort', False, 3), 'sorted_bedroom': ('unsort', False, 3), 'sorted_van_gogh': ('unsort', False, 3), 'sorted_parliament': ('unsort', False, 3), 'sorted_haystacks': ('unsort', False, 3), 'sorted_monet_garden': ('unsort', False, 3), 'sorted_sudden_shower': ('unsort', False, 3), 'sorted_tiger': ('unsort', False, 3), 'sorted_twilight': ('unsort', False, 3), 'sorted_poppies': ('unsort', False, 3),
+    'sorted_two_sisters': ('unsort', False, 3), 'sorted_mousme': ('unsort', False, 3), 'sorted_farmhouse': ('unsort', False, 3), 'sorted_apples': ('unsort', False, 3), 'sorted_watering_can': ('unsort', False, 3), 'sorted_argenteuil': ('unsort', False, 3),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }

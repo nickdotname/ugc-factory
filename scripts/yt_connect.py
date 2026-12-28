@@ -89,13 +89,13 @@ def main() -> int:
               file=sys.stderr)
         return 2
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("slot", type=int, help="which YT_REFRESH_TOKEN_<n> to fill (1-16)")
+    parser.add_argument("slot", type=int, help="which YT_REFRESH_TOKEN_<n> to fill (1-30)")
     parser.add_argument("--no-gh", action="store_true",
                         help="write the token to a private file instead of `gh secret set`")
     parser.add_argument("--port", type=int, default=0, help="loopback port (default: any free)")
     args = parser.parse_args()
-    if not 1 <= args.slot <= 16:
-        raise SystemExit("slot must be 1-16")
+    if not 1 <= args.slot <= 30:
+        raise SystemExit("slot must be 1-30")
     secret_name = f"YT_REFRESH_TOKEN_{args.slot}"
 
     client_id = os.environ.get("YT_CLIENT_ID", "")

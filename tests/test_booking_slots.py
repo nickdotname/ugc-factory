@@ -48,6 +48,21 @@ def test_slots_stop_at_tomorrow_and_keep_clear_of_what_is_booked(tmp_path, monke
     assert all(abs(s - b) >= timedelta(hours=1) for s in left for b in booked)
 
 
+def test_a_topup_asked_for_more_days_fills_them_and_leaves_full_days_alone(tmp_path, monkeypatch) -> None:
+    """2026-12-25, Dylan: Sunday held 5 posts and Monday 3 on Friday night, because a top-up only looks at tomorrow."""
+    config = _page(_config(tmp_path, monkeypatch), 5)
+    account = SimpleNamespace(name="ascii_ig", slot_offset_min=0)
+
+    def ask(held, days):
+        publisher = SimpleNamespace(scheduled_slots=lambda channel: list(held))
+        return cli._open_slots(config, account, publisher, "ch", Queue(generated_at=MORNING, items=[]), MORNING, _log()[0], days)
+
+    slots = ask([], 3)
+    assert len(slots) == 20 and len({s.astimezone(config.zone).date() for s in slots}) == 4
+    assert ask([], 1) == _open(config) == slots[:10]                      # the scheduled runs are as they were
+    assert ask(slots, 3) == [] and ask(slots, 1) == []                    # and book nothing on top of days filled ahead
+
+
 def test_a_full_day_stays_full_when_the_grid_changes(tmp_path, monkeypatch) -> None:
     config = _page(_config(tmp_path, monkeypatch), 3)
     noon = MORNING.replace(hour=17)

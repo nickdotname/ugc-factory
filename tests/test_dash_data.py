@@ -65,6 +65,28 @@ def test_song_falls_back_to_the_sound_name(dash) -> None:
     assert row["status"] == "published"
 
 
+def test_a_deleted_page_is_off_the_dashboard_with_its_posts(dash) -> None:
+    """2026-12-26, Dylan: "let's remove math explainers from the dashboard". The account was deleted on Instagram; its
+    files stay in the repo, and how.does.that (once called math.explainer) stays on the page."""
+    mod, root = dash
+    assert mod.OFF == {"math_ig"} and "math_ig" not in mod.HANDLES and mod.HANDLES["toon_ig"] == "how.does.that"
+    with (root / "accounts.yaml").open("a") as f:
+        f.write("  - name: math_ig\n    handle: math.explainers\n    network: instagram\n    provider: instagram\n"
+                "    api_key_secret: IG_TOKEN\n    channel_id: '333'\n")
+    camp = root / "campaigns" / "math_time"
+    camp.mkdir()
+    (camp / "config.yaml").write_text(
+        "creatives:\n  - name: talk\n    title: Talk\naccounts:\n  mode: allow\n  names: [math_ig]\n")
+    outbox(root, "igo-a", status="published", published_at="2026-12-23T15:00:00Z", audio_name="Talk – Close Quarters")
+    outbox(root, "igo-m", channel_id="333", status="published", published_at="2026-12-23T15:00:00Z", audio_name="Talk – Close Quarters")
+    data = build(mod, root)
+    assert [r["id"] for r in data["posts"]] == ["igo-a"]
+    assert "math_ig" not in {a["name"] for a in data["accounts"]}
+    summary = json.loads((root / "d" / "summary.json").read_text())
+    assert "math_ig" not in {a["name"] for a in summary["accounts"]}
+    assert summary["not_counted"]["no_numbers"] == 1                    # igo-a's: the deleted page's is not in the count either
+
+
 def test_a_failed_post_keeps_its_reason(dash) -> None:
     mod, root = dash
     outbox(root, "igo-f", status="failed", scheduled_for="2026-11-23T15:00:00Z", error="video too long")
@@ -191,7 +213,7 @@ def test_bio_link_taps_per_account(dash, monkeypatch: pytest.MonkeyPatch) -> Non
     accs = {a["name"]: a for a in build(mod, root)["accounts"]}
     assert accs["nyc_ig"]["link"] == "/nyc" and accs["nyc_ig"]["taps7"] == 4
     assert accs["nyc_ig"]["taps"] == [1, 0, 0, 0, 0, 0, 3] and accs["nyc_ig"]["tap_last"] == "2026-11-26T12:00:00.000Z"
-    assert accs["math_ig"]["taps7"] == 0 and accs["math_ig"]["tap_last"] is None
+    assert accs["earth_ig"]["taps7"] == 0 and accs["earth_ig"]["tap_last"] is None
     # the worker unreachable: the last numbers stand rather than vanish
     graph(mod, monkeypatch, {}, None)
     outbox(root, "igo-b")
@@ -246,3 +268,54 @@ def test_posts_waiting_in_buffer_are_shown(dash) -> None:
     assert rows["buf-1"]["status"] == "scheduled" and rows["buf-1"]["song"] == "Talk"
     assert rows["buf-1"]["due"] == "2099-01-01T15:00:00Z" and rows["buf-1"]["via"] == "buffer"
     assert rows["q-it-2-nickdotname_ig"]["status"] == "pending", "rendered and waiting for room is shown too"
+
+
+def test_the_newest_read_wins_when_two_campaigns_cache_one_post(dash) -> None:
+    """fourier.reveal posts for circle_atlas but the paused fourier_reveal still reads it once a day: its older copy,
+    loaded later by name, used to hide the live campaign's fresh numbers (2026-12-23)."""
+    mod, root = dash
+    outbox(root, "igo-d", status="published", published_at="2026-12-22T15:00:00Z",
+           scheduled_for="2026-12-22T15:00:00Z")
+
+    def cache(camp: str, read: str, metrics: dict) -> None:
+        d = root / "campaigns" / camp
+        d.mkdir(parents=True, exist_ok=True)
+        if not (d / "config.yaml").exists():
+            (d / "config.yaml").write_text("creatives: []\n")
+        (d / "posts.json").write_text(json.dumps({"posts": {"igo-d": {
+            "post_id": "igo-d", "service": "instagram", "sent_at": "2026-12-22T15:00:00Z", "account": "nyc_ig",
+            "fetched_at": read,
+            "metrics": [{"type": k, "name": k, "value": v, "unit": "count"} for k, v in metrics.items()]}}}))
+
+    cache("a_live", "2026-12-23T18:00:00Z", {"views": 500.0, "reach": 400.0})
+    cache("z_paused", "2026-12-23T07:00:00Z", {"views": 120.0, "reach": 90.0, "skipRate": 40.0})
+    (row,) = build(mod, root)["posts"]
+    assert row["mt"] == "2026-12-23T18:00:00Z"
+    assert row["m"]["views"] == 500.0 and row["m"]["reach"] == 400.0
+    assert row["m"]["skip"] == 40.0          # a figure only the older copy has still shows
+
+
+def test_the_daily_show_is_on_the_dashboard_before_and_after_it_goes_out(dash) -> None:
+    """Dylan, 2026-12-25: "I don't see the new loose change post on for today on the dashboard". An episode goes to Buffer
+    by hand, so only its log knows it; days 1 to 3 had numbers but no song, and were dropped as the old account's posts."""
+    mod, root = dash
+    show = root / "studio" / "show"
+    show.mkdir(parents=True)
+    said = "Day 4.\n\n\U0001f3a7 Hair of the Dog by @close__quarters, off EDUCATION #claymation"
+    (show / "posts.json").write_text(json.dumps([
+        dict(id="buf-3", account="nickdotname_ig", due="2026-12-25T01:00:00+00:00", video="https://e.test/3.mp4", caption=said),
+        dict(id="buf-4", account="nickdotname_ig", due="2099-01-01T01:00:00+00:00", video="https://e.test/4.mp4", caption=said),
+        dict(id="buf-5", account="nickdotname_ig", campaign="nick_studio", song="Talk", due="2099-01-02T01:00:00+00:00",
+             video="https://e.test/5.mp4", caption="no song named"),
+    ]))
+    (root / "campaigns" / "nyc_daily" / "posts.json").write_text(json.dumps({"posts": {
+        "buf-3": dict(account="nickdotname_ig", sent_at="2026-12-25T01:01:46Z", fetched_at="2026-12-25T07:00:00Z",
+                      metrics=[dict(type="views", value=171)]),
+        "old": dict(account="nickdotname_ig", sent_at="2026-10-01T01:00:00Z", metrics=[]),       # before it was our page
+    }}))
+    rows = {r["id"]: r for r in build(mod, root)["posts"]}
+    assert set(rows) == {"buf-3", "buf-4", "buf-5"}
+    assert rows["buf-3"]["status"] == "published" and rows["buf-3"]["m"]["views"] == 171
+    assert rows["buf-3"]["posted"].startswith("2026-12-25T01:01:46") and rows["buf-3"]["song"] == "Hair of the Dog"
+    assert rows["buf-4"]["status"] == "scheduled" and rows["buf-4"]["posted"] is None
+    assert rows["buf-4"]["campaign"] == "nick_studio" and rows["buf-5"]["song"] == "Talk"

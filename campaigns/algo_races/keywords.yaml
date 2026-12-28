@@ -31,3 +31,27 @@ downhill:
 vacuum:
   - [robot vacuum, coverage algorithm, algorithms, computer science]
   - [robotics, algorithm race, simulation, coding]
+league:
+  - [robot vacuum, robot race, coverage algorithm, algorithms]
+  - [robotics, algorithm race, simulation, coding]
+mower:
+  - [lawn mower, lawn stripes, coverage algorithm, algorithms]
+  - [mowing, algorithm race, simulation, coding]
+plow:
+  - [snow plow, snow removal, coverage algorithm, algorithms]
+  - [snow plowing, algorithm race, simulation, coding]
+poolbot:
+  - [pool cleaning robot, pool cleaning, coverage algorithm, algorithms]
+  - [robotics, algorithm race, simulation, coding]
+sweeper:
+  - [street sweeper, autumn leaves, coverage algorithm, algorithms]
+  - [street cleaning, algorithm race, simulation, coding]
+windows:
+  - [window cleaning robot, window cleaning, coverage algorithm, algorithms]
+  - [robotics, algorithm race, simulation, coding]
+harvest:
+  - [combine harvester, harvest, coverage algorithm, algorithms]
+  - [farming, algorithm race, simulation, coding]
+mazedash:
+  - [maze solving algorithms, pathfinding, algorithms, computer science]
+  - [algorithm race, maze, simulation, coding]

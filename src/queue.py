@@ -506,6 +506,7 @@ def backfill_post_id(
     *,
     account: str | None = None,
     primary: bool = True,
+    trial: bool = False,
 ) -> None:
     """Record a publisher's post id against an existing history entry.
 
@@ -526,6 +527,8 @@ def backfill_post_id(
                 update["buffer_post_id"] = post_id
             if account is not None:
                 update["post_ids"] = {**entry.post_ids, account: post_id}
+            if trial:
+                update["trial_post_ids"] = (*entry.trial_post_ids, post_id)
             # HistoryEntry is frozen: replace the element rather than mutating
             # it, so the immutability guarantee holds everywhere else.
             history.entries[index] = entry.model_copy(update=update)

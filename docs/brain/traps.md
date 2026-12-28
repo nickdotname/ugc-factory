@@ -4,6 +4,7 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 
 ## Meta / Instagram accounts
 
+- 2026-12-24, the show, two faults in one file that looked finished. (1) **It had no ending:** the band's line comes at 23.8 s of the song but at 30.8 s of the episode, so the music had to start 7 s before the song does; ffmpeg took the negative `-ss` silently, the singing was 7 s off its lyrics and `-shortest` cut the picture to the short sound. `lead_in()` in studio/show_video.py fills those seconds on the beat, and the finished file's frames are counted. (2) **Three torn frames** (black at the bottom) from HyperFrames, exit 0, at the same place on the runner every time and not in another cut on another machine: a stretch that `faults()` finds is drawn again in halves. Day 4 tore four more, at every try again, and a pose that is still torn in the smallest piece is now held over from its neighbour (`mend()`).
 - **An account must be Creator (professional) and linked to a Facebook Page before the API can see it.** Signing up
   isn't enough. `business_discovery` finds any professional account (handy for its id); `me/accounts` only shows
   Pages the app was granted.
@@ -25,6 +26,9 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
   Dylan full control (Page settings → Page access), then link it from Dylan's side as usual.
 - **"Opt in to future accounts" isn't enough for a brand-new Page:** `me/accounts` didn't list Tiny Code until
   Generate Access Token was run again and the new Page and account were ticked; then refresh `IG_TOKEN`.
+
+## Repeats
+- 2026-12-24, the L train rendered two nights running and posted twice in two days. Two holes, one after the other. (1) **A menu of one is never asked for:** `held` had the L made and only the 7 left; `choose()` and `freshen()` pass over a knob with a single option, so the renderer was asked for nothing, rolled its own dice over both films and drew the L. `last_one()` in nightly.py now asks by name, and a film `held` has ever made is dropped if it is drawn again. (2) **The booking hold shrinks with the menu:** with two subjects a subject's hold is (2 - 1) / posts a day, so a day, not `REPEAT_NIGHTS`. The hold stays (pages with short menus would post nothing), and what looks the same has its own week (`src/lookalike.py`).
 
 ## Queue and posting
 
@@ -532,6 +536,8 @@ Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied 
 renamed and `studio/replies.py` ACCOUNTS still had the old handles. #485 (author id) ended it (last one 01:0x UTC on 12-21, none
 since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` in dash_data.py and `handle:` in accounts.yaml.
 - **2026-12-22: nightly.py used `re` without importing it** (came in with #511, an hour on main) with every test green (tests load its definitions one by one and step over failures). Nothing would have been made for any page that night. Now tests/test_nightly.py checks every name; after any change to nightly.py run `python studio/nightly.py --proof <style>` on a try branch before 06:45 UTC.
+- **2026-12-23: `tripintro --frames` rendered the whole video** when the trip was one take (stills only existed for the four-take version), so 20 "contact sheets" were 20 full renders on a runner. Fixed; `--frames auto` = one still a line. If a still takes minutes, check that it is a still.
+- **2026-12-22: a close-up framed by an object's nominal size loses its eyes.** `spirit.html` set the camera from the being's scale; a wide face (stone) had its eyes at the frame's edges. Frame by what the shot is OF: measure the eyes (`eyesIn`). Same day: `town-check.yml`'s voiced jobs fail because it installs Kokoro without studio.yml's `pip uninstall ... curated-transformers` (torch.jit.script); it runs on any pushed branch that differs in the town renderer or voice.py.
 
 ## A letter picture that looks dark on a phone (2026-12-22)
 
@@ -550,6 +556,23 @@ A booked `turing` video was plain orange from 5 s to the end, with "spots.", "sc
 kill rate the first drops could die out. A renderer that simulates must measure its own payoff (how much of the frame the pattern covers when it
 is named) and exit 3 when there is none. Found by looking at the posted file, not by a test.
 
-## Subway Maintenance's beat grid is wrong (found 2026-12-23, not fixed)
-song.json says 119.29 BPM and its `beat_times` come from a tracker that found nothing (`beat_fit`: tracked, R 0.16, 55 % of beats on a hit; steps of 0.33 to 0.68 s). The drums are on a
-steady **90.00 BPM with a beat at 0.119 s**: 473 onsets from 16 s on, coherence .71 to .98 on the sixteenths in every 12 s stretch. `held` carries its own grid; every other style on this song still cuts off the beat.
+## A beat tracker that heard 4/3 of the tempo (found and fixed 2026-12-23)
+Subway Maintenance was stored as 119.29 BPM: 4/3 of the 90.00 it is played at. `beatmap.py` only searches +-6 BPM around the stored guess, so it could never
+get there, and fell back to following the drums ("tracked", R .16), with beats 0.33 to 0.68 s apart and none after 99 s. Measured on the drums stem: a free
+scan of 60-200 BPM finds 90.00 (180.00 on the eighths, R .69; 119.29 gives .04), one phase in every 12 s stretch of the 180 s, the kick on 1 and 3 and the snare on 2 and 4
+of every bar. `python studio/beatmap.py subway-maintenance@90` wrote it: first downbeat 0.116 s, 270 beats. **`beat_fit` "tracked" with R under .35 means the grid is a
+guess.** By the same scan **Notta Problem** (stored 104.72; the drums say 157.00 or its half, 78.5, R .90) and **Silver and Gold** (stored 110.54; 165.04 or
+82.52, R .75) are wrong the same way: not changed yet, which of the two tempos is felt as the beat is the band's call. Epilogue, Recess and Passage fit no steady tempo (R under .35).
+When you index a grid by frames, use the real hop: 5 ms at 22,050 Hz is 110.25 samples, and rounding it to 110 looked like two missing sixteenths by the end of the song.
+
+- **A black block over a whole three.js frame** (2026-12-23, terra/drops.html): one NaN pixel, spread by the bloom. `pow()` of a number a hair under zero is NaN in GLSL: clamp the base, and clamp what goes into the bloom.
+- **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.
+- **three.js `ShaderPass` copies its uniforms, and a render target's texture cannot be copied: it becomes null and the picture is black, with no error** (2026-12-24, journey_kit.js). Set such textures on `pass.uniforms` after making the pass.
+- **Hand-started renders can starve the clock** (2026-12-25): GitHub gives the account a fixed number of runners at once. Several film renders of 8-14 jobs held them all, so publish runs waited 27 minutes, the 06:45 one was cancelled in the queue and the nightly studio never started. Keep film renders to 6 jobs at once and none queued from 06:30 to 07:00 UTC; publish.yml now also starts the studio at 07:15, 07:45 or 08:15 when no run exists since 06:40.
+- **The dashboard froze and crashed** (2026-12-25): Posted drew every post at once (2,715 `<video>`, 77,000 elements) and made a new `Intl.DateTimeFormat` for every post for every day in the list, over 100,000 of them; the 5-minute refresh and every return to the tab threw it all away and drew it again. A failed refresh wiped the page. And 879 of 2,639 posted videos had already been deleted with their release, so tapping them opened a black player. The rules that prevent it are in [[dashboard]].
+
+## Cloudflare's 1,000 KV lists a day are for the whole account (2026-12-25)
+The dashboard's 5-minute run asked the link worker for `/stats`, 22 lists each: the allowance was gone hours after midnight
+UTC, `/connect/pickup` then answered 500 all day (tokens waited until the next day) and bio taps stood still. Now taps are
+asked for every 3 hours (`TAPS_EVERY`), and the connect worker also names waiting items in one key it can read without a list.
+The connect worker's name in Cloudflare is not `cq-connect`; `scripts/cloudflare_setup.py` finds it by its store.

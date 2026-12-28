@@ -316,9 +316,25 @@ class FfmpegRenderer(Renderer):
             )
         return ",".join(filters)
 
+    def _already_right(self, src: Path, probe: MediaProbe) -> bool:
+        """The file's picture is already exactly what this campaign posts, so it can go through untouched.
+
+        Every extra encode costs detail, and busy videos show it as blocks (Dylan, 2026-12-25: "a little more pixely").
+        """
+        v = self._config.video
+        if not probe.has_audio or probe.video_codec != "h264" or (probe.width, probe.height) != (v.width, v.height):
+            return False
+        out = _run([self._ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries",
+                    "stream=pix_fmt,sample_aspect_ratio,r_frame_rate,avg_frame_rate", "-of", "json", str(src)],
+                   timeout=FFPROBE_TIMEOUT_SEC, log=self._log, stage="probe").stdout
+        s = (json.loads(out).get("streams") or [{}])[0]
+        rate = f"{v.fps}/1"
+        return (s.get("pix_fmt") == "yuv420p" and s.get("sample_aspect_ratio", "1:1") in ("1:1", "0:1", "N/A")
+                and s.get("r_frame_rate") == rate and s.get("avg_frame_rate") == rate)
+
     def _normalize(
         self, src: Path, dest: Path, treatment: "Treatment | None" = None,
-        overlay: str = "", trim_start: float = 0.0,
+        overlay: str = "", trim_start: float = 0.0, alone: bool = False,
     ) -> None:
         """Re-encode one clip to the campaign's exact output shape.
 
@@ -330,6 +346,9 @@ class FfmpegRenderer(Renderer):
         probe = self.probe(src)
         if not probe.has_video:
             raise RenderError(f"{src.name} has no video stream")
+        # ``alone``: the whole post is this one clip, so nothing has to match its stream for the join.
+        untouched = (alone and not overlay and not trim_start
+                     and (treatment is None or treatment.leaves_picture_alone) and self._already_right(src, probe))
 
         argv: list[str] = [self._ffmpeg, "-y", "-nostdin"]
 
@@ -389,18 +408,21 @@ class FfmpegRenderer(Renderer):
         argv += [
             "-map", "0:v:0",
             "-map", audio_map,
-            "-vf", vf,
         ]
+        if not untouched:
+            argv += ["-vf", vf]
         if audio_filters:
             # Mandatory whenever the picture is retimed: audio left at 1.0
             # against video at 0.97 drifts a second every thirty, and the error
             # accumulates across every part of a concatenated video.
             argv += ["-af", audio_filters]
-        argv += [
+        argv += ["-c:v", "copy"] if untouched else [
             "-c:v", "libx264",
             "-crf", str(v.crf),
             "-preset", v.preset,
             "-pix_fmt", "yuv420p",
+        ]
+        argv += [
             "-c:a", "aac",
             "-b:a", AUDIO_BITRATE,
             "-ar", str(AUDIO_RATE),
@@ -589,6 +611,7 @@ class FfmpegRenderer(Renderer):
                 self._normalize(
                     src, temp, treatment, overlay,
                     trim_start=treatment.trim_start if index == 0 else 0.0,
+                    alone=len(sources) == 1 and not request.end_card_text,
                 )
                 normalized.append(temp)
                 log.debug("normalized", source=src.name, temp=temp.name)

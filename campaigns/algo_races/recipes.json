@@ -288,7 +288,13 @@
     "kitchen",
     "living",
     "office",
-    "studio"
+    "studio",
+    "flour",
+    "kids",
+    "party",
+    "pets",
+    "salon",
+    "workshop"
    ],
    "palette": [
     "arcade",
@@ -305,6 +311,119 @@
     "left",
     "middle",
     "right"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral",
+    "bounce+greedy+nearest+spiral",
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+spiral",
+    "edges+greedy+nearest+spiral",
+    "bounce+nearest+rows+spiral",
+    "bounce+edges+nearest+spiral"
+   ]
+  },
+  "mazedash": {
+   "winner": [
+    "coin",
+    "dfs",
+    "greedy",
+    "left",
+    "right"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "ice",
+    "jungle"
+   ]
+  },
+  "league": {
+   "room": [
+    "salon",
+    "studio"
+   ]
+  },
+  "mower": {
+   "room": [
+    "campsite",
+    "cottage",
+    "garden",
+    "orchard",
+    "playground",
+    "pool"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows",
+    "nearest"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral",
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ]
+  },
+  "plow": {
+   "room": [
+    "fuel",
+    "parking",
+    "school",
+    "shop",
+    "square",
+    "streets"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows",
+    "nearest"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+nearest+rows+spiral"
    ]
   }
  },
@@ -4068,6 +4187,2577 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_race2_550088.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "race2",
+   "seed": 550088,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "tag",
+    "lanes": "shuffled",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_race2_439731.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "race2",
+   "seed": 439731,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "mono",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "persistent",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_mazerun_668133.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "mazerun",
+   "seed": 668133,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "lineup": [
+     "dfs",
+     "both",
+     "astar",
+     "greedy"
+    ],
+    "order": [
+     "astar",
+     "greedy",
+     "both",
+     "dfs"
+    ],
+    "steps": {
+     "dfs": 128,
+     "both": 94,
+     "astar": 84,
+     "greedy": 85
+    },
+    "lead_changes": 5,
+    "t0": 166.494,
+    "t1": 184.494,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "dfs-both-astar-greedy",
+    "palette": "neon",
+    "size": "17",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sinksort_758726.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sinksort",
+   "seed": 758726,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "lineup": [
+     "insertion",
+     "selection",
+     "heap",
+     "cocktail"
+    ],
+    "order": [
+     "insertion",
+     "heap",
+     "selection",
+     "cocktail"
+    ],
+    "steps": {
+     "insertion": 175,
+     "selection": 206,
+     "heap": 195,
+     "cocktail": 225
+    },
+    "budget": 211,
+    "lead_changes": 22,
+    "t0": 109.923,
+    "t1": 127.923,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "insertion-selection-heap-cocktail",
+    "palette": "arcade",
+    "bars": "20",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_downhill_989935.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "downhill",
+   "seed": 989935,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "land": 599463916,
+    "winner": "adam",
+    "steps": 168,
+    "runner_up": [
+     "rmsprop",
+     178
+    ],
+    "lead_changes": 4,
+    "stuck": [
+     "gd",
+     "momentum"
+    ],
+    "t0": 151.066,
+    "t1": 169.066
+   },
+   "knobs": {
+    "palette": "arcade",
+    "peak": "ice",
+    "first": "adam",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_fight_702484.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "fight",
+   "seed": 702484,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.88262605042016,
+    "t1": 142.21723262032086,
+    "beats": 32,
+    "land": 28,
+    "rounds": 7977,
+    "lineup": [
+     "dfs",
+     "open",
+     "astar",
+     "voronoi"
+    ],
+    "winner": "astar",
+    "shares": {
+     "dfs": 0.2336,
+     "open": 0.252,
+     "astar": 0.2861,
+     "voronoi": 0.1434
+    }
+   },
+   "knobs": {
+    "lineup": "dfs-open-astar-voronoi",
+    "shape": "rocks",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_fight_974634.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "fight",
+   "seed": 974634,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 87.6372,
+    "t1": 105.2086,
+    "beats": 41,
+    "land": 36,
+    "rounds": 23615,
+    "lineup": [
+     "open",
+     "wall",
+     "frontier"
+    ],
+    "winner": "wall",
+    "shares": {
+     "open": 0.2531,
+     "wall": 0.6112,
+     "frontier": 0.1358
+    }
+   },
+   "knobs": {
+    "lineup": "open-wall-frontier",
+    "shape": "maze",
+    "start": "corners",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_mazedash_921293.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 921293,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "greedy",
+     "coin"
+    ],
+    "t0": 139.925,
+    "t1": 156.541,
+    "land": 413,
+    "rows": 22,
+    "steps": {
+     "left": 67,
+     "right": 55,
+     "greedy": 54,
+     "coin": null
+    },
+    "order": [
+     "greedy",
+     "right"
+    ],
+    "caught": [
+     "coin",
+     "left"
+    ],
+    "lead_changes": 12,
+    "trial": true
+   },
+   "knobs": {
+    "winner": "greedy",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_vacuum_80658.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "vacuum",
+   "seed": 80658,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4,
+    "land": 15.53,
+    "winner": "rows",
+    "steps": 406,
+    "at_the_line": {
+     "rows": 1.0,
+     "bounce": 0.791,
+     "nearest": 0.981,
+     "spiral": 0.826
+    },
+    "trial": true
+   },
+   "knobs": {
+    "room": "kitchen",
+    "palette": "arcade",
+    "order": "rows-bounce-nearest-spiral",
+    "dock": "middle",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_race2_784562.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "race2",
+   "seed": 784562,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "24",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "credit": "persistent",
+    "lanes": "fixed",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_fight_79521.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "fight",
+   "seed": 79521,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 26.0634,
+    "t1": 44.223,
+    "beats": 32,
+    "land": 28,
+    "rounds": 12228,
+    "lineup": [
+     "frontier",
+     "levy",
+     "walk"
+    ],
+    "winner": "levy",
+    "shares": {
+     "frontier": 0.3209,
+     "levy": 0.3859,
+     "walk": 0.2913
+    }
+   },
+   "knobs": {
+    "lineup": "frontier-levy-walk",
+    "shape": "circle",
+    "start": "corners",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s06_fight_731193.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "fight",
+   "seed": 731193,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.1866,
+    "t1": 145.6412,
+    "beats": 32,
+    "land": 28,
+    "rounds": 7239,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "walk",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "bfs": 0.1714,
+     "dfs": 0.1767,
+     "spiral": 0.2062,
+     "walk": 0.1554,
+     "levy": 0.2283
+    }
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-walk-levy",
+    "shape": "maze",
+    "start": "corners",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_mazedash_955672.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "mazedash",
+   "seed": 955672,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "lineup": [
+     "right",
+     "greedy",
+     "dfs",
+     "coin"
+    ],
+    "t0": 84.92,
+    "t1": 101.537,
+    "land": 413,
+    "rows": 21,
+    "steps": {
+     "right": 57,
+     "greedy": 68,
+     "dfs": 56,
+     "coin": null
+    },
+    "order": [
+     "dfs",
+     "right"
+    ],
+    "caught": [
+     "greedy",
+     "coin"
+    ],
+    "lead_changes": 7
+   },
+   "knobs": {
+    "winner": "dfs",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_vacuum_229083.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "vacuum",
+   "seed": 229083,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.66,
+    "land": 12.57,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 448,
+    "at_the_line": {
+     "spiral": 0.726,
+     "rows": 0.994,
+     "greedy": 1.0,
+     "bounce": 0.797
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "hall",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s07_vacuum_696411.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "vacuum",
+   "seed": 696411,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.5,
+    "land": 14.6,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 385,
+    "at_the_line": {
+     "rows": 1.0,
+     "bounce": 0.671,
+     "nearest": 0.989,
+     "greedy": 0.999
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "flour",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s09_league_658510.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "league",
+   "seed": 658510,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "steps": 448,
+    "winner": "greedy",
+    "league": {
+     "season": 1,
+     "day": 1,
+     "room": "salon",
+     "dock": "right",
+     "cells": {
+      "rows": 1699,
+      "greedy": 1703,
+      "bounce": 1145,
+      "spiral": 1133
+     },
+     "points": {
+      "rows": 2,
+      "greedy": 3,
+      "bounce": 1,
+      "spiral": 0
+     }
+    }
+   },
+   "knobs": {
+    "room": "salon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s08_mower_50744.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "mower",
+   "seed": 50744,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 168.4,
+    "land": 14.33,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "left",
+    "steps": 552,
+    "at_the_line": {
+     "bounce": 0.571,
+     "nearest": 0.989,
+     "spiral": 0.52,
+     "greedy": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "campsite",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_plow_101137.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "plow",
+   "seed": 101137,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 77.7,
+    "land": 14.13,
+    "winner": "greedy",
+    "second": "edges",
+    "dock": "right",
+    "steps": 416,
+    "at_the_line": {
+     "nearest": 0.989,
+     "edges": 0.999,
+     "greedy": 1.0,
+     "spiral": 0.599
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "fuel",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "edges+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s04_race2_461237.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "race2",
+   "seed": 461237,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "mono",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "persistent",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_race2_91191.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "race2",
+   "seed": 91191,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "pi",
+    "beats": "24",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "0.6",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "tag",
+    "lanes": "shuffled",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s10_fight_853274.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "fight",
+   "seed": 853274,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 243.823,
+    "beats": 32,
+    "land": 28,
+    "rounds": 6385,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "frontier"
+    ],
+    "winner": "spiral",
+    "shares": {
+     "bfs": 0.1689,
+     "dfs": 0.2324,
+     "spiral": 0.2325,
+     "frontier": 0.2078
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-frontier",
+    "shape": "ring",
+    "start": "cross",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_fight_231595.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "fight",
+   "seed": 231595,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 66.7829,
+    "t1": 84.7829,
+    "beats": 27,
+    "land": 24,
+    "rounds": 5721,
+    "lineup": [
+     "frontier",
+     "levy",
+     "voronoi",
+     "astar",
+     "open"
+    ],
+    "winner": "open",
+    "shares": {
+     "frontier": 0.1937,
+     "levy": 0.1686,
+     "voronoi": 0.1843,
+     "astar": 0.2257,
+     "open": 0.2277
+    }
+   },
+   "knobs": {
+    "lineup": "frontier-levy-voronoi-astar-open",
+    "shape": "circle",
+    "start": "cross",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s05_mazedash_707488.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "mazedash",
+   "seed": 707488,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "greedy",
+     "dfs",
+     "coin"
+    ],
+    "t0": 106.368,
+    "t1": 124.368,
+    "land": 459,
+    "rows": 25,
+    "steps": {
+     "left": null,
+     "greedy": 57,
+     "dfs": null,
+     "coin": 56
+    },
+    "order": [
+     "coin",
+     "greedy"
+    ],
+    "caught": [
+     "dfs",
+     "left"
+    ],
+    "lead_changes": 9
+   },
+   "knobs": {
+    "winner": "coin",
+    "palette": "ice",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s03_vacuum_271418.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "vacuum",
+   "seed": 271418,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 69.4,
+    "land": 12.97,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 405,
+    "at_the_line": {
+     "spiral": 0.763,
+     "edges": 1.0,
+     "rows": 0.997,
+     "nearest": 0.987
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "pets",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_vacuum_818352.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "vacuum",
+   "seed": 818352,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 22.92,
+    "land": 11.87,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "right",
+    "steps": 359,
+    "at_the_line": {
+     "rows": 0.999,
+     "greedy": 1.0,
+     "spiral": 0.667,
+     "bounce": 0.663
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "bedroom",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_mower_520308.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "mower",
+   "seed": 520308,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 42.02,
+    "land": 13.03,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 573,
+    "at_the_line": {
+     "spiral": 0.658,
+     "rows": 1.0,
+     "nearest": 0.992,
+     "greedy": 0.999
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "orchard",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01_plow_589442.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "plow",
+   "seed": 589442,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 23.4,
+    "land": 13.37,
+    "winner": "nearest",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 535,
+    "at_the_line": {
+     "rows": 0.995,
+     "bounce": 0.628,
+     "spiral": 0.575,
+     "nearest": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "streets",
+    "palette": "arcade",
+    "winner": "nearest",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_race2_369641.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "race2",
+   "seed": 369641,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "44",
+    "theme": "mono",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "tag",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_race2_681799.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "race2",
+   "seed": 681799,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "credit": "persistent",
+    "lanes": "shuffled",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_fight_401214.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "fight",
+   "seed": 401214,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.3311,
+    "t1": 112.6922,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11165,
+    "lineup": [
+     "voronoi",
+     "wall",
+     "open",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "voronoi": 0.2066,
+     "wall": 0.2256,
+     "open": 0.2103,
+     "levy": 0.3575
+    }
+   },
+   "knobs": {
+    "lineup": "voronoi-wall-open-levy",
+    "shape": "circle",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s01_fight_669426.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "fight",
+   "seed": 669426,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 7.7399,
+    "t1": 25.0476,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11756,
+    "lineup": [
+     "spiral",
+     "walk",
+     "astar",
+     "frontier"
+    ],
+    "winner": "frontier",
+    "shares": {
+     "spiral": 0.1751,
+     "walk": 0.2647,
+     "astar": 0.2663,
+     "frontier": 0.2939
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "spiral-walk-astar-frontier",
+    "shape": "square",
+    "start": "cross",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_mazedash_773244.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 773244,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "dfs",
+     "coin"
+    ],
+    "t0": 105.892,
+    "t1": 122.424,
+    "land": 415,
+    "rows": 22,
+    "steps": {
+     "left": 66,
+     "right": null,
+     "dfs": 67,
+     "coin": null
+    },
+    "order": [
+     "left",
+     "dfs"
+    ],
+    "caught": [
+     "coin",
+     "right"
+    ],
+    "lead_changes": 10
+   },
+   "knobs": {
+    "winner": "left",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_vacuum_340610.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "vacuum",
+   "seed": 340610,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 77.14,
+    "land": 14.33,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "left",
+    "steps": 411,
+    "at_the_line": {
+     "spiral": 0.769,
+     "bounce": 0.534,
+     "edges": 1.0,
+     "rows": 0.994
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "party",
+    "palette": "arcade",
+    "winner": "edges",
+    "lineup": "bounce+edges+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s03_vacuum_920401.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "vacuum",
+   "seed": 920401,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 51.26,
+    "land": 13.37,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 393,
+    "at_the_line": {
+     "nearest": 0.987,
+     "greedy": 1.0,
+     "spiral": 0.514,
+     "rows": 0.988
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "kids",
+    "palette": "neon",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s03_mower_934224.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "mower",
+   "seed": 934224,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "t0": 50.1,
+    "land": 14.57,
+    "winner": "nearest",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 512,
+    "at_the_line": {
+     "nearest": 1.0,
+     "spiral": 0.807,
+     "greedy": 0.999,
+     "bounce": 0.62
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "garden",
+    "palette": "arcade",
+    "winner": "nearest",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s02_plow_81337.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "plow",
+   "seed": 81337,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 28.88,
+    "land": 14.23,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "left",
+    "steps": 416,
+    "at_the_line": {
+     "nearest": 0.982,
+     "greedy": 1.0,
+     "bounce": 0.536,
+     "rows": 0.999
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "school",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s04_race2_316148.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "race2",
+   "seed": 316148,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "synth",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "persistent",
+    "lanes": "shuffled",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_race2_125709.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "race2",
+   "seed": 125709,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "persistent",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_fight_816866.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "fight",
+   "seed": 816866,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "t0": 93.4496,
+    "t1": 111.4496,
+    "beats": 27,
+    "land": 24,
+    "rounds": 10443,
+    "lineup": [
+     "wall",
+     "levy",
+     "bfs",
+     "dfs"
+    ],
+    "winner": "levy",
+    "shares": {
+     "wall": 0.1337,
+     "levy": 0.3773,
+     "bfs": 0.213,
+     "dfs": 0.1986
+    }
+   },
+   "knobs": {
+    "lineup": "wall-levy-bfs-dfs",
+    "shape": "ring",
+    "start": "corners",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s02_fight_166788.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "fight",
+   "seed": 166788,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 27.823,
+    "t1": 45.2775,
+    "beats": 32,
+    "land": 28,
+    "rounds": 6146,
+    "lineup": [
+     "dfs",
+     "open",
+     "astar",
+     "voronoi"
+    ],
+    "winner": "dfs",
+    "shares": {
+     "dfs": 0.235,
+     "open": 0.2217,
+     "astar": 0.1874,
+     "voronoi": 0.1845
+    }
+   },
+   "knobs": {
+    "lineup": "dfs-open-astar-voronoi",
+    "shape": "rocks",
+    "start": "cross",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s07_mazedash_519542.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 519542,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "dfs",
+     "coin"
+    ],
+    "t0": 141.024,
+    "t1": 157.745,
+    "land": 414,
+    "rows": 21,
+    "steps": {
+     "left": 61,
+     "right": 60,
+     "dfs": null,
+     "coin": null
+    },
+    "order": [
+     "right",
+     "left"
+    ],
+    "caught": [
+     "coin"
+    ],
+    "lead_changes": 14
+   },
+   "knobs": {
+    "winner": "right",
+    "palette": "ice",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s06_vacuum_684666.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "vacuum",
+   "seed": 684666,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 108.16,
+    "land": 13.43,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 378,
+    "at_the_line": {
+     "rows": 0.972,
+     "greedy": 0.996,
+     "edges": 1.0,
+     "bounce": 0.759
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "studio",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_vacuum_819714.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "vacuum",
+   "seed": 819714,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.35,
+    "land": 14.03,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 458,
+    "at_the_line": {
+     "spiral": 0.673,
+     "nearest": 0.996,
+     "bounce": 0.6,
+     "rows": 1.0
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "room": "living",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s04_mower_970232.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "mower",
+   "seed": 970232,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 73.1,
+    "land": 14.47,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 367,
+    "at_the_line": {
+     "rows": 0.995,
+     "spiral": 0.599,
+     "edges": 1.0,
+     "nearest": 0.979
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "cottage",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01_plow_536159.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "plow",
+   "seed": 536159,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "land": 14.27,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 458,
+    "at_the_line": {
+     "nearest": 0.994,
+     "rows": 1.0,
+     "greedy": 0.997,
+     "spiral": 0.782
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "square",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_race2_994013.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "race2",
+   "seed": 994013,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "paper",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "persistent",
+    "lanes": "fixed",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNq9lIFxgzAMRfffoQs07QQlZIBYeIHowwKVu0GukixCkgskabhyPg6Q9fWfZUMtSy+lFwFTS8j2rAMdcUdN06Rt07SMjnn7vv/82r9tDvZKQkQ7nQkNSUYVKWBVUCXq2EXsPoYAuxN7CUDr6idEVgfx3Jql4citH4dy/CkRMrVSQ+xzqgJTQnY1laWUWprn4u+sns12rVKGUcS4Utph5JLyGJc8wyXBBeMqy1y4wZXnuOCNsOEOIYM+s9sg6Yjy2K/JvHmTOa7sazJxadETF59z2fDQS/3K/BQXqg2doPuQra0nLlaF/qJfcsGFa67+NhetxGX+X+LCHBeWuDBxkcsGF9F2LS71+RhX9oWd4Tq4QuxDJD01GEObjwa+eve5iNbr122uyAouUfFjiUNkr0PU0v+JhbQ0ONRskDfIL7dhGy9CvgNjzVx/NK/6CmhFz2vd58I8F/2dq1/gkn/huu7XL2ay5iM=",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s05_race2_989927.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "race2",
+   "seed": 989927,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "synth",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "tag",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrNlEtugzAQhhV6AT/oHo/dA/jBAbAhBwicoIt2396q216wM4YmJCStCF1U+mVhz3g0n38bpgp2FN+dvtWOmS4Nddsb1wZcsals2rJJpW0KZUIaOh81eMNBuGR8Cj4Z1wgGEpxUWfid2tp5TWqE0iZn0sgV7XJRc8y0Bc+hUWPBSVhw3qE675DPQmw2ZTv2AxdI60sbHypb0BaQlXtAYXQd1/51xhU+PsOJKxm15JpC4Teu4q+41JHLE4hzgppXOGogSbDEpazgILE9BrrtuuyXcdh/5rrwa+QSLugY/MHouDioe/2qYLVfNjz1Qx17aROaIkZ3lJcWM3GKXIrEtB66lrhCPoSJK1znOoyiEFAOyW+5h5A7v58L7Sutl/j63p5ltjULJNOQkCt40gouvMkByMFaN3KDX1O3m7keF1x65ErffvlbXPHML05cRvf7l3ez5R5Sw9e4OD2WxQu9LSqiBP5FXVunmI9al9h/7MsxwfmWuMaaIPGK5hd6syC/XFntV7XctZ6L/RuuL3p4xgc=",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_fight_361899.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "fight",
+   "seed": 361899,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "t0": 105.8046,
+    "t1": 123.98,
+    "beats": 54,
+    "land": 48,
+    "rounds": 12821,
+    "lineup": [
+     "frontier",
+     "levy",
+     "walk"
+    ],
+    "winner": "levy",
+    "shares": {
+     "frontier": 0.2923,
+     "levy": 0.4897,
+     "walk": 0.218
+    }
+   },
+   "knobs": {
+    "lineup": "frontier-levy-walk",
+    "shape": "rocks",
+    "start": "corners",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrF1c1u00AQAOD6DbrrF4hnnCa9sT92IhCH+Cf8SD10TVB6JC0gIXFoACEVTlYreuBUUR6ACLgDB56DvhCzuzF1hVSpl0Saw65Gs55P++ONzWDjagSbLPBjBqooVIZqxGjKGOcR8Igzm2WMBhQdl+LIR25qqziXSCEFt6kIUCIoxTo2pXK7ILiULZNIVYEbU9gxowUZ0AqAKLitokXAlgT/tXqjuN4FbRdw0XJFEY863pVYV+RdGJspJOhSKjUf4idgpHPx15g1Lo7Mudg6XNByCdq6LfSuqKvzimdLF8RyDP9ccDCc70GpwbmG+7/jQ5zME+c6jzMMzTToBAEpIvBnYOmSK3QhXrpiMMOlS3Z19QiMAkEd8pOeGYPCTAGlOH4mF060vLV0devppF660vm9cHbfuqJYQhmOrnHBilw9nDculRbHEzQaRtZ1fvvgrSRXQi7Wr755l7GunFzp2V7LddT7MfUuUMnWYbkWl4wbF2OzO3rxAI1wrkH56TnWKTau08kbnSVIHW6Tq/6Yfk2si1fWtXj/7KxxvXrX//PCu3iRlPXjULRcI1iRS9tb4131XX2xo2fOlQ/LXy/1xUNtvOvp6clRshi3XN/HV1xfLl3bjSssyvJ4HAoZNC4l1uaqnSvr6587jmkPG9C2zgdYD9z94lxpLTWf+SdF5Lib7Ffo3nlJhzXcjd07HzLErKDzQP0zenhpWuUgIv9p+3+5kesvdfDBqg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_fight_250740.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "fight",
+   "seed": 250740,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "t0": 22.86,
+    "t1": 41.9527,
+    "beats": 45,
+    "land": 40,
+    "rounds": 15334,
+    "lineup": [
+     "open",
+     "wall",
+     "frontier"
+    ],
+    "winner": "wall",
+    "shares": {
+     "open": 0.3135,
+     "wall": 0.4937,
+     "frontier": 0.1929
+    }
+   },
+   "knobs": {
+    "lineup": "open-wall-frontier",
+    "shape": "circle",
+    "start": "cross",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrN1c1rE0EUAPDsf5CZvXlK5iX2amZmu4oKzW420SZIMZ+9FZO6abAgtramXlRURPBg21iwXkRMG+mtlR6kt+qtFwnFgn+Mb/Yjpp6kYBCGZWbfzrz324/ZSFSLnG5alGh+nzCRyQgLRJrgkBBK44zGKVFRQrCDLRaEgqGaFfbjVIWSJWFLISSJqRDzztOUCmnhlZrX94e4VoQQlmKEAeDRX59CmPfs7SyuhDXsEmN1MXABLzOc5fgunC7K1fHHoStZ7X5IaKpygeszDiSuXDBSF8O8wfqEWFnDTlPq5S2aRS6ApoBe0LRza0sX63YKXYD8ZXPxNheUOxiKECyVZho1M3ABSTa3dqXnUgqwQN0NdHFG/3Sxf+gSBr5Cvqs4WXuzaiSmPNelxn6tKosOTChX7/L6kgVMSHT1Jj8u2xKsinKp4qkz2zRfD1xzW7uGcumg27a8KQNXCthIXY6e/u3a2DsYe6RCpSudk1az8rwJU8r188Zhdy63fj+rXIWvL9BlV5AcoSJ0wZAr67vAcipFx3cxfPT8/3DdaW98WsnMBK4fr1rHvZrn+rb57IEouQJdums+kblO6GKunt0cuDh3c50y811cuQQf1fc15Ho639oOXY2r3ZP5lf0vD0+7pjXP9a7z0pltyxmCrkL/aPpz+/p7qRLB28LxwfZeU4t5Lsu9tuaiRQtdYDE6on1DBq4o4UbCWQhc8SQvJqWzWFUvm86lsIUNwlLFA8uM193z9yrJuyRC3Xz/KH+4k//uBq7+TnahjS6N4mbomquubjEsgKVwbBi3HH2C+qn938HfK34BMXPiTg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_mazedash_12287.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "mazedash",
+   "seed": 12287,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "lineup": [
+     "right",
+     "greedy",
+     "dfs",
+     "coin"
+    ],
+    "t0": 33.936,
+    "t1": 50.233,
+    "land": 400,
+    "rows": 21,
+    "steps": {
+     "right": null,
+     "greedy": 61,
+     "dfs": 62,
+     "coin": null
+    },
+    "order": [
+     "greedy",
+     "dfs"
+    ],
+    "caught": [
+     "coin",
+     "right"
+    ],
+    "lead_changes": 9,
+    "trial": true
+   },
+   "knobs": {
+    "winner": "greedy",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNpFlM9TGkkUx/+RxFtOK5yiOWyyVVCBSWore8AwM+vW7lZBZBqS04JOD2PcQ/gxDD88BAiIPy4BBGNOgojoXhRNgp4AIRFvjLgGPMaYbLKvMVWZ+vLqMd0905/3fT125pqdGTIx1/5idHZm2I70dkbv5oZcaNjF6R0c4+DocU7vQpDrzDduO+jrDkR5LNdd40MOTj9ivObC1BN8I+JjIT7BFPy18/AcysMMuXjKjRmQQ7BErcjBU2Yv5ZgY9sA0nnLwd8a8LB7XmRCsGnZ5/RGeiWImMol3AiAJ4u6kV1GbyjdHtn8YKd8y1NSGtspQUxm2roK0kFSvaNqDmuqAoarSQqKo+0NXNBGrzvWrLmKlXawuaaNTZANc1En3c85t5dyI8whcXrC4WPo+zZiBcZRJIZ2H10V42s3pI4/QdgCVA2gnwWwHhJyfWnFSz0U2J6K8iPN+BNr230mKnpyfzfspEmVUsDHPnSAq52MiIkrLkOOUjJ6LaBVyEcFQUgaxYeFGGOogMBEnm/RRYYFK+QCfdkMikyURgbIKTBhk1T+1MWEn89TJupEujGg30LGEDhQmkQnb6KSgdwMaFNyqTwnME9p4X697QOvcVtrL01HO6MbEx8hDZkVkQTlACKCkk0rZCFfSqQcuD8uvyiglU3k/TopR2H9KRDkbm5S5nAjVo3IiA6T1IF+fko5DsYPHSAkaqmoTeKGoDMc/mbYGTHXw68eRlb4d1QET2FFTaWswR21SBjW1Qc3WVRgyVdXEKfALlgNItI9DIrBY4V1c0greWVJOcAp7MO8RLHkndnNGI2N5wBjdNiiXHiyDGEF9v/woJ7KrECfBOzbvI2vBxJ1ZGGJnZObVb0w+wOT9DFAA+4pI/C0HpPIkWw5gyBvzWCFcPmWK68zb66TlzLDt83vm6lVNbnBk+6Z5G3au+rbzNqHW9om0gKP063DZgWRIbYpax6KjlpRtIjo6lrZNpGyWqI1fFeEOv+qEhuSfCfwzJ1/w80nr2PjdMfddI8xJo9tRRKcFKIgl9RgfBH0HQQlig0RUDuLGHC5PcgdwQGahD7nCI7QDN2fxzqS0K0fTAViCD6akehBnA7gewufT+MM0+jDt60AyZ1BugVNmiDXVyNaAAaDqwHWLbJt4pDK0CREBqfYpYA4ctEu6KgwNGPYqh9+11z3aOzxqHbb23rf2DjNxSZJ4L/wEaW3Jm0bjE+wEKP3QmxHGVq1ji9iYtk4UprIn8/ET2fMqlDmZzzSC3kYothSMNULSxVwMSHcDsZN5qRGMd0ISqDkX64TizTlfJwR1IKXoz8G7AE7KInX6JSKF8lvgIcchTGoSkNZ+58+npY8LEsTzBenjdFxRmfvtagai+k3SkG21iXxYBjX+xsZ3NfcSzf1Ec2+WaGP5pCSvLcmFGV9m6cW7SqKQ4XEMC/FEsbSeiScK8SXQ2kx2o3fW7Z31vhx1e62N3tfef5CDWm/SZ6fF7OWVib3+ufh2Lhazel4FF5vBxd1Q8VOisARxIXPx9yJBe7z4dk7qTC/+O188fbl2MU30aWHtPATgiyfBWBNYQo7OH/bjW+bOn5HjewClVVQa4pRKC+1aHbC3yR3i3Wht2dZeHq29JDrYtB1sPlQ2RWVZVDYCx1kJuTH2YpQVmyXnbgl7Z3CsJO+WgMi/OiNfqtTbPz3af9/bf9+CCHSXqrx4dwSM3W5p+fCs2zza/7L+Yr3y+k2r1eq+y77ZiJ1u9uCqbLZOQrHTheJ6keBnF4oXC68/Z4uJpfVKpfL5nzXlF8fXbuWwlDl9Od651++6/jmqqUzQqG2VZot8OrRt0pyGbfW37///2oyrtA==",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_vacuum_481197.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "vacuum",
+   "seed": 481197,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "t0": 33.42,
+    "land": 13.9,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 367,
+    "at_the_line": {
+     "bounce": 0.662,
+     "edges": 1.0,
+     "rows": 0.967,
+     "nearest": 0.961
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "salon",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrF1M9uEkEcB/DwBoIvoOALmJ3EB+gsMfFWdpYSr+xuMfZWGIh6LDsUvBgLO03bxBusrVdDB85GdvdebJdz/yTTsxfrzFLcaspBE+nkl99lZpLfZ77JJO4lE/PqPoAIqQihHEikAMipMAdyEChLAK1gu4rNkuyajuq17Z5ttqu4U0Fawfa/kvJL1qPYWFZUZCINmHmsQQizplgoLzvMonYJO7jSfuGIW0bB7tTsSknctQ0Nklds8AWTJrMrSEySfJiS9WD+qH9Vc1xw5iItxvpYy+PDjy5p0C6RLtxk4RGxW/6fLi12EUJj15rvfTaN564/OpSukWNqkO5O+OnduJwmky7GSEe6Bt+YdNWodI2nLkLfxa4i0m+6UNZo17BjR66+Y62F/McVbdi+59L3scvtkoW5lFtdx8zrX7v4mXCF4TkVrqxuTV24rOurtNEhU5deot1N0utI18mY4jczV3ASu1qMH5GF5xXQfRaG/tQ1uWDecOL1Y9fkNldViKwoL+FqEH5Gf3NtOpxf/XK5nzg/XbjrbRi5AidyBdLlh+PIxTndieaMXNZ65KpHeTnUXMUyL8sZDQf8gvV3b7j2uOx37joIj4Nrl5jQCyZTV8Av3f3YVd1QpWtj5irJjizHi1zeMBSuxt6lOO9OXVvIPfivLsUsCpeOlpVEMp16nEkrGU0FmgbsZ1t9hAQtDAe0XTSyRVQg54P8d3dbeVIWL4FfS1fvQxqAJQgVkZHISwHir4dKtNKPkKHruGJAFYmfEjytEwsb8hERXMqQlTpeh2JL7CWS/+L6CT0yNgY=",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_vacuum_250716.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "vacuum",
+   "seed": 250716,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "t0": 11.6,
+    "land": 13.43,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 473,
+    "at_the_line": {
+     "bounce": 0.791,
+     "spiral": 0.804,
+     "nearest": 0.998,
+     "rows": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "workshop",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF0sFu0zAYB3D1DUj3AjTdE9TZgOtiF8qR2tFarvHXpFcWp+VME2cP0NjZvaTjjsTbYSddV8EqhICSWJ8UfbL1/31x55nTObbOPMwYYYyNvc6ZTwhlBIfEpx7mb1dqmmXTVT3N+JCqKK+jxNRyFkKsdLXO36/VrRIYcUI5NscE1Ox9GZajRIx4PknYkNaxqCNex5mCUIwyeVuW00wWmbAtvU1NS+o1mCSO03V6Xef58ai/tY658C9ddTk3tXWxICSMBywk1nVdiHjvyrRKDlwqn5ZSyp1rIbSu9OZ/uCa5mu9dQitpXEFs4+TLaudi1sUfXVJMeH4tA9G4SmHrhltXoRuXNq5vc63L9HQu+uAaSbVU6c4FaiHVYueCn1xGxJIfXQyoLprwSprwYqStK9aFsq6t2X5KFz9wyft0KQ9d2/pp18E95I0r2blq6ypMta7KupZV42L2iFO6mHXh1lVU1vVRJWBdWgqTU7UuvX3Sxd9YF0StCxrXQjcuiPeuSgTwb13dvgllWPhdv9N1EUKej676ro8Qv2RgJj5kJgMmOA84BBQ4y6mPX0MAwIYA0Yp6A4oQHmPP/GPf8y99ToBPRBnJ4IaAMG9afL4rvs5wMAOANPoS1XeCYgDzOdPbe72ZPbp6jvP3XOTB5boDhPqu2zOVe4haJ2Ke73q+wj66MFyU+y66sB37vPqEzq/wwA6kb5tocD6gL26gdX1AmGJKoHUhj5hrAK1rjLAZFoE/cX0HqI7SuA==",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_league_992685.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "league",
+   "seed": 992685,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "t0": 119.28,
+    "land": 12.43,
+    "steps": 428,
+    "winner": "rows",
+    "league": {
+     "season": 1,
+     "day": 2,
+     "room": "studio",
+     "dock": "middle",
+     "cells": {
+      "rows": 1631,
+      "greedy": 1625,
+      "bounce": 1009,
+      "spiral": 1056
+     },
+     "points": {
+      "rows": 3,
+      "greedy": 2,
+      "bounce": 0,
+      "spiral": 1
+     }
+    }
+   },
+   "knobs": {
+    "room": "studio",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrd1E9v0zAUAHD1G5CyD8CSol1RnGxsnKifJ+59L51ybe2k4chqU65DCRu7DQjizCESZyT4drym3doNqeNCkYieLMd6dvzzn3QeeJ316O76HF5bfxgBkSKiQdTZUTQKRARuJEQgyL0BBZRdogIhBEagkLgEmdALWyoAJeuhBojGCJIzIjEGMLMvGEtKv6GSohfTKXdI5qUkGcup4m9JSxSjwENba8ADXRvs3Jmh53m7XY677Ztjo0uuufDGFaPNZpm1ZWbYpdOSXWaI9XC8cPFDSur7XJZa14mbu45sYxGfls0/dO1T5XJ21VluXyXTtKwJ2dWklWYX0WaXebt0lYmhk6pcuA5tk+l6si0XrFzG6rnrGFcul7vW9aOobFo2xcKFmpBd2Lr4XK1cbmjGK1dlDKVrrtx+nm3DZcb8hk7zDCW5i+qdTbJLO3P6mF2Te136d5cdutPMfbh2ZS4rbrmaybZcil3AK3/jqs4Xrjz71LrOlq6qKJuXt12qdU2cLdZcU+M+KhwsXaao6tf1X3d5XWCVJnjudXbIaDBMEj6fw6S6qM4rNVKSf4d7evb9ff6Vpvso+sK2Lp0M+CqJHmgeADnJF77v884EvhBQH53pntA8UCj8g1EtQvvsSoowCEIZhN290c+4z5myFwI39mMBof/oGuV1/f/FBaofhSjU4/DJn+7XLzdTjYM=",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_mower_512172.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "mower",
+   "seed": 512172,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.3,
+    "land": 13.53,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 458,
+    "at_the_line": {
+     "spiral": 0.752,
+     "rows": 1.0,
+     "greedy": 0.998,
+     "bounce": 0.814
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "playground",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNq91E1y0zAUB/DpDSAZLhDJ6TrWk1uWsS2ppTsp/ujWzrTY7OoUBtxd0hXLJIUDmHKB5gjci+cP2pQOzMBAPG+0kTTzfv4/e+/Z871fVZ+JIMAKNNvre8K2KfUuDSOEnamFpGn4co0rDLRkKWdaQgqeCzSJRcFpovhUDEZAcdcDmEowb49vJE3OTj45LKXExfMSdAiJtF1uFYqZ+habAHWls5LMKGelbBc76Z7ftPpH9cQF0Lq8Ry6SnDauSCzQ5fBVLubKqXBtXGnrUv7Prg+ieHANq8aVxgZdRSkrVOdqU5p0Vy4PHvK6KcWscwE28wVd6uAu94t7F0bwNC/suXbJKhPFeyS0Ln+KMV21LrXJ/GKnrgm6vLOj6yM/DY9vMzHntLgKFhymeef6Vgbbrsd5WcX5yddYLBpXnWwmlpnXuMQaBy//4cp353JbF2e1qxSr8y2X9NNtl3Sqq2gj7NZlpD+r83p1i5B7VxmusnvXfhXXrmXuTeroW5dc5/7uXNC4crFEV67uJBQZtt245CTFOcTpal0RuoiRXuPyH7usAvNC18dokxsXk2pcVWm2XPX6713PG1cwCXwPXTbY+BOoXQI8cTBTcFHnhS6mFaScp5/fnN6uJ441j6Fzxe7IJ1qACcUs9E1weB1DIg4vJTGUajyGF1/zecQ0t5YKZnI4j3FoiT7lywh0xOeK6f/r6g3IYBRYnYsNNe2N33WuMXmhYVi0LuiNoTcSrcsbBwTfRudilhH7Fz61Sc/u9zBKF7D6Y0Fd2td04IbDhBIb8KskGrdEvfuX//nvwv9qtQ==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s06_plow_529009.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "plow",
+   "seed": 529009,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "t0": 117.82,
+    "land": 13.37,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 522,
+    "at_the_line": {
+     "spiral": 0.725,
+     "edges": 1.0,
+     "rows": 0.999,
+     "bounce": 0.617
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "parking",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1L9uEzEcB3D1EZInIHZHptjATM+ukFAHyNmVygTp2QiJrYkPCSZ6yRmxgdTciZFKaS5lYUBqb4fhrgsDCMg9AGq5J0DCzp8GUbVSh1LpJy+WT9/P7+fzwpXqwmlVg8zjlHF2Hy4schFI2RFtJUWL6+Sg+J0nWVEc5lE/zn6V2bc0Pyqzr7HeLeO+joajwX4WvuYPOwoT7GCCHOy/ybMfeTy0axjGSV7u7aXJqNjbsafSvEwOynxU6G0RboVhLyqOijBg4yTVSu30nOetEy61SR2CTcKJS4Vx+j0xa3aYC48P8plrm5O1/bmrgQk56YpepKOdwf7EhShXOh68G7teESrHrp+JaODLcqFlKbu+GWK0W2afsWgJ6+Iy7Gm0hFbbcxemQnaU/3Lq0mnekuGxS+pY9/RgOHNthX5XsUtycSWNSyjr4k/iwXvMvJlry//XRTh1qXyam5q7vvi9aOzaZNLXqiNY07roqrKu5oW7+AafuwapeGZdlHPratufjq3TdnPmcrkM+FkuM7jhzBVGc9cmIw6hnqBc/I95AWziHbuk0uxxrgLpcmFcfIMaF11nbuMsF/rb9RxzHU1d3dBsyQ3r8gOGLthVgZitM0Mzl6ECIFqCwjW9xMTFCDN8u688Scy8HGSKUBY8om+bGCKsmpiYd6DF0U2IqclpXY6DAbI9Yff6bK2vHkDrXfZ0wNqrntmiDYwQxg4CdWhoyDyjpht1eLGuGkR1oNjUBaCDrn7ozlygBpzrUxcAQNwFztQF8LLJjCbzqgJoMouVT2zlY/cOgHVQv+FFnuvdapktYknAfKpSA/bINRctouqEc37XHwr15z4=",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -4452,11 +7142,17 @@
   "vacuum": {
    "room": [
     "bedroom",
+    "flour",
     "hall",
+    "kids",
     "kitchen",
     "living",
     "office",
-    "studio"
+    "party",
+    "pets",
+    "salon",
+    "studio",
+    "workshop"
    ],
    "palette": [
     "arcade",
@@ -4473,7 +7169,137 @@
     "left",
     "middle",
     "right"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+nearest+rows+spiral"
+   ]
+  },
+  "mazedash": {
+   "winner": [
+    "coin",
+    "dfs",
+    "greedy",
+    "left",
+    "right"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "ice",
+    "jungle"
+   ]
+  },
+  "league": {
+   "room": [
+    "studio"
+   ]
+  },
+  "mower": {
+   "room": [
+    "campsite",
+    "cottage",
+    "garden",
+    "orchard",
+    "playground",
+    "pool"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
+  },
+  "plow": {
+   "room": [
+    "fuel",
+    "parking",
+    "school",
+    "shop",
+    "square",
+    "streets"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-27",
+  "allowed": {
+   "sides": 2,
+   "race2": null,
+   "cs": 3,
+   "mazerun": 6,
+   "sinksort": 6,
+   "downhill": null,
+   "fight": null,
+   "race": null,
+   "mazedash": null,
+   "vacuum": null,
+   "league": null,
+   "mower": null,
+   "plow": null
+  },
+  "subjects": {
+   "sides": 2,
+   "race2": null,
+   "cs": 3,
+   "mazerun": 6,
+   "sinksort": 6,
+   "downhill": null,
+   "fight": null,
+   "race": null,
+   "mazedash": 5,
+   "vacuum": 12,
+   "league": 0,
+   "mower": 6,
+   "plow": 6
+  },
+  "extra": [
+   "fight",
+   "mazedash",
+   "mower",
+   "plow",
+   "race2",
+   "vacuum"
+  ],
+  "winners": [
+   "downhill",
+   "fight",
+   "race",
+   "race2"
+  ]
  }
 }

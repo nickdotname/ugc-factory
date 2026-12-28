@@ -67,3 +67,12 @@ def test_top_up_books_one_of_the_new_style_before_the_backlog(config) -> None:
     assert [i.id for i in cli._debut_items_first(ready, config, rendered(*ready, old))] == ["c", "a", "b", "d"]
     # hollow already went out once: back to the usual order
     assert [i.id for i in cli._debut_items_first(ready[:3], config, rendered(*ready[:3], old, shown))] == ["a", "b", "c"]
+
+
+def test_a_serial_goes_ahead_of_the_backlog_every_time(config, tmp_path: Path) -> None:
+    f = tmp_path / "nightly.yaml"
+    f.write_text(f.read_text(encoding="utf-8").replace("style: hollow, per_night: 1", "style: hollow, per_night: 1, first: true"), encoding="utf-8")
+    old, one, two = item("a", "hook_01.mp4"), item("b", "hook_03.mp4"), item("c", "hook_04.mp4", 1)
+    assert cli._debuts_to_make(config, rendered(old, one), [old], HOOKS) == ["hollow"]           # one was posted, the next is in the library
+    assert cli._debuts_to_make(config, rendered(old, one, two), [old], HOOKS) == []              # nothing new to make
+    assert [i.id for i in cli._debut_items_first([old, two], config, rendered(item("d", "hook_02.mp4"), old, one, two))] == ["c", "a"]

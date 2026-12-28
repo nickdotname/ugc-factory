@@ -194,3 +194,10 @@ STORIES = {
         ('blue', "No. No, no, *no*.", [('theirs', 1, {})], dict(hold=.3)),
     ]),
 }
+
+
+# "Four roommates, one free room" (2026-12-28): only its words, to be read once by the paid voices (the film itself: studio/dialogue/roommates.py)
+STORIES['roommates'] = dict(draft=True, song='fixation', beats=[(w, t, [('build', 1, {})] if i == 0 else [], {}) for i, (w, t) in enumerate([
+    ('red', "[matter of fact] Dave moved out. I get his room. Mine has no window."), ('blue', "[tired, flat] I sleep in the shower. You people keep showering."),
+    ('kim', "[sleepy, flat] I sleep in the fridge. I get out when somebody wants milk."), ('green', "[polite, deadpan] I don't live here. I came to fix the wifi. In 2019."),
+    ('red', "[dismissive] Pipes."), ('dave', "[exhausted, hoarse] I never moved out. You moved a couch."), ('dave', "[flat] I'm getting a sandwich."), ('dave', "[mouth full, flat] Pipes.")])])

@@ -43,17 +43,14 @@ def test_the_turbine_has_no_front():
             assert all(np.allclose(p, q) for p, q in zip(a, b))
 
 
-def test_the_vacuums_run_the_same_room_and_two_plans_can_win():
+def test_the_vacuums_run_the_same_room():
     V = _mod('vacuum_video'); import numpy as np
-    ends = {}
     for room in V.ROOMS:
-        ok, floor, solid = V.free_map(room); assert ok.any() and not (floor & solid).any()
-        ys, xs = np.nonzero(ok); k = int(np.argmax(ys * 3 - xs)); dock = (int(xs[k]), int(ys[k]))
-        for plan in ('edges', 'rows', 'nearest'):
-            P, S = V.rows(room, dock, 900) if plan == 'rows' else V.run(plan, room, dock, 900, random.Random(1))
-            assert S[-1] >= .9995 and (np.diff(S) >= 0).all() and np.abs(np.diff(P, axis=0)).sum(1).max() <= 1.01, (room, plan)
-            ends[room, plan] = int(np.argmax(S >= .9995))
-        assert ends[room, 'edges'] < ends[room, 'rows'] < ends[room, 'nearest']
+        ok, floor, solid = V.free_map(room); assert ok.any() and not (floor & solid).any(); dock = V.dock_at(ok, 'left')
+        for plan in ('edges', 'nearest', 'greedy'):
+            P, S = V.run(plan, room, dock, 1500, random.Random(1), stop=True)
+            assert S[-1] == 1 and (np.diff(S) >= 0).all() and np.abs(np.diff(P, axis=0)).sum(1).max() <= 1.01, (room, plan)
+            assert not V.missed(floor, P, len(P))[0].any()
 
 
 def test_the_mystery_line_closes_and_is_never_named():

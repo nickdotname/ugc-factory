@@ -82,7 +82,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 60
@@ -173,7 +173,7 @@ selection:
   # nycfeel is to be the page's only format (Dylan: "completely replace the current daily nyc"). The quota fills both slots
   # with it and caps it there; old nyc/sides clips only fill a slot nycfeel cannot. Inert while nycfeel's target is paused.
   quota_only: true                # 2026-12-17: postcards and nothing else, even when short (a sides clip took a slot)
-  style_quota: {held: 1, nycdata: 1, postcard: 1}   # 2026-12-22 new formats live (Dylan). 2026-12-21: nycroute out; nyclight: 1 joins when it goes live. 2026-12-17: postcards only (Dylan); was {nycfeel: 2}
+  style_quota: {held: 1, slice: 1}   # 2026-12-27: nycdata (149, n=3) out; what is left has somebody in it, and the hand-booked films come first. 2026-12-23: slice in the postcards' slot (Dylan).  2026-12-22 new formats live (Dylan). 2026-12-21: nycroute out; nyclight: 1 joins when it goes live. 2026-12-17: postcards only (Dylan); was {nycfeel: 2}
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

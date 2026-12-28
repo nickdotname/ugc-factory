@@ -625,6 +625,7 @@ class Base:
         self.f_line = font('Figtree.ttf', 46); self.f_credit = font('DejaVuSansMono-Bold.ttf', 28)
         try: self.f_line.set_variation_by_axes([600])
         except Exception: pass
+        self.says = wrap(self.says, self.f_line)
         self._first = None
         yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
         glow = np.exp(-(((xx * 4 - 470) / 720) ** 2 + ((yy * 4 - CY + 80) / 820) ** 2))
@@ -690,6 +691,13 @@ class Base:
         rec = K.record(); rec['pictures'] = 'simulated and lit in code (%s)' % self.STYLE; rec['plan'] = self.scene.plan()
         rec['plan']['line'] = self.says; rec['plan']['s_per_frame'] = round((time.time() - t_start) / max(self.n, 1), 3)
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'], rec['plan'])
+
+
+def wrap(line, f, most=940):
+    """A title too wide for the screen, broken at the space that leaves its two halves most alike."""
+    if not line or '\n' in line or f.getlength(line) <= most: return line
+    w = line.split(' ')
+    return min((' '.join(w[:k]) + '\n' + ' '.join(w[k:]) for k in range(1, len(w))), key=lambda t: max(f.getlength(x) for x in t.split('\n')), default=line)
 
 
 class Video(Base):

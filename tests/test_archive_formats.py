@@ -213,7 +213,7 @@ def test_ascii_menu_follows_the_posts():
     w = dict(zip(ns['SCENES'], ns['WEIGHTS']))
     t = target('ascii_art', 'ascii')
     for s in t['retire']['scene']: assert w[s] == 0, s                          # retired scenes: not even an explore video
-    assert w['court'] == max(w.values()) and min(w['bridge'], w['subway'], w['galaxy']) > w['wild']
+    assert min(w['subway'], w['galaxy']) > 0 == w['court'] == w['wild']         # 2026-12-27: subway and galaxy carry it
     assert t['retire']['cut'] == ['short']                                      # the 10-20 s builds, not the 6-9 s loop
 
 

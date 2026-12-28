@@ -4,8 +4,8 @@ whose rays are drawn as strokes (//// ||||). The water behind them is letters to
 their slope. On every kick the fish push forward (the tails beat harder), the snare sends up bubbles."""
 import math
 import numpy as np
-import paint as P
-from paint import E
+import asciipaint as P
+from asciipaint import E
 
 FILE = 'goldfish.py'
 HATCH = (0.08, 0.36)                    # the water and the fins are hatched; the bodies keep their heavy letters

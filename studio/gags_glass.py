@@ -4,8 +4,8 @@
     python studio/gags_glass.py studio/songs/myth-of-sisyphus SEED OUT.mp4 [--frames 1.2,5.6 --sheet X.png (stills, seconds from the start)]
 
 Every window is drawn in cairo as leaded glass, hung in a stone nave drawn by Mesa on the CPU, and the sun comes through it: on the stone, in the dust.
-  studio/glass/kit.py    panes, lead, lettering, borders      cast.py   Dylan, mouse, fish, dice, cards, cookies
-  studio/glass/nave.py   the cathedral and its light          film.py   the staging: one joke a phrase, the camera, the weather
+  studio/stained/kit.py    panes, lead, lettering, borders      cast.py   Dylan, mouse, fish, dice, cards, cookies
+  studio/stained/nave.py   the cathedral and its light          film.py   the staging: one joke a phrase, the camera, the weather
 studio/gags_video.py calls main(song_dir, seed, out, verse); another song exits 3 (it has no staging here). Needs EGL (libegl1, libgl1-mesa-dri)."""
 import json, os, subprocess, sys, tempfile
 from multiprocessing import get_context
@@ -27,7 +27,7 @@ def _credit(im):
 def _init(song_dir):
     os.environ.setdefault('LP_NUM_THREADS', '1')
     import cv2; cv2.setNumThreads(1)
-    from glass import film as F
+    from stained import film as F
     with open(os.path.join(song_dir, 'lines.json'), encoding='utf-8') as fh: ws = [(w, round(s - F.T0, 3)) for _e, ws in json.load(fh) for w, s in ws if F.T0 <= s < F.T1 - .05]
     F.load(ws); F.TH[:] = [s for w, s in ws if w == 'the']       # the four "the": mice, mice, rice, spice
     with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: _S.update(credit=json.load(fh)['title'] + '  ·  @close__quarters')
@@ -41,7 +41,7 @@ def _bytes(i): return frame(i).tobytes()
 def main(song_dir, seed, out, verse=None):
     if os.path.basename(os.path.normpath(song_dir)) != SLUG: print('no stained glass staging for', song_dir); sys.exit(3)
     import cv2, numpy as np, knobs as K, pagetake as PT
-    from glass import film as F
+    from stained import film as F
     n = int(round((F.T1 - F.T0) * FPS)); jobs = min(4, os.cpu_count() or 2); K.pick('verse', [(verse or {}).get('key', 'glass')], __import__('random').Random(seed))
     k = next((a for a in ('--at', '--frames') if a in sys.argv), None)
     if k:
