@@ -25179,6 +25179,139 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_breakdown_755252.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 755252,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again, built up one part at a time.",
+    "window": [
+     91.07,
+     108.21
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "build",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      5.13
+     ],
+     [
+      "DRUMS + BASS",
+      5.13,
+      10.3
+     ],
+     [
+      "FULL MIX",
+      10.3,
+      17.13
+     ]
+    ],
+    "lift_db": {
+     "G0": -1.4,
+     "G1": -1.2
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "coral",
+    "look": "gig",
+    "order": "drums-bass-vocals",
+    "mode": "build",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq11MtrE0EYAPBd/Qd2poLX7sxWz9mdrXoQNLM7ocVLm+xOLl5s0mTrSdg+Er3ZxJZGitBU7cuLHoooCBJRVAShtUIrntRS6rE+KXjwAaLOJPHRFkGh+Ri+Xfaws7/9vvkUZVOov+6QQSwZIhMAVCBC+5mbcPSAR/cnwjYPQGDapMKdSjJR7lC6Wp2w3RtsT4cxJ7Lb6bJpyMigT7tsYhoouiedLXqUWHFCqQ5xaz82oWm7mqZqcg9VvFxtVpSdlkXlUrYt/tWlYwwwNvc5oAmYFg4pLkuXmhKuNi+susy9NZdVdVnS1eIle704MQWN6kC6ItBsccU7FU2t52YF7BL7YmphTWuACzu/XeJv6vCXS4EEmgQggkggnuMOaJ+AsctB8gEwEjk7PcKK13g5D408G+R8LOCXfZLiJO6ShM+qN26a0ggEhgt1gOy6q7ZkvVSIo0SQN31So10qNHCnDZCBTKwIXirgN5rIMQMfUkkqywojdm+ehRwagR36bCzpj3kkznDcsahw+STukIToQwBbPCjzBhfY6tIa5gJ1l4CpmgqdwD3NUJRIF7T5lXzyIU/ezLJzkIU5Nj7CxqfYYABJ4Pb6/liSC1dX1eX4PMxUCyfrZTHZh8j2NvXhFpe6redrgwvpgiauUgf33Ts+d9UOB8gx2Y1n11ZnPk7OfFo69RTGzi8ef7F+Uqz5e5hNBVcGcpWp/NwAL+aMTtft7Q8KGTvF3BR1hEjODYRafa2Kqi/h2oEscQKj6LdLa5AL6uIgINE1wNSB3kKiB2fP9wwtjD6mtnWhz/u2OPt+6c7Xm6hy9Pby6MrypZW3o7fDI0OPgr6F0tCbq8VbPd0J5hR4d7avO82dgksTUtRPoijemqnPpVqW81CMFcuh5A+X2qB6yfkQQTAC8WEASDZ7cbW0vHr2zTqmvPTs7tLn1Sdf1q9/IPnni6WV76V336dfv7SzS/n54alX96fXJrOV4Vh5gJ+ZCMYnMuVhXkh4UURiF4TLzfTrtZNbDf1vrv8p2Q/tdBVG",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_breakdown_650574.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 650574,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "Prologue: Before, the voice over each part.",
+    "window": [
+     132.55,
+     154.37
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + DRUMS",
+      0.0,
+      6.53
+     ],
+     [
+      "VOCALS + BASS",
+      6.53,
+      13.1
+     ],
+     [
+      "FULL MIX",
+      13.1,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "G0": -3.3,
+     "G1": -3.2
+    },
+    "trial": true
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "ice",
+    "look": "bedroom",
+    "order": "drums-vocals-bass",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrdlNsNwyAMRXEnwLAA4CwApgskdIJk/1kayFP9KkqiRrWukGUs0NHFCLELQLQ4hwTXvNKQuIucEhoAiULCJDBqStAqNArmVaPXuWKJ2ibnjpxXyrErDWVXK7+2bVpPLhLiQdzxKHFKnMkVd1x5reJCRRSYW0J5DVfauCTCt1xOB6YjftmMRSGyNbfiooXLjVwu0L9wffhV/Q6v5uIdF8oKv7p+my/iRPXzle8N03wtn8nPuajhPqrCFbwuXKV+iAtu4dfwPNuvOsve3FFv+w==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -25398,6 +25531,15 @@
     "bass-drums-vocals": 2.0,
     "drums-vocals-bass": 1.0,
     "vocals-drums-bass": 1.0
+   },
+   "mode": {
+    "breakdown": 2.0,
+    "build": 1.0,
+    "strip": 1.0,
+    "filter": 0.0,
+    "room": 6.0,
+    "solo": 1.0,
+    "swap": 1.0
    }
   }
  },
