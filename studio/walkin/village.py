@@ -18,7 +18,7 @@ STARS = [(163, 53, 72), (347, 42, 40), (517, 48, 56), (617, 80, 40), (355, 210, 
 MOON = (1372, 205, 175); SWIRLS = [(770, 385, 215, 1), (1005, 560, 120, 1)]
 PAD = (450, 1600)                                          # how far the ground's own copy of the picture goes on, to the sides and down
 GROUND = (100.0, (1.6, 164.0))                             # half its width; its depth (metres)
-CANVAS = (-500, -1500, 2000, 1000)                         # the sky that is painted: x0, y0, x1, y1
+CANVAS = (-500, -2100, 2000, 1000)                         # the sky that is painted: x0, y0, x1, y1
 
 
 def ray(x, y, z): return ((x - CX) / F * z, EYE - (y - CY) / F * z, z)
@@ -80,7 +80,7 @@ GRAIN = dict(shrub=26., tree=21., hedge=24., cyp=24.)                           
 
 
 def size(n): p = next(l for l in LAYERS if l[0] == n); xs = [max(0, min(W, q[0])) for q in p[5]]; return (max(xs) - min(xs)) / F * p[1], EYE - (min(q[1] for q in p[5]) - CY) / F * p[1]
-WALK = [(-2, 0), (.6, 17), (1.3, 34), (.9, 53), (1.4, 63), (2.4, 70), (4.2, 76)]
+WALK = [(-2, 0), (.6, 17), (1.0, 34), (.3, 53), (.8, 63), (1.8, 70), (4.2, 76)]
 NEAR = (-7.0, 13.0, 48.0, 97.0)                            # the ground we fly low over: painted a second time, twice as fine (x0, x1, z0, z1)               # where the camera goes: nothing stands in its way
 
 
@@ -89,16 +89,17 @@ def props():
     r = np.random.RandomState(21); out = []; foot = []
     for n, z, th, puff, way, p in LAYERS[4:]: xs = [q[0] for q in p]; foot.append(((min(xs) - CX) / F * z, (max(xs) - CX) / F * z, z - 1, z + th + 1))
     walk = lambda z: np.interp(z, [q[1] for q in WALK], [q[0] for q in WALK])
-    def put(n, x, z, s=1.0, f=1, gap=.4, clear=2.2):
+    def put(n, x, z, s=1.0, f=1, gap=.4, clear=2.2, free=False):
         w = (KIT[n] if n in KIT else size(n))[0] * s / 2; hgt = (KIT[n] if n in KIT else size(n))[1] * s
         if z < 96 and (abs(x - lane(z)) < w + 1.9 or (z < 78 and hgt > .8 and abs(x - walk(z)) < w + (clear if hgt < 3 else 6.5))): return 0
         if any(a - .3 < x + w and b + .3 > x - w and c - .8 < z < d + 1.2 for a, b, c, d in foot): return 0
         if any(abs(x - q[1]) < (w + q[5]) * (1 - gap) and abs(z - q[2]) < 1.7 for q in out): return 0
         if z < 46 and hgt > (EYE - .235 * z) * 1.0: return 0
-        if 84 < z < 122 and -3 < x < 13: return 0                                # the star's nest and the church stay clear
-        if 58 < z < 125 and -10 < x < 15 and hgt > 2.6: return 0                 # and the view of it
+        if not free and 84 < z < 122 and -3 < x < 13: return 0                                # the star's nest and the church stay clear
+        if not free and 58 < z < 125 and -10 < x < 15 and hgt > 2.6: return 0                 # and the view of it
         out.append((n, x, z, s, f, w)); return 1
     for n, x, z, s, f in (('lit', -17, 93, 1.15, -1), ('red', -25, 100, 1.1, 1), ('white', -33, 88, 1.25, 1), ('row', -44, 97, 1.1, -1), ('stripe', -21, 79, 1.15, -1), ('barn', -39, 76, 1.2, 1), ('lit', -52, 84, 1.2, 1), ('red', -13.5, 109, 1.1, -1), ('small', -29, 111, 1.5, 1), ('white', -48, 112, 1.2, -1), ('lit', 25, 70, 1.1, 1), ('stripe', 31, 78, 1.1, 1), ('row2', 38, 90, 1.1, -1), ('white', 27, 60, 1.05, -1), ('red', 45, 80, 1.1, 1), ('lit', -26, 62, 1.1, -1), ('barn', 40, 66, 1.1, -1)): put(n, x, z, s, f)
+    for i in range(7): put(('tree1', 'tree0', 'tree2')[i % 3], -9.5 + i * 3.5, 124.4 + (i % 2) * .7, (.95, .80, .84)[i % 3], 1 if i % 2 else -1, .6, free=True)          # behind the church, before the first grove
     for i in range(24): put(('tree2', 'tree0', 'tree1')[i % 3], -78 + i * 6.6 + r.uniform(-1.5, 1.5), 129.5 + r.uniform(-1.5, 2), r.uniform(.95, 1.35), 1 if r.randint(2) else -1, .55)          # along the foot of the hills
     for x0, x1, z in ((-62, -16, 119), (-70, -34, 104), (-60, -20, 70), (-46, -9, 56), (-30, -4, 41), (20, 66, 104), (22, 60, 54), (14, 40, 41)):                                                            # hedges between the fields
         x = x0

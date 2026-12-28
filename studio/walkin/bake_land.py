@@ -37,6 +37,11 @@ def leaves(c, need, L, p, tone, r, px, size=(17, 34), scale=1.0, dens=1.0):
         if ok.any(): L.lay(c, p, X[ok], Y[ok], ang[ok] + math.pi / 2, np.minimum(1 / rad[ok], 1 / (9 * px)), np.float32(col)[ok], r, .22, scale * .8, grain=1.0)
 
 
+def under(c, need, L, p, tone, r, px):
+    """The dark between the clumps, in strokes too."""
+    L.fill(c, need, p, lambda x, y: (r.uniform(-.6, .6, len(x)), np.zeros(len(x))), lambda x, y: tone(x, y) * .62, r, 2.4, .2, 1.2)
+
+
 def outline(c, poly, o, px, need, r, w=4.0):
     """His dark contour along the parts of the outline that are ours."""
     p = (np.float32(poly) - o) * px; H, W = c.shape[:2]; run = []
@@ -64,9 +69,12 @@ def layer(L, name, im, seen, see, need, o, way, poly, r, px):
         if way == 'h': a = .20 * np.sin(u / 75 + v / 25) + (-.16 if name in ('slope', 'ridge') else 0)
         else: a = math.pi / 2 + (.34 * np.sin(v / 46 + u / 60 + 1.2 * np.sin(u / 90)) if name == 'cypress' else .10 * np.sin(v / 30))
         return a + r.normal(0, .07, len(x)), np.zeros(len(x))
-    if way == 'c': leaves(c, need, L, p, tone, r, px)
+    if way == 'c': under(c, need, L, p, tone, r, px); leaves(c, need, L, p, tone, r, px)
     else:
         L.fill(c, need, p, run, tone, r, 3.2, .35)
+        if name in ('hills', 'ridge', 'slope', 'field'):         # and over the join
+            d = cv2.distanceTransform(see.astype('u1'), cv2.DIST_L2, 5) / px; ys, xs = np.nonzero(see & (d < 14) & (cv2.dilate(need.astype('u1'), np.ones((3, 3), 'u1'), iterations=int(14 * px)) > 0)); im = im.copy()
+            if len(xs): i = r.randint(0, len(xs), int(len(xs) / (38 * 9 * px * px * .62) * .9) + 1); x, y = xs[i], ys[i]; near = cv2.GaussianBlur(im, (0, 0), 4 * px); im = np.where(see[..., None], im, c); L.lay(im, p, x, y, *run(x, y), near[y, x] * .5 + far[y, x] * .5, r, .15); c = im.copy()
         if name == 'cypress':                                # its brown stems and its near-black flames go on down
             for k in range(40):
                 ys, xs = np.nonzero(need); i = r.randint(len(xs)); x, y = float(xs[i]), float(ys[i]); pts = []
@@ -96,7 +104,7 @@ def plant(L, name, r, px):
     if kind == 'cyp':
         way = lambda x, y: (math.pi / 2 + .30 * np.sin(y / 34 / px + 2 * x / W) + r.normal(0, .08, len(x)), np.zeros(len(x))); L.fill(c, need, p, way, tone, r, 3.0, .35, .8)
         for i in range(9): x = W * r.uniform(.25, .75); a = r.uniform(.15, .75) * H; b = min(H, a + r.uniform(.15, .4) * H); t = np.linspace(a, b, 14); stroke(c, np.stack([x + 6 * px * np.sin(t / 30 / px + i), t], -1), r.uniform(1.6, 2.8) * px, [(26, 38, 58), (28, 22, 12), (46, 62, 34)][i % 3], r.randint(1 << 30))
-    else: leaves(c, need, L, p, tone, r, px, {'shrub': (8, 17), 'tree': (12, 25), 'hedge': (7, 13)}[kind], .72, 1.25)
+    else: under(c, need, L, p, tone, r, px); leaves(c, need, L, p, tone, r, px, {'shrub': (8, 17), 'tree': (12, 25), 'hedge': (7, 13)}[kind], .72, 1.25)
     foot = np.clip((np.arange(H) / px + y0 + h * .22) / (h * .22), 0, 1)[:, None, None]; c *= 1 - .45 * foot; outline(c, poly, o, px, mask > 0, r, 2.4); return c, [tuple(map(float, q)) for q in poly], [float(x0), float(y0), float(x1), float(y1)]
 
 
@@ -118,8 +126,8 @@ def ground(L, r, px, gp):
     for i in range(1, len(k)):
         while k[i] == k[i - 1] or (i > 10 and k[i] == k[i - 10]): k[i] = r.randint(len(cols))
     turn = np.array([r.choice([.12, -.2, 1.45, 1.7, .75, -.8, 1.2, -1.15]) + r.normal(0, .1) for _ in seeds]); edge = (two - best) / 2; ang = turn[who] + .16 * np.sin(X / 9 + Z / 13); per = np.array([r.uniform(1.0, 1.7) for _ in seeds])[who]; ph = (-np.sin(ang) * X - np.cos(ang) * Z) / per * 2 * math.pi             # image y runs towards us: z down
-    T = cols[k[who]] * (1 + .20 * np.sin(ph) + .22 * noise(h, w, 3.5 * gp / q, r))[..., None]; bump = 1 + .16 * noise(h, w, 14 * gp / q, r); T *= bump[..., None]
-    hedge = np.clip(1.1 - edge / .6, 0, 1)[..., None]; T = T * (1 - hedge) + np.float32((44, 46, 26)) * hedge; verge = np.exp(-((edge - 1.1) / .5) ** 2)[..., None] * .5; T = T * (1 - verge) + np.float32((66, 128, 112)) * verge; gy, gx = np.gradient(cv2.GaussianBlur(edge, (0, 0), 1.5)); along = np.arctan2(gx, -gy); ang = np.where(edge < 1.1, along, ang)
+    T = cols[k[who]] * (1 + .20 * np.sin(ph) + .22 * noise(h, w, 3.5 * gp / q, r))[..., None]; bump = 1 + .16 * noise(h, w, 14 * gp / q, r); T *= bump[..., None]; close = np.clip((34 - Z) / 14, 0, 1)[..., None]; T = T * (1 - .5 * close) + np.float32((112, 88, 56)) * .5 * close                 # nearest to us it is night blue
+    hedge = (np.clip(1.1 - edge / .6, 0, 1) * (.45 + .55 * np.clip((Z - 30) / 25, 0, 1)))[..., None]; T = T * (1 - hedge) + np.float32((44, 46, 26)) * hedge; verge = np.exp(-((edge - 1.1) / .5) ** 2)[..., None] * .5; T = T * (1 - verge) + np.float32((66, 128, 112)) * verge; gy, gx = np.gradient(cv2.GaussianBlur(edge, (0, 0), 1.5)); along = np.arctan2(gx, -gy); ang = np.where(edge < 1.1, along, ang)
     def road(d, a, wide, col):
         nonlocal T, ang
         n = .25 * noise(h, w, 2 * gp / q, r); e = np.clip((wide + n - d) / .35, 0, 1)[..., None]; rut = 1 + .20 * np.cos(d / wide * 5.2); T = T * (1 - e) + np.float32(col) * rut[..., None] * e; s = np.clip(1 - np.abs(d - wide - .45 - n) / .5, 0, 1)[..., None]; T = T * (1 - .75 * s) + np.float32((38, 44, 26)) * .75 * s; ang = np.where(d < wide + .9, a, ang)

@@ -41,7 +41,7 @@ def bake(scan, out, px):
     index = {}
     for n, z, th, puff, way, poly in R.LAYERS:
         p = np.float32(poly); x0, y0 = np.floor(p.min(0)) - 6; x1, y1 = np.ceil(p.max(0)) + 6; o = np.float32([x0, y0]); H, W = round((y1 - y0) * px), round((x1 - x0) * px); m = poly_mask(H, W, poly, o, px); front = np.zeros((h, w), bool)
-        for q in order[order.index(n) + 1:]: front |= masks[q]
+        for q in order[order.index(n) + 1:]: front |= masks[q] if q != 'church' else cv2.dilate(masks[q].astype('u1'), np.ones((round(13 * px) | 1,) * 2, 'u1')) > 0
         front = cv2.dilate(front.astype('u1'), np.ones((5, 5), 'u1')) > 0; M = np.float32([[1, 0, -x0 * px], [0, 1, -y0 * px]]); see = cv2.warpAffine((masks[n] & ~front & inn).astype('u1'), M, (W, H)) > 0; im = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
         need = cv2.dilate(m.astype('u1'), np.ones((9, 9), 'u1')).astype(bool) & ~see; A('l_' + n, layer(L, n, im, masks[n] & ~front & inn, see, need, o, way, poly, r, px)); index[n] = [float(x0), float(y0), float(x1), float(y1)]
     kit = {}

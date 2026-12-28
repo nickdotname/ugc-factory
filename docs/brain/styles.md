@@ -351,13 +351,19 @@ up all in your bed", it goes under the red blanket, and the camera steps back to
   sunflowers": to Theo, 9 September 1888 (letter 677; webexhibits.org/vangogh/letter/18/534.htm). The room we show is imagined from that line.
 - **Sound.** The song is behind the door: low-passed until it opens, whole from the drums, shut in again at the end, so the loop has no seam. Steps, hinge, chair, leaves are synthesised.
 - **Drawing it.** `walkin_try.yml` (push to branch `walkin-try`, message `stills 0,45 60 12` `film 100 12`, or `patch RUN 84-150 100 12` to redraw a stretch of an earlier film): bake once, 14 machines, one join, results on `walkin-out`. Nothing is posted.
-- **The Starry Night** (2026-12-27, not drawn at full size yet): `village.py` (23 layers cut along his outlines, each upright and facing the eye, so from
-  the eye it is the scan), `night.py` (the film), `bake_night.py` (new strokes, each the colour of one he put in that thing, behind, above and below what
-  the picture shows; `--fetch` gets the scan from Commons), `render_night.py`. "a star fell / out of this painting": the big white star is gone from the
+- **The Starry Night** (2026-12-27): `village.py` (23 layers cut along his outlines, each upright and facing the eye, so from
+  the eye it is the scan), `night.py` (the film), `bake_night.py` (`--fetch` gets the scan from Commons), `render_night.py`. "a star fell / out of this painting": the big white star is gone from the
   sky and sits behind the church, whose two dark doors are lit. In past the cypress, down over the roofs to the church; on Suspended's drums (7.69 s) the
   star shoots up over the roof, goes once round the big swirl while the whole sky flows along its own strokes, and takes its place; back out to the whole
   painting; it falls again (loop). 18.46 s, twelve bars, the master untouched. Dispatch: put the tree on `walkin-try` with the message
   `starry stills 0,60,130,225,240,300,350,415,500,545 60 12`, look, then `starry film 100 12`; out comes `starry.mp4` on `walkin-out`.
+  **New paint is his paint** (`lift.py`): pieces of the scan one to three strokes wide, turned and bent to run the new way, laid with ragged ends in the
+  colour wanted there. `bake_sky.py`: the sky past the edges takes its colour by walking along the strokes back to the canvas, then goes over into
+  bands of his own night (the same spread of tones); stars and the moon the edge cuts are finished with their other half; an uneven band of
+  strokes lies over the old edge. `bake_land.py`: hidden parts of the layers, foliage in clumps, fields with furrows, hedges and lanes, a finer
+  second coat (`near`) where the camera flies low. `village.props()` plants trees, hedges and copies of his houses; they rise out of the ground
+  once we are inside, so frame 0 stays the painting. `PAD`: the ground's copy of the picture goes on past its edges (a clamped edge was the
+  smeared strip under the village). The words fade before the frame's edge can cut them.
 - **Another painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
 
 ## zoom (zoom.into.art)
