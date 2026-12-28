@@ -394,6 +394,10 @@
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "plow": {
@@ -6962,6 +6966,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s07_mower_37348.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "mower",
+   "seed": 37348,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.5,
+    "land": 14.6,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 385,
+    "at_the_line": {
+     "greedy": 0.998,
+     "rows": 0.999,
+     "bounce": 0.584,
+     "edges": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "pool",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrN1E9v2jAUAHDxDQbZF4jt9k5ih15JsJPtmP9cE8hEdpszlQI3mLo/R9JTjyOaVK5pL+zDzUlpoFI3bdLUzXo+PT/r/eQnt160Wz8LSaWeJ8Kz1ZZkIMXA2BioCoRK4vHQ5b6fhaMMAz10t6HHTbwNIx2hmBEe4NgnSyIrCNgEOxjpGDmJG2sw8lnGUIShE3g35sDxRVUsspk14gTFVn0hw9yqbuCBarfaMgCgI1fR+kW3vx+PXUR3SO3ClWsVjlfTB5c1qlwB+d64JmyTspw+6TI/VC7kTISL8plbucjJSrhCsqxciIfCRfLwuV3qwZUUVNGH7t41X3F0sjS1onZtzK6i4Uw8SuWCDy5LZHPyyGWT06JxURing+d2uVh0aCT+apIU0+BqcX7FFGM42i7GR65e+YQLPe36UruYVrt6G+HSELdqV0rXQxw9p+vNwXXLYHzksk2SNy4KnN7BZRxcpnDF83HlmrvbeRaZvdvaVb69vGOIp/+HKx3tFuNs7+qVi+A2ZaVwsb0rpsimqpP4+dCIffNKqBvXhO4euc6PXGwd/gvXRVDsXePdIskvaO3SirlZpubm3qWpMcH3LjG9m3SQ3bvoses9b1yLyzvxaTSulPK/7mpLqud61XLUdhtIMoAAqECGQIGgC0EfQ1tTbdiWoTxAQCfAZ0pX6iio00dQZ6fvsCyqxGFFlbp1VR8j+6NVzExBlhF0b87Wn61v194Svoymr79+OiuvX5Wh0icnkX+6nDExisu9S+w/cf0AtSqCeQ==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -7062,6 +7114,12 @@
    }
   },
   "vacuum": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "mower": {
    "floor": {
     "plain": 2.0,
     "name": 1.0
@@ -7437,9 +7495,18 @@
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "plow": {
