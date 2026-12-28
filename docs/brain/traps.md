@@ -593,4 +593,4 @@ Read off about 190 public reels in one evening.
 - **three.js: average the samples of a pixel AFTER the light is squeezed.** Gary's scene was drawn in half floats with 4 samples and tone mapped in the finish, so
   a lit sample (2 or 3) beside a dark one won the whole pixel and every edge was a staircase. `clay.html` squeezes by `1 + max` in the material and opens it in the finish.
 - **Bumps from `dFdx(height)` come out in 2x2 blocks** (the pixelated make-up of Gary's day 6): work the slope out with the noise (`n4` in `clay.html`) and leave out
-  noise finer than a pixel. Asking the height three times looks the same but doubled the drawing time (a 19 s part took 31 minutes; the job stops at 60).
+  noise finer than a pixel. Asking the height three times looks the same but took 31 minutes for a 19 s part, against 23 this way and about 16 before; the job stops at 60, so an episode is now cut in six.
