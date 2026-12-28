@@ -69,7 +69,8 @@ Conversion (song credit on screen, Spotify Canvas, learner rewards) is a separat
 
 - **Posting windows**: no signal (above).
 - **Alt text**: the API refuses it on Reels.
-- **Facebook Page Reels**: no publisher exists and `IG_TOKEN`'s grant has no `pages_manage_posts`, so it is not a config
+- **Facebook Page Reels** (built as a test for digital.petri.dish on 2026-12-27: [[playbooks/facebook-test]]; what follows is
+  the plan from before, and the in-app setting turned out not to cover API posts): no publisher exists and `IG_TOKEN`'s grant has no `pages_manage_posts`, so it is not a config
   switch. To build: (1) app "Close Quarters Clip Engine" → add `pages_manage_posts` (+ `pages_read_engagement`,
   `pages_show_list`), re-grant from Dylan's Facebook; (2) a `src/publishers/facebook.py` behind the Publisher seam:
   `POST /{page-id}/video_reels upload_phase=start` → `file_url` upload to rupload.facebook.com → `upload_phase=finish

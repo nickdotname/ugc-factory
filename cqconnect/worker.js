@@ -144,6 +144,39 @@ async function ytCallback(url, env) {
   return page('Connected \u2713', `<p><b>${esc(want.name)}</b> is connected.</p><p><a class="b" href="/connect/yt">Next channel</a></p>`);
 }
 
+// The Facebook Pages (scripts/fb_mirror.py, 2026-12-27). Only what posting to a Page and reading its numbers needs: the
+// Instagram permissions are not asked for again, so this cannot touch IG_TOKEN's.
+const FB_SCOPES = 'pages_show_list,pages_read_engagement,pages_manage_posts,read_insights,business_management';
+
+async function fbPages() {
+  const r = await getJSON(REPO_RAW + 'cqconnect/facebook.json', { cf: { cacheTtl: 60 } });
+  return r.ok && Array.isArray(r.body.pages) ? r.body.pages : [];
+}
+
+async function keepFacebook(token, env) {
+  const again = '<p><a class="b" href="/connect/fb">Try again</a></p>';
+  const t = await longLived(token, env);
+  const perms = await getJSON(`${GRAPH}/me/permissions?access_token=${encodeURIComponent(t)}`);
+  const have = new Set((perms.body.data || []).filter((p) => p.status === 'granted').map((p) => p.permission));
+  if (!have.has('pages_manage_posts')) {
+    return page('One permission is missing', '<p>Facebook did not give the permission to post. Nothing was kept.</p>' + again, 400);
+  }
+  const mine = new Set(); let next = `${GRAPH}/me/accounts?fields=tasks,instagram_business_account{id}&limit=100&access_token=${encodeURIComponent(t)}`;
+  for (let i = 0; next && i < 5; i++) {
+    const r = await getJSON(next);
+    for (const p of r.body.data || []) if ((p.tasks || []).includes('CREATE_CONTENT')) mine.add(String(p.instagram_business_account?.id));
+    next = r.body.paging?.next;
+  }
+  const lost = (await fbPages()).filter((p) => !mine.has(String(p.ig_id)));
+  if (!mine.size || lost.length) {
+    return page('A Page is missing', `<p>This login does not cover ${lost.map((p) => `<b>${esc(p.name)}</b>`).join(', ') || 'our Pages'}. Nothing was kept. `
+      + 'Try again, tap <b>Edit settings</b> and choose all current and future Pages.</p>' + again, 400);
+  }
+  await hold({ kind: 'facebook', token: t }, env);
+  return page('Connected \u2713', '<p>Facebook posting is connected. Nothing is public until the first post is booked. You can close this page.</p>'
+    + (have.has('read_insights') ? '' : '<p>View counts were not allowed, so the results cannot be read yet.</p>'));
+}
+
 async function keep(token, expected, env) {
   const t = await longLived(token, env);
   const who = await whoIs(t);
@@ -169,13 +202,18 @@ export default {
     const redirect = `${url.origin}/connect/callback`;
 
     if (path === '/connect/privacy') {
-      return page('Privacy: Close Quarters Poster', `<p>Close Quarters Poster is the band Close Quarters' own tool. It uploads the band's own `
-        + `videos to the band's own YouTube channels, and reads those channels' names, view counts, likes and comment counts. Only the `
-        + `band uses it.</p><p>It uses YouTube API Services. By using it you agree to the `
+      return page('Privacy: Close Quarters Poster', `<p>Close Quarters Poster (on Meta: Close Quarters Clip Engine) is the band Close Quarters' own `
+        + `tool. It uploads the band's own videos to the band's own Instagram accounts, Facebook Pages and YouTube channels, answers comments on `
+        + `them, and reads their names, view counts, likes and comments. Only the band uses it.</p>`
+        + `<p><b>Instagram and Facebook.</b> It uses Meta's APIs with permissions that the band gave to its own accounts and Pages. The text of `
+        + `public comments on our posts is read to answer them, and may be sent to OpenAI to write the answer. A comment can also decide `
+        + `what happens in a later video. We keep which comments were answered, and no list of the people who wrote them. Access can be taken back at any time under Settings, Business `
+        + `integrations on Facebook. To have anything about you deleted, message @close__quarters on Instagram and we delete it.</p>`
+        + `<p><b>YouTube.</b> It uses YouTube API Services. By using it you agree to the `
         + `<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google's privacy policy is at `
         + `<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>`
-        + `<p>The permission Google gives us is stored encrypted and used only for those uploads and figures. We do not collect data `
-        + `about viewers, and we do not sell or share anything. Access can be taken back at any time at `
+        + `<p>The permissions Google and Meta give us are stored encrypted and used only for this. We do not collect other data `
+        + `about viewers, and we do not sell anything. On Google, access can be taken back at any time at `
         + `<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, which makes the stored permission useless.</p>`
         + `<p>Questions: message @close__quarters on Instagram.</p>`);
     }
@@ -205,16 +243,27 @@ export default {
         + `<p><a class="b" href="${esc(login)}">Continue to Instagram</a></p>`);
     }
 
+    if (path === '/connect/fb') {
+      const state = b64(new TextEncoder().encode(JSON.stringify({ fb: 1, n: crypto.randomUUID() })));
+      const login = `https://www.facebook.com/v21.0/dialog/oauth?client_id=${APP_ID}&redirect_uri=${encodeURIComponent(redirect)}`
+        + `&response_type=code&scope=${encodeURIComponent(FB_SCOPES)}&auth_type=rerequest&display=popup&state=${encodeURIComponent(state)}`;
+      return page('Connect Facebook posting', `<p>Facebook asks whether our own app may post to our Pages. Tap <b>Continue</b>. If it asks which `
+        + `Pages, choose <b>all current and future Pages</b>.</p><p><a class="b" href="${esc(login)}">Continue to Facebook</a></p>`);
+    }
+
     if (path === '/connect/callback') {
-      let expected = '';
-      try { expected = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(url.searchParams.get('state') || ''), (c) => c.charCodeAt(0)))).u || ''; } catch (_) { /* no state */ }
+      let expected = ''; let facebook = false;
+      try {
+        const s = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(url.searchParams.get('state') || ''), (c) => c.charCodeAt(0))));
+        expected = s.u || ''; facebook = s.fb === 1;
+      } catch (_) { /* no state */ }
       if (url.searchParams.get('error')) return page('Not connected', `<p>${esc(url.searchParams.get('error_description') || url.searchParams.get('error'))}</p>`, 400);
       const code = url.searchParams.get('code');
       if (code) {
         const ex = await getJSON(`${GRAPH}/oauth/access_token?client_id=${APP_ID}&redirect_uri=${encodeURIComponent(redirect)}`
           + `&client_secret=${encodeURIComponent(env.META_APP_SECRET)}&code=${encodeURIComponent(code)}`);
         if (!ex.ok || !ex.body.access_token) return page('Not connected', `<p>Meta refused the code: ${esc(ex.body.error?.message || ex.status)}</p>`, 400);
-        return keep(ex.body.access_token, expected, env);
+        return facebook ? keepFacebook(ex.body.access_token, env) : keep(ex.body.access_token, expected, env);
       }
       // Some configurations return the token in the URL fragment, which never reaches a server: post it here.
       return page('Connecting…', `<p id="m">One moment…</p><script>

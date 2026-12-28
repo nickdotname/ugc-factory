@@ -1,0 +1,72 @@
+# digital.petri.dish's best Instagram videos on its Facebook Page: a two-week test (docs/brain/playbooks/facebook-test.md).
+# Apart from publish.yml on purpose: a Facebook fault here cannot stop or colour an Instagram run.
+name: fb-mirror
+on:
+  schedule:
+    - cron: "11,41 18-21 * * *"      # after the 13:00 New York slot; GitHub's clock runs late, so several tries
+    - cron: "11,41 1-4 * * *"        # after the 20:00 one
+  workflow_dispatch:
+    inputs:
+      do:
+        description: "run (everything that is due), check (what the token may do), preview (the next picks), numbers, report"
+        default: check
+permissions:
+  contents: write
+concurrency:
+  group: fb-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FB_TOKEN: ${{ secrets.FB_TOKEN }}
+      WHAT: ${{ github.event_name == 'schedule' && 'run' || inputs.do }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests pyyaml
+      - name: Look only
+        if: env.WHAT == 'check' || env.WHAT == 'preview' || env.WHAT == 'report'
+        run: |
+          case "$WHAT" in
+            check)   python scripts/fb_mirror.py check ;;
+            preview) python scripts/fb_mirror.py plan --preview 28 ;;
+            report)  python scripts/fb_mirror.py report ;;
+          esac
+      - name: Say who commits
+        if: env.WHAT == 'run' || env.WHAT == 'numbers'
+        run: |
+          git config user.name  "ugc-factory"
+          git config user.email "ugc-factory@users.noreply.github.com"
+          cat > /tmp/keep.sh <<'SH'
+          set -e
+          git add cqconnect/facebook.json cqconnect/facebook_posts.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "$1 [skip ci]"
+          bash scripts/push_retry.sh
+          SH
+      - name: Pick, and upload what is due (nothing public yet)
+        if: env.WHAT == 'run'
+        run: |
+          python scripts/fb_mirror.py plan
+          python scripts/fb_mirror.py upload || echo "UPLOAD=failed" >> "$GITHUB_ENV"      # said at the end; what did go up still goes out
+          bash /tmp/keep.sh "facebook: uploaded"     # Facebook's ids are on main before anything is public: no video goes out twice
+      - name: Make it public
+        if: env.WHAT == 'run'
+        run: |
+          bad=0; python scripts/fb_mirror.py publish || bad=1
+          bash /tmp/keep.sh "facebook: posted"
+          exit $bad
+      - name: Read the numbers
+        if: ${{ !cancelled() && (env.WHAT == 'run' || env.WHAT == 'numbers') }}
+        run: |
+          bad=0; python scripts/fb_mirror.py numbers || bad=1
+          bash /tmp/keep.sh "facebook: numbers"
+          exit $bad
+      - name: Say so when an upload failed
+        if: env.UPLOAD == 'failed'
+        run: |
+          echo "::error::a file did not reach Facebook; see the upload step"
+          exit 1

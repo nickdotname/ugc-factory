@@ -27,6 +27,7 @@ Playbooks (step by step):
 - [[new-format]]: a new video style
 - [[health-check]]: is everything posting? what to look at, in order
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
+- [[facebook-test]]: digital.petri.dish on its Facebook Page for two weeks: the plan, the switch, Dylan's steps
 - [[spotify-canvas]]: Spotify Canvas loops for the 15 tracks (the workflow, then the upload steps)
 - [[narration]]: the AI narration on what.if.town (voice, ducking, disclosure)
 - [[voices]]: the ElevenLabs voices: who speaks on which page, what they cost, how to switch a page on

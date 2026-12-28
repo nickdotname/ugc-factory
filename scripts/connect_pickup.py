@@ -70,8 +70,10 @@ def main() -> int:
             print('item %s: cannot decrypt (%s)' % (it.get('id'), type(exc).__name__)); continue
         mask(p['token']); mask(p['proof'])
         youtube = p.get('kind') == 'youtube'
-        name = None if youtube else secret_for(str(p['ig_id']), p['username'])
+        facebook = p.get('kind') == 'facebook'
+        name = None if youtube or facebook else secret_for(str(p['ig_id']), p['username'])
         if youtube: save_youtube(p)
+        elif facebook: set_secret('FB_TOKEN', p['token']); print('Facebook posting -> FB_TOKEN saved')      # never IG_TOKEN: Instagram keeps its own
         elif name and re.fullmatch(r'IG_TOKEN_\d+', name):
             set_secret(name, p['token'])
             print('@%s -> %s saved (%s host)' % (p['username'], name, p.get('host')))

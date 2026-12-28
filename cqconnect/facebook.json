@@ -1,0 +1,9 @@
+{
+ "_": "The Facebook test (scripts/fb_mirror.py). live: false sends nothing. A page's ig_id finds its Facebook Page; both are public.",
+ "live": false,
+ "days": 14,
+ "slots": ["13:00", "20:00"],
+ "pages": [
+  {"page": "digital.petri.dish", "ig_id": "17841475752719438", "name": "Digital Petri Dish & Artificial Life"}
+ ]
+}
