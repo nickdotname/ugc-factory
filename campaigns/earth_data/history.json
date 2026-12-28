@@ -8668,8 +8668,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-258b9b64-091b-437e-876f-34042acbdb2d",
+      "post_ids": {
+        "earth_ig": "igo-258b9b64-091b-437e-876f-34042acbdb2d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
