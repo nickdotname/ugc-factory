@@ -1,0 +1,45 @@
+[
+{
+"id": "a",
+"say": [
+"What if Staten Island disappeared?",
+"Day one.",
+"Nobody noticed."
+]
+},
+{
+"id": "b",
+"say": [
+"Day three.",
+"The ferry captain said, huh.",
+"Tourists still ride it.",
+"It's free."
+]
+},
+{
+"id": "c",
+"say": [
+"The city counted the boroughs.",
+"Four.",
+"Sounds right.",
+"Your coworker came in wet.",
+"Nobody asked."
+]
+},
+{
+"id": "d",
+"say": [
+"Day thirty-one.",
+"It came back.",
+"It was in New Jersey.",
+"The parking's better."
+]
+},
+{
+"id": "e",
+"say": [
+"Nobody noticed that, either.",
+"So it left."
+]
+}
+]

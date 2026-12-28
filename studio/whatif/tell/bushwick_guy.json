@@ -1,0 +1,54 @@
+[
+{
+"id": "a",
+"say": [
+"Okay, so, I met this guy.",
+"He said he lives right off the L.",
+"It was a bus.",
+"I should've left then."
+]
+},
+{
+"id": "b",
+"say": [
+"He has six roommates.",
+"This is Dev.",
+"Dev lives in the kitchen.",
+"So we watched a movie.",
+"It was a field.",
+"Dev cried."
+]
+},
+{
+"id": "c",
+"say": [
+"Then he explains why landlords are evil.",
+"For an hour.",
+"Which is when his dad calls.",
+"His dad's a landlord."
+]
+},
+{
+"id": "d",
+"say": [
+"So now he's sad.",
+"So the band comes over.",
+"It's two in the morning.",
+"Dev's the drummer."
+]
+},
+{
+"id": "e",
+"say": [
+"He charged me for the oat milk.",
+"So Dev walked me to the train.",
+"The L's not running."
+]
+},
+{
+"id": "z",
+"say": [
+"Dev's actually really nice."
+]
+}
+]
