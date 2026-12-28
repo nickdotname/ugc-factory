@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-469e190f-8eeb-4e95-ba5c-44c8e148cec5",
           "last_error": null,
           "scheduled_for": "2026-12-29T12:30:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "the same 20 seconds of Evil Close Quarters, with everything but one part taken away\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
