@@ -438,7 +438,7 @@ def experiments(cfg, campaigns):
 
 LINK_NAMES = {'cq': 'close__quarters', 'dc': 'dylancantor23', 'psy': 'psychedelic.station', 'nostalgia': 'nostalgia.hub.vhs',
               'math': 'math.explainers', 'glitch': 'glitch.archive.exe', 'ascii': 'ascii.terminal.dreams', 'physics': 'physics.bounce.lab',
-              'earth': 'earth.data.live', 'retro': 'retro.vibes.arcade', 'rocket': 'rocket.league.lit', 'loose': 'the.loose.change',
+              'earth': 'earth.data.live', 'retro': 'retro.vibes.arcade', 'rocket': 'anime.vs.science', 'loose': 'the.loose.change',
               'vintage': 'vintage.media.archive', 'nyc': 'nyc.daily.aesthetic', 'tinycode': 'tiny.code.loops', 'cinema': 'ascii.cinema.tty',
               'petri': 'digital.petri.dish', 'illusions': 'rotation.illusions', 'races': 'algorithm.races', '8bit': '8bit.tests',
               'notes': 'moth.ate.my.notes', 'toon': 'rubberhose.radio', 'zoom': 'zoom.into.art', 'date': 'situationship.notes',

@@ -4318,8 +4318,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-76769185-8661-41e0-8d7d-7f64dbd552c3",
+      "post_ids": {
+        "retro_ig": "igo-76769185-8661-41e0-8d7d-7f64dbd552c3"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
