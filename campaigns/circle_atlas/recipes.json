@@ -2780,6 +2780,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "suspended",
+   "file": "suspended_s01-s02_reveal_656830.mp4",
+   "song": "suspended",
+   "section": "s01-s02",
+   "style": "reveal",
+   "seed": 656830,
+   "window": [
+    7.04,
+    50.75
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "country": "Tennessee",
+    "palette": "chalk",
+    "finish": "flood",
+    "length": "mid",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrVlDFOxDAQRc/g3MDf4QA7Y9ETGwH1Ki3NSikoqJC4wCKFG3ABir3IHoFb7B2YSZzYQVqJAlAYuYj9J6N5+eMYYyuLYVljTGWQtvJcgccg2VpokINm5jTN1AreNWyTxJIjmaPqKGdakeatLc+1IAjIBVsf4iYVhEqESSoaPtu8+SGuCrlbX4coXZGeRNJuMWZikJjzu7OUuChzxXVwFS54brwLnmjmcnVQ+0Biq0gonZpc/urX2riAyMHrGriQYpxJQRb1X/oFSn65zFVlroVZwNIvt+DqmnVx6eWSxc0whyVXE/2W6dtcV+vkyn45xyOX+CUSzs3h3/glf2wfJXgzFKzb177vX9rp86K85sUlCs93+7fbfX/zJNvD/fH0+HF6eNfLcrHtLnfd9Q6/P4ef6hPiXA==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.35,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "series": 55,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -3278,6 +3315,11 @@
     "long": 2.0,
     "mid": 2.0,
     "short": 1.0
+   },
+   "opener": {
+    "none": 1.0,
+    "typed": 0.0,
+    "punch": 0.0
    }
   },
   "morph": {
