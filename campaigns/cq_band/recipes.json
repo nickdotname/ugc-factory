@@ -22883,6 +22883,78 @@
     ]
    ],
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "suspended",
+   "file": "suspended_s01_breakdown_101209.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 101209,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "Suspended, one part at a time.",
+    "window": [
+     107.74,
+     127.74
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS"
+    ],
+    "hits": "project",
+    "mode": "breakdown",
+    "sections": [
+     [
+      "FULL",
+      0.0,
+      1.53
+     ],
+     [
+      "BASS",
+      1.53,
+      7.7
+     ],
+     [
+      "DRUMS",
+      7.7,
+      13.83
+     ],
+     [
+      "FULL",
+      13.83,
+      20.0
+     ]
+    ],
+    "lift_db": {
+     "BASS": 9.8,
+     "DRUMS": -0.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "mint",
+    "look": "bedroom",
+    "order": "bass-drums-vocals",
+    "mode": "breakdown",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1FFuwyAMAFBQL1DMBRKTA5SY9J8ku8By/7vMxiOJ8lGtVboNWZZpJcorYGN2wwISUR+wB55hmsv4wJt8567W1LAt2AZcA1y41rvIEUr2OHZbZMmQOyhT6IMGco7gJPsSIGtu6xtzIZo4kjllPHSZnUsJNcrO14gBawGZ91yKEq4FJggtFpdM+d/g7PeLi8sCoyjD37nC0ZWrK6urop5yXZK4JtJtneaKL53XuNFKcOExiwjHhFGWRb2HXMRvlKzQHl28j9BLuOup5/VOl/uBy3hBEc3mn7rCa+f1m659P3TaD2/aDzvV6XOjz4GWISwDF2uWYrkH7op90lYZ+OnJD/niPbqcJ0ozv69yD+vn73fZzeU5+L6piwtxieWuwNUVji544MIgTWOeEjb7q/IE5Qszfo6A",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23311,6 +23383,15 @@
     "bass-drums-vocals": 2.0,
     "drums-vocals-bass": 1.0,
     "vocals-drums-bass": 1.0
+   },
+   "mode": {
+    "breakdown": 2.0,
+    "build": 1.0,
+    "strip": 1.0,
+    "filter": 0.0,
+    "room": 6.0,
+    "solo": 1.0,
+    "swap": 1.0
    }
   },
   "rhymes": {
