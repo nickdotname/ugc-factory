@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:34:04.852959Z",
+  "generated_at": "2026-12-28T13:25:43.097114Z",
   "items": [
     {
       "id": "2e1e8d27-98af-466e-b278-95ccfc852c2d",
@@ -167,22 +167,22 @@
       "last_error": null
     },
     {
-      "id": "9b3f93b9-c280-49da-b693-56f3324eb771",
+      "id": "2ce23cb4-9ea1-48c9-b886-dd689b64db78",
       "scheduled_for": "2026-12-28T13:32:00-05:00",
-      "rendered_at": "2026-12-28T09:34:31.055114Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/9b3f93b9-c280-49da-b693-56f3324eb771.mp4",
-      "caption": "one green patch is all it takes\n🎧 Passage (Waiting) – @close__quarters #algorithms #computerscience #poolcleaning #satisfying #simulation",
+      "rendered_at": "2026-12-28T13:25:43.097114Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/2ce23cb4-9ea1-48c9-b886-dd689b64db78.mp4",
+      "caption": "you'd never wait for the last one in real life\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_14.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.736,
-        "anchor_y": 0.448,
+        "anchor_x": 0.425,
+        "anchor_y": 0.603,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -191,53 +191,41 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "passage_waiting",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e2c14eaf-a0f1-4e79-becb-bec5eaa94060",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T20:08:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "4a506536-dd22-48ef-bad3-4bdc565e0ae2",
+      "id": "e341ff86-f594-405e-bd52-1824b2d4d2fa",
       "scheduled_for": "2026-12-28T14:38:00-05:00",
-      "rendered_at": "2026-12-28T09:34:31.055114Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/4a506536-dd22-48ef-bad3-4bdc565e0ae2.mp4",
-      "caption": "same street, same sweeper, a different idea of a route\nstreet cleaning · algorithm race · simulation · coding\n🎧 Talk – @close__quarters #algorithms #computerscience #streetsweeper #autumnleaves #simulation",
+      "rendered_at": "2026-12-28T13:25:43.097114Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/e341ff86-f594-405e-bd52-1824b2d4d2fa.mp4",
+      "caption": "smart beats busy\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_13.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.274,
-        "anchor_y": 0.319,
+        "anchor_x": 0.685,
+        "anchor_y": 0.374,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -246,32 +234,20 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-15a58c7f-8e4a-4757-be27-4d8f0cf30936",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T22:20:00-05:00"
-        }
-      ],
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
