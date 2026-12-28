@@ -865,7 +865,7 @@
      "epilogue_dismissal/s06": [
       1,
       0.96,
-      0.718
+      0.717
      ]
     },
     "length": {
@@ -1154,7 +1154,7 @@
      "one hit every beat of the song": [
       1,
       0.96,
-      0.718
+      0.717
      ]
     },
     "knob:audio": {
@@ -1217,7 +1217,7 @@
      "microwave": [
       1,
       0.96,
-      0.718
+      0.717
      ]
     },
     "knob:count": {
@@ -32825,7 +32825,7 @@
     "style": {
      "illusion": [
       149,
-      87.2,
+      87.21,
       0.515
      ],
      "depth": [
@@ -57497,7 +57497,7 @@
      "doubling": [
       1,
       0.92,
-      0.437
+      0.438
      ],
      "blocks": [
       1,
@@ -57633,7 +57633,7 @@
      "suspended/s01": [
       1,
       0.92,
-      0.437
+      0.438
      ],
      "prologue/s02": [
       1,
@@ -57737,7 +57737,7 @@
      "the first grain never gets buried": [
       1,
       0.92,
-      0.437
+      0.438
      ],
      "make the block a hundred times heavier, get one more digit": [
       1,
@@ -57869,7 +57869,7 @@
      "slate": [
       1,
       0.92,
-      0.437
+      0.438
      ],
      "ink": [
       1,
@@ -57895,7 +57895,7 @@
      "sand": [
       1,
       0.92,
-      0.437
+      0.438
      ]
     },
     "knob:rival": {
@@ -75518,7 +75518,7 @@
      ],
      "measure": [
       11,
-      8.77,
+      8.78,
       0.405
      ],
      "stillswim": [
