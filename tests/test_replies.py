@@ -349,3 +349,10 @@ def test_reels_of_his_face_are_his_to_answer(tmp_path, monkeypatch):
         (tmp_path / "outbox" / ("igo-%s.json" % k)).write_text(json.dumps({"media_id": k, "trial": True, "about": about}), encoding="utf-8")
     monkeypatch.setattr(R, "REPO", str(tmp_path))
     assert R.trial_ids() == {"b", "c"}
+
+
+def test_passive_pages_name_the_song_every_time_in_changing_words():
+    """2026-12-28, Dylan: "make sure we still respond w the song name"."""
+    assert R.SONG_ALWAYS <= set(R.ACCOUNTS) and "tests8_ig" in R.SONG_ALWAYS and not R.SONG_ALWAYS & (R.BAND | R.TRIALS_ONLY)
+    got = {R.song_credit("tests8_ig", "Talk", str(i)) for i in range(9)}
+    assert len(got) == 3 and all("Talk by @close__quarters" in t and "🎧" in t for t in got)

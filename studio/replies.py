@@ -97,6 +97,10 @@ PER_RUN, PER_HOUR, PER_DAY = 10, 30, 200  # 2026-12-17 evening (Dylan: "make sur
 AI_SHARE = 1.0                          # every comment goes to the model (it still SKIPs spam, hate, bots); was 0.6
 AI_PER_HOUR, AI_PER_DAY = 30, 200       # was 12, 70; model-written replies per account (was 3, 12) (also count against PER_HOUR / PER_DAY)
 SONG_PER_POST = 1                       # 2026-12-24 (Dylan: "too botty"): the song line follows one reply under a post, not every one (it did from 2026-12-17). Song questions always get it
+# 2026-12-28, Dylan: "for 8bit tests and the more passive videos where the song isn't that involved make sure we still respond w the
+# song name". On these pages people watch the puzzle, the race or the machine and never think of the song, so every reply names it,
+# in one of a few plain wordings.
+SONG_ALWAYS = {'tests8_ig', 'races_ig', 'petri_ig', 'physics_ig', 'illusions_ig', 'eyetrick_ig', 'earth_ig', 'fourier_ig', 'zoom_ig', 'toon_ig', 'tinycode_ig'}
 AI_MIN_AGE = dt.timedelta(minutes=8)    # don't answer within minutes: an instant answer reads as a bot
 AI_MODEL = 'gpt-5-mini'
 MAX_AGE = dt.timedelta(days=30)         # was 7; older comments are passed over (was 3)
@@ -264,10 +268,12 @@ def ai_prompt(account, caption, comment, title, about=None, said=(), game=None, 
                ('You already replied under this video with: %s. Do not sound like those.' % ' / '.join('"%s"' % t for t in list(said)[-6:])) if said else ''))
 
 
-def song_credit(account, title):
+def song_credit(account, title, comment_id=''):
     """What follows every model reply: the song, so each answer also tells them what they are hearing."""
     band = account in BAND or account == 'dylancantor23_ig'
     if band: return ('🎧 the song is %s, from our album EDUCATION' % title) if title else '🎧 the song is from our album EDUCATION'
+    if title and account in SONG_ALWAYS:                                # said under many comments here: not the same words each time
+        return ('🎧 the song is %s by @close__quarters', '🎧 song: %s by @close__quarters', '🎧 %s by @close__quarters')[sum(map(ord, str(comment_id))) % 3] % title
     return ('🎧 the song is %s by @close__quarters' % title) if title else '🎧 the song is by @close__quarters'   # 2026-12-17 (Dylan): say "the song is ...", plainly
 
 
@@ -297,7 +303,7 @@ def ai_reply(account, caption, comment, title, comment_id, key, game=None, about
         text = ask_model(prompt + '\nYour last try was "%s", which %s. Write a different one, or SKIP.' % (str(text or '')[:140], why), key)
         a, why = check(text)
     if not a: return None
-    return (a + ' ' + song_credit(account, title)) if song else a
+    return (a + ' ' + song_credit(account, title, comment_id)) if song else a
 
 
 def ask_model(prompt, key):
@@ -490,7 +496,7 @@ def run(dry=False, now=None):
                         if game and not str(c.get('text') or '').strip():      # a picture with no words: their winning frame
                             k = s['wins'].get(mid, 0); text = win_reply(game, mid, k, titles.get(mid)); s['wins'][mid] = k + 1
                         else: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key, game=game, about=context.get(mid),
-                                              said=[t.split('🎧')[0].strip() for t in said], song=named < SONG_PER_POST)
+                                              said=[t.split('🎧')[0].strip() for t in said], song=account in SONG_ALWAYS or named < SONG_PER_POST)
                     except Exception as exc:
                         print('model reply failed on %s: %s' % (handle, str(exc)[:120])); held = True; continue
                     kind = 'ai'
