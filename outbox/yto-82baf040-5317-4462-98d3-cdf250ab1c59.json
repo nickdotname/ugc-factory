@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-82baf040-5317-4462-98d3-cdf250ab1c59",
   "notify_subscribers": false,
+  "published_at": "2026-12-28T17:32:18.969289+00:00",
   "scheduled_for": "2026-12-28T17:30:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "A random turn is a plan too. a slow one",
   "upload_size": 1466006,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnGfxHpFB4I3Y2hOgLxIU-AJdvVOf6X0-F5s8veBXP-nxFY6-vMIQDywxbL5ym1uS7tbIkGJmz9mAYU_RE15nYO1H9Hgijxw-vU3grGkRdo",
+  "video_id": "rdwSdVGc16s",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4"
 }
