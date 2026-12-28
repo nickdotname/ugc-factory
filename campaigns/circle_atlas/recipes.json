@@ -305,6 +305,26 @@
     "plum",
     "rose"
    ]
+  },
+  "gears": {
+   "gear": [
+    "40",
+    "60",
+    "56",
+    "42",
+    "36",
+    "52"
+   ],
+   "inks": [
+    "candy",
+    "sea",
+    "berry"
+   ],
+   "plastic": [
+    "green",
+    "blue",
+    "pink"
+   ]
   }
  },
  "nightly": [
@@ -2720,6 +2740,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "full_ride",
+   "file": "full-ride_s03_gears_646330.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "gears",
+   "seed": 646330,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 56.611,
+    "t1": 76.485,
+    "drop": 71.899,
+    "wheel": 52,
+    "ring": 96,
+    "laps": 13,
+    "petals": 24,
+    "trial": true
+   },
+   "knobs": {
+    "gear": "52",
+    "inks": "candy",
+    "plastic": "pink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink bright",
+   "print": "eNqllEFu2zAQRa/ZI7S5QdwT1EZ7AaU9QOxk3cCSsmuAmGR2bWyJ1DaWxNG+iKj+GVKJNy3Q1hAMSqSG/80Xf+ZoGgKu0FTdpzSeiIKr8E/OW2vJWZKHRB5PMA5E0zQ9N5vW2EB+msI4bNpy3ZbeNxQG3Zo1LtugGo0ui1NBinu3rQxqxr0o0LoqUH+W4Re7kniWd7O1XoSByPIP9512rILf8p61OZ4l6531tbYy6Z3qjTqvTCpIh+69oZlrNPeTUOCVxDVQb3LvuCwW9GbzeL1GcTAG2vw0i7svisEb6kzWFmf31z6K7826M6sdxDdxI9u7FcRHzOCo1xl0yi2zHG5ZNm/NLfVCAeWei4v0QIlFM2ycVb0Cl49cuN4eisTl7rtFoRMj+fKFyzOXSBK/oIe5+J975bljA9+GQbbmgXt2mp8LF/w6ltwBMV09XS2OZc4Cgeyy7xdLdJqlNtyBu4ut9I039XZzKFRUzprdCivxIi92tjcrVVsBxVjtC/HUJb/+isu7vJ+5vINHGfvF+nOM2zKPXL0BSNbLx4bZNn9zKKXhjGxbtayNjVxoRavXaubC4n2xVbfCZfmVY6lPuOxT8coF/adcvf53rlO/iM/R7Ffjxsa++DU2un2A1JnLwCAducQ7dCByEcawEqpFqsIxhCPJr3ppjRxncOGLrLmHfNCEa59fom8vXD82l/UrV77fXv4fl01+CReuJB5cZS4Hkxd3ZvF4nc1cm2Ox+PZ5G7lwEo/F2c1VLX7hdl3p5e7EL+9WkUtk+F6f+mX/5FdVcjc0Puabr2eFtkrizjJXr0iqYQtu6TAxslDbZpIDZZnR4z9xQRsmhUuNkja+sZ0+7wzySk18wHXvtK+39gFnDXGX7/KtNCdIQYpxN6VwoOgXFlrBJInF33Kx2sT1oXbJr6HqPjp6zfk65jxJHnJY4TfEEEMaJK6xIXmXWcQvDpOxUUgGEIl34HrXGp2mnO6M8vIBcDdEHnaRIrw4zFxTZJQPO+U8EGKUz3morJ3TUvJQ4jHm4S/X4v6w",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -3025,6 +3085,26 @@
     "plum",
     "rose"
    ]
+  },
+  "gears": {
+   "gear": [
+    "40",
+    "60",
+    "56",
+    "42",
+    "36",
+    "52"
+   ],
+   "inks": [
+    "candy",
+    "sea",
+    "berry"
+   ],
+   "plastic": [
+    "green",
+    "blue",
+    "pink"
+   ]
   }
  },
  "odds": {
@@ -3206,6 +3286,16 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "gears": {
+   "gear": {
+    "40": 1.0,
+    "60": 0.0,
+    "56": 1.0,
+    "42": 3.0,
+    "36": 0.0,
+    "52": 3.0
    }
   }
  },
