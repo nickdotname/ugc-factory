@@ -4013,8 +4013,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-0fec1098-62f4-4868-b41c-8b4198bea85b",
+      "post_ids": {
+        "retro_ig": "igo-0fec1098-62f4-4868-b41c-8b4198bea85b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
