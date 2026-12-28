@@ -38,7 +38,7 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Collection, Mapping
 
 import requests
 
@@ -697,6 +697,15 @@ class InstagramPublisher(Publisher):
                     post_id=item["id"], error=str(exc)[:200],
                 )
 
+    def _last_was_trial(self, channel: str) -> bool:
+        """Whether the newest reel this channel sent went out as a trial. Never sent one: no."""
+        sent = [
+            i for i in self.outbox.items()
+            if i.get("channel_id") == channel and i.get("status") == PUBLISHED and i.get("published_at") and not i.get("image_urls")
+        ]
+        newest = max(sent, key=lambda i: str(i["published_at"]), default=None)
+        return bool(newest and newest.get("trial") and not newest.get("trial_refused"))
+
     def publish_due(
         self,
         *,
@@ -708,8 +717,13 @@ class InstagramPublisher(Publisher):
         min_gap: timedelta = MIN_GAP,
         hold: Callable[[dict[str, Any]], str | None] | None = None,
         trial_first: Callable[[dict[str, Any]], bool] | None = None,
+        trial_mix: Collection[str] = (),
     ) -> list[dict[str, Any]]:
         """Send every held post whose slot has arrived. Returns what changed.
+
+        ``trial_mix`` names the channels whose reels take turns: after a trial the next
+        one goes on the profile, after a normal one the next is a trial. Posts booked by
+        hand (``about``) go out as booked and count as a turn.
 
         ``trial_first`` says whether a normal reel goes out as a trial instead (a page
         with 200 followers): Instagram shares a good one with everyone by itself, and a
@@ -779,6 +793,11 @@ class InstagramPublisher(Publisher):
                 continue
             if trial_first is not None and item.get("status") == QUEUED and not item.get("container_id") and not item.get("trial") and trial_first(item):
                 item.update(trial=True, trial_optional=True, trial_graduation="SS_PERFORMANCE")
+            if (
+                channel in trial_mix and item.get("status") == QUEUED and item.get("trial")
+                and not item.get("container_id") and not item.get("about") and self._last_was_trial(channel)
+            ):
+                item.update(trial=False, trial_turn="its turn on the profile")
             try:
                 self._publish_one(item)
             except (AuthError, QuotaError) as exc:
