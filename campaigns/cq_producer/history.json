@@ -5313,6 +5313,111 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "0e128126db27bfc8f27ce8b486490d22afdc5106304276c9a738d4178e7064c3",
+      "timestamp": "2026-12-28T09:34:02.374506Z",
+      "item_id": "cebd12e6-ad1a-41af-980d-1b1311703322",
+      "hook": "hook_21.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Won't Be the Same Again built back up from one part\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "Won't Be the Same Again built back up from one part\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.397,
+        "anchor_y": 0.566,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "6b27cbc55b5bae082e1e1c003ce0f157db5f3cf09884f323059a9b4ac285ffcd",
+      "timestamp": "2026-12-28T09:34:02.374506Z",
+      "item_id": "23405926-1689-4b1b-85be-7ec1df7c2ecd",
+      "hook": "hook_19.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the same voice from Prologue: Before over just the drums, then just the bass\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "the same voice from Prologue: Before over just the drums, then just the bass\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.45,
+        "anchor_y": 0.405,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88e9d05637dcada464a6dbf686e1de8e3e6354b41c500f9f3a875d1e6993bc01",
+      "timestamp": "2026-12-28T09:34:02.374506Z",
+      "item_id": "3e7673e6-8b11-4919-adbb-b794673b7943",
+      "hook": "hook_18.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the street signs are the real track names in Prologue: Before. yes some of them are just called audio\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "the street signs are the real track names in Prologue: Before. yes some of them are just called audio\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.734,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
