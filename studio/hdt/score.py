@@ -94,12 +94,23 @@ def main():
     a = tempfile.mktemp(suffix='.wav'); y = np.clip(y, -1, 1); sf.write(a, y, SR, subtype='PCM_24'); print('song %.1f LUFS, before %.1f LUFS, peak before %.2f' % (lv, loud(y[:int(J['drop'] * SR)]), pk))
     if out.endswith('.wav'): os.replace(a, out); return
     P = sorted(glob.glob(os.path.join(pieces, film + '_*.mkv'))); c = caps(J); enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', '%.4f' % dur, out], stdin=subprocess.PIPE); i = 0
+    def read(p):
+        r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-vf', 'scale=1080:1920:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        while len(b := r.stdout.read(1080 * 1920 * 3)) == 1080 * 1920 * 3: yield np.frombuffer(b, np.uint8).reshape(1920, 1080, 3)
+    st = lambda p: int(os.path.basename(p).split('_')[1].split('.')[0]); over = {st(p) + k: f for p in P if st(p) in J.get('patches', []) for k, f in enumerate(read(p))}; print(len(over), 'frames redrawn')
+    gain = None                                                              # a wall that jumps against a dark sky flickers: hold the large light steady in the stretches named in the json
+    if J.get('steady'):
+        import cv2; from scipy.ndimage import uniform_filter1d, gaussian_filter
+        L = []
+        for p in P:
+            if st(p) not in J.get('patches', []): L += [cv2.resize(f, (18, 32), interpolation=cv2.INTER_AREA).astype('f4').mean(-1) + 6 for f in read(p)]
+        L = np.stack(L); t = np.arange(len(L)) / 30; k = np.max([a * np.clip((t - x + .2) / .2, 0, 1) * np.clip((y + .2 - t) / .2, 0, 1) for x, y, a in J['steady']], 0); G = np.clip(uniform_filter1d(gaussian_filter(L, (0, 1, 1)), 13, axis=0) / gaussian_filter(L, (0, 1, 1)), .55, 1.8) ** k[:, None, None]; gain = lambda i: None if k[i] == 0 else cv2.resize(G[i].astype('f4'), (1080, 1920), interpolation=cv2.INTER_CUBIC)[..., None]
     for p in P:
-        i0 = int(os.path.basename(p).split('_')[1].split('.')[0]); assert i0 == i, (p, i); r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-vf', 'scale=1080:1920:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-        while True:
-            b = r.stdout.read(1080 * 1920 * 3)
-            if len(b) < 1080 * 1920 * 3: break
-            f = np.frombuffer(b, np.uint8).reshape(1920, 1080, 3); o = c(i)
+        if st(p) in J.get('patches', []): continue
+        assert st(p) == i, (p, i)
+        for f in read(p):
+            f = over.get(i, f); o = c(i); g = gain(i) if gain else None
+            if g is not None: f = np.clip(f * g + .5, 0, 255).astype(np.uint8)
             if o is not None: m = np.flatnonzero(o[..., 3].any(1)); s = slice(m[0], m[-1] + 1); al = o[s, :, 3:].astype('f4') / 255; f = f.copy(); f[s] = (f[s] * (1 - al) + o[s, :, :3] * al + .5).astype(np.uint8)
             enc.stdin.write(f.tobytes()); i += 1
     enc.stdin.close(); assert enc.wait() == 0; assert i == J['frames'], i; os.remove(a); print(out, i, 'frames')

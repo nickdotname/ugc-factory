@@ -45,7 +45,7 @@ def drum_v(t, P):
     for h, i in HITS:
         if 0 <= t - h < .6: d2 = (P[:, 1] - SPOT[i][1]) ** 2 + (P[:, 2] - SPOT[i][2]) ** 2; P[:, 0] += .13 * np.exp(-d2 / .07) * ring(t - h + .02, 7, 9) * np.clip(1 - r2, 0, 1) * QUIET(t)
     return P
-DR.cache(drum_v, F, 4)
+DR.cache(lambda t, P: drum_v(t, P) if shot(t)[0] != 'face' else P * 1e-4 - V(0, 0, 20), F, 4)
 def surf(y, z): r = min(1., math.hypot(y, z)); return .33 * (1 - r) ** 1.25
 
 # ---------- the block of ear, back and front half
@@ -94,7 +94,7 @@ for i in range(13):
     for k, l in enumerate(L_): sd, r_ = (-1, 1)[k % 2], k // 2; place(l, F, lambda t, fk=fk, sd=sd, r_=r_, i=i: (lambda M: None if M is None else M @ T(-.09 + .09 * r_, sd * .085, .01) @ R('y', .55 * math.sin(shot(t)[1] * 26 + r_ * 2.1 + (sd > 0) * 3.14 + i)) @ S(1, sd, 1.15))(fk(t)))
 
 # ---------- the drummer
-DM = Drummer(); DM.make('drummer', DM.mats()); DS = .96; SX = -.80; SEAT = .43
+DM = Drummer(); DM.make('drummer', DM.mats()); DS = .96; SX = -.56; SEAT = .43
 CL = J['clicks']
 def hand(t, i):
     """Where a hand is and where its stick points: up, then down on the skin."""
@@ -203,11 +203,11 @@ def cam(t):
     if n == 'loud': j = .012 * loudness(t); return V(-.6 + j * math.sin(71 * t), -4.6, .35 + j * math.sin(83 * t)), V(-.2 + j * math.sin(71 * t), 0, .22), 42, 0
     if n == 'muscle': return m((1.30, -2.3, -.10), (1.45, -1.85, -.08)), m((1.66, 0, .08), (1.70, 0, .04)), 40, 0
     if n == 'walk': return V(-.42, -.22, mix(-.50, -.42, e_)), V(-4.2, .06, mix(-.42, -.40, e_)), 56, 0
-    if n == 'count': return m((-.42, -3.0, -.02), (-.50, -2.35, -.05)), m((-.52, 0, -.22), (-.62, 0, -.18)), 38, 0
-    if n == 'in1': q = 1 - math.exp(-7 * u); return m((-.42, -3.0, -.05), (-.15, -3.9, .15), q) + V(0, 0, -sh_), m((-.55, 0, -.20), (-.42, 0, .16), q), 44, .02 * math.sin(3.1 * t)
+    if n == 'count': return m((-.42, -3.0, -.02), (-.50, -2.35, -.05)), m((-.34, 0, -.22), (-.42, 0, -.18)), 38, 0
+    if n == 'in1': q = 1 - math.exp(-7 * u); return m((-.30, -3.0, -.05), (-.02, -3.9, .15), q) + V(0, 0, -sh_), m((-.40, 0, -.20), (-.26, 0, .16), q), 44, .02 * math.sin(3.1 * t)
     if n == 'head1': return PO + m((3.5, -.75, .18), (3.0, -.45, .16)) + V(0, 0, sh_), PO + V(0, .0, .12), 42, .02 * math.sin(3.1 * t)
     if n == 'play': return m((1.35, -3.7, .55), (1.05, -3.2, .75)) + V(0, 0, sh_), m((1.35, 0, .95), (1.10, 0, 1.12)), 46, 0
-    if n == 'face': return m((.10, -.24, -.06), (.02, -.16, -.08)) + V(0, 0, sh_), V(SX, .05, .13), 70, 0
+    if n == 'face': return m((.30, -.22, -.06), (.22, -.15, -.08)) + V(0, 0, sh_), V(SX, .05, .13), 72, 0
     if n == 'out': q = ss(0, 1, clamp(u / 1.25)); return PO + m((.10, -.95, .06), (1.95, -2.55, .22), q) + V(0, 0, sh_), PO + m((.04, -.40, .04), (.10, -.05, .20), q), 40, 0
     if n == 'show': return V(mix(-3.6, -2.7, e_), -.05, .10) + V(0, 0, sh_), V(1.2, 0, .10), 66, .10 * math.sin(1.6 * u)
     q = ss(0, 1, clamp(u / (LEN['cold'] - .55))); return PO + m((2.7, -1.7, .30), (.50, -2.15, .16), q), PO + m((.10, -.05, .20), (.06, -.40, .02), q), mix(40, 32, q), 0

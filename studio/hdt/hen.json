@@ -636,5 +636,22 @@
 }
 ],
 "credit": "won't be the same again / close quarters",
-"capy": 1330
+"capy": 1330,
+"patches": [
+345,
+485
+],
+"steady": [
+[
+11.8,
+13.7,
+0.45
+],
+[
+18.3,
+19.9,
+0.45
+]
+],
+"capsize": 118
 }
