@@ -54,7 +54,7 @@ def finish(world, bird, k, u, i, n):
         q = np.abs(_X - W / 2) / (W * .5); hh = H * (.02 + .66 * o ** 1.25) * np.sqrt(np.clip(1.32 - q ** 2 * (1.25 - .9 * o), 0, 2)) - H * .03 * (1 - o); d = (hh - np.abs(_Y - H * .47)) / (70 + 60 * o); m = np.clip(d, 0, 1); m = m * m * (3 - 2 * m); x = x * m[..., None] + np.float32((.010, .012, .022)) * (1 - m[..., None])
     left = n - i; last = DUR[k] - u
     for j, (t0, al, sh) in enumerate(words(k)):
-        f = (1.0 if k == 0 and u < .2 else ease(t0, t0 + .22, u)) * (ease(0, .14, last) if k not in (3,) else 1.0)
+        f = (1.0 if k == 0 and u < .2 else ease(t0, t0 + .22, u)) * (ease(0, .14, last) if k not in (3,) else 1.0) * (1 - ease(2.75, 3.0, u) if k == 7 else 1.0)          # his shirt hangs behind the last words: they make room for it
         if f > 0: x = x * (1 - (sh * f)[..., None]); x = x * (1 - (al * f)[..., None]) + np.float32((.93, .965, .985)) * (al * f)[..., None]
     return np.clip(x * 255 + .5, 0, 255).astype(np.uint8)
 
