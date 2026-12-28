@@ -392,7 +392,7 @@ def test_a_carousel_is_measured_without_the_reel_only_figures(tmp_path):
 
 
 def _with_collaborators(publisher, post_id, names):
-    item = next(i for i in publisher.outbox.items() if i["id"] == post.post_id)
+    item = next(i for i in publisher.outbox.items() if i["id"] == post_id)
     item["collaborators"] = names
     publisher.outbox.save(item)
 
@@ -532,7 +532,7 @@ def test_trials_and_normal_reels_take_turns_where_the_page_mixes(tmp_path):
     publisher, session = make(tmp_path, happy(FakeSession()))
     post = publisher.create_post(request(trial=True, trial_graduation="SS_PERFORMANCE"))
     item = next(i for i in publisher.outbox.items() if i["id"] == post.post_id)
-    before = {**item, "id": "igo-before", "status": "published", "trial": True, "published_at": "2020-01-01T00:00:00+00:00"}
+    before = {**item, "id": "igo-before", "video_url": "https://example.test/v/other.mp4", "status": "published", "trial": True, "published_at": "2020-01-01T00:00:00+00:00"}
     publisher.outbox.save(before)
     assert publisher._last_was_trial(item["channel_id"])
     sent = publisher.publish_due(send_next=True, trial_mix={item["channel_id"]})
