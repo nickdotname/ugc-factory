@@ -341,3 +341,11 @@ def test_the_model_is_told_what_the_video_is():
     about = json.loads((Path(__file__).resolve().parent.parent / "studio" / "reply_context.json").read_text(encoding="utf-8"))
     assert all(20 < len(v) < 260 for v in about.values()) and "missed spot" in about["vacuum"]
     assert len(R.post_context()) > 500
+
+
+def test_reels_of_his_face_are_his_to_answer(tmp_path, monkeypatch):
+    (tmp_path / "outbox").mkdir()
+    for k, about in (("a", "Dylan of Close Quarters, filmed on a boat"), ("b", "a synth pattern on a grid"), ("c", None)):
+        (tmp_path / "outbox" / ("igo-%s.json" % k)).write_text(json.dumps({"media_id": k, "trial": True, "about": about}), encoding="utf-8")
+    monkeypatch.setattr(R, "REPO", str(tmp_path))
+    assert R.trial_ids() == {"b", "c"}
