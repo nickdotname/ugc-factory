@@ -576,3 +576,15 @@ The dashboard's 5-minute run asked the link worker for `/stats`, 22 lists each: 
 UTC, `/connect/pickup` then answered 500 all day (tokens waited until the next day) and bio taps stood still. Now taps are
 asked for every 3 hours (`TAPS_EVERY`), and the connect worker also names waiting items in one key it can read without a list.
 The connect worker's name in Cloudflare is not `cq-connect`; `scripts/cloudflare_setup.py` finds it by its store.
+
+## A reel is 720p until enough people watch it (2026-12-28, Dylan: "this high def fix we tried to do hasnt worked still")
+- Every file we send is 1080x1920, and **Instagram itself makes only 720p and 360p at first**. The 1080p version is added once a reel is watched. Seen
+  happen: DheU8FBBa7x (nyc.daily.aesthetic) read 720 up to 28 minutes after it was posted and 1080 at 35, with nobody touching it. Of 160 reels with a view
+  count: 54 of 55 with 500+ views were 1080, 16 of 18 with 250-500, 51 of 73 with 100-250, none of 14 under 100. The same on pages that post straight to
+  Instagram (@close__quarters 10 of 12 at 720) and through Buffer (the.loose.change 6 of 12), so **moving a page off Buffer does not make it sharper**.
+- To read it: signed out, on instagram.com, `fetch('/reel/<code>/', {headers: {Accept: 'text/html'}})`: `original_width`, and the widest `<Representation>`
+  (`dash_baseline` = the first, plain set; `vp9` = the better set). Judge a reel's sharpness hours after it is posted, not in the first half hour.
+- A finer last encode of ours changes nothing in the 720p version (SSIM .9700 against .9693). What does: a cleaner drawing.
+- **three.js: average the samples of a pixel AFTER the light is squeezed.** Gary's scene was drawn in half floats with 4 samples and tone mapped in the finish, so
+  a lit sample (2 or 3) beside a dark one won the whole pixel and every edge was a staircase. `clay.html` squeezes by `1 + max` in the material and opens it in the finish.
+- **Bumps from `dFdx(height)` come out in 2x2 blocks**: ask the height again one pixel over instead, and leave out noise finer than a pixel.

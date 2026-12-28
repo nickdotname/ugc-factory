@@ -9,7 +9,7 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {what: [old, new]}}
+    strategy: {fail-fast: false, matrix: {what: [old, new, newpart]}}
     steps:
       - uses: actions/checkout@v4
         with: {ref: claude/gary-day-6-179838070520463}
@@ -20,9 +20,8 @@ jobs:
           pip install -q -r requirements.txt -r studio/requirements.txt segno
           bash studio/animkit/setup.sh
           if [ "${{ matrix.what }}" != old ]; then
-            git config user.name t; git config user.email t@t
-            git fetch -q origin main "$GITHUB_SHA" && git fetch -q --unshallow origin || true
-            git merge -q -m t "$GITHUB_SHA" || { git diff | head -80; exit 1; }
+            F=studio/animkit/skills/clay/clay.html; for r in "main base" "$GITHUB_SHA mine"; do set -- $r; git fetch -q --depth 1 origin $1; git show FETCH_HEAD:$F > $RUNNER_TEMP/$2.html; done
+            git merge-file $F $RUNNER_TEMP/base.html $RUNNER_TEMP/mine.html; grep -c 'fwidth' $F
           fi
           mkdir -p out; S=studio/songs/evil-close-quarters; V="--voices studio/show/voice/day6 --n 312"
           if [ "${{ matrix.what }}" = newpart ]; then
