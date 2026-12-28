@@ -6,7 +6,7 @@ on:
     branches: [hdt-try]
 permissions:
   contents: write
-concurrency: {group: hdt-try, cancel-in-progress: false}
+concurrency: {group: "hdt-try-${{ startsWith(github.event.head_commit.message, 'read') }}", cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -18,8 +18,8 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re
-          w = os.environ['M'].split('\n')[0].split() + ['', '']; what = w[0] if w[0] in ('read', 'stills', 'film') and re.fullmatch('[a-z]+', w[1]) else 'none'; film, w = w[1], [x for x in w[2:] if x]; jobs = []; nums = [x for x in w if re.fullmatch(r'\d+', x)]
-          if what == 'stills': f = w[0].split(','); assert all(x.isdigit() for x in f); k = min(4, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]; nums = [x for x in w[1:] if x.isdigit()]
+          w = os.environ['M'].split('\n')[0].split() + ['', '']; what = w[0] if w[0] in ('read', 'stills', 'film') and re.fullmatch('[a-z0-9]+', w[1]) else 'none'; film, w = w[1], [x for x in w[2:] if x]; jobs = []; nums = [x for x in w if re.fullmatch(r'\d+', x)]
+          if what == 'stills': f = w[0].split(','); assert all(x.isdigit() for x in f); k = min(6, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]; nums = [x for x in w[1:] if x.isdigit()]
           if what == 'film':
               n = json.load(open('studio/hdt/%s.json' % film))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = 18; e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:]) if y > x]
           nums += ['50', '16'][len(nums):]
@@ -39,7 +39,7 @@ jobs:
           bash scripts/apt_install.sh ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
-          python -u studio/hdt/read.py out/voice ${{ needs.plan.outputs.film }} 8
+          python -u studio/hdt/read.py out/voice ${{ needs.plan.outputs.film }} 6
       - env: {T: "${{ github.token }}"}
         run: bash studio/hdt/publish.sh
   draw:
@@ -57,7 +57,7 @@ jobs:
         with: {python-version: "3.13"}
       - run: |
           set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
-          pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy opencv-python-headless pillow
+          pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy opencv-python-headless pillow scikit-image
           python3 studio/hdt/${{ needs.plan.outputs.film }}.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E "@@|Error|error|File|line"
           ls -la out
       - env: {T: "${{ github.token }}"}
