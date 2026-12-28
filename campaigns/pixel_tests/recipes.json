@@ -225,6 +225,23 @@
     "coral",
     "sky"
    ]
+  },
+  "oddscene": {
+   "scene": [
+    "cats",
+    "washers",
+    "neighbors",
+    "sushi"
+   ],
+   "colour": [
+    "maple",
+    "black",
+    "jade"
+   ],
+   "credit": [
+    "persistent",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -7456,6 +7473,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s06_oddscene_8917.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "oddscene",
+   "seed": 8917,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "one sushi is still alive",
+    "answer": "the egg that starts in row 5"
+   },
+   "knobs": {
+    "scene": "sushi",
+    "colour": "black",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNq1lbFy20AMRD/GnyBO7ElK6WRPauHk9AJwdE0ClFvHR/cp6FqV6nxhFrTs0aRyYc3cUJTEI/dhgeXh+9Xfs3W4SU+3q6e75vDj6vD96ulu9edm9fvn1eGaWHK/pT4npoZUbbBRTWzQbmVFxtbNVTjnXkkyPpnzMkkWsZfy2tooebnOPX6wTOLiNBYz28Z9d0nctRfBbR/rapMSZ5qX/KrHombY5j74atMsV+9r2SzmhfPF8v91+CTXt9xBqhDQdtRsOwLFOODgyuCyCklG2oFDwBUruIBpcj/Y3l5VwMWi4MU1pjJiS0eZlbrkrYu5SLYQn+iD66HWsQi2mY8Plb6ei3guLVT01GTzlDXQ2mqcaoEo5Rw1ryonVbu8WOMiqGd70dFlkcIseMnwV3N1TeDvVXbJoT/ccr4fgotOXDxorbQNf+V4Ca7rFC32Zhk1aiWscbV9nThBu8AsR1/l8YMLft0yTIFa2kJe2MccrRpccjJLsAt9+DhOKM5chHMu0iFnz+7W2rEMm92Xc1EXflGoomZE+Z41ZmfwCaowMnj2IJOEce9ctLyVCUM0zw6Q0YdZeDZdrZeEM1MvwcXDMO0xsKjNWR/u4nqUBbM8tVZfLsLVb8OyQONmbE17RQqQFutRXkHZa2tTxMKJi4kAUvc2Ffjq+B59mNOJy0T7Agz4y11K2yFKhDn1My6KhPHodtxEx8qXyA0kRjc/raPGoraO0QAnuEAlRabWxz6/mUo4UBiEvMRcmIRlyzXtttiBf5EeiiGNSFTlHYA5pjWKoGe5Qej1KFeBjQUNeQkunkM+hIMLGgryC9qMNykmvtiE43M0TpiFyyIPQVAQ3QhDvBOW6xSVCOr46vGmULacNilHGEYQTXPOf3BJ0SM6EG+QnhVWfroP/wFx0GnG",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -7522,6 +7573,12 @@
    "miss": {
     "stage": 1.0,
     "drums": 0.0
+   }
+  },
+  "oddscene": {
+   "credit": {
+    "persistent": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -7742,6 +7799,23 @@
     "butter",
     "coral",
     "sky"
+   ]
+  },
+  "oddscene": {
+   "scene": [
+    "cats",
+    "washers",
+    "neighbors",
+    "sushi"
+   ],
+   "colour": [
+    "maple",
+    "black",
+    "jade"
+   ],
+   "credit": [
+    "persistent",
+    "none"
    ]
   }
  },
