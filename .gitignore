@@ -1,0 +1,6 @@
+.venv
+build/
+songs/
+models/
+__pycache__/
+videos/*/voice/*.wav

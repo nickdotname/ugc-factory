@@ -1,0 +1,16 @@
+numpy
+scipy
+pillow
+moderngl
+trimesh
+shapely
+scikit-image
+manifold3d
+fast-simplification
+networkx
+mapbox_earcut
+fonttools
+soundfile
+pyloudnorm
+sherpa-onnx
+rtree
