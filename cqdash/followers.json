@@ -135,6 +135,11 @@
 "followers": 605,
 "follows": 623,
 "media": 120
+},
+"2026-12-28": {
+"followers": 599,
+"follows": 620,
+"media": 121
 }
 },
 "cinema_ig": {
@@ -277,6 +282,11 @@
 "followers": 166,
 "follows": 99,
 "media": 71
+},
+"2026-12-28": {
+"followers": 166,
+"follows": 100,
+"media": 73
 }
 },
 "close_quarters_ig": {
@@ -411,6 +421,11 @@
 "media": 51
 },
 "2026-12-27": {
+"followers": 313,
+"follows": 3,
+"media": 51
+},
+"2026-12-28": {
 "followers": 313,
 "follows": 3,
 "media": 51
@@ -845,6 +860,11 @@
 "followers": 3021,
 "follows": 4436,
 "media": 118
+},
+"2026-12-28": {
+"followers": 3026,
+"follows": 4442,
+"media": 118
 }
 },
 "earth_ig": {
@@ -982,6 +1002,11 @@
 "followers": 230,
 "follows": 290,
 "media": 217
+},
+"2026-12-28": {
+"followers": 230,
+"follows": 287,
+"media": 218
 }
 },
 "eyetrick_ig": {
@@ -1403,6 +1428,11 @@
 "followers": 174,
 "follows": 182,
 "media": 60
+},
+"2026-12-28": {
+"followers": 175,
+"follows": 182,
+"media": 62
 }
 },
 "her_ig": {
@@ -2093,6 +2123,11 @@
 "followers": 280,
 "follows": 35,
 "media": 749
+},
+"2026-12-28": {
+"followers": 279,
+"follows": 36,
+"media": 750
 }
 },
 "nostalgia_ig": {
@@ -2230,6 +2265,11 @@
 "followers": 128,
 "follows": 45,
 "media": 127
+},
+"2026-12-28": {
+"followers": 128,
+"follows": 45,
+"media": 132
 }
 },
 "notes_ig": {
@@ -2661,6 +2701,11 @@
 "followers": 562,
 "follows": 276,
 "media": 123
+},
+"2026-12-28": {
+"followers": 555,
+"follows": 277,
+"media": 125
 }
 },
 "physics_ig": {
@@ -2797,6 +2842,11 @@
 "2026-12-27": {
 "followers": 640,
 "follows": 621,
+"media": 138
+},
+"2026-12-28": {
+"followers": 632,
+"follows": 620,
 "media": 138
 }
 },
@@ -2935,6 +2985,11 @@
 "followers": 116,
 "follows": 68,
 "media": 150
+},
+"2026-12-28": {
+"followers": 118,
+"follows": 68,
+"media": 160
 }
 },
 "races_ig": {
@@ -3219,6 +3274,11 @@
 "followers": 29,
 "follows": 28,
 "media": 95
+},
+"2026-12-28": {
+"followers": 29,
+"follows": 28,
+"media": 101
 }
 },
 "rocket_ig": {
@@ -3353,6 +3413,11 @@
 "media": 30
 },
 "2026-12-27": {
+"followers": 63,
+"follows": 35,
+"media": 30
+},
+"2026-12-28": {
 "followers": 63,
 "follows": 35,
 "media": 30
@@ -4089,5 +4154,5 @@
 }
 }
 },
-"updated": "2026-12-28T01:35:59.778005Z"
+"updated": "2026-12-28T03:47:14.655144Z"
 }
