@@ -16,8 +16,12 @@ SET.update(calm=dict(ex=(.25, .35, .3, .4), cfg=(.5, .45, .4, .5), pace=2.5), bl
 _G = {'a': "Just a little off the top. I don't know, honestly.", 'b': "I'd have to ask somebody.", 'c': "I stopped.", 'd': "I don't know who that is."}
 _R = {'a': "Off the top of what? Not for money.", 'b': "Is there anything you actually want?", 'c': "You used to sing.", 'd': "You should look."}
 _B = {'a': "So, what are we doing today? What do you do?", 'b': "Ah. Consulting. Big plans this weekend?", 'c': "Married! Nice.", 'd': "Good for you. I never could.", 'e': "There he is. Recognize him?", 'f': "That's the fade, man. You wanna see the back?"}
+# episode 3, the network
+_N = {'a': "Is there any signal out here? I've got one bar.", 'b': "So who invented it? So AI was always going to happen?", 'c': "Is it going to take my job?", 'd': "I send emails. About the other emails.", 'e': "Then what am I for?"}
+_D = {'a': "There has been signal here for four hundred million years. That's me.", 'b': "Nobody invents it. Things that connect, connect.", 'c': "First, cells. Then roots. Then cities. Then the thing in your hand.", 'd': "Somebody was always going to plug it in. What is your job?", 'e': "Let it have that.", 'f': "The roots never asked me that. You're the part that asks.", 'g': "Look down."}
+THREE = {'kid': _N, 'deep': _D}; SET.update(kid=dict(ex=(.5, .6, .55, .7), cfg=(.4, .35, .45, .35), pace=3.3), deep=dict(ex=(.4, .55, .45, .6), cfg=(.4, .35, .45, .35), pace=2.7))
 TWO = {'guy_soft': _G, 'calm': _R, 'suit': _B, 'blue': _B}
-STOCK = ('elder', 'blue', 'suit')
+STOCK = ('elder', 'blue', 'suit', 'kid', 'deep')
 
 
 def main(who, out, ep='1'):
@@ -25,10 +29,10 @@ def main(who, out, ep='1'):
     N.VOICES[who] = dict(SET[who], ref=who if who in STOCK else 'tell_guy_soft' if who == 'calm' else 'tell_' + who); os.makedirs(out, exist_ok=True); m, asr = N.models(); v = N.VOICES[who]; rec = []
     todo = dict(GUY if who.startswith('guy') else CLERK)
     if who == 'elder': todo.update(LAUGH)
-    if ep == '2': todo = TWO[who]
+    if ep != '1': todo = {'2': TWO, '3': THREE}[ep][who]
     for b, text in todo.items():
         N.conds(m, who)
-        for k in range(6 if ep == '2' else 5):
+        for k in range(5 if ep == '1' else 6):
             torch.manual_seed(31 + 97 * k + ord(b[0])); y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
             h = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
             f = '%s-%s%d' % (who, b, k); sf.write(os.path.join(out, f + '.flac'), y, sr); r = dict(f=f, text=text, dur=round(len(y) / sr, 2), heard=' '.join(x[0] for x in h), raw=h, words=N.fit(text, h) if h else [], pitch=N.pitch(y, sr)); rec.append(r); print('@@', f, r['dur'], r['pitch'], r['heard'], flush=True)

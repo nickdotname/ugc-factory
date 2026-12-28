@@ -25,7 +25,7 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re, sys
-          w = os.environ['M'].split('\n')[0].split(); ep = '2' if w[0] == 'ep2' else '1'; w = w[ep == '2':]; os.environ['PAINTED_EP'] = ep; print('ep=' + ep); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch') else 'none'; jobs = []; args = ''
+          w = os.environ['M'].split('\n')[0].split(); ep = w[0][2:] if re.fullmatch(r'ep\d', w[0]) else '1'; w = w[w[0].startswith('ep'):]; os.environ['PAINTED_EP'] = ep; print('ep=' + ep); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch') else 'none'; jobs = []; args = ''
           if what == 'read': jobs = [x for x in w[1:] if re.fullmatch(r'[a-z_]+', x)]
           elif what == 'keep': args = w[1] if re.fullmatch(r'\d+', w[1]) else ''
           elif what != 'none':
