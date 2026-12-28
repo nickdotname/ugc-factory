@@ -2603,6 +2603,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_pentip_22863.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "pentip",
+   "seed": 22863,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 23.45,
+    "t1": 34.116
+   },
+   "knobs": {
+    "work": "nga:565",
+    "ink": "rose",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "print": "eNq1VL1PFEEUz+1fcDt7Ut/s7Aqxm9nZC4kVs7sclt7eB1DCfXAUNi4c2GnuDhOwMeEOE7STzs6CUFgTTLAwNphIIYUJMXZ2JL7Zj7tT8SN+JJPNzLy3b36/3/vlpdVU+tulxBtEHM8r1cpugaR/khYuR2iDPb7++OC1ER8z5sXFMaaD0IOj90kIoZWdeTGF5D0hwjU7T3PyXtMWGzPV1gwN/6KTc71tmwmEcSo9luv08zSp1rk/KwSKq43lxE3lMpypNB7ZIyXmVSq7PmF0JJSxRtOckRDjVnQJOH2PRyE8XunvzImpVIT/5enp0ZkJpKhttje3Pn7OA2DKjc7u1uG7F8FdBXiJ6Vzn0fzec1BAoQwxi0CC5EW0GKT8KhiPKIzQLxhFpAb9KpWLPsHDBORYg/YhpqOsLpNVSNCIfMswmKUJzxZAyjSDtXzvyenbMxPryuLy3OGrT+cfZgsFJWua7a3N85PlIDAgJCYb1aV8sGICi/R42feM241pv4CojroBYbbtF7lwEJ6oQ4KwNGppWEdVSMjZcAN7UIxyQqnUQXJEigBBch42JNqsjoTtOTanDBDyYqWxsdZaXeGyjumuNlt+2ROWLFKrlNt3mgUHSqXoVa/TnO11JCPZLNPY28nD65Eawa3jkzcDWxr7B8uYhrphBZ7DOHW5eUaWhP17mT9cGIokLiXELXm1uuyX7DWSfQ+LSzzUIvBWlAlCMalViAE4rjf3HoahK27vzvr+s90IEkgRLFX692QoS3QgXpUOV+BRFmoeu10j0Tf6y6IhL4PLY2K2v+IY+nCjWy/5sfHwREWIRDdN2+7mBjLia81uYBUdmQkYhMsFD5FkLEeggQJFlw9Hje35kB95XlXB0gwrCWyU1vR/2a/veMm5kcxDrOsDhGDFGAAcJyrBgjSnHBQIHR02HNcqeq4qjcf7begmj3pRvNGqFVA8ajQd/O97bqwMlmOn5g9nLyOE4f/AC6YBIjoj6vAIxNQ4qsE9IFQTz4BVrBi8y2GCAa9QHH11ATGDRwidfN2ZUmO/ZbhuuA53I4MBWUa+4qUTHf8pry9NAvMv",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -3077,21 +3110,27 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "morph": 24,
    "pentip": 5,
+   "pens": 2,
+   "gears": null,
    "reveal": 159,
-   "mystery": null
+   "mystery": 1
   },
   "subjects": {
    "morph": 24,
    "pentip": 5,
+   "pens": 0,
+   "gears": 0,
    "reveal": 159,
    "mystery": 10
   },
   "extra": [
+   "gears",
    "mystery",
+   "pens",
    "pentip"
   ],
   "winners": []
