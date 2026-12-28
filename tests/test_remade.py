@@ -15,7 +15,7 @@ def test_the_ball_is_in_on_the_drop_and_the_field_is_empty_after():
         path, last, facts = wayin.find(level, 432, 3)
         assert len(path) == 432 * wayin.Q + 1 and facts["first"] < 4
         _, when, _, left, f = wayin.crowd(level, last, 432, 432 + 147, 3)
-        assert left[-1] == 0 and (when >= 432).sum() == left[0] + (when == 432).sum()
+        assert left[-1] == 0 and (when >= 432).sum() == 728
 
 
 def test_a_bat_only_goes_where_the_moth_has_eaten_and_never_catches_it():

@@ -60,9 +60,9 @@ def crowd(level, last, drop, n, seed, cap=360, speed=2.2, clear=3.4):
     """From the drop on: per frame the balls (x y vx vy), and for each block the frame it went and which way it was hit. The rate at which a block gives a ball is tuned until the field is empty `clear` seconds after."""
     L = lib(); best = None
     for give in (.15, .3, .5, .75, 1.0):
-        g, room, _ = board(level); B = np.zeros((cap, 4), np.float32); m = 5; a = np.arctan2(*(np.array([GH * C / 2, GW * C / 2]) - last[[1, 0]])) + np.linspace(-1.1, 1.1, m); B[:m, 0], B[:m, 1], B[:m, 2], B[:m, 3] = last[0], last[1], np.cos(a), np.sin(a);  when = np.full(GW * GH, -1, np.int32); way = np.zeros((GW * GH, 2), np.float32); fr = []; left = []
+        g, room, _ = board(level); g0 = g.copy(); B = np.zeros((cap, 4), np.float32); m = 5; a = np.arctan2(*(np.array([GH * C / 2, GW * C / 2]) - last[[1, 0]])) + np.linspace(-1.1, 1.1, m); B[:m, 0], B[:m, 1], B[:m, 2], B[:m, 3] = last[0], last[1], np.cos(a), np.sin(a);  when = np.full(GW * GH, -1, np.int32); way = np.zeros((GW * GH, 2), np.float32); fr = []; left = []
         for f in range(drop, n):
-            u = min(1.0, (f - drop) / 20.0); m = L.crowd(P(B), m, cap, P(g, ctypes.c_ubyte), GW, GH, F(C), F(BR), F(speed), Q, f, F(give), ctypes.c_uint(seed), P(when, ctypes.c_int), P(way), F(0)); fr.append(B[:m].copy()); left.append(int((g == 2).sum()))
+            u = min(1.0, (f - drop) / 20.0); m = L.crowd(P(B), m, cap, P(g, ctypes.c_ubyte), GW, GH, F(C), F(BR), F(speed), Q, f, F(give), ctypes.c_uint(seed), P(when, ctypes.c_int), P(way), F(0)); fr.append(B[:m].copy()); left.append(int((g == 2).sum())); lost = (g0 == 2) & (g != 2) & (when.reshape(g.shape) < 0); when[lost.ravel()] = f; way[lost.ravel()] = (0, -1)          # two at once: a ball in a corner
         z = next((k for k, v in enumerate(left) if v == 0), None); miss = abs((z if z is not None else len(left) + left[-1]) - clear * 30)
         if best is None or miss < best[0]: best = (miss, fr, when, way, left, dict(give=give, empty=z and round(z / 30, 2), left=left[-1], balls=m))
     return best[1:]
