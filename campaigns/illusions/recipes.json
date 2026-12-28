@@ -10635,6 +10635,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_turbine_353804.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "turbine",
+   "seed": 353804,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 126.2,
+    "land": 12.9,
+    "steps": 14,
+    "swap": 6.37,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "dusk",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNpTdBJRhCMXVacQBEpKUyutyGjryGhrU0tKNyvOMG+pcAei5nSzyZluYGQ2JdNtSnbY0Zz0Y9VhW7NB6Hpe+fO6sqWxaddy067nt/3Ib7seHfI8vux7funP/GlAdCJ+2u/65WD2st810/70n3hVv2xbLlDw+M78m2/mbf9TqlIcbprsrBzkpuJkqiIgJKSoJCSoCESMioqMAoJEIUUK/DUFl79q0pD99T065Xs+wl/b45ej+evX4PKXGbK/IJ5CxFcMkr9igP4qxeOvgYqvkjKIv8zA/jInKh0i+wuUDuH+ajsxpP2FSIdlzyH+iicuf/UNvL+Iy19l4PyF8BeB/DXw/sKfv1IR/ooh4C+6p0OzkvJwoNdKy8xA/koH+6vcjNR0+B0lHdIpfwEA761weg==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
