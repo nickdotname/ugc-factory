@@ -392,7 +392,7 @@ def test_a_carousel_is_measured_without_the_reel_only_figures(tmp_path):
 
 
 def _with_collaborators(publisher, post_id, names):
-    item = next(i for i in publisher.outbox.items() if i["id"] == post_id)
+    item = next(i for i in publisher.outbox.items() if i["id"] == post.post_id)
     item["collaborators"] = names
     publisher.outbox.save(item)
 
@@ -525,3 +525,16 @@ def test_a_paused_campaigns_held_post_is_cancelled_not_sent(tmp_path):
         assert hold({"video_url": "https://x/v/render-notes_date-2026-11-29/a.mp4"})
         assert hold({"video_url": "https://x/v/render-notes_her-2026-11-29/a.mp4"}) is None
         assert hold({"video_url": "https://elsewhere/a.mp4"}) is None
+
+
+def test_trials_and_normal_reels_take_turns_where_the_page_mixes(tmp_path):
+    """2026-12-28, @what.if.town: four trials in a day and nothing new on the profile."""
+    publisher, session = make(tmp_path, happy(FakeSession()))
+    post = publisher.create_post(request(trial=True, trial_graduation="SS_PERFORMANCE"))
+    item = next(i for i in publisher.outbox.items() if i["id"] == post.post_id)
+    before = {**item, "id": "igo-before", "status": "published", "trial": True, "published_at": "2020-01-01T00:00:00+00:00"}
+    publisher.outbox.save(before)
+    assert publisher._last_was_trial(item["channel_id"])
+    sent = publisher.publish_due(send_next=True, trial_mix={item["channel_id"]})
+    assert sent[0]["status"] == "published" and sent[0]["trial"] is False and sent[0]["trial_turn"]
+    assert not publisher._last_was_trial(item["channel_id"])                      # so the next one is a trial again

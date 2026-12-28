@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28: `trial_mix` on an account (@what.if.town first): trials and normal reels take turns at the send, so the profile always has something new. Four trials on 12-27 left it looking dead.
 - 2026-12-28 (Dylan approved the five object races and the three toys): from **2027-01-02** one object race a day on algorithm.races (`boarding|socks|phonebook|crossing|checkout`: 1, one shared slot, least recently posted first, none twice in 4 days; 10 -> 11 a day) and one toy a day on nostalgia (corner 2 -> 1). Until then they are booked by hand. New: a `style_quota` key may name several styles, and `posts_from:` on a nightly target ([[pipeline]]). The five films booked by hand are not made again: the nightly's seeds start at 1,000, theirs were 1 to 4.
 - 2026-12-28: scripts/read_comments.py + read_comments.yml, by hand: what people wrote under our posts, never who.
 - 2026-12-27 (Dylan: "keep doing other visual races ... with actual objects", then "Love all these other ideas as well!"): five races with everyday objects for algorithm.races, all **paused** until he has seen the samples: `phonebook`, `boarding`, `crossing`, `checkout`, `socks` (studio/realrace.py: finish on the song's biggest lift, render in parts that go on after a restart; studio/stage3d.py: the small 3D stage). Each shown race is picked to be close, and [[styles]] says how often each method really wins. [[styles]]
