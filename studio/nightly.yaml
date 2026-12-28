@@ -1157,7 +1157,9 @@ targets:
     # looks like sand, berry like pink); mint scooped 16,673 / 2,481. The fourth is the learner's. Pink waits its week (10,085 / 2,604 / 2,591).
     # 2026-12-27 page pass: scoop is every post past 16,000 and lilac/sand/mint/cocoa carry it; `rings: 4` had left no room for another pattern.
     # Three on rings, two on star or petals (cocoa petals 17,883, clay star 8,716, mint petals 2,484: one post each), every one scooped.
-    mix: {scene: {groove: 5}, pattern: {rings: 3, 'star|petals': 2}, material: {sand: 1, lilac: 1, mint: 1}, disturb: {scoop: 5}}
+    # 2026-12-28 Muse builder: lagoon scooped on star 155,987 in 17 h at 18 s watch (the page's longest, n=1); mint's last two 2,481 / 2,690.
+    # lagoon takes mint's fixed slot; mint goes back to the learner's free picks.
+    mix: {scene: {groove: 5}, pattern: {rings: 3, 'star|petals': 2}, material: {sand: 1, lilac: 1, lagoon: 1}, disturb: {scoop: 5}}
     # 2026-12-14 audit (21 days): every groove cell 2,259-12,603 median (scoop/sand 12,603, n=2), sisyphus 2,181-2,265,
     # ferro 450 (n=3, 58% skipped): ferro is off, so the fourth slot is groove or sisyphus.
     # black: 2026-12-21, n=12: median 2,314, 1 over 3,300, against sand's 8 of 10 (median 8,415): too dark on a phone
@@ -1729,7 +1731,7 @@ targets:
     trial: true
     experiment: true
     songs: {prologue: 3, epilogue_dismissal: 3}      # the two calm tracks carried 13 of stare's 16 good posts (see stare above)
-    per_night: 1               # Blender Cycles on the runner
+    per_night: 2               # 2026-12-28 Muse builder: 1 -> 2, measure's slot (reef 1,596 at 12 s watch, the page's longest; 1-2 a night render fine). Blender Cycles on the runner
     join: 30
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     style: hue
@@ -1743,19 +1745,23 @@ targets:
     # again inside a week it passed 800 on 4 of 14, new or rested on 12 of 13. 22 pairs now (13 before), so two or three a day never repeat.
     # 2026-12-22: the same two songs carry hue: 10 of 12 posts over 800, Passage 3 of 4, everything else 1 of 6 (small n, same way as stare).
     songs: {prologue: 2.5, epilogue_dismissal: 2.5, passage_waiting: 1.5}
-    per_night: 3               # 2026-12-24 Muse builder: 2 -> 3, measure's slot (munker/confetti 1,500-1,860 on 4 of their last 8; measure 118-248 on its last 4). 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
+    per_night: 2               # 2026-12-28 Muse builder: 3 -> 2, confetti only (above). 2026-12-24 Muse builder: 2 -> 3, measure's slot (munker/confetti 1,500-1,860 on 4 of their last 8; measure 118-248 on its last 4). 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
     join: 24
     # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
     # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
     # cobalt: 2026-12-22, bezold in cobalt 0 of 3 (median 183)
     # bezold: 2026-12-24 Muse builder, 0 of 8 over 250 since 12-14 (149-248) in every set, against munker/confetti 9 of 17 over 1,400
-    retire: {set: [cobalt, sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast, bezold]}
+    # munker: 2026-12-28 Muse builder, 1 of its last 8 past 250 since 12-21 (151-231, one 1,566) against confetti 4 of 7 past 1,400 (1,436-1,865).
+    # Its twelve pairs rest here (the pair decides the kind, nightly.py HUE_SETS), so every hue is confetti: 10 pairs resting 8 days is
+    # about one a day; a night with no rested pair makes one fewer (REPEAT_DAYS), never a repeat.
+    retire: {set: [cobalt, sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green,
+                   yb_red, rc_pink, gm_white, ob_yellow, om_teal, rg_gold, rb_violet, yb_green, gv_white, ym_orange, yv_pink, cm_white], kind: [contrast, bezold, munker]}
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     style: measure
     trial: true                # 2026-12-15: trial lane
     # 2026-12-22: chalk 1,502 / 1,731 / 1,775 against 118 / 146 / 165 / 248 on paper and blueprint (n = 7: a lean, not a rule).
     dice: {palette: {chalk: 3, paper: 1, blueprint: 1}}
-    per_night: 1               # 2026-12-24 Muse builder: 2 -> 1 (118 / 165 / 248 / 127 on its last four), a slot to hue. 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
+    per_night: 0               # 2026-12-28 Muse builder: 1 -> 0 (none of its last 8 past 250: 119-208, chalk too), its slot to afterglow. 2026-12-24 Muse builder: 2 -> 1 (118 / 165 / 248 / 127 on its last four), a slot to hue. 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
     retire: {kind: [shadow]}   # 2026-12-22: the shadow board, held until Dylan has seen it; take the line out to turn it on (and give it a weight in measure_video.py)
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
