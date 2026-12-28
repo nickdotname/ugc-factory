@@ -11917,6 +11917,77 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_medium_957649.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "medium",
+   "seed": 957649,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 2.1101,
+    "land": 8.8,
+    "scene": "fruit",
+    "lift": 1.2
+   },
+   "knobs": {
+    "scene": "fruit",
+    "season": "summer",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "print": "eNqtVO1PU2cUT5bsKyaLb8tiSUQTFWw/bImslJJsc2y8lCzbMo1QdHFOHJVgsjiZ2KExMU5QTFxoO3QTNqe0qFAc9rYYLa3Se58utKVUep+b0Hfae6+fR9vrznOBzD/A29PT83vOuafPc3/3/Lo29Gx44+DHG0/Ufn1I/X3P9jd7jm74zLrtG/XZg7XrO837ro3snzDfQp/sPfhz5TDVbqfbZ9CCo/btnlzp/Xzp44IyYrlwNlt6L7/ufkE1XVSPPVdeWV53L6/yFm/Ms7s7l0p+Wy6ZKHQsFI3up4qfAPId44Umd6H8RKTkCkC4Ma94MlBxKFNyJStDQT32sKIzo+jPKu7z1SGm6smIeshRPuasDuGGoGtnwFYecFUFUXUIVQUGy4O4MYQbg1hDUrAoyFDkMWaxKyobJwJEeBWKoogQZshFFjFm4ItYFrGY8UOSLMGPmKMwJ+Io8eILEbMMQ1OOXxkGyVlRfHidZZAIXQjg70QMDKlcuzjhFfD6ruI/0eIjX3bUlD6zN6G/VTQ+XT7+UUxbBras97K9k/OGI3PHy2I1D4S+Z3zv+bDhSEJXljdGikbvv/p3Y9qtMdVk8e5Coe/PpL5sUbm18ChXvD7DTjlS+q2LKlryP2OsM8wNR1z7Vv5ulL80jwzpwtTnMdVA8UZEuL4kPPolpf0g3fG0aJwvGB8s6c6ltB/mWz2FVk9ON7ykPRerGeb1Hl4/kdMPZ3VlmSaIPQW9Paezx7SHoWwt+15CO1Fo9crQY4viwRl20MfaFrALiFvANoijwItsDOtiWCSzJQBTDLtCGJAlsJTAYVjiMSNETbB52kr5rA6eQ/QojX/0jLRdcxkon40RapJivYcxpNgR0+3TvwuKONed5k4OdVUOX6iwY0Ma4MXKcUvdMGoP+wF2TVvqPagl7D8w529Jo+awszmMvpuDB8KdBp+Cen8z8aglxRFIPFTKQYbrznCXUpIqJtXEV00Xl5qSUlNCtqSkT+K+iNA9j40Eimfmhb4w7o4IHQmpNSnqwJOAFOvCGJ7FaJI00cadx7zWYw9G9NAzhtV266fjI3V2XBOTdgdRnZuB918Xk5QBYQuZF6QJiqWLkmJW2CLHqkWpdFFQEL9iomIWKwKCMrCWmpVINiap4ms1EMcE1SuxMrBvW2fbl2fbKidtPmwLde7dyXzb5mvb84eLweaTR9DzAUTTlq4ZzGFTH6Z6Can0KFDokFrlzi0+FtFCDTSMSx1JqeE2b5Sbty6/vJvAjdMC2fOcdDkjaRNR3SwcQWwi5xXrhng4y8rGFEmLZoxA2DCweXLIrBljFY8FZZBrSVvrp53NHqZ9ztU8h5rBh3F7Ch0I+VtSQCWhuz1ByLoUJq9Bd8rfkOTOZBg/hzkOr+gGxrkpGG0GYixgGGiWoeEDCoA4ohsMDYCFt1IUMOszmQZXdQOkgrozQNvILVBMURSUYsxRo9CNXrpMZXuxmHNALTv1xVLL4VXBgST6i4V/fU3K8UJ6CfY/5jnQyCowoodR63lUJUMxN2ndb7fC6Pgwyk5b1B7LAS/MGsxd2/qeo5v6L5Y/w1Eaefu/2tgP0LxjqGuXx7nnau2mftPmm6e293TtuWreNf53qZuvGzer7ad2XP3hnUNZxRNQY2clpG4ymnGi0g3BU5tvUhVua4Us2vVuRuO27gI9DxJh1wSd77vRmpjjarIia/uaNRDNhwBGQ2wMIZJN/Adhzr8d",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_medium_975148.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "medium",
+   "seed": 975148,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "t0": 45.4496,
+    "land": 8.0,
+    "scene": "oil",
+    "lift": 13.1,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "oil",
+    "dye": "sunday",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "print": "eNpd1c1P22YYAPBTCYHEt5WQmJwmofARoV3aUhpl2mUlgILUSRUryKlKpa0NslMpmdQGYQdhrwWkEGc4asuhxEmcASca56PjRIdNIi7jK7HZaSQhsfM37A1tt3WSZfm1XjvPz89HipMpeU0628CO9PbdLlHdkfLPo2k9ApbKWvqMoyM3WbIzoKw5j43h5ASdHKb3ZwLnkJMxrheeR7NTYhmij1vnImapcaBUbEijECZ1e40/JWUNqdoUORLKuYX8i/UTs9go8JQBLyyJZ5ti40BKwCij49UdBTyobhJlLVZYLoGlsoVVIDRhldStUnIkVbWhpyCwXIw0YMkp+mI0lpxYZ/p4ZjB0CMWYbpTpYWv++6XHA6fDNDOS4vvth7onu/oUNxwGtPdd4+JkWt1Ky6/FwpLrHNpX1u4fW+jIcPgYDtdnncfwfHaCzjrClJWuWPk90zZnCVId6KlNVjgsOabIr/jcFN0QQ6ROAGGrO/uVfpEyhvL+Ys4fLUMezoElDHP5x/yeGa0vpsrtODdWAlhgOdvE0uaiutU0gg1lfUjdKcmvhNxPqLyMlNxS5GZs380ztnQFSud+CGWszvM2+tSGSBTOjbLn0HjpmV3yuR5qA3m3/Qge39Xdn2715JelovvJ6eQ8c80Fwisszf+ljytLorwRZgbDJyZXwhqr+eeLw3TSwZLdiLzJV/txpjMYMaW4wbBPi3Om7dwkyIKQnAglh6O5GZA+Sfk5wBjw7D1Bfsk3DviEFUnDe+o7IT8Tqz9mi2OoNKNkxxCQ8dyseA4BoFSbjSkcUZ8l1C2psCSoGzxjpeUNPuumj3Q02eW5GC0xvW8rkFNaDBxBdPI2kZ3izyHPkW7g5DrRdPmdR/DArn5g7xpSeF067g/s6tnz9oBPL8nLzpo7LlMe0jKffxn73YAxtljpWSy/GOe+D3P3+Ow9TxlC9zoBh1fTKNUZzFjwiDGYHJOYIT7343ru0ducu6QKKMiXuiap7/aSt0onYMOooP4mVrtYdYetWpGyvtg4CFXMtLqFXIyBLlDUnXClj72wSZyDzboF+TmoakKcYEvuwFFbyNdGnMCBnDtVhpx1P32odwqWgLLkOYcI4PpD5/G2s8VJ16Fu4IFm/IE2wHS7FjrG72hcZIcz6QisdhKMhUhYiNNeNjOCczd5po/mbuCJvhjXG8ovxqRFlhtcyQ6vcH3s/qPoqonOP+OzE2+4XpZsj8qv+dJIXN5IRW4QoJV4y3izQX5lM0OC/MoV0mPqppi560oMpUqThOSXsndd8Z43mcFAxsFGBtd/6QsxFhy8P2IhuNEYaEPOEmB6QkxviDFgMT3GDdFCP5roQLxf2B9oicx1JzgzXw58c8W+asEWrjrJq+N3rtinNaivxTl9xX4HnDUI04mTBtSnQSktJjrojIMWb+PedjxtxIQhVugJNi/68LQBJ7V4Bgb3g4wxCqZB/tE21xmk2lONA7k2tlIb4sl2Vj1Q6n7PVyas/jQFsgkKtWqwF60i9+0cNySqW3xtZJvrRiKgpMFhmAPvZEwYpcWp1jkSBKZbiZswwCEN4D6e6EBXYZw3YmmYWO1Apluc3lZ81YB5NYjvMn4vILQ4H7YgH1zkpeu7Dy4j2AlcCKV1iSPANX/pCv7jEpou4nPXen5JLLzY5oxBSsfXZ6L1ZaVR2AOu+gwbhVYUMBDyKc729uTqQNXcHIbcdZzrf1OzsSB3wAU+5gcX1XThVOdHl/dzVxy4dOAX8TS88tGl/Z8L+eRyTrei1H/zZcLilzu9ba60g+YctHAb8+nwhAm4wkJPM3FpGGeA/ZOLggV1Uyi8eAtaDORL2cKr5hUwH0gtoe7wp9e+rprTYE5GbGD4Y+8hQj0AtYcnb4n1WVZ6mqL+dTVbdRXGmi5QNhqEhHGwBC7wB0HB2IIGXdBhZAfGwPiCAQUE0ojxRtBEn1yapmu6BfkbSV1zcQ==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12531,6 +12602,11 @@
     "blush",
     "mint",
     "noon"
+   ],
+   "dye": [
+    "marmalade",
+    "pea",
+    "sunday"
    ]
   },
   "gags": {
@@ -13297,6 +13373,11 @@
     "blush",
     "mint",
     "noon"
+   ],
+   "dye": [
+    "marmalade",
+    "pea",
+    "sunday"
    ]
   },
   "gags": {
