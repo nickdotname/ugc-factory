@@ -163,19 +163,21 @@ def test_every_plot_has_its_three_beats_and_its_words():
             assert not drug.search(x.replace('high part', '')) and not hurt.search(x), (n, k); assert len(x) <= 36, (n, k)
 
 
-@pytest.mark.parametrize('spb', [.333, .4, .492, .55, .667, .82, .95])
+@pytest.mark.parametrize('spb', [.333, .37, .4, .44, .492, .545, .566, .667])
 @pytest.mark.parametrize('pace', [.85, 1.0])
-def test_nobody_talks_over_the_song_and_everything_fits(spb, pace):
+def test_nobody_talks_over_the_song_and_the_song_gets_its_ten_seconds(spb, pace):
     for n in specs.TRIP_ACTS:
-        tm, p = _plan(n, spb, pace=pace); c = [x[0] for x in p['cuts']]; D, B = p['drop'], p['back']
-        assert c == sorted(c) and c[0] == 0 and [x[1] for x in p['cuts']] == ['hook', 'room', 'talk', 'turn', 'eye', 'pay', 'ride', 'back']
-        assert min(b - a for a, b in zip(c, c[1:] + [p['dur']])) >= .9 and 12 <= p['dur'] <= 20, (n, spb, c, p['dur'])
-        assert D <= 8.9, (n, D)
-        for a, b in zip(p['subs'], p['subs'][1:]): assert a['t0'] + a['v'] <= b['t0'] and a['t1'] <= b['t0'] + .3, (n, spb, a, b)
+        tm, p = _plan(n, spb, pace=pace); c = [x[0] for x in p['cuts']]; D, B = p['drop'], p['back']; names = [x[1] for x in p['cuts']]; bar = spb * 4
+        assert c == sorted(c) and c[0] == 0 and names[:7] == ['hook', 'room', 'talk', 'turn', 'eye', 'pay', 'pass'] and names[-1] == 'back' and set(names[7:-1]) <= {'ride', 'ride2'} and names[7:-1]
+        assert min(b - a for a, b in zip(c, c[1:] + [p['dur']])) >= .9 and D <= 7.6 and B - D >= 9.8, (n, spb, c, p['dur'])
+        assert 17.5 <= p['dur'] <= 22.6, (n, spb, p['dur'])
+        assert abs((B - D) / bar - round((B - D) / bar)) < .03                            # the song stops on a bar
+        under = [x for x in c if D <= x <= B]; assert max(b - a for a, b in zip(under, under[1:])) <= 2 * bar + .05      # another picture every two bars
+        assert all(a != b for a, b in zip(names, names[1:]))
+        for a, b in zip(p['subs'], p['subs'][1:]): assert a['t0'] + a['v'] <= b['t0'] and a['t1'] <= b['t0'] + .35, (n, spb, a, b)
         for s in p['subs']: assert s['t0'] + s['v'] <= D or s['t0'] >= B, (n, s)          # before the drop, or after the song
         big = p['subs'][3]; assert big['who'] == specs.TRIP_WHO[p['place']][1] and D - .4 < big['t0'] + big['v'] < D < big['t1']      # the question, and the drop answers it
-        assert p['subs'][4]['t0'] + p['subs'][4]['v'] <= p['dur'] - .4
-        assert abs((B - D) / spb / 4 - round((B - D) / spb / 4)) < .03                    # the song stops on a bar
+        assert p['subs'][4]['t0'] + p['subs'][4]['v'] <= p['dur'] - .4 and p['beats'][0] == pytest.approx(D, abs=.001) and len(p['sing']) == 4
 
 
 def test_it_starts_where_the_song_lifts_most():

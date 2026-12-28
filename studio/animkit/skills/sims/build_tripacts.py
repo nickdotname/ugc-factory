@@ -7,8 +7,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 import build_spirit as S
 
-DEFAULTS = dict(angle="game", people="place", dur=17.0, place='dinner', plotname='gravy', drop=8.0, back=14.0, room=2.0, turn=6.0, cuts=[], subs=[], real=[], title='', credit='', talker='', flavor='realm',
-                hue0=0.0, wedges=8, wallpaper='teal', shirt='#6a5136', duo='none', seed=1, grin=False, necks=True, scale=1, msaa=4, orbit=True, gag='')
+DEFAULTS = dict(angle="game", people="place", dur=17.0, place='dinner', plotname='gravy', drop=8.0, back=14.0, room=2.0, turn=6.0, cuts=[], beats=[], sing=[], subs=[], real=[], title='', credit='', talker='', flavor='realm',
+                hue0=0.0, wedges=8, wallpaper='teal', shirt='#6a5136', duo='none', seed=1, grin=False, necks=True, scale=.8, msaa=4, orbit=True, gag='')
 
 
 def check(spec):

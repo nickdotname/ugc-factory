@@ -204,6 +204,7 @@ TRIP_ACTS = {
     'second': _act('i sat down for a second', 'what time is it?', 'yes.', 'there goes the couch.', 'that was one second.', "the pizza's still hot."),
 }
 TRIP_WHO = {'dinner': ('MOM', 'ROAST', 'roast'), 'classroom': ('TEACHER', 'X', 'x'), 'funeral': ('AUNT', 'GRANDMA', 'grandma'), 'home': ('LAMP', 'LAMP', 'the lamp')}      # who answers, who asks at the drop, its name
+TRIP_SING = {'dinner': ['pass', 'the', 'salt', ''], 'classroom': ['pass', 'it', 'on', ''], 'funeral': ['one', 'for', 'grandma', ''], 'home': ['one', 'more', 'slice', '']}      # what everybody mouths on the beat while the thing crosses the universe (written, not voiced: the song is playing)
 TRIP_DUO = ['santa', 'elf', 'none', 'none']       # the two hats in at most half of them (2026-12-28)
 TRIP_PLOT = {pl: ps[0] for pl, ps in TRIP_PLOTS.items()}          # each place's first
 NPC_VOICE = {'AUNT': 'af_sarah', 'TEACHER': 'bm_george', 'MOM': 'af_nicole', 'DAD': 'am_adam'}

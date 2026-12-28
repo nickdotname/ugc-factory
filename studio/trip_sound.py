@@ -9,8 +9,8 @@ SR = 48000
 # one voice a person: (Kokoro voice, pitch, speed). The roast is deep and kind; grandma is small and glad
 VOICES = {'OUTER': ('am_michael', 1.0, 1.06), 'INNER': ('am_michael', .95, 1.0), 'MOM': ('af_heart', 1.0, 1.05), 'TEACHER': ('bm_george', .97, 1.08), 'AUNT': ('af_sarah', .97, 1.02),
           'ROAST': ('am_onyx', .82, 1.12), 'GRANDMA': ('bf_emma', 1.07, 1.0), 'X': ('am_puck', 1.22, .95), 'LAMP': ('bm_lewis', .9, 1.05)}
-LEVEL = {'INNER': -19.0}                              # LUFS of a voice; the others VOICE
-VOICE, TAIL = -16.5, .1
+LEVEL = {'INNER': -15.0}                              # LUFS of a voice; the others VOICE
+VOICE, TAIL = -12.8, .1
 
 
 def _bp(x, lo, hi):

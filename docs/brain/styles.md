@@ -1253,8 +1253,9 @@ explanation.
   waterdrop, bolt, eyes, beard, mug... `rope` takes a point as `a` or `b`; a counter counts up, may start late, and takes `pre='$'`.
 - **tripintro `acts: three`** (2026-12-28, the night's cut; one and four are the older ones, at 0 in `dice`): `studio/trip_acts.py` sets the clock, `tripacts.html` draws it,
   words in `specs.TRIP_ACTS` (six a plot: title, ask, says, know, big, last). Before the drop every shot is as long as its line: hook (his face, huge pupils, the thing over his shoulder,
-  a title of 3 to 7 words), room, whoever answers, every head turning on a long neck, into his eye, where the thing asks its question in the dark. 8.2 s at most, else the lines are read faster.
-  Then the bar line where the song lifts most: the thing is huge (`pay`), the ride with him whole in front (`flavor`), about 6 s, to a bar. Then the first picture with nothing wrong, the last
+  a title of 3 to 7 words), room, whoever answers, every head turning on a long neck, into his eye, where the thing asks its question in the dark. 7 s at most, else the lines are read faster.
+  Then the bar line where the song lifts most: at least 10 s of song in whole bars, another picture every two: the thing is huge (`pay`), everybody on long necks mouths `TRIP_SING` a word a beat
+  while he throws something across the universe (`pass`: salt, a paper plane, flowers, pizza), the ride with him whole in front (`flavor`; a fast song gets a second one). Then the first picture with nothing wrong, the last
   line in the quiet, and its last half second becomes frame one. The things: a roast that is awake (dinner), the sum that walks off the board (classroom), grandma's portrait (funeral), a lamp
   (home; the television and the plant look too). The sign `reality 12%` is the only HUD.
   **Sound** (`trip_sound.py`): one free Kokoro voice a person (`VOICES`: voice, pitch, speed), dry, no reverb; the room's own noises (cutlery, a clock, chalk, a lamp's hum) stop dead when the heads
