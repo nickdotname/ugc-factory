@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:56:36.415456Z",
+  "generated_at": "2026-12-28T13:26:45.615906Z",
   "items": [
     {
       "id": "d6c9635e-d362-40b2-9d1b-e680ca3151de",
@@ -36,59 +36,6 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "503d5d11-1a3f-45ea-b81d-202708b69343",
-      "scheduled_for": "2026-12-26T13:35:00-05:00",
-      "rendered_at": "2026-12-26T09:34:05.985150Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/503d5d11-1a3f-45ea-b81d-202708b69343.mp4",
-      "caption": "the line knows something you don't yet\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.383,
-        "anchor_y": 0.672,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
       "posts": [
         {
           "account": "earth_ig",
@@ -161,493 +108,6 @@
       "last_error": null
     },
     {
-      "id": "4e8d4aed-e637-4d67-bacd-588fe3f77f10",
-      "scheduled_for": "2026-12-26T20:35:00-05:00",
-      "rendered_at": "2026-12-26T09:34:05.985150Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/4e8d4aed-e637-4d67-bacd-588fe3f77f10.mp4",
-      "caption": "it isn't an opinion. it's a count\nunited states map · every state · maps · data map\n🎧 Silver and Gold – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.625,
-        "anchor_y": 0.554,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2732b8f4-8343-4710-a745-2522e6931af3",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T22:35:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ce247fb3-ac87-4bda-9b93-3b5037d333a4",
-      "scheduled_for": "2026-12-26T21:35:00-05:00",
-      "rendered_at": "2026-12-26T09:34:05.985150Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/ce247fb3-ac87-4bda-9b93-3b5037d333a4.mp4",
-      "caption": "your road trip crosses a border you can't see\n[us map] [states] [map of the united states] [data visualization]\n🎧 Talk – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
-      "title": null,
-      "parts": {
-        "hook": "hook_18.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.67,
-        "anchor_y": 0.36,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5d72e825-fa88-4a10-9e06-6a4ac34abfba",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T15:35:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e5c9f1df-77fa-4bc6-af1e-db9c0226523e",
-      "scheduled_for": "2026-12-26T22:35:00-05:00",
-      "rendered_at": "2026-12-26T09:34:05.985150Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/e5c9f1df-77fa-4bc6-af1e-db9c0226523e.mp4",
-      "caption": "three kilometres down, almost half the planet is dry land\n🎧 Talk – @close__quarters #earth #ocean #geography #maps #dataviz",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.695,
-        "anchor_y": 0.37,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style drain is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "75292386-818e-417a-838f-c00674770511",
-      "scheduled_for": "2026-12-27T12:35:00-05:00",
-      "rendered_at": "2026-12-26T11:08:43.686713Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/75292386-818e-417a-838f-c00674770511.mp4",
-      "caption": "flat maps have been lying to you about size\n[country size comparison] [true size map] [geography] [maps]\n🎧 Evil Close Quarters – @close__quarters #maps #geography #truesize #dataviz #earth",
-      "title": null,
-      "parts": {
-        "hook": "hook_25.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.305,
-        "anchor_y": 0.654,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style fits is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "33ade0c7-233d-4b8f-94b8-1e17f1d21e48",
-      "scheduled_for": "2026-12-27T13:35:00-05:00",
-      "rendered_at": "2026-12-26T11:08:43.686713Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/33ade0c7-233d-4b8f-94b8-1e17f1d21e48.mp4",
-      "caption": "the map you know stops at the surface\n🎧 Prologue: Before – @close__quarters #earthscience #geography #3d #data",
-      "title": null,
-      "parts": {
-        "hook": "hook_21.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.448,
-        "anchor_y": 0.675,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style under is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a6668c88-d464-4d7c-be8c-9b0b4d14f903",
-      "scheduled_for": "2026-12-27T14:35:00-05:00",
-      "rendered_at": "2026-12-26T11:08:43.686713Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/a6668c88-d464-4d7c-be8c-9b0b4d14f903.mp4",
-      "caption": "every state, counted. one colour each\n[us map] [states] [map of the united states] [data visualization]\n🎧 Full Ride – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.27,
-        "anchor_y": 0.746,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "79260eff-bc81-4327-8973-5c71cb5b8666",
-      "scheduled_for": "2026-12-27T15:35:00-05:00",
-      "rendered_at": "2026-12-26T11:08:43.686713Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/79260eff-bc81-4327-8973-5c71cb5b8666.mp4",
-      "caption": "look how much room there is\n🎧 Evil Close Quarters – @close__quarters #maps #data #cities #geography",
-      "title": null,
-      "parts": {
-        "hook": "hook_24.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.505,
-        "anchor_y": 0.534,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style people is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "eac2cb1d-4bf3-4ca0-a01b-067eaf1af031",
-      "scheduled_for": "2026-12-27T16:35:00-05:00",
-      "rendered_at": "2026-12-27T09:33:45.752454Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/eac2cb1d-4bf3-4ca0-a01b-067eaf1af031.mp4",
-      "caption": "water only knows one direction\n[river map] [drainage basin] [where rivers go] [3d map]\n🎧 Evil Close Quarters – @close__quarters #geography #rivers #3dmap #earth #science",
-      "title": null,
-      "parts": {
-        "hook": "hook_28.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.383,
-        "anchor_y": 0.619,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 13500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1a1cefd3-7430-4057-9a34-bdd042991a9f",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T17:35:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "54d64807-1393-45a8-b267-590739f042e8",
-      "scheduled_for": "2026-12-27T17:35:00-05:00",
-      "rendered_at": "2026-12-27T09:33:45.752454Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/54d64807-1393-45a8-b267-590739f042e8.mp4",
-      "caption": "every point on this line happened\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_23.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.525,
-        "anchor_y": 0.293,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9578f781-7ba3-4af7-ad3b-4d5475deaf79",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T18:35:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "e4ed5843-0ecc-4d83-9ead-a98d2f05ece5",
       "scheduled_for": "2026-12-27T18:35:00-05:00",
       "rendered_at": "2026-12-27T09:33:45.752454Z",
@@ -701,38 +161,38 @@
       "last_error": null
     },
     {
-      "id": "4fd33423-630d-4e21-a2d7-b9741f097a23",
-      "scheduled_for": "2026-12-27T19:35:00-05:00",
-      "rendered_at": "2026-12-27T09:33:45.752454Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/4fd33423-630d-4e21-a2d7-b9741f097a23.mp4",
-      "caption": "it starts like nothing and ends like a drawing\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "86cf588f-f72f-4e8f-b9ed-3e8c22c10bc5",
+      "scheduled_for": "2026-12-28T12:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/86cf588f-f72f-4e8f-b9ed-3e8c22c10bc5.mp4",
+      "caption": "a day, a year or four centuries, sped up to the song\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_26.mp4",
+        "hook": "hook_23.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.43,
-        "anchor_y": 0.591,
+        "anchor_x": 0.358,
+        "anchor_y": 0.487,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 7500,
       "posts": [
@@ -754,42 +214,42 @@
       "last_error": null
     },
     {
-      "id": "093f6e72-2111-4b99-a2e9-d4c7d24d2449",
-      "scheduled_for": "2026-12-27T20:35:00-05:00",
-      "rendered_at": "2026-12-27T09:33:45.752454Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/093f6e72-2111-4b99-a2e9-d4c7d24d2449.mp4",
-      "caption": "the map, one state on every beat\n🎧 Myth of Sisyphus – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "id": "6334deb4-1631-4e6f-b8c3-697904832d01",
+      "scheduled_for": "2026-12-28T13:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/6334deb4-1631-4e6f-b8c3-697904832d01.mp4",
+      "caption": "water keeps every map honest\nrivers · watershed · continental divide · geography\n🎧 Myth of Sisyphus – @close__quarters #geography #rivers #3dmap #earth #science",
       "title": null,
       "parts": {
-        "hook": "hook_15.mp4",
+        "hook": "hook_17.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.558,
-        "anchor_y": 0.332,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.675,
+        "anchor_y": 0.638,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "cover_at_ms": 12500,
+      "cover_at_ms": 16500,
       "posts": [
         {
           "account": "earth_ig",
@@ -809,24 +269,79 @@
       "last_error": null
     },
     {
-      "id": "a6d65ec3-ab71-4c97-80a8-1ac827c4e0d0",
-      "scheduled_for": "2026-12-27T21:35:00-05:00",
-      "rendered_at": "2026-12-27T09:33:45.752454Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/a6d65ec3-ab71-4c97-80a8-1ac827c4e0d0.mp4",
-      "caption": "was your state the one you expected?\n[us map] [states] [map of the united states] [data visualization]\n🎧 Silver and Gold – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "id": "1fafb1f5-b966-451b-9cdc-3d9154e9610d",
+      "scheduled_for": "2026-12-28T14:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/1fafb1f5-b966-451b-9cdc-3d9154e9610d.mp4",
+      "caption": "i would like to know which way i would have rolled\nriver map · drainage basin · where rivers go · 3d map\n🎧 Prologue: Before – @close__quarters #earth #rivers #geography #maps #dataviz",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_26.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.634,
-        "anchor_y": 0.462,
+        "anchor_x": 0.64,
+        "anchor_y": 0.46,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10000,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "171a5baf-5dfe-4478-95a5-81b5cec126bf",
+      "scheduled_for": "2026-12-28T18:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/171a5baf-5dfe-4478-95a5-81b5cec126bf.mp4",
+      "caption": "keep your eye on the count, not the colours\n🎧 Notta Problem – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_22.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.75,
+        "anchor_y": 0.419,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -835,16 +350,16 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "cover_at_ms": 12500,
+      "cover_at_ms": 9000,
       "posts": [
         {
           "account": "earth_ig",
@@ -864,40 +379,40 @@
       "last_error": null
     },
     {
-      "id": "45144dbe-5247-41eb-8866-3c472fe2d146",
-      "scheduled_for": "2026-12-27T22:35:00-05:00",
-      "rendered_at": "2026-12-27T09:33:45.752454Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/45144dbe-5247-41eb-8866-3c472fe2d146.mp4",
-      "caption": "two things, fifty states, no ties\n🎧 Full Ride – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "id": "a8482a22-2fd1-4e93-9682-1e0332988845",
+      "scheduled_for": "2026-12-28T19:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/a8482a22-2fd1-4e93-9682-1e0332988845.mp4",
+      "caption": "your state picked a side. so did your neighbor\nunited states map · every state · maps · data map\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_30.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.63,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.74,
+        "anchor_y": 0.711,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters, off the album EDUCATION",
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
       "cover_at_ms": 12500,
       "posts": [
@@ -919,26 +434,26 @@
       "last_error": null
     },
     {
-      "id": "cc92205c-4cef-4265-baf4-322c9ab4b56f",
-      "scheduled_for": "2026-12-28T12:35:00-05:00",
-      "rendered_at": "2026-12-27T11:50:19.689875Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/cc92205c-4cef-4265-baf4-322c9ab4b56f.mp4",
-      "caption": "every number here is counted from noaa's map of the sea floor\n🎧 Talk – @close__quarters #earth #ocean #geography #maps #dataviz",
+      "id": "44bd1846-4c23-4d09-ab8c-d8f71e5ba95d",
+      "scheduled_for": "2026-12-28T20:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/44bd1846-4c23-4d09-ab8c-d8f71e5ba95d.mp4",
+      "caption": "the shape only shows at the end\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_19.mp4",
+        "hook": "hook_20.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.568,
+        "anchor_x": 0.43,
+        "anchor_y": 0.283,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -952,150 +467,42 @@
       "variants": {},
       "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 6000,
+      "cover_at_ms": 3500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "cancelled",
+          "status": "pending",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": "not booked: style drain is dropped (per_night 0 in studio/nightly.yaml)",
+          "last_error": null,
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "cancelled",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "f58f6d34-7cd8-4e92-9a44-ab368f797e52",
-      "scheduled_for": "2026-12-28T13:35:00-05:00",
-      "rendered_at": "2026-12-27T11:50:19.689875Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/f58f6d34-7cd8-4e92-9a44-ab368f797e52.mp4",
-      "caption": "true size, one country at a time\n🎧 Prologue: Before – @close__quarters #maps #geography #truesize #dataviz #earth",
+      "id": "25de2873-bab1-41b1-bf41-b0e8a5aacc10",
+      "scheduled_for": "2026-12-28T21:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/25de2873-bab1-41b1-bf41-b0e8a5aacc10.mp4",
+      "caption": "watch the dot\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_24.mp4",
+        "hook": "hook_16.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.436,
-        "anchor_y": 0.625,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style fits is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "942a8c40-ce6b-41b8-8940-7c580d1fcc0e",
-      "scheduled_for": "2026-12-28T14:35:00-05:00",
-      "rendered_at": "2026-12-27T11:50:19.689875Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/942a8c40-ce6b-41b8-8940-7c580d1fcc0e.mp4",
-      "caption": "700 km down and it's still cracking\n🎧 Evil Close Quarters – @close__quarters #science #platetectonics #dataviz #map",
-      "title": null,
-      "parts": {
-        "hook": "hook_27.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.664,
-        "anchor_y": 0.364,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style under is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2806c554-0aff-42eb-aa2a-f5e878d34755",
-      "scheduled_for": "2026-12-28T15:35:00-05:00",
-      "rendered_at": "2026-12-27T11:50:19.689875Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-27/2806c554-0aff-42eb-aa2a-f5e878d34755.mp4",
-      "caption": "empty is relative\n🎧 Evil Close Quarters – @close__quarters #dataviz #map #earth #geographyfacts",
-      "title": null,
-      "parts": {
-        "hook": "hook_29.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.419,
-        "anchor_y": 0.464,
+        "anchor_x": 0.707,
+        "anchor_y": 0.53,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -1104,30 +511,83 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 11500,
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "cancelled",
+          "status": "pending",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": "not booked: style people is dropped (per_night 0 in studio/nightly.yaml)",
+          "last_error": null,
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "cancelled",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "90a70cbb-49ee-42e0-8ea2-cd3b82a7fdd4",
+      "scheduled_for": "2026-12-28T22:35:00-05:00",
+      "rendered_at": "2026-12-28T09:35:36.808186Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/90a70cbb-49ee-42e0-8ea2-cd3b82a7fdd4.mp4",
+      "caption": "it looks random until the line comes round\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_25.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.636,
+        "anchor_y": 0.295,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

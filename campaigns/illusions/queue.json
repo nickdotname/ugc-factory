@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:56:39.867288Z",
+  "generated_at": "2026-12-28T13:26:59.037144Z",
   "items": [
     {
       "id": "54bcaf46-b366-426a-bf64-1fe2f63485a5",
@@ -324,106 +324,6 @@
       "last_error": null
     },
     {
-      "id": "54938aaa-d824-47c6-8030-6e1170a08ad7",
-      "scheduled_for": "2026-12-26T22:06:40-05:00",
-      "rendered_at": "2026-12-26T09:35:13.904075Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/54938aaa-d824-47c6-8030-6e1170a08ad7.mp4",
-      "caption": "every one of them turns the same way. nearly\n[find the difference] [optical puzzle] [perception] [brain teaser]\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #puzzle #brainteaser #spottheodd #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_24.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.395,
-        "anchor_y": 0.283,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bc81e54c-53c5-40a4-996c-3a09233a9363",
-      "scheduled_for": "2026-12-27T12:20:00-05:00",
-      "rendered_at": "2026-12-27T09:34:40.300012Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/bc81e54c-53c5-40a4-996c-3a09233a9363.mp4",
-      "caption": "it is called motion silencing. two researchers described it in 2011\n[optical illusion] [motion silencing] [perception] [rotation illusion]\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.611,
-        "anchor_y": 0.581,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10000,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "852094e6-0136-47cd-a2db-3064fa4835b5",
       "scheduled_for": "2026-12-27T13:33:20-05:00",
       "rendered_at": "2026-12-26T09:35:13.904075Z",
@@ -534,186 +434,6 @@
       "last_error": null
     },
     {
-      "id": "13918235-c573-42dc-878b-6f79d06cde9a",
-      "scheduled_for": "2026-12-27T16:00:00-05:00",
-      "rendered_at": "2026-12-27T09:34:40.300012Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/13918235-c573-42dc-878b-6f79d06cde9a.mp4",
-      "caption": "both answers fit every frame\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #perception #windturbine #mindtricks",
-      "title": null,
-      "parts": {
-        "hook": "hook_27.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.266,
-        "anchor_y": 0.417,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8000,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3917f22a-f0e8-48e9-ba0a-64a3be6a2b25",
-      "scheduled_for": "2026-12-27T17:13:20-05:00",
-      "rendered_at": "2026-12-27T09:34:40.300012Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/3917f22a-f0e8-48e9-ba0a-64a3be6a2b25.mp4",
-      "caption": "your brain picks a direction before you get a say\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_22.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.417,
-        "anchor_y": 0.617,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 6500,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e0c29675-b5ab-4e7e-9031-273b23f5f7fe",
-      "scheduled_for": "2026-12-27T18:26:40-05:00",
-      "rendered_at": "2026-12-27T09:34:40.300012Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/e0c29675-b5ab-4e7e-9031-273b23f5f7fe.mp4",
-      "caption": "there is no right answer in these dots\npoint light walker · biological motion · optical illusion · perception\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_24.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.489,
-        "anchor_y": 0.532,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 9500,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b9fcb953-73c5-49e2-844a-7f313f92e1ce",
-      "scheduled_for": "2026-12-27T19:40:00-05:00",
-      "rendered_at": "2026-12-27T09:34:40.300012Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/b9fcb953-73c5-49e2-844a-7f313f92e1ce.mp4",
-      "caption": "you and whoever's next to you may not agree on this\nmotion binding · moving square illusion · optical illusion · perception\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.321,
-        "anchor_y": 0.623,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 6000,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "9a202856-f6aa-4bc4-a890-fa1d75e90b3c",
       "scheduled_for": "2026-12-27T20:53:20-05:00",
       "rendered_at": "2026-12-27T11:50:14.761083Z",
@@ -750,7 +470,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -793,7 +523,17 @@
       "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -802,24 +542,24 @@
       "last_error": null
     },
     {
-      "id": "bc1aa720-a49b-445f-9e94-ab5c482cf01c",
+      "id": "d24f68cb-1b35-4136-ad94-e16ed7690f87",
       "scheduled_for": "2026-12-28T12:20:00-05:00",
-      "rendered_at": "2026-12-27T11:50:14.761083Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/bc1aa720-a49b-445f-9e94-ab5c482cf01c.mp4",
-      "caption": "watch it again and try to see it turn the other way\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #perception #mindtricks #shadow",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/d24f68cb-1b35-4136-ad94-e16ed7690f87.mp4",
+      "caption": "the top edge is a curve that lines up twice, once for you and once for the mirror\nmirror illusion · optical illusion · ambiguous object · geometry\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #mindtricks #mirror",
       "title": null,
       "parts": {
-        "hook": "hook_19.mp4",
+        "hook": "hook_31.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.256,
-        "anchor_y": 0.489,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.597,
+        "anchor_y": 0.607,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -828,16 +568,16 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "cover_at_ms": 6000,
+      "cover_at_ms": 5500,
       "posts": [],
       "captions": {},
       "titles": {},
@@ -883,7 +623,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -926,7 +676,17 @@
       "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -969,7 +729,17 @@
       "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1014,7 +784,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1059,7 +839,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1104,6 +894,61 @@
         "kw": "line"
       },
       "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "82204357-d805-40b6-a318-1d9914bfa44b",
+      "scheduled_for": "2026-12-28T20:53:20-05:00",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/82204357-d805-40b6-a318-1d9914bfa44b.mp4",
+      "caption": "knowing how it works does not switch it off\n[mind trick] [visual illusion] [colour change] [peripheral vision]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "parts": {
+        "hook": "hook_29.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.603,
+        "anchor_y": 0.477,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8000,
       "posts": [],
       "captions": {},
       "titles": {},
@@ -1113,22 +958,376 @@
       "last_error": null
     },
     {
-      "id": "fc27eebd-4029-4413-92f8-d8e9f8079e09",
-      "scheduled_for": "2026-12-28T20:53:20-05:00",
-      "rendered_at": "2026-12-27T11:56:39.867288Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-27/fc27eebd-4029-4413-92f8-d8e9f8079e09.mp4",
-      "caption": "every ball kept its own clock from the first second to the last\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "id": "0fae9d33-c9e7-455d-8614-2cc6fc5611a9",
+      "scheduled_for": "2026-12-28T22:06:40-05:00",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/0fae9d33-c9e7-455d-8614-2cc6fc5611a9.mp4",
+      "caption": "a silhouette has no front and no back\nwind turbine · optical illusions · visual perception · brain teaser\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #windturbine #mindtricks",
       "title": null,
       "parts": {
-        "hook": "hook_15.mp4",
+        "hook": "hook_32.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.421,
-        "anchor_y": 0.507,
+        "anchor_x": 0.679,
+        "anchor_y": 0.372,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3ca4c4c5-2c9e-4968-a493-d53a935406c3",
+      "scheduled_for": "2026-12-29T12:20:00-05:00",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/3ca4c4c5-2c9e-4968-a493-d53a935406c3.mp4",
+      "caption": "same speed, same turn, one exception\n🎧 Prologue: Before – @close__quarters #opticalillusion #puzzle #brainteaser #spottheodd #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_28.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.509,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a733e825-649b-4f25-8f76-a5a61dc9f384",
+      "scheduled_for": "2026-12-29T13:33:20-05:00",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/a733e825-649b-4f25-8f76-a5a61dc9f384.mp4",
+      "caption": "look away for a second and it may be going the other way\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "parts": {
+        "hook": "hook_26.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.554,
+        "anchor_y": 0.538,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5c3de999-f864-4286-8454-81bde0148a2a",
+      "scheduled_for": "2026-12-29T14:46:40-05:00",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/5c3de999-f864-4286-8454-81bde0148a2a.mp4",
+      "caption": "there's no right answer in the file\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_21.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.613,
+        "anchor_y": 0.35,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5b405445-a6cf-46ae-8bc3-9f5f985f8056",
+      "scheduled_for": "2026-12-29T16:00:00-05:00",
+      "rendered_at": "2026-12-28T09:34:30.530406Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/5b405445-a6cf-46ae-8bc3-9f5f985f8056.mp4",
+      "caption": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Talk – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_22.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.303,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9c0b56a9-34cf-4a15-b9de-60be815f1902",
+      "scheduled_for": "2026-12-29T17:13:20-05:00",
+      "rendered_at": "2026-12-28T11:33:43.285969Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/9c0b56a9-34cf-4a15-b9de-60be815f1902.mp4",
+      "caption": "you have seen a lot of faces and none of them were inside out\nhollow mask · optical illusions · visual perception · psychology\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #hollowface #perception #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_27.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.57,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "73ceddaa-6d11-4719-bd88-89a212efeb09",
+      "scheduled_for": "2026-12-29T18:26:40-05:00",
+      "rendered_at": "2026-12-28T11:33:43.285969Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/73ceddaa-6d11-4719-bd88-89a212efeb09.mp4",
+      "caption": "there is no perspective in it, so both ways are the same picture\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "parts": {
+        "hook": "hook_30.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.634,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "20985640-297d-4459-afba-42a83c52c5ea",
+      "scheduled_for": "2026-12-29T19:40:00-05:00",
+      "rendered_at": "2026-12-28T11:33:43.285969Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/20985640-297d-4459-afba-42a83c52c5ea.mp4",
+      "caption": "towards you or away: the dots fit both\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.395,
+        "anchor_y": 0.479,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6225b3cf-cafb-43ca-b28c-a8ca634fe7f1",
+      "scheduled_for": "2026-12-29T20:53:20-05:00",
+      "rendered_at": "2026-12-28T11:33:43.285969Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/6225b3cf-cafb-43ca-b28c-a8ca634fe7f1.mp4",
+      "caption": "you saw it one way. give it four more bars\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.579,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -1144,11 +1343,146 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
+      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
       "caption_knobs": {
         "kw": "none"
       },
-      "cover_at_ms": 6000,
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eff072e6-7adf-4969-b90d-c9c06dd62f36",
+      "scheduled_for": "2026-12-29T22:06:40-05:00",
+      "rendered_at": "2026-12-28T11:33:43.285969Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/eff072e6-7adf-4969-b90d-c9c06dd62f36.mp4",
+      "caption": "your brain hates a tie so it picked\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.46,
+        "anchor_y": 0.454,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Suspended by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a7c8e966-fd3e-4da3-8ee2-7ffaa481c516",
+      "scheduled_for": "2026-12-30T12:20:00-05:00",
+      "rendered_at": "2026-12-28T13:26:59.037144Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/a7c8e966-fd3e-4da3-8ee2-7ffaa481c516.mp4",
+      "caption": "the same fifteen dots walk both ways\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.383,
+        "anchor_y": 0.599,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f764ca39-aed2-46ca-8ce8-ba0e8170ab22",
+      "scheduled_for": "2026-12-30T13:33:20-05:00",
+      "rendered_at": "2026-12-28T13:26:59.037144Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-28/f764ca39-aed2-46ca-8ce8-ba0e8170ab22.mp4",
+      "caption": "the drawing has no front. you gave it one\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_23.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.289,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
       "posts": [],
       "captions": {},
       "titles": {},

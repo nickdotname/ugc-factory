@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-27T11:55:41.799918Z",
+  "generated_at": "2026-12-28T13:27:10.732091Z",
   "items": [
-    {
-      "id": "90a7a0cf-ec61-40e0-a74d-9f33c1aceb48",
-      "scheduled_for": "2026-12-22T19:26:00-05:00",
-      "rendered_at": "2026-12-22T11:39:34.850338Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/90a7a0cf-ec61-40e0-a74d-9f33c1aceb48.mp4",
-      "caption": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.599,
-        "anchor_y": 0.664,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Full Ride · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "d43d7d49-b6bd-4ed6-a181-eb6322b779d5",
       "scheduled_for": "2026-12-23T15:02:00-05:00",
@@ -195,59 +142,6 @@
       "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8195e3d3-ba58-4449-a1f0-a2ec7d2c2e25",
-      "scheduled_for": "2026-12-25T15:02:00-05:00",
-      "rendered_at": "2026-12-25T09:35:19.550132Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-25/8195e3d3-ba58-4449-a1f0-a2ec7d2c2e25.mp4",
-      "caption": "nobody drew the light. it's just where the letters are thin\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_18.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.652,
-        "anchor_y": 0.458,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
       "posts": [
         {
           "account": "ascii_ig",
@@ -513,7 +407,17 @@
       "first_comment": "music: Subway Maintenance · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -556,7 +460,17 @@
       "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -601,7 +515,17 @@
         "kw": "line"
       },
       "cover_at_ms": 15000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -610,54 +534,11 @@
       "last_error": null
     },
     {
-      "id": "319df73f-6064-45e4-ad3d-733e2941a780",
-      "scheduled_for": "2026-12-27T19:26:00-05:00",
-      "rendered_at": "2026-12-27T11:50:40.069164Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/319df73f-6064-45e4-ad3d-733e2941a780.mp4",
-      "caption": "a snow globe in ASCII, shaken every other bar\nthe whole picture is letters, and the code that draws it runs underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.738,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2370e61a-ffaa-4824-884b-71cb77ec3879",
-      "scheduled_for": "2026-12-27T21:38:00-05:00",
-      "rendered_at": "2026-12-27T11:50:40.069164Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/2370e61a-ffaa-4824-884b-71cb77ec3879.mp4",
-      "caption": "a tornado crossing a wheat field, in ASCII\nthe whole picture is letters, and the code that draws it runs underneath\n🎧 Hair of the Dog – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "f5779521-e863-4931-ab2e-210ce779d4c7",
+      "scheduled_for": "2026-12-28T12:50:00-05:00",
+      "rendered_at": "2026-12-28T13:27:10.732091Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/f5779521-e863-4931-ab2e-210ce779d4c7.mp4",
+      "caption": "you already know every shape in this. they're on your keys\nevery line of the court runs to one vanishing point; the code is underneath\n🎧 Fixation – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
         "hook": "hook_07.mp4",
@@ -667,67 +548,24 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.395,
-        "anchor_y": 0.717,
+        "anchor_x": 0.713,
+        "anchor_y": 0.587,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 1500,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e4778ecd-d5fd-4e6e-9bcd-0df013502ec3",
-      "scheduled_for": "2026-12-28T12:50:00-05:00",
-      "rendered_at": "2026-12-27T11:50:40.069164Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/e4778ecd-d5fd-4e6e-9bcd-0df013502ec3.mp4",
-      "caption": "the drop is on the bar line\nASCII, drawn by the code on screen\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.723,
-        "anchor_y": 0.556,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 3500,
       "posts": [],
@@ -773,7 +611,17 @@
       "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -816,7 +664,176 @@
       "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "77ebbce5-dbc1-4cf8-aafa-796900fae406",
+      "scheduled_for": "2026-12-28T21:38:00-05:00",
+      "rendered_at": "2026-12-28T11:35:21.873395Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/77ebbce5-dbc1-4cf8-aafa-796900fae406.mp4",
+      "caption": "a volcano in ASCII, erupting on every bar\nthe whole picture is letters, and the code that draws it runs underneath\n🎧 Hair of the Dog – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.43,
+        "anchor_y": 0.513,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5b49bf51-fefa-4dcb-baa2-ba4406870599",
+      "scheduled_for": "2026-12-29T12:50:00-05:00",
+      "rendered_at": "2026-12-28T11:35:21.873395Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/5b49bf51-fefa-4dcb-baa2-ba4406870599.mp4",
+      "caption": "burn after reading, in ASCII\na page of code that sets fire to itself\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.44,
+        "anchor_y": 0.646,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 2500,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5d2629be-84b1-42b9-bc63-f5c7f93ed413",
+      "scheduled_for": "2026-12-29T15:02:00-05:00",
+      "rendered_at": "2026-12-28T11:35:21.873395Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/5d2629be-84b1-42b9-bc63-f5c7f93ed413.mp4",
+      "caption": "look at one letter. now look at all of them\nriders step off and on, one a beat; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_21.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.599,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

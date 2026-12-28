@@ -2903,6 +2903,258 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_places_313394.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "places",
+   "seed": 313394,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.311,
+    "t1": 26.973,
+    "places": [
+     "phone",
+     "car",
+     "wall",
+     "club",
+     "buds",
+     "water",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "phone first",
+    "ask": "where did you hear it best?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlE9MIncUx9Okeu4gf86OwHBoDzAwM9uuGhgU2qoEZhCarVCZ39BhE9cWmGkw2cbdVdid7UVswNa06cpW3euuNdleV3cTr/VPIud1mw1XoUkl6ZtBm7UbE0s+Id/3e7/33u8LyTse5I4vIiS2pot/TRdb0/JxCDWTckunmYQsal0TX3wuN0PoeFBohuSD5PxBMg/hUQi1Rqt//1RtgR7jmqG8npKbY9zLAdQckV98wr9KoJcDWrg/Ih7oerdfC//8tvjqBgK9N8ofJcSjCbQ/ynVCHW73Krv1Ju/7LsLgtb6BEfMa/xWYz8pHh/holI9YMa8V5zykQJGCBw9bDREbnqL7sjSesnV0ZWp+NaKFOEf9mgBH6DeOwiM29ks+Hx/Ox3gWbmodaDJHQxND2IhrhXatBLTf7eeH/HAShll9JOsGWNaNe3sMpJv0WXGf1eXrw5w9l8QeEc/BpSlBoYW0rhVJqWaKJSmnwDmNSkG5FMyXIEsLyr3SUkAoMTm4rNCZR+r3SjBX0rSgBOWleOHp8tIj0IX71fW8sn597foThULKMC/G0ksFpUoJonYZ6eWCSPFKXCnFcwqc27loAClADKWpSNQGJUgc5jRsEd7muxRh0Xwey6RimZQtmk4zqPqZXM2gChNOW4TSlVxVQyhaUgrji1K+8VhdCqYUhzBnY5GNvfF8rujIFhmnn3IOUY1MMFskhDtGVjCyaT6lEHpVwBel0TiRks2Cen/99+/m1xhh3hKBWaWP89VgCkYjMyfrdmWay5u9UYqXAxz86sju5U2X5C1f5jB0ls3nfdHgV/tzNF9Mah68wwtp33igLjGTCnHqa2pzrqg9vuNLt3zmS/SDnjzzxY8Tk+d8wSwaFYP5SlDTuq9Tznzx8v/z1R78oz242w7t6uLZSUjXod2T0LPG6MbOyEON0Y3G2FZjbLuR0BnbOgnttZP7jen9dnLvJLQNGpG97Acgtk+Se3Wul++v1CGV2G4nnq9dK72+udnWCrfbU5uvb652mmjfE6t1XdcHNrT+Exs7n9bq/bWd/tohzL2qiZ2PFp/qQHgIJ5ejazb+H7pnpe5TLTEPl4Mby8wvUtetjLmsMo9Vx4pKLEjEouqoqUxt2bEyQyxkiBXVw/s9gko8gGszhco3h8W7mbJqhlRN/fHnyg9l1fEg0327AOWt4XvEyox5Nm4uF4j1u9JCARqashl6UY3XCnDe9XXMfjtDlAt0WTLNxrqyEnVHohcL1K3Yu18FzvHF8EVgb316DVhvR/VgKBCVAyJPYpgB85pwgSBzHtxrwJwmF+shszaS9bicRozrc3FXXCzp4mCZmUmO8j+xsxxFwk6FFYg+dCEPybkh5RdjvAy7Y9zv7MF5D4uGNHgW7zWRiGI1PCRMJ92djUiSTngGDsIPoQvHsHfeuxz/AFRNbCg=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_places_241686.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "places",
+   "seed": 241686,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 28.433,
+    "t1": 58.976,
+    "places": [
+     "car",
+     "buds",
+     "club",
+     "phone",
+     "water",
+     "wall",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "car first",
+    "ask": "where would you stay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlV1M21YUgDWpvC9AnOc4OOnDNImY+AYtIUrsJhGFRIltkmmDjPg6SyqtZSS2lkid+ClEhJfyMxIVbVqBAdW0J7pO3WuDKtjjliCV546qyyuh0kDascs0VhXGrE9X37nn3GMdybpu9Xa0/kO7QVspcAO4jxLhGRDFKAX7pMBwGPCTEYqMWukksowiOmkloxSZRBs37/zEIzJJkTzzY0h43iNsc35I0SkBx/x4QGD1FCshOotYiSEjHdCETOqAcxwnXuOgVQRebaHZLoBju0hvW6vdQvo67BoWQ2fbJTnx/HqGJ8ee6nFYx/Ok4d7ada3t9q3turcaPdVGqNoY2m4MVf8IQUHtJFFvJOoniRoUgwsWM/v+9kmi2gjXfuHNuGdj/1YNjhwPbS9dL768/eh4CDpsnww+enl7XesTeghhY3B9X/d99xa0bfQ/3L2+8My9uuvSePzBwmNwWF2rO66FHdfqM9dp6j+JyMSbqKaIokvKicsfKuUMXkIR2SQVndlyd7bsTE6ZhlWnT0S+gWB90zms2qQ7FIsp9rMbk0u2pOrs5JjOa0x9szsJqcl2VmpnZQe4fioAB/mUbVghpNLs5s+zUxtOaYqIphCeDuaWguARTPAKOiVHeEVGUKxR2RrFVq9gvCSHHv5cwvKrW9M6ymEYHyUU4JW2CocefPCR/PRjpRnG4M2wspeY2kvkIPwdKvsrxz+Uj8BDkMrpKaUZws97cLNP2esVDobAeQjrffKe7jU9fPFl8cVNueZma/1QoxwMyvV+/jc3rg/KsFMDd7HVs7znO48L5mq+bS4doenBR3/P1XzLXOU/vz53rqe9/AVzHZwzV33w/83VMha/ALS2HFxbRt/GW8YzpvmCc6XkvJ8n5jLEfOHq6uxVCFcKxN20aa7A5Gjr5yXT3TQxVwh+l9pRUsHXqa9K974p31ucsd1Pt4znbWszR9yMaSVPjMWJ8TxaLtrmoGHcOJpBi6XMat44Fr8yErNOpK0TGdt82jgSaxlNM5NptJCmxmNXRgL/4hP/eegf7hl4mZFSjPTa1bRazkwX01kV9hEuBpViMFdEkowkdaZYCUjgqkbmQWlRDWZPw6BSiX/x4PtyBTw/W97MqQ8K6ze2VAarfkGOfVrJTFeYJLxIRVir11xQ43IxnlUZXqaiYgCrQAynmKhIwRFZ1ZAgJVC+S2F442nVr8lWTc1tBoxEJSZiWnOvkcza6KwDrl5wO+ugJyiaddi97WbeYue77Txt5zvMUYKWGG7LykkMHTWaYcW9duynJYfZR3DKgJALiLJf8LXDf4PGfk5gBKGL7DSyGHG5AIsdbKfBANc876B5uOwhaLNDyAF20mB4593L8RdI05YM",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s10_surround_55993.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "surround",
+   "seed": 55993,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.368,
+    "t1": 250.368,
+    "speakers": 20,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "dark",
+      2.182,
+      20
+     ],
+     [
+      "there",
+      6.546,
+      20
+     ],
+     [
+      "dark",
+      8.727,
+      20
+     ],
+     [
+      "there",
+      13.091,
+      20
+     ],
+     [
+      "all",
+      15.273,
+      20
+     ],
+     [
+      "dark",
+      19.636,
+      20
+     ]
+    ]
+   },
+   "knobs": {
+    "game": "point",
+    "look": "sleepless",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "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",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_spots_535555.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "spots",
+   "seed": 535555,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "t0": 45.45,
+    "t1": 66.783,
+    "place": "queue",
+    "spots": [
+     0.0,
+     0.25,
+     0.625,
+     0.875
+    ],
+    "sound": {
+     "lufs": -14.0,
+     "peak": -1.5,
+     "true_level_db": [
+      -23.4,
+      -24.8,
+      -19.4,
+      -21.2,
+      -24.2,
+      -16.4,
+      -3.8,
+      -3.3,
+      -4.1,
+      -3.2,
+      -2.1,
+      -0.1,
+      -2.0,
+      -0.3,
+      -0.4,
+      -3.4,
+      -3.8,
+      2.4,
+      0.1,
+      0.1,
+      -0.4,
+      -3.5,
+      -20.9
+     ],
+     "heard_level_db": [
+      -8.0,
+      -8.4,
+      -6.6,
+      -7.2,
+      -8.2,
+      -5.6,
+      -1.3,
+      -1.1,
+      -1.4,
+      -1.1,
+      -0.7,
+      -0.0,
+      -0.7,
+      -0.1,
+      -0.1,
+      -1.1,
+      -1.3,
+      0.8,
+      0.0,
+      0.0,
+      -0.1,
+      -1.2,
+      -7.1
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "queue",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNptVE1sFFUcf/tVxNO8melugcu8N7tbgpHsvNmPNhrofNAWNdCdndkW8IN2d6YqmEC3uyXqBUuZxQSj0JZdNBpM+FhuJgZK8CJH9ebBs8DJetKIFw/+35YYDk5++ef/Pv7fvzduwXJLvmebdtq0MpZbsNof3LfzsGStd3u3u+3v7t/vXmlZadMuWHah4tmWrTIvb1oqs9PWUo3pWT8Yr9uMUIkxSvyJZlit5wv4+iuuSUmhVPfHq8YO65xOVvP121d7uk0WkoQl2QFL1xltHtrY/OLmAdcOppfa73d+/+qHf9Zcd9yzi374xq3Ni7fskm8XPW+yuXHyykbg60WO4Gh45UjTA7OiT7N+50y9ZTHP0v2ZFs24YdXVVbZ08keQAEhMT1s/fWvxJSXVI91uJ+zCtx5QkeqUUZFwYCxiIoICH1cYllA5pS8WqSGSNMVTKbo6ai8XsKpaJIk32/TusaYhsjwjU0m8nCVlCcERldFYEpflSC7K5mtWcyZYmfbGYkjNeHSosj5aubFnriLylPSse/NY8+6ROug0bfmj9fWD9fM2UzN1NWNdmXabE67NqD7csgssnPFdnTkSdmSiyVwag9RJMmeQVNLEydDm0W6vG/augmw5w9bKpFvLssWS2Rhma5MuLFdGrMWStWrjtVfDjRPh3ROtNRtrceyk+L4jYy1GNIlqMVAEJoGkmsyda1HMNwd5FFMmRBJgQOGZoDUfmJKgbLMraepkmZFQjLiQi1NNwkoCrJASQ1oEKRGkwbW+IsQEcC4ghOKCATpIhEhUMJNmLc14uAwzBpiWZJWsWc+asPRf6fautoE5UFcd6pqo1IfNZsmEclbG2eII1FVZKVnnirQx6q0cdAFr0zrU1dhtrY5YjQzhUfooy8SUMITT+mlooIg8OoHqQEYRMC1cgrp82FQSdqWgA8w0hSNTppAMSPCgRAGCtuVKFJSYUE4IRkKY427R7EA/YhSBFKDk/0UUu6Ptdhi0L7Tb5z0CaYj9y7xpWHl6B5nQcJH3jUgY9EZRV6LISVOTN1yvMaTEKV9m6VyWH5kqNmS6kNUXRO7naaUiqvTras74s4PCwqAF5kyiEAJFkCFimmQEIz4vnrBQwQLDSIgL2vbc5YRC4qQM0xxQLm/XylFoFzwWAUJDZxhFEFQZ0JWEXivahohyUdR8p93rLPU+v91b95QBm2X1xcl8o6jCzZqJGiP2ckl3GLfKDeWXJ/RaQYVMaoVIo89PBpkPqLkB/fx0UNGQJuJyCl/ao1slNQd0EtHsED41GBkTUd/Ka73t+dUA8geHjo6pRKCTvHAZWoH5jGBAUQS2kBtA2ULsGf0ZQJ/nXgx+++Te5pf3flmAycLrYPwpqXgFeNhu9T7u3Ap9YxAzFW+xaDYZGUtgLQEcwOUhfE0WLg2Tr1PkdIpc20UbKe1UksLDcZL4lIQWhmnjpaBRJKu7I1PPz9/40Pv7ZHh9Gn+6Szw7TO9dDB68rH7zQuTx69U7Z6p33lv6fp/6617v8Zv5n19TH+1XH+4D5B8dUh/uz/8Jy/31J2/V/zqsg/7HPnp2p/hgr/XksA+bT4w+hWJoKoU/2ylusY7XGH/KLq7EUENF7sF250LYudDuhDAv5qgCZ8LWnWesoIFADyUBVvwpzcoo9xybiqPTO9hUjN/5r71uKWhWvWDaX5oPoJ8so5uqAK8GZsfS1Eoz7icmKHFiyMQZ0gxgVww5EtGS8E/DczL4R7lt+Ph2CCocjyEI99EQa8j8lwIweNq882Nx4V9RPoTN",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -3097,33 +3349,30 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "years": null,
    "feel": 4,
    "bassspot": 3,
+   "places": 3,
    "crowd": 3,
    "surround": 3,
-   "accel": null,
-   "unhear": null,
    "spots": 3
   },
   "subjects": {
    "years": 0,
    "feel": 4,
    "bassspot": 3,
+   "places": 3,
    "crowd": 4,
    "surround": 3,
-   "accel": 4,
-   "unhear": 5,
    "spots": 2
   },
   "extra": [
-   "accel",
    "crowd",
+   "places",
    "spots",
-   "surround",
-   "unhear"
+   "surround"
   ],
   "winners": []
  }

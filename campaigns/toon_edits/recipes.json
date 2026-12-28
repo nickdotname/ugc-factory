@@ -6871,6 +6871,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_math3d_329476.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "math3d",
+   "seed": 329476,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "t0": 162.825,
+    "t1": 176.395
+   },
+   "knobs": {
+    "topic": "bend",
+    "look": "ink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNpjEGBkwIkEXUJcgcjYUQjIFVJxKSsNC01xFVIAyQrIZE+dZgZXvHSGh5IBTKOwSnACwpyy7VFOATCuRG3qZBW4lEmyO7KNjAo4XQJGjFRCaP5yLSsLS0X4K2tKmylccXKYGSNco4h7SSMTXGr68SiEN8WrQyYKwaWMg5H9JcSoIDjg/mKQiphajAh5IzM3hEbxqKktcCnBFTcrQxIQXk5tQFjhUpIOjyMTlzDXkDBjB0H6+ys1LSytBOYvcdOWRKSQj3AXgGuUypk2TQ0uteJkpZEDPImahhYgrAhbmiEMkxJUNjV2UhZUoH98uQDZ8PylHBbZtjxSGewqYa+6m2/7rr+pEwJzXStnr1hZ6VIAzWtppellycogtiBT6tHsjG1VUyCpVNQjbFt1+HJoRCuZhrqEuiobDLS/wpH85TPvxjugv2ph/pqF5C+TtNKItGKov0qPZadvrWptBEe0mEfq1uzwpeED76/QsPapYRB/CVlVv3gRBSvlsl+87S6BZSLX6q7iUhVFSIoSEk4rNGEyUIJIpUzPLmuGlaIiqmVbs0wgRaWgkKCyiUuSipIhSCWjgCAE0cdfoWmIcp5BunpZK6JwuPEqIwlemIu4tSIVDiltmYhcI5FTNtkMqdyAlTZAfykpAwsNiL8EFYWgSIFMfwEAkO+7VQ==",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -7254,7 +7287,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "math3d": 2,
    "math": 19,

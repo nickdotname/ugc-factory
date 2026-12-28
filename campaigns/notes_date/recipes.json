@@ -1749,6 +1749,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s05_notes_date_248733.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "notes_date",
+   "seed": 248733,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "coincidence",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d208",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNr7WC/+sV7j03yrz+uBCMiW+NSvCWZbfawXh7M/rweJf4KyraDs/daf9wO5mo9mqx+arbGpx/Lyemug7KZujcNzLDf1A2WtD8+2ALIvz9HcNN/6C1D9PqvDc4EabR6f9/lyHqTg83mbx+d0voK4NkD253M6l+7HQrlA9h25b2Du53M2QPbB97lA7pd7tkD2xtf83+/nfr3v+/iu3sHX/Bv+1367n/sUKPVafsMv/o+j/hr116i/Rv016q9h7S8AZkgifQ==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -1760,7 +1800,6 @@
     "d204",
     "d205",
     "d208",
-    "d209",
     "d210",
     "d211",
     "d212",
@@ -1783,7 +1822,6 @@
     "d232",
     "d235",
     "d237",
-    "d238",
     "d239",
     "d240"
    ],
@@ -1963,7 +2001,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "notes_date": null,
    "punch_date": null,

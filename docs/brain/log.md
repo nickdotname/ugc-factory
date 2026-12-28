@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-27 (Dylan: "keep doing other visual races ... with actual objects", then "Love all these other ideas as well!"): five races with everyday objects for algorithm.races, all **paused** until he has seen the samples: `phonebook`, `boarding`, `crossing`, `checkout`, `socks` (studio/realrace.py: finish on the song's biggest lift, render in parts that go on after a restart; studio/stage3d.py: the small 3D stage). Each shown race is picked to be close, and [[styles]] says how often each method really wins. [[styles]]
+- 2026-12-28: scripts/shorts_scout.py + shorts_scout.yml (12:17 UTC): what is blowing up on YouTube Shorts in three of our niches a day, through the Data API with the login the uploads use. Ideas and pacing only.
 - 2026-12-27 (night): Dylan answers the comments on the trial reels of his face himself: studio/replies.py passes over every post whose `about` begins with "Dylan of Close Quarters" (HIS_FACE). Book such posts with those words.
 - 2026-12-27 (night): Dylan: captions of his talking-head trials tag the band ("song: X by @close__quarters"), always.
 - 2026-12-27 (night): race2 (pi, primes) off on algorithm.races, three queued ones taken back; 11 -> 10 a day. How a hit grows there: about 100 views at 25 minutes, 2-4K at 1-2 hours, then the jump at 3-6 hours: never judge one before 6 hours.

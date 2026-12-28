@@ -232,7 +232,19 @@
     "c228",
     "c229",
     "c230",
-    "c231"
+    "c231",
+    "c232",
+    "c233",
+    "c234",
+    "c235",
+    "c236",
+    "c237",
+    "c238",
+    "c239",
+    "c240",
+    "c241",
+    "c242",
+    "c243"
    ],
    "look": [
     "citrus",
@@ -3081,6 +3093,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_notes_college_597451.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 597451,
+   "window": [
+    55.87,
+    61.8
+   ],
+   "plan": {
+    "caption": "one is on fridays i think",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c233",
+    "kind": "friend",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqbzbGxRvWwTdAx2YLrvJUbesQO+Tgf1Um8zltwvUf8UIwxkH1cBihVBmQf0Uk8JlN4QqbxRAxQTSCQfVym8aTM4qPagdu4E7ZJF+6QnnRaJ3EqR8BUzsA2yaIO7YvHpBKWciVMkyycqbl5H1A9T8E0rsTp2pv3Wj88IdNwnAdo2qI91o/3y0wEGSsz6bT25X3Wn07JTDwpM/GU9qa9QCmdRadAaNMea5DUaZ1NQLQbpOzxejD7tPZhoLL1VhCpQyBlVp/Xz6ahvzpH/TXqr1F/jfpr1F8D7i8AOUtJVQ==",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.65,
+    "bass": 0.87,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3175,7 +3226,6 @@
     "c213",
     "c214",
     "c215",
-    "c217",
     "c218",
     "c219",
     "c220",
@@ -3183,12 +3233,23 @@
     "c222",
     "c223",
     "c224",
-    "c225",
     "c226",
     "c227",
     "c228",
     "c229",
-    "c231"
+    "c231",
+    "c232",
+    "c233",
+    "c234",
+    "c235",
+    "c236",
+    "c237",
+    "c238",
+    "c239",
+    "c240",
+    "c241",
+    "c242",
+    "c243"
    ],
    "kind": [
     "song",
@@ -3316,7 +3377,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "notes_college": null,
    "punch_college": null,

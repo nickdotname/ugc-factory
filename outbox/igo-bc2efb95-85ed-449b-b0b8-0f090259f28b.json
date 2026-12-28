@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Prologue: Before \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "this is what one wrong byte does\nno effects: a JPEG, changed and opened again\n\ud83c\udfa7 Prologue: Before \u2013 @close__quarters #glitchart #databending #glitch #digitalart #creativecoding",
+  "channel_id": "17841444490255158",
+  "cover_at_ms": 7500,
+  "created_at": "2026-12-28T13:07:45.034832+00:00",
+  "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+  "id": "igo-bc2efb95-85ed-449b-b0b8-0f090259f28b",
+  "scheduled_for": "2026-12-28T12:38:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-28/eb7d7854-9290-412c-861a-85ece1c5b272.mp4",
+  "video_volume": null
+}

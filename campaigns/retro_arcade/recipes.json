@@ -370,6 +370,11 @@
    "story": [
     "speedup"
    ]
+  },
+  "remade": {
+   "game": [
+    "moth"
+   ]
   }
  },
  "nightly": [
@@ -4600,6 +4605,210 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_remade_565285.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "remade",
+   "seed": 565285,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 70.53647647058823,
+    "land": 14.57,
+    "eaten": 53,
+    "end": 1.8,
+    "mid": 5.5,
+    "wake": 0.28,
+    "awake": 3,
+    "tries": 3792,
+    "places": 110,
+    "lamps": 239
+   },
+   "knobs": {
+    "game": "moth",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqtlL1uE0EQx5M38C7Qc3MfEaVn7mzS3lhKoGQvEhGi8rlCVPgaJKhwCpDoCB11aGgTHgE/AjwCL8F/9s6xJT4kEKexvd6Z3fv/ZmZ3b7S/t2POucQ7Bxvtj7ynlBIiJo8xpzQY+eR6nKYJ/c5Ff3Ilbrzjok1kLT4hh4Ubc1A1jG9HkZDm9mF7o7+zkadRP3AGiA3x+3+4bvifueosumKkEtUHWid4r3f2Xq8lRyVmkPG3XKNb3JYsMSHulurYEVHP1TElnlzPdadtc24xEyWtJtwKuV58LsuKNdlw5dyVO1yZBN5y1Tm22HClFIi2XNF1zQX8f+PapM/DHMVxKdiZ7EnxkXHsy5s0zzngXd5x4kLO84mKUFuSyzhUHHJRBCRecwmFhokC02UEly0sxFyYL3RuwYz2xg42n0ufKLiWQmHCfU/Gl+PxdjAGc6ZQ7Nn2BEvKdlS2M7TTMUyuB4ljyxhIN164bNsb1jPYHHW0PCDVmM9obvH2lzKqC8U3ilUbC6MW3dFJmBrOcqpc6IM8YuYMhLaSdqqIBClWLSeK5ZYcCEEG0Bil5Q0ZsDEiM0usaWTTaJqh8/rxu5i7h8E52iIjbos/dn39Zqhk4o0LjVqchMyIGMHgyqyXKBca2yWA/GvGtTdXiCLDgZoLyIXUBZo5dakJnldi+1SM+raWAZ5zygX3mIjEKqwdMPtVCEaWMnMpuitmmMa0A+mkFK20KVnjKWiqWXvUtOiQaqbVrDlu35+2Z5gRgoDu4WJ11HQz0akuDxff3q6/vlmFSpaHzeXjz98/fb5cmGt1v7t6cfHl+SKUNJ/qq8Pm6snZaiZ2Bu/qs6m8u9co4ygJvHMwVoK0hNi0sJoJausMglMVU2uXYeKSX/Wh/UH5kAoZHo5mXKU08VsymVUKrg5cuWpkPD9dnvdcE+2O2x2uZv1yvX7TDVyPzr5/+Aiu0HM9vfj6ehFipw1clbkGruOmd7WRawnXRFCUbhJLhg2n1rcoWVcJ7pD+wreb+fdctOGiyPUDaPkvgg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_arcade3d_603473.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "arcade3d",
+   "seed": 603473,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.1239,
+    "t1": 85.09530000000001,
+    "route": [
+     "snow"
+    ],
+    "stunts": [],
+    "what": "snow (noon): he can't spill the coffee",
+    "trial": true
+   },
+   "knobs": {
+    "world": "snow",
+    "look": "a",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "print": "eNplVEtPG1cUlrqIKmXTRav+gKIEqbuEFGg3VRKITbMK4AcsG/CrkbJIjB+4UgUYPLbZNKk9D7OpjGPfGRYJKQ9fo0rhYeK5owQwtsEzkRJCiLHHq0qtUpKesdN00dFZfPfcO+eec+53Pt2uYN8Of/7Up9mu4NkQ9AC2fK1bYaooUFlk22DNW+HWIrYlkGeXNT+Kdb6IXfl++MoEq7s92XO4EjpwtlzspxZoN3omV5XPdDQd7xu6ipWaQmqKcqI4bVFZUZWaSqok9bCfnlbhU6oyLrj6DUOwpdZUsUxIKSqmRRJTlGPCLCGaTSO+LNcUvE/wfg5nZLkqk32MNx/wHIHz4HclKIbVsAhniiwS3/vxvjiQF3p2ZrT0isRbzDh25gYA7xH+NfEWVoJFBKVxewoprIy+loJFzD4mED9zrPDZuMcUZxnRA5lUyxgiyiopy3JNK0GzY83TxLKs4hxpbgUiw6SU44lSfwO1pJxXou3D91COjthT1pHrgQjd7RCZTUSqYsCdJLICvSK1uhZHA6pyUldOoEVK06DwJsBluQFkckxwmfTsQF1zPQdzAPTFTLCJDwRHIQNmL/CeLPLurgwWpNArKVjIBDcJV0RaXRuzHussmyLWEHQY6pLhdnbeyWdTyhuRF3MilpnZqG5UxqXlYePwrauyyZ2WIc/8pSRLqweTnli6vJ+O2KPQY7SJnPaxKUci6suWsyyzyCR+rNff1tW3qnuBCrCTigq4rlYJLqFFeHHAqtp4milV1bBSwcwim/A1yFBT9WucfjVkXuPsYKuAOfCY1wV7nu+Y50wLrHsRedaFgW2vDvyrQdMsD0/cPh8yR+JuY9w0wcFW+0PO/JA1Xg/p1wTdg6AWYb6vq9erexTsgJM78KOl/b5Xt8rp1mL2Ha7jUahxL2fOx8x5uFHQrwbNjdsduxIEZBZY81pMnxd8h5JundPSywuDryTHQeOvHW4gn/nh6BlkbtvgB3al0VdS+A+OEhXyOhP+qz7z57NTv984teUzb4fPgj25cerJDQ00x+2p7+wua11gO/5ddmz7mhimr3VruvV5uBWWO7HO54CnO19Mg7/z5VzPi5nOl+7usZnO/Jz3cGXwKGNxBhyHgrco8YcrA/kRgxVzJSIcK6EjPGzMDB6uzJ++tvCd/56lN0BL3PFtJjkV//Lb+dNg1xq8AjbKZXH5MacR7z23gXXl5rLBVWBC068xU+bKCtnD7FKaLSEqMYwWUyibYpKEjjLnPh5CWQQjHMyJ6P4nI/Y0WsbUUhrliDtCs4EldC8ZTGEYUpgdEegNfNrDcBepiJAJORaRKAd4iL+MZQUOAG0gyS/aeg0jlPzSbU0EDeOXL/fZDJFg912b4edzbZeN3Xdshjsm/5D1XIuxe9wK1jVh7bp1yTBh6x43dYGNGc+3aVtdzWXzzHv8n+lBA/PCV+MG7QkKQrCYsW+3nb8YBqoADmYRtYio9YA7LjgqErXBumY9lri751Bw/UZZZynXLGW8O0etaxjqZTYo7ogHbE1htEG5Ukpzi8kR9jGWjyAaFZ2uN2a/DiLAJOmGTmolqxWkaWND9PyjoloVNUWFXhUZJp0lzb6B6DV6qAngPmHSTfX7v4muu1bLmPHCmOnTn8xn5o3dt60Wv+vCzZaPLnVZf3W3Q4YRqutmS/+gDJIykOc9RSlUcaLHmC2mvb/wfEVJ2DEscYlwFXgjP00zDF52WhipqmStvRNf+5PJKSSqy8g/0dE7ceZ83zdY/Zss0UwapW5d6KNn6lAIAkaV/JN2TCqYl1XQDbKXVNR39bfv1OqeZTSXTqaAA8pJTUrnJLSJuSMiNpSw9kES5Q8iCfYPDrR0QQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_jump_680357.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "jump",
+   "seed": 680357,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.9763,
+    "t1": 73.0343,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, beach, giant: every jump is 10x higher",
+    "trial": true
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "morning",
+    "start": "beach",
+    "beyond": "giant",
+    "line": "every jump is\n10x higher",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNp1kO9PE3ccxy3+A0CRZI/mQCmSPQAhcq2aTCjQ1myZoT+ux54Ajjtatie0veu1mExo766lLEp7/bWY2Lv+oKjJpKWF4papGWVFF3UskhX3wGez8MTtqdn3Djoxmc0rn3u/P+/P53PNEThFEBSNumlQ7aGwJxW2zkBKCvLTxt6rKj0FB8IavjCxRJ3pCZ7yhzTJ0r07xba4eyixQjKp8tzPFX3J60kyWDz9dbHkLDKO3AqSHIIyJn5x07de9gbKVIbU5KO3i89NycpcccdXBLXiG0vfKO7eAHob2D9m82VR7Po2BDsFoucVX2rrs2J5Nl8C+DZKDrY8J+4CZuMVZ6JStWVnvHylGvkSlSvFFzu7/8+Lyt7jyk6pUCoUdh7v7gErdMp7QD/effMroFLl1ZsfXu0d8BcDJzxw3K5KhhEgKBq3Rhy6iD2Y9gQXCCpMprLmlCAoNzoeSrv8oXE3Y3fjGBUGPzKU9qRCyGohurJ5q7S5trD1RWmtUCisrhYWwSNdyCh1sIVSCeh6wde3oF/qlH1jOG4J9WmVn5bDQZye2+3Tar1jKShGyjiHDNRcxgFnyZmI7KapMUaaznCkeiESXiCnSVWOE+2yF814wT/t50xQdg3LgE4UzYDIq16+RS971Dyp5le7OSMYHsiYFOuLKEd2cySUifZza55i1MhF5JxHxZHnth/dqUQRzjPA2yEuaspvprMRBe+R81EVv6jm0whfwKa3NMuLWNxj5FdVvPHUfOTi8yiWYeScST5PyrlNby5q4MH9iCJb0OQeLSx/h/HGk/P3vOuy+863PHB2HwJ65lP97sWWvaoHPujZHPRyDvrtQMhf3ngf0NMp2dPqwScTjT9NNC7Rjd+LQsAcmDRV9UTjffNBlCFbbpr1gjYD0Gn7QARpWUIyl4SZliXzVgIRI2HY+iOSuVa98Iv5nzvqlur9yIt7q3eFMcnxmiMH1IO6byUHQlrfpVde1td/IgVa0l4j6ZDWgdpec6RdtO2gfxQgCKEj3Y8A+p5msXkUIIF0I5+DCIwBK1X27kfiSkenuCWtO93V3NNc134UcKRD2tnZqezqlXRKl8BWx4n6CyeaLpwAbz/0ogOkwwMNV40N3wwAcewacixmOnYTaYmZgnb8LSSePETeQaXsdMpDpxxU/l2KzsPg2VksOwtnvcbsLB1jWmOe1hgzxKVPhbZbYyHZJGHgVzRXCdkldWssyF48qZ1h5M8yDbXHa05+dEnS3HDdd/bv9f6m0837X7X2w/Nbt5Gthf6m5vqlDsndMDTPQPNUyzDaODwsqa2T1H7Q+vrP8wBB10mufyvo10/eiba/Cm5PvZcNMrTiDW38Z53B4gS7McUWzZb80ArjnlwMubdNIwm5BdPahrQWgyKQVNvwQb9G61dpXbhmNGm0YRaPwTI2ph5NKqwsjGN5wma8nDg7mURsrNqWNFpZzUhOYU1qLEnkcvbiaO7sZF4xnVJbsuc6HypGEwoLiNyqrqcfN3FtI2Axp5gclDddb+tJ7Fto0N/WEweTomXlg3HFIAEHw0SAMABchN7FjCcZg4uGAwwcwGA2QodoIshgAUI/I0SYi4BZUDEVGyFYGnMxGMugLno8xaABoGnYDe4weGDojJ9GXQQADhKYmwJj4L7BSgjzbhq14QYXanAL65ibQAEgCu5besxFwVZRWx8OWMGYMICxdtSK66yYgRUjFhzX94kHxZuEzlo9KNh/Ady2Ots=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_jump_603646.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "jump",
+   "seed": 603646,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "t0": 51.348,
+    "t1": 74.114,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "penguin, market, levels: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "penguin",
+    "light": "day",
+    "start": "market",
+    "beyond": "levels",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNqFkM9zEmcYx+34F9go9/4S7CkOqUs700Nl+aUe2sj+YJNeTNhlwR5awy4s9JKysJuNF8ISWLCdRhbCEp2JBpLwwxmbqNWYeOg4jolpDnY89GAOPTQGD30XYvSUznzmne/3eZ/ned/nUaaVa7tbOu3tazuCUmlUHjTX2luV+82FaGaBEzKiIoS8zKDvxfXmCw1nWZLBvE8uh15cpswu6u546F5eK+frYuIzNVJvVOqrGw9Xn2oXvoUy4UkhqwkZAQ0jf4QolqSoOIWyzOQZL8OwaJwiGUoIZwSeEtIhkmGz0yIbpGAypBUp1l8GtySLPiYqQGgLWSFfB+VarVOV1eqJRKWjUZAWEqYFYU8DogUySHWHar1+udbebnUHBLatc6u9PbPerDxozWxsAw3oxHWx9lqn9awj/i3lxEVFTFSyi7nsokBnRDGR8Jc1JVMWtUZdq6s2TWtolTpLMSxD3qRYIZQIxRD0x5dMyI58t0kGEZjQVjcajZXmy91KH640phPweRs8oNxxo6sbTdswahuyaa1NsWAH8T6AG0WDaF9XdxkoZBzDJOIlsZHM2avjO4/e8upR/h2uvNrKPW0q91u5p1tXOvPO7K7N/P128DfsTX1rf+T2n4y0NztgZd3RFVJ5Zby+WOaeXXuw2XpSlbAahxUieE3y1cYwdYwqRBzVPKtGsILiKijE78184/HgxvbOPIcXc5GNzUVVGnwmsYWcr6qcq2qEWj8zJ9pTebwK+kiBav1camVgTrIXuDM1w+2LBwBVI7gqQbN79viNwPHZiweXdLH/+o5d8v9/1Rx3/EbU+FvUeDsArCMVdkxFoWX/XH/UsBSBaopfmJeCohFk3s1F0EIEq0qjUePyuGe+CvYANiNdiEJ3chJZkIh5yVc81Hv4AMxuOzKCfvR11/YcOdlzpLfn4JJuZvd8r/fwka8+6e/vOdRnhnsP93zvOJqwuC/h62cn3rdGITDCbMDQWAyN+o03uVNTft3ODhybDehzTYQNNz1z3wQMYJn6PsEVYdD306nqAsbc193VvbHwBGS+BJlHnPDEKfOwyywwzJAFjrlAEJYddTzOxmkyBVlHXNb4eXefE5Y91hGIrBHeIiDgVS3WoGWIB0BDic+BSGZPJBPGfodRF1lTUjSNRqEfaNPUmGlKMIJziTONcieSQIumq5wtSet2NOz8iYaSnCkZNyTjx85/4biTsZ0+dXT53KfPH549bf34wsXB50s9Jy3Gicz1lBLQdoxTyokPTITS/qV0b/xDyPDP1pd/rf9c3h1QdgjwqDVm2YP3kCnLvoVTTnAicZpN00jMBXeCbt4JQMBovHM47RmWdetOWUbSBF/yB0uuoZgT9EFKOKISpOoBVW6ZQNXLbJUAaaAKlgmsSsBqpyHvAVaHd8FxzM3giKzHvSmLl0S9DOVmoDnYpVeBV/TXPcj+D0GJnH37W94Dx975fMxFozJtT+k40mGgUaBlPYjJHiCoSTExGabSY8EUCPpQnkbTYV+JJkEO79PTirpF0+A2TOpwbDpMpgWn7MP04BgLEkAT/YrGShxVJNH4Xr6vxJHdt9I0xnOU6ge6Ewk5gS3SWHDZxoNuNKnn40jQR8oeVPYgvP46Fcd1IeOgG8lTCK9/j0qD3wLxHyeWOgI=",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_claw_203288.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "claw",
+   "seed": 203288,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.5551,
+    "t1": 106.51509999999999,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 15.5603,
+    "what": "it's always the last coin",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "it's always the last coin",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqN1EtT21YYBuBF/wLOvjM2ewaLtNmFYplMugL7SDZkEZB1JLubgHWzuyqWLdks2o5Bliw27YCvLBISzMUskoUvQDaZiZ1M8E/If+gnYShtppeZd85ofDZ+5nvPN7XomYKsuqeTe1Or96Zik/A9G5thxKATYWYWe5PzoWRwDs7V+cl10rsSJDZocp30FzGZqjTSvXahX1MMJHCn0c5Zetjm9nQBo/Jhk+/s8x1bNlCSbyjdndSwzA9lAZNZVc5qttnQsjylcqymS5opURvBXYzUMMeEMfuMZCWksmEhoiOVm54OMD+cjt5ejs7PRxcnly3uxfLE88fjPKU9v0Z844Q9X/8/10NwAcp1LX4zmUHe1aA/wxHryFuU0I2resd1Ju9Zt67UuSVXUJJrKMOd1Mf8Ue7apWRLZc3A4h0XCS7OcYWuXY4xIEQ0MuO6nlyO3l65rvpFi3uzNPHisdfJku9pxPdb9CbhG84/uaQgI1GMeH8WTzDBEBOcE5zT57q8rgvm5br6J4VWO1UBVz3aaYMrMayDywJXN88fNhXnylKGtjIs8F0gk4aq5Eq2ZuQNBQk8knWppEt4g2phtBXGoRiH14IsjglhPxORiXVqepYQlk8/j64+f/o0OjfrtfxBgjhYIg6ixO9R4qeoD3Tj0P/qQtcuZ14L4Lo/B1GD36nkBLjGPaSIDAWudvq4mu6205XreTXNytgF81JO6vGB64IeDm1qb9N1IXBJNTmXK5R0VuCQlJdEJSytUxWYVwx6yOWeUSwXU9GcQEvEGrjI2JJ1cXo6uji/PDa1dONVmnyZGKeY8L174nu37HsDifr+7lr907Xg9jApjl3QQJiXCgEX6V+ZJzIcCfPKRMR4qw09LB+dQg8Nth2HHn4oxw8tgRcLAzvebcY7NrgMvA/vSxnYMEGBZ3O7qVxdMavlnI62Kdm0JPhRSnItnhViMlLl3Bot0OIWFciK4ZkNcFGxpVrdMq/6x42qlE3Uu5tyd5M7LODDArf3oysauzz/6XLCzixQ3r+6vDCpIkduUHdcxyfQwwrbdF1NHlxxsfDejnf2G70yuCpjV5lu5eFK281rdaUipks62nNcosohEVwpUWAVcGXX6BgtbtPhrDBHbmDXZWq6dtWrWQYL3x9svXeTox3f62XPa0BBD29di1+4Vj0L7AzDBt2Ay8M4eyMkOC5vBvmdBvJkhiKSFLL0WqLXhh4metAoU9lrpwdn6ffNLEY1zQIX9DAOV6xOQwkHO/zAhqvSFo9MpWoo+nFY4LFmYkPzy1uyIaMsi3GRk1QcwKJAw7wCAQb7V0jEy5omXRzX9ZwU+lY72rE+Nq2+bfbhrPtef3+7Hr9wXb8vZvLhtctZGlBFt4fuMlSDobFrniiCCzvvy5RvXH1R4LRbF/xDq1J2Xftx58pKDexUZwfWvgHvaztPvbQd10lM4LBp5OM9eezC0km5WhXlMOe4DEGRt/LECsnGNXDRr2z6kF18UOqBq6r4mUA1r/UbMK+J54+8vzz66ucHE38AWZr5cg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "offers": {
@@ -4964,6 +5173,11 @@
    "story": [
     "speedup"
    ]
+  },
+  "remade": {
+   "game": [
+    "moth"
+   ]
   }
  },
  "odds": {
@@ -5048,11 +5262,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
+   "remade": null,
    "arcade3d": null,
    "boss": 5,
-   "jump": null,
+   "jump": 4,
    "claw": null,
    "carts": null,
    "insides": null,
@@ -5062,6 +5277,7 @@
    "arcadetake": 6
   },
   "subjects": {
+   "remade": 0,
    "arcade3d": 5,
    "boss": 5,
    "jump": 4,
@@ -5074,11 +5290,10 @@
    "arcadetake": 6
   },
   "extra": [
-   "arcadetake",
-   "boss",
-   "brick",
+   "arcade3d",
    "claw",
-   "jump"
+   "jump",
+   "remade"
   ],
   "winners": []
  }

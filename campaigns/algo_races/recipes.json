@@ -332,6 +332,10 @@
     "edges+greedy+nearest+spiral",
     "bounce+nearest+rows+spiral",
     "bounce+edges+nearest+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "mazedash": {
@@ -352,7 +356,8 @@
   "league": {
    "room": [
     "salon",
-    "studio"
+    "studio",
+    "bedroom"
    ]
   },
   "mower": {
@@ -389,6 +394,10 @@
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "plow": {
@@ -424,6 +433,75 @@
     "bounce+edges+nearest+rows",
     "bounce+edges+rows+spiral",
     "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
+   ]
+  },
+  "poolbot": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "baths",
+    "bench",
+    "hotel",
+    "lap",
+    "slide",
+    "spa"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
+  },
+  "sweeper": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "avenue",
+    "cafe",
+    "corner",
+    "market",
+    "park",
+    "plaza"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   }
  },
@@ -6758,6 +6836,397 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s09_fight_694477.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "fight",
+   "seed": 694477,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 191.4593,
+    "t1": 208.9139,
+    "beats": 32,
+    "land": 28,
+    "rounds": 12127,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "frontier"
+    ],
+    "winner": "frontier",
+    "shares": {
+     "bfs": 0.2324,
+     "dfs": 0.2282,
+     "spiral": 0.0679,
+     "frontier": 0.3135
+    }
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-frontier",
+    "shape": "maze",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrN1b9u2kAcB3DuDbgzDxDfnTt0wj7bMAZs/kld6mCawMafgNoMiIhAIkVqowS3lbqV0AdI1ESoY9X2ASpV6kzVoQ/T3xkI0HRgSRTrN5z1tc+/j84+R6IoslooitF0TKhwXZFmIoXhFKuUyCJ4A0UwoQaTpRMZUcZgTNk0wirDKplFcD2leH4XSxE5VufRtDYQwuTmNIIx06mcU4cIw6PkbFTOiW51u36t6cJULDqkQvagcTWMFFGkKtmvsfAuxrdP/YWL8afstguSB+IirEgWLjdRFerjnLcZNm8Gh8/q30d2GJXso8ufjuDxmcvyG8QQ/7oUQR+OSyeGvnCln+y8b8uIu8FhZfBr3IJ5MG/m3l7+yfWft7F0eZlc94BnzlHoIkZG67hAxoopdOickVUXWXHRe3IZysWZNXPVxMW78udX4aK4wZu9YMWVv15yBYXzLzKiGa1aSpxelV9iHLO0esPyfO65SLoY+Y/rDteLck7hjSImuGgyOxnnIeKeX+j3Jp9Cl3Kw070aH4+mLl7s5RcuS+tkb1xatQmu5PC6Il1Zq7abqO1qnj93Cdhk7t6FmeFQwbcyPB1HKDYq79eHx+XJeDsaxcnB18LR66kLxYIXZ+D6MHVp9SUXyT46aS1cnVbipJ8cfpu7erlaL1FddtF7cHHhWo6gBoVND8UGe8Hvps88U256WulHpdvwLJaWS+nktrq2I+CACJaYC8c0HHsT1ospumCGsP2P8AiimzxlcndQbmNEGEu7ptOww/cQ/hHwffGUIHEsfwEgFS4zDLy24i+S1+Zi",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_vacuum_295063.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "vacuum",
+   "seed": 295063,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 126.2,
+    "land": 12.9,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 435,
+    "at_the_line": {
+     "nearest": 0.986,
+     "bounce": 0.74,
+     "greedy": 1.0,
+     "spiral": 0.55
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "office",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF1M2O0zAQAGD1DWhB3OtkX8B2UxVx2nH6w3Xt5gEatylXsNOfcx0W7XXJLvdV4RH6doyTonYLLAiJkowSRZqJ8mU8bjxrNn4Vz7lQKlZKXfHGiwAYYYxz4HiTHQGcyUiAYCxkUgjZAcm55Awi4TKNjybRwCh0hBSc4QlYBeBrfRHBfMFlBDaNhWBiMNYK8LVuAxApk001JgynWrBGs0UoaRFC2qTxxNf+efzoAu8Kalek0v7BVU6FMeO9661zi6wo0tqlVSyVEOjqGe/qSnvlXVZWrmQu0TWcH7nG27vZGV0MXUKI2mVzrUc2f1+54rjMlXHJz12x+O6yRh5chZ3pPrhZ5XqzthvABVDcntt1xb0rlpUrUseujRl7VzH3rt6y/HhwIeqoXyeuxCapm2W1C/PNMCsfKtd9/mUqzXJxBlcq9i7sm+zltctahdPjbr2rKOdaMnh1c3BxZhT268Sl9648u8vTYupdZrUqrq0ZLWtX+T9cwYkrit2nBF2u8C6zqlyrm+3Wu7Ty/Yp/59KrdXHtzGi979fnReVa/hNXK0AXHuIyaLQIUEJogNFsE3qBSEpDilcSBIBzxxllge1OaNyXMfgNZjCxjOBSlLjjUAIhpK8fdsMULi6BtJsvKxcKg2A3mBjvsk6EMHxnu+j6sJtJ/JNfu5Nm5SLncYX82CUHqeT0kQunrlu5OFVPuuixC0LWe+Ta/a3rG57Tco0=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s02_vacuum_851733.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "vacuum",
+   "seed": 851733,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 45.76,
+    "land": 14.6,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 327,
+    "at_the_line": {
+     "nearest": 0.951,
+     "rows": 0.993,
+     "spiral": 0.611,
+     "edges": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "kitchen",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrN1MFy2jAQANDhD0raDyg2ZHq2jEk5RsImyS2sZMw1XseQswVM7nKmH4D5g/gT2r/rikJN2qbTHprUs94Z2ZZm36ys1pt267l46wspR1LKid96504EA1/QxX3G+wJGFFyMBPNZcWUwlEBZ0CueBlAojiEI32OuQ9/wkZI08XSCwQQCkYZ2EYgk9DmEADTrFKo4xRGvFNAK9FxHaTpelkpQJe2OQ1f7/fOl/lX83hUhHrmMgsb1URdTrJJCpdaFUoCSCHtXGkLjCgDV3vUYpybGvWto6hyrHEsFL+YSO1cx19YV3vKdq9LWtdXSuobGumYG4SfXANIB6imNrKvMCx0jKmX7lehXc4mDa5Dptc7iDHNNParuNo3rDH/p2u/Dpy6To3XF0vYrMeUU6wwKeXAtynopX95lEq3Xy71rKfFqszWSD/XjonGBz3C065c8uM6eupJVuZT8A9ZzTa7Pc02u4tJ8sS7zH7iy7G5D/YJhWS+MmRnK1tUXx/uwiI5cF5p2Wr0+cs3K7676NVw41o0rkvX9plrp7f03lxWZpPzRteuXGdMpt3fhRVnlxXa1rI5d1Otjl1b/wMWylFxKXrPWyYnntGlx13Md1yYK1mV0GHLXY12Psj2cgwnv2iHr2rOa23Icz3EZY5zu3jnNgjGaKabRTc08EUBdLrYV6rMb6J3j5UP16UFfd0rf4z2x+79uG1en3f7j4r8C3JGI1Q==",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s08_league_727451.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "league",
+   "seed": 727451,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 168.4,
+    "land": 12.17,
+    "steps": 348,
+    "winner": "rows",
+    "league": {
+     "season": 1,
+     "day": 3,
+     "room": "bedroom",
+     "dock": "left",
+     "cells": {
+      "rows": 1566,
+      "greedy": 1522,
+      "bounce": 1018,
+      "spiral": 975
+     },
+     "points": {
+      "rows": 3,
+      "greedy": 2,
+      "bounce": 1,
+      "spiral": 0
+     }
+    }
+   },
+   "knobs": {
+    "room": "bedroom",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrN1M1u00AQAGDlDXDyAu06tFfkdZKWG9m188PRM4H0itdpcwWvq14rvE7FOc4bFB4AqNQ70Ldi1i5KQKhEQkSsRqOxLK/22/Fu45HT2IzmPqNwqrrlS8QAESO/0eIyTKTk0E2k4DiZLb6gGqjF10wcIMgQBqAoA1cooCs0lR0Bvi84F77knHGXi15y+wmhC7efM+5zpeYIAoM5xlwcZxCIZAKUZRfiQMQhGJrKF42fV+gwl+0zGs0955dXD8V2LjUsrGuUWdchmjfWVcaV68RY10ir0LpAcCklBtICa1dPrV0TKNPaZfJUpMPcunqYjvTuXQrk2nW3UAM0+kzNrEsroU7y90nlGqrY9+NA1i6Q4s+ukc5SSf0q5/mSJnyRGtiFC6FyYeX6VtSutHKZDFb6lDK5bi5yPc7Ll/cu2gdy4YMuGBdGQzoyZQ6165pcZ3o3rurs/OjXncmna1d5rlaVjlwfrnL93Oq2cRWVK56aklzjytXD6//DlS3vXeVGv24ujHUh1C76D6OjzLqOtHV1wbxd90uNz2tXsek6/Tcuh5GLhv+sSUZMZkkswPU552q6IJeeXiYg+aFafHxXLOnOoNvP05WLjj/dh15bKkQV0SfMo6UcRHL4GtqeDGPletxrr8JIsLYevPLo8emlcD3vmDITbU41HETKY26/IwOP7W242O9cjuPs3uX+pasfdR7zPrSebNuv72nHn10=",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s07_mower_37348.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "mower",
+   "seed": 37348,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.5,
+    "land": 14.6,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 385,
+    "at_the_line": {
+     "greedy": 0.998,
+     "rows": 0.999,
+     "bounce": 0.584,
+     "edges": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "pool",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrN1E9v2jAUAHDxDQbZF4jt9k5ih15JsJPtmP9cE8hEdpszlQI3mLo/R9JTjyOaVK5pL+zDzUlpoFI3bdLUzXo+PT/r/eQnt160Wz8LSaWeJ8Kz1ZZkIMXA2BioCoRK4vHQ5b6fhaMMAz10t6HHTbwNIx2hmBEe4NgnSyIrCNgEOxjpGDmJG2sw8lnGUIShE3g35sDxRVUsspk14gTFVn0hw9yqbuCBarfaMgCgI1fR+kW3vx+PXUR3SO3ClWsVjlfTB5c1qlwB+d64JmyTspw+6TI/VC7kTISL8plbucjJSrhCsqxciIfCRfLwuV3qwZUUVNGH7t41X3F0sjS1onZtzK6i4Uw8SuWCDy5LZHPyyGWT06JxURing+d2uVh0aCT+apIU0+BqcX7FFGM42i7GR65e+YQLPe36UruYVrt6G+HSELdqV0rXQxw9p+vNwXXLYHzksk2SNy4KnN7BZRxcpnDF83HlmrvbeRaZvdvaVb69vGOIp/+HKx3tFuNs7+qVi+A2ZaVwsb0rpsimqpP4+dCIffNKqBvXhO4euc6PXGwd/gvXRVDsXePdIskvaO3SirlZpubm3qWpMcH3LjG9m3SQ3bvoses9b1yLyzvxaTSulPK/7mpLqud61XLUdhtIMoAAqECGQIGgC0EfQ1tTbdiWoTxAQCfAZ0pX6iio00dQZ6fvsCyqxGFFlbp1VR8j+6NVzExBlhF0b87Wn61v194Svoymr79+OiuvX5Wh0icnkX+6nDExisu9S+w/cf0AtSqCeQ==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_plow_619458.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "plow",
+   "seed": 619458,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "t0": 35.51,
+    "land": 13.93,
+    "winner": "rows",
+    "second": "edges",
+    "dock": "left",
+    "steps": 398,
+    "at_the_line": {
+     "nearest": 0.996,
+     "rows": 1.0,
+     "edges": 0.999,
+     "bounce": 0.736
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "shop",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+edges+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1M9OFDEYAPDsIzC+gNtZve9OeQB32kBiPJCdVqMnw+4USDwhdEBOxoUuf05ItKNelMQw8wAosz6AceaOibtXo4HhrF78OrtKPIDGBGi+fIeZtP1+X9OWLlulk6JssxanjLO7dsmmoj0l2nxeCn+Os3v93mFfracmb5I4O+p9VmG33/sSOjeOegepXMvyH4l+iaeWlWwzGUDm4kE3+dBVz0yWsyTLj/LvcTfL828hvp71DjL9OsgOuvoV6R/m2X4nfpenH3WpjFDNtpBtVVHplGr/PU520TtdI3qqCxcOXhgXXypclBtXm0excY1yFWwxMi7hi78YwQjWkiQxrk4U623Gl7Kh62vMxbEr3VfJRbjUhnFFb0Pj2uLGJTtaG5d6nspHnNyOwIWpNC5C5NyprvEQXMwXaj0Bl1Adf47J1Th9f+6u1UQqHe0GpGFc6kkALjaJwUU4L1zaqWPsUtoyrtYkPnbtxf4spiKgTcYXQg6zxjrpfgAuOgONOm+X/MMVsymd7Iqha5MaV8O4mM+JZ3TgqrgEN4gZ7rEr2ouMq8kYuKQkZpYgtwrXtAIXbfKLcskVxYSUK6aq4DFlDcrhPfl1Xn9xRUNXQeNDF/d/uzj8YkwqdRYuy8aE+dRjsO+IDWWDiC1LATrChT8vBi6vgel9SjzSnqHbAxeDYOBy606lTjDBLrBczKZDvRPKxUjvaOiAQXmUNWnhMn1g3Cc3pXyIqQcLUspF8kadrQvZdh07hAxcCNmwFxkrXBMWqlpl2xm4RhCCcEYL1zV0qWojxxm4HDgD8FJz3VAVqq05joPKaKRsWcghVydJrYaueGrCQGANVHE/LSz/n+snrev8gQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_poolbot_566012.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "poolbot",
+   "seed": 566012,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.14,
+    "land": 13.23,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 447,
+    "at_the_line": {
+     "spiral": 0.631,
+     "bounce": 0.711,
+     "nearest": 0.995,
+     "rows": 1.0
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "lap",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq91E9T00AUAPDpN5DKF6BtuJPdTbya7CYpNxsSdHuSJE3AkzT9M+JJ+hc9OcCU1iMqtOUkMOrAyRa+AHwfX5rCOOPo6AFm3rxDXl5mf3lvNvFgJvGnSCJm2WzJslZQ4iHLiCJjNlVVjC1tyZWkuu+FEqlZOVWSd3XTjLKoCrio057EQsMtkcdqRlSJalFUII7lh9DVaDVK0OWvmBqGd8qQl9WKgJ3Aresh5KL+xpTgIyaUijqqJmaSyYV0cg4ilfjLaf89fnNpFrgQmbp2/VJTYpFLkw/5qL36+WDqYj3Z7Rpu/dalLRUkx45c2l7kksqx69lx5OKjKnQF3iByeUN54uJRycmP7s2lEgLndMAV1H91bfHLqYuPh3q9Z4SxyyampZk2mbhke9BqtPnJXuQiTT4q6+Wz2LUBXV5p6iJ9PqqAi9+bi1qETecV1LvZnQ64dKPPr9qLlwfLCrha+auhsT282UNf37Q0J3a1jEZ/4ur4jpmtD/i4yy9iV+fdddS1WopcugcPm/w45Mf35rIxuXE1Bk/r4DKNZj8fuTrZTUtyh/nrqUt6rgqKLxVjl+WXeounMK+9xcm8+Ok5bG/k+gGu3uvr8+z+cGvnCFzZj+DqwtyhdG8uFs0rjF38U/vWxS8P+ZeK5Pby10fG9odbl3w7r9jV7EZ76Pj8Inadrx1X5XC4MXFtjI/kzeriOHad3YkrhZlVABfN4UQKYaRQhCmiaQVRKWzJNazaugN3nSl4nlC0hEJJW6FEsefXl0nODvQaUxS2QDM5iuEWVTBV/fmwUPH7+XGvss6kWhVi7eu3t/tVwQz0zcBoDLaafeM9k4oBlMC1dlK5W9dcmuIcFRFEWkRYDr8/qqVFqsGtj800W8ooNKO5TEFMpLNPMFZoy9hmSNUWEPwHjBC4kMIEk/l+/8XFoPISC05BcCvgerVfnc3ZZMXWpy5apR5xIxePXKmUiP7X9RNgn7KB",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s05_sweeper_596453.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "sweeper",
+   "seed": 596453,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "t0": 102.3,
+    "land": 13.13,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 455,
+    "at_the_line": {
+     "greedy": 1.0,
+     "spiral": 0.602,
+     "nearest": 0.994,
+     "rows": 0.993
+    },
+    "missed": 9,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "market",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF1EGO0zAUBuAzVAwLlpNMqNqlHdopEgua15mGJbEz6SybxClrarsXGDsXGIPEEtE5AnfhNNhNSqOKbhCUX5EiK7Hzvjwnvd7pXABNU2pDoPcc5SNUBFESoOQKfxwIM+EPMTexKvrT7XBpxmQ7fL/tT9cDbq65WKzNtSKA1i+nxSsoRhEA5C9yM8jXg+RxUuT9tyZO1JyYONe3aD1QnyaKv+NP45qm7YKPw+W3gNpCLr1dLnt/J13XRUgIEIDGRRZazQVvXdFvXBlXmS7C1gV0Zl1FXwrGyrjjuqF6xXS1d2Var/6bixy5Aui6SCzUXPNMWBcJMZmBPRoXGe9ct0xUDCiYReuSfEbijouCuD+rC0641H1+cM21yJxLd12kdTHG6F3Vuu6YvqFy07rkRrFq78pKM0rFoji7q1aZKBeicYmNa4R5fXCxSgi3D3cucuhX16WllOyX67OU+thVMVGeeR/WciP43iXtgDG1d8mVrVAeXLB33bYuJjsuG+ua141L1vb7ShoXq6pzuOjuzQN2FVqXlOWqdj+HxiVSc8pFjlyy40q7rrKSzmX7Zbco+2euZ5ikzLIgwtZV0JkFer57Qpk5F4kwD1EZwPcvH8wDPL35+mOyJJlzkcQjPiqucDmzs0IP7ab5GDC2J89HdgRhxDBqSvYCAqMEI+S7Gzzs4jdX/sz1E0jMoO8=",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -6855,6 +7324,36 @@
    "size": {
     "17": 1.0,
     "21": 1.0
+   }
+  },
+  "vacuum": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "mower": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "plow": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "poolbot": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "sweeper": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
    }
   }
  },
@@ -7176,7 +7675,15 @@
     "rows"
    ],
    "lineup": [
-    "bounce+nearest+rows+spiral"
+    "bounce+edges+greedy+rows",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "mazedash": {
@@ -7196,7 +7703,7 @@
   },
   "league": {
    "room": [
-    "studio"
+    "bedroom"
    ]
   },
   "mower": {
@@ -7219,9 +7726,18 @@
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "plow": {
@@ -7244,19 +7760,84 @@
     "rows"
    ],
    "lineup": [
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
+   ]
+  },
+  "poolbot": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "baths",
+    "bench",
+    "hotel",
+    "lap",
+    "slide",
+    "spa"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
+  },
+  "sweeper": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "avenue",
+    "cafe",
+    "corner",
+    "market",
+    "park",
+    "plaza"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
     "bounce+edges+greedy+nearest",
     "bounce+edges+greedy+rows",
     "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+rows+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+rows+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral"
    ]
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": 2,
    "race2": null,
@@ -7270,7 +7851,11 @@
    "vacuum": null,
    "league": null,
    "mower": null,
-   "plow": null
+   "plow": null,
+   "poolbot": null,
+   "sweeper": null,
+   "windows": null,
+   "harvest": null
   },
   "subjects": {
    "sides": 2,
@@ -7282,24 +7867,31 @@
    "fight": null,
    "race": null,
    "mazedash": 5,
-   "vacuum": 12,
+   "vacuum": null,
    "league": 0,
    "mower": 6,
-   "plow": 6
+   "plow": 6,
+   "poolbot": 6,
+   "sweeper": 6,
+   "windows": 6,
+   "harvest": 6
   },
   "extra": [
    "fight",
-   "mazedash",
+   "harvest",
    "mower",
    "plow",
-   "race2",
-   "vacuum"
+   "poolbot",
+   "sweeper",
+   "vacuum",
+   "windows"
   ],
   "winners": [
    "downhill",
    "fight",
    "race",
-   "race2"
+   "race2",
+   "vacuum"
   ]
  }
 }

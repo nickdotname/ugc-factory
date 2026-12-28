@@ -22782,6 +22782,179 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "fixation",
+   "file": "fixation_s01_gags_103841.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "gags",
+   "seed": 103841,
+   "window": [
+    80.58,
+    92.4
+   ],
+   "plan": {
+    "t0": 80.58,
+    "t1": 92.4,
+    "trial": true
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "bakery",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "full_ride",
+   "file": "full-ride_s02_bandworlds_465827.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "bandworlds",
+   "seed": 465827,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     35.97,
+     48.2
+    ],
+    "materials": [
+     "oil",
+     "glass",
+     "wood",
+     "neon",
+     "paper",
+     "real",
+     "thread",
+     "clay"
+    ],
+    "people": [
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "oil",
+    "pal": "1",
+    "walk": "sway",
+    "drop": "late",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     35.97,
+     48.2
+    ]
+   ],
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "suspended",
+   "file": "suspended_s01_breakdown_101209.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 101209,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "Suspended, one part at a time.",
+    "window": [
+     107.74,
+     127.74
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS"
+    ],
+    "hits": "project",
+    "mode": "breakdown",
+    "sections": [
+     [
+      "FULL",
+      0.0,
+      1.53
+     ],
+     [
+      "BASS",
+      1.53,
+      7.7
+     ],
+     [
+      "DRUMS",
+      7.7,
+      13.83
+     ],
+     [
+      "FULL",
+      13.83,
+      20.0
+     ]
+    ],
+    "lift_db": {
+     "BASS": 9.8,
+     "DRUMS": -0.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "mint",
+    "look": "bedroom",
+    "order": "bass-drums-vocals",
+    "mode": "breakdown",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1FFuwyAMAFBQL1DMBRKTA5SY9J8ku8By/7vMxiOJ8lGtVboNWZZpJcorYGN2wwISUR+wB55hmsv4wJt8567W1LAt2AZcA1y41rvIEUr2OHZbZMmQOyhT6IMGco7gJPsSIGtu6xtzIZo4kjllPHSZnUsJNcrO14gBawGZ91yKEq4FJggtFpdM+d/g7PeLi8sCoyjD37nC0ZWrK6urop5yXZK4JtJtneaKL53XuNFKcOExiwjHhFGWRb2HXMRvlKzQHl28j9BLuOup5/VOl/uBy3hBEc3mn7rCa+f1m659P3TaD2/aDzvV6XOjz4GWISwDF2uWYrkH7op90lYZ+OnJD/niPbqcJ0ozv69yD+vn73fZzeU5+L6piwtxieWuwNUVji544MIgTWOeEjb7q/IE5Qszfo6A",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23065,7 +23238,15 @@
   },
   "gags": {
    "verse": [
-    "hair"
+    "hair",
+    "bakery"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   },
   "rhymes": {
@@ -23202,6 +23383,15 @@
     "bass-drums-vocals": 2.0,
     "drums-vocals-bass": 1.0,
     "vocals-drums-bass": 1.0
+   },
+   "mode": {
+    "breakdown": 2.0,
+    "build": 1.0,
+    "strip": 1.0,
+    "filter": 0.0,
+    "room": 6.0,
+    "solo": 1.0,
+    "swap": 1.0
    }
   },
   "rhymes": {
@@ -23212,12 +23402,20 @@
   },
   "bandworlds": {
    "take": {
-    "dance": 1.0,
-    "film": 1.0
+    "dance": 1.0
    },
    "words": {
     "none": 0.0,
     "sung": 1.0
+   }
+  },
+  "gags": {
+   "opener": {
+    "none": 3.0,
+    "glass": 1.0,
+    "phone": 1.0,
+    "balloon": 1.0,
+    "dominoes": 0.0
    }
   }
  },
@@ -23500,7 +23698,14 @@
   },
   "gags": {
    "verse": [
-    "hair"
+    "bakery"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   },
   "rhymes": {
@@ -23524,8 +23729,7 @@
   },
   "bandworlds": {
    "take": [
-    "dance",
-    "film"
+    "dance"
    ],
    "opens": [
     "oil",
@@ -23557,7 +23761,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "band": null,
    "lofi": 4,
@@ -23567,7 +23771,8 @@
    "gags": null,
    "rhymes": null,
    "bandworlds": null,
-   "breakdown": null
+   "breakdown": null,
+   "lyricmat": null
   },
   "subjects": {
    "band": 8,
@@ -23578,7 +23783,8 @@
    "gags": 0,
    "rhymes": 1,
    "bandworlds": 7,
-   "breakdown": 3
+   "breakdown": 3,
+   "lyricmat": 0
   },
   "extra": [
    "bandworlds",

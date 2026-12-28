@@ -180,7 +180,9 @@
     "landsat",
     "michibiki",
     "sun",
-    "pole"
+    "pole",
+    "starlink",
+    "gps"
    ]
   },
   "duel": {
@@ -8911,6 +8913,502 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s05_track_449902.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "track",
+   "seed": 449902,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "the sun at noon UTC, every day of a year",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": 73.5,
+    "lap_frames": 327.27,
+    "seconds": 12.83,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1NFOgzAUBuDQR+jhDTjd9TSl3IImwO7Glph5tzIfQNQHcPMNeGJPT7uJy9AscYtJLyhp4Xw5fxtNIRoZ8k77kTQYTWnEUY6yQFGgnCvZGNzVuHvEdxSN4ueZ2tUiV3JR87TGrRJzBZZXbjNo3JQ2xtsarBI5bTTYVtAZmQN9nPbCmt5DdIN6WWqLoZiC/5uPlnrWOHblR65JKJ5d8FJjP8PeuUST7V2pW2mN5ik0RviN5OqUnKOb2ip2rphd6Oxcv96Ueg3/wDVT467kfFeyLJP5VVw/5/CjphAecqj7QQ7b7FsO7TCHE7Cnckh/vy9lfiWXGLr4EKnQL66c+sUueFulvkHP3Mq2YpcB36C2jreZtOhdcVexkV1F6proc/h02RzC0FVwMeyCll09uxaV9r3rK1Go+NXfGytYu5tB80rsJlQzLB+wI5cRjfuUu0PItT64THDRvbG57L3xV66YXTQF++VS7YjrNnX3Yat9JYJd8jKuhB5oLHTyaw6DK+QQw/niHDbpMIewMHgyh75fe1c4Eee4PgHtQhtM",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_track_376026.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "track",
+   "seed": 376026,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "both space stations, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 2,
+     "t": 15
+    },
+    "lon0": 90.7,
+    "lap_frames": 26.32,
+    "seconds": 15.7
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "subject": "stations",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrFlEFu2zAQRa/b9AB2nAuQcgp0aVJK0TVpBV3WGiraBhEZr+uCVC5Q6QhBPynJzqYtsqkALkjTEOfh/Zmh64c/reDcA5b3z2765WU43wZHtrTj3j/t9G1l79PxJORWmTvyD/b1ZWBXQm0Vruy3YThxXOlc6ZJeu94d1iITMmPhGD/iKsE3wjfj9wOets25mNB3YfhLqe9a/+JyZdunkkIrqahsUcXjT5mh8oJM2UauDQOX2RN9BRcqZ/Fqr8HlH1eg1rmYuZgA13F82rva4ukFuCy47MjlnoQtCVwhceUahaN4Ahe/UVorKpSBrx9M4JhLdZt8fV+JrZDX3CUvvuL8DZetnWvCIlxI1+xrR3cUDEWuk+SZqo3bm8S1EbowzpD+HH0heMkXJV9r9oHJzcUX+3jJoXd2qRye+ytYASM4hi760rnWmmpnky9pNHJooi9wxUxqdNnIBUwlmJ+4OHvbX/VCXMhhTX3au3aHQRFzmOZGXiRfUw4FoFAkRS4GLtpPvpBD2FRy9nVg7JzDLtjluOylvxh9qvx9O3JxSCnt6AtzQyeu5IsDEzmkInE9rtbXXGZy7C9wra8uXK7+T/OwP3qsX42feirmsB3/mbiU/TL54hmiSKaOXCg1zvbSjnODo7/StJx8Yc7zec4fkMNphsQj5uG8h3FCkpt3FP8bHveSyQ==",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_track_470143.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "track",
+   "seed": 470143,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "where magnetic north has been since 1590",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": -30.69,
+    "lap_frames": 321.43,
+    "seconds": 12.73
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "pole",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1L1OwzAQAGDVj2D7DXLXuUPtrGlAdUbSAaVbUoFUtjqUnQR4AN6YO+eHdqhEVQGVTpEsO/Z9uXMmMzU5ESKdR6sQqZGJFglwLEAmoCoHrVPeQptBY8DHsrLaW7XJRG5VNVV1AU2sSlQbF+2fDC2upmKB3Yu8vqStrPJO1Q52OJlpScOKAkXCp8vb5ZiJpEP53JOpnhXHLhAHQelpdsW6zrBBqB25aEgh8vjItXLqYc0uTy7Tu2jILtTe6cEVZslletfNcoRcqevxYhdlks7lIvoF1wV9+FKYNju/D+//xAWji54yj6HhekG7xk8Eb0O9LHE6Fwwu8A72BdTBlSAp8K0AP2VXyi6qeFQGVx5cJf5LvTpgcMWdC16/XZSkWHWuTNPsDqPKzT+2vYsaj6oTahdc4cvQFLtgcMH437hCl3mmogyu92t2QcSbG467I1ffhxu6Naf6cHvYh+z6SR9edr++AFdsI5o=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s02_track_82508.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "track",
+   "seed": 82508,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "one day of China's space station",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": 47.93,
+    "lap_frames": 14.75,
+    "seconds": 9.83
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlV9OwzAMh5udYLYv0MTZe/On72th4hWGuADc/w7YbtoNCZCQgFVRlWxNly+f81vXfXk5DCFwyHp3+/bZ5VsfcaowLH3mufJUXS8Dxlz5PPIU9R2JaYo0Vzy6zpEMXU+Qos0Krkdr9pKrvswrpXKC7dfcHrpfur7nglRRWuMil6Kg6dBZ/+0hvo66ngEVs3GxPGmzaAHpesREFy5PGxd/4IJ/43K+4hRXLpHCLo/GxWGOMB944ZJlD+Ry5EeZS2p5kPXzAmL6Vl+e4NrXfBtfVofRDW2rRYqggfmCwvfPY3jSOgSPUnW2A8alKyeaqs3amSOG5ousNUHiqxxvUodRBC3nCzzLzuPcfAlLKJxn9QUJQUQkanXYI4i+RDYLP5wvb2ZXrpK5HN3/1+FqQfu4HK5Eirmr8e7+dFdKttzIHARNuAbNDUgMNjQQ6ciGNC7wlirDp7kBN6lDMC7JQ9Q8lP7p8PxSJzlELlhoxHM1LqWQxQeNSvVljVbppG3LjVzLxgUoa+n2f8IFAAG83GHfcgPWPJTSAls/LedrHvl8Gs8nq0P5CxiVy+oQAptZyw15WVCbqy/NxsbVdZqHw6YL0P+M6x1c5V5Q",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s08_drops_838167.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "drops",
+   "seed": 838167,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "place": "montana",
+    "apart": 180,
+    "km": [
+     1927.1173232286142,
+     2811.9,
+     5606.8
+    ],
+    "ends": [
+     [
+      46.25,
+      -124.06
+     ],
+     [
+      56.935,
+      -92.74
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 169.641,
+    "t1": 187.108,
+    "trial": true
+   },
+   "knobs": {
+    "place": "montana",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNp9lDFz2zYUx6NcPkBItbsFyp1tgnSbzWcAlJMplQBS9dQ7ESCV1SIpeYxlkU5GtzaddGrTur5ubYdev0C/Vv+gnFyn4jA8PILU+73/Xy9WOkmKKi+q6abVqYl1luh6vmnnrRCymre3l22z2tQzvj02y7LOShpwxaXBi9OynjEeacWoiHQVa8V5lUpcjqUSjImoxE0esFgpSikCLqQXSHlEgoB5AQu6PfAo3SeO6zsOIQMixp7z1HEHjl3ELndAHHt0cbb5wTb4tN3uMvmYdOplVS0rlJqZslooFesyKeppUSYKJZi8uW3aptRaSRpqY8os0/KI1pJRn3qUcUrLFzdmwjyfBj6lobzPN5IxxMSj5ljfV/r+si2nRTMtzHGhInlTpYIyM0rv8wLMaIs3lBqdEVKNiYuK+8zg+6HyBk7vqUMDZjelZMfpfS6p5wdDfH/g7jiB7w8pC4jvEd/iIBjYgBC/WdXtqmmXdYONuJOjysu62+3ZrdULyfkGedxpl1U5LStTxHERK11luk4lOhBJyCPjpAQseg/iIJRGcuAjjaRJtFFS4eYsAD6PUhOlwPf2CV4kQ86ZlQwlEULVhCIDxN6DXFuxnJ7rOlsNO3Xovo2pb2XqB5TuSi1Yd5kaUHRiJTGqNZndGuUhWUHBVbvlagGVd+xAm28AVSVlM7dxa3R2cgff/vbXps43Av48uXl3V8HSVcoXI7mZmzTiKD4ImXxebjTHgkWBDwNbNSiDuOiAXR2FGlMv4C4ZwFHuAxfZOu0/3vu/nfy8itf56KezLz+cjT4kIo3FIjs4X42+y8NZHFcWJT6Nw5kIFSo18SJDDIECJpXS8E444aFIwZLhsdJKyfLFdZOVl9faTGgBp+XvVm1dJTp4Bq2VMaaaFu2EldbbMlYMtie7HJbGJkOGjkMvFsruf2XdZXlhdJ9QeGzoS25/ngWsf0ToLrMGFhO157lozpBJe2SjP14dXM2nv75/888P0VU+PM2T9TJZ58n1WwGuZYOVnefRWqgJFzqO0+yL80TYScC5VPEsO1gbRBgUzatWcB4ulJ4u/s43ldHBOFIn5iZvL++aaKLYSfZLoqplg6P4OpTPig1mVKazVBIMIqEkJxNUPyBK2vFiuaARtISo4ALljtvbgZKMh4z7tLfX71E02bdmOMQjt+cHfepLn/YnU3AdXE37h86jJ2/D19OD6zfLu/f575E4jZMlbHibXaySD2gJV5DsNBenSZiqgHP91cIOvXGEiszzC9PB9lNVHGMalWjhcLJ7MZVl3uRrg6OrZJvD4VV+8y58+ZnCLI3TkstwIh0vgNAKAwXF7xM+xuclhpEFGXiuT91t/LD7pLu2jS0d7ux9fLrXJR3PG4f9Q/cR1pMzMOZ371d/rryXvd3zJLPj8Da/modrxVUMByUXWQi0CQ+EvIlSwUR4Gosobb+5UEwMj5Sn1XXSLC+yg1m823HVWZN/fzk6j12h2rzITDW6uAy/7Q+Tsk5KMzPHPyYOpr5Q8A/d9x5bLohiZ46313Htez07yT9xPdB9BLFo7uEnrv7j/eG/nFD1aA==",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_drops_898473.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "drops",
+   "seed": 898473,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "place": "africa",
+    "apart": 212,
+    "km": [
+     1670.5,
+     3129.8,
+     5223.5
+    ],
+    "ends": [
+     [
+      13.077,
+      14.527
+     ],
+     [
+      -6.069,
+      12.465
+     ],
+     [
+      31.444,
+      30.385
+     ]
+    ],
+    "t0": 150.592,
+    "t1": 178.425
+   },
+   "knobs": {
+    "place": "africa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNp9lc124zQUx+s+QaO8QC0Z1qk/hm0aO2nZ0cEfKSsOxHLCGltOYMVMbCdbhvjjAajjvgC0vAEvxb1yOmUO56Bzz81fkmXrp/+1kwexmCd5EOfzOPNDDt0gTOYwCCIWq7yuchGFibxMLJNcau5DDrMAM2g+Q3HSngsZlnB5Nx6ATlD7oY+r4tw/XebNFnLtgs9cw3QMphvYdIMa3ltKKDaiUspwlJ6absjux+aYtmNgmMYnU4JzDs+NEng6ai4f6vMkSmCf+bKoq0L0g7hDIThsNU76vcnBk/BexEvAcu+mZxfcd/Fu87hcJUUaJ8Aip8LbuOKL8Ca0LcfQbNc2kE5yAekJ7IVL78k0YEEMOAHIyIVohmHqr5oZeSpOISCQLom4iHoRilVR1wXoaA4mJvlS4PhHsyTXyanglRSMToJXQDHP+yUQwudp0p+DF8IUnJi3AONs8Mt0nH9xUU1yqeonfjHDtF8sQTQHzZI4LoLq/bht2nWaHTcP3b7tICdx+kOJQka6zOrN8alpj5tDtcry+6xa59U6K5fSSsSEwLrl86RNk2JXnHCCuIp2fSn63sL/MhPSUN9zp1O3WmaoXXfqYDeCgnRcAyiY4UwMRnVGqXNHmemAV0QdEAqsVGooTl1mdA80nAHT4XqZpZ0wBXcYUr17eu6euq577Nomhd+m7Zpjh+KIsPvjY3fsGgCXUzhSdqsScr0C6vK4zAREED+sil1dixgZqzSsQs9HkAVsvuAxZMuWILe5/zVqy3Ys6NouHLY2sSlDLnPC5LbZ9A4piUqUi55LjkOXoJ89I1MpOKMhmgzjRUjMgT57835982H15peZ8vkm+LCy3gWzbZoe9k3TNru6a+uiOdYnzLarq3QPumj3OVA/PxQ7YPypqsDo5q8CajmKy3kIfi1/C3M3mgXxk4h9TyTzhRaGf//8O4cPhgir76zZPOfAO+Xc8VQ2ZQyqiU6Yfn6FfkFVglmDCzJgWGCyJgfKJWHmRNYqPR8xZcRca+IYOhsN6YgozHbBtkumXA7P/tOUCzglKcgsKPe7h33wa6CwVZqlszj102JXNQXWLWB2u+a4g0Ld5+2mfP7zGZCr1aHe5O26S0sR/OjNwjC/38K7ldzGA930vznA99Bfxmw8pF+E+Q18DBfmeDigJsHXRLcpVVTqXFPHdKDmFEBTwQEDwMglbGwo0WDzBDZPxkMFiSAzMrHINZAOlStGrq2z/230My62nI6QUlusg0OxPKyn3ypWlkbv02XZrKs6PaTwMh737eMfRb1NoUQfeq5cMPzXiOHFjJKwvNO0iTm93+Z+zL93zoHFNKpgwacuGWvApTDHMamtEgBxxgT8wpIbYZdcMTBoACyqpoAvKkN9pbE7i4zRNQBhX52RK2t4Z7G3Fhmd/QOY0ypY",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s02_duel_745837.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "duel",
+   "seed": 745837,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "pair": "icecream",
+    "mode": "duel",
+    "reveal": 482,
+    "winner": "dairy_queen",
+    "tally": [
+     44,
+     5
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "icecream",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red bright",
+   "print": "eNrN1D1SwkAUAODDwBFMR0sHlna20hBbKMBanNGecbhAGDiA0RQBqyQ0EhDZXWoJ+3ICNr7d5S8KBRZiZifzlix579ufAAOIQcQgL8Z1rLocFj4JiB/IO/Y/W00+Y8uYAQPOrCQBPsORCTC6GPjrRoETGhA6oALfACBj1TiTPfydBt7U0emAU0IZFyBrSGReoSsROBL/Mls9Emo4xKu72Ba8ioUuHtYxpv61SxxylXZdJPAmLXTZykV6hSsaWNOuTkd54E+61qb4TcFCTgiFGZzGFSsX/HQ9jW6IcvFJpzJpIa0ZyTV6dHPZcd16f/C1a3xv7LrURIEuD2eGn8q1Xq/I2XEtDPJijeoVLhPxt7Lxajbc4oVy3aFrVLvd68J9mHIxuhL9tYseco3MfGiiy9auvllNu0rhtXTNHV+6Oo1t8RsXnjx5vk7hWh5ynblFY7h1ZfqXKdewbPTO97jkdyO1D8mp9iHECV54vr6tF7pCs8pZG18S1rJoQddcutpuLuMW8toVSVf+Q7vAnzv2vNtGrHpkR047ciw5G//IlU+5CjsujI91AdjPHjbPOcL1BQo41B0=",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_duel_737003.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "duel",
+   "seed": 737003,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "pair": "most_tornadoes",
+    "mode": "most",
+    "reveal": 328,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 15.53,
+    "source": "NOAA SPC, tornadoes 2016-2025"
+   },
+   "knobs": {
+    "pair": "most_tornadoes",
+    "palette": "night",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrV1MFOwzAMAFD1D+Z0H9DZfMCokzuT0t7pqOiZjgquCNE7YsAn8Lk4SroUCZgQlyXyoYnjKE9Jky0g+ylyTayZmZilC4DatnqDUEAGofmZWDKWhOegJKV46ipXhUTyXRK4BS2slIy7FRax3AWgH/QRWsx+nfzP+M2l5i6ztd6Fa6mqTBNdCjm6ZPOQlOtqMI2mDZK4lkPdWypZupIiLSlx8eTCtFx1X5nLmYur+oYnlzbb1l3RFF27Mbpu37qX4eCq+qrePUVXyWcXx1xI3hUGT8e1Hw8uQV0/jjOX/caVc9u4eyvPTiqu+9eP6Fq2d8/BJf+gvCpqhfk6SVe3f4+uvO0egktEIYojLjlkF8UfNv8JdTisMA==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_duel_787685.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "duel",
+   "seed": 787685,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "pair": "dinner2",
+    "mode": "duel",
+    "reveal": 506,
+    "winner": "applebees",
+    "tally": [
+     32,
+     15
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "dinner2",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrN1N1OgzAUB/DwBjsH9Ho9B7LEO1q6ZZcjzF07DPMWnA8APoF7A7MXtjC6NdPNaNRJSqBAP378od4AvFPFV7tNSjZVvnpeqbSZMgwAg0oTyQkLgSigPYA5AwHgBRVJppgARNtKsinmCgzBA2Kpurtt/+ZpJEZB/XDgDA3ISoG90m9npvqlct7FSo5aEAnwoXOB6Fy15lLj7OBSaRKtrYur0y535iSobfIvXOC60E93rkQtNVdsXbVW7LhS+sgFQJL6vMw5kdlR4M+4UFnYGZcZ7ti18MuxyQvjzqWSsNZhyW2H9KJ5E6WJdZU3mLp5wcHFl3URH/JCx+XfAc72riffcY3STDiuEGH/sQ0sDc3fq1D8ruvEusE7F75zrQLrAqimtN27rvF1wtvRbA6OKxDg5GUzQvPFXiYvalc289eb6bHrumoeombBvSsfq3W0KcKmdQVYaVNdFl0Q5oXEka9YdmPFbIupzvW6yB6LLNfDv8/r4DrOK6xu/SNX/YkLRO8S3Soa3s+zfK5y/m5ebyTWtbo=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_duel_969294.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "duel",
+   "seed": 969294,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "pair": "drivein",
+    "mode": "duel",
+    "reveal": 445,
+    "winner": "arbys",
+    "tally": [
+     17,
+     31
+    ],
+    "seconds": 19.5,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "drivein",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrN0z9P20AUAPBvwyegIxuMHY1YyOhKILJWCoSpg4P6BQIUiTEJZOKfbCcMtJVobA8oAUHvORNEjXnPnyA293yJ4yBQpVYinCzrne/O9356d+QThRSFxM1HFSddJHS4uS3hCh592C24Vq9YjojgT4PCCP3yoBuTD4+eM3qAUIArwDMjaslFHLvid0OQzz3VBU9tRwjyO8of8r6Ubs2xnEZdSocoCdQ7Gic8jCOVPI1imfy/u2LlQgDHhYyrIuff7n0e+NbI1br7Zgxdv2wn49q6WLczLhq7kF0hTsOl6sXJOhP1qtwUtU4udRmiYdwU9Ue2gDDt2mUt69rxcCyacAF1kyEUlmoN8SYuYpcP8Lxe89dr84mrKhcJV7/9alzMaUFz6Fo6Ljge5xDU8XWXXAiozuEbu0i5CF91VZTr58oH6erX2VU9Wp85LvzIO4kLCuwqv+hK6jVNF59DB3Dsmr2aS11Yshe+sGvhTrp6BzP7q9L1PZe4DidccfZ+hfKvU3DJAxWH8SDjytRLa3/UHvKGOoclWzvZWGwvLwbS1bdLZ7Uts9RRribYlwetkStomv26FZyreplB0+rXq+/Jpd/n9N5m6tJPNz518jrfr6Fr+zov/uay/tP1BD4QyVk=",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_duel_43898.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "duel",
+   "seed": 43898,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "pair": "dinner",
+    "mode": "duel",
+    "reveal": 501,
+    "winner": "olive_garden",
+    "tally": [
+     32,
+     9
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "dinner",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrN1MFSwjAQANDpH7ApjleyW/TcbBjvtBnvpa13inAXEX+Ag39tskFABhw9oGYynbZps/tmt016kJyZkDIblkFJatpRx0Nc3tmnXKn+xBk0GVU5ogYErZRW/giQXE3JEOYIoPwmr7MyXBqCASSKyDCGVdlfg0JSGvcRD6KjwfBKvB/H+VR/NL/nUnuXh4lrOkKL4gJYEHuLi650HFzMxaGLxtuIkvs/cBEe1evDtRyKS6G4Cm8p/MM+yf7YGS6ZS613LjzpAiDv0ttzhSjtcGGXiS6OfahOushAmgfX0Lcl18TR1SKXtmjEheKizy446dK/6jquF2xdz0MSlxFX17hpkxnTExdbl42/cO37UOPO+KsuPu+6YXfgapvu0W5dL7fF4qabf7hKX80z9cI/rFf4s4VwIarEjq7assuqncu5rrWxD6v5qFiMulZcSlw2usKX5nfMGcMSZxNX1k054cFfuggPXNebR1fM3UylhU/p7WHl7jfrugwZXs3Wbf3artYViks1dxtnJ5dwvQM4OMNe",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
@@ -8979,18 +9477,18 @@
   "track": {
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
     "both": 2.0,
-    "none": 1.0,
-    "tag": 7.0
+    "tag": 4.0
    },
    "subject": {
-    "iss": 2.0,
+    "iss": 3.0,
     "hubble": 1.0,
     "tiangong": 1.0,
     "stations": 2.0,
     "landsat": 1.0,
     "michibiki": 1.0,
+    "starlink": 2.0,
+    "gps": 1.0,
     "sun": 1.0,
     "pole": 1.0
    }
@@ -8998,10 +9496,8 @@
   "duel": {
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
     "both": 2.0,
-    "none": 1.0,
-    "tag": 7.0
+    "tag": 4.0
    },
    "pair": {
     "big_box": 3.0,
@@ -9180,9 +9676,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
     "both",
-    "none",
     "tag"
    ],
    "audio": [
@@ -9202,6 +9696,8 @@
     "stations",
     "landsat",
     "michibiki",
+    "starlink",
+    "gps",
     "sun",
     "pole"
    ]
@@ -9254,9 +9750,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
     "both",
-    "none",
     "tag"
    ],
    "audio": [
@@ -9338,15 +9832,15 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": 2,
    "track": null,
-   "under": null,
+   "under": 4,
    "drops": null,
-   "people": null,
+   "people": 9,
    "drain": null,
-   "fits": null,
+   "fits": 4,
    "duel": null,
    "earth": null
   },
@@ -9362,13 +9856,9 @@
    "earth": 0
   },
   "extra": [
-   "drain",
    "drops",
    "duel",
-   "fits",
-   "people",
-   "track",
-   "under"
+   "track"
   ],
   "winners": [
    "duel",
