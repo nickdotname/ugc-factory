@@ -7,7 +7,7 @@ from frog.episodes import CAPTION, E, NEXT
 
 @pytest.mark.parametrize('n', sorted(E))
 def test_episode(n):
-    ep = E[n]; song = json.load(open(os.path.join(STUDIO, 'songs', ep['song'], 'song.json')))
+    ep = E[n]; song = json.loads(__import__('pathlib').Path(os.path.join(STUDIO, 'songs', ep['song'], 'song.json')).read_text(encoding='utf-8'))
     assert os.path.exists(os.path.join(STUDIO, 'animkit', 'skills', 'jump', 'frog%d.js' % n)) and '{name}' in CAPTION[n] and n not in NEXT
     assert all(0 <= q <= ep['beats'] for _, q, _ in ep['fx'])
     end = ep['from'] + ep['beats'] * 60 / song['tempo']
@@ -18,5 +18,5 @@ def test_every_level_has_its_own_song(): assert len({e['song'] for e in E.values
 
 
 def test_level_2_eats_on_the_drop():
-    ep = E[2]; b = json.load(open(os.path.join(STUDIO, 'songs', ep['song'], 'song.json')))['beat_times']; dn = b[::4]
+    ep = E[2]; b = json.loads(__import__('pathlib').Path(os.path.join(STUDIO, 'songs', ep['song'], 'song.json')).read_text(encoding='utf-8'))['beat_times']; dn = b[::4]
     a = b.index(min(dn, key=lambda x: abs(x - ep['from']))); assert abs(b[a + 44] - 25.92) < .05      # where the song comes in (ring_video.DROPS)
