@@ -34,7 +34,7 @@ jobs:
           P
       - uses: actions/cache@v4
         id: c
-        with: {path: tex, key: "walkin-tex-${{ steps.p.outputs.film }}-${{ hashFiles('studio/walkin/bake*.py', 'studio/walkin/paint.py', 'studio/walkin/bedroom.py', 'studio/walkin/village.py') }}"}
+        with: {path: tex, key: "walkin-tex-${{ steps.p.outputs.film }}-${{ hashFiles('studio/walkin/bake*.py', 'studio/walkin/paint.py', 'studio/walkin/lift.py', 'studio/walkin/bedroom.py', 'studio/walkin/village.py') }}"}
       - if: steps.c.outputs.cache-hit != 'true'
         run: |
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12"
