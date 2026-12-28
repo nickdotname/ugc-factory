@@ -242,6 +242,21 @@
     "persistent",
     "none"
    ]
+  },
+  "playtest": {
+   "test": [
+    "cables",
+    "blackout"
+   ],
+   "colour": [
+    "teal",
+    "plum",
+    "olive"
+   ],
+   "credit": [
+    "persistent",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -7507,6 +7522,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_playtest_664493.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "playtest",
+   "seed": 664493,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "caption": "one thing changes every blackout",
+    "answer": "cat, rug, guitar, books, poster, record, clock, hats",
+    "trial": true
+   },
+   "knobs": {
+    "test": "blackout",
+    "colour": "teal",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange mid",
+   "print": "eNrV0U1OwkAUB3C4gXAD0bg2mDgXgNa07IAWG8KGmVahK6EzbVkZoB/uKbTuW+OatMQD6BHgOE6NEXFjYgjIy8vkzUwyk1/+oEfAkICeDj4GWSMCUgQkC216qDC0oXxJr0Z6GTuiGz1glx3q7P1pHYqY1a6GOujrFzWmrEwNQoQxbli+4bmAntM33ehzoF+MyJmBF13bfxzPBMzeKYn0tGwEq5YXsohR4SuHPLW9rLQnHIw52GdLSTcdwgqJxaoGqnGTxDxcDepzvjTn66sBDHkraeI3FScdFHIwkSBdQ06LJAh27wosxyJrV+fZE79cMFHhTlzynlyIuqIOSl3XPpmmLuL6oYT82BQmhuCZwYsW8nZkOjPXmZryD1dmo7KFYr5QPEn7PEu3OVrH+dxRNnNo9UtefbyZl+NY67zGN8q3vHRia3/Ly4buOq8uEoMt5PVvXYip7dHFHrALb9N16ywGu3C9A58doQc=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -7576,6 +7626,12 @@
    }
   },
   "oddscene": {
+   "credit": {
+    "persistent": 2.0,
+    "none": 1.0
+   }
+  },
+  "playtest": {
    "credit": {
     "persistent": 2.0,
     "none": 1.0
@@ -7812,6 +7868,21 @@
     "maple",
     "black",
     "jade"
+   ],
+   "credit": [
+    "persistent",
+    "none"
+   ]
+  },
+  "playtest": {
+   "test": [
+    "cables",
+    "blackout"
+   ],
+   "colour": [
+    "teal",
+    "plum",
+    "olive"
    ],
    "credit": [
     "persistent",
