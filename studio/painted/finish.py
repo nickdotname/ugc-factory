@@ -65,13 +65,13 @@ def titles():
         fo = f('Inter-SemiBoldItalic.otf' if who == 'clerk' else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
         for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, 1392)))
-    out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('LiberationSans-Regular.ttf', 34), 1478, (255, 246, 226)))); return out
+    out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
 
 
 def main(a):
     d, out = a[0], a[1]; wav = tempfile.mktemp(suffix='.wav'); sf.write(wav, mix_(), SR)
     if '--sound' in a: os.replace(wav, a[a.index('--sound') + 1]); return
-    import cv2; F = sorted(int(f[:5]) for f in os.listdir(d) if f[:5].isdigit()); a0 = F[0]; assert F == list(range(a0, F[-1] + 1)), 'frames missing: %s' % sorted(set(range(a0, F[-1] + 1)) - set(F))[:20]; t = titles(); ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-ss', '%.4f' % (a0 / FPS), '-i', wav, '-t', '%.4f' % (len(F) / FPS), '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE); th = []
+    import cv2; F = sorted(int(f[:5]) for f in os.listdir(d) if f[:5].isdigit()); a0 = F[0]; assert F == list(range(a0, F[-1] + 1)), 'frames missing: %s' % sorted(set(range(a0, F[-1] + 1)) - set(F))[:20]; t = titles(); ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-ss', '%.4f' % (a0 / FPS), '-i', wav, '-t', '%.4f' % (len(F) / FPS), '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE); th = []
     for f in F:
         im = cv2.imread(os.path.join(d, '%05d.jpg' % f)).astype('f4'); s = f / FPS
         for u, v, c in t:

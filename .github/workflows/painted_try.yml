@@ -88,7 +88,10 @@ jobs:
             read|keep) mkdir -p out/read; cp -r in/*/. out/read/;;
             stills) mkdir -p out/stills; cp in/*/*.jpg in/*/*.log out/stills/;;
             *) bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
-               mkdir -p out/film frames; cp in/*/*.jpg frames/; cat in/*/*.log > out/film/draw.log; python3 studio/painted/finish.py frames "out/film/$WHAT.mp4";;
+               mkdir -p out/film frames; cp in/*/*.jpg frames/; cat in/*/*.log > out/film/draw.log; python3 studio/painted/finish.py frames "out/film/$WHAT.mp4"
+               pip install -q faster-whisper && python3 -c "
+          from faster_whisper import WhisperModel
+          for x in WhisperModel('small.en', compute_type='int8').transcribe('out/film/$WHAT.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > out/film/heard.txt || true;;
           esac
           url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do

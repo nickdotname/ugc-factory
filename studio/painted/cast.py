@@ -29,7 +29,7 @@ def _hair(p):
     return d
 
 
-def lids(c, R, up, lo, turn=0.0, n=17, m=9, wide=1.25, col=SKIN, edge=None, tilt=0.0):
+def lids(c, R, up, lo, turn=0.0, n=21, m=9, wide=1.52, col=SKIN, edge=None, tilt=0.0):
     """Two eyelids: pieces of a slightly bigger ball. up, lo: how high their edges stand (radians over / under the middle)."""
     out = []
     for e, s in ((up, 1), (lo, -1)):
@@ -59,7 +59,7 @@ class Guy:
 
     def face(s, jaw=0., wide=0., lid=.55, low=.35, brow=0., sad=.5, gaze=(0, 0), smile=0., press=0.):
         """jaw 0..1, wide -1 (oo) .. 1 (ee), lid 0 shut .. 1 open, brow -1..1, sad: inner ends up."""
-        V = s.HV.copy(); x, y, z = V.T; zm = -.672; ax = np.abs(x); ang = -.055 + .40 * jaw; lowr = sm(zm + .004, zm - .012, z) * sm(.30, -.30, y) * sm(-1.75, -1.2, z); h = np.array([0, .05, -.30]); a = ang * lowr; yy, zz = y - h[1], z - h[2]; ny = yy * np.cos(a) - zz * np.sin(a) * -1; nz = zz * np.cos(a) - yy * np.sin(a) * -1; V[:, 1] = h[1] + ny; V[:, 2] = h[2] + nz
+        V = s.HV.copy(); x, y, z = V.T; zm = -.672; ax = np.abs(x); ang = -.055 + .30 * jaw; lowr = sm(zm + .004, zm - .012, z) * sm(.30, -.30, y) * sm(-1.75, -1.2, z); h = np.array([0, .05, -.30]); a = ang * lowr; yy, zz = y - h[1], z - h[2]; ny = yy * np.cos(a) - zz * np.sin(a) * -1; nz = zz * np.cos(a) - yy * np.sin(a) * -1; V[:, 1] = h[1] + ny; V[:, 2] = h[2] + nz
         m = np.exp(-((ax / .42) ** 4 + ((z - zm) / .24) ** 2)) * sm(-.4, -.7, y); V[:, 0] *= 1 + m * (.16 * wide - .05 * jaw); V[:, 1] += -m * .09 * np.clip(-wide, 0, 1); cor = np.exp(-(((ax - .28) / .15) ** 2 + ((z - zm) / .16) ** 2)) * sm(-.4, -.7, y); V[:, 2] += cor * .09 * smile; V[:, 0] += np.sign(x) * cor * .04 * smile; up = np.exp(-((ax / .22) ** 2 + ((z - zm - .07) / .07) ** 2)) * (y < -.7) * (z > zm); V[:, 2] += up * .045 * np.clip(jaw * 1.6, 0, 1)
         out = [Mesh(V, s.HF, s.head.C, s.head.D, s.head.S)]; out += [s.hair]
         out.append(tube(np.array([[t, -.905 + .9 * t * t, -.668] for t in np.linspace(-.2, .2, 9)]), np.stack([np.full(9, .035), np.full(9, .045)], -1), WHITE * .9, 8, .35)); j = ang; c, q = np.cos(j), np.sin(j)
