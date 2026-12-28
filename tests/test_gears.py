@@ -20,9 +20,9 @@ def test_every_story_has_its_source_and_one_turn():
         assert all(len(line) <= 34 for s in w["stops"] for line in s["say"].split("\n")); assert w["artist"] not in " ".join(s["say"] for s in w["stops"])      # the name comes last
 
 
-def test_wired_and_paused():
+def test_wired():
     T = {t.get("style"): t for t in yaml.safe_load((REPO / "studio/nightly.yaml").read_text())["targets"]}
     for style, camp in (("gears", "circle_atlas"), ("artstory", "museum_zoom")):
-        assert T[style]["campaign"] == camp and T[style]["paused"] and style not in yaml.safe_load((REPO / "campaigns" / camp / "config.yaml").read_text())["selection"]["style_quota"]
+        assert T[style]["campaign"] == camp and T[style]["paused"] == (style == "artstory") and (style == "gears") == (style in yaml.safe_load((REPO / "campaigns" / camp / "config.yaml").read_text())["selection"]["style_quota"])    # gears live 2026-12-27 (Dylan)
         assert len((REPO / "campaigns" / camp / "captions" / (style + ".txt")).read_text().split("\n---\n")) >= 5 and yaml.safe_load((REPO / "campaigns" / camp / "keywords.yaml").read_text())[style]
         assert "VISUAL['%s'] = '%s_video.py'" % (style, style) in (REPO / "studio/nightly.py").read_text() and style in json.loads((REPO / "studio/reply_context.json").read_text())

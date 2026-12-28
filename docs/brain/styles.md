@@ -1259,7 +1259,7 @@ explanation.
   swapped. **Close-ups are framed by the eyes** (`eyesIn`), so a wide face keeps both in the picture; `stone` is back (eyes sunk under the lids, gaze held in, brows in the rock). The `eye`
   opening looks at the camera: frame one used to be the white of a rolled eye.
 
-## gears (fourier.reveal, 2026-12-27, paused until Dylan has seen the sample)
+## gears (fourier.reveal, live 2026-12-27)
 `studio/gears_video.py`. A toothed wheel in a 96-tooth ring, a pen through one of its holes, a colour a hole; every pen is changed on a bar line, the last line closes on the song's step up, then wheel and ring are lifted off. Gear drawings by six makers have 16M to 40M views ([[reviews/2026-12-27-niches]]). True: w teeth in 96 close after w / gcd laps with 96 / gcd petals, and the ink is where the pen was (tests/test_gears.py). Drawn, not filmed; no toy's name on screen or in a caption. Knobs: gear (SUBJECT: 40, 60, 56, 42, 36, 52), inks, plastic. About 4 minutes on two cores.
 
 ## held (@nyc.daily.aesthetic, 2026-12-22, paused until Dylan has seen the sample)
