@@ -184,7 +184,23 @@
     "coaster",
     "tornado",
     "bowling",
-    "countdown"
+    "countdown",
+    "sorted_grande_jatte",
+    "sorted_bedroom",
+    "sorted_van_gogh",
+    "sorted_parliament",
+    "sorted_haystacks",
+    "sorted_monet_garden",
+    "sorted_sudden_shower",
+    "sorted_tiger",
+    "sorted_twilight",
+    "sorted_poppies",
+    "sorted_two_sisters",
+    "sorted_mousme",
+    "sorted_farmhouse",
+    "sorted_apples",
+    "sorted_watering_can",
+    "sorted_argenteuil"
    ],
    "opener": [
     "none",
@@ -4830,6 +4846,96 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_cover_594705.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "cover",
+   "seed": 594705,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "window": [
+     58.14,
+     73.08
+    ],
+    "piece": "sorted_water_lilies",
+    "band": false,
+    "trial": false,
+    "title": "Bridge over a Pond of Water Lilies",
+    "artist": "Claude Monet",
+    "year": "1899",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Bridge_over_a_Pond_of_Water_Lilies_MET_DT1854.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_water_lilies",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNqtlE93qkYYxqXtBxDa0/UFxKwVkWyvATTLaJixXQphSJfyZ8YuG1C42yamum9umk/ZdwZD09y76KJzkMPMi5znN8/zTqfzZnx34VuLyL323RD5fj5Nq1lR4YfYzykNd7Oint1vULkku8wOqvPfN9MidnKWz/OzNTu7i610indh/4r218RIpuYNY+luvIp+XCN9NZ7SapnWpET6VU++IGvNNE1dlSVJlhUNfjKMrix1pY6imjrUhpqmaoosyZo2NGVVkVW50+UzeBAvSx3451DnpQ+ipGjaQOPrcL0d3wyc3sQfLdzRtXvt+P1FbifUK4mfRSiE58oumFfiKPe9FbV/Y+MEOxmJwpuzNe0nxAo8FFGcRf0VMVaeGRKS0POCWCvUm1teTmGjlltGMooyNNE03dRAoaKCfqFJF3JlztUD6GGD1hEl5Y14vRUvAyWnb6YCme+P9AXXiHNNnN7CdS58Yx7ZCfFS4mbID+GZ2UXspRjlnhdQ+46OEyhFfpDbLdcNBeUIuBJvFEaYczGcwUeQG5y44myHMzRsubgyCe5D7eSCog575gVwQUWRuXjdVIRZgksHjzRVEVwK5+1yo09+wUc+fOmXOvph4p64Jq4RRONESLpBFueidkE4V+a5AQHkMSCHxA84/jhBVoC9hHPhku8GGGdzLopTMPHfXOl7Lp6o024LrqEDjrVc/BWlNQUYpcYUUVIaRiipYvFrORz15sA16i2QM/eNgCsHhV6ArBT1EzblfjFUes4JmUzL2A3y8wRY2LKsp3fAVZGSxdualpHddGjJ8BY+wvsr3lfx9o+4hByCcPMtV5uo1/4aCtEih+DCSTPvRJ7JJoeK9urjPyVVmP7er6uRPnCsBaTRNeZkHLrglBu4Roj6nBFNIWYZcPlWAFNoN+KCX3CVFU5Y6xfeVvl/9Iv3F9cuzOLjNYfNudERS9zHk0G6UH6atqPT7bSA7/36duAaK1f/iDxgWYBZNS4IKukU4rdl5/sYb9nl/hjvl6igXlov//wUf66jtLosDj89vWwejsv7wy/Px81TvXl+OeyrWXn4+el4uz9uHhkuDrf7l1+fj58+/7XZx3Ph10DVdN5HXFnb8uAXnBo690+sCb/URrwEXHwHmlg2p81Xj5R3OTTmjv4RvEDOAhkBA4O8LIK7lRG7xF5GZmWNt9hPwUSG7zfLPfNDOkvp7OEQF7AP1e0jhI3Fj4dqCxtSXT7UcQnZA3OrZXmA6obnkDQ5HMja99BYTRz/z/Pwb8d3jsk=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_cover_932262.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "cover",
+   "seed": 932262,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "window": [
+     35.51,
+     49.63
+    ],
+    "piece": "sorted_water_pitcher",
+    "band": false,
+    "trial": false,
+    "title": "Young Woman with a Water Pitcher",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1662",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_water_pitcher",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqllDFz2zYYhqW7dheY2l1DUZK7GqRap50kkEo7RiKoNJ0ak6DsLLnEJOhm6dCKlDonItQfUFK/ICf/uX4AaDt23S7lQTyAAHnvo/f9vlbrk+tzwgLGWeQQj3o0OlmKVSneUoexIp2WP1X7VTmcTfhZGX4V7td/iTeuE3PxYZR8W4nFskcm/FKEh1OxSNjYdeZcvB/5X55Gw1mPeJxxvz+NnLHbha9T20RWt7kMhNoIIRN+qN1ptwzTtm21ox4ZMLGQvjptmHdNA8GAk2pPzh+jVqcNK+u4K5/DuMcVp8DlOq5LMD1Z1utSJJQGEU/DHLjWFaUUuNLvLyTXBfXmqcjD9DvgykEtX5TRN6flIklnbhCnxQWBk2wS9jw2+dnxj0L2pm8PCRt7oFkpBBUSSGq6Fi+5ekCGbQvDMSXeMh4Uj5Cib5ZIM+o/50EujxLLpE82u3UFXCyO/EFUvqqvtlUwTwuesAVwVfVvlD3P+TzNX1TiLAfGIsvZj0vgyk/deJEX4ay+LFkQOV40eSa5gtcHZm/MCFV2NFxdUALasVJlwlxyEc1lICXeNkwJpbmkxXoJO+oV1GmQYdn6d7+oNyaPgKusget3SOZ0dhjV76qrbc1iXqQjdr7Zrze794wvcn/AivMK9AdxXvCczRORLYskyi43kuuX2pm5dBJOpprrC7NHgAvf42pMUYINE/ds18YYnGi4bk0xJNS1KWoLPW43yDLMhlq2HubysebabUuR82gwAq7du3q/reMsj/oj9qrab6vtB57loX/EyrNyt4atYpUDVyRNZCxblQ0Xse9yje9xNTm0pCm6voCLOKrIJJfRVSAyotoUfM0iKw5eaaw0pa3avrt+fUYYY2ngU/cYuPwnuYD6KoqwPyIHFPzalaD8ZXgwYi/Ar7oA+ZMpRLQAro+rICsKngZByObyG1mWZyER57U1tl0v9CCHA8mFevjh+sIqVLpvWNhueoqpTTF0wJQj7U5jkNw6NrR90qOb5//MIZP9kNExsTD9AfyqYSSDZ/4h2/2xv6rKrXibDEYcau3PfQaRfHoaHaXiUlx9FF+f1aLcxHEKlcUjtpK16e/WO5nDp0nw0otOkvjXfndI+CywceMXMm5y2NUtEYFfFlZoMofyhPaxqS8Lmd2mH/7H+P9c4NeiFJti+Fz6ZTuu47jezIbO6RIb6hHuHvTKKXDYLjbRI+xCkIw7XLrkmwg1/fDGr9uWoppe0+dv6+vTloJ1S2n9DaJKmtE=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -4924,9 +5030,30 @@
     "sorted_fuji_red": 2.0,
     "sorted_water_lilies": 2.0,
     "sorted_water_pitcher": 2.0,
+    "sorted_grande_jatte": 3.0,
+    "sorted_bedroom": 3.0,
+    "sorted_van_gogh": 3.0,
+    "sorted_parliament": 3.0,
+    "sorted_haystacks": 3.0,
+    "sorted_monet_garden": 3.0,
+    "sorted_sudden_shower": 3.0,
+    "sorted_tiger": 3.0,
+    "sorted_twilight": 3.0,
+    "sorted_poppies": 3.0,
+    "sorted_two_sisters": 3.0,
+    "sorted_mousme": 3.0,
+    "sorted_farmhouse": 3.0,
+    "sorted_apples": 3.0,
+    "sorted_watering_can": 3.0,
+    "sorted_argenteuil": 3.0,
     "dance": 1.0,
     "education": 1.0,
     "paris": 1.0
+   },
+   "opener": {
+    "none": 1.0,
+    "print": 0.0,
+    "typed": 1.0
    }
   },
   "sides": {
@@ -5049,6 +5176,22 @@
     "sorted_fuji_red",
     "sorted_water_lilies",
     "sorted_water_pitcher",
+    "sorted_grande_jatte",
+    "sorted_bedroom",
+    "sorted_van_gogh",
+    "sorted_parliament",
+    "sorted_haystacks",
+    "sorted_monet_garden",
+    "sorted_sudden_shower",
+    "sorted_tiger",
+    "sorted_twilight",
+    "sorted_poppies",
+    "sorted_two_sisters",
+    "sorted_mousme",
+    "sorted_farmhouse",
+    "sorted_apples",
+    "sorted_watering_can",
+    "sorted_argenteuil",
     "dance",
     "education",
     "paris"
@@ -5123,12 +5266,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": null,
    "cinema": null,
    "cover": null,
-   "stunt": null
+   "stunt": 5
   },
   "subjects": {
    "sides": 2,
@@ -5137,8 +5280,7 @@
    "stunt": 5
   },
   "extra": [
-   "cover",
-   "stunt"
+   "cover"
   ],
   "winners": [
    "cover"
