@@ -55,10 +55,10 @@ def mask(shown):
 
 if A.frames == 'beds':
     # On the screen both blankets have a long side of 6.8 and a short one of 4.0 with 80 degrees between: one runs into the room, one runs across it.
-    PHI = math.radians(36); s, c = math.sin(PHI), math.cos(PHI); a1 = math.radians(75); a2 = math.atan(-s * s / math.tan(a1)); P, Q = 6.1, 3.6; Z1 = 1.15
+    PHI = math.radians(36); s, c = math.sin(PHI), math.cos(PHI); a1 = math.radians(75); a2 = math.atan(-s * s / math.tan(a1)); P, Q = 5.5, 3.25; Z1 = 1.15
     v = lambda l, a: Vector((l * math.cos(a), l * math.sin(a) / s))
     def corners(centre, l, sh): m = Vector((centre[0], (centre[1] - Z1 * c) / s)); return [m + q for q in (-l / 2 - sh / 2, l / 2 - sh / 2, l / 2 + sh / 2, -l / 2 + sh / 2)]
-    BA = corners((-2.0, 1.05), v(P, a1), v(Q, a2)); BB = corners((.75, -4.75), v(P, -a2), v(Q, math.pi - a1))
+    BA = corners((-2.1, 1.6), v(P, a1), v(Q, a2)); BB = corners((.8, -5.15), v(P, -a2), v(Q, math.pi - a1))
     cam.data.type = 'ORTHO'; cam.data.ortho_scale = 19.2; cam.rotation_euler = (math.pi / 2 - PHI, 0, 0); cam.location = Vector((0, 0, 0)) + Vector((0, -math.cos(PHI), math.sin(PHI))) * 60
     fl = Mat('floor'); w = fl.coords((1, 1, 1), shift=False); br = fl('ShaderNodeTexBrick', Vector=fl('ShaderNodeMapping', Vector=w, Rotation=(0, 0, math.pi / 2)).outputs[0], Scale=1.0, Color1=srgb('#b07a4c'), Color2=srgb('#8f5d38'), Mortar=srgb('#4c2f1d')); br.inputs['Brick Width'].default_value = 5.5; br.inputs['Row Height'].default_value = .85; br.inputs['Mortar Size'].default_value = .012
     fl.set(Base_Color=fl.mix(.35, br.outputs['Color'], fl.ramp(fl.noise(fl('ShaderNodeMapping', Vector=w, Scale=(6, .5, 1)).outputs[0], 2.0, 6), (.3, '#5d3a22'), (.7, '#c99565')), 'MULTIPLY'), Roughness=.38); block('floor', [(-14, -24), (14, -24), (14, 40), (-14, 40)], -.3, 0, fl.m, 0)
@@ -68,7 +68,7 @@ if A.frames == 'beds':
         i, j = head; d = (Vector(K[i]) - Vector(K[(i - 1) % 4])).normalized(); out = [Vector(q) for q in K]; out[i] += d * 1.9; out[j] += d * 1.9; mid = sum(out, Vector((0, 0))) / 4; big = [q + (q - mid).normalized() * .16 for q in out]
         block(tag + 'frame', big, .35, .72, wood, .06)
         for q in big: block(tag + 'leg', [(q.x + a, q.y + b) for a, b in ((-.12, -.12), (.12, -.12), (.12, .12), (-.12, .12))], 0, .5, wood, .03)
-        block(tag + 'matt', [mid + (q - mid) * .985 for q in out], .7, 1.06, sheet, .12); h0, h1 = big[i], big[j]; block(tag + 'head', [h0, h1, h1 + d * .22, h0 + d * .22], .1, 2.3, wood, .1)
+        block(tag + 'matt', [mid + (q - mid) * .985 for q in out], .7, 1.06, sheet, .12); h0, h1 = big[i], big[j]; block(tag + 'head', [h0, h1, h1 + d * .22, h0 + d * .22], .1, 2.1 if tag == 'a' else 1.6, wood, .1)
         m = Mat(tag + 'cloth'); uv = m('ShaderNodeTexCoord').outputs['UV']; ch = m('ShaderNodeTexChecker', Vector=m('ShaderNodeMapping', Vector=uv, Scale=(5, 3, 1)).outputs[0], Scale=1.0, Color1=srgb(col), Color2=srgb(col2)); w_ = m('ShaderNodeTexWave', Vector=m('ShaderNodeMapping', Vector=uv, Scale=(5, 3, 1)).outputs[0], Scale=3.2); m.set(Base_Color=ch.outputs[0], Roughness=.9, Sheen_Weight=.6, Normal=m.bump(w_.outputs[0], .15, .03))
         bm = bmesh.new(); t = [bm.verts.new((*q, Z1)) for q in K]; f = bm.faces.new(t); L = bm.loops.layers.uv.new('uv')
         for l, u in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[L].uv = u
@@ -81,7 +81,7 @@ if A.frames == 'beds':
         e = (Vector(K[j]) - Vector(K[i])); n_ = 1 if e.length < 5.5 else 2
         for k in range(n_): o = ball(tag + 'pillow', (*(Vector(K[i]) + e * (k + .5) / n_ + d * 1.0), 1.32), (e.length / n_ * .43, .78, .34), pill, (0, 0, math.atan2(e.y, e.x)))
     bed('a', BA, '#e8413a', '#ff8f6b', (1, 2)); bed('b', BB, '#2f6fe0', '#7fc0ff', (2, 3))
-    fur = plain('fur', '#2b2622', .8, Sheen_Weight=.6); cx, cy = 3.05, 3.6      # a cat asleep on the rug
+    fur = plain('fur', '#2b2622', .8, Sheen_Weight=.6); cx, cy = 2.9, 4.6      # a cat asleep on the rug
     ball('rug', (cx, cy, 0), (1.75, 1.75, .06), rug); ball('cat', (cx, cy, .42), (.95, .72, .5), fur); ball('cat', (cx - .72, cy - .42, .42), (.42, .38, .36), fur)
     for q in (-1, 1): bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=.17, radius2=.02, depth=.34); me = bpy.data.meshes.new('ear'); bm.to_mesh(me); bm.free(); o = link('ear', me, fur); o.location = (cx - .74 + .24 * q, cy - .42, .86); o.rotation_euler = (0, .2 * q, .785)
     for k in range(14): a = -.4 + k * .17; ball('tail', (cx + 1.0 * math.cos(a) - .05, cy - .95 * math.sin(a + .9) + .1, .16), (.14, .14, .14), fur)
@@ -103,5 +103,5 @@ else:
     duck((0, 0, .92), (1.55, 1.12, .98), y); duck((1.38, 0, 1.45), (.45, .5, .42), y, (0, -.7, 0)); duck((-.72, -.1, 2.35), (.88, .86, .84), y); duck((-1.55, -.22, 2.22), (.42, .40, .13), o_, (0, .12, .1)); duck((-1.48, -.2, 2.08), (.34, .33, .10), o_, (0, -.10, .1))
     for q in (-1, 1): duck((-1.22, -.18 + .50 * q, 2.62), (.13, .13, .16), b_); duck((.15, 1.02 * q, 1.05), (.85, .24, .52), y, (0, -.25, 0))
     S_ = bpy.data.lights.new('sun', 'SUN'); S_.energy = 3.4; S_.angle = .05; S_.color = (1, .97, .92); so = bpy.data.objects.new('sun', S_); COL.objects.link(so); so.rotation_euler = Vector((-.5, -1.0, -1.0)).to_track_quat('-Z', 'Y').to_euler(); BG.inputs[0].default_value = (.92, .96, 1, 1); BG.inputs[1].default_value = .62
-    cam.location = (-.9, -6.6, 8.6); cam.rotation_euler = (Vector((-.2, 1.75, .3)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = 32
+    cam.location = (-.9, -6.6, 8.6); cam.rotation_euler = (Vector((-.1, 2.75, .3)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = 32
     shoot('tiles'); ids = {'t_%d_%d' % (i, j): ((i + 8) / 16, (j + 8) / 32, 1) for i in range(-7, 7) for j in range(-7, 12)}; mask(ids)

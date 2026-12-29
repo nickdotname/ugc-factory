@@ -20,7 +20,7 @@ jobs:
           w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film|illus', w[0]) and re.fullmatch(r'[\w,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
           if w[0] == 'illus': jobs = w[1].split(',')
           elif w[0] == 'stills': f = w[1].split(','); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]
-          else: a, b = map(int, w[1].split('-')); K = min(12, b - a + 1); e = [round(a + (b + 1 - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y - 1) for x, y in zip(e, e[1:])]
+          else: a, b = map(int, w[1].split('-')); K = min(12, b - a + 1); e = [round(a + (b + 1 - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y - 1) for x, y in zip(e, e[1:])] + (['beds', 'tiles'] if len(w) > 4 else [])
           print('jobs=' + json.dumps(jobs)); print('scale=' + w[2]); print('spp=' + w[3])
           P
   draw:

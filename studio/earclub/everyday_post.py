@@ -20,7 +20,7 @@ def beds():
         t = 69.93 * k; R = cv2.getRotationMatrix2D((float(ca[0]), float(ca[1])), -t, 1); c = ca + (cb - ca) * k; R[:, 2] += c - ca; up = np.sin(np.pi * k)
         sp = cv2.warpAffine(a * A[..., None], R, (W, H), flags=cv2.INTER_CUBIC); al = np.clip(cv2.warpAffine(A, R, (W, H), flags=cv2.INTER_LINEAR), 0, 1); base = a * (1 - A[..., None]) + np.array([226, 220, 208.]) * A[..., None]
         sh = cv2.GaussianBlur(cv2.warpAffine(al, np.float32([[1, 0, 26 * up + 3], [0, 1, 46 * up + 4]]), (W, H)), (0, 0), 14 * up + 3) * .5; base = base * (1 - sh * (1 - al))[..., None]; return sp + base * (1 - al)[..., None], al
-    save(a, 'beds_1', 'which blanket\nis longer?'); save(lay(.5)[0], 'beds_2', 'hold on'); z, al = lay(1); print('blanket left uncovered, share:', round(float((B * (al < .5)).sum() / B.sum()), 4), 'spilling over:', round(float((al * (B < .5)).sum() / B.sum()), 4)); save(z, 'beds_3', 'same blanket')
+    save(a, 'beds_1', 'which blanket is longer?', y=225, size=70); save(lay(.5)[0], 'beds_2', 'hold on', y=225, size=70); z, al = lay(1); print('blanket left uncovered, share:', round(float((B * (al < .5)).sum() / B.sum()), 4), 'spilling over:', round(float((al * (B < .5)).sum() / B.sum()), 4)); save(z, 'beds_3', 'same blanket', y=225, size=70)
 
 
 def tiles():
@@ -38,8 +38,9 @@ def tiles():
         e = cv2.erode(t[6].astype(np.uint8), np.ones((9, 9))).astype(np.float32); e = np.clip(cv2.GaussianBlur(e, (0, 0), 1.2), 0, 1)[..., None]; b = b * (1 - e) + g * e; M[k] = e[..., 0]
     cen = lambda q: np.array([(q * np.arange(W)).sum(), (q * np.arange(H)[:, None]).sum()]) / q.sum(); cs, cl = cen(M['s']), cen(M['l'])
     def ring(z, q, c=(255, 214, 40)): d = cv2.dilate((q > .5).astype(np.uint8), np.ones((3, 3))); con, _ = cv2.findContours(d, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); z = np.ascontiguousarray(z.astype(np.uint8)); cv2.drawContours(z, con, -1, c, 7, cv2.LINE_AA); return z.astype(np.float32)
-    save(ring(ring(b, M['s']), M['l']), 'tiles_1', 'these two tiles are\nthe same grey')
-    z = b.copy(); k = .55; q = np.clip(cv2.warpAffine(M['l'], np.float32([[1, 0, (cs - cl)[0] * k], [0, 1, (cs - cl)[1] * k]]), (W, H)), 0, 1)[..., None]; z = z * (1 - q) + g * q; save(ring(ring(z, q[..., 0]), M['s']), 'tiles_2', 'watch it slide\ninto the shade')
+    def tag(z, c, l): p = Image.fromarray(np.clip(z, 0, 255).astype(np.uint8)); ImageDraw.Draw(p).text((float(c[0]), float(c[1])), l, font=ImageFont.truetype(font, 64), fill=(20, 20, 20), anchor='mm'); return np.asarray(p).astype(np.float32)
+    save(tag(tag(b, cs, 'A'), cl, 'B'), 'tiles_1', 'these two tiles are\nthe same grey')
+    z = b.copy(); k = .55; q = np.clip(cv2.warpAffine(M['l'], np.float32([[1, 0, (cs - cl)[0] * k], [0, 1, (cs - cl)[1] * k]]), (W, H)), 0, 1)[..., None]; z = z * (1 - q) + g * q; save(tag(tag(ring(z, q[..., 0]), cs, 'A'), cl + (cs - cl) * k, 'B'), 'tiles_2', 'watch it slide\ninto the shade')
     z = b.astype(np.uint8).copy(); w = np.array([-(cs - cl)[1], (cs - cl)[0]]); w = w / np.linalg.norm(w) * 38; cv2.fillConvexPoly(z, np.round(np.array([cs + w, cl + w, cl - w, cs - w]) * 16).astype(np.int32), [float(v) for v in g], cv2.LINE_AA, 4); save(z, 'tiles_3', 'told you')
 
 

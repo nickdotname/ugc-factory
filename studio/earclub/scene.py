@@ -32,14 +32,14 @@ def gummy(name, clear):
     g = Mat(name); oi = g('ShaderNodeObjectInfo'); c, a = oi.outputs['Color'], oi.outputs['Alpha']
     fres = g('ShaderNodeLayerWeight', Blend=.35).outputs['Facing']
     g.set(Base_Color=g.mix(.08, c, (1, .9, .85, 1)), Roughness=.13, Transmission_Weight=.6 if clear else 0, IOR=1.22, Subsurface_Weight=.0, Subsurface_Radius=(.5, .3, .25), Subsurface_Scale=.35, Coat_Weight=.6 if clear else 0, Coat_Roughness=.05,
-          Emission_Color=c, Emission_Strength=g.math('ADD', .05, g.math('MULTIPLY', g.math('MULTIPLY', a, g.math('ADD', .35, fres)), .42)))
+          Emission_Color=c, Emission_Strength=g.math('ADD', .05, g.math('MULTIPLY', g.math('MULTIPLY', a, g.math('ADD', .35, fres)), .22)))
     return g
 
 
 def materials():
     g, g2 = gummy('gummy', True), gummy('gummy far', False)
-    k = Mat('nucleus'); oi = k('ShaderNodeObjectInfo'); k.set(Base_Color=oi.outputs['Color'], Roughness=.4, Emission_Color=k.mix(.45, oi.outputs['Color'], (1, .95, .85, 1)), Emission_Strength=k.math('ADD', .25, k.math('MULTIPLY', oi.outputs['Alpha'], 4.5)))
-    h = Mat('hair'); oi = h('ShaderNodeObjectInfo'); h.set(Base_Color=h.mix(.35, oi.outputs['Color'], (1, .95, .9, 1)), Roughness=.25, Emission_Color=h.mix(.2, oi.outputs['Color'], (1, 1, 1, 1)), Emission_Strength=h.math('ADD', .08, h.math('MULTIPLY', oi.outputs['Alpha'], 1.3)))
+    k = Mat('nucleus'); oi = k('ShaderNodeObjectInfo'); k.set(Base_Color=oi.outputs['Color'], Roughness=.4, Emission_Color=k.mix(.45, oi.outputs['Color'], (1, .95, .85, 1)), Emission_Strength=k.math('ADD', .25, k.math('MULTIPLY', oi.outputs['Alpha'], 1.9)))
+    h = Mat('hair'); oi = h('ShaderNodeObjectInfo'); h.set(Base_Color=h.mix(.35, oi.outputs['Color'], (1, .95, .9, 1)), Roughness=.25, Emission_Color=h.mix(.2, oi.outputs['Color'], (1, 1, 1, 1)), Emission_Strength=h.math('ADD', .08, h.math('MULTIPLY', oi.outputs['Alpha'], .6)))
     w = Mat('white'); w.set(Base_Color=(.95, .95, .95, 1), Roughness=.12, Coat_Weight=1.0, Emission_Color=(1, 1, 1, 1), Emission_Strength=.25)
     b = Mat('black'); b.set(Base_Color=(.012, .008, .012, 1), Roughness=.08, Coat_Weight=1.0)
     t = Mat('tongue'); t.set(Base_Color=(.9, .16, .2, 1), Roughness=.25, Subsurface_Weight=.3, Subsurface_Scale=.05)
@@ -103,7 +103,11 @@ def cell(face, fine, mats):
     """A real outer hair cell's parts: a long clear cylinder, its nucleus low down, a flat top, and three rows of hairs in a V. Height about 2.1."""
     bm = bmesh.new(); seg = 32 if fine else 16
     R = .5; prof = [(.03, 0), (.25, .02), (.42, .10), (.52, .28), (.55, .5), (.52, .8), (.48, 1.1), (.47, 1.4), (.485, 1.62), (.46, 1.74), (.38, 1.80), (.05, 1.81)]
-    lathe(bm, prof, seg, 0); ball(bm, (0, .06, .42), (.24, .24, .22), 1, 20 if fine else 10)
+    if fine:      # round all the way: the outline is seen from a metre away
+        z = np.array([p[1] for p in prof]); q = np.array([p[0] for p in prof]); s_ = np.concatenate([[0], np.cumsum(np.hypot(np.diff(z), np.diff(q)))]); sl = np.gradient(q, s_), np.gradient(z, s_); u = np.linspace(0, s_[-1], 46); k = np.clip(np.searchsorted(s_, u, 'right') - 1, 0, len(s_) - 2); h_ = s_[k + 1] - s_[k]; t = (u - s_[k]) / h_
+        her = lambda y, m: (2 * t ** 3 - 3 * t ** 2 + 1) * y[k] + (t ** 3 - 2 * t ** 2 + t) * h_ * m[k] + (3 * t ** 2 - 2 * t ** 3) * y[k + 1] + (t ** 3 - t ** 2) * h_ * m[k + 1]
+        prof = list(zip(np.maximum(her(q, sl[0]), .01).tolist(), np.maximum(her(z, sl[1]), 0).tolist())); prof[0] = (.03, 0); seg = 56
+    lathe(bm, prof, seg, 0); ball(bm, (0, .06, .42), (.24, .24, .22), 1, 40 if fine else 12)
     for row, (hh, back) in enumerate(((.62, .16), (.44, .03), (.27, -.10))):      # the V opens to the front, tallest at the back
         for s in np.linspace(-1, 1, 9 if fine else 5):
             x = .34 * s; y = back + .17 * (1 - abs(s)) - .06; lean = .10 * s; tube(bm, [(x, y, 1.76), (x + lean * .4, y + .02, 1.76 + hh * .5), (x + lean, y + .06, 1.76 + hh)], .036 if fine else .05, 2, 7 if fine else 5)
@@ -227,7 +231,7 @@ B1 = lambda k: D + k * BAR
 KEYS = [(0, (-.55, -1.7, 2.15), (.05, hy, 1.45), 25), (2.0, (-.45, -1.35, 2.1), (.05, hy, 1.42), 25),
         (3.4, (-.9, 2.3, 4.5), (-.1, 7.4, 3.0), 27), (4.9, (.7, 2.6, 4.4), (.5, 7.4, 2.95), 27),
         (6.1, (.35, -1.0, 1.75), (.03, hy, 1.35), 28), (D - .04, (.28, -.55, 1.6), (.03, hy, 1.3), 29),
-        (D + .30, (-.1, -1.5, 1.0), (.0, hy, 1.75), 22), (B1(1), (-.9, -1.5, .9), (0, hy, 1.8), 21), (B1(2) - .25, (.9, -1.7, 1.2), (0, hy + .4, 1.9), 21),
+        (D + .30, (-.1, -1.9, 1.0), (.0, hy, 2.0), 20), (B1(1), (-.9, -2.1, .9), (0, hy, 2.05), 20), (B1(2) - .25, (.9, -2.2, 1.2), (0, hy + .4, 2.1), 20),
         (B1(2) + .35, (.9, 6.5, 5.35), (.1, 11.0, 4.72), 34), (B1(3) - .1, (-.9, 6.6, 5.4), (-.25, 11.0, 4.7), 34),
         (B1(4), (0, -9.5, 15.5), (0, .8, 1.2), 25), (B1(4.7), (-2.2, -6.5, 29), (0, .4, 1), 25), (B1(6) - .1, (.6, -2.0, 38.0), (0, .3, 1), 25),
         (B1(6) + .95, (.25, -1.0, 2.0), (.02, hy, 1.45), 27), (B1(7) + .1, (.15, -.6, 1.8), (.02, hy, 1.4), 28)]
