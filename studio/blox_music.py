@@ -19,8 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import blox_stories as B
 S, P, C = B.S, B.P, B.C
 ALL = ['red', 'blue', 'kim', 'mayor', 'mail']
-ROW = {'red': [-1.75, 3.4, 12], 'kim': [-2.5, .8, 10], 'blue': [0, 3.9, 0], 'mayor': [1.75, 3.4, -12], 'mail': [2.5, .8, -10]}
-WIDE = C((0, 3.3, 19), (0, 3.0, 1), fov=36); LOW = C((-1.6, .9, 9.5), (0, 2.9, 2)); HIGH = C((1.2, 9.0, 16.5), (0, 1.4, 0), fov=36)
+ROW = {'red': [-2.15, 2.6, 12], 'kim': [-3.0, -.4, 10], 'blue': [0, 4.4, 0], 'mayor': [2.15, 2.6, -12], 'mail': [3.0, -.4, -10]}
+ROW4 = {'red': [-1.25, 4.0, 10], 'mayor': [1.25, 4.0, -10], 'kim': [-3.0, 1.2, 12], 'mail': [3.0, 1.2, -12]}      # the four when Blue is asleep
+WIDE = C((0, 2.0, 18.2), (0, 3.0, 1), fov=36); LOW = C((-1.6, .9, 9.5), (0, 2.9, 2)); HIGH = C((1.2, 9.0, 16.5), (0, 1.4, 0), fov=36)
 
 
 def every(v, who=ALL): return {w: v for w in who}
@@ -36,11 +37,11 @@ STORIES = {
             ('n', "So my brother hasn't slept since *Monday*.", [S('kitchen', C((0, 3.2, 7.2), (0, 2.3, -.6)), night=True, who=['blue'], pos={'blue': [0, -1.0, 0]}, moods={'blue': 'shock'}, acts={'blue': 'still'}, props=[P('mug', (x, 1.56, z), s=.7) for x, z in ((-1.5, 1.2), (-.8, 1.45), (0, 1.3), (.8, 1.45), (1.5, 1.2))])], {}),
             ('n', "Last night, I made him warm *milk*.", [S('bedroom', 'bed', night=True, who=['blue', 'red'], pos={'red': [1.4, .6, -100]}, acts={'blue': 'sleep', 'red': 'hold'}, moods={'blue': 'closed', 'red': 'grin'})], {})],
         stage=[(96.75, S('bedroom', 'bed', night=True, who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'closed'})),
-               (98.11, S('town', WIDE, night=True, who=['red', 'kim', 'mayor', 'mail'], pos=ROW, acts=every('dance'), moods=every('grin'), props=[P('speaker', (-4.6, 0, -1), ry=18), P('speaker', (4.6, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.6], line=1.7, crowdact='dance', crowdmood='grin')),
+               (98.11, S('town', WIDE, night=True, who=['red', 'kim', 'mayor', 'mail'], pos=ROW4, acts=every('dance'), moods=every('grin'), props=[P('confetti', secs=1.2), P('speaker', (-4.6, 0, -1), ry=18), P('speaker', (4.6, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.6], line=1.7, crowdact='dance', crowdmood='grin')),
                (99.31, S('bedroom', C((3.6, 3.6, 6.4), (-1.6, 2.0, -.6)), night=True, who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'closed'}, props=[P('eyes', (-2.6, 4.2, -3.2), s=1.2)])),
                (100.53, S('town', LOW, night=True, who=['mayor', 'kim', 'red'], pos={'mayor': [0, 3.2, 0], 'kim': [-1.8, 2.2, 12], 'red': [1.8, 2.2, -12]}, acts=every('jump'), moods=every('grin'), extras=8, crowdat=[0, -3], line=1.6, crowdact='jump', crowdmood='grin')),
                (102.03, S('town', 'board', night=True, who=[], card="WHAT'S THE|REASON")),
-               (103.53, S('town', HIGH, night=True, who=['red', 'kim', 'mayor', 'mail'], pos=ROW, acts=every('dance'), moods=every('grin'), props=[P('speaker', (-4.8, 0, -1), ry=18), P('speaker', (4.8, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.6], line=1.7, crowdact='dance', crowdmood='grin')),
+               (103.53, S('town', HIGH, night=True, who=['red', 'kim', 'mayor', 'mail'], pos=ROW4, acts=every('dance'), moods=every('grin'), props=[P('speaker', (-4.8, 0, -1), ry=18), P('speaker', (4.8, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.6], line=1.7, crowdact='dance', crowdmood='grin')),
                (105.79, S('town', C((0, 2.7, 7.4), (0, 2.6, 1)), night=True, who=['blue'], pos={'blue': [0, 2.6, 0]}, acts={'blue': 'still'}, moods={'blue': ['closed', 'shock']}, extras=8, crowdat=[0, -2.6], line=1.5, crowdact='still', crowdmood='grin'))],
         end=[('blue', "...how much did you *hear*?", [S('town', 'close', night=True, who=['blue'], focusOn='blue', moods={'blue': 'worried'})], {}),
              ('red', "Go back to *sleep*.", [S('town', C((0, 2.8, 9), (0, 2.4, 1)), night=True, who=['red', 'kim', 'mayor'], pos={'red': [0, 3.4, 0], 'kim': [-1.6, 2.4, 10], 'mayor': [1.6, 2.4, -10]}, moods=every('grin'))], {})]),
@@ -77,7 +78,7 @@ STORIES = {
     'theme': dict(song='prologue', music=(64.91, 74.19), sing=None, caption="in this town, your song plays whenever you walk in",
         about="In a town where everyone has a theme song when they enter a room, Red's always sounded like something was missing, until his brother walks in beside him and is the drums.",
         beats=[
-            ('n', "In this town, your song plays whenever you walk *in*.", [S('shop', C((0, 3.4, 10), (0, 2.5, -1)), who=['mayor', 'kim', 'mail'], pos={'mayor': [0, 3.0, 0], 'kim': [-2.2, 1.6, 40], 'mail': [2.2, 1.6, -40]}, acts={'mayor': 'cheer', 'kim': 'cheer', 'mail': 'cheer'}, moods=every('grin'), props=[P('speaker', (-3.9, 0, -.4), ry=22, s=.9), P('speaker', (3.9, 0, -.4), ry=-22, s=.9)])], {'sfx': [('win', .2)]}),
+            ('n', "In this town, your *song* plays whenever you walk in.", [S('shop', C((0, 3.4, 10), (0, 2.5, -1)), who=['mayor', 'kim', 'mail'], pos={'mayor': [0, 3.0, 0], 'kim': [-2.2, 1.6, 40], 'mail': [2.2, 1.6, -40]}, acts={'mayor': 'cheer', 'kim': 'cheer', 'mail': 'cheer'}, moods=every('grin'), props=[P('speaker', (-3.9, 0, -.4), ry=22, s=.9), P('speaker', (3.9, 0, -.4), ry=-22, s=.9)])], {'sfx': [('win', .2)]}),
             ('n', "Mine always sounded like something was *missing*.", [S('town', C((0, 2.4, 8), (0, 2.3, -4)), who=['red'], pos={'red': [0, -6, 0]}, go={'red': [0, -2]}, acts={'red': 'walk'}, moods={'red': 'blank'})], {}),
             ('n', "My brother doesn't have *one*.", [S('kitchen', C((0, 3.4, 7.4), (0, 2.1, -.8)), who=['blue', 'mayor'], pos={'blue': [-1.2, -1.0, 0], 'mayor': [1.0, -1.0, -10]}, moods={'blue': 'blank', 'mayor': 'smile'})], {}),
             ('n', "People *sit* on him.", [S('hill', C((1.6, 2.6, 8), (0, 1.6, .6)), who=['mayor', 'blue'], pos={'blue': [0, .8, 0, 0], 'mayor': [0, .5, 0, 1.5]}, sz={'blue': .8}, acts={'mayor': 'sit', 'blue': 'still'}, moods={'mayor': 'smile', 'blue': 'blank'})], {'sfx': [('thud', .3)]}),
@@ -86,7 +87,7 @@ STORIES = {
         stage=[(64.91, S('town', C((0, 1.7, 7.4), (0, 2.4, -6)), night=True, who=['red', 'mayor', 'kim'], pos={'red': [0, -7, 0], 'mayor': [2.1, -4.5, -70], 'kim': [-2.1, -4.5, 70]}, go={'red': [0, -3]}, acts={'red': 'walk', 'mayor': ['dance', 'shrug'], 'kim': ['dance', 'shrug']}, moods={'red': 'blank', 'mayor': ['grin', 'worried'], 'kim': ['grin', 'worried']}, extras=8, crowdat=[0, -12], line=2.2, crowdact='idle', crowdmood='blank')),
                (66.55, S('town', C((0, 2.7, 9.6), (0, 2.5, 2)), night=True, who=['mayor', 'kim', 'mail'], pos={'mayor': [0, 3.0, 0], 'kim': [-1.75, 2.0, 12], 'mail': [1.75, 2.0, -12]}, acts={'mayor': ['jump', 'still'], 'kim': 'shrug', 'mail': 'shrug'}, moods={'mayor': ['grin', 'blank'], 'kim': 'blank', 'mail': 'worried'}, extras=8, crowdat=[0, -2], line=1.5, crowdact='still', crowdmood='blank')),
                (67.92, S('town', C((0, 2.6, 11.5), (.2, 2.3, 1)), night=True, who=['red', 'blue'], pos={'red': [-1.0, 2.2, 10], 'blue': [3.4, -3, 0]}, acts={'red': 'down', 'blue': 'walk'}, go={'red': [-1.0, 2.2], 'blue': [1.0, 2.4]}, moods={'red': 'sad', 'blue': 'smile'}, extras=8, crowdat=[0, -4], line=1.7, crowdact='still', crowdmood='blank')),
-               (69.28, S('town', WIDE, night=True, who=ALL, pos=ROW, acts=every('jump'), moods=every('grin'), fx='hit', props=[P('speaker', (-4.7, 0, -1), ry=18), P('speaker', (4.7, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.4], line=1.7, crowdact='jump', crowdmood='shock')),
+               (69.28, S('town', WIDE, night=True, who=ALL, pos=ROW, acts=every('jump'), moods=every('grin'), fx='hit', props=[P('confetti'), P('speaker', (-4.7, 0, -1), ry=18), P('speaker', (4.7, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.4], line=1.7, crowdact='jump', crowdmood='shock')),
                (71.46, S('town', C((0, 2.8, 10.6), (0, 2.5, 2)), night=True, who=['red', 'blue'], pos={'red': [-1.0, 2.6, 22], 'blue': [1.0, 2.6, -22]}, acts=every('dance'), moods=every('grin'), extras=8, crowdat=[0, -2.4], line=1.5, crowdact='dance', crowdmood='grin')),
                (73.10, S('town', HIGH, night=True, who=ALL, pos=ROW, acts=every('dance'), moods=every('grin'), props=[P('speaker', (-4.7, 0, -1), ry=18), P('speaker', (4.7, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.4], line=1.7, crowdact='dance', crowdmood='grin'))],
         end=[('blue', "I'm the *drums*?", [S('town', 'close', night=True, who=['blue'], focusOn='blue', moods={'blue': 'shock'})], {}),
