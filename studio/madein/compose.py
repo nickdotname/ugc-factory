@@ -45,10 +45,13 @@ def width(p): return p.shape[1] - 120
 
 def letter(F, img, t):
     S = F.S; n = len(F.items); gone = 1 - ease(t, F.cover - .60, F.cover - .46)
-    if t >= F.cover: return
     lead = S.get('lead')                                                     # the hook in type; the solid letters end the sentence
     if lead:
-        a = ease(t, .62, .80) * (1 - ease(t, F.H[0] - 1.50, F.H[0] - 1.25)); N = S['name']; x, y, _z = F.project(t, (N['at'][0], N['at'][1] + 9.5, 7)); p = plate(((lead, BIG, 66, WHITE),)); put(img, p, 540, float(np.clip(y - 96, 250, 900)), a)
+        # there from frame 0, and already there under the paper when the film comes round: the paper goes over it, not under it
+        u = t - F.dur if t >= F.cover else t; a = 1 - ease(u, F.H[0] - 1.50, F.H[0] - 1.25); N = S['name']; _x, y, z = F.project(t, (N['at'][0], N['at'][1] + 9.5, 7)); y = 250. + (float(np.clip(y - 108, 250, 900)) - 250.) * float(ease(u, .85, 1.75)) if z > 0 and u > .3 else 250.; p = plate(((lead, BIG, 76, WHITE),))
+        if t < F.cover: put(img, p, 540, y, a)
+        else: import cv2; m = np.clip((cv2.GaussianBlur(img.min(-1), (0, 0), 6) - 165) / 35, 0, 1)[..., None]; q = img.copy(); put(q, p, 540, y, a); img[:] = q * (1 - m) + img * m
+    if t >= F.cover: return
     b = F.back(t)
     for k, it in enumerate(F.items):
         x = t - F.H[k]; nxt = F.H[k + 1] if k + 1 < n else F.wide; e = F.cam(t); d = np.array([e[0][0] - e[1][0], e[0][1] - e[1][1]]); d /= np.linalg.norm(d) + 1e-9; foot = np.array([*(F.stand[k] + d * .60 * it['size']), .4]); go = F.H[k] + F.stay(nxt - F.H[k]); slow = go + .30 * (t - go) if go < t < nxt else t; X, Y, z = F.project(slow, foot)      # when the camera leaves, the words follow slowly: they can be read to the end
