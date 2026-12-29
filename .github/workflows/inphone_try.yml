@@ -1,0 +1,80 @@
+# Samples of style inphone (studio/inphone_video.py). Runs only on pushes to swarm-notes-try; the first line of the commit message says what:
+#   "read"   the free voices, every take      "film [PARTS]"   the film, drawn in parts, at most three at a time      anything else: nothing
+# Results: branch swarm-notes-out. Nothing is posted.
+name: inphone-try
+on:
+  push:
+    branches: [swarm-notes-try]
+permissions:
+  contents: read
+concurrency: {group: inphone-try, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", parts: "${{ steps.p.outputs.parts }}", n: "${{ steps.p.outputs.n }}"}
+    steps:
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os
+          w = os.environ['M'].split('\n')[0].split(); n = min(6, int(w[1])) if len(w) > 1 and w[1].isdigit() else 3
+          print('what=' + (w[0] if w and w[0] in ('read', 'film') else 'none')); print('n=%d' % n); print('parts=' + json.dumps(list(range(n))))
+          P
+  read:
+    needs: plan
+    if: needs.plan.outputs.what == 'read'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          set -o pipefail; mkdir -p out/read; python -u studio/inphone/read.py out/read 2>&1 | tee out/read/read.log
+      - uses: actions/upload-artifact@v4
+        with: {name: read, path: out, retention-days: 3}
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {k: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+          mkdir -p out; python3 -u studio/inphone_video.py studio/songs/subway-maintenance 1 out/part${{ matrix.k }}.mp4 --part ${{ matrix.k }}/${{ needs.plan.outputs.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.k }}", path: out, retention-days: 2, if-no-files-found: error}
+  out:
+    needs: [plan, read, draw]
+    if: always() && needs.plan.outputs.what != 'none' && (needs.read.result == 'success' || needs.draw.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {path: in}
+      - env: {T: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", N: "${{ needs.plan.outputs.n }}"}
+        run: |
+          mkdir -p out
+          if [ "$WHAT" = read ]; then cp -r in/read/. out/; else
+            bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+            cp in/*/*.mp4 .; python3 studio/inphone_video.py studio/songs/subway-maintenance 1 out/film.mp4 --join "$(seq -s, 0 $((N-1)) | sed 's/[0-9]\+/part&.mp4/g')"; fi
+          url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf o; git clone -q --depth 1 --branch swarm-notes-out "$url" o 2>/dev/null || { git init -q -b swarm-notes-out o; git -C o remote add origin "$url"; }
+            cp -r out/. o/; git -C o add -A; git -C o commit -qm "inphone $WHAT" || exit 0
+            git -C o push -q origin swarm-notes-out && exit 0
+            sleep $((i * 5))
+          done; exit 1
