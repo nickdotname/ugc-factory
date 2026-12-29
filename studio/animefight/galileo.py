@@ -6,14 +6,39 @@ beard(GA,(.62,.62,.64),.13,1.05)
 b=Bag()
 for k in range(30): a=k/30*6.283; b.ball((math.cos(a)*.082,GA.hb.y+math.sin(a)*.078+.008,GA.hb.z-.012),.024,0,(1,1,.55))
 GA.part('ruff','J_Bip_C_Neck',b,[GA.paint('ruffm',(.93,.92,.88),8)])
-AR=Fighter('ar',20,'fumi',hair=(.40,.36,.32),cloth=(.90,.86,.76),iris=(.45,.25,.06),brow=(.25,.2,.16),coat=.82,sleeves=False)
+AR=Fighter('ar',20,'fumi',hair=(.40,.36,.32),cloth=(.90,.86,.74),iris=(.45,.25,.06),brow=(.25,.2,.16),coat=0,trousers=(.90,.86,.74))
 beard(AR,(.45,.40,.36),.075,1.15)
 b=Bag()
 for k in range(22): a=k/22*6.283; b.ball((math.cos(a)*.090,AR.hb.y+math.sin(a)*.096,AR.ez+.055+.012*math.sin(a)),.016,0,(1,1,.6))
 AR.part('wreath','J_Bip_C_Head',b,[AR.paint('gold',(.90,.68,.12),7)])
-b=Bag(); z=AR.hb.z
-b.tube([(.13,AR.chest(z-.09,.08)+.02,z-.085),(.03,AR.chest(z-.22)+.035,z-.22),(-.10,AR.chest(z-.38,-.07)+.03,z-.40)],[.035,.045,.035])
-AR.part('sash','J_Bip_C_Chest',b,[AR.paint('sashm',(.45,.05,.30),9)])
+ROBE=blank('robe',[AR.paint('robec',(.95,.91,.78),9),AR.paint('hem',(.92,.66,.10),7)])
+def robe():
+    """a long cream robe with a gold hem and a fold of it over the left shoulder"""
+    W_=AR.at; up=Vector((0,0,1))
+    sd=W_('J_Bip_L_UpperArm')-W_('J_Bip_R_UpperArm'); sd.z=0; sd.normalize(); fr=up.cross(sd).normalized()
+    if (AR.eyes()-W_('J_Bip_C_Head')).dot(fr)<0: fr=-fr
+    b=Bag(); N_=28; rings=[]
+    def mid(n): return (W_(f'J_Bip_L_{n}')+W_(f'J_Bip_R_{n}'))/2, W_(f'J_Bip_L_{n}')-W_(f'J_Bip_R_{n}')
+    levels=[(W_('J_Bip_C_Chest')+up*.07,None,.150,.125),(W_('J_Bip_C_Spine'),None,.135,.118),(W_('J_Bip_C_Hips'),None,.172,.135)]
+    for n,ra,rb,dz in(('LowerLeg',.175,.135,0),('Foot',.215,.165,.05)):
+        c,d=mid(n); levels.append((c+up*dz,d,ra,rb))
+    for c,d,ra,rb in levels:
+        if d is not None: ra=max(ra,abs(d.dot(sd))/2+.10); rb=max(rb,abs(d.dot(fr))/2+.10)
+        rings.append([c+sd*math.cos(k/N_*6.283)*ra*(1+.06*math.sin(k/N_*6.283*7)*(c.z<.7))+fr*math.sin(k/N_*6.283)*rb*(1+.06*math.sin(k/N_*6.283*7)*(c.z<.7)) for k in range(N_)])
+    for r in rings: b.V+=r
+    for i in range(len(rings)-1):
+        for k in range(N_): x=i*N_+k; y=i*N_+(k+1)%N_; b.F.append((x,y,y+N_,x+N_)); b.m.append(0)
+    for r,w in((rings[0],.014),(rings[-1],.028)): b.tube(r+r[:2],[w]*(N_+2),1,6)
+    sh=W_('J_Bip_L_UpperArm')-sd*.035+up*.055; hip=W_('J_Bip_C_Hips')-sd*.15; ch=W_('J_Bip_C_Chest')
+    for side in(1,-1):
+        path=[hip+fr*.13*side+up*.02,ch.lerp(hip,.45)+fr*.165*side,ch+sd*.045+fr*.16*side+up*.07,sh+fr*.085*side,sh+up*.035]
+        L=[];R=[]
+        for i,p in enumerate(path):
+            t=(path[min(i+1,4)]-path[max(i-1,0)]).normalized(); w=t.cross(fr).normalized()*(.055 if i<3 else .045); L.append(p-w); R.append(p+w)
+        q=len(b.V); b.V+=L+R
+        for i in range(4): b.F.append((q+i,q+i+1,q+i+6,q+i+5)); b.m.append(0)
+        for E_ in(L,R): b.tube([p+fr*.006*side for p in E_],[.009]*5,1,6)
+    b.into(ROBE)
 STONE=paint('stone',(.82,.74,.60),56); STONE2=paint('stone2',(.55,.46,.36),57); HOLE=paint('hole',(.09,.06,.07),55)
 TB=Vector((-2.3,2.6,0)); TH=8.4
 def tower_():
@@ -45,11 +70,34 @@ def ball_(n,r):
 BIG=ball_('big',.34); SML=ball_('small',.13)
 def setball(o,p,roll=0): o.hide_render=False; o.matrix_world=Matrix.Translation(p)@Matrix.Rotation(roll,4,'X')
 # the Earth
-b=Bag(); b.ball((0,0,0),1,0,sub=6); rn=np.random.default_rng(12); D_=[(Vector(rn.normal(size=3)).normalized(),rn.uniform(.90,.975)) for _ in range(40)]
-for i,f in enumerate(b.F):
-    c=(b.V[f[0]]+b.V[f[1]]+b.V[f[2]]).normalized(); c+=Vector((math.sin(c.y*23)*.035,math.sin(c.z*19)*.035,math.sin(c.x*21)*.035)); c.normalize()
-    b.m[i]=2 if abs(c.x)>.9 else 1 if any(c.dot(d)>t for d,t in D_) else 0
-GR=4.2; b.V=[v*GR for v in b.V]; EARTH=b.make('earth',[paint('sea',(.03,.20,.62),50),paint('land',(.12,.46,.10),51),paint('ice',(.88,.92,.96),52)],True)
+GR=4.2; SPIN=.040
+def under(g): return (Matrix.Rotation((g-186)*SPIN*eo((g-186)/10),4,'X')@Matrix.Rotation(.3,4,'Y'))
+def land_field(seed):
+    rn=np.random.default_rng(seed); D=rn.normal(size=(90,3)); D/=np.linalg.norm(D,axis=1,keepdims=True); A_=rn.uniform(.6,1.4,90)
+    return lambda V: (A_*np.exp((V@D.T-1)/.030)).sum(-1)
+def globe():
+    v,f=ball(1,0,6); V=np.array([Vector(x).normalized() for x in v]); path=np.array([under(g).inverted()@Vector((0,0,1)) for g in range(188,262)])
+    eyes_=np.array((0,-.85,.53)); vis=[V[(V@np.array(under(g).to_3x3()).astype(float))@eyes_>.45] for g in range(190,262,8)]; best=1e9
+    for seed in range(1,500):                      # half sea wherever you look, and a coast under their feet about once a second
+        fn=land_field(seed); T_=np.median(fn(V[::8])); p=fn(path)>T_; at=np.nonzero(p[1:]!=p[:-1])[0]
+        if not(3<=len(at)<=5 and np.diff(at).min()>=11 and np.diff(at).max()<=32 and at[0]<28 and p[0]): continue
+        bad=max(abs(float((fn(v[::6])<T_).mean())-.5) for v in vis)
+        if bad<best: best,pick=bad,(seed,T_,at)
+        if best<.09: break
+    seed,T,at=pick; fn=land_field(seed)
+    val=fn(V)-T; print('globe seed',seed,'worst view',round(best,2),'coasts at',(at+188).tolist(),'sea',round(float((val<0).mean()),2))
+    b=Bag(); b.V=[Vector(x)*GR for x in V]
+    for tri in f:
+        s_=[val[i]>0 for i in tri]
+        if all(s_) or not any(s_): b.F.append(tuple(tri)); b.m.append(1 if s_[0] else 0); continue
+        poly_={True:[],False:[]}
+        for k in range(3):
+            i,j=tri[k],tri[(k+1)%3]; poly_[bool(val[i]>0)].append(i)
+            if (val[i]>0)!=(val[j]>0):
+                u=val[i]/(val[i]-val[j]); n=len(b.V); b.V.append(Vector(V[i]*(1-u)+V[j]*u).normalized()*GR); poly_[True].append(n); poly_[False].append(n)
+        for side,m in((True,1),(False,0)): b.F.append(tuple(poly_[side])); b.m.append(m)
+    return b.make('earth',[paint('sea',(.03,.22,.66),50),paint('land',(.14,.50,.10),51)],True)
+EARTH=globe()
 for n,p in enumerate(((0,0,0),(1.2,.8,0))): Boom(Vector(p)+Vector((-.1,0,.35)),DROP+1+n,.9 if n==0 else .5,14,RG)
 skies((.05,.22,.72),(.98,.66,.42),(.98,.82,.70),(1.0,.93,.82),(.004,.006,.035),(.05,.07,.25),(.03,.04,.16),(.09,.10,.32),stars=1.0)
 DAY=dict(lit=(1.12,1.03,.88),shd=(.50,.42,.66),fog=((.80,.55,.45),14,70,.75),rimc=(1.0,.80,.40))
@@ -66,7 +114,7 @@ def scene(g):
     G=int(g); two=G-G%2; li=[]; space=g>=186; q=io((g-180)/20); S.MOOD[0]=q; X={k:(DAY[k] if q<.5 else NIGHT[k]) for k in DAY}; xdo(G)
     if not space: PLAZA.hide_render=TOWN.hide_render=TOWER.hide_render=LEDGE.hide_render=False
     else:
-        EARTH.hide_render=False; EARTH.matrix_world=Matrix.Translation((0,0,-GR-.02))@Matrix.Rotation((g-186)*.035*eo((g-186)/20),4,'X')@Matrix.Rotation(.3,4,'Y')
+        EARTH.hide_render=False; EARTH.matrix_world=Matrix.Translation((0,0,-GR-.02))@under(g)
     z=zball(g)
     if g<DROP+2: 
         setball(BIG,(-1.05,1.0,z+.34),0); setball(SML,(-.20,1.0,z+.13),0)
@@ -91,6 +139,7 @@ def scene(g):
     else:                                            # running to stay on an Earth that is moving
         u=io((g-218)/34); a=pose('Sprint_Loop',two*1.6,True); at=Vector((.85,.1+1.5*u,-.02-2.4*u*u))
         AR.put(a,at,yaw_to(-.15,-1),wind=(0,.8,.1),flat=True); AR.face(ALL_Surprised=1,MTH_A=1,EYE_Surprised=1)
+    robe()
     # ---- cameras: from the ground up, then down with the weights
     if G<34:
         k=io(g/34); M=set_cam((lerp(2.6,1.6,k),lerp(-4.6,-3.8,k),lerp(.35,.8,k)),(lerp(-1.3,-.95,k),2.0,lerp(3.0,LZ+.9,k)),lerp(24,34,k),lerp(-9,-2,k),g)
