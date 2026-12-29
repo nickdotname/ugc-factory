@@ -8402,6 +8402,140 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "full_ride",
+   "file": "full-ride_s01_kickgame_791717.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "kickgame",
+   "seed": 791717,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     69,
+     114,
+     253,
+     298,
+     321,
+     344,
+     379,
+     436,
+     470,
+     481,
+     528
+    ],
+    "final": 573,
+    "traps": [
+     413,
+     424,
+     459,
+     493,
+     516,
+     550
+    ],
+    "levels": [
+     0.0,
+     6.711,
+     12.826
+    ],
+    "half_time": true
+   },
+   "knobs": {
+    "device": "fuse",
+    "crowd": "round",
+    "speed": "steady",
+    "palette": "night",
+    "duo": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNq9lM9S2zAQxgN9gdjmAZCscEd/cm69q6Q5Eq0dem0kw7mTpL23wyPQcw/tTJ+Fl+raAQptKRSYenY0kjWy96fvm28w6J/hTleDnUGWcw2zHF92b+r2hIKho12eZ6XFYMCY4f5OJnIhc6xyIfJMFkLnwvpu5OqWpeEtXfCuNErqUupC6rw7ZUqtS3HIp3KtpZBSaCkPc7JEcUxLRF9DQ3C8jiuXzhFsK6u80koaa+alPsq2v+axq+xy0rUhsuslz3qi3cH+Li95HIqCKzPq+5diKFWztE1637zbyw5fCPAGPc6VeFWIak9XheYmqz2BSuNB1fh5GmlU4XWct/7i68HyNAYo43QKxK1OIiqaRW3bNx8RZjFYT2CQNgotQZnqmtIYo4/YcYXTFFfj9eca6ARqF8AZP6GlMzwPFoJLTa1BhdqZYM20SUur/SgEpcHyFt/k4Cl6zW/q5R6sV9HrJf+oF7FeE4JFr9cZgnmsXo/mKq3uW91y8UU9pw8X69XWh/+fS159f6uXa25y4W0u8U9c13qdo7mXSz4Tl73FJe/Ijc6id3IVvXvz+334GK7s6Vzc/E8u8zcfPlwvuvJh/NWH7tnysFQpqLRoN2+7PNSIBpHQXeYhFOL3PIRtHi4uvo3n2zycTDnlKI04D8NVHlazSGABSs5DizaASb5OaUyxJs7Dts/D9SKde+I8JBfQtasptGNIDril4w/Np0mMLpAzi2aTjtuzCdAIyKba+80pB+MPZFgw0w==",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_kickgame_233581.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "kickgame",
+   "seed": 233581,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "project",
+    "hits": [
+     13,
+     63,
+     76,
+     95,
+     114,
+     127,
+     152,
+     165,
+     177,
+     197,
+     215,
+     228,
+     244,
+     254,
+     266,
+     279,
+     298,
+     317,
+     349
+    ],
+    "final": 368,
+    "traps": [
+     336
+    ],
+    "levels": [
+     0.0,
+     2.02,
+     5.4
+    ],
+    "half_time": false,
+    "trial": true
+   },
+   "knobs": {
+    "device": "needle",
+    "crowd": "robots",
+    "speed": "rush",
+    "palette": "aurora",
+    "duo": "elf",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqt1MGSmjAYB/CkT0DCC0hC7zUJe9ck0N5UEuweO4voA+xq753ZnR57aWf6tP0Ci7LWrtaWyTAfkEN+/PMFIYwOF5ZjignDEUYRwoRWzdqU0s4w1EwqqLWUJKEwGNwZgwJD8Y7iUSjoGF7G7V0xEZMkZoLzKddTDgVMTiQX8D5M4FJnQkomwwRV+Zuty++r2tflR2eWXx+bavPdu6Iggudbs2BWSCbmiGBEni8UltkPuA51ePyzK6LNNrj8jEBNwXUnjZRh2WAZc1jbRS4tX7r4wKWCSwdXvnXF3lWAy29+gCsfuHhwkSNXdJmLQTSHvLaNKbWfUxQRJjMwGmXIiOA2sgvyoq+61FFexf1ykJc/nRe5Kq9JcHWfScJ809jS2JBX7zLgCgQ2fh7nXcf78LQrA9cDuFYn8tqZ6b/lpSa0dxFYv2/WNvQXRaTdhyEv2WXE+kGudx33V/Ew3IfVZfvwr/OCjKrWBf0FzN6lQUHOu9IrXPtzQ73i2p8b+NiFXjwOXaTPq/sXncv4GW77q3UZDf111gU/Ydhf8v/lBRvvdxfpMhq6IopG+8/q8zeOkxgnPKxT+uZO7Xa7Zha/EW+5scZZ7yydpHSasQmngrNJyuaKTW/ieRYv4GWq3tfyU2pdpTY1dFCtlbLOLbLaWHe7EmZ1+8XID3VTKlfm1j8pnRlvTVPlTy4HV+XrtbPrn4/r1rUsmLLVE5zEViupF1QbLsIpy5JYJKkSgvRnGBOadzX8v1/9MweD",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
