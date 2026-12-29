@@ -12392,6 +12392,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s07-s09_spirit_770720.mp4",
+   "song": "prologue",
+   "section": "s07-s09",
+   "style": "spirit",
+   "seed": 770720,
+   "window": [
+    148.5,
+    209.24
+   ],
+   "plan": {
+    "t0": 148.5,
+    "t1": 208.92,
+    "script": "color"
+   },
+   "knobs": {
+    "script": "color",
+    "being": "stone",
+    "place": "desert",
+    "spirit": "silver",
+    "spiritvoice": "george",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "print": "eNotVVtv3EQUFtJuEh7X9rYUXrq2NyoIJNaecSuQEOuZcdJSodie8UZQpN3Y4wReKEnXSd+gl1yKxEsbVW2FVFTKRVApiBfEE+WhEj8A9SfwH3jimw2jkfc7c+bMnPOdM2c7gRW4ruu5A9fuDGx3hs3KwLYGQF6AT7jjDUN7gCnaqfDj0O7FTo/YwEHsGZwvH95PtrTjxu0VNTd5cOrpDklVO6Z2mrz154OT16jHiJdSZ/zzi0cjv6RhBlW08PBqa416+bG4sfDNyF6jYU69NDl5bf/EJILKWannL9dz47o9UV5azF1eB54bF+2MtsfF/3ilcFJ8Z9vGoj0perkziPutR91B3O1k3UHuWJcvuFtOL+tiBuVyzK0hM6Irk5h20nYH4lBFNz+p//py/4YA7t85z55/uvfvV79/f7ObCev6a+zZ+9NnS0GWeOmrweFH0+cfyknf2TwX3H6jgur5qrtJrbUzvb/fqf65mN8+40661uYr+Z235bfUSvtWutjbOhnfiVyD+9ba6/mzC/kQ2LeCaPTb1z/+cOhh3Vo513r4XuvokvNrf3ga+ELr6GLrj0uto3OEc5lIXXDJhS+lWtJNrXShVC7Ekt7baBpMrXghm9Xm7s52UxdSUp3IvY/39rZrrQRTUglZjwzmkvKcEqWUTlgVMaXWd+4VSrKNW/UVqkS9fkMKTkd3a5YYK0FkKDnnVCrOGfdjQrhgGs5wkguOKSMllBx6KB4uoYIVfIPTQlYRV1yaSwWvElJyjhONmPAysWI/yPtmgoshcVk/yPxB3reGvj0kXtbvsS4KzRp69pDCkOVG7AS+SuqmriXEoc25IFoikCBreQli3A/VqC5hS6Rxg7JKBJnDQaBCAMbbgeLGQ2m8YmWfcTMIM6q4QnSzIRNWLoaMELMNMUTBGvGZorkiIK3sO7EJf4ZRur7H+mwWGkkp7mpGWmMa5vl0Ve+ug3klQVRicrRXm9sNh0I160imIvBTUlmoGteViadEs71uON44QJZVsnPwmAlWXP2uISYpcEKiEgQTspCaEzwlnEWUoZkhFE5InmjBQ/OSPY4oalNCAGZHnoD+SoAMwwCpZmscDpirYTsj5pgcEhouZumTtPOm/cLANt+h6Rud2Ic2jP0OxBBFwXUCiknHMM/18rQplM4p1ptZ1Ls1eOcazIMnlCLKI1ESzksBckihpktSf/ATclZXBVQoYNSxQEma2sHh0mxGmoSpvVmkAgdCJWcr5sfslJXZibJFSgkiNVa5mNFiQsFgkpjMsmNMwayMWIXXQAlU1Vk5RbXMDOVZubsqp0tqmoA2Nl3Wu6t6WoA9ZB5B6d1CApc4gXK9pGGVizDHXbMHWwqSRbzZONBJnp8/aHRYRfX6Ta5oWO83ecQ0zSXNjQNogRGvkDHmM5wQGdGcI1BlHp6RPE6CUcFbLgk3KkogVpTlpoOGiPEYYB0YXT5AZze9HW8z9ILQ9HXXdHU0SqcX+66Z9mkWrbDWgDnHc5Q5k8RZE92V7cVNUZRFK6VeJhY3E6d80v0MTVt0yyf+hJ56mrRSAfHUL7R6eeXQ4k4q5j+/N79dPV7Y6o+T7uT+whcH0ca7o/GoNS4WHu7MXy+u2Pv2hNqTWyfW6qjisMWfwkuPeFJyLyvsSWRnBbLjxSSMcS9lIToD8ViIw50cbYH8ByfK41E=",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.66,
+    "bass": 0.57,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12896,7 +12934,8 @@
     "onyx",
     "daniel",
     "echo",
-    "nicole"
+    "nicole",
+    "george"
    ],
    "paper": [
     "teal",
@@ -13224,13 +13263,13 @@
     "valve": 0.0
    },
    "place": {
-    "room": 1.0,
-    "forest": 6.0,
-    "desert": 4.0,
-    "rooftop": 2.0,
+    "room": 0.5,
+    "forest": 3.0,
+    "desert": 5.0,
+    "rooftop": 0.5,
     "lake": 1.0,
     "cave": 2.0,
-    "beach": 3.0
+    "beach": 6.0
    }
   },
   "gags": {
@@ -13670,13 +13709,13 @@
     "valve"
    ],
    "spirit": [
-    "cyan",
-    "rose",
-    "violet"
+    "amber",
+    "silver",
+    "teal"
    ],
    "spiritvoice": [
-    "echo",
-    "nicole"
+    "lewis",
+    "george"
    ],
    "paper": [
     "teal",
