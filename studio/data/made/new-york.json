@@ -1,10 +1,16 @@
 {
  "title": "NEW YORK",
+ "voice": {"file": "new-york-hook.flac", "at": 0.48, "db": -16},
+ "lead": "all of this started in",
  "hook": "All of this started in New York.",
  "about": "Nine things that started in New York State drop onto the town each one comes from, on real satellite land.",
  "song": {
   "slug": "myth-of-sisyphus",
-  "drop": 40.28
+  "start": 36.3,
+  "name_hit": 38.1,
+  "roll_hit": 51.53,
+  "cover": 53.17,
+  "end": 53.95
  },
  "centre": [42.75, -75.75],
  "outline": "new-york-outline.json",
@@ -44,8 +50,15 @@
    "town": "Buffalo",
    "year": "1960s",
    "at": [42.8864, -78.8784],
-   "size": 5.0,
-   "turn": 0.3
+   "size": 9.5,
+   "turn": 0.3,
+   "hit": 40.28,
+   "stand": [-27, -2.5],
+   "cam": {
+    "side": -14,
+    "tilt": 50
+   },
+   "from": 200
   },
   {
    "thing": "jelly",
@@ -53,9 +66,16 @@
    "town": "Le Roy",
    "year": "1897",
    "at": [42.9775, -77.9922],
-   "stand": [0.3, -0.6],
-   "size": 5.0,
-   "turn": 0.3
+   "stand": [-13, -3.5],
+   "size": 9.3,
+   "turn": 0.3,
+   "hit": 41.4,
+   "cam": {
+    "side": 12,
+    "tilt": 54,
+    "turn": -7
+   },
+   "from": 75
   },
   {
    "thing": "camera",
@@ -63,10 +83,15 @@
    "town": "Rochester",
    "year": "1888",
    "at": [43.1566, -77.6088],
-   "stand": [1.8, 2.6],
-   "size": 5.2,
+   "stand": [-17, 14.5],
+   "size": 9.3,
    "turn": 0.1,
-   "nudge": [128, -92]
+   "hit": 42.49,
+   "cam": {
+    "side": 26,
+    "tilt": 55
+   },
+   "from": 150
   },
   {
    "thing": "nuggets",
@@ -74,9 +99,16 @@
    "town": "Ithaca",
    "year": "1963",
    "at": [42.444, -76.5019],
-   "stand": [-1.3, 0.1],
-   "size": 5.2,
-   "turn": 0.3
+   "stand": [0, -0.5],
+   "size": 9.5,
+   "turn": 0.3,
+   "hit": 43.81,
+   "cam": {
+    "side": -20,
+    "tilt": 46,
+    "turn": -8
+   },
+   "from": -60
   },
   {
    "thing": "trainer",
@@ -84,9 +116,15 @@
    "town": "Binghamton",
    "year": "1929",
    "at": [42.0987, -75.918],
-   "stand": [3.0, 0.2],
-   "size": 5.2,
-   "turn": 0.35
+   "stand": [2.5, -14.5],
+   "size": 9.5,
+   "turn": 0.35,
+   "hit": 45.14,
+   "cam": {
+    "side": 30,
+    "tilt": 50
+   },
+   "from": 25
   },
   {
    "thing": "scope",
@@ -94,9 +132,19 @@
    "town": "Upton",
    "year": "1958",
    "at": [40.8695, -72.8868],
-   "size": 4.8,
-   "stand": [1.0, -1.0],
-   "turn": -0.35
+   "size": 9.3,
+   "stand": [25, -29.5],
+   "turn": -0.35,
+   "hit": 46.01,
+   "cam": {
+    "side": -9,
+    "tilt": 66,
+    "far": 20,
+    "z": 5.6,
+    "dy": -1,
+    "turn": 5
+   },
+   "from": -20
   },
   {
    "thing": "aircon",
@@ -104,9 +152,16 @@
    "town": "Brooklyn",
    "year": "1902",
    "at": [40.7145, -73.934],
-   "size": 4.4,
-   "stand": [-4.2, -2.2],
-   "turn": 0.25
+   "size": 9.5,
+   "stand": [12, -36],
+   "turn": 0.25,
+   "hit": 47.34,
+   "cam": {
+    "side": 16,
+    "tilt": 56,
+    "turn": -7
+   },
+   "from": -110
   },
   {
    "thing": "deck",
@@ -114,10 +169,15 @@
    "town": "the Bronx",
    "year": "1973",
    "at": [40.847, -73.9247],
-   "size": 4.6,
-   "stand": [-1.6, 4.0],
+   "size": 9.5,
+   "stand": [-1.5, -29.5],
    "turn": 0.1,
-   "nudge": [128, -78]
+   "hit": 48.44,
+   "cam": {
+    "side": -16,
+    "tilt": 44
+   },
+   "from": 110
   },
   {
    "thing": "roll",
@@ -125,31 +185,32 @@
    "town": "Albany",
    "year": "1891",
    "at": [42.6526, -73.7562],
-   "size": 5.6,
-   "turn": -0.1
+   "size": 8.6,
+   "turn": -0.1,
+   "hit": 49.54,
+   "stand": [15, 2],
+   "cam": {
+    "side": 14,
+    "tilt": 52,
+    "far": 33,
+    "turn": -8
+   },
+   "from": 165
   }
  ],
  "name": {
-  "at": [-1.5, -1],
-  "width": 47,
-  "end": [-8, 25],
-  "end_width": 44
+  "at": [-0.5, 29.5],
+  "width": 62
  },
  "cams": {
-  "name": [
-   [0, -52, 62],
-   [0, -1.5, 0],
-   50
-  ],
-  "two": [
-   [-21.2, -14.6, 18.6],
-   [-21.4, 0.5, 0.9],
-   50
-  ],
-  "wide": [
-   [2.0, -62, 71],
-   [2.0, -1, 0],
-   50
-  ]
- }
+  "open": [15.2, -21.6, 0, 2.75, 0, 24],
+  "wide": [0.2, -4.5, 0, 6.63, 0, 25]
+ },
+ "haze": [45, 120],
+ "bands": [
+  {
+   "shape": [[-10, 31.5], [5, 31.5], [14.5, 75], [23.5, 122], [12.5, 122], [2, 75]],
+   "from": [-16, 0]
+  }
+ ]
 }

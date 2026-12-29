@@ -91,7 +91,7 @@ def wings():
 
 def jelly():
     r = root('jelly'); red = mat('jelly', (.93, .02, .035), .03, trans=.82, ior=1.36, coat=1.); lathe([(0, 0), (.40, 0), (.62, .05), (.70, .085), (.695, .10), (.60, .07), (.40, .03), (0, .03)], mat('plate', (.92, .92, .90), .12, coat=1.), r, n=128)
-    p = [(.0, .04), (.50, .04), (.515, .07), (.50, .20), (.465, .36), (.46, .38), (.435, .40), (.42, .52), (.375, .64), (.29, .715), (.19, .725), (.14, .69), (.10, .62), (0, .60)]; lathe(p, red, r, n=288, flute=.17, k=12)
+    p = [(.0, .04), (.50, .04), (.515, .07), (.50, .20), (.465, .36), (.46, .38), (.435, .40), (.42, .52), (.375, .64), (.29, .715), (.19, .725), (.14, .69), (.10, .62), (0, .60)]; r['wobble'] = lathe(p, red, r, n=288, flute=.17, k=12)
     cream = mat('cream', (.95, .93, .88), .45, sss=.5)
     for i in range(4): lathe([(0, 0), (.16 - .036 * i, .0), (.175 - .038 * i, .035), (.13 - .034 * i, .075), (0, .08)], cream, r, (0, 0, .665 + .062 * i), (0, 0, i * .3), 96, .14, 9)
     s = blob([(0, 0, 0, .085)], mat('cherry', (.60, .004, .012), .08, coat=1., sss=.2), r, at=(0, 0, .955)); tube([(0, 0, 1.02), (.01, 0, 1.08), (.04, 0, 1.13), (.09, 0, 1.17)], .007, mat('stem', (.16, .22, .04), .5), r); return r
@@ -135,18 +135,20 @@ def trainer():
     box((1.34, .27, .05), (0, -.14, .56), yel, r, .024); box((.58, .17, .035), (0, .66, .67), yel, r, .016); box((.035, .20, .30), (0, .68, .83), yel, r, .016)
     lathe([(.0, 0), (.17, 0), (.185, .03), (.16, .05), (.13, .02), (.0, .02)], blk, r, (0, .06, .855)); tube([(-.15, -.07, .86), (-.13, -.11, 1.0), (0, -.13, 1.03), (.13, -.11, 1.0), (.15, -.07, .86)], .014, st, r); g = mat('shield', (.8, .9, 1.), .02, trans=1., ior=1.1); box((.24, .01, .13), (0, -.115, .93), g, r, .004, (-.2, 0, 0))
     f = (math.pi / 2, 0, 0); cyl(.055, .08, (0, -.65, .56), st, r, .02, f)
-    for a in (0, 1): box((.09, .018, .30), (math.sin(.6 + a * math.pi) * .16, -.67, .56 + math.cos(.6 + a * math.pi) * .16), wd, r, .008, (0, .6, .0)); 
+    hub = root('prop'); hub.parent = r; hub.location = (0, -.67, .56); r['spin'] = hub
+    for a in (0, 1): box((.09, .018, .30), (math.sin(.6 + a * math.pi) * .16, 0, math.cos(.6 + a * math.pi) * .16), wd, hub, .008, (0, .6, .0))
     lathe([(.085, 0), (.085, .008), (0, .008)], mat('white', (.92, .92, .9), .3), r, (-.246, -.02, .61), (0, -math.pi / 2, 0)); return r
 
 
 def scope():
     r = root('scope'); grey = mat('scopegrey', (.17, .23, .25), .38, coat=.3, bump=.12, scale=160); blk = mat('black', (.015, .015, .017), .3, coat=.4); st = mat('steel', (.62, .63, .66), .22, 1.); f = (math.pi / 2, 0, 0)
     box((.84, .78, .98), (0, .05, .52), grey, r, .05); box((.76, .03, .90), (0, -.345, .52), mat('panel', (.055, .07, .08), .35, coat=.3), r, .012); lathe([(.345, 0), (.355, .03), (.335, .06), (.30, .06), (.29, .01)], st, r, (0, -.35, .64), f)
-    lathe([(.30, .0), (.29, .022), (.18, .036), (0, .042)], mat('tube', (.003, .020, .010), .05, coat=1.), r, (0, -.355, .64), f); G = mat('phosphor', (.10, 1., .30), .5, glow=9.)
+    lathe([(.30, .0), (.29, .022), (.18, .036), (0, .042)], mat('tube', (.003, .020, .010), .05, coat=1.), r, (0, -.355, .64), f); G = mat('phosphor', (.10, 1., .30), .5, glow=5.)
     y = lambda x, z: -.357 - .044 * (1 - (x * x + z * z) / .09)
     def line(p, w): tube([(a, y(a, b), .64 + b) for a, b in p], w, G, r)
-    line([(-.21 + .42 * i / 8, -.10) for i in range(9)], .0065); line([(0, -.10), (0, -.055), (0, -.02)], .0065); arc = [(-.17 + .30 * i / 10, -.06 + .19 * (1 - ((i - 5) / 5) ** 2)) for i in range(11)]
-    for i, (a, b) in enumerate(arc): blob([(0, 0, 0, .009 + .0016 * i)], G, r, at=(a, y(a, b) - .002, .64 + b), res=.004)
+    line([(-.225 + .45 * i / 8, -.105) for i in range(9)], .0095); line([(0, -.105), (0, -.055), (0, -.005)], .0095)
+    for i in range(33):                                                      # the ball's way over the net, in dots: the film lights them one after another
+        u = i / 32; a, b = -.20 + .40 * u, -.085 + .23 * (1 - (2 * u - 1) ** 2); o = blob([(0, 0, 0, .021)], G, r, at=(a, y(a, b) - .002, .64 + b), res=.007); r['dot%02d' % i] = o
     for i in range(5): x = -.28 + .14 * i; cyl(.04, .05, (x, -.38, .17), blk, r, .012, f); box((.008, .012, .035), (x, -.408, .185), mat('white', (.92, .92, .9), .3), r, .002)
     for x in (-1, 1): box((.10, .10, .04), (x * .32, -.2, .02), blk, r, .015); box((.10, .10, .04), (x * .32, .32, .02), blk, r, .015)
     # the two hand controls on their wires
@@ -194,8 +196,8 @@ def roll():
         else: q = s - .50; p = (.505 * math.sin(1.2) + q * .92, -.505 * math.cos(1.2) + q * .25 * math.cos(q * 3.) + .05 * math.sin(q * 9.))
         V.append([bm.verts.new((p[0], p[1], .02 + .84 * j / 24 + .010 * math.sin(t * 14 + j * .3) * t)) for j in range(25)])
     for a, b in zip(V, V[1:]): [bm.faces.new((a[j], b[j], b[j + 1], a[j + 1])) for j in range(24)]
-    o = put(new('sheet', bm), pa, r); o.modifiers.new('t', 'SOLIDIFY').thickness = .007; h = mat('hole', (.38, .36, .34), .9); i = 38
-    for j in range(17): v = o.data.vertices[i * 25 + 1 + int(j * 22 / 16)].co; box((.012, .016, .022), (v.x, v.y - .0, v.z), h, r, .003, seg=1)
+    o = put(new('sheet', bm), pa, r); r['sheet'] = o; o.modifiers.new('t', 'SOLIDIFY').thickness = .007; h = mat('hole', (.38, .36, .34), .9); i = 38
+    for j in range(17): v = o.data.vertices[i * 25 + 1 + int(j * 22 / 16)].co; box((.012, .016, .022), (v.x, v.y - .0, v.z), h, o, .003, seg=1)
     return r
 
 

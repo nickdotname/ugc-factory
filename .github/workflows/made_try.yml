@@ -1,4 +1,5 @@
-# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE", "read PLACE".
+# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE", "read PLACE",
+# "time PLACE FRAMES SAMPLES" (single frames, to see what they cost), "film PLACE PARTS RUNNERS SAMPLES" (the whole film, in parts; never more than 3 runners).
 # Results: branch swarm-earth-out. Nothing is posted.
 name: made-try
 on:
@@ -43,3 +44,56 @@ jobs:
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git clone -q --depth 1 --branch swarm-earth-out "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" o
           cp out/* o/; git -C o add -A; git -C o commit -qm "read $P"; git -C o push -q origin swarm-earth-out
+  plan:
+    if: startsWith(github.event.head_commit.message, 'time ') || startsWith(github.event.head_commit.message, 'film ')
+    runs-on: ubuntu-latest
+    outputs: {place: "${{ steps.p.outputs.place }}", what: "${{ steps.p.outputs.what }}", parts: "${{ steps.p.outputs.parts }}", wide: "${{ steps.p.outputs.wide }}", spp: "${{ steps.p.outputs.spp }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio}
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, re
+          w = os.environ['M'].split('\n')[0].split(); place = re.sub('[^a-z-]', '', w[1]); s = json.load(open('studio/data/made/%s.json' % place))['song']; n = round((s['end'] - s['start']) * 30)
+          if w[0] == 'time': parts, wide, spp = ['--frames ' + re.sub('[^0-9,]', '', w[2])], 1, int(w[3])
+          else: k = min(20, int(w[2])); parts, wide, spp = ['--range %d-%d' % (n * i // k, n * (i + 1) // k) for i in range(k)], min(3, int(w[3])), int(w[4])
+          print('place=' + place); print('what=' + w[0]); print('parts=' + json.dumps(parts)); print('wide=%d' % wide); print('spp=%d' % spp)
+          P
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.wide) }}", matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - env: {T: "${{ github.token }}"}
+        run: |
+          bash scripts/apt_install.sh libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          pip install -q "bpy==5.3.1" opencv-python-headless pillow scipy || pip install -q --extra-index-url https://download.blender.org/pypi/ "bpy==5.3.1" opencv-python-headless pillow scipy
+          git clone -q --depth 1 --branch swarm-earth-out "https://github.com/$GITHUB_REPOSITORY" ground; nproc
+          python -u studio/madein/film.py ${{ needs.plan.outputs.place }} ground out ${{ matrix.part }} --samples ${{ needs.plan.outputs.spp }} 2>&1 | grep --line-buffered "^@\|built\|rror\|line "; ls out | wc -l; du -sh out
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ strategy.job-index }}", path: out, retention-days: 3, if-no-files-found: error, compression-level: 0}
+  join:
+    needs: [plan, draw]
+    if: needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {path: frames, merge-multiple: true}
+      - env: {T: "${{ github.token }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q opencv-python-headless pillow scipy soundfile
+          P=${{ needs.plan.outputs.place }}; S=$(python3 -c "import json;print(json.load(open('studio/data/made/$P.json'))['song']['slug'])"); mkdir -p out
+          python -u studio/madein/compose.py $P frames studio/songs/$S/master.ogg out/$P.mp4; ls -la out
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch swarm-earth-out "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" o
+          cp out/* o/; git -C o add -A; git -C o commit -qm "film $P"; git -C o push -q origin swarm-earth-out

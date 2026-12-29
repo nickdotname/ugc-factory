@@ -24,7 +24,8 @@ def inverse(x, y, lat0, lon0):
 
 
 class Map:
-    def __init__(self, place, gdir):
+    def __init__(self, place, gdir, keep=False):
+        self.keep = keep
         with open(os.path.join(DATA, place + '.json')) as f: self.S = S = json.load(f)
         with open(os.path.join(DATA, S['outline'])) as f: rings = json.load(f)
         self.c = S['centre']; self.rings = [np.stack(self.xy(*np.array(r).T), 1) for r in rings]; self.sq = []; self.soft = None
@@ -42,6 +43,7 @@ class Map:
         half, name = sq['half'], sq['name']; a = cv2.imread(path); n = a.shape[0]; q = 1024; f = lambda m: cv2.resize(m, (q, q), interpolation=cv2.INTER_AREA); g = self.S.get('grade', dict(haze=[.075, .050, .025], gain=[1.85, 2.10, 2.35], gamma=.80)); km = 2 * half / q
         sea = (cv2.resize(z, (q, q), interpolation=cv2.INTER_NEAREST) <= .5).astype(np.uint8); k, lab, st, _ = cv2.connectedComponentsWithStats(sea); big = np.isin(lab, [i for i in range(1, k) if st[i, 4] * km * km > 1500]).astype(np.uint8); out = cv2.distanceTransform(big, cv2.DIST_L2, 5) * km; far = np.clip((out - 2) / 22, 0, 1); far = cv2.GaussianBlur((far * far * (3 - 2 * far)).astype('f4'), (0, 0), 2)
         cl = name != 'near'
+        if cl: a = self.heal(a, sq)
         def specks(b): b = b.astype('f4'); return np.clip((b.min(-1) - 62) / 34, 0, 1) * np.clip((b[..., 0] - b[..., 2] + 10) / 12, 0, 1)
         if cl:
             m = cv2.dilate(specks(a), np.ones((3, 3), np.uint8)); w = 1 - m; lo = np.stack([f(a[..., c].astype('f4') * w) for c in range(3)], -1); lw = f(w); v = lambda sg: (cv2.GaussianBlur(lo, (0, 0), sg) + .02 * 40) / (cv2.GaussianBlur(lw, (0, 0), sg)[..., None] + .02); fill = v(3.); del w, lo
@@ -51,7 +53,27 @@ class Map:
             if cl: h = m[y:y + 1024, :, None]; b = b * (1 - h) + up(fill.astype('f4')) * h
             b = np.clip((b / 255 - np.array(g['haze'], 'f4')) * np.array(g['gain'], 'f4'), 0, 1) ** g['gamma']; h = up(far)[..., None]; o[y:y + 1024] = np.clip((b * (1 - h) + deep * h) * 255 + .5, 0, 255)
         o = self.melt(o, sq); self.soft = (o, sq)
+        if self.keep: self.last = o
         q = os.path.join('/tmp', 'made-pic-%d.jpg' % os.getpid()); cv2.imwrite(q, o, [1, 96]); im = bpy.data.images.load(q); im.pack(); os.remove(q); return im
+
+    def heal(self, a, sq):
+        """Bands of thin cloud in the 2016 mosaic, named one by one in the place's file (`bands`: a shape in map units and where to take land from): the same
+        piece of forest from beside the band, at the brightness of what lies around. Only for the backdrop, never inside the state."""
+        import cv2
+        n, q = a.shape[0], 1024; g = ((np.arange(q) + .5) / q * 2 - 1) * sq['half']; X, Y = np.meshgrid(g, -g); x, y = self.xy(*inverse(X, Y, *sq['at'])); km = 2 * sq['half'] / q; lo = None
+        for b in self.S.get('bands', []):
+            P = np.array(b['shape'], float); m = np.ones((q, q), bool)
+            for (x0, y0), (x1, y1) in zip(P, np.roll(P, -1, 0)): m &= (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0) >= 0
+            if m.sum() < 9: continue
+            if lo is None: lo = cv2.resize(a, (q, q), interpolation=cv2.INTER_AREA).astype('f4'); all_ = np.zeros((q, q), 'f4')
+            m = cv2.copyMakeBorder(m.astype('f4'), 40, 40, 40, 40, cv2.BORDER_REPLICATE); r = max(1., 9 / km); soft = cv2.GaussianBlur(cv2.dilate(m, np.ones((int(r) * 2 + 1,) * 2)), (0, 0), r)[40:-40, 40:-40]; m = m[40:-40, 40:-40]; dx, dy = b['from'][0] * 10 / km, -b['from'][1] * 10 / km; A, B = np.meshgrid(np.arange(q, dtype='f4'), np.arange(q, dtype='f4')); sg = 45 / km; w = 1 - np.clip(soft * 1.5, 0, 1); G = lambda t: cv2.GaussianBlur(t, (0, 0), sg)
+            around = G(lo * w[..., None]) / (G(w)[..., None] + 1e-3); there = cv2.remap(cv2.GaussianBlur(lo, (0, 0), sg), A + dx, B + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); k = n / q; t = ((np.arange(n) + .5) / k - .5).astype('f4'); out = a.copy()
+            for v in range(0, n, 1024):
+                U, V = np.meshgrid(t, t[v:v + 1024]); up = lambda z: cv2.remap(z, U, V, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); h = up(soft.astype('f4'))[..., None]
+                if h.max() < .004: continue
+                c = cv2.remap(a, (U + dx + .5) * k - .5, (V + dy + .5) * k - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype('f4'); out[v:v + 1024] = np.clip(a[v:v + 1024] * (1 - h) + (c + (up(around) - up(there)) * .8) * h + .5, 0, 255)
+            a = out
+        return a
 
     def melt(self, o, sq):
         """The outer fifth of a square turns bit by bit into the coarser square under it: no line where the sharp land stops."""
