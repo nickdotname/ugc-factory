@@ -36,12 +36,22 @@
       "first_comment": "🎧 Full Ride by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2027-01-01T17:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "he did say be honest\nFull Ride – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
