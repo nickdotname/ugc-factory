@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Hair of the Dog \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "a volcano in ASCII, erupting on every bar\nthe whole picture is letters, and the code that draws it runs underneath\n\ud83c\udfa7 Hair of the Dog \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841452655545194",
+  "cover_at_ms": 8500,
+  "created_at": "2026-12-29T09:03:32.260040+00:00",
+  "first_comment": "\u266a Hair of the Dog \u2014 @close__quarters. fifteen songs on EDUCATION; this is one of them",
+  "id": "igo-d5af2cb4-45c1-4a48-b195-02f3113a8476",
+  "scheduled_for": "2026-12-30T12:50:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/77ebbce5-dbc1-4cf8-aafa-796900fae406.mp4",
+  "video_volume": null
+}
