@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-28T13:25:07.696906Z",
+  "generated_at": "2026-12-29T09:47:24.850109Z",
   "items": [
     {
-      "id": "964eee27-b7fa-40c1-9fa1-b416737db751",
-      "scheduled_for": "2026-12-26T17:34:00-05:00",
-      "rendered_at": "2026-12-26T09:32:56.295301Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-26/964eee27-b7fa-40c1-9fa1-b416737db751.mp4",
-      "caption": "what did he mean\n🎧 Suspended – @close__quarters #talkingstage #relatable #datinghumor",
+      "id": "3de86199-c08d-4700-b757-11d02a0db057",
+      "scheduled_for": "2026-12-29T17:34:00-05:00",
+      "rendered_at": "2026-12-29T09:47:24.850109Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-29/3de86199-c08d-4700-b757-11d02a0db057.mp4",
+      "caption": "its fine\n🎧 Prologue: Before – @close__quarters #situationship #mixedsignals #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.287,
-        "anchor_y": 0.275,
+        "anchor_x": 0.374,
+        "anchor_y": 0.385,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,28 +28,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "date_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-938db05e-7adf-4536-8f15-7250d51439aa",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T17:34:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
