@@ -48,7 +48,7 @@ jobs:
         with: {path: hifi, key: "sixasks-street-59-96-v2"}
       - run: |
           git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have 2>/dev/null || mkdir -p have
-          for v in guy_dry blue; do D=have/audio/$v; [ -d out/$v ] && D=out/$v; [ -d $D ] || continue; python studio/sixasks/audio.py mix hifi/wont-be-the-same-again $D out/mix_$v; ffmpeg -v error -y -i out/mix_$v/mix.wav -c:a flac -sample_fmt s16 out/mix_$v/mix.flac; rm out/mix_$v/mix.wav; done; ls -R out
+          for v in guy_dry; do D=have/audio/$v; [ -d out/$v ] && D=out/$v; [ -d $D ] || continue; python studio/sixasks/audio.py mix hifi/wont-be-the-same-again $D out/mix_$v; ffmpeg -v error -y -i out/mix_$v/mix.wav -c:a flac -sample_fmt s16 out/mix_$v/mix.flac; rm out/mix_$v/mix.wav; done; ls -R out
       - run: bash studio/sixasks/keep.sh out audio
         env: {T: "${{ github.token }}"}
   draw:
