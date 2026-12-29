@@ -32,7 +32,7 @@ def fsolid():
     B = [((-.02, -.52, FH / 2), (.17, .19, FH / 2)), ((-.02, .0, FH - .15), (.17, .71, .15)), ((-.02, -.06, .42), (.17, .60, .145))]
     v, f, c = sculpt([(box(c_, h_, .055), (1, 1, 1), .0 if i == 0 else .012) for i, (c_, h_) in enumerate(B)], (-.3, -.85, -.1), (.3, .85, FH + .1), .02); return mesh('F', v, f, C('E0161B'), [red])
 fo = fsolid()
-K = [cuboid((0, 0, .215), (.42, .66, .05), C('F6C04A'), bev=.03)] + [cuboid((.425, y, .215), (.02, .07, .035), C('FFF3C4')) for y in (-.5, .5)]; deck = mesh('deck', *merge(K), [mat('deck', rough=.35, coat=.6)], smooth=False)
+K = [cuboid((0, -.5, .215), (.44, .33, .05), C('F6C04A'), bev=.03)] + [cuboid((.425, y, .215), (.02, .06, .035), C('FFF3C4')) for y in (-.68, -.32)]; deck = mesh('deck', *merge(K), [mat('deck', rough=.35, coat=.6)], smooth=False)
 X, q = lathe([(0, -.05), (.05, -.055), (.06, -.04), (.115, -.045), (.165, -.05), (.18, -.03), (.18, .03), (.165, .05), (.115, .045), (.06, .04), (.05, .055), (0, .05)], 40); rr = np.hypot(X[:, 0], X[:, 1]); wc = np.where((rr > .11)[:, None], C('26222E'), C('FFF3E0')); wc[(np.abs(np.arctan2(X[:, 1], X[:, 0])) < .5) & (rr < .13) & (rr > .05)] = C('E0161B'); wheel = mesh('wheel', X, q, wc, [mat('tyre', rough=.5, coat=.3)])
 SEAT = {'santa': V(.02, .06, FZ + FH), 'elf': V(.04, .22, FZ + .565)}
 def fgrow(t): return back((t - D + .015) / .24, 1.9) * (1 - ss(HOME + .18, HOME + .36, t)) if t > D - .02 else 0.
@@ -42,7 +42,7 @@ def fm_(t):
     hop = .10 * abs(math.sin(math.pi * beat(t))) * RIDE(t); lean = .05 * math.sin(math.pi * beat(t)) * RIDE(t); return T(ox(t), 0, hop) @ T(0, 0, .16) @ R('x', lean) @ R('y', -.10 * ss(OFF - .1, OFF + .3, t) * (1 - ss(OFF + .4, OFF + 1.1, t))) @ T(0, 0, -.16) @ S(k, k, k * (1 + .05 * pulse(t)))
 place(fo, F, lambda t: (lambda M: None if M is None else M @ T(0, 0, FZ))(fm_(t))); place(deck, F, fm_)
 for x in (-.30, .30):
-    for y in (-.62, .62): o = inst(wheel, np.eye(4)); place(o, F, lambda t, x=x, y=y: (lambda M: None if M is None else M @ T(x, y * 1.05, .18) @ R('y', ox(t) / .18) @ R('x', math.pi / 2))(fm_(t)))
+    for y in (-.90, -.10): o = inst(wheel, np.eye(4)); place(o, F, lambda t, x=x, y=y: (lambda M: None if M is None else M @ T(x, y, .18) @ R('y', ox(t) / .18) @ R('x', math.pi / 2))(fm_(t)))
 wheel.location = (0, 0, -9)
 
 # ---------- the brothers
