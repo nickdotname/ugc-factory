@@ -1,5 +1,5 @@
 # The sample films of @how.does.that made in Blender (studio/hdt). Runs only on pushes to hdt-try; the commit message says what:
-# "read PACK [takes]" (the free voice), "stills FILM 0,45,75 50 16" (frames, scale %, samples), "film FILM 100 16 [0-150]", "patch FILM 345-363,485-499 100 10". Results: branch hdt-out. Nothing is posted.
+# "read PACK [takes]" (the free voice), "stills FILM 0,45,75 50 16" (frames, scale %, samples), "film FILM 100 16 [0-150]", "patch FILM 345-363,485-499 100 10", "join FILM" (all full-size pieces on hdt-out/FILM-100 -> hdt-out/done/FILM.mp4). Pieces of 27 frames. Results: branch hdt-out. Nothing is posted.
 name: hdt-try
 on:
   push:
@@ -18,10 +18,10 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re
-          w = os.environ['M'].split('\n')[0].split() + ['', '']; what = w[0] if w[0] in ('read', 'stills', 'film', 'patch') and re.fullmatch('[a-z0-9]+', w[1]) else 'none'; film, w = w[1], [x for x in w[2:] if x]; jobs = []; nums = [x for x in w if re.fullmatch(r'\d+', x)]
+          w = os.environ['M'].split('\n')[0].split() + ['', '']; what = w[0] if w[0] in ('read', 'stills', 'film', 'patch', 'join') and re.fullmatch('[a-z0-9]+', w[1]) else 'none'; film, w = w[1], [x for x in w[2:] if x]; jobs = []; nums = [x for x in w if re.fullmatch(r'\d+', x)]
           if what == 'stills': f = w[0].split(','); assert all(x.isdigit() for x in f); k = min(6, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]; nums = [x for x in w[1:] if x.isdigit()]
           if what == 'film':
-              n = json.load(open('studio/hdt/%s.json' % film))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = 24 if film == 'safari' else 18; e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:]) if y > x]
+              n = json.load(open('studio/hdt/%s.json' % film))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = max(1, -(-(b - a) // 27)); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:]) if y > x]
           if what == 'patch': jobs = w[0].split(','); assert all(re.fullmatch(r'\d+-\d+', x) for x in jobs); what = 'film'; film_ = film
           nums += ['50', '16'][len(nums):]
           print('what=' + what); print('film=' + (film if what != 'none' else '')); print('jobs=' + json.dumps(jobs)); print('scale=' + nums[0]); print('spp=' + nums[1])
@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
     steps:
       - uses: actions/checkout@v4
@@ -62,4 +62,19 @@ jobs:
           python3 studio/hdt/${{ needs.plan.outputs.film }}.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E "@@|Error|error|File|line"
           ls -la out
       - env: {T: "${{ github.token }}"}
-        run: bash studio/hdt/publish.sh ${{ needs.plan.outputs.film }}
+        run: bash studio/hdt/publish.sh ${{ needs.plan.outputs.film }}-${{ needs.plan.outputs.scale }}
+  join:
+    needs: plan
+    if: needs.plan.outputs.what == 'join'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - env: {T: "${{ github.token }}", F: "${{ needs.plan.outputs.film }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q numpy scipy soundfile opencv-python-headless pillow
+          git clone -q --depth 1 --branch hdt-out "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" pieces; mkdir -p out
+          python3 studio/hdt/score.py "$F" "pieces/$F-100" "out/$F.mp4"; ls -la out; rm -rf pieces
+          bash studio/hdt/publish.sh done
