@@ -138,6 +138,19 @@
     "moon_man",
     "bootprint"
    ]
+  },
+  "unmosh": {
+   "source": [
+    "rocket",
+    "space"
+   ],
+   "line": [
+    "this file is broken. it fixes itself on the drop",
+    "every pixel is on its way back",
+    "the pixels know where they go",
+    "a datamosh, but it heals",
+    "nothing here is lost yet"
+   ]
   }
  },
  "nightly": [
@@ -4215,6 +4228,232 @@
     ]
    ],
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s03_unmosh_818100.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "unmosh",
+   "seed": 818100,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 71.4593,
+    "t1": 80.1866,
+    "drop": 4.366666666666666,
+    "clip": "Rocket League, our clip",
+    "trial": true
+   },
+   "knobs": {
+    "source": "rocket",
+    "line": "the pixels know where they go",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNollEFv48YVx5UWSXuM6iQ99BJRrtfHhKS0DtDDOhxS2gC9hDOk5NxiviElt4esNW8oeVOgBcShbJ8CrEk621OblWj0UKBNImtvyWGRzTlAkXyBfodeOtqdw+CRnOG893+//7zzRhPfNziE7NHQ/exnh7+Omjsdi4Xut+8dvtmcuIxDwE/fI48a9141MGBcDEh2fO/V5sd3CHGZ5Aw6jdPOrm/bPJZxjIe/bU9cyvpZLlUcNz/ZAymYCnzo0L/su2qkyhQVcsV9JUElyAcql5wPhOqLcqQwQOijGqpqWkpOcimLwfZ9mbD5R/CVR6FHoW/NQzofAB5lqzEWQyZ6IuvDMuGrEeTDKxlOHnTb/NMnwiVKpmxuPNgjt5/0+Mnm6VfMpgEMMJDp9Rygn8cYS4yrQuaLcpuPbwdxWq2upaByVDDG3UDGqVRpnk6klCgTgQPMZZ6mmd4JnnM1QF1XDsADxu4XN+flalbWs6wcZVnPjw6wOMnWJ2LNnOjA+ft9w+0SXSPRKrmOs2s5+0znSV0S3fFRV+c5wTEhHnV2Tb/dcnYpIYQaOmi1dox3X9OBY7mfki6r/my0dizqMYasOq/aH9qBkgHnMovzLMJgmktdjuU+sHWRHHkuuBtWSVVWhcpFFUrJo6AYZmUiuAfDLz6XORYjxJhzPo2R1SP9aZ7r1gzm8qgox8XN2fr7x6sfL5ffPcyeDMTyD9l//5g9G8CcOM6ekw0gC7UIQFxb9LP6vMBQct1lfcS4LCXIGNU0W2kBexT7Kk9VJSPh+XA38rdF/YkluaZIRhYmi/yKP/2ukogwwiKWjOsfQ5Ck6/uCJ9fJFSd2kCLnEYvnMdPy9XMOcfxoGs7TUKTo3gT5i6F7pLmFmAUYIzBG63GBgc5zi7YGj3tUDpCHggfBMnQwFIFHteiSt2jXoQeogPBhGRFTd61WgJpYYWVDtVkUur9qoALul1OlwkgcROKD+uairqdZebIqhzA3jbY99P5lEtvkx6a1HbbVNshdKZMIXEpc4tyRclbdphEQYtlOOmfpqUWc7VI9twOwdsmLjW4nIjwijDqOTYhNuCYTOXUpxgDE0qwS16FdLRMw7RTm0I6j69VxmaCGFhnlgfYmiB5E2hocqOv/803H6VrWHjANpPfKuz9//d4bhuSQIxzuNA93DGtfaZPqk/QCzmiVZypGGQ/k+Mn/hGkadvwfrt1Rp4ndZdCnV8OsWpS6GSqB4oOsHqaLIsCzol7w27Mny7yoZ4v1dV48LG5Pls8v1z9dfv18vFzNZD27en653Fyn65lenNYXan3y9c0sLUZFOcuKUVaEgEGkOZCJqs5XeQzakPV5/fQfzzfXdT5Vtd6o3Zc6k96iGGpuhQop0CYMhYZcDaLTA3n4lvPykyAGdVriQKjtI/i7Jr3jW6ZlWJb4vTB/ZbQd0zLbWnopKbUJY6xtW6yfr8bH6PF4Ql2Xy1m2vh9JJXVWU5nzRDOAapzdDnChE+5PAgY8xDjWt1wEXcBQuwDyRM8cNfldyo+KOgXwfHGXSmSby/VmkWEvkmnKx8XtFDYZLWfX1SrVSZp7FI8+r1bn8oo+2If39xfV7ePq2QX1DKBGvn48fXaRfOmZRrP51iz+YhZ+eRH+zaJdv222rd9NfMMwOg973xjGCwwdy+7/+6+WuWu5DHofQicd/sAMm2gLCk9j9ZgDYZ7UVwejZFFu9VejTEsn9T2ZIIQq5sBC1Kho1+i6MKAQRtifFOEx9nFLHffxQOBRsblYKUYwkfXZanOeTTza/M1yc1aUCZx2mq23G/U4Q5dabbP1eqPxyyjqOI7R2saNBtylwnVexo1f+KLrO283Xo7/A+qdqgs=",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "unmosh:6e70c37b932f9109.mp4"
+   ],
+   "segments": [
+    [
+     "unmosh:6e70c37b932f9109.mp4",
+     2.93,
+     11.66
+    ]
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_unmosh_893903.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "unmosh",
+   "seed": 893903,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "t0": 22.86,
+    "t1": 31.3034,
+    "drop": 3.4,
+    "clip": "NOAA-M on a Titan II, NASA"
+   },
+   "knobs": {
+    "source": "space",
+    "line": "nothing here is lost yet",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNptlMF24jYUhp8Bp110V2w2XQabOd0myKSns8QSJN21SAYyqxZLQDK71BLMemI58wCxeYCeIX2Ansy8VH87BNLT6Nzjc6UrxPffe6VG02nA3PpbW7N91HyetoOQdAP32IE1XM/vBv6p57Y9hNx2yz32nMqw86haPD6Cwdn7jWa9wccIRCzrM93Gt5Ho9aVPgz5pEcrDvuiNBOM8op2oK4QSMReMUiooE0wIMain8BjljMsBJ2+orBY5QjIipBPxXiQxHSa02yVvIqw0/qcL/G776Ml3A0L60OW5fj0qjRWw1/a8tu++hD9+0uI4TRfDaVbqsMFpu9U5rVP5862DAFKGk51mceI0vm84Hgk6NAwj7zQI+pUKpdR8xjojFnJKSBSSqJK2U7cziJJshBVaSxNniWYRP3ta53KYSBYdytR8Ie3ZXD+oteyn/t6vM+D+Z/OLkPuj9k+ep167+M0/hH5ISNcPnja3iEIdokpXqw8FXIwifNiualxQfCXgVQxsiRU1SFQs5TBV5ykcNZBqKM042SqpxlLFiU0ie5kdiuW+pqsFXZ77rAI85NRtvqoL0ZPDD8W5OYS+m6lfUSq/gfFNuwDeKAqwudXNjWIDSfvE7QgFaibRb2ok5tqgEcM+YQPNlIIc2u+GPVF1KXwS0ZCHPS4FZEK1pANpYqnHUk90LLid2n2lmi9KtvdrXX7VWC90vV4vZP73Gr6eqmkZcw54p0Xk9KbUWs0irwPg5PNQC07VTMyN/TvP2CiiA9VTJh4bNaOkx2M0I2oWRfQsQSmVSqqixFxxbkVixlpP0jIV4lybhTZj+bDO2DC1C2sxnVpEt3NZ9fvenmkPAt3qTux01SHfJ0G3W0smQkjAhycOGSgxNpvCKiFZbFapNMsNkGJhVpkRFzf5HyQ80wOl4+FsO9RINQoBeLvMYvQSR5vJ+bRc6dTIKvMV4UJ/tZr+JPO1BTxKoOtvvtJ2qq1Kvix1uS7LRarHaXmdbRe2XGflNLXvsnKZNXbc9ZuFd88L0OVxEocjCtpYxnOTz6WMa9ow5EgvCFfWxiLBetDhc6Q6TsTQbD6OcB2QXtGT5qo0AvBojFRf3GwXGilVE23Hyee3hUkiNbH5IrWXtw+rVF3clkab64dNJtU02y7LcpXl6MVltr3K8nVhsRM36GoHb8ep/iV7XKSbu6zShUuHE5blw4fiaYqHc/Unp6GgEWVqvfrng7q/Un9NWTpGFpVIGJ4jxmMasd4I1xP9AFpxnpkJGiDN16VgiZ3gj9DbenPLcZfzVWqVtJdb/e6+XABe17rSxyUwLPCKtxXt47ImvPy4fX8P1RBil8XG6vy6KJeFneu73JqkeiU2oF1WWuDjrwGPxgO/md6W7x+/fqqjKNO0XN8VX9YZ3hBs/hdvKDZe",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "unmosh:554430646b3f1ba9.mp4"
+   ],
+   "segments": [
+    [
+     "unmosh:554430646b3f1ba9.mp4",
+     1.5,
+     9.93
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_unmosh_109397.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "unmosh",
+   "seed": 109397,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "t1": 130.4294,
+    "drop": 3.533333333333333,
+    "clip": "Rocket League, our clip"
+   },
+   "knobs": {
+    "source": "rocket",
+    "line": "nothing here is lost yet",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "unmosh:782b545dc68ca15f.mp4"
+   ],
+   "segments": [
+    [
+     "unmosh:782b545dc68ca15f.mp4",
+     7.2,
+     14.26
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_unmosh_605234.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "unmosh",
+   "seed": 605234,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "t0": 17.83,
+    "t1": 24.8018,
+    "drop": 2.8333333333333335,
+    "clip": "Saturn V launch, NASA"
+   },
+   "knobs": {
+    "source": "space",
+    "line": "every pixel is on its way back",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpNVF1QE1cUphXQ9il2qgV0LGEqUgUhMKJAEJMgP2JgTIIoP3XMJthKgZlsQkcEOtNskBYJD2YTQQwPNRtEfl5ofqjCU91NUuCpNbsL9c1Kdhfekd30btS2M9/sfOd+59493zl7d/HJmPdmD3pFZShWGeTT4SdjU73t6GUxDM9ML46PuW61m6tEKfJk7PF4j7OpyFytC88sAjXYa0Brdd5vFyMzIkJ9U+G7U4CsT0YB6JFQeIRg7VHOTXAPFyP2dU7kIXYkEJnw0u7Y1hLLzdEceK7Q8S1+a5WOv2S3VkO0m9taY+KrLD3ipQbCwjzJzYY3nrqINrCL5uZJ4S+WvuukHwa5uRDrDnOzNNXvIrvWudV1YSnMzVHMiHdx+v6/viD5dHD8O+9NI1olhpGZ6aneofe+FhO+hgZvFJlrdBHR12Dglg6peevrPlFnCQzpvDct4QlgECFae/wdPd62QGj4Dq524i0Gb7OBtRPUXYTsRH0XDFg9uTvgj3WiZIcBLdEKkzS/hDEDQX+zGWtg49sCPxfiZmz+ZgPgWxtBf4vBX2fxNgjxbV5Y8RKtZrzFHN+Ox7d3hdUAftEWvSYIayxAbACjOp3BB0NYsxGtLoKyszSHpwM/tWNXdXBxlv5oVnjm8dSPYECVULEUSOEJMbRVSfUHpEAKPbiDXVXBxwr1h8cCt3uwZp3jjBKExG2Lv8OIliiRnEI4H2f6MU+pxvGlwpomY0cJok7vOa5x5Misn0djbYiv3Ev3akAya8eEtRg7YcNKtY6TOD8vMH2QrxTCSjS7o8zWSig8DCTIU0EJy7ywGibqIE+pVlhmhJc89yzgvwBhFQw/yQirNDeLBeoQqs8V6rCg1SooW6rPp8FkyW90cHYhKJ5f5td/dTlrdEDSHCGEpQB1y4ieKQQq7ybArIkLWuS0Es5nGTvJ9Nk8JSokR8XNouwoxY5rkBwlkk/R/RjrJjBgM13JPnRSXQHmrtNTonTkobgaY+whdtgMKiTbMGqAEpZCOKiwnmBHGbH5K05gDUyZexbZmA3SwxAmt1FdVPwlw7pD4O1Ul19Y44Vlkp/1Y+XexC4GDBr0h+oixI2TMdBY4iucnaSAxLlJqhPl59mNp5HfZwKRAT/VFRWWhS02DIpkQamjIE0A54NMZiDKTwLO8vMU8CvMJ0paY8R7ARq4DDrMio2dI3g3ydpDwtouUJluirXjzAAhLO8KS76EBOyATIr5HuxiuEkyvhbj3D6Rzwao/sC6nSTbnLgaZTrBl4biF2GfHCHVHqoV8ZVq/HKYavPEOj0EWD+ukR23bXYTsg+SpHv2q+BPgt0u3rE/80OJ4ovTytJBvNUFHS3SHJNoz2eZjjg3aw2mQ4rNmkxFugy4+C1d+ncFu2nIWsh38G74XoZsp9ujPKF8VW973aK0noR5rOiPWhVSW4kUF72qYA3VOtuVRktTpbkhKPgr8RYLeqXd0FT5Z73ZUmcMfN0+eKMRbXNh51W64saepnbj5UYA7SmVoUokxiZjT2OhNhvcfZ2hqtLSZNQeKDRkF4p/vNM68ymp5oAMOqaEc7SD1SpFusZ3wlHwYVLBHknleSn0kQb6VFKwJ+lcshQ6mAklSxTJknPJSYpUmT41U5MihgBQCuAiLqVILu2VwZ8p4IMyKDUT5DjSFOIXCJ5pCmsGuE16rFS8U56MS7gcxuVW4qIVL9P78qzRsw5S7dhUI7jctHn23ma9A4BUg/Ufookwqkai5dYXuSa8zOyvM/vlCLievhMAsL9MRIInUAZjb0mu6bmo6q0fn3u0T3E9RXI9VQLlFNzbV2BKlGfaW+hIL7CCcC/gmXCGwpEmhgnIPCBMTyBD4Tmk/+/8XP2LPBNAFJSdlyjvf9hpeLTTsPCmYeE9+eXNtQQSi+/4tYV3YcO79Z2Kn2PqRAfArnrxnNfvD3z7rhflsGhfrn+eC2DCAeSmfwDDxbgA",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "unmosh:44bd7b26758bfd92.mp4"
+   ],
+   "segments": [
+    [
+     "unmosh:44bd7b26758bfd92.mp4",
+     0.0,
+     6.97
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_unmosh_694551.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "unmosh",
+   "seed": 694551,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 43.0657,
+    "t1": 49.9229,
+    "drop": 3.433333333333333,
+    "clip": "Rocket League, our clip"
+   },
+   "knobs": {
+    "source": "rocket",
+    "line": "this file is broken. it fixes itself on the drop",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNotVM+T0zYYTWDamd7ixAw9YtkBeiuWnIXtieiHF27Ekpwek9hyhlM3jmPTG7tk4+XYQslub21hCuce2tlrT/2r+tmLRvZ8+vRj3tN7n9j0xf69QL5bzENvQYjSlBI30N5MqNTohDPJy21sV3XTdmaTlXo1vdjX+11ZlhV8Zg/50lTnkCyry7LcmFQpbaCVOcPQCFWMSjhvmiaCGSVTkZYpJQSPR+xMSMIoZ2wyQvlDurrbn3k0GuHJPTwf2ccHHqOMcZYfkdNwQEUiR3Aa83zKQ18FMgnl9qn85Unx7zBKOS2OmAxochClP/6q5q7lkmI+HZ0QtiDA0RWxfRyaROkF41Jnp/qa124DYDNyLNpB2ZAySwVTu8pUdbUrs7OqzDaQVRqQK5O0vDBmjNGRVKHZLc1aYMmkov7ikK7HFGajwN0IuX3SDglmR+nZUfruuVyPaH6IN2FShHIzTd98N/7tbqKE/BDLgtNNHKlRYsLiLVALZRJERqS7absY7mo2Ci5ee7PQPua2qYKFCI4FkLJnIttkPNd8oYM8tpd1XdY8q3guBjMBjHQe61PhLTTPyobmNiOLMFgJo5SRUjGlEp2tEMJEcZqOIkZkFq7LaVGKBO45HSNoeCgVl+yg0ZSJtFawka6+3l2cpSCr1sUJGdTlBru+Aszf45NHe4wc7FH2kOb3fbh0xYFOUojkFRmzYcN0+5S9Gkl7PQ1etkSgr8LPQdPFp7/iINcANVjFdpqJ07h8GzccZzwrXizfLL2V8BIdPP/n/PWn7FUGUyIXAIwFkktOdKkXmFHMADNYUak6lSygAENRyg7WhkcKLpnLnDiAHLVNjtDxwAfwqI+wi2a3MXah+3ACP3DHTb7hpR7S03YX9sZsFOWPkGP7eBixIHor/N9dB/Dbcy6KpdhW8U8Qh56uzt8v9bYaTMT5H1pvKoj1SgySJVGZ3i6rXe3NG0a6yDQod0LcccB1Y8Jqf04mhHBd7xoNL35mOEgvLj+2ni0RAO477PDi6u/azO4gy7K6Vv+WvLq6sm5YyOo1xO6V9cueY/WsG2j8TX/i+lbf8ZFjDdB8SH2nWWZ1O5Pb1uMBdvoNTetmbzaAnRBbsLF3s+f0UYNwLjioMI+HK+AVeNNLAWRnTV6vNU8ybxG7kfayClxHZiBfEJ8KMuHeJPCeCduAJzlfcHcS2HOBCeMRh07ARzlGLoY3hCt4SgwD7w1VSsZQUy4CTSzAfC1TI5fTaIQ8NgaBfP86udb95uFpa9RHXetm+w5hih8ABautXQqWcG7hdgpiin3ngdXzJlAjsbcKvTkfFhn8gQ7Ag0x2IgKwWRIHK+4thDfhZCHIPIanskWur+/ESxWRTCw4TwxP4K3iZWq4SU28YROkVLTBPtiDYd+yWhZ9lAyb6mpchHz2ZF0gRIKoiQ8//rcfz2wKi/GQ/XkKfrJKFcGhEUGPUffOV++gNuvc/7bbsTqdUo7xwa5vQdjpfBHh+3vywOp0e91Op+EF2K7/cz541ko2a6lNuH09fNZMfVZnJkAXErXD640JiKVbdZorMipt1NGGMc1NxAB8UyJt+fRbReCim+aAlG47AEMij376YJDX/WHguK5/cV5/SPq9QdexnE+XHylo23isY32ZYkj1O50umLHXSt4DVvDvdoFeD/LQof0PNXvpGw==",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "unmosh:45a728b2aa5bd71e.mp4"
+   ],
+   "segments": [
+    [
+     "unmosh:45a728b2aa5bd71e.mp4",
+     1.57,
+     8.43
+    ]
+   ],
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -4278,6 +4517,19 @@
     "saturn": 4.0,
     "moon_man": 6.0,
     "bootprint": 4.0
+   }
+  },
+  "unmosh": {
+   "source": {
+    "rocket": 3.0,
+    "space": 2.0
+   },
+   "line": {
+    "this file is broken. it fixes itself on the drop": 3.0,
+    "every pixel is on its way back": 1.0,
+    "the pixels know where they go": 1.0,
+    "a datamosh, but it heals": 1.0,
+    "nothing here is lost yet": 1.0
    }
   }
  },
@@ -4409,6 +4661,19 @@
     "saturn",
     "moon_man",
     "bootprint"
+   ]
+  },
+  "unmosh": {
+   "source": [
+    "rocket",
+    "space"
+   ],
+   "line": [
+    "this file is broken. it fixes itself on the drop",
+    "every pixel is on its way back",
+    "the pixels know where they go",
+    "a datamosh, but it heals",
+    "nothing here is lost yet"
    ]
   }
  },
