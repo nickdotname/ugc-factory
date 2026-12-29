@@ -1,0 +1,203 @@
+{
+"takes": {
+"c9aa0766faf6": {
+"who": "narrator",
+"text": "Whoever's loudest picks the weather.",
+"words": [
+[
+"Whoever's",
+0.0,
+0.399
+],
+[
+"loudest",
+0.399,
+0.779
+],
+[
+"picks",
+0.779,
+0.959
+],
+[
+"the",
+0.959,
+1.119
+],
+[
+"weather.",
+1.119,
+1.299
+]
+],
+"take": 0,
+"heard": 1.0,
+"rate": 3.29,
+"pitch": [
+118,
+194,
+237
+],
+"score": 6.7,
+"at": 0.0,
+"dur": 1.519
+},
+"c0d4832b2f2a": {
+"who": "suit",
+"text": "Sunny!",
+"words": [
+[
+"Sunny!",
+0.0,
+0.327
+]
+],
+"take": 0,
+"heard": 1.0,
+"rate": 2.01,
+"pitch": [
+62,
+72,
+78
+],
+"score": 6.23,
+"at": 1.769,
+"dur": 0.497
+},
+"c29c7ac49b7a": {
+"who": "narrator",
+"text": "It's been summer for nine years.",
+"words": [
+[
+"It's",
+0.0,
+0.217
+],
+[
+"been",
+0.217,
+0.337
+],
+[
+"summer",
+0.337,
+0.597
+],
+[
+"for",
+0.597,
+0.777
+],
+[
+"nine",
+0.777,
+0.977
+],
+[
+"years.",
+0.977,
+1.257
+]
+],
+"take": 0,
+"heard": 1.0,
+"rate": 4.06,
+"pitch": [
+114,
+179,
+212
+],
+"score": 6.44,
+"at": 2.516,
+"dur": 1.477
+},
+"f83a2868614d": {
+"who": "blue",
+"text": "...snow?",
+"words": [
+[
+"...snow?",
+0.0,
+0.313
+]
+],
+"take": 1,
+"heard": 1.0,
+"rate": 1.88,
+"pitch": [
+134,
+159,
+233
+],
+"score": 6.56,
+"at": 4.243,
+"dur": 0.533
+},
+"09b5755fcaf1": {
+"who": "narrator",
+"text": "Louder.",
+"words": [
+[
+"Louder.",
+0.0,
+0.384
+]
+],
+"take": 0,
+"heard": 1.0,
+"rate": 1.8,
+"pitch": [
+97,
+106,
+236
+],
+"score": 6.84,
+"at": 5.026,
+"dur": 0.554
+},
+"dfe443cecf22": {
+"who": "suit",
+"text": "...encore?",
+"words": [
+[
+"...encore?",
+0.0,
+0.45
+]
+],
+"take": 1,
+"heard": 1.0,
+"rate": 1.61,
+"pitch": [
+87,
+117,
+125
+],
+"score": 6.37,
+"at": 5.83,
+"dur": 0.62
+},
+"34554537e9b0": {
+"who": "blue",
+"text": "...summer?",
+"words": [
+[
+"...summer?",
+0.0,
+0.289
+]
+],
+"take": 1,
+"heard": 1.0,
+"rate": 1.96,
+"pitch": [
+149,
+160,
+239
+],
+"score": 6.48,
+"at": 6.7,
+"dur": 0.509
+}
+}
+}
