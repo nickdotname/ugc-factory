@@ -129,6 +129,8 @@ class Innards(Body, Rig):
                     n = {'art': 14, 'vein': 16, 'legs': 10, 'nerve': 8}[tag]; M = Q.reshape(-1, n, 3); m = len(M); c = M.mean(1, keepdims=True); u = np.linspace(0, 1, m); th = np.full(m, g('w_' + tag, 1.)); 
                     if tag != 'nerve':
                         for o_ in (0, .5): th *= 1 + .38 * g('pulse') * np.exp(-((u - (wa + o_) % 1.) / .06) ** 2)
+                    if tag == 'vein': th = th * np.clip(u / .13, .30, 1)
+                    if tag == 'art': th = th * np.clip((1 - u) / .13, .30, 1)
                     if tag == 'vein' and g('pool'): th *= 1 + g('pool') * np.exp(-((u - .42) / .26) ** 2)
                     vis = np.clip((kk * 1.08 - u) / .05, 0, 1) if tag != 'legs' or kk < 1 else np.ones(m); M = c + (M - c) * (th * np.maximum(vis, .002))[:, None, None]; Q = M.reshape(-1, 3)
                 elif tag.startswith('muscle') or tag.startswith('net') or tag.startswith('bones'): pass

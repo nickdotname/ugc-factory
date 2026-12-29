@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit
 from giraffe_inside import *
 HERE = os.path.dirname(os.path.abspath(__file__)); GFX = '--graphics' in sys.argv; GFX and sys.argv.remove('--graphics'); A = args(); J = json.load(open(os.path.join(HERE, 'safari.json'))); D = J['drop']; END = J['frames'] / FPS; at = lambda s: D + s - J['at']
-F, still = frames(A.frames)
+F, still = frames(A.frames); ARGV = sys.argv[1:]
 def w(i, word, n=0): return [a for t, a, b in J['words'][i] if t.lower().strip('.,?!') == word][n]
 P0 = [p[0][1] for p in J['words']]
 C_ = dict(heart=w(0, 'so', 1) - .06, twice=w(0, 'twice') - .05, ankle=P0[1] - .06, sock=w(1, 'so') - .04, thirst=P0[2] - .06, split=w(2, 'so') - .04, flood=P0[3] - .06, valve=w(3, 'so') - .04, bones=P0[4] - .06, nerve=P0[5] - .06, tongue=P0[6] - .06, hot=P0[7] - .06, patch=w(7, 'so') - .04, night=P0[8] - .06, birth=w(8, 'it', 1) - .06, drop=P0[9] - .06, up=P0[10] - .06, song=D - .02, plate=at(57.00), show=at(59.52))
@@ -97,7 +97,7 @@ def cam(t):
     if n == 'ankle': return m((2.2, -3.6, .70), (1.7, -3.0, .55)), m((.28, 0, .62), (.36, 0, .48)), 25, 1.6
     if n == 'sock': return m((1.7, -3.0, .55), (2.6, -5.4, 1.35)), m((.36, 0, .48), (.15, 0, 1.15)), 26, 1.8
     if n == 'thirst': return m((4.6, -12.2, 1.9), (4.0, -8.8, 1.25), ss(.4, 1.3, u)), m((.95, 0, 2.45), (1.55, 0, 1.40), ss(.1, 1., u)), 25, 2.0
-    if n == 'split': return m((4.6, -9.0, 1.15), (4.9, -8.0, .95)), m((.98, 0, 1.30), (1.05, 0, 1.18)), 27, 1.8
+    if n == 'split': return m((4.6, -9.0, 1.15), (4.9, -8.0, .95)), m((1.18, 0, 1.30), (1.28, 0, 1.18)), 27, 1.8
     if n == 'flood': return m((4.0, -4.6, 1.35), (3.5, -3.1, .95)), m((2.05, 0, 1.0), (2.25, 0, .72)), 25, 1.4
     if n == 'valve': return m((3.0, -4.6, 1.7), (2.6, -3.8, 1.6)), m((1.62, 0, 1.45), (1.55, 0, 1.42)), 27, 1.5
     if n == 'bones': q = ss(w(4, 'same') - .2, w(4, 'same') + .15, t); return m((2.7, -5.9, 3.5), (3.1, -6.5, 3.5), q), m((1.02, 0, 3.28), (1.42, 0, 3.22), q), 25, 1.8
@@ -145,6 +145,12 @@ def graphics():
         if G: out[f] = G
     json.dump(out, open(os.path.join(HERE, 'safari_gfx.json'), 'w')); print('graphics for', len(out), 'frames')
 if GFX: graphics(); sys.exit()
+if len({shot(f / FPS)[0] for f in F}) > 1:                                      # one process a shot: the set is laid out by chance and by what the shot needs, so it must never change inside one
+    import subprocess
+    G_ = []
+    for f in F: G_[-1].append(f) if G_ and shot(G_[-1][0] / FPS)[0] == shot(f / FPS)[0] else G_.append([f])
+    for q in G_: subprocess.run([sys.executable, os.path.abspath(__file__), '--frames', ','.join(map(str, q)) if still else '%d-%d' % (q[0], q[-1] + 1), '--scale', str(A.scale), '--spp', str(A.spp), '--out', A.out, '--blur', str(A.blur)], check=True)
+    sys.exit()
 
 
 # ================= the scene
@@ -191,7 +197,7 @@ def mid(t): return cam(t)[1]
 D_ = lambda t: float(np.linalg.norm(cam(t)[1] - cam(t)[0]))
 lamp_('fill', lambda t: mid(t) + V(3.0, -D_(t) * .62 - 1.5, 2.6), mid, (1., .80, .62), 4., lambda t: 0 if NIGHT(t) else mix(8.5, 0, LAB(t)) * (D_(t) * .62 + 3) ** 2 * (0. if shot(t)[0] == 'show' else 1.))
 lamp_('softbox', lambda t: mid(t) + V(2.2, -D_(t) * .55 - 1., 3.0), mid, (1., .95, .90), 2.4, lambda t: 13 * LAB(t) * (D_(t) * .55 + 3) ** 2)
-lamp_('rimb', lambda t: mid(t) + V(-2.8, 3.8, 3.0), mid, (.55, .75, 1.), 2., lambda t: 380 * LAB(t)); lamp_('rimw', lambda t: mid(t) + V(3.6, 2.4, 1.2), mid, (1., .62, .35), 1.6, lambda t: 300 * LAB(t))
+lamp_('rimb', lambda t: mid(t) + V(-2.8, 3.8, 3.0), mid, (.55, .75, 1.), 2., lambda t: (110 if shot(t)[0] in ('flood', 'valve') else 380) * LAB(t)); lamp_('rimw', lambda t: mid(t) + V(3.6, 2.4, 1.2), mid, (1., .62, .35), 1.6, lambda t: 300 * LAB(t))
 lamp_('moon', lambda t: mid(t) + V(-3.5, 1.5, 7.), mid, (.50, .66, 1.), 1.6, lambda t: (1500 if shot(t)[0] == 'night' else 900) * NIGHT(t)); lamp_('moonf', lambda t: mid(t) + V(5, -7, 3.), mid, (.42, .55, 1.), 5., lambda t: (620 if shot(t)[0] == 'night' else 300) * NIGHT(t))
 nt = W['bg'].id_data                                                            # a blue night in place of the evening sky
 src = W['bg'].inputs[0].links[0].from_socket; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; I_ = [i for i in mx.inputs if i.type == 'RGBA']; nt.links.new(src, I_[0]); I_[1].default_value = (.55, .85, 2.0, 1); nt.links.new([o for o in mx.outputs if o.type == 'RGBA'][0], W['bg'].inputs[0]); stepkeys(mx.inputs[0], NIGHT); stepkeys(W['airnight'].inputs[0], NIGHT)
@@ -200,7 +206,7 @@ src = W['bg'].inputs[0].links[0].from_socket; mx = nt.nodes.new('ShaderNodeMix')
 WAT = ('thirst', 'split', 'flood', 'valve'); PC = V(2.75, .05, 0)
 if USED & set(WAT):
     a = np.linspace(0, 6.283, 120, endpoint=False); rad = 1 + .10 * np.sin(3 * a + 1) + .06 * np.sin(5 * a) + .03 * np.sin(11 * a); rg = np.array([0, .4, .8, 1.]); X = np.concatenate([np.c_[k * rad * np.cos(a) * 1.05, k * rad * np.sin(a) * 1.9, np.full(120, .028)] for k in rg]); q = [(i * 120 + j, i * 120 + (j + 1) % 120, (i + 1) * 120 + (j + 1) % 120, (i + 1) * 120 + j) for i in range(3) for j in range(120)]; wm = mat('water', C('1C1A12'), rough=.02, spec=.9, coat=1.); nt = wm.node_tree; N, Lk = nt.nodes.new, nt.links.new; tc = N('ShaderNodeTexCoord'); wv = N('ShaderNodeTexWave'); wv.wave_type = 'RINGS'; wv.rings_direction = 'SPHERICAL'; wv.inputs['Scale'].default_value = 2.6; mp = N('ShaderNodeMapping'); mp.inputs['Location'].default_value = (.10, .05, 0); Lk(tc.outputs['Object'], mp.inputs[0]); Lk(mp.outputs[0], wv.inputs[0]); stepkeys(wv.inputs['Phase Offset'], lambda t: -t * 7.); no = N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 5; Lk(tc.outputs['Object'], no.inputs[0]); ad = N('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; Lk(wv.outputs['Fac'], ad.inputs[0]); stepkeys(ad.inputs[1], lambda t: .55 if shot(t)[0] in ('flood', 'valve') or (shot(t)[0] == 'split' and shot(t)[1] > .5) else .0); Lk(no.outputs[0], ad.inputs[2]); bu = N('ShaderNodeBump'); bu.inputs['Strength'].default_value = .16; bu.inputs['Distance'].default_value = .02; Lk(ad.outputs[0], bu.inputs['Height']); Lk(bu.outputs[0], nt.nodes['Principled BSDF'].inputs['Normal']); wo_ = mesh('water', X, q, mats=[wm]); place(wo_, F, lambda t: T(PC) if shot(t)[0] in WAT else None)
-    rg = np.array([.93, 1.0, 1.05, 1.12, 1.25, 1.45]); zz = [.0, .030, .055, .058, .035, .004]; r_ = np.random.default_rng(2); X = np.concatenate([np.c_[k * rad * np.cos(a) * 1.05, k * rad * np.sin(a) * 1.9, z + r_.normal(0, .006, 120)] for k, z in zip(rg, zz)]); q = [(i * 120 + j, i * 120 + (j + 1) % 120, (i + 1) * 120 + (j + 1) % 120, (i + 1) * 120 + j) for i in range(5) for j in range(120)]; cl_ = np.concatenate([np.tile(np.array(C(h)), (120, 1)) for h in ('2A1C12', '35241A', '4A3222', '6A462E', '85593A', '9C6A42')]); mud = mesh('mud', X, q, cl_, [mat('mudm', rough=.55, bump=.6, bscale=26)]); place(mud, F, lambda t: T(PC) if shot(t)[0] in WAT else None)
+    rg = np.array([.93, 1.0, 1.05, 1.12, 1.25, 1.45]); zz = [.0, .030, .055, .058, .035, .004]; r_ = np.random.default_rng(2); X = np.concatenate([np.c_[k * rad * np.cos(a) * 1.05, k * rad * np.sin(a) * 1.9, z + r_.normal(0, .006, 120)] for k, z in zip(rg, zz)]); q = [(i * 120 + j, i * 120 + (j + 1) % 120, (i + 1) * 120 + (j + 1) % 120, (i + 1) * 120 + j) for i in range(5) for j in range(120)]; cl_ = np.concatenate([np.tile(np.array(C(h)), (120, 1)) for h in ('2A1C12', '35241A', '4A3222', '6A462E', '85593A', '9C6A42')]); mud = mesh('mud', X, q, cl_, [mat('mudm', rough=.92, spec=.12, bump=.6, bscale=26)]); place(mud, F, lambda t: T(PC) if shot(t)[0] in WAT else None)
 
 # ---------- lunch and the tongue
 TG0 = None
@@ -238,8 +244,8 @@ if 'bones' in USED:
     vv, ff, cc = sculpt([(ell((-.005, 0, 1.565), (.085, .068, .088)), BONE, 0), (ell((.045, 0, 1.485), (.045, .045, .055)), BONE, .02), (ell((.082, .032, 1.545), (.022, .019, .019)), BONE, None), (ell((.082, -.032, 1.545), (.022, .019, .019)), BONE, None), (ell((.09, 0, 1.512), (.016, .010, .016)), BONE, None)], (-.11, -.09, 1.40), (.12, .09, 1.68), .004); L_.append((vv, ff, cc)); mb = mesh('manbones', *merge(L_), [IN.ob.data.materials[0]]); HM = lambda t: (lambda k: T(2.05, -.35, 1.55 - 1.2 * (1 - k)) @ R('z', -2.15) @ S(1.22) if shot(t)[0] == 'bones' and k > 0 else None)(back((t - w(4, 'same') + .14) / .30, 1.2) if t > w(4, 'same') - .14 else 0); place(mn, F, HM); place(mb, F, HM)
 # ---------- two lionesses in the dark
 if 'night' in USED:
-    P_ = [(ell((0, 0, 0), (.135, .11, .115)), C('B98B52'), 0), (ell((.115, 0, -.045), (.075, .062, .052)), C('CFA873'), .05), (ell((.185, 0, -.022), (.018, .026, .014)), C('2A1812'), .006), (cap((-.05, 0, -.03), (-.42, 0, -.16), .13, .17), C('B08449'), .08), (ell((-.95, 0, -.22), (.62, .19, .22)), C('B08449'), .10), (ell((-.45, 0, -.06), (.14, .12, .15)), C('B08449'), .06)] + [(ell((-.045, y * .085, .105), (.022, .036, .040)), C('8E673C'), .012) for y in (-1, 1)]; v, f, c = sculpt(P_, (-1.65, -.28, -.50), (.24, .28, .20), .013); fm_ = mat('lionm', rough=.8, sheen=.4, bump=.35, bscale=60); X, q = uv_sphere(.0155, 16, 12); em_ = mat('lioneye', C('101008'), rough=.05, emit=7., emitcol=(.75, 1., .45))
-    for i, (x, y, z, a) in enumerate(((1.62, -2.6, .66, -2.60), (2.05, -.9, .74, -2.75))):
+    P_ = [(ell((0, 0, 0), (.135, .11, .115)), C('B98B52'), 0), (ell((.115, 0, -.045), (.075, .062, .052)), C('CFA873'), .05), (ell((.185, 0, -.022), (.018, .026, .014)), C('2A1812'), .006), (cap((-.05, 0, -.03), (-.42, 0, -.16), .13, .17), C('B08449'), .08), (ell((-.95, 0, -.26), (.62, .16, .19)), C('8F6A3A'), .10), (ell((-.42, .09, .01), (.12, .05, .10)), C('9A7340'), .05), (ell((-.42, -.09, .01), (.12, .05, .10)), C('9A7340'), .05), (ell((-.45, 0, -.06), (.14, .12, .15)), C('B08449'), .06)] + [(ell((-.050, y * .098, .112), (.024, .046, .052)), C('6E4C2A'), .010) for y in (-1, 1)]; v, f, c = sculpt(P_, (-1.65, -.28, -.50), (.24, .28, .20), .013); fm_ = mat('lionm', rough=.8, sheen=.4, bump=.35, bscale=60); X, q = uv_sphere(.0155, 16, 12); em_ = mat('lioneye', C('101008'), rough=.05, emit=7., emitcol=(.75, 1., .45))
+    for i, (x, y, z, a) in enumerate(((1.80, -4.7, .29, -2.45), (2.50, -3.9, .33, -2.65))):
         fn = lambda t, x=x, y=y, z=z, a=a, i=i: T(x + .30 * (1 - ss(0, 1.6, shot(t)[1])), y, z + .012 * nz(t, .4, i)) @ R('z', a) if shot(t)[0] == 'night' else None; place(mesh('lion', v, f, c, [fm_]), F, fn); place(mesh('leye', np.concatenate([X + V(.112, s * .052, .030) for s in (-1, 1)]), q + [tuple(b + len(X) for b in g) for g in q], mats=[em_]), F, fn)
 # ---------- a flat-topped acacia to eat from
 if 'plate' in USED:
@@ -248,7 +254,7 @@ if 'plate' in USED:
 CMO = camera(F, cam2, 2.)
 for f in NF: CMO.data.dof.aperture_fstop = fstop(f / FPS); CMO.data.dof.keyframe_insert('aperture_fstop', frame=f)
 if t_ := [f for f in F if f / FPS >= D - .1]:
-    SC = Screen(F, cam2, CMO, 'FFD873', '3A1A0C'); SC.wm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .95; bt = [at(x) for x in J['beats']]
+    SC = Screen(F, cam2, CMO, 'C21F0A', 'FFF1D6'); [n for n in SC.wm.node_tree.nodes if n.type == 'RGB'][0].outputs[0].default_value = (*C('6A1204'), 1); [setattr(SC.wm.node_tree.nodes['Principled BSDF'].inputs[k], 'default_value', v) for k, v in (('Coat Weight', 0.), ('Specular IOR Level', 0.), ('Roughness', 1.))]; [n for n in SC.we.node_tree.nodes if n.type == 'RGB'][0].outputs[0].default_value = (*C('FFF1D6'), 1); [SC.we.node_tree.links.remove(k) for k in list(SC.we.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].links)]; SC.wm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .10; SC.we.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1., .93, .80, 1); SC.we.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.3; bt = [at(x) for x in J['beats']]
     def pulse(t): i = int(np.searchsorted(bt, t)) - 1; return .5 + .5 * math.cos(2 * math.pi * (t - bt[i]) / (bt[i + 1] - bt[i])) if 0 <= i < len(bt) - 1 else 0.
     SC.sung(J['lines'], at, pulse, lambda t: .86 * cam2(t)[4])
 linear(); draw(F, A.out, 'safari', still, before)
