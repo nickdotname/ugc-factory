@@ -26,7 +26,7 @@ jobs:
           { echo "mode=$MODE"; echo "frames=${FRAMES:-0}"; } >> "$GITHUB_OUTPUT"
           python - "$MODE" >> "$GITHUB_OUTPUT" <<'P'
           import json, sys
-          R = ('steel', 'rubber', 'jelly', 'melon'); C = (0, 111, 222, 333, 445)
+          R = ('steel', 'rubber', 'jelly', 'melon'); C = (0, 103, 206, 309, 420)
           print('parts=' + json.dumps([dict(room=r, lo=a, hi=b) for a, b in zip(C, C[1:]) for r in R] if sys.argv[1] == 'video' else [dict(room=r, lo=0, hi=1) for r in R]))
           P
       - run: pip install -q "numpy<2.3" mujoco==4.2.0 && python studio/wreck_video.py plan plan

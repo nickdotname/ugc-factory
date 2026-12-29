@@ -14,7 +14,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, 'wreck')]
 SONG, DROP, SPB, BARS, FPS = 'prologue', 69.28, 60 / 110, 5, 30
 ROOMS = ('steel', 'rubber', 'jelly', 'melon'); NAMES = dict(steel='STEEL', rubber='RUBBER BANDS', jelly='JELLY', melon='WATERMELON')
-LINE, MORTAR = .90, 21300.; N = int(round((1 + 4 * BARS + 6) * SPB * FPS)); T0 = DROP - (1 + 4 * BARS) * SPB
+LINE, MORTAR = .90, 21300.; N = int(round((1 + 4 * BARS + 4) * SPB * FPS)); T0 = DROP - (1 + 4 * BARS) * SPB
 
 
 def plan(out):

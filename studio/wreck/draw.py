@@ -4,7 +4,7 @@ import math, os, subprocess, sys
 import numpy as np, bpy
 from mathutils import Vector, Quaternion, Matrix
 
-TW, TH = 538, 956; SPP = int(os.environ.get('CQ_SPP', 12)); W2, TOPZ = 1.2, 2.64
+TW, TH = 538, 956; SPP = int(os.environ.get('CQ_SPP', 10)); W2, TOPZ = 1.2, 2.64
 GOLD = (1.0, .56, .10)
 
 
