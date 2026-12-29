@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28 (Dylan): a **Clubs** screen on the dashboard (`#/clubs`), read from djc8582/clubs-social; nothing of Clubs is in this repository or its numbers. [[dashboard]]
 - 2026-12-28 (Dylan, with a screenshot: "our responses are too AI"): under the dish with 244K views, "the pattern makes no sense its not possible" (30 likes) got "chaos has its own logic if you squint hard enough", and that got "ai response". That evening's log: about 110 replies in 6 hours, nearly all to bare guesses on 8bit.tests, most a verdict on the person ("bold move", "classic midfield optimism", "respect"). Now: doubt gets a plain sentence on how the video works or nothing; no sayings (`_tell`); the model reads each answer once more as a teenager who calls out bots (`sounds_ai`); a bare guess gets 1-4 plain words, five a post at most (`GUESSES_PER_POST`); dishes tell the model how their lines are made.
 - 2026-12-28 (Dylan: "the talk stem splitting of just drums for the city doesn't work"): the separator takes Talk's plucked synth bass for drums (on 253 bass notes with no drum near, the Drums stem is as loud as on the drums). `songcity` skips Talk (`BAD_SPLIT`) until there are stems from the project.
 - 2026-12-28 (Dylan sent a page with one format and 31.5M on its best): **`escape`** on physics.bounce.lab, one a day in fluid's slot: a ball locked in the rings, and the song locked in with it until it gets out. First one by hand Tue 12-29 6pm (Talk). [[styles]]

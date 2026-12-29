@@ -22,6 +22,10 @@ Back to [[README]].
   about (`WHAT`; pages in `OFF`, like the deleted @math.explainers, are not shown), drops Clubs (`NOT_CQ`) and, for @the.loose.change, everything posted before it was a Close
   Quarters account (`OURS_ONLY`). The daily show there comes from its own log, `studio/show/posts.json`. Profile pictures and counts: one Graph call per account once a day (its own
   token, else business_discovery by handle through one of ours), falling back to `campaigns/*/brand/profile.jpg`.
+- **Clubs** (`#/clubs`, 2026-12-28, Dylan asked for it): posts, comments and what is booked on @clubs.create and @nickbenakcasting. Its
+  numbers come from `clubs.json` on the `stats` branch of `djc8582/clubs-social`, written there about every 20 minutes with Clubs' own keys.
+  Only the page reads it: no Clubs data, key or account is in this repository, and none of it counts in the other screens. `NOT_CQ` stays.
+  Comments come without the names of the people who wrote them (that branch is public); comments that only say "create" are counted, not listed.
 - **Serving:** Cloudflare Worker `cq-dashboard` on the `closequarters.vip` zone serves the page and data from
   `raw.githubusercontent.com` main, and refuses any request without Cloudflare Access's JWT header. It serves
   only `index.html` and `data.json`; the page gets `d/` from GitHub itself.
