@@ -25312,6 +25312,57 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_songcity_990689.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "songcity",
+   "seed": 990689,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 58.455,
+    "t1": 78.736,
+    "tracks": 27,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 10
+     },
+     {
+      "q": "MELODY",
+      "bar": 4,
+      "n": 10
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.69015,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "night",
+    "lap": "left",
+    "ask": "track",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "print": "eNpNVctu3DYUlTT9AInUBF2KpGaSTYvhY2aytChq4i6tl91lPA+76M7x2Fk3iJ222+bxAwXS7rto/yBAPyH5gqL5hh4qRlvigrgkJeqee+65ysIgiwIWBX6MYjmKGeYoZmFwek9vV+3+eLupdJGKsq3KVbXfVt2GWE0zTk8X2upczUWtomxh1gu3XTlrRMzpk5Ve69w6Wmgil2a9NMrNa0Px4nqln1TGtmJdCrU0L0+6m0scCaXp5rB7ddarR93mZPfqfPf2x19u1vnrp7ub893t064xYv/trx/e3TZzbR/oeqo//vXH1dZZkVzc56dffnj/7rZ1XH7OLygJktAj8rhC+PGwPCBBHMOP4qlZP3QF9lnEOOUmX1eCsQiRMxXJRX6h4RAGmDm9OMyL0uOVOFrmF1UuFZHD0bPDvHbpkQBMWjw0361yW5GjRf54mf/2bf/zbo5s2IVrvrp+88OLm8eRLSmbm+ffXL+96dmDfn3YX54AHfBui5xY4a2Y5LUmWRLKPCmmvDY8JiEj4UEaHk1IxiPEH8QeHBOEcViUeSOFS4uVWa8MHHkQgVeiBAeXsyjORsFsMDkK2J3vyZbRv/vS5Kz47yiRaSxpoih8ZqrEUoVEK5pIWh6lyuZcIUWDuapFbVSVq0nB6ZvvX7y46bQSSRbGX7z/+Pf761OOtAdJ9Ofvt7vWYd/Hf69zTiskmQxMsWTgyD8G89eiBJMEBMWKykerdT+3xWiGYFByTa6cUSWVNZU2ZTYtu6msxnUzZmVqj89vb4+Lflpvp7ablO2krlNZ5s1mYpsJc2PsN93CNrnt5vb4UdNO/FE32W4nzFLcZrFTU1YtLs/PbvaTpq/kYoEA9ru+WFBp0ss9aiDKhKcjm078LKifWej3eeRnFsZpZJxzpTddar042+3Orq+uMXZrf9KeHO+vITDHTdVhQGlac0ZcW7m2G0bv+vPd1dmggfPXL4/DGeTqWYAFoDUbGPRzpGfRJ8dTzAh8hplRrjg/iBK8NYuSRc8ljTO/ROUj/4kiXKBOiBRRTEWQGuYJ8kR4poKBrCBM4oGmofA8L4OmGA9rTtAs/JLyLCUxpXFqfOx9f7WZ4wFGSDl3vmOAR2RGUyhdqs9mRkjvEKlGskzhewGyyPsNlRIBQMWRdGM84+OBkVFhCccXBx95Vqh/IXDE/A0caeYSkfgbeM5bFJgQStFs7JBXjCRJmAzLebvrcJYkVNjWlF2FCMtSy8nUfwWp/ZQB3ysgQ46o/CfGru37fd9vNyagREKwc61QMCaF/CXEq0czNUJnkwJLmiGkaoKmJzWCTAGk7nyXixMSY7lYWY2eEyYszMy4dLyBFjhHAqUlqAhoFxGqXFiD2uGlARZegkpj2uUO1bR1c9BXLtuNh4lIRJwkCneKPGF3Tc/bXepCtBQ7u8Mlp4JNqzuMY4PCvroCrgotBUd2VaFvQIOIHJ25aehMp4WjwKLQJXR6dHzfzoXHBeBfP3z2HD+CO1w/3S5kLuTM08fmY4nHFA2Ip8kqUiBLMvESFgl/4JqBFAuYgl+WXBnngWjDWahKwyEFwZX1zZzhLSXusPzP/gH7ITXk",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -25708,7 +25759,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "producer": null,
    "sides": 2,
