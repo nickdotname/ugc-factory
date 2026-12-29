@@ -10850,6 +10850,86 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_hollow_926835.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "hollow",
+   "seed": 926835,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.064,
+    "t1": 18.664,
+    "turns": 5,
+    "turn_s": 3.32,
+    "s_per_frame": 2.12,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "jade",
+    "way": "left",
+    "ask": "watch",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNq1VMFymzAQ/YY0/gEYQ3qNKKS9GofckXByB9ko10Zyo7uNa+fa4Myk1xq+oMO35Ge6ksB2Jm7TzLQzGs/ilVbv7Xva0+Oj0/3VswY9e9CzTIyDhI4S/MFS/zt2FpDMtwd9FZOgYHOaOvBpY1fIRcPmIe7bsYPyafm4qXmEYsfGZ9Xq4UmWBHbqVLPaVCoFpxyyLGomEJyCglgVJLqgqo+dEOvYXB2b2CDsd/H+endkdbG1F6tP9Qu8rMHx73mdb3mVt6IkvuFVXC/q63mhEYayKGVZylmot61X92qpnY7Hpo0sG8Y9dcqhciHkjLa8HCG/CXyQF7Rrx0Uj1J1/Bv45LxOgfb26CqhnZxcJHyXZ0IY4dsMsIlkUxhpG6lI2LzRaiEO2aORcoYpdxC/qu8065x40+fMZlQ9Pq7LCvklVq02TcyVl6gLNemk0clDqEiiY+migRYea2FGywtWdXjZSqFqEW8yo0+ugdof0srNI6QW8FF/Fa5gFYddPPh4h3VK4lLIpT13jqDAX62LipQ6CbZNxyZbjm0Dv3E8plXk+pd0pm/iiK2jqoz/pdfyKXm/kRXa8XMGEwK0PCejFZkIjRNNJ/bgpb2eKFz4RoJdcN6lSFonRerWpGTe8QqNX60MwgCix/y99eHrIh+p9nVB6SeP28SIgtX1fYJvxyFjIxn0SJSIiBOvh4A/piFD/HMXvPeLpFCbGh8mQ5jc0MSPFRerBtlJCQZQGaDc33K1ez3z4cm683YcWBb0i0Mvw8rJg50MzD3E3D5fqfYVGrytRff9Zi0Tr9bH++qWR91yD9+Bx3f2oJkzPDZfeFtWV2OpVXHH6v3zYe8Hr8jAv6Oc4ER0vlJ4JxqmZ8+lJuBivcxGa4XDzCTpQTpI2VUCKq+GjT3EmeMdLFST+a7x6f+XDX8s4kJY=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s02_hollow_870831.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "hollow",
+   "seed": 870831,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 27.823,
+    "t1": 45.29,
+    "turns": 4,
+    "turn_s": 4.364,
+    "s_per_frame": 2.08,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "terracotta",
+    "way": "right",
+    "ask": "which",
+    "credit": "end",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrNlD9u2zAUxgEfQeIBkojaI1uaOlF6VIMAHWyRSl27QwpLAZJmKSo2S5cCUbp0dW8g+QY+QpUbNLcp/9iy4CSA0wBBAA6k+d7T98PHz729g96+Y3lOT272DixvYOtlHaq9Q3Oa5TYZqN/7gBMeDEEX+Cik9XiGiS+PiFA6Ec0ZQ2RgE3B5fvernIdgE1nGTy4Xd+czkJX6qvlurlRXMBXLVHfJgYT+HmdmoO0BCgET9S0tSfb6rapWoRKsxVta/PbanYttuPDRrEo4Mlwxay6KfEiVwhCqaXl7Jdyh4hKT4u/l4ucXXRmx6mPZfDNXA3TElpMiNV2eHxxn9YiiNReOAD2Py3qci7I8neXBUA+PeJCoZZPWr2wXv+avz69tLrbhesCv00f9qjP6qvzCNI/bd+iBq/Llr95hDAVlqPXrJFrytV8J//qmmEcrv9z3TCaRGr9GXHzIrtd+uYxfA7R+4RG0XBLquVyevpJl+50u7x4XAfUOT0H7BTjmUiTSpqC3rDkT6qhAoHpX3v5IXWUE4OOi+XwTf1KVKM7m07JOhb7yccqrMRO6Sw5HCaeUA9HzFRTFofmWOZq901HoaMGObcQ/KV9c/W9Q8w77dJUv74F8xd18peL/8lW/WL62uNiG636+xDpftcrXTTdfi6KTr6tNvv7sli+nD04IDnkC1z8Jent5",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
   }
  ],
  "odds": {
