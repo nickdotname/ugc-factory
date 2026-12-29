@@ -153,7 +153,8 @@ def dress(p, i, n, V, ride):
         d = t - TV; text(im, (540, 400), 'and it gave you this', 84, k)
         if d > 1.0: w = 'make it look real'; text(im, (540, 520), w[:max(1, int((d - 1.0) / .045))], 74, k, (225, 225, 230), strike=min(1, max(0, (d - 2.15) / .22)))
     elif s == 'back': text(im, (540, 430), 'same pizza', 104, k)
-    elif s != 'drop': a, b, l = A[s]; q = min(1, (i - K[s]) / 5); text(im, (540, 372), a, 50, k, YEL, alpha=q); text(im, (540, 455), b, 100 if len(b) < 16 else 88, k, alpha=q); text(im, (540, 550), l, 46, k, alpha=q, font='Inter-SemiBold.otf')
+    elif s == 'drop': text(im, (540, 1470), 'comment PIZZA for the 6 prompts', 44, k, alpha=min(1, max(0, (i - (N - 92)) / 6)), font='Inter-SemiBold.otf')
+    else: a, b, l = A[s]; q = min(1, (i - K[s]) / 5); text(im, (540, 372), a, 50, k, YEL, alpha=q); text(im, (540, 455), b, 100 if len(b) < 16 else 88, k, alpha=q); text(im, (540, 550), l, 46, k, alpha=q, font='Inter-SemiBold.otf')
     W = (V.get(s) or [0, 0, None])[2] if s not in ('back', 'hook', 'drop') else None
     if W:
         t0 = V[s][0]; L, cur = [], []

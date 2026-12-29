@@ -65,7 +65,7 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
           pip install -q --extra-index-url https://download.blender.org/pypi/ "bpy==5.3.1"; pip install -q opencv-python-headless pillow scipy numba OpenEXR scikit-image
-          git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have; nproc
+          nproc
           set -o pipefail; python -u studio/sixasks/film.py draw --hits studio/sixasks/hits.json --frames "${{ matrix.part }}" --size ${{ needs.plan.outputs.size }} --spp ${{ needs.plan.outputs.spp }} --out out 2>&1 | grep --line-buffered -E "^@|rror|line |File"; ls out | wc -l; du -sh out
       - if: needs.plan.outputs.what == 'stills'
         run: bash studio/sixasks/keep.sh out "stills/$GITHUB_RUN_ID"
