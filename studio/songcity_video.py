@@ -35,6 +35,9 @@ ASKS = {'track': ['every building is', 'a track in this song'], 'song': ['this w
 DISTRICT = {'kick': 'DRUMS', 'snare': 'DRUMS', 'hats': 'DRUMS', 'drums': 'DRUMS', 'bass': 'BASS', 'melody': 'MELODY'}
 STEM = {'DRUMS': 'Drums', 'BASS': 'Bass', 'MELODY': 'Other'}
 STEPS = 16
+# 2026-12-28 (Dylan: "the talk stem splitting of just drums for the city doesn't work properly"): the separator takes Talk's plucked synth bass for a drum. On 253
+# bass notes with no drum near them the Drums stem is as loud as on the drums, and louder than the Bass stem on 72. No drums-alone for it until there are stems from the project.
+BAD_SPLIT = {'talk'}
 
 
 def _json(p):
@@ -147,6 +150,7 @@ def sound(spec, song_dir, t0, wav, draft=False):
 def main():
     import race3d, shutil, subprocess, glob
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); w = os.environ.get('CQ_WINDOW')
+    if os.path.basename(os.path.normpath(song_dir)) in BAD_SPLIT and '--frames' not in sys.argv: print('songcity: skip, the separator mixes up the drums and the bass of', song_dir); sys.exit(3)
     got = plan(song_dir, seed, float(w.split(',')[0]) if w else 23.0)
     if not got: print('songcity: no stretch of', song_dir, 'has a project and its parts playing'); sys.exit(3)
     spec, t0 = got; tmp = tempfile.mkdtemp(prefix='songcity-'); vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json')

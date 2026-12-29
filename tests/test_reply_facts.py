@@ -45,12 +45,12 @@ def test_where_a_square_is():
 
 def test_b8_is_not_the_corner(monkeypatch):
     p = F.Post("oddone", SPIN, GENERAL)
-    got, asked = answer(p, "B8", "the forbidden corner piece. bold choice", "B8. no hesitation, no explanation", monkeypatch=monkeypatch)
-    assert got == "B8. no hesitation, no explanation" and "corner" in asked[1].rsplit("Your last try", 1)[1]
+    got, asked = answer(p, "B8", "the forbidden corner piece. bold choice", "B8. no explanation", monkeypatch=monkeypatch)
+    assert got == "B8. no explanation" and "corner" in asked[1].rsplit("Your last try", 1)[1]
     for bad in ("the forbidden corner piece. bold choice", "top row believer", "living on the edge", "row 3 loyalist", "level 4 will fix you", "C4 is right there",
                 "the green one has feelings", "nope, bold though", "E7 is feeling rebellious today", "B8 looks suspicious", "getting warmer"):
         assert answer(p, "B8", bad, bad, monkeypatch=monkeypatch)[0] is None, bad
-    for good in ("bottom left, no explanation", "second column loyalist", "just B8. not even telling us which level", "B8 with no notes. brave"):
+    for good in ("bottom left, no explanation", "second column ok", "just B8", "B8 ok"):
         assert answer(p, "B8", good, monkeypatch=monkeypatch)[0] == good, good
     assert answer(p, "K4", "K4 with confidence", monkeypatch=monkeypatch) == (None, [])      # no such square: saying anything would judge it
     assert answer(p, "the corner one is up to something", "that corner has a lawyer", monkeypatch=monkeypatch)[0]    # they said corner
@@ -125,3 +125,8 @@ def test_the_films_own_sentences():
     ids = {f.name[:12] for f in (ROOT / "outbox").glob("igo-*.json")}
     assert all(len(k) == 12 and k.startswith("igo-") and 20 < len(v) < 400 for k, v in films.items())
     if len(ids) > 100: assert len(set(films) & ids) > 0
+
+
+def test_a_dish_says_how_its_lines_are_made():
+    star = post("satisfy", {"scene": "groove", "pattern": "star"}).about
+    assert "computer simulation" in star and "zigzags because the comb slides in and out" in star and "zigzag" not in post("satisfy", {"scene": "groove", "pattern": "rings"}).about

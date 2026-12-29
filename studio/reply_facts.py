@@ -116,6 +116,9 @@ def details(style, rec):
     elif style == 'missed' and plan.get('count'): out.append('There are %d places it can be, so a number is their guess' % plan['count'])
     elif style == 'spot' and kn.get('count'): out.append('%s things are different' % kn['count'])
     elif style == 'morph' and plan.get('countries'): out.append('The countries: ' + ', '.join(plan['countries']))
+    if style == 'satisfy' and kn.get('scene', 'groove') == 'groove':      # 2026-12-28: "the pattern makes no sense its not possible" (30 likes)
+        out.append('How it works: it is a computer simulation. The dish turns under a bar that stays still, and every time round the comb fills the damage in a little more'
+                   + {'star': '. The lines are zigzags because the comb slides in and out along the bar while the dish turns', 'petals': '. The lines are wavy because the comb slides in and out along the bar while the dish turns'}.get(kn.get('pattern'), ''))
     if kn.get(SHOWS.get(style)): out.append('It shows: ' + re.sub(r'^sorted_', '', str(kn[SHOWS[style]])).replace('_', ' '))
     words = [' '.join(str(w).split()) for w in (plan.get('caption'), plan.get('line'), kn.get('line')) if isinstance(w, str) and ' ' in w.strip()]
     if style != 'oddone' and words: out.append('Its words: ' + ' / '.join('"%s"' % w[:160] for w in dict.fromkeys(words)))
