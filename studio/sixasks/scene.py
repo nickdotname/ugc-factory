@@ -1,9 +1,14 @@
-"""The street, one Blender scene that knows six states (street_prompts.md): 0 the first try, 1 real things, 2 what they are made of, 3 night, 4 wet, 5 rain (its rings
-in the puddles; the drops, steam and mist are drawn over the picture in lens.py), 6 the same with a person holding the camera. Units are metres, the camera walks +y."""
+"""The delivery, one Blender scene that knows six states (street_prompts.md): 0 the first try, 1 real shapes, 2 what they are made of, 3 night, 4 wet, 5 rain (its rings
+in the puddles; drops, spray, sparks, steam and mist are drawn over the picture in lens.py), 6 the same through a camera. Metres; everybody drives towards +y.
+The city is three blocks of 62 m, built from rules, set down one after the other for as long as the ride is."""
 import math, os, random
 import bpy, numpy as np
 import tex
-END, X0, X1, Y0, Y1, PX = 62., -6., 6., -5., 66., 64
+import hero
+END, X0, X1, Y0, Y1, PX, P = 62., -6., 6., -8., 54., 56, 62.
+FOV = 76.
+WIDE = 1.4                                       # the street was first built for walking; this much is added to each side of the road for traffic
+def wide(x): a = np.abs(x); return np.sign(x) * np.where(a > 3.2, a + WIDE, np.where(a > 1.3, 1.3 + (a - 1.3) * (1.9 + WIDE) / 1.9, a))
 RED, CYAN, AMB, PINK, GRN, WHT, VIO = (1, .06, .04), (.05, .75, 1), (1, .42, .06), (1, .08, .42), (.1, 1, .35), (1, .86, .66), (.42, .16, 1)
 
 
@@ -33,10 +38,10 @@ class Bag:
         if cap:
             for g, o in ((rings[0], 1), (rings[-1], -1)):
                 for j in range(1, k - 1, 2): self.quad(mat, [g[0], g[j], g[j + 1], g[min(j + 2, k - 1)]][::o], [(0, 0), (.1, 0), (.1, .1), (0, .1)], col)
-    def mesh(self, name, mats, coll):
+    def mesh(self, name, mats, coll, widen=False):
         out = []
         for m, Q in self.q.items():
-            v = np.array([q[0] for q in Q], np.float32).reshape(-1, 3); me = bpy.data.meshes.new(name + m); n = len(Q); me.vertices.add(4 * n); me.vertices.foreach_set('co', v.ravel()); me.loops.add(4 * n); me.loops.foreach_set('vertex_index', np.arange(4 * n, dtype=np.int32)); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, 4 * n, 4, dtype=np.int32))
+            v = np.array([q[0] for q in Q], np.float32).reshape(-1, 3); v[:, 0] = wide(v[:, 0]) if widen else v[:, 0]; me = bpy.data.meshes.new(name + m); n = len(Q); me.vertices.add(4 * n); me.vertices.foreach_set('co', v.ravel()); me.loops.add(4 * n); me.loops.foreach_set('vertex_index', np.arange(4 * n, dtype=np.int32)); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, 4 * n, 4, dtype=np.int32))
             me.uv_layers.new(name='uv').data.foreach_set('uv', np.array([q[1] for q in Q], np.float32).ravel()); c = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER'); c.data.foreach_set('color', np.repeat(np.array([tuple(q[2]) + (1,) for q in Q], np.float32), 4, 0).ravel()); me.update(calc_edges=True); me.validate(); o = bpy.data.objects.new(name + m, me); me.materials.append(mats[m]); coll.objects.link(o); out.append(o)
         return out
 
@@ -89,7 +94,7 @@ def solid(name, T, I, metal=0., rough=None, bump=.02, scale=.5, wetdark=.55, wet
 
 def ground(name, T, I, dark, scale=.5):
     """Road and pavement: wet is damp everywhere and standing water in the low spots, with the ring map on it."""
-    M = Mat(name); clay, wet = M.val('clay'), M.val('wet'); g = M.n('NewGeometry'); s = M.n('SeparateXYZ'); M.l(g.outputs['Position'], s.inputs[0]); cb = M.n('CombineXYZ'); M.l(M.math('DIVIDE', M.math('SUBTRACT', s.outputs[0], X0), X1 - X0), cb.inputs[0]); M.l(M.math('DIVIDE', M.math('SUBTRACT', s.outputs[1], Y0), Y1 - Y0), cb.inputs[1])
+    M = Mat(name); clay, wet = M.val('clay'), M.val('wet'); g = M.n('NewGeometry'); s = M.n('SeparateXYZ'); M.l(g.outputs['Position'], s.inputs[0]); my = M.math('FLOORED_MODULO', M.math('SUBTRACT', s.outputs[1], Y0), P); cb = M.n('CombineXYZ'); M.l(M.math('DIVIDE', M.math('SUBTRACT', s.outputs[0], X0), X1 - X0), cb.inputs[0]); M.l(M.math('DIVIDE', my, Y1 - Y0), cb.inputs[1])
     up = M.n('SeparateXYZ'); M.l(g.outputs['Normal'], up.inputs[0]); pud = M.math('MULTIPLY', M.math('MULTIPLY', M.img(I['pud'], 1, cb.outputs[0], ext='EXTEND'), wet), M.math('GREATER_THAN', up.outputs[2], .9)); ring = M.img(I['ring'], 1, cb.outputs[0], ext='EXTEND')
     c = M.mix(1., M.img(I[T + 'c'], scale), M.n('VertexColor', layer_name='Col').outputs[0], 'MULTIPLY'); c = M.mix(clay, c, (.55, .55, .54)); c = M.mix(M.math('MULTIPLY', wet, .84), c, (0, 0, 0)); c = M.mix(pud, c, dark); r = M.mix(clay, M.img(I[T + 'g'], scale), (.9, .9, .9)); r = M.mix(wet, r, (.17, .17, .17)); r = M.mix(pud, r, (.012,) * 3)
     b = M.n('Bump', i_Distance=.012); M.l(M.img(I[T + 'h'], scale), b.inputs['Height']); M.l(M.math('MULTIPLY', M.math('SUBTRACT', 1., pud), M.math('SUBTRACT', 1., M.math('MULTIPLY', wet, .68))), b.inputs['Strength']); b2 = M.n('Bump', i_Distance=.010); M.l(ring, b2.inputs['Height']); M.l(M.math('MULTIPLY', pud, M.val('ring')), b2.inputs['Strength']); M.l(b.outputs[0], b2.inputs['Normal'])
@@ -127,23 +132,46 @@ def car(B, x, y, L=4.3, col=(.5, .1, .08), face=-1):
 
 
 class Street:
-    def __init__(self, size, spp, seed=4):
-        bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; R = self.R = random.Random(seed); I = self.I = {}
+    def __init__(self, size, spp, segs=10):
+        bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; I = self.I = {}
         for T, d in (('b', tex.brick()), ('p', tex.plaster()), ('a', tex.asphalt()), ('s', tex.slabs()), ('m', tex.painted()), ('q', dict(tex.painted(), col=np.repeat((.93 + .1 * tex.noise(tex.S, 30, 61, 4))[..., None], 3, 2), rust=None))):
             I[T + 'c'] = image(T + 'c', d['col']); I[T + 'h'] = image(T + 'h', d['h'], 1); I[T + 'g'] = image(T + 'g', d['rough'], 1)
             if d.get('rust') is not None: I[T + 'r'], I[T + 'k'] = image(T + 'r', d['rust']), image(T + 'k', d['mask'], 1)
-        self.pud = tex.puddles(X0, X1, Y0, Y1, PX); I['pud'] = image('pud', self.pud[::-1], 1); I['ring'] = image('ring', np.zeros_like(self.pud), 1); self.rooms, self.shopim = image('rooms', tex.interiors()), image('shops', tex.shops()); self.level = image('level', np.ones((7, 12), np.float32), 1); self.boardim = image('board', np.zeros((88, 288, 3), np.float32))
+        self.pud = tex.puddles(X0, X1, Y0, Y1, PX); I['pud'] = image('pud', self.pud[::-1], 1); I['ring'] = image('ring', np.zeros_like(self.pud), 1); self.rooms, self.shopim = image('rooms', tex.interiors()), image('shops', tex.shops()); self.level = image('level', np.ones((7, 12), np.float32), 1); 0
         M = self.M = dict(brick=solid('brick', 'b', I), plaster=solid('plaster', 'p', I), slab=solid('trim', 's', I, scale=.31, bump=.004), metal=solid('metal', 'm', I, .35, bump=.004), paint=solid('paint', 'q', I, .25, .28, .001, .23, wetdark=.85, wetrough=.10, grime=False), dark=solid('dark', 'p', I, 0, .55, .002), cloth=solid('cloth', 'p', I, 0, .9, .004, 1.5), glass=solid('glass', 'p', I, 0, .04, .0, wetdark=.9, wetrough=.04, grime=False),
             road=ground('road', 'a', I, (.004, .005, .006)), pave=ground('pave', 's', I, (.006, .007, .008)),
             room=light('room', self.rooms, power=1.5, day=(.10, .11, .13), sample=False, gloss=True, attr=True), roomb=light('roomb', self.rooms, power=1.5, day=(.10, .11, .13), sample=False, gloss=True, attr=True), off=light('off', self.rooms, power=.0, day=(.09, .10, .12), sample=False, gloss=True, attr=True), shop=light('shop', self.shopim, power=2.3, day=(.35, .36, .38), gloss=True, attr=True),
-            eq=light('eq', self.rooms, power=3.0, day=(.10, .11, .13), sample=False, gloss=True, attr=True, level=self.level), bulb=light('bulb', None, power=26, sample=False, attr=True, day=(.7, .7, .7)), lamp=light('lamp', None, (1, .60, .27), 22, (.8, .8, .8)), board=light('board', self.boardim, power=7., day=(.03, .03, .03)), tail=light('tail', None, (1, .03, .015), 14, (.35, .02, .02)), head=light('head', None, (1, .9, .72), 30, (.7, .7, .7)), red=light('red', None, (1, .05, .02), 30, (.2, .02, .02), sample=False), green=light('green', None, (.05, 1, .5), 30, (.02, .2, .1), sample=False))
-        self.B = Bag(); self.movers = []; self.signs = []; self.lights = 0; self.air = []; self.coll = {k: bpy.data.collections.new(k) for k in ('street', 'first')}; [sc.collection.children.link(c) for c in self.coll.values()]
-        self.build(); mats = {k: m.m for k, m in M.items()}; self.B.mesh('st_', mats, self.coll['street']); self.first(); self.objects = self.B.n + sum(m['n'] for m in self.movers); self.setup(size, spp)
+            eq=light('eq', self.rooms, power=3.0, day=(.10, .11, .13), sample=False, gloss=True, attr=True, level=self.level), bulb=light('bulb', None, power=26, sample=False, attr=True, day=(.7, .7, .7)), lamp=light('lamp', None, (1, .60, .27), 22, (.8, .8, .8)), tail=light('tail', None, (1, .03, .015), 14, (.35, .02, .02)), head=light('head', None, (1, .9, .72), 30, (.7, .7, .7)), red=light('red', None, (1, .05, .02), 30, (.2, .02, .02), sample=False), green=light('green', None, (.05, 1, .5), 30, (.02, .2, .1), sample=False))
+        self.movers = []; self.lights = 0; self.airs = []; self.parts = 0; self.coll = {k: bpy.data.collections.new(k) for k in ('live', 'first')}; [sc.collection.children.link(c) for c in self.coll.values()]; self.blocks = []
+        for k in range(3): self.block(k)
+        self.nseg_plan = segs; self.end_block(); self.first(); self.segs = []
+        for k in range(-1, segs):
+            e = bpy.data.objects.new('seg%d' % k, None); e.instance_type = 'COLLECTION'; e.instance_collection = self.blocks[k % 3]; e.location = (0, k * P, 0); self.coll['live'].objects.link(e); self.segs.append((k, e))
+        self.endo = bpy.data.objects.new('end', None); self.endo.instance_type = 'COLLECTION'; self.endo.instance_collection = self.endc; self.endo.location = (0, segs * P - 8 - 54, 0); self.coll['live'].objects.link(self.endo); self.nseg = segs
+        self.traffic = []; self.boards = []; self.hero = hero.Hero(self); self.setup(size, spp)
+
+    def begin(self, name): self.B = Bag(); self.tc = bpy.data.collections.new(name); self.air = []; return self.tc
+    def finish(self, widen=True): self.B.mesh('st_', {k: m.m for k, m in self.M.items()}, self.tc, widen); self.parts += self.B.n
+
+    def block(self, k):
+        self.blocks.append(self.begin('block%d' % k)); self.k = k; self.R = random.Random(40 + k); m0 = len(self.movers); self.build(k); self.finish(); self.parts += sum(m['n'] for m in self.movers[m0:]); [a.update(p=(float(wide(a['p'][0])),) + tuple(a['p'][1:])) for a in self.air]; self.airs.append(self.air)
+
+    def car_at(self, col, face):
+        """A car in the traffic: the same model as the parked ones, free to go where the film says."""
+        B = Bag(); car(B, 0, 0, 4.1, col, face); e = bpy.data.objects.new('drive', None); self.coll['live'].objects.link(e); idx = 10 + len(self.traffic)
+        for o in B.mesh('dr_', {k: m.m for k, m in self.M.items()}, self.coll['live']): o.parent = e; o.pass_index = idx
+        self.traffic.append(e); return idx
+
+    def gantry(self, k, y, text):
+        """A board of lamps over the road. Lit only while its words are sung."""
+        im = image('gan%d' % k, text); key = 'gan%d' % k; self.M[key] = light(key, im, power=9., day=(.03, .03, .03)); B = Bag(); w, h, z = 4.1, 1.255, 4.75; B.quad(key, [(-w, -.02, z - h), (w, -.02, z - h), (w, -.02, z + h), (-w, -.02, z + h)], [(0, 0), (1, 0), (1, 1), (0, 1)]); B.box('dark', (-w - .15, 0, z - h - .15), (w + .15, .3, z + h + .15), (.10, .10, .11)); [B.box('metal', (-5.6, .1 + d, zz), (5.6, .16 + d, zz + .06), (.2, .2, .2)) for zz in (z - .9, z + .9) for d in (.25, .6)]; [B.tube('metal', [(x, .4, .1), (x, .4, z + 1.2)], .11, (.2, .21, .21), 10) for x in (-5.55, 5.55)]; e = bpy.data.objects.new(key, None); e.location = (0, y, 0); self.coll['live'].objects.link(e)
+        for o in B.mesh('gan_', {k: m.m for k, m in self.M.items()}, self.coll['live']): o.parent = e
+        self.boards.append((key, y, e))
 
     # -- the parts ---------------------------------------------------------------------------------------------------------------------------------------------
     def mover(self, B, at, kind, **k):
-        e = bpy.data.objects.new('mv', None); self.coll['street'].objects.link(e); e.location = at
-        for o in B.mesh('mv_', {k: m.m for k, m in self.M.items()}, self.coll['street']): o.parent = e
+        e = bpy.data.objects.new('mv', None); self.tc.objects.link(e); at = (float(wide(at[0])) if kind != 'car' else at[0],) + tuple(at[1:]); e.location = at
+        for o in B.mesh('mv_', {k: m.m for k, m in self.M.items()}, self.tc): o.parent = e
         self.movers.append(dict(e=e, at=at, kind=kind, n=B.n, **k))
 
     def sign(self, key, text, ink, back, at, w, h, group, vertical=False, tube=False, axis='y', power=7., font='BarlowCondensed-Bold.ttf', d=.16, frame=True):
@@ -197,39 +225,29 @@ class Street:
                 if f:                                                                                                                             # the stair down to the last one
                     a0, b0 = np.array([fx(.75), u0 + .25, z]), np.array([fx(.75), u1 - .35, z - fh]); [B.tube('metal', [a0 + [o, 0, 0], b0 + [o, 0, 0]], .02, (.07, .075, .08), 5) for o in (-.22, .22)]; [B.box('metal', p - [.22, .09, .012], p + [.22, .09, .012], (.07, .075, .08)) for p in (a0 + (b0 - a0) * t for t in np.linspace(.04, .96, 13))]
 
-    def build(self):
-        B, R = self.B, self.R
-        B.quad('road', [(-3.2, -8, 0), (3.2, -8, 0), (3.2, 54, 0), (-3.2, 54, 0)], [(-3.2, -8), (3.2, -8), (3.2, 54), (-3.2, 54)], (.16, .16, .165)); B.quad('road', [(-40, 54, 0), (40, 54, 0), (40, 60, 0), (-40, 60, 0)], [(-40, 54), (40, 54), (40, 60), (-40, 60)], (.16, .16, .165)); B.n += 2
+    def build(self, blk):
+        B, R = self.B, self.R; fl = -1 if blk == 1 else 1
+        B.quad('road', [(-3.2, -8, 0), (3.2, -8, 0), (3.2, 54, 0), (-3.2, 54, 0)], [(-4.6, -8), (4.6, -8), (4.6, 54), (-4.6, 54)], (.16, .16, .165)); B.n += 1
         for s in (-1, 1):
             for y in np.arange(-8, 54, 2.): B.box('pave', (s * 3.36, y, -.1), (s * 5.4, y + 2, .15), (.42, .41, .40), skip='-z'); B.box('slab', (s * 3.2, y + .004, -.1), (s * 3.36, y + 1.996, .155), (.5, .49, .47))
-            B.box('pave', (s * 5.4, 53.9, -.1), (s * 40, 53.0, .15), (.42, .41, .40))
-        B.box('pave', (-40, 60, -.1), (40, 62, .15), (.42, .41, .40))
         for y in np.arange(-6, 52, 5.2): B.quad('slab', [(-.07, y, .004), (.07, y, .004), (.07, y + 2.4, .004), (-.07, y + 2.4, .004)], [(0, 0), (.1, 0), (.1, 2), (0, 2)], (.62, .5, .16)); B.n += 1
         for i in range(8): B.quad('slab', [(-2.9 + i * .78, 50.2, .004), (-2.5 + i * .78, 50.2, .004), (-2.5 + i * .78, 52.6, .004), (-2.9 + i * .78, 52.6, .004)], [(0, 0), (.4, 0), (.4, 2.4), (0, 2.4)], (.75, .74, .7)); B.n += 1
         # the houses: side, from, to, height, wall, colour, trim, windows, share lit, escape, shop, awning, shutter
         br, pl = 'brick', 'plaster'; HS = [(-1, -8, 1, 17, br, (.36, .12, .08), 3, .4, 0, 0, None, 0), (-1, 1, 10.5, 20, br, (.42, .15, .10), 3, .5, 1, 0, (.55, .06, .06), 0), (-1, 10.5, 18.5, 14.5, pl, (.52, .46, .34), 3, .45, 0, 3, None, 0), (-1, 18.5, 28, 22, br, (.26, .13, .10), 4, .5, 1, 4, (.05, .22, .30), 0), (-1, 28, 35.5, 16, pl, (.30, .40, .38), 3, .5, 0, 5, None, 1), (-1, 35.5, 45, 20, br, (.46, .20, .12), 4, .45, 1, 2, (.10, .30, .14), 0), (-1, 45, 53, 17, pl, (.50, .34, .28), 3, .5, 0, 1, None, 0),
               (1, -8, 3.5, 19, pl, (.42, .40, .38), 4, .4, 0, 2, None, 0), (1, 3.5, 12, 15.5, pl, (.30, .36, .44), 3, .5, 0, 5, (.62, .34, .05), 0), (1, 12, 21.5, 21, br, (.40, .17, .12), 4, .45, 1, 1, None, 0), (1, 21.5, 29.5, 16.5, br, (.30, .22, .17), 3, .5, 0, 6, (.42, .08, .20), 0), (1, 29.5, 39, 20, br, (.44, .13, .09), 4, .5, 1, 0, None, 0), (1, 39, 46, 15, pl, (.54, .50, .42), 3, .45, 0, 3, (.08, .16, .36), 0), (1, 46, 53, 19, br, (.34, .16, .12), 3, .5, 0, 4, None, 1)]
         T = [(.10, .16, .14), (.14, .06, .05), (.07, .09, .16), (.5, .47, .4), (.09, .09, .09)]
-        for i, (s, a, b, h, m, c, n, lit, esc, sk, aw, sh) in enumerate(HS): self.wall(s, a, b, h, m, c, T[i % 5], nwin=n, lit=lit, seed=i + 1, esc=bool(esc), shopk=sk, awn=aw, shut=bool(sh))
-        # the house at the end: a grid of windows that can be a meter, and the big board
-        B.box('brick', (-16, END + .3, 0), (16, END + 8, 31), (.30, .12, .09)); cx, cz = np.arange(12) * 1.9 - 10.45, np.arange(7) * 2.75 + 10.6
-        for j, z in enumerate(cz):
-            B.box('brick', (-16, END, z - 1.0), (16, END + .3, z), (.34, .14, .10)); B.box('slab', (-16, END - .1, z - .16), (16, END, z - .04), (.55, .53, .5))
-            for i in range(13): B.box('brick', (cx[0] + (i - 1) * 1.9 + .62 if i else -16, END, z), (cx[0] + i * 1.9 - .62 if i < 12 else 16, END + .3, z + 1.75), (.34, .14, .10))
-            for i, x in enumerate(cx):
-                k = R.randrange(16); a, b, e = (k % 4) / 4, 1 - (k // 4 + 1) / 4, .003; B.quad('eq', [(x - .62, END + .2, z), (x + .62, END + .2, z), (x + .62, END + .2, z + 1.75), (x - .62, END + .2, z + 1.75)], [(a + e, b + e), (a + .25 - e, b + e), (a + .25 - e, b + .25 - e), (a + e, b + .25 - e)], [(1, .60, .28), (1, .72, .42), (1, .5, .22)][R.randrange(3)]); self.eqn = getattr(self, 'eqn', []) + [(i, j)]; B.n += 1; self.lights += 1
-                for p in ((x - .62, x - .56, z, z + 1.75), (x + .56, x + .62, z, z + 1.75), (x - .62, x + .62, z + .85, z + .91)): B.box('metal', (p[0], END + .12, p[2]), (p[1], END + .2, p[3]), (.08, .08, .08))
-        B.box('brick', (-16, END, 3.4), (16, END + .3, 9.6), (.34, .14, .10)); B.box('brick', (-16, END, 0), (16, END + .3, .5), (.3, .3, .3)); B.box('slab', (-16, END - .5, 29.6), (16, END + .3, 30.4), (.6, .58, .54))
-        for i in range(8):
-            u = -12.8 + i * 3.2; k = [0, 3, 6, 5, 2, 1, 4, 7][i]; a, b = (k % 4) / 4, 1 - (k // 4 + 1) / 2; B.quad('shop', [(u, END + .1, .5), (u + 2.9, END + .1, .5), (u + 2.9, END + .1, 3.0), (u, END + .1, 3.0)], [(a, b), (a + .25, b), (a + .25, b + .5), (a, b + .5)], [(1, .72, .42), (.75, .95, 1)][i % 2]); B.box('slab', (u + 2.9, END - .08, 0), (u + 3.2, END + .3, 3.4), (.4, .38, .36)); B.n += 1; self.lights += 1
-        B.box('metal', (-16, END - .15, 3.0), (16, END + .3, 3.4), (.08, .10, .12)); self.air.append(dict(p=(0, END - .5, 1.8), c=np.array([1, .8, .55]) * 9, g='shop', k='shop'))
-        self.BW, self.BH, self.BZ = 9.9, 3.025, 5.75; w, h, z, y = self.BW / 2, self.BH / 2, self.BZ, END - 1.0; B.quad('board', [(-w, y, z - h), (w, y, z - h), (w, y, z + h), (-w, y, z + h)], [(0, 0), (1, 0), (1, 1), (0, 1)]); B.box('dark', (-w - .22, y + .01, z - h - .22), (w + .22, y + .35, z + h + .22), (.10, .10, .11)); [B.box('dark', (-w - .2, y - .25, zz), (w + .2, y + .3, zz + .1), (.1, .1, .11)) for zz in (z - h - .24, z + h + .13)]; [B.tube('metal', [(x, y + .3, z + q * h * .8), (x, END + .1, z + q * h * .8 + .4)], .05, (.2, .2, .2)) for x in (-w * .8, -w * .3, w * .3, w * .8) for q in (-1, 1)]; self.lights += 1
-        self.sign('edu', 'EDUCATION', (1, .16, .30), (.05, .012, .02), (0, END - .75, 8.35), 7.6, 1.35, 'voice', tube=True, power=16., font='Anton-Regular.ttf', d=.2)
+        cols = [(h[4], h[5]) for h in HS]; mix = random.Random(70 + blk)
+        if blk: mix.shuffle(cols)
+        for i, (s, a, b, h, m, c, n, lit, esc, sk, aw, sh) in enumerate(HS):
+            m, c = cols[i]; s = s * fl; h = h + (mix.choice([-3.1, 0, 0, 3.1]) if blk else 0); self.wall(s, a, b + (1 if b == 53 else 0), h, m, c, T[(i + blk) % 5], nwin=n, lit=lit, seed=i + 1 + 20 * blk, esc=bool(esc), shopk=(sk + 3 * blk) % 8, awn=aw, shut=bool(sh))
         # signs over the pavement, then flat ones over the shops
         S = [('OPEN|LATE', WHT, (.9, .05, .04), (-4.15, 5.2, 4.55), 1.35, 1.0, 'snare', 0, 0, 7), ('SOUP', (1, .25, .06), (.03, .008, .004), (4.2, 9.6, 5.1), 1.3, .85, 'kick', 0, 1, 15), ('HOTEL', CYAN, (.004, .02, .03), (-4.35, 12.2, 7.9), .85, 3.9, 'hat', 1, 1, 13), ('PRETTY GOOD|NOODLES', (.06, .02, .01), (1, .56, .10), (4.05, 17.2, 4.6), 1.7, 1.05, 'snare', 0, 0, 6), ('TAPES', PINK, (.03, .004, .012), (4.35, 23.2, 7.5), .85, 3.7, 'kick', 1, 1, 14), ('24H', (.02, .06, .03), (.12, 1, .42), (-4.2, 20.6, 4.6), 1.3, .9, 'kick', 0, 0, 5),
              ('LAUNDRY', (.02, .05, .10), (.35, .80, 1), (-4.3, 27., 7.0), .95, 4.0, 'snare', 1, 0, 4.5), ('NO|PARKING|EVER', RED, (.9, .85, .75), (4.25, 31., 4.5), 1.15, 1.15, 'hat', 0, 0, 4), ('ROOMS', AMB, (.03, .012, .003), (4.3, 37., 7.3), .9, 3.8, 'snare', 1, 1, 14), ('PIANO|REPAIR', VIO, (.02, .006, .04), (-4.1, 36.6, 4.8), 1.6, 1.05, 'kick', 0, 1, 16), ('BAD|COFFEE', (.05, .02, .01), (1, .80, .50), (-4.15, 44.2, 4.7), 1.4, 1.05, 'hat', 0, 0, 5), ('BAR', (.1, 1, .5), (.004, .03, .015), (4.2, 45.2, 4.9), 1.4, .95, 'kick', 0, 1, 15)]
-        for i, (t, ink, bk, at, w, h, g, v, tb, p) in enumerate(S): self.sign('sg%d' % i, t, ink, bk, at, w, h, g, bool(v), bool(tb), power=p)
-        for i, (t, ink, bk, at, w, h, g, p) in enumerate([('CORNER STORE', WHT, (.70, .05, .04), (-5.06, 6.3, 3.72), 5.4, .62, 'snare', 5), ('SHOES AND KEYS', (.03, .03, .04), (.95, .75, .35), (-5.06, 14., 3.72), 5.2, .62, 'kick', 4.5), ('FISH', WHT, (.03, .25, .55), (5.06, 7.6, 3.72), 4.6, .62, 'hat', 5), ('GUITARS', (1, .8, .2), (.03, .02, .03), (5.06, 16.6, 3.72), 5.6, .62, 'snare', 8), ('PLANTS', WHT, (.03, .35, .12), (-5.06, 23., 3.72), 5.6, .62, 'hat', 5), ('NICE HATS', WHT, (.55, .06, .28), (5.06, 25.4, 3.72), 5., .62, 'kick', 5), ('LAST PIZZA', WHT, (.8, .10, .03), (5.06, 34., 3.72), 6, .62, 'snare', 5), ('GOOD BREAD', (.1, .04, .01), (1, .7, .3), (-5.06, 40., 3.72), 6, .62, 'hat', 5), ('LAMPS', WHT, (.1, .2, .5), (5.06, 42.4, 3.72), 4.6, .62, 'kick', 5)]): self.sign('fl%d' % i, t, ink, bk, at, w, h, g, axis='x', power=p, d=.12)
+        W2 = [None, ['MILK', 'SLOW|FOOD', 'RADIO', 'OPEN|MONDAY', 'DUMPLINGS', 'OK', 'BOOKS', 'YES|PARKING', 'ARCADE', 'SOCKS', 'TEA|AND TOAST', 'EXIT'], ['WARM|BREAD', 'KEYS', 'MOTEL', 'EGGS|ANY WAY', 'RECORDS', '7 DAYS', 'TAILOR', 'TRY|LATER', 'BILLIARDS', 'BIG|LAMPS', 'JUST|SOUP', 'JAZZ']][blk]
+        for i, (t, ink, bk, at, w, h, g, v, tb, p) in enumerate(S):
+            t = W2[i] if W2 else t; at = (at[0] * fl, at[1], at[2]); h = h if not v else len(t) * .74; self.sign('sg%d_%d' % (i, blk), t, ink, bk, at, w, h, g, bool(v), bool(tb), power=p)
+        for i, (t, ink, bk, at, w, h, g, p) in enumerate([('CORNER STORE', WHT, (.70, .05, .04), (-5.06, 6.3, 3.72), 5.4, .62, 'snare', 5), ('SHOES AND KEYS', (.03, .03, .04), (.95, .75, .35), (-5.06, 14., 3.72), 5.2, .62, 'kick', 4.5), ('FISH', WHT, (.03, .25, .55), (5.06, 7.6, 3.72), 4.6, .62, 'hat', 5), ('GUITARS', (1, .8, .2), (.03, .02, .03), (5.06, 16.6, 3.72), 5.6, .62, 'snare', 8), ('PLANTS', WHT, (.03, .35, .12), (-5.06, 23., 3.72), 5.6, .62, 'hat', 5), ('NICE HATS', WHT, (.55, .06, .28), (5.06, 25.4, 3.72), 5., .62, 'kick', 5), ('LAST PIZZA', WHT, (.8, .10, .03), (5.06, 34., 3.72), 6, .62, 'snare', 5), ('GOOD BREAD', (.1, .04, .01), (1, .7, .3), (-5.06, 40., 3.72), 6, .62, 'hat', 5), ('LAMPS', WHT, (.1, .2, .5), (5.06, 42.4, 3.72), 4.6, .62, 'kick', 5)]):
+            t = [t, 'HARDWARE|DRY CLEANING|FLOWERS|PIANOS|CAMERAS|BUTTONS|LATE PIZZA|CLOCKS|RADIOS'.split('|')[i], 'NOODLES|WATCHES|FRUIT|DRUMS|UMBRELLAS|SHIRTS|MORE PIZZA|PASTRY|MIRRORS'.split('|')[i]][blk]; at = (at[0] * fl, at[1], at[2]); self.sign('fl%d_%d' % (i, blk), t, ink, bk, at, w, h, g, axis='x', power=p, d=.12)
         # lamps, wires, bulbs over the street
         self.lampy = []
         for s, ys in ((-1, (9.6, 26.4, 43.)), (1, (1.6, 18.6, 34.6, 49.6))):
@@ -256,13 +274,31 @@ class Street:
         for s, y in ((1, 4.7), (-1, 21.4), (1, 36.4)):                                                                                                 # a bicycle against the wall
             x = s * 4.9; [B.tube('dark', [(x, y + o + .33 * math.cos(t), .50 + .33 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 21)], .02, (.03, .03, .03), 6) for o in (0, 1.02)]; P = [(x, y, .5), (x, y + .42, .48), (x, y + .30, 1.0), (x, y + .86, .98), (x, y + .42, .48)]; [B.tube('paint', [a, b], .018, [(.6, .08, .05), (.06, .35, .4), (.8, .5, .05)][int(y) % 3], 6) for a, b in zip(P, P[1:])]; B.tube('paint', [(x, y, .5), (x, y + .3, 1.0)], .012, (.5, .5, .5), 6); B.tube('dark', [(x, y + 1.02, .5), (x, y + .84, 1.12), (x - s * .2, y + .8, 1.14)], .016, (.1, .1, .1), 6); B.box('dark', (x - .05, y + .16, 1.05), (x + .05, y + .42, 1.10), (.05, .05, .05))
         for x, y in ((.9, 7.), (-.8, 19.), (1.0, 30.5), (-.9, 41.), (.6, 47.5)): B.tube('metal', [(x, y, -.05), (x, y, .012)], .34, (.12, .115, .11), 24); [B.box('dark', (x - .24, y + o - .012, .012), (x + .24, y + o + .012, .02), (.05, .05, .05)) for o in np.arange(-.2, .21, .08)]
-        self.vents = [(.9, 7.), (-.8, 19.), (1.0, 30.5), (-.9, 41.), (.6, 47.5)]
-        for x, y in ((-2.5, 13.8), (2.4, 21.6)):                                                                                                          # cones
+        self.vents = [(.9, 7.), (-.8, 19.), (1.0, 30.5), (-.9, 41.), (.6, 47.5)] if not hasattr(self, 'vents') else self.vents
+        for x, y in ():                                                                                                          # cones
             B.box('dark', (x - .18, y - .18, 0), (x + .18, y + .18, .04), (.05, .05, .05)); B.tube('paint', [(x, y, .04), (x, y, .3), (x, y, .301), (x, y, .45), (x, y, .451), (x, y, .68)], [.13, .08, .08, .057, .057, .025], (.9, .22, .03), 14)
         for s in (-1, 1): x = s * 3.7; B.tube('metal', [(x, 52.9, .1), (x, 52.9, 4.2)], .06, (.08, .09, .09)); B.box('dark', (x - .15, 52.7, 3.2), (x + .15, 52.9, 4.15), (.04, .045, .04)); [B.tube(m, [(x, 52.70, z), (x, 52.68, z)], .10, k=14) for m, z in (('red', 3.95), ('off', 3.67), ('green', 3.39))]; self.lights += 2
         # cars that will not sit still later
-        for s, y, c, f in ((1, 4.4, (.50, .05, .03), -1), (-1, 6.2, (.10, .22, .34), 1), (1, 12.2, (.55, .50, .38), -1), (-1, 17.0, (.60, .30, .03), 1), (1, 26.0, (.05, .24, .18), -1), (-1, 30.2, (.45, .44, .42), 1), (1, 34.8, (.52, .08, .16), -1), (-1, 37.6, (.06, .10, .30), 1), (1, 43.6, (.60, .55, .10), -1), (-1, 47., (.30, .05, .04), 1)):
-            C = Bag(); car(C, 0, 0, 4.0 + .3 * R.random(), c, f); self.mover(C, (s * 2.27, y, 0), 'car', side=s, face=f); self.lights += 4; self.air.append(dict(p=(s * 2.27, y - 2.2, .7), c=np.array([1, .04, .02] if f < 0 else [1, .85, .6]) * (.5 if f < 0 else 1.6), g='tail' if f < 0 else 'head', k='tail' if f < 0 else 'head'))
+        for s, y, c, f in ((s_ * fl, y_, c_, f_) for s_, y_, c_, f_ in ((1, 4.4, (.50, .05, .03), -1), (-1, 6.2, (.10, .22, .34), 1), (1, 12.2, (.55, .50, .38), -1), (-1, 17.0, (.60, .30, .03), 1), (1, 26.0, (.05, .24, .18), -1), (-1, 30.2, (.45, .44, .42), 1), (1, 34.8, (.52, .08, .16), -1), (-1, 37.6, (.06, .10, .30), 1), (1, 43.6, (.60, .55, .10), -1), (-1, 47., (.30, .05, .04), 1))):
+            C = Bag(); car(C, 0, 0, 4.0 + .3 * R.random(), c, f); self.mover(C, (s * 3.62, y, 0), 'car', side=s, face=f); self.lights += 4; self.air.append(dict(p=(s * 2.65, y - 2.2, .7), c=np.array([1, .04, .02] if f < 0 else [1, .85, .6]) * (.5 if f < 0 else 1.6), g='tail' if f < 0 else 'head', k='tail' if f < 0 else 'head'))
+
+    def end_block(self):
+        self.endc = self.begin('end'); B = self.B; R = self.R = random.Random(9)
+        B.quad('road', [(-60, 54, 0), (60, 54, 0), (60, 60, 0), (-60, 60, 0)], [(-60, 54), (60, 54), (60, 60), (-60, 60)], (.16, .16, .165)); B.box('pave', (-60, 60, -.1), (60, 62, .15), (.42, .41, .40))
+        # the house at the end: a grid of windows that can be a meter, and the big board
+        B.box('brick', (-16, END + .3, 0), (16, END + 8, 31), (.30, .12, .09)); cx, cz = np.arange(12) * 1.9 - 10.45, np.arange(7) * 2.75 + 10.6
+        for j, z in enumerate(cz):
+            B.box('brick', (-16, END, z - 1.0), (16, END + .3, z), (.34, .14, .10)); B.box('slab', (-16, END - .1, z - .16), (16, END, z - .04), (.55, .53, .5))
+            for i in range(13): B.box('brick', (cx[0] + (i - 1) * 1.9 + .62 if i else -16, END, z), (cx[0] + i * 1.9 - .62 if i < 12 else 16, END + .3, z + 1.75), (.34, .14, .10))
+            for i, x in enumerate(cx):
+                k = R.randrange(16); a, b, e = (k % 4) / 4, 1 - (k // 4 + 1) / 4, .003; B.quad('eq', [(x - .62, END + .2, z), (x + .62, END + .2, z), (x + .62, END + .2, z + 1.75), (x - .62, END + .2, z + 1.75)], [(a + e, b + e), (a + .25 - e, b + e), (a + .25 - e, b + .25 - e), (a + e, b + .25 - e)], [(1, .60, .28), (1, .72, .42), (1, .5, .22)][R.randrange(3)]); self.eqn = getattr(self, 'eqn', []) + [(i, j)]; B.n += 1; self.lights += 1
+                for p in ((x - .62, x - .56, z, z + 1.75), (x + .56, x + .62, z, z + 1.75), (x - .62, x + .62, z + .85, z + .91)): B.box('metal', (p[0], END + .12, p[2]), (p[1], END + .2, p[3]), (.08, .08, .08))
+        B.box('brick', (-16, END, 3.4), (16, END + .3, 9.6), (.34, .14, .10)); B.box('brick', (-16, END, 0), (16, END + .3, .5), (.3, .3, .3)); B.box('slab', (-16, END - .5, 29.6), (16, END + .3, 30.4), (.6, .58, .54))
+        for i in range(8):
+            u = -12.8 + i * 3.2; k = [0, 3, 6, 5, 2, 1, 4, 7][i]; a, b = (k % 4) / 4, 1 - (k // 4 + 1) / 2; B.quad('shop', [(u, END + .1, .5), (u + 2.9, END + .1, .5), (u + 2.9, END + .1, 3.0), (u, END + .1, 3.0)], [(a, b), (a + .25, b), (a + .25, b + .5), (a, b + .5)], [(1, .72, .42), (.75, .95, 1)][i % 2]); B.box('slab', (u + 2.9, END - .08, 0), (u + 3.2, END + .3, 3.4), (.4, .38, .36)); B.n += 1; self.lights += 1
+        B.box('metal', (-16, END - .15, 3.0), (16, END + .3, 3.4), (.08, .10, .12)); self.air.append(dict(p=(0, END - .5, 1.8), c=np.array([1, .8, .55]) * 9, g='shop', k='shop'))
+        self.sign('edu', 'EDUCATION', (1, .16, .30), (.05, .012, .02), (0, END - .75, 6.6), 13.5, 4.2, 'voice', tube=True, power=16., font='Anton-Regular.ttf', d=.2)
+        self.finish(False); self.airs.append(self.air)
 
     def first(self):
         """Prompt 0, taken at its word: a road, boxes, a sky. No shadows, no rain."""
@@ -270,29 +306,29 @@ class Street:
         def flat(k, col): m = Mat(k); e = m.n('Emission'); e.inputs[0].default_value = tuple(col) + (1,); m.out(e.outputs[0]); m.m.cycles.emission_sampling = 'NONE'; mats[k] = m.m
         tone = {'x': .62, 'y': .74, 'z': .84}
         for k, v in tone.items(): flat('g' + k, (v ** 2.2 * .72,) * 3); flat('c' + k, (v ** 2.2 * .75, .16 * v, .12 * v)); flat('w' + k, (v ** 2.2 * .5, v ** 2.2 * .62, v ** 2.2 * .8))
-        flat('road0', (.085, .085, .09)); flat('side0', (.33, .33, .34)); B = Bag(); q = [(0, 0)] * 4; B.quad('road0', [(-3.2, -8, 0), (3.2, -8, 0), (3.2, 80, 0), (-3.2, 80, 0)], q)
-        def bx(g, a, b):
+        flat('road0', (.085, .085, .09)); flat('side0', (.33, .33, .34)); flat('yx', (.62, .42, .03)); flat('yy', (.75, .52, .04)); flat('yz', (.85, .62, .06)); B = Bag(); q = [(0, 0)] * 4; far = self.nseg_plan * P + 60; B.quad('road0', [(-4.6, -70, 0), (4.6, -70, 0), (4.6, far, 0), (-4.6, far, 0)], q)
+        def bx(g, a, b, B=B):
             T = Bag(); T.box('_', a, b); B.n += 1
             for i, (p, _u, _c) in enumerate(T.q['_']): B.quad(g + 'xxyyzz'[i], p, q)
+        self.bx0 = bx; self.mats0 = mats
         for s in (-1, 1):
-            B.quad('side0', [(s * 3.2, -8, .01), (s * 12, -8, .01), (s * 12, 80, .01), (s * 3.2, 80, .01)][::s], q); B.n += 1
-            for i, (y, h) in enumerate(zip(np.arange(-7, 54, 9.4), ([11, 15, 9, 17, 12, 15, 10], [14, 10, 16, 11, 15, 9, 13])[s > 0])): bx('g', (s * 5.4, y, 0), (s * 11, y + 7.6, h)); [bx('w', (s * 5.36, y + 1.2 + 2.1 * a, 2.4 + 3 * f), (s * 5.42, y + 2.3 + 2.1 * a, 3.8 + 3 * f)) for a in range(3) for f in range(int((h - 2) // 3))]
-        bx('g', (-14, END, 0), (14, END + 6, 21)); [bx('w', (-9 + 3 * a, END - .05, 3 + 3 * f), (-7.4 + 3 * a, END + .05, 4.6 + 3 * f)) for a in range(7) for f in range(6)]
-        for x, y in ((2.2, 12), (-2.2, 24), (2.2, 37)): bx('c', (x - .8, y - 1.8, .3), (x + .8, y + 1.8, .95)); bx('c', (x - .65, y - .9, .95), (x + .65, y + .8, 1.5)); [bx('w', (x + a - .08, y + b - .3, 0), (x + a + .08, y + b + .3, .5)) for a in (-.75, .75) for b in (-1.1, 1.1)]
+            B.quad('side0', [(s * 4.6, -70, .01), (s * 13, -70, .01), (s * 13, far, .01), (s * 4.6, far, .01)][::s], q); B.n += 1
+            for i, y in enumerate(np.arange(-68, far, 11.)): h = [11, 15, 9, 17, 12, 15, 10][(i * 3 + s) % 7]; bx('g', (s * 6.6, y, 0), (s * 12, y + 8.6, h)); [bx('w', (s * 6.56, y + 1.2 + 2.4 * a, 2.4 + 3 * f), (s * 6.62, y + 2.4 + 2.4 * a, 3.8 + 3 * f)) for a in range(3) for f in range(int((h - 2) // 3))]
+        for y in np.arange(-60, far, 8.): B.quad('gz', [(-.08, y, .01), (.08, y, .01), (.08, y + 2.5, .01), (-.08, y + 2.5, .01)], q)
         self.firstn = B.n; B.mesh('f_', mats, c)
 
     def setup(self, size, spp):
         sc = self.sc; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.adaptive_min_samples = max(4, spp // 3); cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 0; cy.sample_clamp_indirect = 4.; cy.sample_clamp_direct = 30.; cy.caustics_reflective = False; cy.caustics_refractive = False; cy.blur_glossy = .3; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.use_light_tree = True; self.spp = spp
         try: cy.denoising_prefilter = 'FAST'
         except Exception: pass
-        r = sc.render; r.resolution_x, r.resolution_y = size; r.resolution_percentage = 100; r.use_persistent_data = True; r.film_transparent = False; sc.view_settings.view_transform = 'Raw'; r.image_settings.media_type = 'MULTI_LAYER_IMAGE' if hasattr(r.image_settings, 'media_type') else 'IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'NONE' if 0 else 'ZIP'; sc.view_layers[0].use_pass_z = True; r.threads_mode = 'AUTO'
-        cam = bpy.data.cameras.new('c'); self.cam = bpy.data.objects.new('c', cam); sc.collection.objects.link(self.cam); sc.camera = self.cam; cam.sensor_fit = 'VERTICAL'; cam.angle = math.radians(66); cam.clip_start = .05; cam.clip_end = 300; self.cam.rotation_mode = 'XYZ'
+        r = sc.render; r.resolution_x, r.resolution_y = size; r.resolution_percentage = 100; r.use_persistent_data = True; r.film_transparent = False; sc.view_settings.view_transform = 'Raw'; r.image_settings.media_type = 'MULTI_LAYER_IMAGE' if hasattr(r.image_settings, 'media_type') else 'IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'NONE' if 0 else 'ZIP'; sc.view_layers[0].use_pass_z = True; sc.view_layers[0].use_pass_object_index = True; r.threads_mode = 'AUTO'
+        cam = bpy.data.cameras.new('c'); self.cam = bpy.data.objects.new('c', cam); sc.collection.objects.link(self.cam); sc.camera = self.cam; cam.sensor_fit = 'VERTICAL'; cam.angle = math.radians(FOV); cam.clip_start = .05; cam.clip_end = 300; self.cam.rotation_mode = 'XYZ'
         w = self.w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; self.bg = w.node_tree.nodes['Background']; sun = bpy.data.lights.new('sun', 'SUN'); sun.angle = .02; self.sun = bpy.data.objects.new('sun', sun); sc.collection.objects.link(self.sun); self.sun.rotation_euler = (math.radians(40), math.radians(14), math.radians(-28)); sun.color = (1, .93, .82)
 
     def state(self, v):
         """Turn the street into version v."""
         if getattr(self, 'v', None) == v: return
-        self.v = v; cy = self.sc.cycles; f = v == 0; self.coll['first'].hide_render = not f; self.coll['street'].hide_render = f; day = v < 3; cy.samples = 8 if f else max(8, self.spp // 2) if day else self.spp; cy.use_denoising = not f
+        self.v = v; cy = self.sc.cycles; f = v == 0; self.coll['first'].hide_render = not f; self.coll['live'].hide_render = f; day = v < 3; cy.samples = 8 if f else max(8, self.spp // 2) if day else self.spp; cy.use_denoising = not f
         self.sun.data.energy = 3.4 if v in (1, 2) else 0; self.sun.hide_render = not v in (1, 2); self.bg.inputs[0].default_value = (.23, .50, 1, 1) if f else (.42, .60, .95, 1) if day else (.10, .12, .30, 1); self.bg.inputs[1].default_value = .85 if f else .9 if day else .012
         for m in self.M.values():
             for k, x in (('clay', v == 1), ('wet', v >= 4), ('ring', v >= 5), ('on', v >= 3)):
@@ -302,8 +338,18 @@ class Street:
         a = np.asarray(a, np.float32); a = np.repeat(a[..., None], 3, 2) if a.ndim == 2 else a; px = np.ones(a.shape[:2] + (4,), np.float32); px[..., :3] = a[::-1]; im.pixels.foreach_set(px.ravel()); im.update()
         if im.packed_file: im.pack()
 
-    def pose(self, eye, rot): self.cam.location = eye; self.cam.rotation_euler = rot
+    def pose(self, eye, rot):
+        self.cam.location = eye; self.cam.rotation_euler = rot; y = eye[1]
+        for k, e in self.segs: e.hide_render = not (k * P + 54 > y - 6 and k * P - 8 < y + 135)
+        self.endo.hide_render = self.endo.location[1] + END > y + 230
 
+    def lamps(self, y, glow):
+        """The lights that matter to the air near the camera: positions and colours."""
+        out = [((a['p'][0], a['p'][1] + k * P, a['p'][2]), a['c'] * glow.get(a['g'], 1.)) for k, _e in self.segs for a in self.airs[k % 3] if -4 < a['p'][1] + k * P - y < 42]; return np.array([q[0] for q in out], float), np.array([q[1] for q in out], float)
+
+    def drains(self, y): return [(x, v + k * P) for k, _e in self.segs for x, v in self.vents if -1 < v + k * P - y < 45]
+
+    def drive(self, i, at): x, y, yaw = at; e = self.traffic[i]; e.location = (x, y, 0); e.rotation_euler = (0, 0, yaw)
     def play(self, S):
         """S: what the song does now (film.py): glow {group: gain}, hop, bounce, level (7 x 12), board."""
         g = S['glow']
@@ -311,7 +357,7 @@ class Street:
             for m in self.movers:
                 if m['kind'] == 'sign': self.M[m['key']].sw['on'].default_value = g[m['group']]
             for k in ('shop', 'lamp', 'bulb', 'tail', 'head'): self.M[k].sw['on'].default_value = g[k]
-            self.M['room'].sw['on'].default_value, self.M['roomb'].sw['on'].default_value = g['room'], g['roomb']; self.put(self.level, S['level'][::-1]); self.put(self.boardim, S['board'])
+            self.M['room'].sw['on'].default_value, self.M['roomb'].sw['on'].default_value = g['room'], g['roomb']; self.put(self.level, S['level'][::-1]); [setattr(self.M[k].sw['on'], 'default_value', S['say'].get(k, 0.)) for k, _y, _e in self.boards]
         for i, m in enumerate(self.movers):
             x, y, z = m['at']
             if m['kind'] == 'car': b = S['car'][i % 2]; m['e'].location = (x, y, z + .10 * b); m['e'].rotation_euler = (math.radians(1.6 * b * (1 if i % 4 < 2 else -1)), math.radians(1.2 * b * m['side']), 0)
