@@ -82,7 +82,7 @@ class Map:
         b.inputs['Roughness'].default_value = .85; b.inputs['Specular IOR Level'].default_value = .15; return m
 
     def name(self, text, at, width, turn=0., lean=1.25, tall=None):
-        c = bpy.data.curves.new('name', 'FONT'); c.body = text; c.font = bpy.data.fonts.load(os.path.join(FONTS, 'Montserrat-ExtraBold.ttf')); c.align_x = 'CENTER'; c.extrude = .11; c.bevel_depth = .016; c.bevel_resolution = 4; c.resolution_u = 24; c.space_character = 1.02; o = bpy.data.objects.new('name', c); bpy.context.scene.collection.objects.link(o); c.materials.append(T.mat('name', (.97, .94, .88), .28, coat=.6, glow=.9)); bpy.context.view_layer.update(); k = width / o.dimensions.x
+        c = bpy.data.curves.new('name', 'FONT'); c.body = text; c.font = bpy.data.fonts.load(os.path.join(FONTS, 'Montserrat-ExtraBold.ttf')); c.align_x = 'CENTER'; c.extrude = .11; c.bevel_depth = .016; c.bevel_resolution = 4; c.resolution_u = 24; c.space_character = 1.02; o = bpy.data.objects.new('name', c); bpy.context.scene.collection.objects.link(o); c.materials.append(T.mat('name', (.97, .94, .88), .28, coat=.6, glow=.4)); bpy.context.view_layer.update(); k = width / o.dimensions.x
         o.scale = (k, k * (tall or 1), k); o.location = (*at, float(self.height(*at)) + .15); o.rotation_euler = (lean, 0, turn); return o
 
     def things(self, only=None):
@@ -119,7 +119,7 @@ def labels(out, png, put, size, mode, loud=None):
         q = it.get('size', 4.2); p = wc(s, s.camera, at + Vector((0, -.62 * q, 0)));
         if not (-.1 < p.x < 1.1 and 0 < p.y < 1): continue
         big, small = (66, 44) if it['thing'] == loud else (0, 36 if mode == 'near' else 29)
-        x, y = p.x * W + it.get('nudge', (0, 0))[0] * k, (1 - p.y) * H + (it.get('nudge', (0, 0))[1] + (70 if it['thing'] == loud else 0)) * k; rows = ([(it['text'], F('Montserrat-ExtraBold.ttf', big), (255, 255, 255, 255))] if big else []) + [('%s  %s' % (it['town'], it['year']) if big else it['town'], F('Inter-Bold.otf', small), (255, 205, 120, 255) if big else (255, 255, 255, 255))] + ([] if big else [(it['year'], F('Inter-Bold.otf', small), (255, 205, 120, 255))])
+        x, y = p.x * W + it.get('nudge', (0, 0))[0] * k, (1 - p.y) * H + (it.get('nudge', (0, 0))[1] + (70 if it['thing'] == loud else 0)) * k; rows = ([(q_, F('Montserrat-ExtraBold.ttf', big), (255, 255, 255, 255)) for q_ in __import__('textwrap').wrap(it['text'], 20)] if big else []) + [('%s  %s' % (it['town'], it['year']) if big else it['town'], F('Inter-Bold.otf', small), (255, 205, 120, 255) if big else (255, 255, 255, 255))] + ([] if big else [(it['year'], F('Inter-Bold.otf', small), (255, 205, 120, 255))])
         for t, f, col in rows:
             w = f.getlength(t); x0 = min(max(x, w / 2 + 40 * k), W - w / 2 - 40 * k); a.text((x0, y), t, font=f, fill=255, anchor='mt', stroke_width=int(3 * k)); b.text((x0, y), t, font=f, fill=col, anchor='mt'); y += f.size * 1.16
     soft = sh.filter(ImageFilter.GaussianBlur(9 * k)).point(lambda v: min(255, int(v * 1.5))); im.paste((0, 0, 0), mask=soft.point(lambda v: int(v * .72))); im.paste(ink, mask=ink); im.save(out, quality=95, subsampling=0)
