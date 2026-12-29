@@ -40,18 +40,18 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-31T12:30:00-05:00"
         }
       ],
       "captions": {
         "instagram": "what is actually making you move in Won't Be the Same Again. one part at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -366,7 +366,17 @@
       "first_comment": "Myth of Sisyphus – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
@@ -411,7 +421,17 @@
       "first_comment": "🎧 Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "same song, five rooms. Talk changes more than you'd think\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #mixing #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
@@ -456,7 +476,17 @@
       "first_comment": "Hair of the Dog – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the street signs are the real track names in Hair of the Dog. yes some of them are just called audio\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Hair of the Dog — Close Quarters · EDUCATION"
       },
