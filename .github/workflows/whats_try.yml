@@ -1,6 +1,6 @@
 # Draws studio/whats/candy_film.py on runners: only a push to the branch whats-try that changes studio/whats/want.json
 #   {"id": "t1", "scale": 100, "spp": 12, "frames": "18-48,195-225", "jobs": 6, "par": 2, "old": [123], "join": "18-48,195-225"}
-# frames: what to draw (B is not drawn in A-B), dealt out over that many jobs, par (at most 3) at a time; old: earlier runs whose pictures are used too;
+# frames: what to draw (B is not drawn in A-B), dealt out over that many jobs, par (at most 3) at a time; old: earlier runs whose pictures are used too, and not drawn again;
 # join: stretches to put together with words and song, or "all". They come back on the branch whats-out-<id>, with two of the pictures. Nothing is posted.
 name: whats try
 on:
@@ -14,16 +14,20 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs: {jobs: "${{ steps.p.outputs.jobs }}", id: "${{ steps.p.outputs.id }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}", join: "${{ steps.p.outputs.join }}", par: "${{ steps.p.outputs.par }}"}
+    permissions: {contents: read, actions: read}
+    env: {GH_TOKEN: "${{ github.token }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/whats}
       - id: p
         run: |
+          touch have.txt; for r in $(jq -r '.old[]?' studio/whats/want.json | grep -E '^[0-9]+$'); do gh run download "$r" -p 'draw-*' -D "$RUNNER_TEMP/d$r" && find "$RUNNER_TEMP/d$r" -name '*.png' -size +100k -printf '%f\n' >> have.txt; done; wc -l have.txt >&2
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, re
           w = json.load(open('studio/whats/want.json')); F = []
           for x in filter(None, w.get('frames', '').split(',')):
               m = re.fullmatch(r'(\d+)(?:-(\d+))?', x); F += list(range(int(m[1]), int(m[2]))) if m[2] else [int(m[1])]
+          have = {int(x[:5]) for x in open('have.txt')}; F = [f for f in F if f not in have]
           k = max(1, min(int(w['jobs']), len(F) or 1)); print('jobs=' + json.dumps([','.join(map(str, F[i::k])) for i in range(k)] if F else []))
           print('id=' + re.sub('[^a-z0-9]', '', w['id'])); print('scale=%d' % w['scale']); print('spp=%d' % w['spp']); print('par=%d' % min(3, int(w.get('par', 1)))); print('old=' + ' '.join(str(int(x)) for x in w.get('old', []))); print('join=' + re.sub('[^a-z0-9,-]', '', w.get('join', '')))
           P
@@ -41,7 +45,10 @@ jobs:
       - run: |
           bash scripts/apt_install.sh libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1
           pip install -q "bpy==5.3.1" opencv-python-headless scikit-image scipy moderngl pillow
-          python -u studio/whats/candy_film.py --frames "$F" out --scale "$SCALE" --spp "$SPP" 2>&1 | grep -E "@@|rror|File|line" || true
+          mkdir -p out; for go in 1 2 3 4 5; do                       # Blender has hung on a runner without a word: no new picture for 9 minutes and it is started again, where it was
+            python -u studio/whats/candy_film.py --frames "$F" out --skip --scale "$SCALE" --spp "$SPP" > log.txt 2>&1 & P=$!; touch mark
+            while kill -0 $P 2>/dev/null; do sleep 15; [ -n "$(find out -name '*.png' -newer mark -print -quit)" ] && touch mark; [ $(( $(date +%s) - $(stat -c %Y mark) )) -gt 540 ] && { echo "@@ stuck, again"; tail -5 log.txt; kill -9 $P || true; break; }; done
+            wait $P && ok=1 || ok=0; grep -E "@@|rror|File|line" log.txt || true; [ $ok = 1 ] && break; done
           ls out | wc -l; [ -n "$(ls out)" ]
       - uses: actions/upload-artifact@v4
         if: always()

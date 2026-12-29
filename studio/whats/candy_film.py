@@ -38,6 +38,7 @@ def main():
     a = sys.argv[1:]; opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d; scale, spp = opt('--scale', 100), opt('--spp', 12)
     if a[0] == '--frames': F, D = [int(x) for x in a[1].split(',')], a[2]
     else: x, y = a[0].split('-'); F, D = list(range(int(x), min(int(y), N))), a[1]
+    if '--skip' in a: F = [f for f in F if not (os.path.exists(os.path.join(D, '%05d.png' % f)) and os.path.getsize(os.path.join(D, '%05d.png' % f)) > 1000)]          # start again where it stopped
     os.makedirs(D, exist_ok=True); bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'; V = mathutils.Vector; Q = mathutils.Quaternion; unit, rgb = K.unit, K.rgb; AZ = K.AZ; H = 1.2; shot = [None]; made = {}
 
     class Shot:

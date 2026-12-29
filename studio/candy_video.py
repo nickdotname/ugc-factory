@@ -79,10 +79,11 @@ def join(d, song_dir, out, a=0, b=N):
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, 'a.wav'); sound(wav)
         if (a, b) != (0, N): w2 = os.path.join(tmp, 'b.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % (a / FPS), '-t', '%.4f' % ((b - a) / FPS), '-i', wav, w2], check=True); wav = w2
-        e = T.encoder(out, wav, 15)
+        e = T.encoder(out, wav, 15, '38M')
         for i in range(a, b):
             im = cv2.imread(F[i])[..., ::-1]
             if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
+            im = cv2.addWeighted(im, 1.7, cv2.GaussianBlur(im, (0, 0), 1.1), -.7, 0)          # the denoiser is soft; before the words, which need none
             e.stdin.write(np.ascontiguousarray(cr(finish(im, i), i)).tobytes())
         e.stdin.close(); assert e.wait() == 0
 
