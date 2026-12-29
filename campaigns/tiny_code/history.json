@@ -6738,8 +6738,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-90ad6a7b-1f48-4e9f-a0d3-f50e5896554f",
+      "post_ids": {
+        "tinycode_ig": "igo-90ad6a7b-1f48-4e9f-a0d3-f50e5896554f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
