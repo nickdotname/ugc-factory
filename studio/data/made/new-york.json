@@ -1,0 +1,152 @@
+{
+ "title": "NEW YORK",
+ "hook": "Everything in this video was invented in New York.",
+ "about": "Ten things invented in New York State drop onto the town each one comes from, on real satellite land.",
+ "song": {
+  "slug": "myth-of-sisyphus",
+  "drop": 40.28
+ },
+ "centre": [42.75, -75.75],
+ "outline": "new-york-outline.json",
+ "ground": [
+  {
+   "name": "near",
+   "at": [40.76, -73.95],
+   "half": 40,
+   "px": 8192,
+   "cuts": 4,
+   "cells": 1024,
+   "dem": 1200
+  },
+  {
+   "name": "state",
+   "at": [42.75, -75.75],
+   "half": 360,
+   "px": 8192,
+   "cuts": 4,
+   "cells": 3000,
+   "dem": 1200
+  },
+  {
+   "name": "far",
+   "at": [42.75, -75.75],
+   "half": 1200,
+   "px": 4096,
+   "cuts": 3,
+   "cells": 1500,
+   "dem": 300
+  }
+ ],
+ "items": [
+  {
+   "thing": "wings",
+   "text": "buffalo wings",
+   "town": "Buffalo",
+   "year": "1964",
+   "at": [42.8864, -78.8784],
+   "size": 4.9
+  },
+  {
+   "thing": "jelly",
+   "text": "that wobbly dessert",
+   "town": "Le Roy",
+   "year": "1897",
+   "at": [42.9775, -77.9922],
+   "stand": [0.3, -0.6],
+   "size": 4.9
+  },
+  {
+   "thing": "camera",
+   "text": "the roll-film camera",
+   "town": "Rochester",
+   "year": "1888",
+   "at": [43.1566, -77.6088],
+   "stand": [1.2, 2.2],
+   "size": 4.9
+  },
+  {
+   "thing": "nuggets",
+   "text": "chicken nuggets",
+   "town": "Ithaca",
+   "year": "1963",
+   "at": [42.444, -76.5019],
+   "stand": [-2.2, 0.6],
+   "size": 4.6
+  },
+  {
+   "thing": "trainer",
+   "text": "the flight simulator",
+   "town": "Binghamton",
+   "year": "1929",
+   "at": [42.0987, -75.918],
+   "stand": [1.4, -0.6],
+   "size": 4.6
+  },
+  {
+   "thing": "scope",
+   "text": "tennis, the video game",
+   "town": "Upton",
+   "year": "1958",
+   "at": [40.8695, -72.8868],
+   "size": 4.6,
+   "stand": [1.0, -1.0]
+  },
+  {
+   "thing": "aircon",
+   "text": "the modern air conditioner",
+   "town": "Brooklyn",
+   "year": "1902",
+   "at": [40.7145, -73.934],
+   "size": 4.0,
+   "stand": [-4.2, -2.2]
+  },
+  {
+   "thing": "deck",
+   "text": "hip hop",
+   "town": "the Bronx",
+   "year": "1973",
+   "at": [40.847, -73.9247],
+   "size": 4.0,
+   "stand": [-1.6, 4.0]
+  },
+  {
+   "thing": "chair",
+   "text": "this chair",
+   "town": "Westport",
+   "year": "1903",
+   "at": [44.182, -73.433],
+   "size": 5.2
+  },
+  {
+   "thing": "roll",
+   "text": "the toilet paper roll",
+   "town": "Albany",
+   "year": "1891",
+   "at": [42.6526, -73.7562],
+   "size": 4.6
+  }
+ ],
+ "name": {
+  "at": [-1.5, -1],
+  "width": 47,
+  "end": [-8, 25],
+  "end_width": 44
+ },
+ "cams": {
+  "name": [
+   [0, -52, 62],
+   [0, -1.5, 0],
+   50
+  ],
+  "two": [
+   [-21.2, -15.5, 17.5],
+   [-21.4, 0.6, 1.0],
+   50
+  ],
+  "wide": [
+   [0.6, -61, 70],
+   [0.6, -1, 0],
+   50
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE".
+# Results: branch swarm-earth-out. Nothing is posted.
+name: made-try
+on:
+  push:
+    branches: [swarm-earth-try]
+permissions:
+  contents: write
+concurrency: {group: made-try, cancel-in-progress: false}
+jobs:
+  ground:
+    if: startsWith(github.event.head_commit.message, 'ground ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {M: "${{ github.event.head_commit.message }}", T: "${{ github.token }}"}
+        run: |
+          P=$(printf '%s' "$M" | head -1 | cut -d' ' -f2 | tr -cd 'a-z-')
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" rasterio
+          python -u scripts/build_made.py ground "studio/data/made/$P.json" out && ls -la out
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"
+          git clone -q --depth 1 --branch swarm-earth-out "$url" o 2>/dev/null || { git init -q -b swarm-earth-out o; git -C o remote add origin "$url"; }
+          cp out/* o/; git -C o add -A; git -C o commit -qm "ground $P"; git -C o push -q origin swarm-earth-out
