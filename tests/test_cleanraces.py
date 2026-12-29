@@ -47,7 +47,7 @@ def test_wired_and_no_more_posts():
     assert by['vacuum']['per_night'] == 2 and not by['vacuum'].get('paused') and by['mazerun']['per_night'] == 0
     q = yaml.safe_load(_rd('campaigns', 'algo_races', 'config.yaml')); assert sum(q['selection']['style_quota'].values()) == q['posting']['posts_per_day'] == 11 and q['selection']['style_quota']['vacuum'] == 2
     for s in ('mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest'):
-        assert by[s]['trial'] and by[s]['per_night'] == 1 and "VISUAL['%s'] = '%s_video.py'" % (s, s) in _rd('studio', 'nightly.py')
+        assert by[s]['trial'] and by[s]['per_night'] == (2 if s == 'mower' else 1) and "VISUAL['%s'] = '%s_video.py'" % (s, s) in _rd('studio', 'nightly.py')
         if by[s].get('paused'): assert s not in q['selection']['style_quota']
         blocks = _rd('campaigns', 'algo_races', 'captions', s + '.txt').strip().split('\n---\n'); assert len(blocks) >= 5 and yaml.safe_load(_rd('campaigns', 'algo_races', 'keywords.yaml'))[s]
         for b in blocks: hook, credit = b.strip().split('\n'); assert '?' not in hook and not re.search(r'comment|tag ', hook) and credit.startswith('\U0001f3a7 {name} \u2013 @close__quarters #')
