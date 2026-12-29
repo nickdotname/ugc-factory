@@ -55,7 +55,7 @@ jobs:
         env: {T: "${{ github.token }}"}
   draw:
     needs: plan
-    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film'
+    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film' || needs.plan.outputs.what == 'tips'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.wide) }}", matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
@@ -72,7 +72,7 @@ jobs:
       - if: needs.plan.outputs.what == 'stills'
         run: bash studio/sixasks/keep.sh out "stills/$GITHUB_RUN_ID"
         env: {T: "${{ github.token }}"}
-      - if: always() && needs.plan.outputs.what == 'film'
+      - if: always() && (needs.plan.outputs.what == 'film' || needs.plan.outputs.what == 'tips')
         uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.part }}", path: out, retention-days: 3, if-no-files-found: error, compression-level: 0}
   join:
@@ -97,4 +97,21 @@ jobs:
           git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have
           python -u studio/sixasks/film.py join --parts parts --voice "${{ needs.plan.outputs.arg }}" --have have --out out --until ${{ needs.plan.outputs.until }}; ls -la out
       - run: bash studio/sixasks/keep.sh out "film/$GITHUB_RUN_ID"
+        env: {T: "${{ github.token }}"}
+  tips:
+    needs: [plan, draw]
+    if: ${{ !cancelled() && needs.plan.outputs.what == 'tips' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "studio/sixasks\nstudio/songs\nscripts\nfonts"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {path: parts, merge-multiple: true}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg; pip install -q opencv-python-headless pillow scipy numba soundfile
+          python -u studio/sixasks/tip.py "${{ needs.plan.outputs.arg }}" parts out; ls -la out
+      - run: bash studio/sixasks/keep.sh out "tips"
         env: {T: "${{ github.token }}"}

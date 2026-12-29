@@ -1,0 +1,68 @@
+{
+ "road": {
+  "old": 3,
+  "new": 4,
+  "frames": [
+   300,
+   366,
+   516
+  ],
+  "song": "epilogue-dismissal",
+  "at": 105.0,
+  "name": "Epilogue: Dismissal",
+  "top": "your AI road looks like this",
+  "ask": [
+   "stop saying \"wet\"",
+   "say this instead"
+  ],
+  "say": [
+   "wet roughness map:",
+   "low spots are mirrors,",
+   "the rest just damp"
+  ]
+ },
+ "light": {
+  "old": 2,
+  "new": 3,
+  "frames": [
+   690,
+   756,
+   906
+  ],
+  "song": "subway-maintenance",
+  "at": 59.25,
+  "name": "Subway Maintenance",
+  "top": "your AI city looks like this",
+  "ask": [
+   "stop saying \"night\"",
+   "say this instead"
+  ],
+  "say": [
+   "switch the sun off.",
+   "signs, windows and lamps",
+   "are the only lights"
+  ]
+ },
+ "speed": {
+  "old": 5,
+  "new": 6,
+  "frames": [
+   96,
+   162,
+   312
+  ],
+  "song": "prologue",
+  "at": 67.07,
+  "name": "Prologue: Before",
+  "top": "your AI scene looks parked",
+  "ask": [
+   "stop saying \"faster\"",
+   "say this instead"
+  ],
+  "say": [
+   "slow shutter.",
+   "the street smears,",
+   "the scooter stays sharp"
+  ]
+ }
+}
