@@ -88,9 +88,10 @@ def main():
         parts = a[a.index('--join') + 1].split(','); lst, wav = out + '.txt', out + '.wav'; print(sound(R, world.sfx, song_dir, wav))
         with open(lst, 'w') as f: f.write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-maxrate', '24M', '-bufsize', '48M', '-pix_fmt', 'yuv420p', '-r', '30', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True); os.remove(lst); os.remove(wav); return
-    scr = F.Screen(world, R); one_triangle(scr.sh); scr.sh.set(uTags=tags(M.TAGS)); caps = T.Words([], 1500); lines = R.captions(); big = os.path.join(F.FONTS, 'Montserrat-ExtraBold.ttf'); go = world.title_off
+    scr = F.Screen(world, R); one_triangle(scr.sh); scr.sh.set(uTags=tags(M.TAGS)); caps = T.Words([], 1500); lines = R.captions(); SUB = F.SUB; big = os.path.join(F.FONTS, 'Montserrat-ExtraBold.ttf'); go = world.title_off
 
     def picture(t):
+        F.SUB = SUB * 3 if any(a <= t <= b for a, b in world.fast) else SUB      # more exposures where things fly, so that they blur instead of doubling
         img = scr.draw(t); back = R.dur - .20
         k = max(1 - np.clip((t - go) / .12, 0, 1), np.clip((t - back) / .18, 0, 1))
         if k > 0:

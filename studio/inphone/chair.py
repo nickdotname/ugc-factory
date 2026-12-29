@@ -72,7 +72,7 @@ class World:
     def __init__(self, R):
         self.R = R; s = R.sung; L = self.L = R.starts; e = R.dur; D = R.D
         self.threw, self.andd, self.regret, self.life, self.c1, self.give, self.fk, self.c3, self.just, self.night, self.sit, self.here, self.trying, self.another, self.beer = s('threw'), s('and'), s('regretting'), s('life'), s('care'), s('give'), s('fuck'), s('care', 1), s('just'), s('night'), s('sitting'), s('here'), s('trying'), s('another'), s('beer')
-        self.i1 = s("don't"); self.says = [t for hf in R.rows[3:6] for r in hf['rows'] for _w, t in r]; self.title_off = L['hamper'] - .15; self.go = self.i1 - .22; self.back = self.just + .05
+        self.i1 = s("don't"); self.says = [t for hf in R.rows[3:6] for r in hf['rows'] for _w, t in r]; self.title_off = L['hamper'] - .15; self.go = self.i1 - .22; self.back = self.just + .05; self.fast = [(x - .08, x + .62) for x in (self.threw, self.another)] + [(self.andd - .02, self.regret), (self.night - .3, self.sit + .02), (self.go, self.go + .28), (e - .4, e)]
         self.sfx = [('whoosh', self.threw - .12, 1.), ('thud', self.threw + .10, .5), ('whoosh', self.another - .12, .9), ('thud', self.another + .10, .4)] + [('tick', x, .8) for x in np.arange(.2, D - .2, .5)]
 
     def at(self, t):
