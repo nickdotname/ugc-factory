@@ -53,7 +53,7 @@ def test_b8_is_not_the_corner(monkeypatch):
     for good in ("bottom left, no explanation", "second column ok", "just B8", "B8 ok"):
         assert answer(p, "B8", good, monkeypatch=monkeypatch)[0] == good, good
     assert answer(p, "K4", "K4 with confidence", monkeypatch=monkeypatch) == (None, [])      # no such square: saying anything would judge it
-    assert answer(p, "the corner one is up to something", "that corner has a lawyer", monkeypatch=monkeypatch)[0]    # they said corner
+    assert answer(p, "is the corner one up to something", "that corner has a lawyer", monkeypatch=monkeypatch)[0]    # they said corner
 
 
 def test_answers_never_reach_the_model():
@@ -74,8 +74,8 @@ def test_other_formats_say_what_is_there(monkeypatch):
     assert "he has work" in post("notes_her", {}, {"caption": "a handprint. he has work"}).about
     assert "montserrat" not in post("producer", {}, {"caption": "montserrat"}).about                                        # a font, not words on screen
     race = post("vacuum")
-    assert answer(race, "you missed a spot", "top left. it haunts me", "it haunts me", monkeypatch=monkeypatch)[0] == "it haunts me"
-    assert answer(race, "the orange one gave up", "orange has a family to think about", monkeypatch=monkeypatch)[0]
+    assert answer(race, "why did you miss a spot", "top left. it haunts me", "it haunts me", monkeypatch=monkeypatch)[0] == "it haunts me"
+    assert answer(race, "why did the orange one give up", "orange has a family to think about", monkeypatch=monkeypatch)[0]
 
 
 def test_a_skip_is_never_posted():
@@ -102,11 +102,11 @@ def test_a_reply_never_says_where_the_odd_one_is(monkeypatch):
     boats = post("spinodd", plan={"line": "One of these boats is turning the wrong way."})
     for bad in ("they’re blending in by hanging out with the text", "he's hiding by the title", "the odd one is right next to the words", "it's just sitting there"):
         assert F.places_it(bad), bad
-        assert answer(boats, "the one up there", bad, monkeypatch=monkeypatch)[0] is None
+        assert answer(boats, "is it the one up there", bad, monkeypatch=monkeypatch)[0] is None
     for good in ("you counted out loud, didn't you", "you sound extremely sure. illusions beware", "that's a bold E7, not even a hesitation", "take your time, it's friday"):
         assert not F.places_it(good), good
-    assert answer(boats, "found it", "you counted out loud, didn't you", monkeypatch=monkeypatch)[0] == "you counted out loud, didn't you"
-    assert answer(post("plow"), "the green one", "he's hiding from his boss", monkeypatch=monkeypatch)[0]          # only in a hunt
+    assert answer(boats, "how many are there", "you counted out loud, didn't you", monkeypatch=monkeypatch)[0] == "you counted out loud, didn't you"
+    assert answer(post("plow"), "where is the green one", "he's hiding from his boss", monkeypatch=monkeypatch)[0]          # only in a hunt
 
 
 def test_a_film_made_by_hand_has_its_own_facts(tmp_path):
