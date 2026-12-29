@@ -1,11 +1,11 @@
 # The wall film of @physics.bounce.lab (studio/wreck_video.py) for review: pushes to wreck-try only. The commit message says what:
-# "stills 0,120,300" or "video". Results are artifacts of the run. Nothing is posted.
+# "stills 0,120,300" or "video". Results go to the branch wreck-out. Nothing is posted.
 name: wreck-try
 on:
   push:
     branches: [wreck-try]
 permissions:
-  contents: read
+  contents: write        # the results go to the branch wreck-out, like the other *-try workflows
 concurrency:
   group: wreck-try
   cancel-in-progress: false
@@ -59,3 +59,22 @@ jobs:
           else python studio/wreck/draw.py plan/run.npz "$ROOM" "$(printf 'out/%s_%04d.mp4' "$ROOM" "$LO")" --frames "$LO,$HI"; fi
       - uses: actions/upload-artifact@v4
         with: {name: "drawn-${{ matrix.part.room }}-${{ matrix.part.lo }}", path: out, retention-days: 3}
+  out:
+    needs: [ask, draw]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
+      - name: join and publish to wreck-out
+        env: {MODE: "${{ needs.ask.outputs.mode }}", FRAMES: "${{ needs.ask.outputs.frames }}"}
+        run: |
+          pip install -q "numpy<2.3" pillow imageio-ffmpeg; mkdir -p out plan; cp all/run.npz plan/
+          command -v ffmpeg || sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          if [ "$MODE" = stills ]; then python studio/wreck_video.py sheet plan all out/wreck.jpg --frames "$FRAMES"
+          else python studio/wreck_video.py join plan all out/wreck.mp4; fi
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd out; git init -q -b wreck-out; git add -A; git commit -qm "$MODE $FRAMES"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wreck-out
