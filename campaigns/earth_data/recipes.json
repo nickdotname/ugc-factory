@@ -9409,6 +9409,187 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_track_936437.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "track",
+   "seed": 936437,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": 11.95,
+    "lap_frames": 25.35,
+    "seconds": 15.23
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "iss",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlctO6zAQhhUewc4T4AlrGmJ3SyoRZ4mNoO6ul7PpWVHnBWj6BrQPzIxjN7BA6JwFlazIk1v95fs9zW559s1gMylsHOx+OJmfr3KruW/5MtxpCr5u4b0VWE4KZjX0LfQO72e1yn0L+ym8QjaRzGCp8UhPPdJVvir4Y3wJM5KFeTaBatNUK4g/VwOrIbv/dqn/NH7gWmtIXNxMYaeQhcoJLvWGMAMXN8WVuYF9C2/EhRRXRnGv49dYYhm5uG1YLXnieu4uxBWkJF8qx/luGnzh4kkQopEvI8FPifQ1J5W48pXmG40vZAZCqZIviWiRq6zIl/k9rjQJvjoXfdlGYNiiLwqbCNkLOSxw5eB1zGGNYVP4bACBUCZfGMLZ6Es8XSyH3CeuJyf7xFU24BuB7ihsuTDEhUMs86yUYRMhl4og5gsXtyNX9efl4vtLENdC9jpyda45Oj5w2Qbw/MCFvrDcRS7yZZVYyXMOhVWfuOYX218+NEDyNZeHhTxtB66qc+q4le/EBYjfO3lwD3tAX2KNIAq6+dkXaYp946uv3+qH16UQdw9iJq6jr5aPXORInv4CcUmxcc1pK48L6odWFQcnj472V0mdgf4C/JBDYDPUN3KNvm55hfsrzf+D6wPThwh7",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_track_319246.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "track",
+   "seed": 319246,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "caption": "one day of the Hubble telescope",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "28.5\u00b0",
+     "s": "28.5\u00b0",
+     "n2": "28.5\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": 75.15,
+    "lap_frames": 17.19,
+    "seconds": 10.87
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "subject": "hubble",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrFlE1u2zAQhU+bos4BbFg5wKhW9h7DCroVnRhdtqQsb9uIrNdVQTonkI5g9JFUFAVFA2RTAbPQ6IeaD+/N685t969yxv70ZSrT33nqhqfOKP2g47WVvMukzmvfNrxJijKXZm8vT91iRrutUHltvnTdL+JElPdit1V403yd84rFJ7KncMgjp0u2x3i+w0/1cRjGtWfXvTHqu+ptLq3MoW7DSK4Waiv1Vvr2NwMEXGWuwJUuSWTgUiW4Go5t+eC57I85fSSx4oGLlmwii7PmoE1lJ+GCXpHLynV5p/V94GpI3Cp7wFPPRQkDSkGyz+BK6ZpxDTT/1fcrtF6vwGJk0OvUc2lwHd00XHvdnnu94ENb6aiXWBXABNrl3HJCxc0GjIGLOdlAIJAGvRa8JNTIh2nPBR8eJvOhDnbyI9XeWn0LH+Y1oNRd1Ivkrahzjnpx4vVC+a+wXwl7Hx5H+/XCpfVEeg37BR9CAhvbhjaZspW1VeC6jlxC+/0iilz5LnBd0Qz7lbpT9CHRKy4zjQ/Hefi49nm4D22D0EMeqp5rtihuGFy114vWSSoy7rm+fXjlQ5kC045z4z9x2fbk628uVyMDfR4+c/k8VHnkmoNLZr0PMbkMPrw861WshtxIR3q1getlmPadw/8BM4iSBQ==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_track_99750.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "track",
+   "seed": 99750,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "your phone finds you with these",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "54.8\u00b0",
+     "s": "54.8\u00b0",
+     "n2": "56.4\u00b0",
+     "k": 6,
+     "t": 2
+    },
+    "lon0": -130.64,
+    "lap_frames": 160.27,
+    "seconds": 12.83
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "gps",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlEGSnDAMRa05AZIvgCUOANjsge7sk8wFcv9T5Ms2PVM1M4tUKh2qq8tGWOjxpR/C15eorqpJVS0M7Ra9BZdJjsKzr3kWWYsd5luONIrdiiwWKGFNY8zHJDPOSt2KrcVPjeTbpNKS+Np4bO9hy/dvv7i/bGAa6Krhr6/PuOhKrsfE69ZKcsbFHG2nQKBzFlo3f76CEO7MHurbFP3U3DFpbEki7reEgSTnzZbncV0xbnp1LhCdWEfXixogipzCQAReFNy4QlVkhqCx65XaR6gZU9TDaLy4buV/cAU53rjiWvJtsx+Tc70YGPGDoF7fioZEiyLkerlGCaRTFahpZ5foRpp7HwbWXPJOT+Ia3nGhCdfN2mgki2fJr60tI2mxn5udtQ8XyyeQzXYOhFCO5wYWJOSRxaEkXVyOdnGVM/8jLvrARQO/843ikj368MixcZH1WatcKBuNBxux71xDEaSG0Rv8a1T59NILrfvoQ875nnd+Dhde/oiaz1fnYkXvbdbakiI71PRyFq8PUKvREsUtxa1S/aB5hl1IFT3Z52tRTtOyd6676/UMLmZWSf4/PHz+4YcmZ7m9btU3MhwAVml1vjgJoHjN1SojzNx9Q32+KElI0EikctW5u3we1NBrvkoZiP+Q6zdN0GDA",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "full_ride",
+   "file": "full-ride_s02_track_76728.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "track",
+   "seed": 76728,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "caption": "one Starlink launch, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "82.7\u00b0",
+     "s": "82.7\u00b0",
+     "n2": "82.7\u00b0",
+     "k": 24,
+     "t": 15
+    },
+    "lon0": -121.21,
+    "lap_frames": 22.93,
+    "seconds": 13.9,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "starlink",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF0zFz2jAUB/AjH8HiG0jsgGW6NtQ2dAtgyYzJFUvuFpLGElvLXZBZO5B83D5JBveuZGjvQu80WH6yrJ//z50+6rwxgnEUziPsRvDR3RyQq2MVLaZkO0W3buWsl2yn5McHdANrekG2JNvP6G7U6XeD6x59mJD1CN12belTejUbkYeJe4qENwSm9imYLiJY7K/hRTTLkzVpDjMgwTXpvH3UvxpnXacqWi3Z49K70GzElE5/OuYgClgudmVvO7WuWY9VUjzm6J64EueFTNYj74oZi7+lQeNK4kWKT64vKb27nKu56CMitHgusXPh+YQbrXYlgekwRVUJLqha13zEK8mfS3Fv80KMsyJnT7l3JVmerTg+uVbnXcGY4HH76nfNi0gtjKbexaQyG3Uo7ZRyppQ8bLwrKXLx9BWYHFxhGoML4nMuvKB0lbKCHz9OFGetK8z+jwtb1+bo4qre1wc3pSn0ZP26lwfriqEna13vNP/e7dCEFbIyyueFs5gJIY4Z4Sxlv7noKk9aF72Yi0qt6k2bV12DpclLlgaYL9q6Cl5pXUOa1pUmQiqhq510eSXg4lVOGxeoeXi+D9/bRU+bO9c+dq6QS5uXd0WcQ151bcwGXHBUpbR60ca7ciFNqSrnyiLBpKjE0cVtT7auyYVcQ4xh/yH+My/r2rcuYV174/KynWaMqbXPi3FZGKWq0gdUQJcK0YSesdYF+2cTf//f/q9fRqtEUg==",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -9832,7 +10013,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": 2,
    "track": null,
@@ -9848,7 +10029,7 @@
    "sides": 2,
    "track": null,
    "under": 4,
-   "drops": 5,
+   "drops": null,
    "people": 9,
    "drain": 2,
    "fits": 4,
@@ -9861,6 +10042,7 @@
    "track"
   ],
   "winners": [
+   "drops",
    "duel",
    "track"
   ]
