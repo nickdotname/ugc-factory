@@ -10,6 +10,11 @@ DUCK = dict(song='epilogue-dismissal', start=107.192 - 159 / 30, frames=468); RO
 def ease(x): x = min(1, max(0, x)); return x * x * x * (x * (6 * x - 15) + 10)
 
 
+def land(x):
+    """Leaves softly, arrives with some speed left: the arrival is heard and seen on the same frame."""
+    y = min(1, max(0, x)); return .5 * ease(y) + .5 * (1.5 * y * y - .5 * y ** 3)
+
+
 def pose_of(f):
     """Which of the drawn duck pictures frame f shows."""
     if f < OUT[0]: return f % ROCK

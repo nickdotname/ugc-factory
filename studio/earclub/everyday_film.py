@@ -5,7 +5,7 @@ import glob, json, os, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import everyday_plan as PL
-from everyday_plan import ease, FPS, BEAT
+from everyday_plan import ease, land, FPS, BEAT
 W, H = 1080, 1920; HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.path.join(HERE, '..', '..', 'fonts', 'Poppins-Bold.ttf')
 rgb = lambda p: cv2.imread(p)[..., ::-1].astype(np.float32)
 
@@ -41,7 +41,7 @@ class Beds:
             D = (np.maximum(np.abs(s.own - s.bare).max(-1), np.abs(s.sw - s.bare).max(-1)) > 14).astype(np.uint8); D = cv2.morphologyEx(D, cv2.MORPH_OPEN, np.ones((3, 3))) | (q > .5); _, lab = cv2.connectedComponents(D); k = lab[int(s.c[0 if q is s.A else 1][1]), int(s.c[0 if q is s.A else 1][0])]; near = cv2.dilate((q > .5).astype(np.uint8), np.ones((81, 81)))
             s.M.append(cv2.GaussianBlur(cv2.dilate(((lab == k) & (near > 0)).astype(np.uint8), np.ones((9, 9))).astype(np.float32), (0, 0), 2.5)[..., None])
         s.red, s.blue = s.own * s.A[..., None], s.own * s.B[..., None]
-        s.cards = [(0, 105, words('which blanket is longer?', 70, 225)), (152, 246, words('same blanket', 78, 225)), (282, 362, words('your brain stretches\nthe one going away', 66, 205)), (152, 362, words('Prologue: Before\nClose Quarters', 34, 945, 850, 4))]
+        s.cards = [(0, 105, words('which blanket is longer?', 70, 225)), (152, 246, words('same blanket', 78, 225)), (282, 362, words('your brain stretches\nthe one going away', 66, 205)), (403, 499, words('which blanket is longer?', 70, 225)), (152, 362, words('Prologue: Before\nClose Quarters', 34, 945, 850, 4))]
         ov, _ = s.place('red', 1); print('red on blue: left bare %.2f%%, over the edge %.2f%%' % (100 * (s.B * (ov < .5)).sum() / s.B.sum(), 100 * (ov * (s.B < .5)).sum() / s.B.sum())); ov, _ = s.place('blue', 1); print('blue on red: left bare %.2f%%' % (100 * (s.A * (ov < .5)).sum() / s.A.sum()))
 
     def angle(s):
@@ -54,7 +54,7 @@ class Beds:
         a, b = s.c if who == 'red' else s.c[::-1]; t = (-1 if who == 'red' else 1) * s.turn * k; R = cv2.getRotationMatrix2D((float(a[0]), float(a[1])), t, 1); d = b - a; n = np.array([-d[1], d[0]]) / np.hypot(*d); R[:, 2] += d * k + n * np.sin(np.pi * k) * (-46 if who == 'red' else -60)
         L, q = (s.red, s.A) if who == 'red' else (s.blue, s.B); return np.clip(cv2.warpAffine(q, R, (W, H), flags=cv2.INTER_LINEAR), 0, 1), np.maximum(cv2.warpAffine(L, R, (W, H), flags=cv2.INTER_LANCZOS4), 0)
 
-    def ks(s, f): b = f / FPS / BEAT; g = lambda q: ease((b - q[0]) / (q[1] - q[0])); return g(PL.RED) - g(PL.HOME), g(PL.BLUE) - g(PL.HOME)
+    def ks(s, f): b = f / FPS / BEAT; g = lambda q: land((b - q[0]) / (q[1] - q[0])); return g(PL.RED) - g(PL.HOME), g(PL.BLUE) - g(PL.HOME)
 
     def moment(s, f):
         r, u = s.ks(f); near = lambda k: min(1, max(0, 1 - k / .035)); a_own, a_sw, b_own, b_sw = near(r), near(1 - u), near(u), near(1 - r) * (1 - near(u))
@@ -79,7 +79,7 @@ class Tiles:
     def __init__(s, d):
         s.n = PL.DUCK['frames']; s.film = d; s.pics = {}; P = json.load(open(d + '/tiles.json')); s.Hm, _ = cv2.findHomography(np.float32([p[:2] for p in P]), np.float32([p[2:] for p in P])); x = rgb(d + '/tiles_0.png'); s.a0 = s.poly(1, .06); s.b0 = s.poly(-2, .06); ga, gb = [np.array([x[..., c][m > .99].mean() for c in range(3)]) for m in (s.a0, s.b0)]; s.g = np.round((ga + gb) / 2); print('A in the shade', ga.round(2), 'B in the light', gb.round(2), '-> both', s.g)
         e = rgb(d + '/tiles_empty.png'); print('A without the duck', [round(float(e[..., c][s.a0 > .99].mean()), 1) for c in range(3)]); s.A = s.poly(1, .024); s.B = s.poly(-2, .024)
-        s.cards = [(0, 110, words('these two tiles are\nthe same grey', 72, 215)), (162, 258, words('told you', 80, 240)), (300, 366, words('A was a white tile\nthe whole time', 72, 215)), (384, 468, words('now look again', 76, 240)), (162, 366, words('Epilogue: Dismissal  ·  Close Quarters', 34, 1590, W / 2, 4))]
+        s.cards = [(0, 110, words('these two tiles are\nthe same grey', 72, 215)), (162, 258, words('told you', 80, 240)), (300, 366, words('A was a white tile\nthe whole time', 72, 215)), (384, 455, words('now look again', 76, 240)), (461, 599, words('these two tiles are\nthe same grey', 72, 215)), (162, 366, words('Epilogue: Dismissal  ·  Close Quarters', 34, 1590, W / 2, 4))]
 
     def poly(s, j, inset, r=.03):      # a tile's top on the picture, j counted along the floor (B home -2, A 1)
         c = []; i = inset
@@ -95,12 +95,12 @@ class Tiles:
     def frame(s, f):
         x = s.pic(PL.pose_of(f)); inside = lambda a, b: min(1, max(0, (f - a) / (b - a)))
         aA = 1 - inside(PL.OUT[0], PL.OUT[0] + 10) + inside(PL.IN[1] - 10, PL.IN[1]); x = x * (1 - (s.A * aA)[..., None]) + s.g * (s.A * aA)[..., None]; x = x * (1 - s.B[..., None]) + s.g * s.B[..., None]
-        k = ease((f - PL.SLIDE[0]) / (PL.SLIDE[1] - PL.SLIDE[0])) - ease((f - PL.BACK[0]) / (PL.BACK[1] - PL.BACK[0])); s.poly(1, 0); pa = s.at.copy(); s.poly(-2, 0); pb = s.at.copy()
+        k = land((f - PL.SLIDE[0]) / (PL.SLIDE[1] - PL.SLIDE[0])) - ease((f - PL.BACK[0]) / (PL.BACK[1] - PL.BACK[0])); s.poly(1, 0); pa = s.at.copy(); s.poly(-2, 0); pb = s.at.copy()
         if k > 0:
-            j = -2 + 2.03 * k; m = s.poly(j, .02 * (1 - k)); pb = s.at.copy(); land = k > .999; up = min(1, 12 * k, 12 * (1 - k)); sh = cv2.GaussianBlur(cv2.warpAffine(m, np.float32([[1, 0, -5 - 9 * up], [0, 1, 6 + 14 * up]]), (W, H)), (0, 0), 3 + 7 * up) * (.45 * up); x *= (1 - sh * (1 - m))[..., None]
+            j = -2 + 2.03 * k; m = s.poly(j, .02 * (1 - k)); pb = s.at.copy(); home = k > .999; up = min(1, 12 * k, 12 * (1 - k)); sh = cv2.GaussianBlur(cv2.warpAffine(m, np.float32([[1, 0, -5 - 9 * up], [0, 1, 6 + 14 * up]]), (W, H)), (0, 0), 3 + 7 * up) * (.45 * up); x *= (1 - sh * (1 - m))[..., None]
             if up > 0: o = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) * up; o = o[..., None]; x = x * (1 - o) + np.array([255, 214, 40.]) * o
             x = x * (1 - m[..., None]) + s.g * m[..., None]
-            if land and aA > 0: join = np.clip(s.poly(.5, .03) * 1, 0, 1)[..., None] * aA; x = x * (1 - join) + s.g * join
+            if home and aA > 0: join = np.clip(s.poly(.5, .03) * 1, 0, 1)[..., None] * aA; x = x * (1 - join) + s.g * join
         u = 1 - fade(f, 160, 236, 5, 6)
         if u > 0:
             y = Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)); z = Image.new('L', (W, H)); d = ImageDraw.Draw(z); ft = ImageFont.truetype(FONT, 54)
