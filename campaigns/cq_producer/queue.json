@@ -315,18 +315,18 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2027-01-01T16:10:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the street signs are the real track names in Prologue: Before. yes some of them are just called audio\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
