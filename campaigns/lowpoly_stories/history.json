@@ -3053,8 +3053,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-5d54fffe-bce7-4757-92ed-10c001d58d9d",
+      "post_ids": {
+        "lowpoly_ig": "igo-5d54fffe-bce7-4757-92ed-10c001d58d9d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
