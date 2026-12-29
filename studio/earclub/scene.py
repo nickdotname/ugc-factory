@@ -264,4 +264,4 @@ for f in fr:
         R.resolution_percentage = 10; T('10%'); T('10% again'); pose(f + 1); T('10% next pose'); R.resolution_percentage = 100; T('100% 16spp'); S.cycles.adaptive_threshold = .1; T('100% thr .1')
         for m in MATS[:1] + FAR[:1]: m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0
         T('no sss'); MATS[0].node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0; T('no trans'); S.cycles.max_bounces = 3; T('3 bounces'); S.cycles.samples = 8; T('8 spp'); continue
-     q = time.time(); bpy.ops.render.render(write_still=True); print('@@ frame', f, round(time.time() - q, 1), 's', flush=True)
+    q = time.time(); bpy.ops.render.render(write_still=True); print('@@ frame', f, round(time.time() - q, 1), 's', flush=True)
