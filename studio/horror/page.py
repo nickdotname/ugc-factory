@@ -21,6 +21,10 @@ def caption(im, rows, lit, y=300, z=78):
     g = s.filter(ImageFilter.GaussianBlur(12)); return Image.alpha_composite(Image.alpha_composite(im.convert('RGBA'), g), s).convert('RGB')
 
 
+def credit(im, t):
+    s = Image.new('RGBA', (W, H)); ImageDraw.Draw(s).text((540, 1575), t, font=font(36), anchor='mm', fill=(255, 244, 225, 225), stroke_width=4, stroke_fill=(10, 6, 5, 200)); return Image.alpha_composite(im.convert('RGBA'), s).convert('RGB')
+
+
 def eye(d, cx, cy, r, shut, col, back):
     if shut:
         d.arc([cx - r, cy - r * .95, cx + r, cy + r * .55], 20, 160, fill=col, width=13)
