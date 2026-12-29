@@ -1,5 +1,5 @@
 # The lesson, a lyric film for @close__quarters (studio/lesson). Runs only on pushes to lesson-try; the commit message says what:
-# "voice", "stills 0,45,75 50 16" (frames, scale %, samples), "film 75 10 [0-150] [folder]". Results: branch lesson-out. Nothing is posted.
+# "voice", "stills 0,45,75 50 16" (frames, scale %, samples), "film 100 10 [0-150] [rest]". Results: branch lesson-out. Nothing is posted.
 name: lesson-try
 on:
   push:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        env: {M: "${{ github.event.head_commit.message }}"}
+        env: {M: "${{ github.event.head_commit.message }}", T: "${{ github.token }}"}
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'E'
           import json, os, re
@@ -23,6 +23,8 @@ jobs:
           if what == 'slate': f = w[1].split(','); assert all(x.isalnum() for x in f); jobs = [' '.join(f[i::3]) for i in range(min(3, len(f)))]; nums = [x for x in w[2:] if x.isdigit()]
           if what == 'film':
               n = json.load(open('studio/lesson/film.json'))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = max(1, round((b - a) / 24)); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:])]
+          if what == 'film' and 'rest' in w:                                     # only the pieces that are not on lesson-out yet (same code, same split)
+              import urllib.request; have = {x['name'] for x in json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com/repos/%s/contents/film%s?ref=lesson-out' % (os.environ['GITHUB_REPOSITORY'], nums[0]), headers={'Authorization': 'Bearer ' + os.environ['T']})))}; jobs = [j for j in jobs if 'lesson_%04d.mkv' % int(j.split('-')[0]) not in have]
           nums += ['50', '16'][len(nums):]
           print('what=' + what); print('jobs=' + json.dumps(jobs)); print('scale=' + nums[0]); print('spp=' + nums[1])
           E
