@@ -1,7 +1,7 @@
 // ---- the marcher and the light, the same for every world: a key with a soft shadow, a sky, a rim, up to one lamp (the words), light through soft things
 uniform vec3 uKey, uKeyC, uFillC, uRimC, uLampC; uniform vec4 uLamp; uniform float uFar, uFogK;
 vec3 nor(vec3 p,float e){ vec2 k=vec2(1,-1); return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e)); }
-float shade(vec3 p,vec3 l,float far,float k){ float r=1.,t=.06; for(int i=0;i<22;i++){ float h=map(p+l*t); r=min(r,k*h/t); t+=clamp(h,.05,.9); if(r<.01||t>far) break; } r=sat(r); return r*r*(3.-2.*r); }
+float shade(vec3 p,vec3 l,float far,float k){ float r=1.,t=.06; for(int i=0;i<30;i++){ float h=map(p+l*t); r=min(r,k*h/t); t+=clamp(h,.05,.55); if(r<.01||t>far) break; } r=sat(r); return r*r*(3.-2.*r); }
 float occ(vec3 p,vec3 n){ float o=0.,s=1.; for(int i=0;i<4;i++){ float h=.05+.22*float(i); o+=(h-map(p+n*h))*s; s*=.62; } return sat(1.-1.15*o); }
 vec3 lit(vec3 p,vec3 rd,float id){
   gExact=true;                                                          // a bound's short distance is fine to walk by, but draws false half shadows

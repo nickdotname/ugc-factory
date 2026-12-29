@@ -50,7 +50,7 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
-          mkdir -p out; python3 -u studio/inphone_video.py ${{ needs.plan.outputs.film }} out/part${{ matrix.k }}.mp4 --part ${{ matrix.k }}/${{ needs.plan.outputs.n }}
+          mkdir -p out; CQ_FACT_SUB=4 python3 -u studio/inphone_video.py ${{ needs.plan.outputs.film }} out/part${{ matrix.k }}.mp4 --part ${{ matrix.k }}/${{ needs.plan.outputs.n }}
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.k }}", path: out, retention-days: 2, if-no-files-found: error}
   out:
@@ -70,7 +70,10 @@ jobs:
           mkdir -p out
           if [ "$WHAT" = read ]; then cp -r in/read/. out/; else
             bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
-            cp in/*/*.mp4 .; python3 studio/inphone_video.py "$FILM" "out/$FILM.mp4" --join "$(seq -s, 0 $((N-1)) | sed 's/[0-9]\+/part&.mp4/g')"; fi
+            cp in/*/*.mp4 .; python3 studio/inphone_video.py "$FILM" "out/$FILM.mp4" --join "$(seq -s, 0 $((N-1)) | sed 's/[0-9]\+/part&.mp4/g')"
+            pip install -q faster-whisper && python3 -c "
+          from faster_whisper import WhisperModel
+          for x in WhisperModel('small.en', compute_type='int8').transcribe('out/$FILM.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > "out/$FILM-heard.txt" || true; fi
           url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             rm -rf o; git clone -q --depth 1 --branch swarm-notes-out "$url" o 2>/dev/null || { git init -q -b swarm-notes-out o; git -C o remote add origin "$url"; }
