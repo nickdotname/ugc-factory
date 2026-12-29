@@ -1732,4 +1732,7 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **A shot's meshes must keep their number of points** (hide a tongue by moving it, never by leaving it out): strokes are planted once a shot, for five moments of it.
 - **Voices** are free: Chatterbox in invented voices, all takes kept (`read.py`), a line is cut out of its breath (`cut.py`). They all come out near 115 Hz whatever the reference, so `TUNE` moves them apart (the clerk 3.2 semitones down).
 - **Sound**: before the song only voices, room and foley; the song is the untouched master from `S_IN` on.
+- **Episodes**: `PAINTED_EP` = 1 lost and found (`film.py`), 2 barber (`film_barber.py`, `barber.py`), 3 the mushroom and AI (`film_3.py`, `network.py`), 4 the DMV (`film_4.py`, `dmv.py`); `dinner` is a talking roast, written and never drawn. Their lines are in `timeline.py`, their readings in `reads*`.
+- **Far faces**: head 1.3 to 1.4 times too big (`big`), dark round eyes (`far`), a spot of their own, and the head turned towards the camera.
+- **On the try branch** put `ep2`, `ep3` ... in front of the words. One run waits at most: a new push cancels the one that is waiting.
 - **Try**: push to `painted-talk-try`; the commit message says what (`stills 1.2,4 40 8`, `film 40 8`, `patch RUN 0-58,154-207 40 8` to redraw frames over an earlier run, `read flat`), four runners at most; results come back on `painted-out`.

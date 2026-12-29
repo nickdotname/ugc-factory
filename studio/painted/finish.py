@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import timeline as T
 SR, FPS = 48000, 30; W, H = 1080, 1920
-FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'m3': ["Nobody invents it.", "Things that connect, connect."], 'm4': ["First, cells.", "Then roots.", "Then cities.", "Then the thing in your hand."], 'g6': ["I send emails.", "About the other emails."], 'm8': ["The roots never asked me that.", "You're the part that asks."], 'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
+FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'g1@4': ["Finally.", "I've been here since nine."], 'c5@4': ["Be nice.", "You're her next."], 'c6@4': ["You.", "You were late."], 'c7@4': ["Not yet.", "You'll see how tired he was."], 'm3': ["Nobody invents it.", "Things that connect, connect."], 'm4': ["First, cells.", "Then roots.", "Then cities.", "Then the thing in your hand."], 'g6': ["I send emails.", "About the other emails."], 'm8': ["The roots never asked me that.", "You're the part that asks."], 'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
 
 
 def bed(n):
@@ -57,14 +57,20 @@ def foley3(put):
     for i in range(26): put(noise(.05, 1200, 5000, .014, 200 + i, .006), L['g6'][0] + .5 + i * .16 + r.uniform(-.04, .04), .05 * r.uniform(.5, 1.2), r.uniform(-.7, .7))
     d = 1.3; t = np.arange(int(d * SR)) / SR; put(np.sin(2 * np.pi * (45 * t + 22 * t ** 2)) * (t / d) ** 2, T.DROP - d - .02, .16)
 
+def foley4(put):
+    """An office: a number called, a stamp, paper, the light that hums; everybody turning at once."""
+    L = T.T; t = np.arange(int(.5 * SR)) / SR; bell = lambda f: np.sin(2 * np.pi * f * t) * np.exp(-t / .16) * np.minimum(1, t / .003); put(bell(784), .05, .10); put(bell(622), .28, .09); put(thud(3, 120), L['c2'][0] - .30, .12, .2); put(thud(4, 120), L['c4'][0] - .30, .10, .2); put(slide(.9, 7), L['c3'][1] + .05, .16, .1)
+    for i in range(12): put(noise(.05, 1500, 6000, .012, 300 + i, .004), L['c3'][1] + .3 + .07 * i, .05, .1)
+    put(slide(.45, 11), L['c5'][1] + .35, .07, .2); [put(step(70 + i), L['c6'][1] + .35 + .025 * i, .06, -.6 + .11 * i) for i in range(12)]; put(noise(.12, 2000, 9000, .03, 9), T.DROP - .14, .18); put(noise(.9, 3000, 8000, .5, 10, .7) * .5, T.DROP - 1.1, .06)
+
 
 def mix_():
     n = round(T.N / FPS * SR); di = round(T.DROP * SR); dry = np.zeros((n, 2)); fx = np.zeros((n, 2))
     def put(b, x, t, g=1., pan=0.):
         i = int(t * SR); x = x[:max(0, n - i)]; b[i:i + len(x), 0] += x * g * np.sqrt((1 - pan) / 2) * 1.414; b[i:i + len(x), 1] += x * g * np.sqrt((1 + pan) / 2) * 1.414
     for i, who, _g, _x in T.LINES:
-        y, sr = sf.read(os.path.join(HERE, T.READS, i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3, 'sam': -.12, 'old': .12, 'barber': .28, 'me': 0.}[who])
-    {'1': foley, '2': foley2, '3': foley3}[T.EP](lambda x, t, g=1., pan=0.: put(fx, x, t, g, pan)); L = T.T
+        y, sr = sf.read(os.path.join(HERE, T.READS, i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3, 'sam': -.12, 'old': .12, 'man': -.12, 'gran': .12, 'mom': .12, 'dad': .12, 'kid': .12, 'barber': .28, 'me': 0.}[who])
+    {'1': foley, '2': foley2, '3': foley3, '4': foley4}[T.EP](lambda x, t, g=1., pan=0.: put(fx, x, t, g, pan)); L = T.T
     y = hall_verb(dry, .13 if T.EP == '1' else .07) + hall_verb(fx, .35) + bed(n); lvl = 1.55; y *= lvl; y[di:] *= 0; m = int(.012 * SR); y[di - m:di] *= np.linspace(1, 0, m)[:, None]; y = np.tanh(y * .9) / .9
     s, sr = sf.read(os.path.join(HERE, '..', 'songs', T.SONG, 'master.ogg'), always_2d=True); from scipy.signal import resample_poly; from math import gcd; g = gcd(SR, sr); s = resample_poly(s[int(T.S_IN * sr) - sr // 10:int((T.S_END + 1) * sr)], SR // g, sr // g, axis=0)[SR // 10:]; s = s[:n - di]; m = int(.004 * SR); s[:m] *= np.linspace(0, 1, m)[:, None]; m = int(.10 * SR); s[-m:] *= np.linspace(1, 0, m)[:, None]; pk = np.abs(s).max(); y[di:di + len(s)] += s * min(1, .97 / pk); return y
 
@@ -83,13 +89,13 @@ def titles():
         L = [' '.join(q) for q in L]
         if len(L) == 2: w = s.split(); k = min(range(1, len(w)), key=lambda k: abs(d.textlength(' '.join(w[:k]), font=font) - d.textlength(' '.join(w[k:]), font=font))); L = [' '.join(w[:k]), ' '.join(w[k:])]      # no word alone on the second row
         return L
-    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card({'1': ['what if everything', 'you ever lost', 'is in one place?'], '2': ['tripping at the barber.', 'my reflection', 'has questions.'], '3': ['what if AI', 'was never invented?']}[T.EP], q, 300, gap=1.14)))
+    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card({'1': ['what if everything', 'you ever lost', 'is in one place?'], '2': ['tripping at the barber.', 'my reflection', 'has questions.'], '3': ['what if AI', 'was never invented?'], '4': ['what if everyone', 'you meet is you,', 'later?']}[T.EP], q, 300, gap=1.14)))
     for i, who, _g, text in T.LINES:
         if who == 'laugh': continue
-        fo = f('Inter-SemiBoldItalic.otf' if who in ('clerk', 'me', 'old') else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
+        fo = f('Inter-SemiBoldItalic.otf' if who in ('clerk', 'me', 'old') or (T.EP == '4' and who != 'man') else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get('%s@%s' % (i, T.EP), SUBS[i] if i in SUBS and ' '.join(SUBS[i]) == text else [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
         for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, {'c5': 1500, 'c8': 1500, 'c10': 1376}.get(i, 1392))))
-    out.append((T.DROP + .3, T.END - .15, card(['\u266a %s \u00b7 Close Quarters' % {'1': 'Prologue: Before', '2': "Won't Be the Same Again", '3': 'Myth of Sisyphus'}[T.EP]], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
+    out.append((T.DROP + .3, T.END - .15, card(['\u266a %s \u00b7 Close Quarters' % {'1': 'Prologue: Before', '2': "Won't Be the Same Again", '3': 'Myth of Sisyphus', '4': 'Suspended'}[T.EP]], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
 
 
 def main(a):
