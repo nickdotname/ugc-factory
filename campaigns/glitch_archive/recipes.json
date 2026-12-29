@@ -4454,6 +4454,552 @@
     ]
    ],
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s10_bytes_164222.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "bytes",
+   "seed": 164222,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.37,
+    "t1": 239.46,
+    "photo": "jupiter",
+    "title": "Jupiter Portrait",
+    "licence": "Public Domain (NASA)",
+    "bytes": 129826,
+    "edits": [
+     [
+      66156,
+      90,
+      234
+     ],
+     [
+      111111,
+      3,
+      32
+     ],
+     [
+      47029,
+      112,
+      233
+     ],
+     [
+      87158,
+      83,
+      140
+     ],
+     [
+      27704,
+      66,
+      23
+     ],
+     [
+      71641,
+      63,
+      158
+     ],
+     [
+      10728,
+      182,
+      4
+     ],
+     [
+      55637,
+      156,
+      78
+     ],
+     [
+      98915,
+      119,
+      157
+     ],
+     [
+      7925,
+      81,
+      104
+     ],
+     [
+      35811,
+      132,
+      63
+     ],
+     [
+      3315,
+      138,
+      36
+     ],
+     [
+      24524,
+      109,
+      167
+     ],
+     [
+      61458,
+      69,
+      210
+     ],
+     [
+      4595,
+      138,
+      209
+     ],
+     [
+      4415,
+      138,
+      233
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "jupiter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNqllV1s21QUx/0RdxO82Em7ifFiO01b6EuSu2wq8JDFtymUPaSNHWeVkALUKZk6aWOps7T0gbWqkxQEpV3z0cLLtC52B9okYE1WNgkhpBHGXhCTGB8voAkh7XUMIZVrJxstkG6Co7+sc3Sujs7P1+cYw5oaw9h5nkdPhrZCh1eRRAiAGRBcIa2l4iLwMCgqzup6BkUCOsl35yvjmhYRBZSiYO2cUclqqijwNNbZ++3Bd9YeiU1TrJvEBp6ZurgnttDC+knMTRJnu18/u9N/nKLdJPVSqms+6xlu8wR2ecL7X1aiqXJ6Jn8oWe6ftrRYG/1Qb/hNhD2Yi7/HBe5zwd2v1kZXtLgkeBmMdH53+cvaJaOgxWGAFw8Wry4V8ogywDOuYMUo5bURMezEWLxTrHbPFXbGhm2sh6TDz8+vPXlycbd/0MYGqH0337rxxwvza48dHaM84Y7etaHpfNeLYz3HZyZWCumMnisYy5Xb7/1i6deN679vNPwmemguhjFvjmMYzkrS7bzXTtP1kxFZk4dFp9u8O7hnwehf4DnrmI04GW0/5iP8DtztwO0g4gpBgmVwGomXFTU4GHawnBnuKC6XK4nkmMvvxXHO2TEjK4ovAH1hmNFS2riul4p6adWomqpeu/b9zfW630wPy4Xb7RzCQkJvnmg/AOwsg9E48u095VJiJR1y4iyOdxSjSdU1AAm3HXUnJ6JmpwGC5ojBocNdcyeo2F6CRSmp55Tx3JTWFgKk29kqX3rz81r/lLYrBkk3OHw61TEgtrp5guYdB2C2XDyRz8jJkchYLnomN371k9lvlpCzvbaQ2GDdJMuAAJCcAJkPiJFIMt47uNfuMbmC8wnXsX14yIb5bXjw3NBnS51zMhlrxb19sqqOSArjRykKjL+fu7Esn36WiVFY8LUjP3/11KezLW/3EaH2oS82Prh7e/Lr9Z4L6Zbp1clbP4z+tP7E+TR1NGhTSofOFBOnsn1Tr0Q/Wk58nM0W9PRiLnHxysSdKxO/XX/37o9v3LH8Zrp1edv7YnjOurL6fLUKSkSCgLfeANCzmjlf1t4wlhp7Ay0H4f7eQKPXEkd7A51UhyHPYqkj9TFMoTHEbEJtVdezqgK9Zv1HjapR1OIKtArC/Wp8RJUEgFLmZ+mT4pJZodEY6a3vq/9mzbjof3BVN3M9vYlrx1auyc1c8MFc4SZcDgC8/5OL553eBlcbRFyod7OiTdCzmQYXztzjgohL/IuL+xuXVufKp9CqNH8BDS7A0Rjz+Fauvi1c4F+4uO2b/xPmDuhR",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_bytes_80236.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "bytes",
+   "seed": 80236,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.33,
+    "t1": 107.33,
+    "photo": "moon_man",
+    "title": "Buzz Aldrin on the Moon",
+    "licence": "Public Domain (NASA)",
+    "bytes": 405092,
+    "edits": [
+     [
+      160999,
+      48,
+      121
+     ],
+     [
+      275451,
+      236,
+      53
+     ],
+     [
+      124514,
+      157,
+      120
+     ],
+     [
+      208109,
+      79,
+      225
+     ],
+     [
+      94668,
+      149,
+      97
+     ],
+     [
+      175623,
+      34,
+      31
+     ],
+     [
+      60347,
+      96,
+      187
+     ],
+     [
+      138689,
+      215,
+      17
+     ],
+     [
+      240870,
+      91,
+      41
+     ],
+     [
+      42351,
+      132,
+      142
+     ],
+     [
+      125897,
+      109,
+      128
+     ],
+     [
+      38316,
+      142,
+      24
+     ],
+     [
+      77783,
+      157,
+      248
+     ],
+     [
+      162471,
+      41,
+      191
+     ],
+     [
+      17631,
+      102,
+      241
+     ],
+     [
+      193346,
+      242,
+      73
+     ],
+     [
+      128674,
+      190,
+      63
+     ],
+     [
+      174461,
+      173,
+      86
+     ],
+     [
+      144014,
+      56,
+      164
+     ],
+     [
+      16674,
+      105,
+      203
+     ],
+     [
+      172684,
+      245,
+      136
+     ],
+     [
+      134517,
+      87,
+      197
+     ],
+     [
+      154543,
+      224,
+      165
+     ],
+     [
+      41917,
+      241,
+      31
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "moon_man",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNq9lM9v02YYx8t/QKqhXYlTpIpwIYbyI+mlcRWCAGkQQzdGJ7WN04K2Q0P9ui3aoV3j1wEutCV2WphEVxo7bSZBC7FNmTS2UuK0hw1U0jjktAMiSf+AQbPHTcfgsB336NHj7/u8lu2Pn/d56urq6na1Un7JZreBEwRB0xTPhhiGobwkGOEgKR+HWIYJ0uB0G8ZYQhB4xLQhRY3HZVEZmJG7kTShK5qCmC7W14X6BVGSJFnAmMOChOMK4oRiuVp8W1g0zFndLL4prOS0qKSBXi2Vkw/4fp6fSJqLGS0+xpwNBEMhXpD01HqlsZc91skf6mD9Q5rzhuaeLre/KHnuqSfmzW9eFNp/09qf5z3z+fYXZvtz88R948ITzTNdAqwdu2jyiETY6wEKKCwuhBgm9BFXX4DxdbKQaWLoYIg+G2ToM64GCo2EQpcpujXgJV10Ewt7AdJFOuyBQ0H2HIu6vF4H4d3jpZoC3gZXMpl5pKiCkBC42KM5o6CrUjShT2YKK2ZJ59Wr4vr35rtVY11kI23B2EWsTmqVV+XuEbab4UNBtp/XBme0QaWcWjdvPdUmn5mp9UJqTUvlzGtpYw50zry1bMwtG9eU8n9woTBJURR5gKIvFCqlrK4ruqZos0ahWN2yzUpxc0u8rf70ZzmVrxbfVTc2eV9H8NPTrJ+XBxLy9XzhUSabepOdyxcW8/GrGV1J6FJCERJJMSIOJPQ46JjYH4t9nTHnMobEx/pRYkCUJxQ5FmRDQZ5DHJY4xHOcKGBI64trcAKk/mg2OiNZW4L1gKisWTEhQ4kFUZ5dloDLZnFhYsugQMCFQsg6hy0Oq16QPCziPpoOUDQFfx5OCHpVqVSq1fLGRvVvK1e2tTjDBYOtLIdlJS6n3pRvv978sVrbvDSTvfLUuHRXu/LQuDQt9kTkwYf64F3t4k25m1cevzbmXio9EdwTQdGEMvEAn+tjuiOSfwT3jOC2PvHiuHJ+Qf/2j6x/TDk+rZ9fUI7/YPn5eQmWX/6ifDGt1/Jw2zbXYUxAf+2uqxlIK2+zKliL9Ttt21Zvhz2ciApqHOGovr6YfBnFUpzlOBxPKlqSQ13Id9kXkXpmlAEVipCfTGdv5QrgnvtG85O8Zwo847mj7u1NO0czlr6Rdg+nTy6UT86XPKNp91CsMay5p/TG3sjeofSRYeT/Tjoc5o+PZp13VM98xXlHtsT9DERLjxrQd5572lZULTFlWJ+6zVVfv3sHrAAFuoVwOWoVtEbJHppuIRz7CZKwE59QB0ivbq5kS6tadrWyuVF5u5I1VxQ9mX1VKbwrRh8I50aEHjE58Sw7mcnNDq4tYvP2S+P6sukJLzcP55pHIT719P66r2PBeXqpObzU3LnkPL3gPLN0anTt1DDo8caWcXf4oXto3NmxcLQzcqwz5g/fPNqZa55SPWP5r35/5h5W3WP55p9VYNk7pO4DwCmgg5ipYb6vF+kiCBdhdRMd4DnMsFtzA/wgLYkCioS25+HnWJJhHgq1eZhU40pCkESMuO15iCPQmowUVRRFh8GAMdwrwkhECIQkxeDKBs8yIPg+mjoYYEIsDFf6Mxu8P+CDPZrab6uH37uHZrvhJQg+y+GCWeTyuuykfae3iYauh1SAslqG8hI0jCpYttJUK+VqIKkWgjpIf8jlIB3/Cxf6mIv5F67AP1yEi2zY4tr/nouscQW8rg+5iBpXK/0XUOc2QQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_bytes_944372.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "bytes",
+   "seed": 944372,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.12,
+    "t1": 85.1,
+    "photo": "bootprint",
+    "title": "Bootprint on the Moon",
+    "licence": "Public Domain (NASA)",
+    "bytes": 432997,
+    "edits": [
+     [
+      221350,
+      62,
+      128
+     ],
+     [
+      317860,
+      121,
+      19
+     ],
+     [
+      185740,
+      232,
+      230
+     ],
+     [
+      261599,
+      13,
+      31
+     ],
+     [
+      139962,
+      233,
+      103
+     ],
+     [
+      234799,
+      61,
+      203
+     ],
+     [
+      103714,
+      27,
+      162
+     ],
+     [
+      198660,
+      149,
+      229
+     ],
+     [
+      288871,
+      10,
+      222
+     ],
+     [
+      71876,
+      228,
+      189
+     ],
+     [
+      162292,
+      212,
+      32
+     ],
+     [
+      42794,
+      92,
+      77
+     ],
+     [
+      141784,
+      73,
+      54
+     ],
+     [
+      205729,
+      154,
+      57
+     ],
+     [
+      35285,
+      203,
+      57
+     ],
+     [
+      237416,
+      0,
+      211
+     ],
+     [
+      201429,
+      127,
+      214
+     ],
+     [
+      91000,
+      155,
+      149
+     ],
+     [
+      28178,
+      115,
+      176
+     ],
+     [
+      148239,
+      14,
+      117
+     ],
+     [
+      158099,
+      47,
+      178
+     ],
+     [
+      234366,
+      235,
+      16
+     ],
+     [
+      162268,
+      179,
+      40
+     ],
+     [
+      158267,
+      223,
+      238
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "bootprint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNp11V9QE0ccB/Ap2hn7KKRqfQQS69CXcpBQoA9tLgSMdDo1dyYUqKNmj4TAqJBsApQiCrck/JU/3oFooYLkAq2KgkAcBTuIJVD/YKdUScY/gDpoHrSAOppugHZa22Z+l9mb3eztZ+/uG8QyIMNiNtPQRMsTAKmg1DRNUTQFaOLTMCIyLJQIC40iAaBJisK9OgAQCxGC0ALNGRDoKNaCBJ7jrIjNJclP1o42jzyuGBFOMFz5AMh0ut0D/ScgaxcGXG6hneF5HiHEcwi3KQYKHRy0OqCJAmZGEByNHOKPjLp7AIQQmSg8O2AgSZJygiAJgvgweK0EMLkKQh4VSkSFfhhMUdRSm8CnBBFFUXj1CnJbFF45CrjgsotIoP90UQGXfMUViV06HVDmAjkty2E0deijOi4pl1tfzK/fCzYUoY3f8muK+Heqwds7ot5rdUUMOSNOWjbUujbXeZKnfcl3O9d8N7b1F9838/7PFvwfz/jSf/elP/PG3/Omz/vjp33pTz0F0+crHvqOLni+fuT/YcGZ1yHY2susJxrzRlwJBxnFLjphNx29UxNuarLfbFLWWaW4ipWadmfi8TzpAb34oFVZa9X3NGnbGrVtNmWt/g2X/G8u9Ta8R0QkPmQMV1q2HVeJRV9fZu9zGS/fzuwdVfWMbeluVHWzKaXnDMWuiEHL+iJ6Q6vrg+uuiIs27Io9Mxb741TckHNdTmPcGXfVgj951p828yR7xpd23xM/4Umb9SdPe7KfeQqfunC7cN6T9cB/bHEqv3egvHcAf1cu+pLaeX09r63nDW3jqpueY8/9VQu+wMgZT9bDQDtr3pM64ymc91bhLlyL/sIFX8DFBFxm7EruGnHZr4w1T7qPTI41N5Qo1JRCrlCo07tezglc3uE+W5PQ3+n2+sZu33a6pgZujTsnOxsHlbI6m6xWLzukEe2ViHJsMd12SYtWlJOXeFov2qddvUf21ucS0T5NzFD+6v1aSatW1mqQVG9aXSRbVWyQ1GgkLYmyU4nhB/Jkx/PEhwxJw3ZlvS2j3SYtsSWeyQ/elRC9Uxr+RUL4DlnQnk3S4+XiliRRTQyukOIUKW5Xx4QUvS/aj08N4lat+FDKuzVJiLVAC4IshKUM+ZV37sn449fe5eLqFfiJJSmFLnv81cuAy4HsfF+n0+N1Puoq+6mr7MFRfraCubpZfMkoPqUSD6mCqzcHtRol17NEg6qg1lTZRKX0RqHsblZQS6z4UlbK/WOSu9kxd9KS7hXKrm4UXYxYddoouaYSD6bK7sSFdGdJbxjFQ6mJ0+XKs/kZPXZpW37i/cLg4sTo4piwfbLworigkxvFE1Xia1tFF+NEg3FBp5Kld5ID85yMCBmMX3U6W3w9DZdocCvHIezCUWBh4YrL73312vvK/0/Xiy6+r4k/t+zynZ97fP7WVNfzn7sWL9ieEWZtQ4fFijgrqY4mGCvqsMHDVtKkQY5mdjgFDRvUNevUDQb+1gV+1ijMFgi/VvATW8BZFdVbIMxkwisVwoMC4nCmY7IZjRQIc52OPnt/f5Oj3z469726RGku1ejMGhNnNJ2NNbkv9D2qKB0xBuryl/0vKg+PGEuGVSVXskz9lbir47eKjodGlmV0DH4QaZx4kdEUfr9wdAQ+2xkCxxARhg+sAwBQS3kIGIB3Au8Dvs8wgzXrKHMGcvCIK+OW8xAHHscCuJsABp5UQgfHwl2hpNLM5nGsieJKdRxrNjPAURuF49dRin/OUmqCkFI8YvF0vL1PaACBJNxuRhCwehbha9A6ZIF4BSB1VOBYBM0sHkFTAziHIYA4k3FEGDhHGcfjwvPgAaWAWnLhAMcuYsVFq2lG/j8uHkFu2WV5w0W84VIrobDkUgdc/JKL+stFJgC+ZMm17d8u8J8uHXahFRe17GKXXPhPx+BwlAWWwQfeKvMf/6ZEBw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_bytes_259845.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "bytes",
+   "seed": 259845,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 123.29,
+    "t1": 135.96,
+    "photo": "water_lilies",
+    "title": "Bridge over a Pond of Water Lilies",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 852812,
+    "edits": [
+     [
+      438649,
+      86,
+      50
+     ],
+     [
+      618832,
+      127,
+      121
+     ],
+     [
+      329864,
+      81,
+      148
+     ],
+     [
+      515909,
+      103,
+      168
+     ],
+     [
+      242754,
+      248,
+      46
+     ],
+     [
+      439705,
+      143,
+      181
+     ],
+     [
+      189568,
+      15,
+      121
+     ],
+     [
+      370088,
+      129,
+      94
+     ],
+     [
+      575677,
+      77,
+      226
+     ],
+     [
+      119644,
+      11,
+      36
+     ],
+     [
+      292952,
+      227,
+      181
+     ],
+     [
+      90015,
+      88,
+      204
+     ],
+     [
+      231893,
+      223,
+      251
+     ],
+     [
+      409309,
+      34,
+      242
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "water_lilies",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNqV1Mtz2kYYAHA/2jsC524JcHIMErLbnGoh5LS3gAQ47SVBD/A0lxQ9cHprrZVst6cUSZjk0IMDGLe3Jkh2Tj04iMTn2JDck+D/wGkX7LwnmVbzzc43i2ZXv92PT8qUODJNz6TEL3RHlKVkPplMZ2ZLZvEOTQwfLEwQc7qh8CJT4uiEyPFiVtYKlibqkgRUSddEWVNkKaNIMNGAlAWSqMCfYJi6LDJ5cWFFu1hxChVuhuKjKe5sXiTnxeh8Yuor+kyKi6aEKMXNwDFFhM4TUxR97gf7ws06meZm845UsnOyUdSNRb1x7d6hqTvFChjOVBpFHZ8MxCYD6OQ0PjENx0RwOjAxBmfwiUAhKwsky85CV8URSycucZZ/z6WJ77jU913CaxfNLdA8QwgLCX6B+4nE6TAaT9IcwwnZWDgIA42EKSKIR+eVc9cVBEGCCIogY28/4wFkAoWTGIIkCJyOUHQ0zcUT3Cz8TlZkeJFOsCRMWCKE4hAFReEYgQXoSAKdgEwMDaFaVuZIdnRfn3QVSuqXPwOGVSUFFIB/q9OrtZutrt9y/d1O76Hv73i9rtu732+7a41Ore7V6u5Go7NWaZb16mp7q9reabW3yndrq/da1cc71b0Nc6+q3VkG9Q2z3XJAQYC3oGdZYYFVsoIwx+tZASZwMUeVQU63C6D5Y/sQ7rt92N9pezWY+M1Vq7H0W+Nyxb1Rb5qyu95ulHVrUa8vVbRs6cSV+bRLktWcrGROXV7L87dc9+Muy123YfI3g7MRNEEOz1fIsFwkxcTh0ZdEJk3H83QED2OJJMlmaPHsdfvcdSyIIkEUi7LwggSG5RjWWLYbhmIUgVO23V/8F496g0e9o/6hv+vDxN9quGt3OjfqnXXX37LgC34T1JeN9qp96oqOXEI+E0/F41QyQklZPY7jBE5gGA5dZlk3vr5pZwW1AEDZ6m53+rsH3m6/2/V7O7633fO2XM9req2ufbcI7i4rm4vKZlH5nRyfn0SmJ5FYGKPiOBWKwQrEQ7C2cDyIEmFYbRgWxvEwEkCQ8WGMjQXGQzgWisGiihM4t6A4QFFzilEAzprr/fni5f7gn6fHQ93TF/2Hh93tB71bMIaX2Pm1N+i2Oxt1v1Y/dZEjFw/PkoIuWNJSZiVOve0CRkE3JPHEBZd9+WQweHJ09KQ/2B8c7x8d7/ePn/aP9wfPe7UDuNPhOoz2A8X6plSJT6UzZF5irpKhKzPBK3Cci1ydDV6aCV2KjM+fCaXI8HwIiX02bALnJ8bOf45TU2h6Bk9H8ZWL3D1N0C8K1pJev9Y4uN18drv5/L73bNs5+MN9XLP3bih73+swHqwJf30HntXUzcvc5rfiyJU+dQkf1CFOECQr5SpVhZcYftQ3BDVXGfWNk6anwGY47BuiosK+UbDf9ENRN3X+TT9ctIZ9TNKNouVosgNXkFaMgu2YsNKAo1mGZklZRdWACWQxI4g5oBZtQ1XEJA83NTTd0IBRtKtmHSamaTmmxcHFYczJ8N8xfF9IsHFcICmOpP6fK3ni0v+jq/yBC0jKKxcYurSPujLvuszXrtUGTJxTF6++cknwfW7o4keufwHRSN6K",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
