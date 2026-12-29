@@ -24,6 +24,18 @@
    "saves": 3
   },
   {
+   "handle": "rotation.illusions",
+   "song": "Evil Close Quarters",
+   "style": "spinodd",
+   "what": "duck · day · scatter",
+   "posted": "2026-12-29T03:12:00.778666Z",
+   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/3433f11c-5ceb-4ad1-a84a-4440b5e67f46.mp4",
+   "score": 126.5,
+   "views": 11854,
+   "shares": 1,
+   "saves": 0
+  },
+  {
    "handle": "algorithm.races",
    "song": "Full Ride",
    "style": "plow",
@@ -62,8 +74,8 @@
    "what": "boat · day · scatter",
    "posted": "2026-12-29T00:41:53.590760Z",
    "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/de459ba6-ad52-4b9e-8c87-67633c404e7e.mp4",
-   "score": 43.1,
-   "views": 3108,
+   "score": 43.4,
+   "views": 3143,
    "shares": 1,
    "saves": 1
   },
@@ -76,18 +88,6 @@
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-28/61aa69ce-5021-4f2b-b99b-01cf0418796e.mp4",
    "score": 41.3,
    "views": 4129,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "retro.vibes.arcade",
-   "song": "Epilogue: Dismissal",
-   "style": "remade",
-   "what": "moth",
-   "posted": "2026-12-29T00:32:41.296782Z",
-   "video": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-28/12db594c-b823-4043-aff7-3c95d7a9130b.mp4",
-   "score": 39.2,
-   "views": 3924,
    "shares": 0,
    "saves": 0
   }
