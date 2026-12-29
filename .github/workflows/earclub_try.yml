@@ -1,5 +1,5 @@
 # Frames of `earclub` (studio/earclub, @sonic.dancer) made in Blender, for review. Runs only on pushes to earclub-try; the commit message says what:
-# "stills 3,60,140 50 24" (frames, scale %, samples) or "film 0-642 67 40". Results: branch earclub-out, a folder per run. Nothing is posted.
+# "stills 3,60,140 50 24" (frames, scale %, samples), "film 0-591 100 4" (all), "parts 0-32,33-65 100 4" (ranges), "illus beds,tiles 100 96". Results: branch earclub-out, a folder per run. Nothing is posted.
 name: earclub-try
 on:
   push:
@@ -17,8 +17,8 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re
-          w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film|illus', w[0]) and re.fullmatch(r'[\w,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
-          if w[0] == 'illus': jobs = w[1].split(',')
+          w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film|illus|parts', w[0]) and re.fullmatch(r'[\w,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
+          if w[0] in ('illus', 'parts'): jobs = w[1].split(',')
           elif w[0] == 'stills': f = w[1].split(','); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]
           else: a, b = map(int, w[1].split('-')); K = max(1, min(18, (b - a + 1) // 16)); e = [round(a + (b + 1 - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y - 1) for x, y in zip(e, e[1:])] + (['beds', 'tiles'] if len(w) > 4 else [])
           jobs = jobs[2::3] + jobs[0::3] + jobs[1::3] if w[0] == 'film' else jobs; print('jobs=' + json.dumps(jobs)); print('scale=' + w[2]); print('spp=' + w[3])

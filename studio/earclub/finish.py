@@ -16,7 +16,7 @@ def card(text, size, y, stroke):
 
 
 def main(parts, song, out, start=1.55):
-    fs = sorted(glob.glob(parts + '/c*.mp4')); cards = [(a, b, *card(t, 98, 335, 11)) for a, b, t in WORDS] + [(CREDIT[0], CREDIT[1], *card(CREDIT[2], 44, 1540, 6))]; n = 0
+    fs = sorted(glob.glob(parts + '/c*.mp4')); cards = [(a, b, *card(t, 92, 335, 10)) for a, b, t in WORDS] + [(CREDIT[0], CREDIT[1], *card(CREDIT[2], 44, 1540, 6))]; n = 0
     total = round((D + 7 * BAR) * FPS) + 0; sec = total / FPS
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-ss', str(start), '-t', f'{sec:.4f}', '-i', song + '/master.ogg', '-af', f'afade=t=in:d=0.02,afade=t=out:st={sec - .12:.3f}:d=0.12',
                             '-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
