@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-37cdcfbf-b863-4e54-b53e-f87ddafa14f7",
           "last_error": null,
           "scheduled_for": "2026-12-31T12:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "what is actually making you move in Won't Be the Same Again. one part at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
