@@ -22,12 +22,21 @@ def solid(f, lo, hi, h=.011):
     g = [np.arange(a, b + h, h) for a, b in zip(lo, hi)]; p = np.stack(np.meshgrid(*g, indexing='ij'), -1).astype(np.float32); d = np.concatenate([f(s) for s in np.array_split(p, 6)]); v, t, _n, _ = marching_cubes(d, 0., spacing=(h,) * 3); return v + np.array(lo), t[:, ::-1]
 
 
-def folds(p): return .010 * np.sin(p[..., 2] * 34 + 9 * p[..., 0] + 5 * np.sin(p[..., 1] * 9)) * np.sin(p[..., 0] * 11 + p[..., 2] * 7)
+def crease(x, w): return np.exp(-(x / w) ** 2)
+def folds(p):
+    """Cloth, not skin: sharp creases that run from the armpits to the waist and ring the sleeves, a seam down the back, a storm flap with a hard edge."""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]; ax = np.abs(x); wob = .5 * np.sin(z * 23 + x * 5) + .4 * np.sin(z * 41 - y * 13); back = np.clip((-.02 - y) / .06, 0, 1) * np.clip((.24 - ax) / .05, 0, 1)
+    ridge = lambda q: 1 - np.abs(np.sin(q))                                                                       # pointed tops, round valleys
+    run = ridge(17 * (ax * .9 + (z - 1.0) * .55) + wob) ** 2.2 * np.clip((1.30 - z) / .15, 0, 1); arm = ridge(30 * (np.hypot(ax - .22, y) + .25 * (z - 1.2)) + wob * 1.3) ** 2.5 * np.clip((ax - .23) / .06, 0, 1)
+    return -.016 * run * back - .015 * arm * np.clip((.36 - y) / .1, 0, 1) - .010 * back * crease(x, .009) - .013 * np.clip((.27 - ax) / .03, 0, 1) * np.clip((.02 - y) / .05, 0, 1) * np.clip((z - 1.245 + .02 * np.cos(x * 9)) / .008, 0, 1)
+def coat(p):
+    body = U(.09, ell(p, (0, -.24, .90), (.27, .23, .24)), rbox(p, (0, -.10, 1.16), (.235, .165, .24), .13, -.42), rbox(p, (0, -.01, 1.35), (.27, .13, .085), .08, -.25)); sleeve = both(lambda q: U(.035, cap(q, (.22, .0, 1.355), (.44, .08, 1.17), .098, .092), cap(q, (.44, .08, 1.17), (.345, .31, 1.11), .092, .074), rbox(q, (.34, .325, 1.105), (.078, .022, .072), .018)))(p)
+    hood = U(.03, ell(p, (0, -.155, 1.435), (.155, .085, .065)), ell(p, (0, -.205, 1.36), (.095, .05, .10)), ell(p, (0, -.03, 1.47), (.15, .13, .055))); return U(.02, U(.045, body, sleeve) + folds(p), hood + .006 * np.sin(p[..., 0] * 38) * np.clip((1.45 - p[..., 2]) / .05, 0, 1))
 S = 1.
 PARTS = {
     'body': ('paint', (.05, .42, .40), lambda p: U(.05, ell(p, (0, -.40, .56), (.20, .44, .19)), rbox(p, (0, .04, .30), (.17, .36, .045), .04), rbox(p, (0, .43, .62), (.235, .035, .34), .035, .22), cap(p, (0, .40, .98), (0, .56, .50), .062), ell(p, (0, .45, 1.03), (.16, .12, .10)), ell(p, (0, .64, .42), (.085, .27, .10))), ((-.3, -.95, .18), (.3, 1., 1.2))),
     'seat': ('dark', (.03, .028, .028), lambda p: U(.03, ell(p, (0, -.30, .77), (.17, .40, .075))), ((-.22, -.75, .65), (.22, .15, .88))),
-    'coat': ('coat', (.95, .60, .03), lambda p: U(.045, cap(p, (0, -.26, .92), (0, -.01, 1.30), .185, .165), cap(p, (-.19, 0, 1.37), (.19, 0, 1.37), .105), both(lambda q: U(.03, cap(q, (.23, .0, 1.37), (.43, .10, 1.16), .088, .076), cap(q, (.43, .10, 1.16), (.335, .33, 1.10), .074, .054)))(p), ell(p, (0, -.27, .86), (.27, .31, .13)), ell(p, (0, -.10, 1.44), (.13, .12, .07))) + folds(p), ((-.55, -.65, .66), (.55, .5, 1.56))),
+    'coat': ('coat', (.95, .58, .03), lambda p: coat(p), ((-.60, -.68, .64), (.60, .52, 1.58))),
     'stripe': ('paint', (.85, .86, .80), lambda p: np.maximum(PARTS['coat'][2](p) - .005, np.minimum(np.abs(p[..., 2] - 1.16 - .25 * p[..., 1]) - .022, np.abs(p[..., 2] - .80) - .018)), ((-.55, -.65, .66), (.55, .5, 1.36))),
     'legs': ('dark', (.035, .045, .08), both(lambda p: U(.03, cap(p, (.10, -.22, .84), (.18, .20, .76), .10, .078), cap(p, (.18, .20, .76), (.13, .12, .40), .072, .055))), ((-.32, -.4, .3), (.32, .35, 1.))),
     'boots': ('paint', (.42, .05, .03), both(lambda p: U(.03, ell(p, (.13, .17, .375), (.058, .14, .05)), cap(p, (.13, .11, .38), (.13, .11, .52), .062))), ((-.25, -.05, .3), (.25, .36, .6))),
@@ -36,13 +45,13 @@ PARTS = {
     'band': ('paint', (.70, .05, .03), lambda p: np.maximum(ell(p, (0, .05, 1.655), (.146, .164, .154)), np.abs(p[..., 0]) - .03), ((-.05, -.15, 1.5), (.05, .27, 1.85))),
     'visor': ('glass', (.01, .01, .015), lambda p: np.maximum(ell(p, (0, .06, 1.64), (.147, .165, .11)), .10 - p[..., 1]), ((-.2, .05, 1.5), (.2, .3, 1.8))),
     'mirrors': ('metal', (.6, .6, .6), both(lambda p: np.minimum(cap(p, (.24, .38, 1.10), (.33, .36, 1.30), .010), ell(p, (.35, .35, 1.34), (.065, .018, .045)))), ((-.45, .28, 1.08), (.45, .42, 1.42))),
-    'bars': ('paint', (.42, .43, .45), lambda p: np.minimum(cap(p, (-.36, .38, 1.09), (.36, .38, 1.09), .019), cap(p, (.20, -.12, .27), (.245, -.80, .36), .040, .055)), ((-.42, -.92, .18), (.42, .45, 1.13))),
+    'bars': ('paint', (.13, .135, .14), lambda p: np.minimum(cap(p, (-.36, .38, 1.09), (.36, .38, 1.09), .019), cap(p, (.20, -.12, .27), (.245, -.80, .36), .040, .055)), ((-.42, -.92, .18), (.42, .45, 1.13))),
 }
 
 
 class Hero:
     def __init__(self, st):
-        import scene as Sc; self.st = st; M = st.M; M['coat'] = Sc.solid('coat', 'q', st.I, 0, .32, .002, 1.2, wetdark=.92, wetrough=.14, grime=False); e = self.e = bpy.data.objects.new('hero', None); e.rotation_mode = 'YXZ'; st.coll['live'].objects.link(e); self.n = 0; self.coat = None
+        import scene as Sc; self.st = st; M = st.M; M['coat'] = Sc.solid('coat', 'w', st.I, 0, .42, .007, 1.1, wetdark=.90, wetrough=.24, grime=False); e = self.e = bpy.data.objects.new('hero', None); e.rotation_mode = 'YXZ'; st.coll['live'].objects.link(e); self.n = 0; self.coat = None
         for name, (mat, col, f, (lo, hi)) in PARTS.items():
             v, t = solid(f, lo, hi, .009 if name in ('coat', 'body', 'helmet') else .007); o = self.add(name, v, t, mat, col)
             if name == 'coat': self.coat, self.rest = o, v.copy()
@@ -64,4 +73,4 @@ class Hero:
         me = bpy.data.meshes.new('h_' + name); me.from_pydata(v.tolist(), [], t.tolist()); me.polygons.foreach_set('use_smooth', np.ones(len(t), bool)); n = len(t) * 3; ix = t.ravel(); uv = np.stack([v[ix, 0] + v[ix, 1], v[ix, 2]], 1).astype(np.float32); me.uv_layers.new(name='uv').data.foreach_set('uv', uv.ravel()); me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.tile(np.array(tuple(col) + (1,), np.float32), n)); me.update(); o = bpy.data.objects.new('h_' + name, me); me.materials.append(self.st.M[mat].m); self.st.coll['live'].objects.link(o); o.parent = self.e; o.pass_index = 1; self.n += 1; return o
     def pose(self, x, y, lean, yaw, dive, t, speed):
         for e in (self.e, self.first): e.location = (x, y, 0); e.rotation_euler = (dive, lean, yaw)
-        v = self.rest.copy(); back = np.clip((-.12 - v[:, 1]) / .42, 0, 1) * np.clip((1.12 - v[:, 2]) / .3, 0, 1) + .25 * np.clip((np.abs(v[:, 0]) - .25) / .2, 0, 1); k = min(1, speed / 18) * back; w = t * 34; v[:, 2] += k * .035 * np.sin(w - v[:, 1] * 22 + v[:, 0] * 9); v[:, 0] += k * .022 * np.sin(w * .8 + v[:, 1] * 17 + v[:, 2] * 8); self.coat.data.vertices.foreach_set('co', v.astype(np.float32).ravel()); self.coat.data.update()
+        v = self.rest.copy(); back = np.clip((-.12 - v[:, 1]) / .42, 0, 1) * np.clip((1.12 - v[:, 2]) / .3, 0, 1) + .25 * np.clip((np.abs(v[:, 0]) - .25) / .2, 0, 1); k = min(1, speed / 18) * back; w = t * 34; roll = .010 * min(1, speed / 18) * np.clip((-.02 - v[:, 1]) / .1, 0, 1); v[:, 1] += roll * np.sin(w * .9 + v[:, 2] * 26 + 3 * np.sin(v[:, 0] * 7)); v[:, 0] += roll * .7 * np.sin(w * .7 + v[:, 2] * 19); v[:, 2] += k * .035 * np.sin(w - v[:, 1] * 22 + v[:, 0] * 9); v[:, 0] += k * .022 * np.sin(w * .8 + v[:, 1] * 17 + v[:, 2] * 8); self.coat.data.vertices.foreach_set('co', v.astype(np.float32).ravel()); self.coat.data.update()

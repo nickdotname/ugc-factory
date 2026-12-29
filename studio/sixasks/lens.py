@@ -78,7 +78,7 @@ class Spray:
     def __init__(s, seed=5): r = np.random.default_rng(seed); s.u = r.random((4096, 7))
     def beads(s, t, rate, life, where, push, hot=0.):
         """where(tk) -> (n, 3) the source then; push(u, tk) -> (n, 3) its start."""
-        k = np.arange(math.ceil((t - life) * rate), math.floor(t * rate) + 1); k = k[k >= 0]; tk = k / rate; u = s.u[(k * 7919) % 4096]; a = t - tk; p0, v = where(tk), push(u, tk); g = np.array([0, 0, -9.8]); drag = np.exp(-a * (1.2 if hot else 2.2))[:, None]; f = lambda q, w: p0 + v * ((1 - np.exp(-q * (1.2 if hot else 2.2))) / (1.2 if hot else 2.2))[:, None] + .5 * g * (q * q)[:, None]
+        k = np.arange(math.ceil((t - life) * rate), math.floor(t * rate) + 1); tk = k / rate; u = s.u[(k * 7919) % 4096]; a = t - tk; p0, v = where(tk), push(u, tk); g = np.array([0, 0, -9.8]); drag = np.exp(-a * (1.2 if hot else 2.2))[:, None]; f = lambda q, w: p0 + v * ((1 - np.exp(-q * (1.2 if hot else 2.2))) / (1.2 if hot else 2.2))[:, None] + .5 * g * (q * q)[:, None]
         p, q = f(a, 0), f(np.maximum(0, a - .016), 0)
         if hot: p[:, 2], q[:, 2] = np.abs(p[:, 2]) * np.where(p[:, 2] < 0, .35, 1), np.abs(q[:, 2]) * np.where(q[:, 2] < 0, .35, 1)
         return p, q, a / life, u, p[:, 2] > 0
@@ -187,4 +187,4 @@ def grain(p, seed, k, amount=.019):
 
 def print_(x, e, sat=1.12):
     """Linear light -> the screen, one curve for every version."""
-    x = np.maximum(x * e, 0); L = (x @ np.array([.2126, .7152, .0722], np.float32))[..., None]; x = np.maximum(L + (x - L) * sat, 0); top = x.max(2, keepdims=True); m = .16 * np.maximum(0, 1 - 1 / np.maximum(top, 1)); x = x * (1 - m) + top * m * .9; y = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); return np.clip(y, 0, 1) ** (1 / 2.2)
+    x = np.maximum(x * e, 0); L = (x @ np.array([.2126, .7152, .0722], np.float32))[..., None]; x = np.maximum(L + (x - L) * sat, 0); top = x.max(2, keepdims=True); m = .16 * np.maximum(0, 1 - 2.6 / np.maximum(top, 2.6)); x = x * (1 - m) + top * m * .9; y = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); return np.clip(y, 0, 1) ** (1 / 2.2)

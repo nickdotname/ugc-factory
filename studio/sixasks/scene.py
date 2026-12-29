@@ -134,7 +134,7 @@ def car(B, x, y, L=4.3, col=(.5, .1, .08), face=-1):
 class Street:
     def __init__(self, size, spp, segs=10):
         bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; I = self.I = {}
-        for T, d in (('b', tex.brick()), ('p', tex.plaster()), ('a', tex.asphalt()), ('s', tex.slabs()), ('m', tex.painted()), ('q', dict(tex.painted(), col=np.repeat((.93 + .1 * tex.noise(tex.S, 30, 61, 4))[..., None], 3, 2), rust=None))):
+        for T, d in (('b', tex.brick()), ('p', tex.plaster()), ('a', tex.asphalt()), ('s', tex.slabs()), ('m', tex.painted()), ('q', dict(tex.painted(), col=np.repeat((.93 + .1 * tex.noise(tex.S, 30, 61, 4))[..., None], 3, 2), rust=None)), ('w', tex.cloth())):
             I[T + 'c'] = image(T + 'c', d['col']); I[T + 'h'] = image(T + 'h', d['h'], 1); I[T + 'g'] = image(T + 'g', d['rough'], 1)
             if d.get('rust') is not None: I[T + 'r'], I[T + 'k'] = image(T + 'r', d['rust']), image(T + 'k', d['mask'], 1)
         self.pud = tex.puddles(X0, X1, Y0, Y1, PX); I['pud'] = image('pud', self.pud[::-1], 1); I['ring'] = image('ring', np.zeros_like(self.pud), 1); self.rooms, self.shopim = image('rooms', tex.interiors()), image('shops', tex.shops()); self.level = image('level', np.ones((7, 12), np.float32), 1); 0

@@ -28,8 +28,8 @@ class Ride:
         big = []
         for a, x in sorted(((a, x) for x, a in json.load(open(H + '/hits.json'))['snare']['on'] if x < TV - .3 or x > TD - .1), reverse=True): (big.append(x) if all(abs(x - q) > .74 for q in big) else None)
         while k * BEAT * 2 < N / FPS + 3: T = k * 2 * BEAT; T = T if TV - .1 < T < TD - .5 or T > N / FPS else -9; busy = T < TV - .2 or T > TD - .3; (P.append(T) if T > 0 and (busy or k % 2 == 0) else None); k += 1
-        P = sorted(P + big); P = [(T, 1 if j % 2 else -1) for j, T in enumerate(P) if j == 0 or T - P[j - 1] > .6]
-        s.cars = []; pt, px = [-1.5], [0.]
+        P = sorted([.05] + [T for T in P + big if T > .7]); P = [(T, 1 if j % 2 else -1) for j, T in enumerate(P) if j == 0 or T - P[j - 1] > .6]
+        s.cars = []; pt, px = [-1.6, -.80], [0., -.95]
         for j, (T, q) in enumerate(P): s.cars.append(dict(T=T, x=q * 2.0, v=9.5 if q > 0 else -9., side=q)); pt.append(T); px.append(-q * (.95 if T < TV or T > TD - .3 else .75))
         pt.append(n / FPS + 1); px.append(0); from scipy.interpolate import PchipInterpolator; x = PchipInterpolator(pt, px)(t); g = np.exp(-(np.arange(-9, 10) / 4.) ** 2); s.x = np.convolve(np.pad(x, 9, mode='edge'), g / g.sum(), 'valid'); a = np.gradient(np.gradient(s.x, 1 / FPS), 1 / FPS); s.lean = np.clip(np.convolve(np.pad(a, 4, mode='edge'), np.ones(9) / 9, 'valid') / 9.8 * 1.35, -.62, .62); s.yaw = -np.gradient(s.x, 1 / FPS) / v * 1.6
         lag = np.zeros_like(s.x); c = 0.
@@ -140,27 +140,27 @@ def text(im, xy, s, size, k, col=(255, 255, 255), anchor='mm', alpha=1., font='P
     """Clean bold type with a soft dark edge, so it reads over neon and over a blue sky."""
     if alpha <= 0 or not s: return
     f = _F.setdefault((font, round(size * k)), ImageFont.truetype(H + '/../../fonts/' + font, round(size * k))); bb = f.getbbox(s, anchor=anchor); p = round(size * .5 * k); x, y = round(xy[0] * k), round(xy[1] * k); box = (x + bb[0] - p, y + bb[1] - p, x + bb[2] + p, y + bb[3] + p); w, h = box[2] - box[0], box[3] - box[1]; o = (x - box[0], y - box[1]); M = Image.new('L', (w, h), 0); ImageDraw.Draw(M).text(o, s, font=f, fill=255, anchor=anchor, stroke_width=max(1, round(size * .03 * k))); sh = np.asarray(M, np.float32) / 255; sh = np.clip(cv2.GaussianBlur(sh, (0, 0), size * .11 * k) * 1.25 + sh * .55, 0, .86); im.paste((6, 6, 12), box, Image.fromarray((sh * 255 * alpha).astype(np.uint8))); T = Image.new('L', (w, h), 0); ImageDraw.Draw(T).text(o, s, font=f, fill=255, anchor=anchor); im.paste(col, box, T.point(lambda q: int(q * alpha)))
-    if strike > 0: ImageDraw.Draw(im).line([(x + bb[0] - 14 * k, y + 4 * k), (x + bb[0] - 14 * k + (bb[2] - bb[0] + 28 * k) * strike, y + 4 * k)], fill=(255, 52, 44), width=max(2, round(13 * k)))
+    if strike > 0: ImageDraw.Draw(im).line([(x + bb[0] - 14 * k, y + 4 * k), (x + bb[0] - 14 * k + (bb[2] - bb[0] + 28 * k) * strike, y + 4 * k)], fill=(255, 52, 44), width=max(2, round(8 * k)))
 
 
 def dress(p, i, n, V, ride):
     """p: the finished picture, 8 bit. n: the counts of the scene. V: when each line is said."""
     im = Image.fromarray(p); k = im.width / 1080; s = [q for q in ORDER if K[q] <= i]; s = s[-1] if s else 'hook'; t = i / FPS; c = lambda x: format(x, ',')
-    left = max(0., (N - 1 - i) / FPS + .1); text(im, (60, 250), 'cold in 0:%04.1f' % left, 50, k, YEL if left > 5 or int(t * 4) % 2 else (255, 80, 60), 'lm'); text(im, (1020, 250), '%d km/h' % round(float(ride.g('v', t)) * 3.6), 50, k, anchor='rm')
+    left = max(0., (N - 1 - i) / FPS + .1); text(im, (60, 345), 'cold in 0:%04.1f' % left, 50, k, YEL if left > 5 or int(t * 4) % 2 else (255, 80, 60), 'lm'); text(im, (1020, 345), '%d km/h' % round(float(ride.g('v', t)) * 3.6), 50, k, anchor='rm')
     A = dict(u1=('1/6', 'Procedural city', 'streets built from rules: %s parts' % c(n['parts'])), u2=('2/6', 'PBR materials', 'brick is rough, paint is not, metal rusts'), u3=('3/6', 'Emissive lighting', 'no sun. %s signs, windows and lamps' % c(n['lights'])), u4=('4/6', 'Wet roughness map', 'low spots turn into mirrors'), u5=('5/6', 'Particles and fog', 'rain, spray, sparks, air you can see'), u6=('6/6', 'Motion blur', 'the street smears, the scooter doesn\'t'))
-    if s == 'hook': text(im, (540, 410), 'you asked claude for', 76, k); text(im, (540, 515), 'a pizza delivery', 116, k, YEL)
+    if s == 'hook': text(im, (540, 470), 'you asked claude for', 76, k); text(im, (540, 575), 'a pizza delivery', 116, k, YEL)
     elif s == 'v0':
-        d = t - TV; text(im, (540, 400), 'and it gave you this', 84, k)
-        if d > 1.0: w = 'make it look real'; text(im, (540, 520), w[:max(1, int((d - 1.0) / .045))], 74, k, (225, 225, 230), strike=min(1, max(0, (d - 2.15) / .22)))
-    elif s == 'back': text(im, (540, 430), 'same pizza', 104, k)
+        d = t - TV; text(im, (540, 465), 'and it gave you this', 84, k)
+        if d > .95: text(im, (540, 590), '"make it look real"', 82, k, alpha=min(1, (d - .95) / .12), strike=min(1, max(0, (d - 2.3) / .25)))
+    elif s == 'back': text(im, (540, 500), 'same pizza', 104, k)
     elif s == 'drop': text(im, (540, 1470), 'comment PIZZA for the 6 prompts', 44, k, alpha=min(1, max(0, (i - (N - 92)) / 6)), font='Inter-SemiBold.otf')
-    else: a, b, l = A[s]; q = min(1, (i - K[s]) / 5); text(im, (540, 372), a, 50, k, YEL, alpha=q); text(im, (540, 455), b, 100 if len(b) < 16 else 88, k, alpha=q); text(im, (540, 550), l, 46, k, alpha=q, font='Inter-SemiBold.otf')
+    else: a, b, l = A[s]; q = min(1, (i - K[s]) / 5); text(im, (540, 440), a, 50, k, YEL, alpha=q); text(im, (540, 522), b, 100 if len(b) < 16 else 88, k, alpha=q); text(im, (540, 615), l, 46, k, alpha=q, font='Inter-SemiBold.otf')
     W = (V.get(s) or [0, 0, None])[2] if s not in ('back', 'hook', 'drop') else None
     if W:
         t0 = V[s][0]; L, cur = [], []
         for w, x, _y in W:
             cur.append((w, x))
-            if w[-1] in '.,?!' or sum(len(q[0]) + 1 for q in cur) > 24: L.append(cur); cur = []
+            if w[-1] in '.?!' or sum(len(q[0]) + 1 for q in cur) > 30: L.append(cur); cur = []
         if cur: L.append(cur)
         on = [l for l in L if t0 + l[0][1] - .05 <= t]
         if on and t < V[s][1] + .45 and not (s[0] == 'u' and len(on) == 1): text(im, (540, 1420), ' '.join(w for w, x in on[-1]).lower(), 58, k, font='Inter-SemiBold.otf')

@@ -55,6 +55,11 @@ def painted(seed=41):
     c = np.stack([v, v, v], -1); m = np.clip(chip + .55 * run, 0, 1)[..., None]; return dict(col=c, rust=rust, mask=m[..., 0], h=.3 * f + .7 * (1 - chip), rough=.42 + .4 * m[..., 0])
 
 
+def cloth(seed=71):
+    """Rubbery raincoat: crumpled creases in the height, next to nothing in the colour."""
+    a, b, c = noise(S, 5, seed, 3), noise(S, 9, seed + 1, 3), noise(S, 70, seed + 2, 2); h = np.minimum(np.abs(a - .5) * 7, 1) * .65 + np.minimum(np.abs(b - .5) * 6, 1) * .35; v = .80 + .18 * h + .04 * c; return dict(col=np.stack([v] * 3, -1), h=h + .03 * c, rough=.45 - .1 * h)
+
+
 def interiors():
     """16 rooms seen through a window, 4 x 4 (warm white; the wall's colour is given in the scene)."""
     n = 256; A = np.zeros((4 * n, 4 * n, 3), np.float32); r = np.random.default_rng(5); y, x = np.mgrid[0:n, 0:n] / n
