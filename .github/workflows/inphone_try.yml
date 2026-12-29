@@ -1,5 +1,5 @@
 # Samples of style inphone (studio/inphone_video.py). Runs only on pushes to swarm-notes-try; the first line of the commit message says what:
-#   "read FILM"   the free voices, every take      "film FILM [PARTS]"   drawn in parts, at most three at a time      anything else: nothing      FILM: waiting, chair
+#   "read FILM"   the free voices, every take      "film FILM [PARTS]"   drawn in parts, at most three at a time      "patch FILM RUN 171-190,190-210"   those frames again over the parts of that run      anything else: nothing      FILM: waiting, chair
 # Results: branch swarm-notes-out. Nothing is posted.
 name: inphone-try
 on:
@@ -11,7 +11,7 @@ concurrency: {group: inphone-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {what: "${{ steps.p.outputs.what }}", parts: "${{ steps.p.outputs.parts }}", n: "${{ steps.p.outputs.n }}", film: "${{ steps.p.outputs.film }}"}
+    outputs: {what: "${{ steps.p.outputs.what }}", parts: "${{ steps.p.outputs.parts }}", n: "${{ steps.p.outputs.n }}", film: "${{ steps.p.outputs.film }}", old: "${{ steps.p.outputs.old }}"}
     steps:
       - id: p
         env: {M: "${{ github.event.head_commit.message }}"}
@@ -19,7 +19,9 @@ jobs:
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os
           w = os.environ['M'].split('\n')[0].split(); n = min(9, int(w[2])) if len(w) > 2 and w[2].isdigit() else 3; film = w[1] if len(w) > 1 and w[1] in ('waiting', 'chair') else ''
-          print('what=' + (w[0] if film and w[0] in ('read', 'film') else 'none')); print('film=' + film); print('n=%d' % n); print('parts=' + json.dumps(list(range(n))))
+          print('what=' + (w[0] if film and w[0] in ('read', 'film', 'patch') else 'none')); print('film=' + film); print('n=%d' % n); parts = ['--part %d/%d' % (k, n) for k in range(n)]; old = ''
+          if w and w[0] == 'patch': old = str(int(w[2])); parts = ['--range %d-%d' % tuple(map(int, x.split('-'))) for x in w[3].split(',')]
+          print('parts=' + json.dumps(parts)); print('old=' + old)
           P
   read:
     needs: plan
@@ -39,7 +41,7 @@ jobs:
         with: {name: read, path: out, retention-days: 3}
   draw:
     needs: plan
-    if: needs.plan.outputs.what == 'film'
+    if: contains(fromJSON('["film","patch"]'), needs.plan.outputs.what)
     runs-on: ubuntu-latest
     timeout-minutes: 110
     strategy: {fail-fast: false, max-parallel: 3, matrix: {k: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
@@ -50,9 +52,9 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
-          mkdir -p out; CQ_FACT_SUB=4 python3 -u studio/inphone_video.py ${{ needs.plan.outputs.film }} out/part${{ matrix.k }}.mp4 --part ${{ matrix.k }}/${{ needs.plan.outputs.n }}
+          mkdir -p out; CQ_FACT_SUB=4 python3 -u studio/inphone_video.py ${{ needs.plan.outputs.film }} "out/$(echo "${{ matrix.k }}" | sed -E 's/--part ([0-9]+).*/part\1/; s/--range //').mp4" ${{ matrix.k }}
       - uses: actions/upload-artifact@v4
-        with: {name: "part-${{ matrix.k }}", path: out, retention-days: 2, if-no-files-found: error}
+        with: {name: "part-${{ strategy.job-index }}", path: out, retention-days: 2, if-no-files-found: error}
   out:
     needs: [plan, read, draw]
     if: always() && needs.plan.outputs.what != 'none' && (needs.read.result == 'success' || needs.draw.result == 'success')
@@ -65,12 +67,13 @@ jobs:
         with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
         with: {path: in}
-      - env: {T: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", N: "${{ needs.plan.outputs.n }}", FILM: "${{ needs.plan.outputs.film }}"}
+      - env: {T: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", N: "${{ needs.plan.outputs.n }}", FILM: "${{ needs.plan.outputs.film }}", OLD: "${{ needs.plan.outputs.old }}", GH_TOKEN: "${{ github.token }}"}
         run: |
           mkdir -p out
           if [ "$WHAT" = read ]; then cp -r in/read/. out/; else
             bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
-            cp in/*/*.mp4 .; python3 studio/inphone_video.py "$FILM" "out/$FILM.mp4" --join "$(seq -s, 0 $((N-1)) | sed 's/[0-9]\+/part&.mp4/g')"
+            if [ "$WHAT" = patch ]; then mkdir -p old; gh run download "$OLD" -D old; cp old/*/part?.mp4 .; N=$(ls part?.mp4 | wc -l); OVER="--over $(ls in/*/*.mp4 | paste -sd,)"; else cp in/*/*.mp4 .; fi
+            python3 studio/inphone_video.py "$FILM" "out/$FILM.mp4" --join "$(seq -s, 0 $((N-1)) | sed 's/[0-9]\+/part&.mp4/g')" $OVER
             pip install -q faster-whisper && python3 -c "
           from faster_whisper import WhisperModel
           for x in WhisperModel('small.en', compute_type='int8').transcribe('out/$FILM.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > "out/$FILM-heard.txt" || true; fi

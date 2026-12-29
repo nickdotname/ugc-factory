@@ -81,13 +81,36 @@ def sound(R, sfx, song_dir, out):
     sf.write(out, y, SR); return dict(voice=round(T.loud(y[:i]), 1), song=round(T.loud(y[i:]), 1), peak=round(float(np.abs(y).max()), 2), D=R.D, dur=R.dur)
 
 
+def over(parts, new, out):
+    """The parts of an earlier run with some frames drawn again: every file of `new` is called A-B.mp4 and holds the frames A to B-1."""
+    swap = {}
+    for p in new:
+        lo = int(os.path.basename(p).split('-')[0]); c = cv2.VideoCapture(p); i = 0
+        while True:
+            ok, x = c.read()
+            if not ok: break
+            swap[lo + i] = x; i += 1
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-vf', 'scale=in_range=full:out_range=limited:out_color_matrix=bt709', '-c:v', 'libx264', '-crf', '9', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], stdin=subprocess.PIPE); n = 0
+    for p in parts:
+        c = cv2.VideoCapture(p)
+        while True:
+            ok, x = c.read()
+            if not ok: break
+            enc.stdin.write(swap.get(n, x).tobytes()); n += 1
+    enc.stdin.close(); enc.wait(); print('frames', n, 'drawn again', len(swap)); return out
+
+
 def main():
     a = sys.argv[1:]; out = os.path.abspath(a[1]); R = Film(a[0]); M = R.M; song_dir = R.song_dir; world = M.World(R)
     if '--sound' in a: print(sound(R, world.sfx, song_dir, out)); return
     if '--join' in a:
-        parts = a[a.index('--join') + 1].split(','); lst, wav = out + '.txt', out + '.wav'; print(sound(R, world.sfx, song_dir, wav))
+        parts = a[a.index('--join') + 1].split(',')
+        if '--over' in a: parts = [over(parts, a[a.index('--over') + 1].split(','), out + '.over.mp4')]
+        lst, wav = out + '.txt', out + '.wav'; print(sound(R, world.sfx, song_dir, wav))
         with open(lst, 'w') as f: f.write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-maxrate', '24M', '-bufsize', '48M', '-pix_fmt', 'yuv420p', '-r', '30', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True); os.remove(lst); os.remove(wav); return
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-maxrate', '24M', '-bufsize', '48M', '-pix_fmt', 'yuv420p', '-r', '30', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True); os.remove(lst); os.remove(wav)
+        if '--over' in a: os.remove(parts[0])
+        return
     scr = F.Screen(world, R); one_triangle(scr.sh); scr.sh.set(uTags=tags(M.TAGS)); caps = T.Words([], 1500); lines = R.captions(); SUB = F.SUB; big = os.path.join(F.FONTS, 'Montserrat-ExtraBold.ttf'); go = world.title_off
 
     def picture(t):
@@ -103,7 +126,7 @@ def main():
         x = a[a.index('--frames') + 1]; ts = [R.dur * (i + .02) / 24 for i in range(24)] if x == 'auto' else [min(float(q), R.dur - .02) for q in x.split(',')]; th = []
         for t in ts: im = cv2.resize(picture(t), (270, 480) if len(ts) > 8 else (405, 720) if len(ts) > 2 else (1080, 1920), interpolation=cv2.INTER_AREA); th.append(im)
         c = 8 if len(ts) > 8 else min(4, len(ts)); th += [np.zeros_like(th[0])] * (-len(th) % c); cv2.imwrite(out, np.vstack([np.hstack(th[i:i + c]) for i in range(0, len(th), c)]), [1, 95]); print('D %.2f dur %.2f' % (R.D, R.dur), {k: round(v, 2) for k, v in R.starts.items()}); return
-    n = int(round(R.dur * FPS)); k, m = [int(x) for x in a[a.index('--part') + 1].split('/')] if '--part' in a else (0, 1); lo, hi = n * k // m, n * (k + 1) // m; t0 = time.time()
+    n = int(round(R.dur * FPS)); k, m = [int(x) for x in a[a.index('--part') + 1].split('/')] if '--part' in a else (0, 1); lo, hi = n * k // m, n * (k + 1) // m; lo, hi = [int(x) for x in a[a.index('--range') + 1].split('-')] if '--range' in a else (lo, hi); t0 = time.time()
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-vf', 'scale=in_range=full:out_range=limited:out_color_matrix=bt709', '-c:v', 'libx264', '-crf', '9', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], stdin=subprocess.PIPE)
     for i in range(lo, hi):
         enc.stdin.write(picture(i / FPS).tobytes())

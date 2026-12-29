@@ -101,7 +101,7 @@ class World:
         if t >= self.another + .60: S[1] -= 2.4 * (1 - E(self.another + .60, e - .05)); gar = 3.
         if self.threw + .9 <= t < self.back: S = np.array([-.05, .16 - 1.2 * E(self.threw + .9, self.threw + 1.15), 3.25, .90 if t < self.threw + 1.15 else .0]); Q = np.array([0, -1.25, .25, 0.])
         # the heap: three things on frame 0, more with every night
-        up_ = lambda at: 1 - (1 - E(at - .16, at)) ** 1; fallp = [(.0, 0), (.0, 0), (.0, 0), (self.threw + .80, 2), (self.andd + .24, 1), (self.regret - .16, 1), (self.night - .05, 1), (self.sit, 1)]
+        up_ = lambda at: 1 - (1 - E(at - .16, at)) ** 1; fallp = [(.0, 0), (.0, 0), (.0, 0), (self.threw + .66, 2), (self.andd + .24, 1), (self.regret - .16, 1), (self.night - .05, 1), (self.sit, 1)]
         spots = [(-1.05, .06, 3.1, .92), (.12, -.14, 3.2, 1.), (1.08, -.20, 3.1, .85), (-.35, .24, 2.95, .80), (.62, .20, 3.0, .74), (-.98, .50, 2.95, .66), (.95, .38, 2.9, .62), (-.42, .52, 2.85, .58)]; LU = np.zeros((8, 4), 'f4'); leave = E(e - .36, e - .04)
         for i, ((x, y, z, s), (at, new)) in enumerate(zip(spots, fallp)):
             if new:
