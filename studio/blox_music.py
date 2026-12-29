@@ -50,9 +50,9 @@ STORIES = {
         beats=[
             ('n', "In this town, bad news has to be *sung*.", [S('town', C((0, 2.6, 12), (0, 2.4, 1)), who=['mail', 'red'], pos={'mail': [.9, 3.4, -20], 'red': [-1.6, 3.8, 50]}, acts={'mail': 'sing'}, moods={'mail': 'sad', 'red': 'shock'}, extras=8, crowdat=[0, -1.6], line=1.4, crowdact='sing', crowdmood='sad')], {}),
             ('n', "My root canal had a *key change*.", [S('kitchen', C((0, 3.3, 7.6), (0, 2.2, -.8)), who=['kim', 'red'], pos={'kim': [1.2, -1.0, -20], 'red': [-1.1, -.9, 20]}, acts={'kim': 'sing', 'red': 'still'}, moods={'kim': 'sad', 'red': 'shock'})], {}),
-            ('n', "Then the dog got my brother's *pizza*.", [S('town', C((.4, 2.0, 9.2), (.2, 1.2, 2.4)), who=['blue'], pos={'blue': [-1.9, 1.4, 50]}, moods={'blue': 'shock'}, acts={'blue': 'still'}, props=[P('dog', (1.3, 0, 3.2), ry=-140), P('pizza', (.2, .05, 4.2), rx=8)])], {'sfx': [('bark', .4), ('thud', .9)]}),
+            ('n', "Then the dog got my brother's *pizza*.", [S('town', C((.2, 2.4, 12.2), (0, 1.8, 2.4)), who=['blue'], pos={'blue': [-1.5, 2.2, 50]}, moods={'blue': 'shock'}, acts={'blue': 'still'}, props=[P('dog', (1.2, 0, 3.0), ry=-150), P('pizza', (.1, .05, 4.6), rx=8)])], {'sfx': [('bark', .4), ('thud', .9)]}),
             ('n', "He didn't say a *word*.", [S('town', 'close', who=['blue'], focusOn='blue', moods={'blue': 'sad'})], {'pause': .2})],
-        stage=[(86.71, S('town', C((0, 1.7, 8.2), (0, 2.7, 1.5)), night=True, who=['blue'], pos={'blue': [0, 2.8, 0]}, acts={'blue': 'sing'}, moods={'blue': 'sad'}, props=[P('pizza', (0, .06, 4.4)), P('lampbeam', (0, 4, 3))])),
+        stage=[(86.71, S('town', C((0, 1.7, 8.2), (0, 2.7, 1.5)), night=True, who=['blue'], pos={'blue': [0, 2.8, 0]}, acts={'blue': 'sing'}, moods={'blue': 'sad'}, props=[P('pizza', (0, .06, 4.4))])),
                (88.21, S('town', WIDE, night=True, who=ALL, pos=ROW, acts=every('sing'), moods=every('sad'), props=[P('pizza', (0, .06, 5.4), s=1.2)], extras=8, crowdat=[0, -2.4], line=1.6, crowdact='sing', crowdmood='sad')),
                (89.55, S('town', C((0, 1.7, 7.6), (0, 1.1, 2.6)), night=True, who=[], props=[P('dog', (0, 0, 3), ry=-90, s=1.2)], extras=8, crowdat=[0, -2.4], line=1.6, crowdact='sing', crowdmood='mad')),
                (90.53, S('town', LOW, night=True, who=['blue', 'kim', 'mayor'], pos={'blue': [0, 3.4, 0], 'kim': [-1.8, 2.2, 14], 'mayor': [1.8, 2.2, -14]}, acts=every('sing'), moods=every('sad'), extras=8, crowdat=[0, -2], line=1.5, crowdact='dance', crowdmood='sad')),
@@ -147,7 +147,7 @@ def spec(name, tmp=None):
     mid = [dict(sh, t0=round(s + dt, 3), t1=round((st['stage'][i + 1][0] if i + 1 < len(st['stage']) else b) + dt, 3)) for i, (s, sh) in enumerate(st['stage'])]
     ws = []
     if st['sing']:
-        W = lyrics.words(song_dir, a, b)
+        W = [w for w in lyrics.words(song_dir, a, b + .35) if w[1] < b - .1]
         for g, (x, y, hand) in enumerate(lyrics.cards(W, b)):
             for i, w in enumerate(hand): ws.append(dict(t0=round(w[1] + dt, 3), t1=round((hand[i + 1][1] if i + 1 < len(hand) else y) + dt, 3), w=w[0].upper().strip('.,'), k=0, c=st['sing'], g='s%d' % g))
     late = lambda q: dict(q, t0=round(q['t0'] + t9, 3), t1=round(q['t1'] + t9, 3)); beat = min(song['beat_times'], key=lambda x: abs(x - st['stage'][-1][0]))
@@ -159,6 +159,16 @@ def spec(name, tmp=None):
     return out, '\n'.join(text), voices, sounds, (t0, t9)
 
 
+def level(w, lufs=-15.0, top=.80, SR=48000):
+    """A voice at one loudness, its peaks held under `top` by a gain that moves slowly (nothing is clipped)."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=w.tobytes(), capture_output=True).stderr.decode(errors='replace')
+    now = [float(x.split()[1]) for x in r.split('\n') if x.strip().startswith('I:')][-1]; w = w * 10 ** ((lufs - now) / 20); n = int(.004 * SR); k = len(w) // n + 1
+    e = np.array([np.abs(w[i * n:(i + 1) * n]).max() if i * n < len(w) else 0. for i in range(k)]); g = np.minimum(1, top / np.maximum(e, 1e-6)); g = np.array([g[max(0, i - 2):i + 3].min() for i in range(k)])
+    for i in range(1, k): g[i] = min(g[i], g[i - 1] + .012)
+    return (w * np.interp(np.arange(len(w)), (np.arange(k) + .5) * n, g)[:, None]).astype('float32')
+
+
 def sound(name, voices, sounds, song, dur, tmp, out):
     """Voices and effects, no music, until the song; then the record as it is, at full level, nothing over it, to the end of its phrase."""
     import numpy as np, sfx, voice
@@ -167,11 +177,10 @@ def sound(name, voices, sounds, song, dur, tmp, out):
     def put(w, at, g=1.0): k = int(round(at * SR)); y[k:k + len(w)] += w[:max(0, len(y) - k)] * g
     m = rd(os.path.join(HERE, 'songs', st['song'], 'master.ogg'), '-ss', '%.4f' % st['music'][0], '-t', '%.4f' % (song[1] - song[0])).copy()
     k = int(.004 * SR); m[:k] *= np.linspace(0, 1, k)[:, None]; k = int(.09 * SR); m[-k:] *= np.linspace(1, 0, k)[:, None]; put(m, song[0])
-    for w, o, d in voices: put(rd(w), o, 10 ** ((-14.0 - voice.loudness(w)) / 20))
+    for w, o, d in voices: put(level(rd(w)), o)
     fx = sfx.track([e for e in sounds if not song[0] - .05 < e[1] < song[1]], dur, os.path.join(tmp, 'fx.wav'))
     if fx: put(rd(fx), 0, 10 ** (-10 / 20))
-    y = y[:int(dur * SR)]; peak = float(np.abs(y).max()); print('peak %.2f' % peak)
-    talk = np.ones(len(y), 'float32'); talk[int(song[0] * SR):int(song[1] * SR)] = 0; y = np.where(talk[:, None] > 0, np.tanh(y * 1.02) if peak > .97 else y, y)      # only the talk is ever held down, never the song
+    y = y[:int(dur * SR)]; talk = np.ones(len(y), bool); talk[int(song[0] * SR):int(song[1] * SR)] = False; print('peaks: talk %.2f, song %.2f' % (np.abs(y[talk]).max(), np.abs(y[~talk]).max()))
     p = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', out], input=np.clip(y, -1, 1).astype('float32').tobytes()); return out
 
 
