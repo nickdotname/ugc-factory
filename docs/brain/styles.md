@@ -785,6 +785,13 @@ loses 68-76% and is watched ~3 s. Four posts are few, but none of the other 188 
   sung, a line from the last one, and at the end only the rhymes left. Marks are by hand in `VERSES` (`n{...}`); a verse is
   offered only if every line passes `sync_check` (Talk's failed and is not in). Say "the rhymes", never "every rhyme".
 
+## notes pages: plain only, and the girl looks (Dylan, 2026-12-29)
+- **Plain text cards only.** No characters, no 3D, no animated versions on any notes page: he has turned it down three times, so don't propose it again. moth.ate.my.notes and grip.tape.thoughts keep posting.
+- **What works for girls** (read by hand, 2026-12-29: milkstardust 98.9K followers, one pink post with 128K likes and 11.7K reposts; daffodrills, girlblogger topic pages): narrow
+  Arial, a little soft, both edges straight; flat white, bubblegum, hot pink, dark red; one short confession or brag, lower case, very specific, a bit full of herself. Theirs are mostly
+  5 to 6 slide carousels; our info carousels reached 3 to 18 people, so ours start as still reels. Many looks in turn, not one template (receipt, list, chart, sign, lipstick, script,
+  blackletter). Lines are our own; never copy a page's post or its idea.
+
 ## notes pages: the `block` setting (built 2026-12-16, weight 0 until Dylan has seen the samples)
 `studio/text_video.py`, knob `set` = `block` (beside `card`, the plain gradient card, and `poster`, off). The thought as
 one block: Liberation Sans (Arial's metrics, OFL, in `fonts/`) drawn at 0.675 of its width, rows 1.31 ascenders apart,

@@ -2136,7 +2136,9 @@ PRINTS_FILE = REPO_ROOT / "studio" / "prints.json"
 def _clip_prints(config: CampaignConfig) -> dict[tuple[str, str], tuple[str, str]]:
     """(creative, clip) -> (what it may be a copy of, its print). Two clips can only be copies when they are one style and,
     where the style has a subject, one subject: a text page's cards all look alike and say different things. A clip rendered
-    before nightly kept prints (2026-12-26) has its print in studio/prints.json; one with none is never a copy."""
+    before nightly kept prints (2026-12-26) has its print in studio/prints.json; one with none is never a copy. A clip in
+    prints.json with no recipe at all (scripts/print_orphans.py: a second studio run had replaced it) is in here under "":
+    nobody knows its style, so it is only ever a copy of the very same film (lookalike.same_film)."""
     subject, _ = _studio_subjects()
     try:
         older = json.loads(PRINTS_FILE.read_text(encoding="utf-8")).get(config.slug) or {}
@@ -2153,6 +2155,11 @@ def _clip_prints(config: CampaignConfig) -> dict[tuple[str, str], tuple[str, str
         # a style with no subject, or whose subject this clip has none of (an illusion with no shape), still says what it shows
         about = [_knob_value(knobs[k]) for k in dict.fromkeys((subject.get(style, ""), "kind", "scene")) if knobs.get(k) not in (None, "")]
         out[(str(creative), str(clip))] = (" ".join([style, *about]), text)
+    named = {(str(e.get("creative")), str(e.get("clip"))) for e in _recipes(config)}
+    for name, text in older.items():
+        creative, _, clip = name.partition("/")
+        if isinstance(text, str) and (creative, clip) not in named:
+            out[(creative, clip)] = ("", text)
     return out
 
 
@@ -2219,7 +2226,11 @@ def _too_close(
 
 def _is_copy(a: tuple[str, str] | None, b: tuple[str, str] | None) -> bool:
     """Whether a viewer would take the two clips for one video."""
-    return bool(a and b and a[0] == b[0] and lookalike.same(a[1], b[1]))
+    if not a or not b:
+        return False
+    if not a[0] or not b[0]:                          # a clip whose recipe was lost
+        return lookalike.same_film(a[1], b[1])
+    return a[0] == b[0] and lookalike.same(a[1], b[1])
 
 
 def _shown_prints(

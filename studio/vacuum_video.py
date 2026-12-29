@@ -415,7 +415,7 @@ class Video(Base):
         im = Image.fromarray(o); d = ImageDraw.Draw(im)
         for j, x, y, pc, col, won in words:
             nm = self.label(j); near = end and j == self.second; c = tuple(col) if won or near or not end else mix(col, (120, 120, 130), .5); d.text((x, y + 28), nm, font=fit(nm, HEAD, 35, 330), fill=c, anchor='lm'); d.text((x + w2, y + 27), pc, font=font(HEAD, 46), fill=(255, 255, 255) if won or near or not end else (170, 172, 182), anchor='rm')
-            if won and getattr(self, 'under', 'plain') == 'name': y = y + 62 + (8 if (self.rugbox[1] + self.rugbox[3]) / 2 > rh / 2 else th - 106) - 236
+            if won and getattr(self, 'under', 'plain') == 'name' and hasattr(self, 'rugbox'): y = y + 62 + (8 if (self.rugbox[1] + self.rugbox[3]) / 2 > rh / 2 else th - 106) - 236
             if won: d.rounded_rectangle((x + w2 / 2 - 118, y + 236, x + w2 / 2 + 118, y + 334), 22, fill=tuple(col)); d.text((x + w2 / 2, y + 284), '1st', font=font(HEAD, 74), fill=(14, 16, 22), anchor='mm')
             if near: self.rings(d, x, y + 62, f, th, w2, i - self.land)
         self.extra(im, d, i); return self.type(np.asarray(im), [(self.headline(end), HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(255, 255, 255), cy=self.FOOT, face='DejaVuSans-Bold.ttf', size=36)

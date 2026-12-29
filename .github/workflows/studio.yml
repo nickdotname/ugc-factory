@@ -20,7 +20,16 @@ on:
         required: false
         default: ""
 
+      again:
+        description: 'yes = make tonight''s videos even if this campaign already ran in the last six hours'
+        required: false
+        default: ""
+
+# The name is how scripts/studio_once.py knows the runs of one campaign (GitHub does not list a run's inputs).
+run-name: studio · ${{ inputs.campaign || 'nightly' }}
+
 permissions:
+  actions: read     # scripts/studio_once.py looks at tonight's other runs
   contents: write   # uploads to the clip libraries and records what was made
 
 concurrency:
@@ -31,7 +40,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 2026-12-24: the night was started twice and every heavy page made, and posted, the same films twice (docs/brain/traps.md)
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.a.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", CAMPAIGN: "${{ inputs.campaign }}", COUNT: "${{ inputs.count }}", SET: "${{ inputs.set }}", AGAIN: "${{ inputs.again }}"}
+        run: python3 scripts/studio_once.py >> "$GITHUB_OUTPUT"
+
   studio:
+    needs: once
+    if: needs.once.outputs.go != 'no'
     runs-on: ubuntu-latest
     timeout-minutes: 330   # 210 until 2026-12-19 (the 12-18 night hit it and was cancelled mid-render); renders stop starting at CQ_BUDGET_MIN. 170 until 2026-12-16
     env:
