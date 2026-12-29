@@ -93,6 +93,12 @@ def hand(kind, right=False, fine=True):
     k = (kind, right, fine)
     if k not in _H:
         V, F = carve(kind + ('f' if fine else 'c'), *((fist, (-.075, -.125, -.06), (.085, .06, .065)) if kind == 'fist' else (palm, (-.08, -.04, -.09), (.11, .07, .20))), .0024 if fine else .006)
+        for _ in range(6):                                           # the lattice's small steps out of the skin, else the ink sees creases there
+            a = np.zeros_like(V); c = np.zeros(len(V))
+            for i, j in ((0, 1), (1, 2), (2, 0)):
+                for q in range(3): a[:, q] += np.bincount(F[:, i], V[F[:, j], q], len(V)) + np.bincount(F[:, j], V[F[:, i], q], len(V))
+                c += np.bincount(F[:, i], minlength=len(V)) + np.bincount(F[:, j], minlength=len(V))
+            V = .4 * V + .6 * a / np.maximum(c, 1)[:, None]
         if right: V = V * [-1, 1, 1]; F = F[:, ::-1]
         _H[k] = M(V, F, SKIN, 0)
     return _H[k]
@@ -114,7 +120,7 @@ def rower(base, i, lean=.9, turn=0., nod=0., look=0., hands=None, kind='fist', b
     if hands is not None:
         sh = [q(neck - .07 * ln + np.array([s * .22, 0, 0])) for s in (-1, 1)]
         for s, a, b, j in zip((-1, 1), sh, hands, (0, 1)):
-            b = np.asarray(b, float); e = elbow(a, b, .30, .30, np.array([s * .9, -.3, -.6]) if kind == 'fist' else np.array([s * 1., -.1, -.25])); w = e + (b - e) * .74; out.append(tube(spline([a, a + (e - a) * .55, e, e + (w - e) * .5], 12), np.interp(np.linspace(0, 1, 12), [0, .5, 1], [.105, .115, .15]), 14, col=ROBE, mat=1, id=I + 6 + j)); out.append(tube([e + (w - e) * .3, w, b], [.045, .040, .034], 10, col=SKIN, id=I + 8 + j)); f = unit(b - e)
+            b = np.asarray(b, float); e = elbow(a, b, .30, .30, np.array([s * .9, -.3, -.6]) if kind == 'fist' else np.array([s * 1., -.1, -.25])); w = e + (b - e) * .74; out.append(tube(spline([a, a + (e - a) * .55, e, e + (w - e) * .5], 12), np.interp(np.linspace(0, 1, 12), [0, .5, 1], [.105, .115, .15]), 14, col=ROBE, mat=1, id=I + 6 + j)); out.append(tube([e + (w - e) * .3, w, b], [.045, .040, .034], 10, col=SKIN, id=I + 10 + j)); f = unit(b - e)
             if kind == 'fist': y = f; x = unit(np.cross(y, [0, 0, 1.])); z = np.cross(x, y); h = hand('fist', s > 0, fine).at(np.stack([x, y, z], 1), b, 1.15, id=I + 10 + j)
             else: z = f; x = unit(np.cross(np.array([0, 1., 0]), z)); y = np.cross(z, x); h = hand('palm', s > 0, fine).at(np.stack([x, y, z], 1), b, 1.25, id=I + 10 + j)
             out.append(h)

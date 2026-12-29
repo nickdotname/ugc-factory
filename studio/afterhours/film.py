@@ -89,7 +89,7 @@ def scene(t):
         a = np.array([-.02 + s * .19, -.20 + s * .045, 1.075 - s * .022 - .06]) + tremble(50 + s) * .8; b = np.array([s * .36 + .05 - .07 * (s < 0), -.08, 1.50 + .05 * s]) + .55 * jig(20 + s); p = mix(a, b, u); e = mix(np.array([s * .30, -.72, .78]), np.array([s * .52, -.42, 1.02]), u)
         if u < .5: Rh = rot('z', .24) @ rot('x', .25); wr = p + Rh @ np.array([0, -.115, 0]); ms.append(geo.hand('fist', s > 0).at(Rh, p, 1.0, id=560 + s))
         else: Rh = rot('z', -.12 * s) @ rot('y', s * .24 + .10 * np.sin(t * 8 + s)) @ rot('x', -.30); wr = p + Rh @ np.array([0, 0, -.07]); ms.append(geo.hand('palm', s > 0).at(Rh, p, 1.12, id=560 + s))
-        d = unit(e - wr); ms.append(geo.tube([wr - d * .01, wr + d * .16], [.027, .034], 14, col=geo.SKIN, id=564 + s)); ms.append(geo.tube([wr + d * .10, wr + d * .30, e + d * .25], [.075, .095, .12], 18, col=geo.ROBE, mat=1, id=568 + s))
+        d = unit(e - wr); ms.append(geo.tube([wr - d * .01, wr + d * .16], [.027, .034], 14, col=geo.SKIN, id=560 + s)); ms.append(geo.tube([wr + d * .10, wr + d * .30, e + d * .25], [.075, .095, .12], 18, col=geo.ROBE, mat=1, id=568 + s))
     ms = [m.at(F, o) for m in ms]
     # the boat beside us
     if t < DROP or t >= SPLASH: o2, F2 = np.array([7.6, 17., .35 + .10 * np.sin(ta * 2 * np.pi * 5 / DUR)]), rot('z', .10) @ rot('y', .10) @ rot('x', .08)
