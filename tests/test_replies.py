@@ -334,7 +334,7 @@ def test_the_song_line_comes_once_a_post(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json")); monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
     monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.setenv("OPENAI_API_KEY", "k")
     R.run(now=now)
-    assert len(fake.posted) == 4 and sum("🎧" in str(m) for m in fake.posted) == 1
+    assert len(fake.posted) == 4 and sum("🎧" in str(m) for m in fake.posted) == 0     # 2026-12-29: only the passive pages name it in a chat
 
 
 def test_the_model_is_told_what_the_video_is():
@@ -379,3 +379,19 @@ def test_replies_people_called_ai_are_not_sent(monkeypatch):
     assert R.ai_reply("petri_ig", "c", "this makes no sense", "Talk", "1", "k", about="a dish") is None        # the second look says no
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "FINE" if "CALLED or FINE" in prompt else "the dish turns under the comb")
     assert R.ai_reply("petri_ig", "c", "this makes no sense", "Talk", "1", "k", about="a dish that turns under a comb", song=False) == "the dish turns under the comb"
+
+
+def test_a_request_gets_a_yes_and_a_compliment_a_thank_you():
+    """2026-12-29, Dylan: "we need to respond like a human. Like 'on it!'"."""
+    for c in ("Do Bensonhurst", "do astoria next", "can you do the bronx", "you should do williamsburg", "part 2 pls"):
+        assert R.plain_reply(c, "1") in ("on it", "on it!"), c
+    assert R.plain_reply("Do Queens", "2", ["on it", "on it!"]) not in ("on it", "on it!", None)      # not the same words twice under a post
+    for c in ("this is so cool", "amazing"): assert R.plain_reply(c, "1") in R.THANKS, c
+    for c in ("do you even live here", "do it", "what song", "E4", "make sense", "my ex next door", "what comes next", "love this song"): assert R.plain_reply(c, "1") is None, c
+
+
+def test_we_do_not_promise_a_stranger_something_awful(monkeypatch):
+    monkeypatch.setattr(R, "ask_model", lambda p, k: "NO")
+    assert not R.fine_to_promise("do a school shooting", "k")
+    monkeypatch.setattr(R, "ask_model", lambda p, k: "YES.")
+    assert R.fine_to_promise("do bensonhurst", "k")

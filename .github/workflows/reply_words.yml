@@ -1,0 +1,21 @@
+name: reply words
+
+# What our replies would say to the comments in reply_words.txt on the branch reply-words-try. Posts nothing.
+on:
+  push:
+    branches: [reply-words-try]
+
+permissions:
+  contents: read
+
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements.txt
+      - env: {OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}"}
+        run: python scripts/reply_words.py reply_words.txt
