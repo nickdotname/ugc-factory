@@ -1,7 +1,7 @@
 # One day of the show (@the.loose.change), made on GitHub. step `read`: the narrator (studio/show/read.py, Chatterbox's stock
 # voice, the one Dylan called perfect) reads studio/show/episodes.py E[day], several takes a paragraph, about 15 minutes; the
 # readings land on the show-days branch as voice/dayN (studio/show/gather.py): copy them to studio/show/voice/dayN. step `render`: the
-# episode is drawn in four parts at once (about 10 minutes) and pushed to the show-days branch as show/dayN.mp4, where post_file.yml takes it from.
+# episode is drawn in six parts at once and pushed to the show-days branch as show/dayN.mp4, where post_file.yml takes it from.
 # A push to show-try does the same without the merge first; its message says what: "show-try: day 2 n 312 read".
 name: show day
 on:
@@ -71,13 +71,13 @@ jobs:
           git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
           git fetch -q --depth 1 origin show-days; git checkout -q -f FETCH_HEAD
           mkdir -p voice && rm -rf "voice/day$DAY" && cp -r "$RUNNER_TEMP/day$DAY" voice/ && git add -f voice && git commit -q -m "show day $DAY, read" && git push -q origin HEAD:show-days
-  draw:          # the picture in four parts at once, each checked frame by frame (studio/show_video.py draw_part)
+  draw:          # the picture in six parts at once (CQ_PARTS, here and in render; day 6's longest of four took 45 of the 60 minutes), each checked frame by frame (studio/show_video.py draw_part)
     needs: plan
     if: needs.plan.outputs.step == 'render'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3]}}
-    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}"}
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {part: [0, 1, 2, 3, 4, 5]}}      # four at a time: the live publisher shares the runners
+    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}", CQ_PARTS: "6"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -93,7 +93,7 @@ jobs:
     needs: [plan, draw]
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}"}
+    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}", CQ_PARTS: "6"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
