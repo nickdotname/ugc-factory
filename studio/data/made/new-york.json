@@ -1,6 +1,6 @@
 {
  "title": "NEW YORK",
- "voice": {"file": "new-york-hook.flac", "at": 0.48, "db": -16},
+ "voice": {"file": "new-york-hook.flac", "at": 0.48, "db": -13.5},
  "lead": "all of this started in",
  "hook": "All of this started in New York.",
  "about": "Nine things that started in New York State drop onto the town each one comes from, on real satellite land.",
@@ -62,6 +62,7 @@
   },
   {
    "thing": "jelly",
+   "nudge": [14, 0],
    "text": "gelatin dessert in a box",
    "town": "Le Roy",
    "year": "1897",
@@ -79,6 +80,7 @@
   },
   {
    "thing": "camera",
+   "nudge": [118, -104],
    "text": "the snapshot camera",
    "town": "Rochester",
    "year": "1888",
@@ -95,6 +97,7 @@
   },
   {
    "thing": "nuggets",
+   "nudge": [104, -34],
    "text": "chicken nuggets",
    "town": "Ithaca",
    "year": "1963",
@@ -128,7 +131,8 @@
   },
   {
    "thing": "scope",
-   "dust": 0.55,
+   "sea": true,
+   "dust": 0.7,
    "text": "one of the first video games",
    "town": "Upton",
    "year": "1958",
@@ -149,6 +153,7 @@
   },
   {
    "thing": "aircon",
+   "sea": true,
    "text": "the first modern air conditioner",
    "town": "Brooklyn",
    "year": "1902",
@@ -166,6 +171,7 @@
   },
   {
    "thing": "deck",
+   "nudge": [-20, 0],
    "text": "hip hop was born here",
    "town": "the Bronx",
    "year": "1973",
@@ -205,7 +211,7 @@
  },
  "cams": {
   "open": [15.2, -21.6, 0, 2.75, 0, 24],
-  "wide": [0.2, -4.5, 0, 6.63, 0, 25]
+  "wide": [0.7, -1.5, 0, 6.63, 0, 25]
  },
  "haze": [45, 120],
  "bands": [

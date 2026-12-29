@@ -29,8 +29,8 @@ def straight(o):
                     for k in c.keyframe_points: k.interpolation = 'LINEAR'
 
 
-def puff_mat():
-    m = bpy.data.materials.new('puff'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); d = N.new('ShaderNodeBsdfDiffuse'); t = N.new('ShaderNodeBsdfTransparent'); x = N.new('ShaderNodeMixShader'); w = N.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .35; i = N.new('ShaderNodeObjectInfo'); d.inputs[0].default_value = (.80, .68, .56, 1)
+def puff_mat(name, col):
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new('ShaderNodeOutputMaterial'); d = N.new('ShaderNodeBsdfDiffuse'); t = N.new('ShaderNodeBsdfTransparent'); x = N.new('ShaderNodeMixShader'); w = N.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .35; i = N.new('ShaderNodeObjectInfo'); d.inputs[0].default_value = (*col, 1)
     a = N.new('ShaderNodeMath'); a.operation = 'SUBTRACT'; a.inputs[0].default_value = 1.; L.new(w.outputs['Facing'], a.inputs[1]); p = N.new('ShaderNodeMath'); p.operation = 'POWER'; p.inputs[1].default_value = 3.4; L.new(a.outputs[0], p.inputs[0]); u = N.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; L.new(p.outputs[0], u.inputs[0]); L.new(i.outputs['Alpha'], u.inputs[1]); L.new(u.outputs[0], x.inputs[0]); L.new(t.outputs[0], x.inputs[1]); L.new(d.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs[0]); return m
 
 
@@ -48,7 +48,7 @@ class Move:
         self.paper(); self.bake()
 
     def puffs(self, k, x, y, z, q):
-        rs = np.random.RandomState(40 + k); m = bpy.data.materials.get('puff') or puff_mat(); out = []
+        rs = np.random.RandomState(40 + k); sea = bool(self.F.items[k].get('sea')); nm = 'spray' if sea else 'puff'; m = bpy.data.materials.get(nm) or puff_mat(nm, (.86, .94, 1.) if sea else (.80, .68, .56)); out = []      # dust on land, spray at sea
         for i in range(16):
             a = 2 * math.pi * (i + rs.uniform(-.4, .4)) / 16; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1)
             for v in bm.verts: v.co *= 1 + .22 * T.noise.noise(v.co * 1.7 + Vector((i * 3.1, k, 0)))
@@ -82,9 +82,9 @@ class Move:
             for o in M.inside: o.default_value = F.lit(t); o.keyframe_insert('default_value', frame=f)
             for l in M.lines:
                 l.data.bevel_factor_end = max(.0001, float(F.line(t))); l.data.keyframe_insert('bevel_factor_end', frame=f); self.show(l, f, .8 < t < F.cover)
-            x = t - F.name_hit; n = self.word; self.show(n, f, x > -.34 and not after)
+            x = t - F.name_hit; n = self.word; self.show(n, f, x > -.17 and not after)
             if x > -.4:
-                u = min(0, x / .34); s = 1. if x < 0 else 1 - .24 * math.exp(-x * 9) * math.cos(x * 25); key(n, 'location', f, self.word_at + Vector((0, -8 * u * u, 34 * u * u))); key(n, 'scale', f, Vector((self.word_s.x * (1 + (1 - s) * .10), self.word_s.y * s, self.word_s.z)))
+                g = float(np.clip(1 + x / .17, .01, 1)); s = g ** 1.5 * 1.12 if x < 0 else 1 + .12 * math.exp(-x * 8) * math.cos(x * 23); key(n, 'location', f, self.word_at); key(n, 'scale', f, Vector((self.word_s.x, self.word_s.y * s, self.word_s.z * min(1, .2 + g))))      # up out of the land, and on the hit it stands
             for k, K in enumerate(self.kit):
                 if K: self.thing(k, K, f, t, after)
             if self.strip: self.roll_on(f, t)
@@ -105,7 +105,7 @@ class Move:
         P, (px, py, pz, pq) = K['puffs']
         for o, a, s, out, up in P:
             here = 0 <= x < .85 and not after; self.show(o, f, here)
-            if here: g = 1 - math.exp(-x * 5.5); d = pq * .50 + pq * .42 * g * out; key(o, 'location', f, Vector((px + d * math.cos(a), py + d * math.sin(a) * .92, pz + .35 + 1.7 * g * up))); key(o, 'scale', f, Vector((1, 1, .8)) * (pq * (.09 + .22 * g) * s * it.get('dust', 1))); key(o, 'color', f, (1, 1, 1, .42 * it.get('dust', 1) * (1 - x / .85) ** 1.5))
+            if here: g = 1 - math.exp(-x * 5.5); d = pq * .50 + pq * .42 * g * out; key(o, 'location', f, Vector((px + d * math.cos(a), py + d * math.sin(a) * .92, pz + .35 + 1.7 * g * up))); key(o, 'scale', f, Vector((1, 1, .8)) * (pq * (.13 + .19 * g) * s * it.get('dust', 1))); key(o, 'color', f, (1, 1, 1, .42 * it.get('dust', 1) * (1 - x / .85) ** 1.5))
         if not on: return
         off, tilt, (sx, sz) = p; b = F.back(t) if k < len(F.items) - 1 else 0.; a = math.radians(it['from']); turn = Quaternion((0, 0, 1), it.get('turn', 0) + tilt * .8); lean = Quaternion((-math.sin(a), math.cos(a), 0), tilt); rest = Quaternion((1, 0, 0), -LEAN.get(it['thing'], 0) * b); L = Vector((F.stand[k][0], F.stand[k][1], K['z'])) + Vector(off); L.z += 1.2 * abs(math.sin(LEAN.get(it['thing'], 0) * b)); last = k == len(F.items) - 1
         if last and self.strip and t > F.tip - .42: return self.rolling(r, f, t, K)
@@ -124,7 +124,7 @@ class Move:
 
     def roll_on(self, f, t):
         F = self.F; x = t - F.tip; self.front.outputs[0].default_value = getattr(self, 'at', 99.) if x > 0 else 99.; self.front.outputs[0].keyframe_insert('default_value', frame=f); self.show(self.strip, f, 0 < x and t < F.cover)
-        c = (t - F.cover) / .43; self.show(self.sheet, f, abs(c) < 1.02); key(self.sheet, 'location', f, Vector((-.30 * c, 5.85 * (c * (.55 + .45 * abs(c))) * 1., -3.))); key(self.sheet, 'rotation_euler', f, (.10 * c, 0, -.10))
+        c = (t - F.cover) / .43; self.show(self.sheet, f, abs(c) < 1.02); key(self.sheet, 'location', f, Vector((-.30 * c, 5.85 * (c * (.80 + .20 * abs(c))) * 1., -3.))); key(self.sheet, 'rotation_euler', f, (.10 * c, 0, -.10))
 
 
 LEAN = dict(scope=.72, aircon=.62, camera=.52)                           # tipped towards the eye once everything is seen from above
