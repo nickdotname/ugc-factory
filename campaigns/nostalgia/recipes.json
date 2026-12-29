@@ -4756,6 +4756,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_corner_148115.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "corner",
+   "seed": 148115,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 64.8253,
+    "t1": 80.6623,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "tl",
+    "land": 13.2373,
+    "what": "will it hit the corner?",
+    "trial": true
+   },
+   "knobs": {
+    "room": "basement",
+    "corner": "tl",
+    "line": "will it hit the corner?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNpl1M1P22YcwHFA9M7jhEC3HngehwBbJtWPQ2hXQOC8eKpaqThviG6TIE7C2JAGsQMdl06QpLydSJZQSi9r1VBxnCqCdlrVAWbHaaAm53XS/on9bBMITMqB+AmWP/4+vyfZxiVtXNTGBVq5wMeLh/0byS5O9fR6A76DAXIwGlT7Yt5Ygn048ZszGu2kssfvirpzH0l5ByfZvD41EkphwYqphVALplY8gVBDS1NDR1MDQoINI+Nv0sEgK5ZgCa5jphEjoRW3mD/raIIlgUGYwZQlPIWbUOE60e+JxWB3zGOnss8DF1kxWIqH1VGU63/lnxnNTmUqz0qLt+PVV/O9K4Wj6ZK2Xq5sa9pqaX+9nOyiUQd8sNSKpRuLpwOLcEUBV7T3dydzIHqUvtBV14Q794n0st5lMV2IAxdTc7U0nrv0j0lm7egmfG0EV/2SYGE4lqU8SymirVToYUbshHJi4Ba4iOzjaSfP+sEVSU+S3L1i+Ecx+22msrs52xOvvpnvXMkeTu9ra6XK9j5gy2ulJPRqg16Gzgku6EVVweWVXCcD9GQ0mP4iFkoleNPloLLg5sd1l9krpEZ8da6zXubT4pqLJdiIIqHG2tKlXi1nvRjopbusBFzDcE8kBrpl3k4UcEGvsN4rPYryd34Kj4vQS1stzPQEqy8nrcvZo+my4dIqW6X9tZ3k2T6kspuPfrah97JxyrCdH7G/czJvRI/cF/TFIuyXE29vGL0MV/6qC1GGcIzR69x1OUpLzSWY5P+7AFXnGmnFAhaF7iB8BRdn5e0hTykRTidQ7k4mPu4HV3l1bqbd++/LyebludPp8vtnpcrz/fdbRei11C0sdUEyQe0LKIM//zOwoUCvIQv7wPphgB6e9/pu9q0zKTsgpRv2Yb5HytkMVywSihu9CKHwbGdDxDTWuQgh+hBZavNlLNH6fWgxe8EPCSV6dKGdCEYvoU0G15KPx1bqinn2EvFMGKU/zydGeufGMjsr8cftfPXFZHNh/uhrKFXQtrXjp4XyguGCHdhFZb9Xvr/4l3NxwoaVISv/wFrfi4denyaN+XLzMF89Qs6GJZsnFAuDS58shsFnrvPNpj/8xeHA1pawBY6O8yU6pC8J8O/GfHkEBs4fqZtInUQiotQVNF2clbXHvKVEJB1H+buZ1ERvaipTXAk9vu6t/PJNc+ERzFdlK6s9P9Y2s+XV4nkvpc8rD258MOYrbbj+HqSnZi814ZpO/ulMKm6qmudGz7DR68xl9qq5ECLMRRTEoFqUK71arvZiMEEEI3BBr2F4V8hP28BF9V7NvEvm9ybj6TBSbisxyRV/mCn+EAOXln90rTB/CL2eprT1fe1JtrxQWOqWVAcNODzQK3j/xUl/Dg4H1XCd3OMPI0FVjPt0V+5df14VPamA3zVr9qIXLnjV4CKmi226WbfZOi4eXkJMvavxkovB+nth2BHdFbiF9A3JicQRpK0k6KXompd2hnZSk8oYk+xTe78fC09li8tPlLub1aPXka3S3lfH1d3y8e7xH7/ulBeK/wHZIMpB",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "menu": {
@@ -5316,12 +5358,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": 2,
    "defrag": null,
-   "liminal": 5,
-   "inside": null,
+   "liminal": null,
+   "inside": 7,
    "corner": 3,
    "onenight": 3,
    "memory": 17,
@@ -5340,8 +5382,7 @@
    "dream": 3
   },
   "extra": [
-   "corner",
-   "inside"
+   "corner"
   ],
   "winners": []
  }
