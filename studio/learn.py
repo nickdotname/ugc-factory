@@ -443,7 +443,7 @@ LINK_NAMES = {'cq': 'close__quarters', 'dc': 'dylancantor23', 'psy': 'psychedeli
               'petri': 'digital.petri.dish', 'illusions': 'rotation.illusions', 'races': 'algorithm.races', '8bit': '8bit.tests',
               'notes': 'moth.ate.my.notes', 'toon': 'rubberhose.radio', 'zoom': 'zoom.into.art', 'date': 'situationship.notes',
               'lowpoly': 'what.if.town', 'college': 'dining.hall.philosopher', 'eyetrick': 'eye.trick.lab', 'fourier': 'fourier.reveal',
-              'her': 'crying.in.trader.joes', 'him': 'grip.tape.thoughts'}   # one tracked bio-link path per account (link/README.md)
+              'her': 'crying.in.trader.joes', 'him': 'prompt.by.prompt'}   # one tracked bio-link path per account (link/README.md)
 
 def clicks(now):
     """Taps on each account's bio link (link/worker.js), last 7 days, kept in studio/clicks.json. This is the

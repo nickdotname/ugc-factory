@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-29: @grip.tape.thoughts is **@prompt.by.prompt** now (renamed on Instagram; same id and token): AI builds one prompt at a time, posted by hand; handles changed. [[accounts]]
 - 2026-12-29: six queued posts had the same first line as another post days apart on the same page: new lines; the ASCII crossing with a second song moved to 01-07.
 - 2026-12-29: the eardrum film on @how.does.that (Wed 8pm) swapped for the same film drawn at 1080; the old booking cancelled.
 - 2026-12-29 (Muse builder, 15:30 UTC): no Muse emails for the eleventh day; worked from data.json ([[research/critique/2026-12-29]]). algorithm.races fight off (last three 181-275), mower 1 -> 2 (4 of 4 past 11.9K); rotation.illusions turbine off (median 153), spinodd 1 -> 2 (4 of 5 past 3,000, one 37K). Gaps: none broken; crying.in.trader.joes 45 h is the notes rework (next post 12-30 00:30 UTC).
