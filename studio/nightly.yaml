@@ -1644,7 +1644,7 @@ targets:
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    per_night: 1               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
+    per_night: 0  # 2026-12-29: OFF, the page is changing.              # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [meadow, lagoon, reef, cobalt, asphalt], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   # 2026-12-21 (Dylan: "make the song the punchline"): a setup on the page's card, the sung line answers it on a cue
