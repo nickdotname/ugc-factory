@@ -11092,6 +11092,42 @@
    },
    "lyrics_proven": true,
    "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_smash_187971.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "smash",
+   "seed": 187971,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 55.58,
+    "land": 13.9,
+    "floors": 35,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqtlE9uEzEUxscDB/Czh8By/DzQsIs9EWLZSRv2iUovAKFrNkQcAKkHYMkexAnKlpPxPXvyZ9SkQoSRZX1j+9nfz362KkjpTSm00lrqJIpCt+nzteg8hqTWihyKSTUaITj9GgywDN0ws3FEJO3VF+kiUrZrq+XPr8vWBkpRhmKOUrCh+LJjEUUBA3y2bic66TwyD9OWYuVmlYtWrA7ND8o/ctE+l3E9GgZAsAOcMYxB3rj5+MeUAxMZG9nE6yXqYLZcLiHDBvEUXGKjKMn517fTzpVauGiPa+f2HpdxmNibwGX9n7jyupnLsCH2cCtcztswH9/NfWhNH/J2wYDdnpelLZcDyI7rbN2EzKVTIJbWf8llTuBSR7lAFBuOOD5opFz78lfLO655lwKHUZjHcpx3gpnzkJ7dGq17jVkPcimAyApgeRj5dC7kJNv4Kjq5X2kHeXznWX5zyPWi58JNsS6VGpfLQbzZ41JP13SIS6bMRQ4F82BRqU+6X3Q0D+XKJC62Il7ERGQS8uh7fjdSSLz5KG8F5rFu1vCscTPhSjb8JNtIXKNPqudyGxB3j+v4u6H3unCwexpTZi6eiB4OM3J28JNFejYYdY33MBrmZsHy5az0n6V22Ja2ilfffl8icxBVSqM3tSnrfubpeRayi2p0Ix5EY4emeErthIuBW3rA/LBvwI+dylzRQW/a04FRSShyBhCSCptEJLG7+QUJPPVdnLpwmhdIOHQ9clc+8BNkXrioAj0OsQor76CxWhwtV+N3q+fd+zptvaEPy5yI2QYdAhuY/wMlOI87",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_37.mp4"
   }
  ],
  "odds": {
