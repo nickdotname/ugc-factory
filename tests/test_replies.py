@@ -319,9 +319,9 @@ def test_own_account_only_trial_reels(tmp_path, monkeypatch):
 
 
 def test_a_generic_answer_is_tried_once_more_then_left_unsent(monkeypatch):
-    said = iter(["glad you love it!", "he has a family to think about"])
+    said = iter(["glad you love it!", "he was tired", "FINE"])
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: next(said))
-    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=False) == "he has a family to think about"
+    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=False) == "he was tired"
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "appreciate you")
     assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k") is None      # no stock thank-you
     assert R.ai_reply("races_ig", "c", "🔥🔥", "Talk", "1", "k") is None                          # only emoji: nothing to answer
@@ -366,3 +366,16 @@ def test_the_answer_comes_before_the_song(monkeypatch):
         assert got.startswith("he has a family to think about 🎧") and "Talk" in got
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "SKIP")
     assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song="again") is None    # nothing to say: no song on its own
+
+
+def test_replies_people_called_ai_are_not_sent(monkeypatch):
+    """2026-12-28: "The pattern makes no sense its not possible" -> "chaos has its own logic if you squint hard enough" -> "ai response" (6 likes)."""
+    for bad in ("chaos has its own logic if you squint hard enough", "that\u2019s a bold claim for column five, i\u2019ll allow it", "straight to the midfield, no hesitation", "row 4 truthers will not rest",
+                "going for the surgical strike, bold move", "classic midfield optimism", "calculated. spreadsheet brain activated", "e4 just radiates main character energy", "putting it all on the line for E4. respect"):
+        assert R.clean_ai(bad) is None, bad
+    for good in ("the dish spins and the comb slides in and out, thats what makes the zigzag", "i know. it bugs me too", "same", "E4 ok", "you sure", "he was tired"):
+        assert R.clean_ai(good) == good, good
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "CALLED" if "CALLED or FINE" in prompt else "my couch agrees")
+    assert R.ai_reply("petri_ig", "c", "this makes no sense", "Talk", "1", "k", about="a dish") is None        # the second look says no
+    monkeypatch.setattr(R, "ask_model", lambda prompt, key: "FINE" if "CALLED or FINE" in prompt else "the dish turns under the comb")
+    assert R.ai_reply("petri_ig", "c", "this makes no sense", "Talk", "1", "k", about="a dish that turns under a comb", song=False) == "the dish turns under the comb"
