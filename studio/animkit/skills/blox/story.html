@@ -500,7 +500,7 @@ function renderAt(t) {
   el.innerHTML = w ? ws.filter((x) => x.g === w.g).map((x) => '<span class="' + (x.c || (x.k ? 'k' : '')) + '" style="' + (t >= x.t0 ? '' : 'opacity:.4') + '">' + x.w + '</span>').join(' ') : '';
   const c = SPEC.counter; if (c && (c.values[0][0] < .4 || t >= c.values[0][0])) { let n = c.values[0][1], was = n, at = -9; for (const [tt, v] of c.values) if (t >= tt) { was = n; n = v; at = tt; } const cents = Number.isInteger(n) ? 0 : 2; n = lerp(was, n, smooth(0, .45, t - at)); n = cents ? n : Math.round(n); document.getElementById('hud').innerHTML = '<small>' + c.label + '</small>' + (c.pre || '') + Number(n).toLocaleString('en-US', { minimumFractionDigits: cents, maximumFractionDigits: cents }); } else document.getElementById('hud').innerHTML = '';
   document.getElementById('credit').textContent = t > (SPEC.dur || 30) - 2.4 && SPEC.credit ? SPEC.credit : '';
-  if (SPEC.creditsize) { const q = document.getElementById('credit'); q.style.font = '800 ' + SPEC.creditsize + "px/1 'Montserrat'"; q.style.top = '1520px'; q.style.webkitTextStroke = '10px #14100c'; q.style.paintOrder = 'stroke fill'; }
+  if (SPEC.creditsize) { el.style.padding = '0 110px'; el.style.boxSizing = 'border-box'; const q = document.getElementById('credit'); q.style.font = '800 ' + SPEC.creditsize + "px/1 'Montserrat'"; q.style.top = '1520px'; q.style.webkitTextStroke = '10px #14100c'; q.style.paintOrder = 'stroke fill'; }
 }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);

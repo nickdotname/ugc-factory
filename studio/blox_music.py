@@ -49,7 +49,7 @@ STORIES = {
     'badnews': dict(song='wont-be-the-same-again', music=(86.71, 93.57), sing='blue', caption="in this town, bad news has to be sung",
         about="In a town where bad news must be sung, Blue sings his heart out on the street because the dog knocked his pizza into the trash.",
         beats=[
-            ('n', "In this town, bad news has to be *sung*.", [S('town', C((0, 2.6, 12), (0, 2.4, 1)), who=['mail', 'red'], pos={'mail': [.9, 3.4, -20], 'red': [-1.6, 3.8, 50]}, acts={'mail': 'sing'}, moods={'mail': 'sad', 'red': 'shock'}, extras=8, crowdat=[0, -1.6], line=1.4, crowdact='sing', crowdmood='sad')], {}),
+            ('n', "In this town, bad news has to be *sung*.", [S('town', C((0, 2.6, 13), (0, 2.4, 1)), who=['mail', 'red'], pos={'mail': [1.25, 3.6, -14], 'red': [-1.35, 3.2, 40]}, acts={'mail': 'sing'}, moods={'mail': 'sad', 'red': 'shock'}, extras=8, crowdat=[0, -1.6], line=1.4, crowdact='sing', crowdmood='sad')], {}),
             ('n', "My root canal had a *key change*.", [S('kitchen', C((0, 3.3, 7.6), (0, 2.2, -.8)), who=['kim', 'red'], pos={'kim': [1.2, -1.0, -20], 'red': [-1.1, -.9, 20]}, acts={'kim': 'sing', 'red': 'still'}, moods={'kim': 'sad', 'red': 'shock'})], {}),
             ('n', "Then the dog got my brother's *pizza*.", [S('town', C((.2, 2.4, 12.2), (0, 1.8, 2.4)), who=['blue'], pos={'blue': [-1.5, 2.2, 50]}, moods={'blue': 'shock'}, acts={'blue': 'still'}, props=[P('dog', (1.2, 0, 3.0), ry=-150), P('pizza', (.1, .05, 4.6), rx=8)])], {'sfx': [('bark', .4), ('thud', .9)]}),
             ('n', "He didn't say a *word*.", [S('town', 'close', who=['blue'], focusOn='blue', moods={'blue': 'sad'})], {'pause': .2})],
@@ -142,6 +142,7 @@ def spec(name, tmp=None):
         def tell(pack, lines, d): os.makedirs(d, exist_ok=True); return voice.perform(pack, lines, d)
     V.STORIES[name + '_a'] = dict(counter=None, beats=st['beats']); V.STORIES[name + '_z'] = dict(counter=None, beats=st['end'])
     A, va, sa = V.build(name + '_a', tmp and os.path.join(tmp, 'a'), None, tell); Z, vz, sz = V.build(name + '_z', tmp and os.path.join(tmp, 'z'), None, tell)
+    A['words'][0]['t0'] = 0.0                            # the cover already says something
     last = max(w['t1'] for w in A['words']); t0 = round((max(o + d for _w, o, d in va) if va else last) - (.05 if va else 0) + AIR, 3)
     for x in A['shots']: x['t1'] = min(x['t1'], t0)
     A['shots'][-1]['t1'] = t0; dt = t0 - a; t9 = b + dt
