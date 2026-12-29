@@ -1,0 +1,67 @@
+# Draws studio/whats/candy_film.py on runners: only a push to the branch whats-try that changes studio/whats/want.json
+#   {"id": "t1", "scale": 100, "spp": 12, "frames": "18-48,195-225", "jobs": 6, "old": [123], "join": "18-48,195-225"}
+# frames: what to draw (B is not drawn in A-B), dealt out over that many jobs, three at a time; old: earlier runs whose pictures are used too;
+# join: stretches to put together with words and song, or "all". They come back on the branch whats-out-<id>, with two of the pictures. Nothing is posted.
+name: whats try
+on:
+  push:
+    branches: [whats-try]
+    paths: [studio/whats/want.json]
+permissions:
+  contents: read
+concurrency: {group: whats-try, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", id: "${{ steps.p.outputs.id }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}", join: "${{ steps.p.outputs.join }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio/whats}
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, re
+          w = json.load(open('studio/whats/want.json')); F = []
+          for x in filter(None, w.get('frames', '').split(',')):
+              m = re.fullmatch(r'(\d+)(?:-(\d+))?', x); F += list(range(int(m[1]), int(m[2]))) if m[2] else [int(m[1])]
+          k = max(1, min(int(w['jobs']), len(F) or 1)); print('jobs=' + json.dumps([','.join(map(str, F[i::k])) for i in range(k)] if F else []))
+          print('id=' + re.sub('[^a-z0-9]', '', w['id'])); print('scale=%d' % w['scale']); print('spp=%d' % w['spp']); print('old=' + ' '.join(str(int(x)) for x in w.get('old', []))); print('join=' + re.sub('[^a-z0-9,-]', '', w.get('join', '')))
+          P
+  draw:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    env: {F: "${{ matrix.f }}", SCALE: "${{ needs.plan.outputs.scale }}", SPP: "${{ needs.plan.outputs.spp }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          bash scripts/apt_install.sh libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1
+          pip install -q "bpy==5.3.1" opencv-python-headless scikit-image scipy moderngl pillow
+          python -u studio/whats/candy_film.py --frames "$F" out --scale "$SCALE" --spp "$SPP" 2>&1 | grep -E "@@|rror|File|line" || true
+          ls out | wc -l; [ -n "$(ls out)" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "draw-${{ strategy.job-index }}", path: out, retention-days: 3}
+  join:
+    needs: [plan, draw]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.join != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: {contents: write, actions: read}
+    env: {ID: "${{ needs.plan.outputs.id }}", OLD: "${{ needs.plan.outputs.old }}", JOIN: "${{ needs.plan.outputs.join }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q numpy scipy opencv-python-headless pillow soundfile pyyaml librosa
+          mkdir -p parts "$RUNNER_TEMP/o"; for r in $OLD $GITHUB_RUN_ID; do gh run download "$r" -p 'draw-*' -D "$RUNNER_TEMP/d$r" && find "$RUNNER_TEMP/d$r" -name '*.png' -exec mv -f {} parts/ \; ; done; ls parts | wc -l
+          J="$JOIN"; [ "$J" = all ] && J=0-$(python3 -c "import sys; sys.path.insert(0, 'studio'); from whats import candy_film as c; print(c.N)")
+          for x in ${J//,/ }; do python -u studio/candy_video.py studio/songs/subway-maintenance 1 "$RUNNER_TEMP/o/film_$x.mp4" --join parts --from "${x%-*}" --to "${x#*-}"; f=$(printf 'parts/%05d.png' $(( ( ${x%-*} + ${x#*-} ) / 2 ))); python3 -c "import cv2, sys; cv2.imwrite(sys.argv[2], cv2.imread(sys.argv[1]), [1, 95])" "$f" "$RUNNER_TEMP/o/mid_$x.jpg"; done
+          cd "$RUNNER_TEMP/o" && ls -la && git init -q -b "whats-out-$ID" && git config user.name ugc-factory && git config user.email "ugc-factory@users.noreply.github.com" && git add -A && git commit -q -m "whats $ID [skip ci]"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && git push -q -f origin "whats-out-$ID"
