@@ -12,10 +12,11 @@
   "id": "igo-ba01a21c-056f-4ffb-915e-39d81bb4ad27",
   "scheduled_for": "2026-12-31T01:00:00+00:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-tries-2026-12-29/d5eed878-34ce-446e-8e84-61cc7995a3fe.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "replaced by the same film drawn at 1080 (2026-12-29)"
 }
