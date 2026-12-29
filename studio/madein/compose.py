@@ -34,6 +34,12 @@ def put(img, p, x, y, alpha=1., scale=1.):
     M[0, 2] -= x0; M[1, 2] -= y0; q = cv2.warpAffine(p, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR) * alpha; img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - q[..., 3:]) + q[..., :3] * 255
 
 
+def crisp(im, much=.55):
+    """A light sharpening of the drawn picture, before the type goes on: the denoiser and the lens leave it a little soft. Held back at strong edges, so no halos."""
+    import cv2
+    d = im - cv2.GaussianBlur(im, (0, 0), .9); return np.clip(im + much * d / (1 + np.abs(d) / 14), 0, 255)
+
+
 def width(p): return p.shape[1] - 120
 
 
@@ -70,12 +76,12 @@ def main():
     a = sys.argv[1:]; F = Film(a[0]); read = lambda f: cv2.cvtColor(cv2.imread(os.path.join(a[1], '%05d.png' % f)), cv2.COLOR_BGR2RGB).astype('f4'); full = lambda im: im if im.shape[1] == 1080 else cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_CUBIC)      # (only drafts are drawn smaller)
     if '--stills' in a:
         os.makedirs(a[3], exist_ok=True)
-        for f in [int(x) for x in a[a.index('--stills') + 1].split(',')]: im = full(read(f)); letter(F, im, f / FPS); Image.fromarray(np.clip(im + .5, 0, 255).astype('u1')).save(os.path.join(a[3], '%05d.png' % f))
+        for f in [int(x) for x in a[a.index('--stills') + 1].split(',')]: im = crisp(full(read(f))); letter(F, im, f / FPS); Image.fromarray(np.clip(im + .5, 0, 255).astype('u1')).save(os.path.join(a[3], '%05d.png' % f))
         return
     miss = [f for f in range(F.n) if not os.path.exists(os.path.join(a[1], '%05d.png' % f))]
     if miss: sys.exit('frames missing: %s' % miss[:20])
     wav = a[3] + '.wav'; sound(F, a[2], wav); e = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', wav, '-vf', 'scale=in_range=full:out_range=limited:out_color_matrix=bt709', '-c:v', 'libx264', '-crf', '15', '-preset', 'slow', '-maxrate', '34M', '-bufsize', '68M', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', a[3]], stdin=subprocess.PIPE)
-    for f in range(F.n): im = full(read(f)); letter(F, im, f / FPS); e.stdin.write(np.clip(im + .5, 0, 255).astype('u1').tobytes())
+    for f in range(F.n): im = crisp(full(read(f))); letter(F, im, f / FPS); e.stdin.write(np.clip(im + .5, 0, 255).astype('u1').tobytes())
     e.stdin.close(); os.remove(wav) if not e.wait() else sys.exit('encode failed')
 
 

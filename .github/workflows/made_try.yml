@@ -1,4 +1,4 @@
-# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE", "read PLACE",
+# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE", "read PLACE", "join PLACE RUN" (type and sound again over the frames of that run),
 # "time PLACE FRAMES SAMPLES" (single frames, to see what they cost), "film PLACE PARTS RUNNERS SAMPLES" ("draft ..." the same, small; the whole film, in parts; never more than 3 runners).
 # Results: branch swarm-earth-out. Nothing is posted.
 name: made-try
@@ -94,6 +94,29 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q opencv-python-headless pillow scipy soundfile
           P=${{ needs.plan.outputs.place }}; S=$(python3 -c "import json;print(json.load(open('studio/data/made/$P.json'))['song']['slug'])"); mkdir -p out
           python -u studio/madein/compose.py $P frames studio/songs/$S/master.ogg out/$P${{ needs.plan.outputs.what == 'draft' && '-draft' || '' }}.mp4; ls -la out
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch swarm-earth-out "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" o
+          cp out/* o/; git -C o add -A; git -C o commit -qm "film $P"; git -C o push -q origin swarm-earth-out
+  again:
+    if: startsWith(github.event.head_commit.message, 'join ')
+    permissions: {contents: write, actions: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - id: w
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          set -- $(printf '%s' "$M" | head -1); echo "p=$(printf '%s' "$2" | tr -cd 'a-z-')" >> "$GITHUB_OUTPUT"; echo "r=$(printf '%s' "$3" | tr -cd '0-9')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {path: frames, merge-multiple: true, run-id: "${{ steps.w.outputs.r }}", github-token: "${{ github.token }}"}
+      - env: {T: "${{ github.token }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q opencv-python-headless pillow scipy soundfile
+          P=${{ steps.w.outputs.p }}; S=$(python3 -c "import json;print(json.load(open('studio/data/made/$P.json'))['song']['slug'])"); mkdir -p out
+          python -u studio/madein/compose.py $P frames studio/songs/$S/master.ogg out/$P.mp4; ls -la out
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git clone -q --depth 1 --branch swarm-earth-out "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" o
           cp out/* o/; git -C o add -A; git -C o commit -qm "film $P"; git -C o push -q origin swarm-earth-out
