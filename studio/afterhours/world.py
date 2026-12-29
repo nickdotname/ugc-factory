@@ -109,7 +109,7 @@ class World:
         try: s.x = moderngl.create_standalone_context(backend='egl')
         except Exception: s.x = moderngl.create_standalone_context()
         c = s.x; s.W, s.H, s.w, s.h = W, H, int(W * ss) // 2 * 2, int(H * ss) // 2 * 2; s.px = s.h / 1920.
-        s.tc, s.tg = c.texture((s.w, s.h), 4, dtype='f1'), c.texture((s.w, s.h), 4, dtype='f4'); s.tg.filter = (moderngl.NEAREST, moderngl.NEAREST); s.fb = c.framebuffer([s.tc, s.tg], c.depth_renderbuffer((s.w, s.h))); s.to = c.texture((s.w, s.h), 3, dtype='f1'); s.fo = c.framebuffer([s.to])
+        s.tc, s.tg = c.texture((s.w, s.h), 4, dtype='f1'), c.texture((s.w, s.h), 4, dtype='f4'); s.tg.filter = (moderngl.NEAREST, moderngl.NEAREST); s.tc.repeat_x = s.tc.repeat_y = s.tg.repeat_x = s.tg.repeat_y = False; s.fb = c.framebuffer([s.tc, s.tg], c.depth_renderbuffer((s.w, s.h))); s.to = c.texture((s.w, s.h), 3, dtype='f1'); s.fo = c.framebuffer([s.to])
         s.P = {k: c.program(vertex_shader=v[0], fragment_shader=v[1]) for k, v in dict(sheet=SHEET, claw=CLAW, thing=THING, dots=DOTS, post=POST).items()}
         a, b = 170, 420; u = np.stack(np.meshgrid(np.linspace(0, 1, a), np.linspace(0, 1, b), indexing='ij'), -1).reshape(-1, 2).astype('f4'); s.sheet = c.vertex_array(s.P['sheet'], [(c.buffer(u.tobytes()), '2f', 'q')], c.buffer(geo.grid(a, b, False).astype('i4').tobytes()))
         s.L = 24.; R, F = geo.claws(s.L); s.off = c.buffer(reserve=4 * 8, dynamic=True); s.claw = c.vertex_array(s.P['claw'], [(c.buffer(R.tobytes()), '3f 3f 3f', 'q', 'n', 'k'), (s.off, '1f/i', 'off')], c.buffer(F.tobytes()))

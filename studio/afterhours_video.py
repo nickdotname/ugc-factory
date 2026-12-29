@@ -47,18 +47,11 @@ def encoder(out, wav=None, crf=15):
     v = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709']; return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-'] + (['-i', wav] if wav else []) + ['-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p'] + v + (['-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', '-maxrate', '24M', '-bufsize', '48M'] if wav else []) + [out], stdin=subprocess.PIPE)
 
 
-def blur(t):
-    """how many moments one picture is made of: the fast part is smeared as a camera would"""
-    return 3 if film.DROP + .1 < t < film.SPLASH - .02 else 1
-
-
 def pictures(frames):
     import world
     w = world.World(W, H, ss=float(os.environ.get('CQ_SS', '1.5')))
     for i in frames:
-        t = i / FPS; n = blur(t); a = np.zeros((H, W, 3), np.float32)
-        for j in range(n): a += (w.draw(*film.scene(t + j / n * .5 / FPS)).astype(np.float32) / 255) ** 2.2
-        yield i, ((a / n) ** (1 / 2.2) * 255 + .5).clip(0, 255).astype(np.uint8)
+        yield i, w.draw(*film.scene(i / FPS))                    # no smear: averaged moments show as three ghosts, and the ink must stay sharp
 
 
 def part(a, b, d):
