@@ -4065,6 +4065,93 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s09_sides_873465.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "sides",
+   "seed": 873465,
+   "window": [
+    190.55,
+    203.64
+   ],
+   "plan": {
+    "caption": "Prologue: Before: pick a side.",
+    "window": [
+     191.46,
+     219.82
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      65
+     ],
+     [
+      "left",
+      65,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      524
+     ],
+     [
+      "count",
+      524,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "lows": -0.6,
+     "highs": 7.5
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "glitch",
+    "palette": "drift",
+    "egg": "left",
+    "script": "choose",
+    "game": "filter",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNq1lEFvGkcUx3fXuOedWfD6uLxZh3VP7M6YEJKDFwZix4lksJdUVS9EAQ49LakEyanGrcqSHAI5xUg94NzSE0k+QBS5H6CR+nn6BtQqkXKqwtNoNbM7mnm//f/f07TPwjT1/+bgyoqUXEZCRloaGqA7FHQzu+HwS2nsl06jfDnlnG4n7vEN9mdV2r1RKnj9qmrFt7rt8MI7H3sv5VlJXB3cP/hrZP9ciYUxvyPaD2alj39sdaxJSUyrkd2b7b77PbBIaFFwwAqFdawRxjFkiG+0rxJf4BKIJrUUyVM9D0QzdULIWaDHN39t+JQAg5Krkq9xCBhl4q00Wrc6j7jgFcEPxWT5iZcF82mrYM2PRKMixImAApseiXmVg9pZ9anuMwpZQnAgi0F9BkGWaNpauFRusqr0QhhFpPQyTI4JgKim908zx2W7x1Ru5eY39dFm2AGf8L2mW77YPh/bPQHAeaX23fuR97xCshR37tRHpY+z4oKxgLOguVUf7b59hsfjFTQbGA5s5DVNpyzkNE/XxbXU63MuopvwCVdls8GACR7KrVY35fc5mqfQcRvja71ks4w/naFYt+eD3FkEGFykw8HuPEEuXkaJkatjnz8hKih18HwwHIXIAglZuk69Iv4Jl+EoLnQLr+xZ+Xbm+FQlr/SSdqubqffBp7zWZUFybTjINJZcIRSmiTftgq+4duL+9nRcnCMXjuZWq5MbPiamuoFmua5lDaUXgaD6tYrry1yr+tKVT4ijI93SMEqv6AGmjRosuWod9BVOVlzLqhEItUT+94mbg1VBqSVTXOhGhsvVscqN+PNMrC+0BFVLbW19Y9UPqW6m6QlAap8bJomvW/N70Ymf2K125ns3PnCvmtK7HOeGA+x4Vz/81q48LS7GmUN3ceS+kMKbzr79MHtz5H44dNvDC2+e7L6WZ4fiVe2+N3lox30/TX0X+wYejlbUiKX6IQ9g7VyW4moAbPjc2of4evrynnzYGOSmA+zYv9yN/m7WvEnHjuXkjvvmbv+nkyc33vczP7qLA7e+V8sNx8VFgg3wRcFqP3pq9xLvQvaK7jvs83EfrYhihjuQRS6H6Uu9FFf4//X6B6VL73A=",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.6,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
