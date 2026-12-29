@@ -2022,8 +2022,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b1fef229-dba9-489c-8f75-58fed61e21d9",
+      "post_ids": {
+        "vintage_ig": "igo-b1fef229-dba9-489c-8f75-58fed61e21d9"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
