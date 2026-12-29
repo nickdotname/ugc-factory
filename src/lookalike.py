@@ -24,6 +24,8 @@ _FRAME = WIDTH * HEIGHT * 3
 #: .36, the same idea in another arena mostly over it. Colours: copies .00 to .26; a dish of sand and a dish of pink, or one
 #: program in two palettes, .36 and up.
 COPY, SAME_COLOURS = 0.36, 0.33
+#: Nearer than this it is one film made twice, whatever its style: for a clip whose recipe was lost, so its style is not known.
+SAME_FILM = 0.02
 #: Days before a page shows the same-looking video again.
 SPACING_DAYS = 7
 
@@ -108,3 +110,11 @@ def same(a: str, b: str) -> bool:
     """Whether the two prints are one video to a viewer: the same pictures in the same colours. False when either is missing."""
     d = distance(a, b) if a and b else None
     return d is not None and d <= COPY and recoloured(a, b) <= SAME_COLOURS
+
+
+def same_film(a: str, b: str) -> bool:
+    """Whether two prints are one film rendered twice (2026-12-24: the studio ran twice in a night). Far stricter than `same`:
+    it is asked of clips nobody knows the style of, where two cards of one text page (.02 to .06 apart) must not count;
+    scripts/print_orphans.py gives a second render its twin's own print, so the pair is 0 apart."""
+    d = distance(a, b) if a and b else None
+    return d is not None and d <= SAME_FILM and recoloured(a, b) <= SAME_FILM
