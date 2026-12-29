@@ -2,9 +2,10 @@
  "song": "wont-be-the-same-again",
  "fps": 30,
  "beat": 0.428571,
- "start": 60.0047,
+ "start": 60.8618,
  "end": 95.19,
  "cuts": {
+  "hook": 60.8618,
   "v0": 63.4332,
   "u1": 66.8618,
   "u2": 69.4332,
@@ -15,13 +16,19 @@
   "back": 84.0047,
   "drop": 85.719
  },
- "vocal_out": 63.4532,
+ "vocal_out": 59.8618,
  "vocal_in": 85.655,
  "say": [
   {
+   "id": "hook",
+   "say": [
+    "You asked Claude for a pizza delivery."
+   ]
+  },
+  {
    "id": "v0",
    "say": [
-    "It gave you this. Don't say, make it look real. Real what?"
+    "But it gave you this. Don't say, make it look real. Real what?"
    ]
   },
   {

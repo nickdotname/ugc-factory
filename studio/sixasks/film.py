@@ -5,7 +5,7 @@
 import argparse, json, math, os, subprocess, sys, time
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); C = json.load(open(H + '/street.json')); FPS = C['fps']; N = round((C['end'] - C['start']) * FPS); K = {k: round((v - C['start']) * FPS) for k, v in C['cuts'].items()}; ORDER = list(K); SWEEP = 14; BEAT = C['beat']; TD, TV = K['drop'] / FPS, K['v0'] / FPS
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); C = json.load(open(H + '/street.json')); FPS = C['fps']; N = round((C['end'] - C['start']) * FPS); K = {k: round((v - C['start']) * FPS) for k, v in C['cuts'].items() if k != 'hook'}; ORDER = list(K); SWEEP = 14; BEAT = C['beat']; TD, TV = K['drop'] / FPS, K['v0'] / FPS
 # the words of the last part, confirmed by the band (lyrics_confirmed.json), and when each handful is sung
 SUNG = [("I'M|CRYING", 86.71, 87.37), ("CAUSE WE|COULD", 87.37, 88.01), ("HAVE BEEN", 88.01, 88.61), ("SO MUCH|MORE", 88.61, 89.55), ("BABY GIRL", 89.55, 90.13), ("YOU THREW|IT AWAY", 90.13, 91.03), ("AND YOU'LL BE|REGRETTING THAT", 91.03, 92.09), ("FOR YOUR|LIFE", 92.09, 92.93), ("I DON'T|CARE", 92.93, 93.57), ("I DON'T|GIVE A F***", 93.57, 94.65), ("I DON'T|CARE", 94.65, 95.30)]
 
@@ -55,7 +55,7 @@ class Song:
         t = i / FPS; loud = v == 6 and (i < K['v0'] + SWEEP or i >= K['drop']); S = dict(loud=loud, k=0., n=0., glow={k: 1. for k in 'voice snare kick hat shop lamp bulb tail head room roomb'.split()}, car=[0, 0], lid=0, swing={}, level=np.where(np.random.default_rng(3).random((7, 12)) < .42, .5, .03), say={})
         if v >= 3: S['glow']['hat'] *= .82 + .18 * (math.sin(t * 47) * math.sin(t * 13.7) > -.35)
         if loud:
-            k, n, q = s.env('kick', t, .16), s.env('snare', t, .20), s.env('hat', t, .07); vo = np.mean([s.lev('voice', t - d / 30) for d in range(3)]); S['k'], S['n'] = k, n; S['glow'].update(voice=.45 + 1.1 * min(1, vo), kick=.60 + .9 * k, snare=.60 + 1.0 * n, hat=.75 + .5 * q, bulb=.7 + .8 * k, tail=.5 + 1.5 * n, head=.6 + 1.0 * n, room=.7 + .7 * k, roomb=.7 + .7 * n, lamp=.9 + .2 * k)
+            k, n, q = s.env('kick', t, .16), s.env('snare', t, .20), s.env('hat', t, .07); vo = np.mean([s.lev('voice', t - d / 30) for d in range(3)]) if i >= K['drop'] else .35 + .65 * k; S['k'], S['n'] = k, n; S['glow'].update(voice=.45 + 1.1 * min(1, vo), kick=.60 + .9 * k, snare=.60 + 1.0 * n, hat=.75 + .5 * q, bulb=.7 + .8 * k, tail=.5 + 1.5 * n, head=.6 + 1.0 * n, room=.7 + .7 * k, roomb=.7 + .7 * n, lamp=.9 + .2 * k)
             S['car'] = [s.env('kick', t, .11), s.env('snare', t, .11)]; S['lid'] = s.env('snare', t, .09); S['swing'] = {'kick': k * math.cos(9 * t), 'snare': n * math.cos(9 * t + 1), 'hat': .3 * math.sin(3 * t)}; b = np.array(s.h['bands']); b = np.max([b[min(len(b) - 1, max(0, i - d))] * (1 - .13 * d) for d in range(6)], 0); r = (np.arange(7)[:, None] + .2) / 7; S['level'] = np.where(r < b[None] ** 1.2, 1.15, .045)
         T = C['start'] + t
         for j, (_w, a, b) in enumerate(SUNG): S['say']['gan%d' % j] = min(1, max(0, (T - a) / .05 + 1)) * (1. if T < b + .05 else .22) if T >= a - .05 and v == 6 else 0.
@@ -150,7 +150,7 @@ def dress(p, i, n, V, ride):
     A = dict(u1=('1/6', 'Procedural city', 'streets built from rules: %s parts' % c(n['parts'])), u2=('2/6', 'PBR materials', 'brick is rough, paint is not, metal rusts'), u3=('3/6', 'Emissive lighting', 'no sun. %s signs, windows and lamps' % c(n['lights'])), u4=('4/6', 'Wet roughness map', 'low spots turn into mirrors'), u5=('5/6', 'Particles and fog', 'rain, spray, sparks, air you can see'), u6=('6/6', 'Motion blur', 'the street smears, the scooter doesn\'t'))
     if s == 'hook': text(im, (540, 470), 'you asked claude for', 76, k); text(im, (540, 575), 'a pizza delivery', 116, k, YEL)
     elif s == 'v0':
-        d = t - TV; text(im, (540, 465), 'and it gave you this', 84, k)
+        d = t - TV; text(im, (540, 465), 'but it gave you this', 84, k)
         if d > .95: text(im, (540, 590), '"make it look real"', 82, k, alpha=min(1, (d - .95) / .12), strike=min(1, max(0, (d - 2.3) / .25)))
     elif s == 'back': text(im, (540, 500), 'same pizza', 104, k)
     elif s == 'drop': text(im, (540, 1470), 'comment PIZZA for the 6 prompts', 44, k, alpha=min(1, max(0, (i - (N - 92)) / 6)), font='Inter-SemiBold.otf')

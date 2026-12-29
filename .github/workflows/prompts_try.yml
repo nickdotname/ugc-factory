@@ -43,12 +43,13 @@ jobs:
           python studio/sixasks/audio.py hits hifi/wont-be-the-same-again out; T="$TK" bash studio/sixasks/keep.sh out audio
           python -m venv "$HOME/.nar"; "$HOME/.nar/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           "$HOME/.nar/bin/pip" install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
-          for v in guy_dry; do "$HOME/.nar/bin/python" -u studio/sixasks/read.py $v out/$v; done
+          git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have
+          for v in guy_dry; do ONLY=hook,v0 "$HOME/.nar/bin/python" -u studio/sixasks/read.py $v out/$v; done
       - uses: actions/cache/save@v4
         if: steps.stems.outputs.cache-hit != 'true'
         with: {path: hifi, key: "sixasks-street-59-96-v2"}
       - run: |
-          git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have 2>/dev/null || mkdir -p have
+          [ -d have ] || git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have 2>/dev/null || mkdir -p have
           for v in guy_dry; do D=have/audio/$v; [ -d out/$v ] && D=out/$v; [ -d $D ] || continue; python studio/sixasks/audio.py mix hifi/wont-be-the-same-again $D out/mix_$v; ffmpeg -v error -y -i out/mix_$v/mix.wav -c:a flac -sample_fmt s16 out/mix_$v/mix.flac; rm out/mix_$v/mix.wav; done; ls -R out
       - run: bash studio/sixasks/keep.sh out audio
         env: {T: "${{ github.token }}"}

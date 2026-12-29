@@ -49,16 +49,16 @@ def mix(d, vd, out):
         i = round((C['cuts'][s['id']] - C['start'] + (.10 if s['id'] != 'back' else .22)) * SR); y = y[:n - i]; say[i:i + len(y)] += y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .1; rec[s['id']] = [round(i / SR, 3), round((i + len(y)) / SR, 3), J[s['id']].get('words')]
     lo = sosfiltfilt(butter(2, 95, 'high', fs=SR, output='sos'), say); pres = sosfiltfilt(butter(2, [2200, 5200], 'band', fs=SR, output='sos'), lo); say = lo + .45 * pres
     e = np.sqrt(np.convolve(say ** 2, np.ones(1764) / 1764, 'same')); say = say * np.minimum(1, (np.maximum(e, 1e-6) / .1) ** -.45)       # an even voice
-    on = np.abs(say) > .01; vo = db(V[(t < C['vocal_out']) & (np.abs(V[:, 0]) > .02)]); g = 10 ** ((vo + float(os.environ.get('OVER', 5.5)) - db(say[on])) / 20); say *= g      # it sits where the singer sat, a touch over
+    on = np.abs(say) > .01; vo = db(V[(t > C['vocal_in']) & (np.abs(V[:, 0]) > .02)]); g = 10 ** ((vo + float(os.environ.get('OVER', 5.5)) - db(say[on])) / 20); say *= g      # it sits where the singer sat, a touch over
     y = band + say[:, None]; k = np.abs(y).max(1); lim = np.ones(n)                                             # only the peaks the voice adds are held, never the band under them
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
     top = max(.98, np.abs(M).max()); need = np.minimum(1, (top - np.abs(band).max(1)) / np.maximum(np.abs(say), 1e-9)).clip(.75, 1); need = uniform_filter1d(minimum_filter1d(need, 529), 265); y = band + (say * need)[:, None]; hot = np.abs(say) > 1e-6; z = np.abs(y[hot]); y[hot] = np.sign(y[hot]) * np.where(z > .9, .9 + .1 * np.tanh((z - .9) / .1), z)
     f = round(.03 * SR); y[-f:] *= np.linspace(1, 0, f)[:, None]; os.makedirs(out, exist_ok=True); sf.write(out + '/mix.wav', y.astype(np.float32), SR, subtype='FLOAT')
-    a, b = C['vocal_out'], C['vocal_in']; q = lambda x, u, v: db(x[(t >= u) & (t < v)]); I = M - V; bar = C['beat'] * 4
-    m = dict(peak=float(np.abs(y).max()), opening_minus_master=q(y - M, C['start'], a - .1), ending_minus_master=q(y[:-f] - M[:-f], b + .1, C['end']) if 0 else float(db((y - M)[(t > b + .1) & (t < C['end'] - .04)])),
-             band_in_middle_minus_instrumental=q(band - I, a + .1, b - .1), master=q(M, a, b), instrumental=q(I, a, b), singer=q(V, C['start'], a), talk=float(db(say[on])), talk_held_db=float(20 * np.log10(need[on].mean())),
-             band_only={k: {'before': round(q(I, c - bar, c), 1), 'after': round(q(I, c, c + bar), 1)} for k, c in (('out', a), ('in', b))},
-             step={k: float(np.abs(np.diff(band[(t > c - .05) & (t < c + .05)], axis=0)).max() / np.abs(np.diff(M[(t > c - 1) & (t < c + 1)], axis=0)).max()) for k, c in (('out', a), ('in', b))},
+    a, b = max(C['start'], C['vocal_out']), C['vocal_in']; q = lambda x, u, v: db(x[(t >= u) & (t < v)]); I = M - V; bar = C['beat'] * 4
+    m = dict(peak=float(np.abs(y).max()), ending_minus_master=q(y[:-f] - M[:-f], b + .1, C['end']) if 0 else float(db((y - M)[(t > b + .1) & (t < C['end'] - .04)])),
+             band_in_middle_minus_instrumental=q(band - I, a + .1, b - .1), master=q(M, a, b), instrumental=q(I, a, b), singer=q(V, b, C['end']), talk=float(db(say[on])), talk_held_db=float(20 * np.log10(need[on].mean())),
+             band_only={k: {'before': round(q(I, c - bar, c), 1), 'after': round(q(I, c, c + bar), 1)} for k, c in (('in', b),)},
+             step={k: float(np.abs(np.diff(band[(t > c - .05) & (t < c + .05)], axis=0)).max() / np.abs(np.diff(M[(t > c - 1) & (t < c + 1)], axis=0)).max()) for k, c in (('in', b),)},
              band_at_most=float(np.abs(band).max()), master_at_most=float(np.abs(M).max()), voice_over_band_1k_4k=None, parts=_L[d], singer_in_band=float(np.sum((M - V) * V) / np.sum(V * V)))
     bp = butter(4, [1000, 4000], 'band', fs=SR, output='sos'); m['voice_over_band_1k_4k'] = float(db(sosfiltfilt(bp, say * need)[on]) - db(sosfiltfilt(bp, band[:, 0])[on])); m['singer_over_band_1k_4k'] = float(db(sosfiltfilt(bp, V[:, 0])[np.abs(V[:, 0]) > .02]) - db(sosfiltfilt(bp, I[:, 0])[np.abs(V[:, 0]) > .02]))
     m['voices'] = rec; json.dump(m, open(out + '/mix.json', 'w'), indent=1); print(json.dumps({k: v for k, v in m.items() if k != 'voices'}, indent=1)); print({k: v[:2] for k, v in rec.items()})
