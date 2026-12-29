@@ -12286,6 +12286,112 @@
    },
    "lyrics_proven": true,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_medium_570517.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "medium",
+   "seed": 570517,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 105.8917,
+    "land": 8.57,
+    "scene": "dunes",
+    "lift": 2.5
+   },
+   "knobs": {
+    "scene": "dunes",
+    "sand": "apricot",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNqV1M1u2kAQAOD3yCP0EaKqDxCSvAA/l/YGcQ7hRuJewinBPsElKjnhHBJFatTYqVhxavCYUM6sCXmAeHkDI3Vm1ga7UUSLRmiWXWA+z9hb36+33ontX9dVr191+9UfYhtEwxcXgbjwRQOEeBrfjDiexuL38zwTi5d5JmaLwUh9e1Dd0WIQKgsoWm1peMryIsNVpiNLdW+3rSw/Mt3I8KIDJ6yAskGZvjJcOmPzt0x9AGJ7urSnMe/qPFkeAiW09PFwznJ3k80Lj31yef3GvSiAOAN2cYIuovH7Btctujxy3a5cPYmVW1zziSMLR95uUzMxXmtt2GcF7hpYoauNjHKx+NgGUvCScr3E7x5qY7L8d1cjdel+Ce7XJleYuoKVK245wK7Q8GLLlYXP3m5d14kRYvv2/XQ5JEvSSjfipsSWn7ZySCha0rEoT956fw53MnO4s3J5/z+HLQdHMefa91QL/91fssv9eJo0q9Kj5SdfL+mTcluZSSvJZYAum1s5VIxSBsdXHl1avnHd3XzI5MXHftGlqN6LYsBz+LN/8SDOAjHWE8gxfuuaPC8m2jVSt6MIXa2rtctypnsOD17OhQWjAsjlpq4eFI4i010zK2syWUy9HBJTD63OzWG2pPlknrvaE65TxyQfg1kmqHicNHyn4jHpQmgGOlFWEB03g4Or5OayQNY6oUmfI00dN/HmikzeOq8H6Co7yuTnRgvzjiw1qQt8OEQX1mzD8hKS2830l7bEUYwMB68Stmx5OaXrY7jz7OvljUsrNru0Amkr10PqgqxreSmDUjMwtAvCKj8M2RU1vkCpmbqkOse8A6VkF58wuCsr6JLa9WrQSfzBmFrPLt7SrsVflg2uWeqiBwJ2h2IQrF3d1HWSc0HNybrASHpHrr2Orjysfg6K9VW/wtqpRFeZd7swO8b2tQPt6lKDZLmnXelDRm8BbqHrD4av2Jo=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s07_medium_734471.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "medium",
+   "seed": 734471,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 150.0048,
+    "land": 8.73,
+    "scene": "kitchen",
+    "lift": 0.1
+   },
+   "knobs": {
+    "scene": "kitchen",
+    "paper": "peach",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNpdlLFy20YQht8kb+AibcZu0sWWm6RLRDdWKkmsoooUm8T0TEQgVcREJNAkFo4igMaxiYNAdhaAOwCtCNxBDxDe4g3iyR5IaZzM7NwcQWBnv/3/XfCF8pnwRb1ylElhxTa+gIgoO4WzcdgfLr49IUcO+Fxdj+nhkPbG4KeQUygqZQfClJXJlK/AluJsKE+J/nylmjxh/QXY0BQVhrJSbooG/7LLJidgV7CcCSOBlYSVUEYMhQSPNXdC+rKpwskFm1/gGc6vqHsVRlcsuqLtic+Zi+eERXMGflV7lbSYDlvotP42SgSpTgkUSnpEeVRhzStHWLSyb2AyZr0f3j/9PuidK1OJKaG91/TMUTaDgn68W5eDRJpiY3MEUQMpp0SYpdL5RZOnbETgF4BVpYu3Ej4QkKdgb5rcAXMNS6IMoXEKIU0EVGCkzZ1UNnyswvmc6bgIEcptcR643LmOLVc21RFN0mieRoizQ0MozbWxsfmijsjGLoVdKutV3BmnZgnub+zsp8uvvqGH59hVyEjYG9OeI7HnBW2KeGOnyuJ/DzBJpUwpDl8LE9VBCWRTpKxPsPn1Cp8AeCk7DbCT/9hr1EvZa2kQ8LhOi3rZVXO3UR1sl1CmgEkYXfMo4pHLs0igQJ9w0S3XZNLStdq5M4qMkcZJ6jyRbppNOaba2MEGJcgRMC67640x/OvRMOmm6Eba//Xy6UvtPRNUNMNSNZePPSfoLrCw5wxWsa4NuXrjoHujuXyF/7K+I2wFBTZho7n6i6YoQXONlZ3ILlVWqxeq6Qt8Xx4LrZdZNi7PI5bnss55cwfb4qMZRU9qBT/h2km55dKBwu1gmwKng9w+H0I0QxOWg9t4f/j2MycdVE2G8+VcfnEQog+7SrktVx+5JOQzXaRHwcIm3+z06p0vOu8euHifcBNaLoXTykcBStxyoZNj1RWaqGhDS5aILnIJMKt2KlMoQP8skIvq+J3os7Xljqu9PHBpxntkvEiDVqOXyeHnyeFBeZoqL7x59uX7Jyk31nEnpv0xOXRoP5CGFB7hcyftvxIvhFwJ6QmcVjbCYeQ4ZXUes7NheERqrPNO7wG+f8mOsQO4CkS9ZBmOdvcGljLpJNK4gTwQdlrn+ILET9jjg8VjAjnHnJnL6yzIVpAtZb2UyKKV2nJd0G3xW3PuuK7C3WV+L+KcMSOsjDjZ+1FOg9odi+kYy8hwfRlxZQxDK7x8NqOjPyuDc0ugIcPTMDR4jbYZDaW1uNwj2ZJtTKwNpLvgcyKn5+ifeokvcI5LcjpUg1J2UbjbzNNJmpwhiBydLDp/iN7XwhsjGpu+4c8590RoOBlOFu6Ea5a1p95+eoEgFJvfF/9weVgm/+NKuh/AjMX+uTyWzGIcmx9RLCxzw9Igzh5xvkPvncglrYyU/XwSWiI4ClE7aaRJR/CrA259ACuuTlmdCz55k1mCG1RGHDIWHgfyxRp9BeYtdCtMUvtCLlm9TIEfvH928u4JqR7F1UBybxEezeosFUZQX+uNsQ3cG1uuaEb05cFsF59wbefrvz78F0pe+b8=",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_medium_950791.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "medium",
+   "seed": 950791,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.1381,
+    "land": 8.33,
+    "scene": "ink",
+    "lift": 5.3,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "ink",
+    "ink": "leaf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green bright",
+   "print": "eNqtlMFv21Qcx8V/MIkT1zbd7nGyHhAcYjvtDhwWP3tDSHBIbEdjsMMax+WwnhonrQS3xjaduKC2jrvuhKDPKT0gIZrnrCcQa+zmylDs/gWx93tJVibEAA2kr376ys9++n78fXY6HKcB8Y++O1uLUvDDsWUayZD6OPC8PaN+lxAPJ8PE7xKrZZJ9gh8naRyFPUe9S+Jhkl4kdUXjWKauauDTZyaTF0WErC/oUvqr+caVK/V7EfWg8yg6feFfqfE0yaXi84hq+OfrkPNVgtX+k0jXasl0h6dO/LNc/3TCdeZwOdbaMHc/6EB+HzvWhrF3p4G/StLfndAng4e9+JQmcR3HPx7HJyZNFQXWJva/NUK6NGYYFh5URJTCG/jNYN7GzRVOuTeGO8MfWLVqcssGXboYex3Htiwa/uIy83/iSofwSATBZpuEARCFp7Svju1Y64i7YQCX55ji+6ZYRI0Po3Q06H4jq7dNp2XCI51totdk60FEEw6wv3+IPw+oj4LmZi862iKPAmubeDuaezAICXa/Rs3PsHjD9FxcrxrqJ0H8i6zecdxdTfkYJwERbxvxU7Ouad7jcfij4h1EMWx7HE2jvgj/j1x/LXoO90GEuLNz2NnGeGPdWZuclmeH4cn92ltb045am1iXy/bDIA0DXWvoKzLIc5zqilwUkCQgftm8VUY8y2ay2VwO6ffZN+fYPMvOMyjHsKB50Fw2l2Xm5xjwcA+9kmWhR//7IA5J1A8A7W9Y/iVXOmufTnj5yXDmp99UOiLxWfund3oTrpH9JdEWbzY/GoeErK7XJEmTeM3dMaoVucghVa7xRYNnBUhLuRhULGXn51jAnEIBDigDc0L3skLA6RKqoyA8/T+4LpKgS6Av/3gCEo98rwNHYvZ1jwbx2dbJu4NLLmXxprU2Pie9VQ24asDl7RiqLEt8BbikJUPikJKviPkSn68oRUG+KihLZW2xLC8K8mJZuy5o10sw5XxBXChwCzBL6GoJfkfwX6qrDR1Mtd3S21aTTpBrH7o2ti0HpvsoCP1B3x/Ae+j3g9fh+qOv3ZP3Xurr2qQvn6zWpn3V3CnXtK+lBhgxj7hcgc8hCU7ngqDwgpinQhQHTAEmyhTgHgZmhtKpaqOqaDpwKZpKuUy7abZARtvrYNfFlM7tdQ+i834QzjR6/b5mf2Nq4kGv6+x193udB1HLMCCGsry+e61cVdu3UEXiKgpf4rmKvsJCbC6HeB5JPDCyFGpB4PNCXQTMEsoVOCjreoXPCbkMy2VYnheKRU3XNFWi0ledVX3PbhutjUOg6x7udTG2bdzt4PBJBDWFPoUC/xxyLqdW",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
