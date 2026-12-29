@@ -16,6 +16,10 @@ if EP == '2':
 if EP == '3':
     O, G = 'deep', 'kid'
     PICK = {'g1': (G + '-a1', 0, 6), 'g2': (G + '-a1', 6, 10), 'm1': (O + '-a4', 0, 10), 'm2': (O + '-a4', 10, 12), 'g3': (G + '-b3', 0, 4), 'g4': (G + '-b3', 4, 11), 'm3': (O + '-b0', 0, 7), 'm4': (O + '-c2', 0, 12), 'g5': (G + '-c3', 0, 7), 'm5': (O + '-d2', 0, 8), 'm6': (O + '-d2', 8, 12), 'g6': (G + '-d2', 0, 7), 'm7': (O + '-e0', 0, 4), 'g7': (G + '-e1', 0, 5), 'm8': (O + '-f0', 0, 11), 'm9': (O + '-g0', 0, 2)}
+if EP == '4':
+    G, B, W_, K, F_ = 'blue', 'suit', 'woman', 'kid', 'elder'
+    PICK = {'c1': (W_ + '-c0', 0, 2), 'g1': (G + '-a3', 0, 6), 'c2': (B + '-a0', 0, 6), 'g2': (G + '-b3', 0, 7), 'c3': (W_ + '-a4', 0, 2), 'g3': (G + '-c2', 0, 3), 'c4': (K + '-a0', 0, 5), 'g4': (G + '-d3', 0, 4), 'c5': (W_ + '-b1', 0, 5), 'g6': (G + '-f0', 0, 4), 'c7': (F_ + '-a0', 0, 8), 'c8': (W_ + '-d0', 0, 3)}
+    LINE_TUNE = {'c1': (-3.0, 1.06), 'c8': (-3.0, 1.06), 'c3': (0, 1.0), 'c5': (0, 1.0), 'c7': (-.6, 1.06), 'g1': (0, 1), 'g2': (0, 1), 'g3': (0, 1), 'g4': (0, 1), 'g6': (-.6, 1.06), 'c2': (0, 1), 'c4': (0, 1)}
 SONG = {'4': ('suspended', 16.19, 26.3), '3': ('myth-of-sisyphus', 40.26, 54.4), '1': ('prologue', 110.56, 126.1), '2': ('wont-be-the-same-again', 37.90, 51.7)}[EP]
 
 
@@ -36,7 +40,7 @@ def main(d):
         if b < len(W): k = np.arange(int((W[b - 1][2] - .08) * 100), int((W[b][1] + .06) * 100) + 1); y1 = k[np.argmin(e[np.minimum(k, len(e) - 1)])] / 100
         else: q = np.flatnonzero(e > .010); y1 = min(q[-1] / 100 + .06, y1 + .35)
         x = y[int(y0 * sr):int(y1 * sr)].copy(); m = int(.012 * sr); x[:m] *= np.linspace(0, 1, m); m = int(.05 * sr); x[-m:] *= np.linspace(1, 0, m); q = np.flatnonzero(env(x, sr, 100) > .010); s0 = max(0, q[0] / 100 - .02); x = x[int(s0 * sr):int(min(len(x) / sr, q[-1] / 100 + .08) * sr)]; y0 += s0
-        st, slow = TUNE[f.split('-')[0]]; q = 2 ** (st / 12); a_, b_ = [os.path.join(tempfile.gettempdir(), 'cut_%s.wav' % z) for z in 'ab']; sf.write(a_, x, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', 'asetrate=%d,aresample=%d,atempo=%.4f' % (round(sr * q), SR, 1 / (q * slow)), b_], check=True); x, _ = sf.read(b_, dtype='float32')
+        st, slow = globals().get('LINE_TUNE', {}).get(i) or TUNE[f.split('-')[0]]; q = 2 ** (st / 12); a_, b_ = [os.path.join(tempfile.gettempdir(), 'cut_%s.wav' % z) for z in 'ab']; sf.write(a_, x, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', 'asetrate=%d,aresample=%d,atempo=%.4f' % (round(sr * q), SR, 1 / (q * slow)), b_], check=True); x, _ = sf.read(b_, dtype='float32')
         W = [(w, y0 + (s - y0) * slow, y0 + (t - y0) * slow) for w, s, t in W]; x = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), x).astype('f4'); v = env(x, SR, 50); x *= .105 / np.sqrt(np.mean(np.sort(v)[len(v) // 2:] ** 2)); x = np.tanh(x * 1.1) / 1.1; ev = env(x, SR); j = np.clip((ev / .16) ** .75, 0, 1); j[ev < .012] = 0; words = [(w, round(s - y0, 3), round(t - y0, 3)) for w, s, t in W[a:b]]; wd = []
         for n in range(len(j)):
             t = n / 30; c = next((w for w in words if w[1] - .03 <= t <= w[2] + .03), None); wd.append(shape(c[0]) if c and j[n] > .05 else 0.)

@@ -38,20 +38,20 @@ class Film(One):
             while k < len(ws): n = 3 if len(ws) - k != 4 else 2; o.append(ws[k:k + n]); k += n
         out = []
         for i, c in enumerate(o):
-            stop = o[i + 1][0][1] if i + 1 < len(o) else T.END - .15; wd = [word(w)[1] for w, _t in c]; tot = sum(wd) + .42 * (len(c) - 1); x = -tot / 2
-            for (w, t), d in zip(c, wd): out.append((t, stop, w, x + d / 2, max(tot, 3.2))); x += d + .42
+            stop = o[i + 1][0][1] if i + 1 < len(o) else T.END - .15; wd = [word(w)[1] for w, _t in c]; tot = sum(wd) + .56 * (len(c) - 1); x = -tot / 2
+            for (w, t), d in zip(c, wd): out.append((t, stop, w, x + d / 2, max(tot, 3.2))); x += d + .56
         return out
     def say_(s, t, cam, y=-.40, size=.88):
         """The words stand in the room in front of the camera, and jump when they are sung. Every word of the shot is always there (tiny when it is not its turn), so the strokes on it stay."""
         a, b, _f = s.of(t); eye_, at, fov = [np.asarray(x, float) for x in cam[:3]]; f = unit(at - eye_); r = unit(np.cross(f, [0, 0, 1.])); u = np.cross(r, f); ro = cam[3] if len(cam) > 3 else 0.; r, u = r * np.cos(ro) + u * np.sin(ro), u * np.cos(ro) - r * np.sin(ro); d = .9; h = 2 * d * np.tan(np.radians(float(fov)) / 2); w = h * 9 / 16; o = []
         for t0, t1, txt, x, tot in s.words:
             if t1 < a or t0 > b: continue
-            k = w * size / tot; on = float(t0 - .04 <= t < t1); pop = 1 + .18 * np.exp(-(max(0, t - t0) / .09) ** 1.5); p = eye_ + f * d + r * x * k + u * (y * h / 2 + .012 * h * s.kick(t)); o.append(word(txt)[0].at(np.stack([r, f, u], 1), p, k * (pop if on else 1e-4)))
+            k = w * size / tot; on = float(t0 - .04 <= t < t1 - .04); pop = 1 + .12 * np.exp(-(max(0, t - t0) / .09) ** 1.5); p = eye_ + f * d + r * x * k + u * (y * h / 2 + .012 * h * s.kick(t)); o.append(word(txt)[0].at(np.stack([r, f, u], 1), p, k * (pop if on else 1e-4)))
         return o
     def pulse(s, t):
         """How far the strokes turn, and how often all of them have been laid again."""
         return (1 + 2.6 * s.kick(t, .13), s.nb(t)) if t >= T.DROP - 1e-6 else (1., 0)
-    def jaw(s, t): v = T.R.get('voc', {}).get('jaw', []); i = int((t - T.DROP) * FPS); return v[i] if 0 <= i < len(v) else .3 * s.kick(t)
+    def jaw(s, t): v = T.R.get('voc', {}).get('jaw', []); i = int((t - T.DROP) * FPS); return min(.72, .78 * v[i]) if 0 <= i < len(v) else .3 * s.kick(t)
     def turned(s, t, y):
         """The hall is rings, and every beat they click round, neighbours against each other."""
         if t < T.DROP: return 0 * np.asarray(y)
@@ -89,7 +89,7 @@ class Film(One):
         ex = list(extra) + [((0, 0, -9), 0, (1, 1, 1), .1)] * (3 - len(extra)); return [('his', 'SPOT', frm, f, (1, .92, .80), .12, face, 26), ('key', 'AREA', key[0], key[1], key[2], .8, at), ('rim', 'AREA', (-1.9, 2.0, 3.4), 90, (1, .45, .75), .7, at), ('mid', 'POINT', (0, 3.4, CZ + .2), deep, (1, .88, .60), .5, None), ('far', 'POINT', (0, 9.5, CZ), deep * 1.3, (1, .50, .75), .5, None)] + [('x%d' % i, 'POINT', p, e, c, r, None) for i, (p, e, c, r) in enumerate(ex)], world
     CAM = ((-.32, -4.30, 1.62), (-.08, .4, 1.98), 60)
     def set(s, t, **k): return [*s.hall.pose(), s.dk, *s.queue(t, **k)]
-    def wide(s, t, u): return [*s.man(t, big=1.35, head=(-.42, .0, 0), gaze=(.16, .05), lid=.78, brow=.3 * sm(.4, .8, t)), s.clerk(t, 'c1', big=1.3, gaze=(-.08, 0)), *s.set(t, spin=.02 * t)], ((s.CAM[0][0], s.CAM[0][1] + .25 * u, s.CAM[0][2]), s.CAM[1], s.CAM[2]), s.rig()
+    def wide(s, t, u): return [*s.man(t, big=1.4, head=(-.88, .0, 0), gaze=(.25, .04), lid=.78, brow=.3 * sm(.4, .8, t)), s.clerk(t, 'c1', big=1.3, gaze=(-.08, 0)), *s.set(t, spin=.02 * t)], ((s.CAM[0][0], s.CAM[0][1] + .25 * u, s.CAM[0][2]), s.CAM[1], s.CAM[2]), s.rig()
     def _me(s, t, u, d=1.30, fov=36, push=.08, side=-.50, look=0., spin=0., **k): p = ME + [0, 0, 1.62]; q = rot('z', YM + side) @ np.array([0, -1., 0]); r = lambda v: tuple(p + rot('z', YM + side) @ np.array(v, float)); return [*s.man(t, **k), *s.set(t, look=look, spin=spin + .02 * t)], (tuple(p + q * (d - push * u) + [0, 0, .02]), tuple(p), fov), s.rig(face=tuple(p), f=34, frm=r((.7, -1.7, .7)), key=(r((-1.3, -1.5, 1.0)), 32, (1, .86, .92)), at=tuple(p))
     def _cl(s, t, u, line, d=1.45, fov=37, push=.10, side=-.10, more=(), look=0., **k): p = CL + [0, 0, 1.58]; q = rot('z', YC + side) @ np.array([0, -1., 0]); r = lambda v: tuple(p + rot('z', YC + side) @ np.array(v, float)); return [s.clerk(t, line, **k), *s.set(t, look=look, spin=.02 * t), *more], (tuple(p + q * (d - push * u) + [0, 0, .04]), tuple(p + [0, 0, -.04]), fov), s.rig(face=tuple(p), f=36, frm=r((-.8, -1.8, .7)), key=(r((1.3, -1.6, 1.0)), 34, (1, .86, .92)), at=tuple(p))
     def me1(s, t, u): return s._me(t, u, brow=.2, lid=.6, smile=.1)
@@ -112,7 +112,7 @@ class Film(One):
         q = sm(.10, .6, u); p = s.FR + [0, 0, 1.60]; return [s.lady(t, 1 - q, lid=.8, brow=.35 * q, smile=.35 * q, sad=.6), *s.set(t, spin=.02 * t)], (tuple(p + [-.28, -1.18 + .22 * u, .03]), tuple(p), 35), s.rig(face=tuple(p), f=34, frm=tuple(p + [-.9, -1.6, .7]), key=(tuple(p + [1.2, -1.5, 1.]), 32, (1, .86, .92)), at=tuple(p))
     def me3(s, t, u): return s._me(t, u, d=1.15, brow=.55, sad=.7, lid=.8, smile=0, head=(.06, .0, .06), spin=-.6 * u)
     def c6(s, t, u): return s._cl(t, u, 'c6', brow=.1, smile=.45, lid=.52, d=1.3)
-    def stare(s, t, u): return [*s.man(t, big=1.35, lid=.85, head=(-.50, -.04, 0), gaze=(.05, .12), brow=.5, sad=.9, smile=0), s.clerk(t, 'c6', big=1.3), *s.set(t, look=1., spin=.02 * t)], ((-.30, -4.2 + .2 * u, 1.70), (.0, .4, 2.35), 70), s.rig()
+    def stare(s, t, u): return [*s.man(t, big=1.35, lid=.85, head=(-.88, -.04, 0), gaze=(.05, .12), brow=.5, sad=.9, smile=0), s.clerk(t, 'c6', big=1.3), *s.set(t, look=1., spin=.02 * t)], ((-.30, -4.2 + .2 * u, 1.70), (.0, .4, 2.35), 70), s.rig()
     def me4(s, t, u): return s._me(t, u, d=1.0, fov=34, push=.10, look=1., brow=.45, sad=1.25, lid=.64, smile=0, head=(.02, .05, .04), gaze=(0, -.06))
     def c7(s, t, u): return s._cl(t, u, 'c7', d=1.15, fov=35, push=.28, brow=.2, sad=1.0, lid=.50, smile=.35, head=(0, .06, .05), look=1.)
     def me5(s, t, u): return s._me(t, u, d=.92, fov=33, push=.10, look=1., brow=.5, sad=1.3, lid=mix(.62, .50, sm(.2, .7, u)), smile=.30 * sm(.4, 1., u), head=(.02, .05 + .06 * sm(.2, .8, u), .05), gaze=(0, -.10))
@@ -133,7 +133,7 @@ class Film(One):
         cam = ((0, -1.62 + .20 * u, 1.50), (0, 0, 1.42), 42, .05 * w); return s.song(t, o, cam, s.rig(face=(0, 0, 1.55), f=34, frm=(-1.0, -1.9, 2.1), key=((1.2, -1.6, 2.4), 38, (1, .88, .88)), at=(0, 0, 1.5), deep=0), -.43)
     def ring(s, t, u):
         """Looking at the wall, and the bends: a queue with no front, and he walks past all of himself."""
-        k = s.kick(t); y = -1.6 + 3.6 * u; wk = 6. * t; m = s.person('man', t, walk=wk, big=1.25, smile=.6, brow=.5, lid=.8, jaw=.8 * s.jaw(t), head=(-.35, -.05, .1 * np.sin(wk))); R, p = s.hall.seat(-.35 + 1.1 * u, y + 2.7, -.75); cam = ((.4 * np.sin(1.4 * t), y, CZ + .2 * np.cos(1.1 * t)), (.2 * np.sin(t), y + 4, CZ - .35), 74, .8 * u - .3); return s.song(t, [m.at(R, p, 1.), *s.room(t, bend=.55, spin=-.8 * u, n=20, y0=2.2, dy=.42)], cam, s.srig((0, y + 1.5, CZ), k))
+        k = s.kick(t); y = -1.6 + 3.6 * u; wk = 6. * t; m = s.person('man', t, walk=wk, big=1.25, smile=.6, brow=.5, lid=.8, jaw=.8 * s.jaw(t), head=(-.35, -.05, .1 * np.sin(wk))); R, p = s.hall.seat(-.42 + .85 * u, y + 3.0, -.45); cam = ((.4 * np.sin(1.4 * t), y, CZ + .2 * np.cos(1.1 * t)), (.2 * np.sin(t), y + 4, CZ - .35), 74, .8 * u - .3); return s.song(t, [m.at(R, p, 1.), *s.room(t, bend=.55, spin=-.8 * u, n=18, y0=3.6, dy=.42)], cam, s.srig((0, y + 1.5, CZ), k))
     def photo(s, t, u):
         """Everybody, at last, in one picture: all of him, singing, straight into the lens. His father has the seat."""
         k, j = s.kick(t), s.jaw(t); w = np.sin(np.pi * s.nb(t)); w = .13 * (1 if s.nb(t) % 2 else -1); o = []
@@ -146,4 +146,4 @@ class Film(One):
         for m, nm in zip(C, names): 
             if nm != names[n]: m.V = m.V * 1e-4 + CL
         cam = ((mix(0, s.CAM[0][0], e), mix(-1.2, s.CAM[0][1], e), mix(CZ, s.CAM[0][2], e)), tuple(mix(np.array([0, 3.5, CZ]), np.array(s.CAM[1]), e)), mix(84, s.CAM[2], e), 1.1 * q)
-        return s.song(t, [*s.man(tt, big=1.35, lid=.78, head=(-.42 * e, .0, 0), gaze=(.16 * e, .05)), *C, *s.set(tt, spin=.02 * tt + 1.4 * q, look=0.)], cam, s.rig(), -.42)
+        return s.song(t, [*s.man(tt, big=1.4, lid=.78, head=(-.88 * e, .0, 0), gaze=(.25 * e, .04)), *C, *s.set(tt, spin=.02 * tt + 1.4 * q, look=0.)], cam, s.rig(), -.42)
