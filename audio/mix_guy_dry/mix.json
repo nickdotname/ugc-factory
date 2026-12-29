@@ -1,13 +1,13 @@
 {
- "peak": 0.9999999975843844,
+ "peak": 0.9999999999923574,
  "opening_minus_master": -180.0,
  "ending_minus_master": -180.0,
  "band_in_middle_minus_instrumental": -180.0,
  "master": -9.857218899772596,
  "instrumental": -11.388484688664013,
  "singer": -14.912531461973826,
- "talk": -10.735615984072203,
- "talk_held_db": -0.8712898603045726,
+ "talk": -8.735615990220712,
+ "talk_held_db": -1.2795296353578054,
  "band_only": {
   "out": {
    "before": -12.8,
@@ -24,7 +24,7 @@
  },
  "band_at_most": 0.8938363406447111,
  "master_at_most": 0.8487263321876526,
- "voice_over_band_1k_4k": 1.248674965540232,
+ "voice_over_band_1k_4k": 2.747033279955332,
  "parts": [
   148,
   1.0058345321382596,
