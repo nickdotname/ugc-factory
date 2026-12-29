@@ -1,0 +1,3 @@
+  over at: []
+  together: 4 swings, most in one second 1 (limit 6) biggest 71%
+out/darwin-vs-lamarck.mp4 worst share >3 flashes/s: 3% at 7.3s; frames over 25%: 0 | >=3: 6%
