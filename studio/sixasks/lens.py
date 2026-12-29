@@ -85,7 +85,7 @@ class Spray:
     def streaks(s, img, Z, cam, old, p, q, c, size, ok, dt=.5):
         k = cam.H / 1920; a, b = cam.px(p), cam.px(q + (cam.eye - old.eye) * dt); z = a[2]; w = np.maximum(1.1 * k, cam.f * size / z); ok = ok & (z > .4) & (b[2] > .4); _streaks(img, Z, np.stack([a[0], a[1], b[0], b[1], z - .04, w, *np.asarray(c).T], 1)[ok])
     def water(s, img, Z, cam, old, t, where, wet, P, C, gain, rate=2600, speed=15.):
-        push = lambda u, tk: np.stack([(u[:, 0] - .5) * 2.6 * (.5 + u[:, 5]), speed * (.25 + .45 * u[:, 1]), (.5 + 2.3 * u[:, 2] ** 1.5) * (.5 + .7 * wet(tk))], 1); p, q, a, u, ok = s.beads(t, rate, .42, where, push); ok &= u[:, 3] < .25 + .75 * wet(t - a * .42); c = _lit(p, P, C) * gain * ((1 - a) ** .7 * (1 + 2 * u[:, 4] ** 3))[:, None]; s.streaks(img, Z, cam, old, p, q, c + .001, .0045, ok)
+        push = lambda u, tk: np.stack([(u[:, 0] - .5) * 4.4 * (.35 + u[:, 5]), speed * (.25 + .45 * u[:, 1]), (.5 + 2.3 * u[:, 2] ** 1.5) * (.5 + .7 * wet(tk))], 1); p, q, a, u, ok = s.beads(t, rate, .42, where, push); ok &= u[:, 3] < .25 + .75 * wet(t - a * .42); c = _lit(p, P, C) * gain * ((1 - a) ** .7 * (1 + 2 * u[:, 4] ** 3))[:, None]; s.streaks(img, Z, cam, old, p, q, c + .001, .0045, ok)
         m = min(26, int(26 * (.35 + .65 * float(wet(np.array([t]))[0])))); L = []                                                                              # and the fine part of it, a low cloud
         for j in range(m):
             a = (t * 2.6 + j / 26) % 1; n = math.floor(t * 2.6 + j / 26) * 26 + j; tk = t - a / 2.6; o = where(np.array([tk]))[0] + [math.sin(n * 12.9) * .35 * (.3 + a), speed * .16 * a / 2.6 * 2, .10 + .55 * a]; U_, V_, z = cam.px(o)
@@ -102,7 +102,7 @@ def _smoke():
 
 
 def mist(img, Z, cam, P, C, fog=1.):
-    o = np.zeros(Z.shape + (4,), np.float32); _air(Z.astype(np.float32), cam.R, cam.eye, cam.f, P, C, o); e = o[..., 3:]; return img * e + o[..., :3] * .0021 * fog + (1 - e) * np.array([.010, .012, .020], np.float32)
+    o = np.zeros(Z.shape + (4,), np.float32); _air(Z.astype(np.float32), cam.R, cam.eye, cam.f, P, C, o); e = o[..., 3:]; return img * e + o[..., :3] * .0015 * fog + (1 - e) * np.array([.006, .009, .020], np.float32)
 
 
 def steam(img, Z, cam, t, vents, P, C, gain, puff=0.):

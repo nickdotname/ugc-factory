@@ -25,7 +25,10 @@ class Ride:
     def __init__(s):
         n = N + 90; t = np.arange(-30, n) / FPS; kt = [-1, 0, 2.2, TV + .3, TV + 1.6, TD - 6, TD - .5, TD + 1.2, N / FPS, n / FPS]; kv = [17, 17.5, 19, 17, 11, 15.5, 17, 20, 23.5, 23.5]; v = np.interp(t, kt, kv); v = np.convolve(np.pad(v, 12, mode='edge'), np.ones(25) / 25, 'valid'); s.t, s.v = t, v; s.y = 30 + np.cumsum(v) / FPS; s.y -= s.y[30] - 30
         b0 = C['start']; P = []; k = 1                                                          # (when, side)
-        while k * BEAT * 2 < N / FPS + 3: T = k * 2 * BEAT; busy = T < TV - .2 or T > TD - .3; (P.append((T, 1 if len(P) % 2 else -1)) if busy or k % 2 == 0 else None); k += 1
+        big = []
+        for a, x in sorted(((a, x) for x, a in json.load(open(H + '/hits.json'))['snare']['on'] if x < TV - .3 or x > TD - .1), reverse=True): (big.append(x) if all(abs(x - q) > .74 for q in big) else None)
+        while k * BEAT * 2 < N / FPS + 3: T = k * 2 * BEAT; T = T if TV - .1 < T < TD - .5 or T > N / FPS else -9; busy = T < TV - .2 or T > TD - .3; (P.append(T) if T > 0 and (busy or k % 2 == 0) else None); k += 1
+        P = sorted(P + big); P = [(T, 1 if j % 2 else -1) for j, T in enumerate(P) if j == 0 or T - P[j - 1] > .6]
         s.cars = []; pt, px = [-1.5], [0.]
         for j, (T, q) in enumerate(P): s.cars.append(dict(T=T, x=q * 2.0, v=9.5 if q > 0 else -9., side=q)); pt.append(T); px.append(-q * (.95 if T < TV or T > TD - .3 else .75))
         pt.append(n / FPS + 1); px.append(0); from scipy.interpolate import PchipInterpolator; x = PchipInterpolator(pt, px)(t); g = np.exp(-(np.arange(-9, 10) / 4.) ** 2); s.x = np.convolve(np.pad(x, 9, mode='edge'), g / g.sum(), 'valid'); a = np.gradient(np.gradient(s.x, 1 / FPS), 1 / FPS); s.lean = np.clip(np.convolve(np.pad(a, 4, mode='edge'), np.ones(9) / 9, 'valid') / 9.8 * 1.35, -.62, .62); s.yaw = -np.gradient(s.x, 1 / FPS) / v * 1.6
@@ -55,7 +58,7 @@ class Song:
             k, n, q = s.env('kick', t, .16), s.env('snare', t, .20), s.env('hat', t, .07); vo = np.mean([s.lev('voice', t - d / 30) for d in range(3)]); S['k'], S['n'] = k, n; S['glow'].update(voice=.45 + 1.1 * min(1, vo), kick=.60 + .9 * k, snare=.60 + 1.0 * n, hat=.75 + .5 * q, bulb=.7 + .8 * k, tail=.5 + 1.5 * n, head=.6 + 1.0 * n, room=.7 + .7 * k, roomb=.7 + .7 * n, lamp=.9 + .2 * k)
             S['car'] = [s.env('kick', t, .11), s.env('snare', t, .11)]; S['lid'] = s.env('snare', t, .09); S['swing'] = {'kick': k * math.cos(9 * t), 'snare': n * math.cos(9 * t + 1), 'hat': .3 * math.sin(3 * t)}; b = np.array(s.h['bands']); b = np.max([b[max(0, i - d)] * (1 - .13 * d) for d in range(6)], 0); r = (np.arange(7)[:, None] + .2) / 7; S['level'] = np.where(r < b[None] ** 1.2, 1.15, .045)
         T = C['start'] + t
-        for j, (_w, a, b) in enumerate(SUNG): S['say']['gan%d' % j] = min(1, max(0, (T - a) / .05 + 1)) if T >= a - .05 and v == 6 else 0.
+        for j, (_w, a, b) in enumerate(SUNG): S['say']['gan%d' % j] = min(1, max(0, (T - a) / .05 + 1)) * (1. if T < b + .05 else .22) if T >= a - .05 and v == 6 else 0.
         return S
 
 
@@ -109,7 +112,7 @@ def draw(a):
         for j in lead + [i]:
             t1 = time.time(); st.state(v); S = song.state(j, v); st.play(S); t = j / FPS; h = ride.hero(j); e, r = ride.eye(j, v); st.pose(e, r); st.hero.pose(**h); near = ride.near(t)
             for q, c in enumerate(ride.cars):
-                on = q in near and v > 0; [setattr(o, 'hide_render', not on) for o in st.traffic[q].children]
+                on = q in near; [setattr(o, 'hide_render', not on) for o in (*st.traffic[q].children, *st.first_cars[q].children)]
                 if on: st.drive(q, ride.car(c, t))
             if v >= 5: st.rings(rip(j, e[1], S['loud']))
             st.render(tmp); f = OpenEXR.File(tmp); ch = {k: c for p in f.parts for k, c in p.channels.items()}; x = np.array(ch['ViewLayer.Combined'].pixels[..., :3], np.float32); Z = np.clip(np.array(ch['ViewLayer.Depth.Z'].pixels, np.float32), .05, 500.); who = np.rint(np.array(ch['ViewLayer.Object Index.X'].pixels)).astype(int); cam, old = lens.Cam(e, r, W, Hh), lens.Cam(*ride.eye(j - 1, v), W, Hh); t2 = time.time()

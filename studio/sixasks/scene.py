@@ -160,7 +160,9 @@ class Street:
         """A car in the traffic: the same model as the parked ones, free to go where the film says."""
         B = Bag(); car(B, 0, 0, 4.1, col, face); e = bpy.data.objects.new('drive', None); self.coll['live'].objects.link(e); idx = 10 + len(self.traffic)
         for o in B.mesh('dr_', {k: m.m for k, m in self.M.items()}, self.coll['live']): o.parent = e; o.pass_index = idx
-        self.traffic.append(e); return idx
+        import hero as _h; f = bpy.data.objects.new('drive0', None); self.coll['first'].objects.link(f); C = Bag(); b = lambda g, a, c: self.bx0(g, a, c, C); b('g', (-.85, -2.05, .3), (.85, 2.05, .95)); b('g', (-.7, -1., .95), (.7, 1.1, 1.5)); [b('w', (x - .1, y - .3, 0), (x + .1, y + .3, .55)) for x in (-.8, .8) for y in (-1.3, 1.3)]
+        for o in C.mesh('d0_', self.mats0, self.coll['first']): o.parent = f; o.pass_index = idx
+        self.first_cars = getattr(self, 'first_cars', []) + [f]; self.traffic.append(e); return idx
 
     def gantry(self, k, y, text):
         """A board of lamps over the road. Lit only while its words are sung."""
@@ -349,7 +351,9 @@ class Street:
 
     def drains(self, y): return [(x, v + k * P) for k, _e in self.segs for x, v in self.vents if -1 < v + k * P - y < 45]
 
-    def drive(self, i, at): x, y, yaw = at; e = self.traffic[i]; e.location = (x, y, 0); e.rotation_euler = (0, 0, yaw)
+    def drive(self, i, at):
+        x, y, yaw = at
+        for e in (self.traffic[i], self.first_cars[i]): e.location = (x, y, 0); e.rotation_euler = (0, 0, yaw)
     def play(self, S):
         """S: what the song does now (film.py): glow {group: gain}, hop, bounce, level (7 x 12), board."""
         g = S['glow']

@@ -21,7 +21,7 @@ def stem(d, n):
 
 def hits(d, out):
     dr, ba, vo = (stem(d, n).mean(1) for n in ('Drums', 'Bass', 'Vocals')); band = lambda x, a, b: sosfiltfilt(butter(4, [a, b], 'band', fs=SR, output='sos'), x); R = {}
-    for k, x in (('kick', band(dr, 35, 110)), ('snare', band(dr, 180, 2500)), ('hat', band(dr, 7000, 16000)), ('bass', band(ba, 30, 400)), ('voice', band(vo, 150, 5000))):
+    for k, x in (('kick', band(dr, 35, 110)), ('snare', band(dr, 180, 2500)), ('hat', band(dr, 6000, 10500)), ('bass', band(ba, 30, 400)), ('voice', band(vo, 150, 5000))):
         n = SR // 120; e = np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same'))[::SR // 300]; e = e / (np.percentile(e, 99.7) + 1e-9); on = []           # 300 a second
         if k in ('kick', 'snare', 'hat'):
             r = np.maximum(0, e - np.r_[np.zeros(6), e[:-6]])

@@ -36,13 +36,13 @@ PARTS = {
     'band': ('paint', (.70, .05, .03), lambda p: np.maximum(ell(p, (0, .05, 1.655), (.146, .164, .154)), np.abs(p[..., 0]) - .03), ((-.05, -.15, 1.5), (.05, .27, 1.85))),
     'visor': ('glass', (.01, .01, .015), lambda p: np.maximum(ell(p, (0, .06, 1.64), (.147, .165, .11)), .10 - p[..., 1]), ((-.2, .05, 1.5), (.2, .3, 1.8))),
     'mirrors': ('metal', (.6, .6, .6), both(lambda p: np.minimum(cap(p, (.24, .38, 1.10), (.33, .36, 1.30), .010), ell(p, (.35, .35, 1.34), (.065, .018, .045)))), ((-.45, .28, 1.08), (.45, .42, 1.42))),
-    'bars': ('metal', (.5, .5, .5), lambda p: np.minimum(cap(p, (-.36, .38, 1.09), (.36, .38, 1.09), .019), cap(p, (.20, -.12, .27), (.245, -.80, .36), .040, .055)), ((-.42, -.92, .18), (.42, .45, 1.13))),
+    'bars': ('paint', (.42, .43, .45), lambda p: np.minimum(cap(p, (-.36, .38, 1.09), (.36, .38, 1.09), .019), cap(p, (.20, -.12, .27), (.245, -.80, .36), .040, .055)), ((-.42, -.92, .18), (.42, .45, 1.13))),
 }
 
 
 class Hero:
     def __init__(self, st):
-        import scene as Sc; self.st = st; M = st.M; M['coat'] = Sc.solid('coat', 'p', st.I, 0, .32, .002, 1.2, wetdark=.92, wetrough=.14, grime=False); e = self.e = bpy.data.objects.new('hero', None); e.rotation_mode = 'YXZ'; st.coll['live'].objects.link(e); self.n = 0; self.coat = None
+        import scene as Sc; self.st = st; M = st.M; M['coat'] = Sc.solid('coat', 'q', st.I, 0, .32, .002, 1.2, wetdark=.92, wetrough=.14, grime=False); e = self.e = bpy.data.objects.new('hero', None); e.rotation_mode = 'YXZ'; st.coll['live'].objects.link(e); self.n = 0; self.coat = None
         for name, (mat, col, f, (lo, hi)) in PARTS.items():
             v, t = solid(f, lo, hi, .009 if name in ('coat', 'body', 'helmet') else .007); o = self.add(name, v, t, mat, col)
             if name == 'coat': self.coat, self.rest = o, v.copy()
@@ -50,8 +50,8 @@ class Hero:
         for y, w in ((-.62, .125), (.66, .11)):
             for r0, r1, m, c in ((.245, .245, 'dark', (.035, .035, .035)), (.15, .15, 'metal', (.55, .55, .55))): B.tube(m, [(-w / 2 - (.006 if m == 'metal' else 0), y, .245), (w / 2 + (.006 if m == 'metal' else 0), y, .245)], r0, c, 28)
         B.tube('metal', [(-.07, .66, .245), (-.07, .46, .80)], .022, (.5, .5, .5)); B.tube('metal', [(.07, .66, .245), (.07, .46, .80)], .022, (.5, .5, .5)); [B.tube('metal', [(x, -.45, .72), (x, -.72, .86), (x, -.86, .86)], .012, (.5, .5, .5), 6) for x in (-.14, .14)]; B.box('metal', (-.10, -.93, .40), (.10, -.915, .52), (.75, .74, .68))
-        im = Sc.image('pizza', self.face()); M['pizza'] = Sc.light('pizza', im, power=.55, day=(1, 1, 1)); M['tailh'] = Sc.light('tailh', None, (1, .015, .008), 3.2, (.4, .02, .02)); M['headh'] = Sc.light('headh', None, (1, .88, .70), 260, (.8, .8, .8)); bw, y0, y1, z0, z1 = .235, -.94, -.50, .875, 1.235; B.box('paint', (-bw, y0, z0), (bw, y1, z1), (.62, .045, .03)); B.quad('pizza', [(-bw + .012, y0 - .006, z0 + .012), (bw - .012, y0 - .006, z0 + .012), (bw - .012, y0 - .006, z1 - .012), (-bw + .012, y0 - .006, z1 - .012)], [(0, 0), (1, 0), (1, 1), (0, 1)]); B.box('paint', (-bw - .01, y0 - .012, z1 - .05), (bw + .01, y1 + .01, z1 + .02), (.75, .70, .60))
-        B.box('tailh', (-.11, -.90, .63), (.11, -.865, .70)); [B.box('bulb', (s * .20 - .025, -.88, .635), (s * .20 + .025, -.85, .685), (.25, .07, .005)) for s in (-1, 1)]; B.quad('headh', [(-.09, .57, 1.0), (-.09, .575, 1.07), (.09, .575, 1.07), (.09, .57, 1.0)], [(0, 0)] * 4)
+        im = Sc.image('pizza', self.face()); M['pizza'] = Sc.light('pizza', im, power=.55, day=(1, 1, 1)); M['tailh'] = Sc.light('tailh', None, (1, .012, .006), 1.7, (.4, .02, .02)); M['headh'] = Sc.light('headh', None, (1, .88, .70), 260, (.8, .8, .8)); bw, y0, y1, z0, z1 = .235, -.94, -.50, .875, 1.235; B.box('paint', (-bw, y0, z0), (bw, y1, z1), (.62, .045, .03)); B.quad('pizza', [(-bw + .012, y0 - .006, z0 + .012), (bw - .012, y0 - .006, z0 + .012), (bw - .012, y0 - .006, z1 - .012), (-bw + .012, y0 - .006, z1 - .012)], [(0, 0), (1, 0), (1, 1), (0, 1)]); B.box('paint', (-bw - .01, y0 - .012, z1 - .05), (bw + .01, y1 + .01, z1 + .02), (.75, .70, .60))
+        B.box('tailh', (-.11, -.90, .63), (.11, -.865, .70)); [B.box('bulb', (s * .20 - .025, -.88, .635), (s * .20 + .025, -.85, .685), (.06, .016, .001)) for s in (-1, 1)]; B.quad('headh', [(-.09, .57, 1.0), (-.09, .575, 1.07), (.09, .575, 1.07), (.09, .57, 1.0)], [(0, 0)] * 4)
         for o in B.mesh('he_', {k: m.m for k, m in M.items()}, st.coll['live']): o.parent = e; o.pass_index = 1
         self.n += B.n
         # prompt 0's rider: boxes

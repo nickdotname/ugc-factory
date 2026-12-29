@@ -29,13 +29,13 @@ jobs:
         with: {python-version: "3.11"}
       - id: stems
         uses: actions/cache@v4
-        with: {path: hifi, key: "sixasks-street-59-96-v1"}
+        with: {path: hifi, key: "sixasks-street-59-96-v2"}
       - run: bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q numpy scipy soundfile
       - if: steps.stems.outputs.cache-hit != 'true'
         run: |
           python -m venv "$HOME/.sep"; "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
           export CQ_SEPARATOR="$HOME/.sep/bin/audio-separator" CQ_SEP_MODELS="$HOME/.sep-models"; mkdir -p "$CQ_SEP_MODELS"
-          python -c "import sys; sys.path.insert(0,'studio'); import hifi; assert hifi.window('wont-be-the-same-again', 60.2, 95.2, 'hifi')"
+          python -c "import sys; sys.path.insert(0,'studio'); import hifi; assert hifi.window('wont-be-the-same-again', 60.0, 95.2, 'hifi')"
       - if: needs.plan.outputs.what == 'audio'
         env: {TK: "${{ github.token }}"}
         run: |
@@ -45,7 +45,7 @@ jobs:
           for v in guy_dry; do "$HOME/.nar/bin/python" -u studio/sixasks/read.py $v out/$v; done
       - uses: actions/cache/save@v4
         if: steps.stems.outputs.cache-hit != 'true'
-        with: {path: hifi, key: "sixasks-street-59-96-v1"}
+        with: {path: hifi, key: "sixasks-street-59-96-v2"}
       - run: |
           git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have 2>/dev/null || mkdir -p have
           for v in guy_dry blue; do D=have/audio/$v; [ -d out/$v ] && D=out/$v; [ -d $D ] || continue; python studio/sixasks/audio.py mix hifi/wont-be-the-same-again $D out/mix_$v; ffmpeg -v error -y -i out/mix_$v/mix.wav -c:a flac -sample_fmt s16 out/mix_$v/mix.flac; rm out/mix_$v/mix.wav; done; ls -R out
@@ -66,7 +66,7 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
           pip install -q --extra-index-url https://download.blender.org/pypi/ "bpy==5.3.1"; pip install -q opencv-python-headless pillow scipy numba OpenEXR scikit-image
           git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have; nproc
-          set -o pipefail; python -u studio/sixasks/film.py draw --hits have/audio/hits.json --frames "${{ matrix.part }}" --size ${{ needs.plan.outputs.size }} --spp ${{ needs.plan.outputs.spp }} --out out 2>&1 | grep --line-buffered -E "^@|rror|line |File"; ls out | wc -l; du -sh out
+          set -o pipefail; python -u studio/sixasks/film.py draw --hits studio/sixasks/hits.json --frames "${{ matrix.part }}" --size ${{ needs.plan.outputs.size }} --spp ${{ needs.plan.outputs.spp }} --out out 2>&1 | grep --line-buffered -E "^@|rror|line |File"; ls out | wc -l; du -sh out
       - if: needs.plan.outputs.what == 'stills'
         run: bash studio/sixasks/keep.sh out "stills/$GITHUB_RUN_ID"
         env: {T: "${{ github.token }}"}
