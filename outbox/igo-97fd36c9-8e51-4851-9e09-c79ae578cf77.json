@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "simulated grain by grain. nothing here is real except the music\nsatisfying sand \u00b7 sand combing \u00b7 creative coding\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #sandart #satisfying #oddlysatisfying #colorsand #simulation",
+  "channel_id": "17841475752719438",
+  "cover_at_ms": 2500,
+  "created_at": "2026-12-29T16:52:56.653533+00:00",
+  "first_comment": "music: Subway Maintenance \u00b7 @close__quarters \u00b7 EDUCATION (2026)",
+  "id": "igo-97fd36c9-8e51-4851-9e09-c79ae578cf77",
+  "scheduled_for": "2027-01-01T19:44:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-27/5afd52a7-8da1-4ac3-b77f-6dd7774781ab.mp4",
+  "video_volume": null
+}
