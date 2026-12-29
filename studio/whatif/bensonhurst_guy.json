@@ -1,0 +1,601 @@
+{
+"title": "hooking up with a guy in",
+"big": "bensonhurst",
+"comment": "do bensonhurst",
+"credit": "♪ Subway Maintenance · @close__quarters",
+"song": "subway-maintenance",
+"drop": 54.7827,
+"drop_shot": "table",
+"beat": 0.666667,
+"song_db": 0,
+"voice_db": -13.5,
+"stop": 1.0,
+"tell": "bensonhurst_guy.tired",
+"song_cuts": [
+[
+-29.0,
+4.4493
+],
+[
+-21.4,
+1.3827
+],
+[
+-10.7333,
+1.3827
+],
+[
+-0.06666666666666667,
+54.716
+],
+[
+9.6667,
+0.4493
+]
+],
+"sung": [
+[
+[
+[
+"walk",
+54.75
+],
+[
+"to",
+54.99
+],
+[
+"the",
+55.13
+],
+[
+"*uber,",
+55.27
+]
+],
+55.57
+],
+[
+[
+[
+"talking",
+55.59
+],
+[
+"about",
+55.91
+],
+[
+"the",
+56.17
+],
+[
+"next",
+56.31
+],
+[
+"*date.",
+56.63
+]
+],
+57.0
+],
+[
+[
+[
+"got",
+57.03
+],
+[
+"a",
+57.21
+],
+[
+"full",
+57.29
+],
+[
+"*platter,",
+57.57
+]
+],
+57.93
+],
+[
+[
+[
+"yeah",
+57.95
+],
+[
+"i'm",
+58.13
+],
+[
+"eating",
+58.25
+],
+[
+"from",
+58.47
+],
+[
+"the",
+58.65
+],
+[
+"best",
+58.79
+],
+[
+"*plate.",
+59.11
+]
+],
+59.56
+],
+[
+[
+[
+"i'm",
+59.59
+],
+[
+"the",
+59.75
+],
+[
+"main",
+59.89
+],
+[
+"*show,",
+60.19
+]
+],
+60.41
+],
+[
+[
+[
+"yeah",
+60.43
+],
+[
+"i",
+60.55
+],
+[
+"show",
+60.71
+],
+[
+"up",
+60.93
+],
+[
+"to",
+61.03
+],
+[
+"the",
+61.13
+],
+[
+"set",
+61.31
+],
+[
+"*late.",
+61.61
+]
+],
+61.87
+],
+[
+[
+[
+"take",
+61.89
+],
+[
+"your",
+62.07
+],
+[
+"girl",
+62.27
+],
+[
+"*home",
+62.57
+]
+],
+62.79
+],
+[
+[
+[
+"while",
+62.81
+],
+[
+"you're",
+62.95
+],
+[
+"just",
+63.09
+],
+[
+"tryna",
+63.25
+],
+[
+"get",
+63.61
+],
+[
+"*laid.",
+63.89
+]
+],
+64.6
+]
+],
+"hits": [
+54.783,
+55.45,
+55.97,
+56.783,
+57.56,
+58.11,
+58.54,
+59.45,
+59.95,
+60.95,
+61.46,
+61.96,
+62.46,
+62.8,
+63.29,
+63.46,
+63.8
+],
+"film": [
+{
+"id": "title",
+"half": 15,
+"words": [
+"okay",
+"so",
+"i",
+"met",
+"this",
+"guy.",
+"he",
+"said",
+"he",
+"has",
+"his",
+"own",
+"place.",
+"this",
+"is",
+"his",
+"*mom."
+],
+"cut": [
+[
+"a",
+0,
+5
+],
+[
+"a",
+6,
+12
+],
+[
+"a",
+13,
+16
+]
+],
+"cue": {
+"mom": 16
+},
+"break": 6
+},
+{
+"id": "basement",
+"half": 12,
+"words": [
+"so",
+"it's",
+"the",
+"*basement.",
+"but",
+"it",
+"has",
+"its",
+"own",
+"door.",
+"his",
+"mom",
+"uses",
+"it."
+],
+"cut": [
+[
+"a",
+17,
+20
+],
+[
+"a",
+21,
+26
+],
+[
+"a",
+27,
+30
+]
+],
+"cue": {
+"door": 9,
+"uses": 12
+},
+"break": 4
+},
+{
+"id": "coffee",
+"half": 13,
+"words": [
+"then",
+"he",
+"drives",
+"me",
+"to",
+"get",
+"*coffee.",
+"it's",
+"across",
+"the",
+"street.",
+"he",
+"double",
+"parked."
+],
+"cut": [
+[
+"b",
+0,
+6
+],
+[
+"b",
+7,
+10
+],
+[
+"b",
+11,
+13
+]
+],
+"cue": {
+"street": 10,
+"parked": 13
+},
+"break": 7
+},
+{
+"id": "chair",
+"half": 17,
+"words": [
+"and",
+"there's",
+"a",
+"*chair",
+"outside,",
+"saving",
+"his",
+"spot.",
+"he",
+"doesn't",
+"own",
+"the",
+"spot.",
+"he",
+"owns",
+"the",
+"*chair."
+],
+"cut": [
+[
+"b2",
+0,
+4
+],
+[
+"b2",
+5,
+7
+],
+[
+"b2",
+8,
+12
+],
+[
+"b2",
+13,
+16
+]
+],
+"cue": {
+"owns": 14
+},
+"break": 8
+},
+{
+"id": "movie",
+"half": 15,
+"words": [
+"so",
+"we",
+"put",
+"on",
+"a",
+"movie.",
+"and",
+"a",
+"*plate",
+"comes",
+"down",
+"the",
+"stairs.",
+"then",
+"*another",
+"plate."
+],
+"cut": [
+[
+"c",
+0,
+5
+],
+[
+"c",
+6,
+12
+],
+[
+"c",
+13,
+15
+]
+],
+"cue": {
+"plate": 8,
+"other": 14
+},
+"break": 6
+},
+{
+"id": "sunday",
+"half": 15,
+"words": [
+"so",
+"now",
+"it's",
+"*sunday.",
+"it's",
+"one",
+"in",
+"the",
+"afternoon.",
+"and",
+"i'm",
+"at",
+"*dinner."
+],
+"cut": [
+[
+"d",
+0,
+3
+],
+[
+"d",
+4,
+8
+],
+[
+"d",
+9,
+12
+]
+],
+"cue": {
+"dinner": 12
+},
+"break": 4
+},
+{
+"id": "table",
+"half": 14,
+"words": []
+},
+{
+"id": "spot",
+"half": 7,
+"words": []
+},
+{
+"id": "run",
+"half": 5,
+"words": []
+},
+{
+"id": "won",
+"half": 6,
+"words": []
+},
+{
+"id": "text",
+"half": 8,
+"words": [
+"he",
+"never",
+"texted",
+"me",
+"back.",
+"his",
+"*mom",
+"did."
+],
+"cut": [
+[
+"e",
+0,
+4
+],
+[
+"e",
+5,
+7,
+0.12
+]
+],
+"cue": {
+"did": 7
+},
+"break": 5
+},
+{
+"id": "end",
+"half": 9,
+"words": [
+"his",
+"mom's",
+"actually",
+"really",
+"nice."
+],
+"cut": [
+[
+"z",
+0,
+4
+]
+],
+"late": 0.55,
+"cue": {
+"nice": 4
+}
+}
+]
+}

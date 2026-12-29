@@ -1,0 +1,46 @@
+# Draws a told film (style `whatif`) whole, with its sound, on one runner: a push to swarm-nyc that changes studio/whatif/render.txt (one film name a line).
+# The film comes back on a branch of its own, whatif-out-<film>-<run>, which holds only that file. Nothing is posted or booked.
+name: whatif try
+on:
+  push:
+    branches: [swarm-nyc]
+    paths: [studio/whatif/render.txt]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {films: "${{ steps.p.outputs.films }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: grep -E '^[a-z0-9_]+$' studio/whatif/render.txt | jq -Rsc 'split("\n") | map(select(. != ""))' | sed 's/^/films=/' >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {film: "${{ fromJSON(needs.plan.outputs.films) }}"}}
+    env: {FILM: "${{ matrix.film }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q numpy scipy soundfile
+          bash studio/animkit/setup.sh
+          mkdir -p out && python -u studio/whatif_video.py "$FILM" "out/$FILM.mp4" && ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.film }}", path: "out/*.mp4", compression-level: 0, retention-days: 5}
+  keep:
+    needs: [plan, draw]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write, actions: read}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh run download "$GITHUB_RUN_ID" -D "$RUNNER_TEMP/v"
+          for d in "$RUNNER_TEMP"/v/*/; do n=$(basename "$d"); (cd "$d" && B="whatif-out-$n-$GITHUB_RUN_ID" && git init -q -b "$B" && git config user.name ugc-factory && git config user.email "ugc-factory@users.noreply.github.com" && git add -A && git commit -q -m "whatif film $n [skip ci]" && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && git push -q origin "$B"); done

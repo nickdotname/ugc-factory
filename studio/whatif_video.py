@@ -7,7 +7,7 @@ The song's master plays at one level from the first frame to the last, never duc
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
-HERE = Path(__file__).resolve().parent; KIT = HERE / 'animkit' / 'kit'; SK = HERE / 'animkit' / 'skills' / 'whatif'; SR = 48000
+HERE = Path(__file__).resolve().parent; KIT = HERE / 'animkit' / 'kit'; SK = HERE / 'animkit' / 'skills' / 'whatif'; SR = 48000; SONGS = Path(os.environ.get('CQ_SONGS', HERE / 'songs'))
 
 
 def load(name):
@@ -18,9 +18,16 @@ def load(name):
     F['dur'] = t; F['drop_at'] = next(s['at'] for s in F['film'] if s['id'] == F['drop_shot']); F['song_from'] = F['drop'] - F['drop_at']; return F
 
 
+def parts(F):
+    """the song under the film: [film second, song second] for every piece. Without "song_cuts" it is one piece that puts F['drop'] on the drop shot. With it (seconds from the drop
+    shot, and where in the song that piece starts) a quiet part of the same song can lead into the loud one: every cut is on the beat grid, nothing is turned up or down."""
+    return [[max(0.0, round(F['drop_at'] + a, 4)), b - min(0.0, F['drop_at'] + a)] for a, b in F['song_cuts']] if F.get('song_cuts') else [[0.0, F['song_from']]]
+
+
 def spec(F):
     says, cue = [], {}
     for s in F['film']:
+        if not s['words']: continue
         W = F['reads'][s['id']]; t0 = s['at'] + s.get('late', .03); words = s['words']; starts = [w[1] for w in W['words']]
         # the typed words and the heard words can differ in number ("9:30"): then the typed ones are spread by their length
         if len(words) != len(starts):
@@ -28,7 +35,10 @@ def spec(F):
         end = s['at'] + s['half'] * F['beat'] / 2; brk = s.get('break', 0); t1 = t0 + starts[brk] - .03 if brk else end      # a line in two breaths: the first half leaves when the second starts
         for i, (w, a) in enumerate(zip(words, starts)): says.append(dict(w=w.strip('*'), y=w.startswith('*'), at=round(t0 + a, 3), off=round(t1 if brk and i < brk else end, 3)))
         for k, i in s.get('cue', {}).items(): cue[k] = round(t0 - s['at'] + starts[i], 3)
-    return dict(title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
+    # the sung words, from confirmed lyrics: [[[word, song second], ...], song second it leaves]; "drop" is the song second of the drop shot
+    for line, off in F.get('sung', ()):
+        for w, a in line: says.append(dict(w=w.strip('*'), y=w.startswith('*'), s=1, at=round(F['drop_at'] + a - F['drop'], 3), off=round(F['drop_at'] + off - F['drop'], 3)))
+    return dict(stop=F.get('stop', 99), comment=F.get('comment', ''), hits=[round(F['drop_at'] + a - F['drop'], 3) for a in F.get('hits', ())], drop_at=F['drop_at'], title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
 
 
 def page(F, name, work):
@@ -37,10 +47,15 @@ def page(F, name, work):
 
 
 def sound(F, out):
-    n = int(F['dur'] * SR); a, sr = sf.read(HERE / 'songs' / F['song'] / 'master.ogg', dtype='float32', always_2d=True); i = int(round(F['song_from'] * sr)); m = a[i:i + int(F['dur'] * sr) + 9]
-    if sr != SR: m = np.stack([np.interp(np.arange(n) / SR, np.arange(len(m)) / sr, m[:, c]) for c in range(2)], 1)
+    n = int(F['dur'] * SR); a, sr = sf.read(SONGS / F['song'] / 'master.ogg', dtype='float32', always_2d=True); m = np.zeros((n, 2), np.float32); P = parts(F); fade = int(.006 * SR)
+    for k, (at, frm) in enumerate(P):               # pieces meet in a 6 ms crossfade
+        j0 = max(0, int(round(at * SR)) - (fade if k else 0)); j1 = int(round(P[k + 1][0] * SR)) if k + 1 < len(P) else n; q = (np.arange(j0, j1) / SR - at + frm) * sr; x = np.stack([np.interp(q, np.arange(len(a)), a[:, c]) for c in range(2)], 1)
+        if k: x[:fade] *= np.linspace(0, 1, fade)[:, None]
+        if k + 1 < len(P): x[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        m[j0:j1] += x.astype('float32')
     song = m[:n] * 10 ** (F['song_db'] / 20); v = np.zeros(n, np.float32)
     for s in F['film']:
+        if not s['words']: continue
         x, r = sf.read(F['dir'] / f"{s['id']}.ogg", dtype='float32'); x = np.interp(np.arange(0, len(x) / r, 1 / SR), np.arange(len(x)) / r, x); q = x[np.abs(x) > .02]; x *= 10 ** (s.get('db', F['voice_db']) / 20) / np.sqrt((q ** 2).mean()); j = int((s['at'] + s.get('late', .03)) * SR); x = x[:n - j]; v[j:j + len(x)] += x
     tmp = Path(out).with_suffix('.v.wav'); sf.write(tmp, v, SR)
     # the voice only: no rumble, some presence, even loudness. The song is not touched by any of it.
