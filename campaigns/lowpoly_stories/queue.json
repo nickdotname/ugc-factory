@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-28T13:26:00.909191Z",
+  "generated_at": "2026-12-29T09:45:11.719677Z",
   "items": [
-    {
-      "id": "b367b56b-cb0a-4fbc-a726-ea642e8c7ce2",
-      "scheduled_for": "2026-12-28T12:29:00-05:00",
-      "rendered_at": "2026-12-28T09:35:49.168535Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-28/b367b56b-cb0a-4fbc-a726-ea642e8c7ce2.mp4",
-      "caption": "in this town, you don't get older while somebody's looking at you\n🎧 Prologue: Before – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.272,
-        "anchor_y": 0.403,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-07d88091-baa1-4ba8-80ca-97c8cffff9bc",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T12:29:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "4559b594-5bf2-410a-b0ee-2590fa945dfb",
       "scheduled_for": "2026-12-28T16:09:00-05:00",
@@ -112,22 +57,22 @@
       "last_error": null
     },
     {
-      "id": "851d7294-79f0-49d5-a1c1-8769c50af056",
-      "scheduled_for": "2026-12-28T19:49:00-05:00",
-      "rendered_at": "2026-12-28T09:35:49.168535Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-28/851d7294-79f0-49d5-a1c1-8769c50af056.mp4",
-      "caption": "you hear it. then you have to say it\nwhat if · animated story · narrated story · story with a twist\n🎧 Silver and Gold – @close__quarters #whatif #physics #storytime #3danimation #shortstory\n\nvoice: ai narration",
+      "id": "ce95e08f-8dc2-4784-b9d1-bbaaa4589134",
+      "scheduled_for": "2026-12-29T12:29:00-05:00",
+      "rendered_at": "2026-12-29T09:45:11.719677Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-29/ce95e08f-8dc2-4784-b9d1-bbaaa4589134.mp4",
+      "caption": "somebody already pulled it\n[in this town] [story time] [short story] [3d animation]\n🎧 Passage (Waiting) – @close__quarters #inthistown #whatif #animation #storytelling #shortfilm\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.679,
-        "anchor_y": 0.738,
+        "anchor_x": 0.456,
+        "anchor_y": 0.666,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -138,30 +83,65 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Silver and Gold by @close__quarters, from their album EDUCATION",
+      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7fdaa813-cf46-42ec-909a-5a61acef8b8a",
+      "scheduled_for": "2026-12-29T16:09:00-05:00",
+      "rendered_at": "2026-12-29T09:45:11.719677Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-29/7fdaa813-cf46-42ec-909a-5a61acef8b8a.mp4",
+      "caption": "he had forty words left and used three to ask if i was okay\nin this town · story time · short story · 3d animation\n🎧 Recess (Rewind) – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.36,
+        "anchor_y": 0.683,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
         "kw": "line"
       },
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b1fdbfac-26e1-473d-91ed-352bc9452fe0",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T19:49:00-05:00"
-        }
-      ],
+      "cover_at_ms": 13500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
