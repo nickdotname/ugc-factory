@@ -3951,6 +3951,120 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s07_bytes_316408.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "bytes",
+   "seed": 316408,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 150.0,
+    "t1": 163.1,
+    "photo": "saturn",
+    "title": "The Greatest Saturn Portrait",
+    "licence": "Public Domain (NASA)",
+    "bytes": 60657,
+    "edits": [
+     [
+      31880,
+      28,
+      198
+     ],
+     [
+      51929,
+      20,
+      119
+     ],
+     [
+      3457,
+      0,
+      244
+     ],
+     [
+      8602,
+      162,
+      26
+     ],
+     [
+      35824,
+      59,
+      138
+     ],
+     [
+      6817,
+      0,
+      110
+     ],
+     [
+      17638,
+      81,
+      229
+     ],
+     [
+      51123,
+      81,
+      228
+     ],
+     [
+      4716,
+      40,
+      143
+     ],
+     [
+      7407,
+      138,
+      206
+     ],
+     [
+      3828,
+      40,
+      161
+     ],
+     [
+      10255,
+      138,
+      19
+     ],
+     [
+      28057,
+      172,
+      191
+     ],
+     [
+      2259,
+      138,
+      236
+     ],
+     [
+      21378,
+      252,
+      223
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "saturn",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNpjYMAJBAWFlBSVBIFAAMKFAgZiAEQZo6CxsbGSeuquttBQR0EX05C00NA76/90lJe5GIOAi+eM8mRjdGCWVK7Z1K5sZKxs5GLi7OLiDCJNnENdQ4hHKI5hUlJSRhjf0eLiEuLq4uISGvf2/9+7uyFgz5m79///23fz3/xX/7GC+3+ROH//3/+H4L3/TxT4ewdq1947QN6ZXStXzQKhu+fRFb6DgLtgcKMDGaD4ixnmJROgb1zKS4D+AjFCo3efObVqJgzs2nMGFZw803vizhwoJy0tdGX3ytRQV0Vl5ZBg1eDs2ae2mac0qxqGqCmkSk7dIqGQyCZAALEqOLEAkYAjq0ISm0KQiJETCCkEsYG4uFBaeGoZFKWVpWP6yxnsKZi/wPEVe+bt7Z0rs6btqloFBGfO3X177g4I3bsLQfAwA4KQyI7by9PLkpWNTF1DwixunltbMs3TKVnMqVTdsTPasQm7qwyKOQxaOBwgqFXDsVQ9CKi+VCJxmVRQi1pwKhCpB5VJAbmoSCsJjpZXlOOKL0ZBZBAaDPQkOPo8Z65cOROqobNz5uzdKKnh3+u7/S//zXt3986Zu/feOUdk3N6zurQ9wyjEzDmJfcrpWscmdhyBzK5QBEWBS6WQkIRjiTgYSQC5QH8FpQAR0KdSqMqkSqdHlrZHQFEH7nSInvUFlRSFBBUE4VxiCw2wYnCGRSk3gOGmpKQ0o/ZUaogztCwSS3UxIGAUIyPQEYoM1ANU8BfjMPUXk5KxsRHUX04If6WFuED9JZ4a4kATfwEAq9vaxA==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -4149,18 +4263,18 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": null,
    "glitch": null,
    "touch": null,
-   "bytes": 7
+   "bytes": 11
   },
   "subjects": {
    "sides": 2,
    "glitch": 0,
    "touch": 1,
-   "bytes": 7
+   "bytes": 11
   },
   "extra": [
    "bytes",
