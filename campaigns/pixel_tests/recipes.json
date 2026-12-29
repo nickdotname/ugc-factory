@@ -254,7 +254,10 @@
    "colour": [
     "teal",
     "plum",
-    "olive"
+    "olive",
+    "mustard",
+    "coral",
+    "mint"
    ],
    "credit": [
     "persistent",
@@ -8291,6 +8294,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s04_playtest_987294.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "playtest",
+   "seed": 987294,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "who gets the drums?",
+    "answer": "drums 2, voice 4, bass 1"
+   },
+   "knobs": {
+    "test": "cables",
+    "colour": "coral",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNrF1EFu00AUBuDTcIQgsa2VSGy6id3ApqswbmHsbNJno9rOhualgiYLwPGCLuO4F7DhAji5QNxwgTQ38JI34xEYKRIoSI30ZNke62k+/fNcDrAcTLfiKivAxMPMV4/ZawjPWdyj99H6xkk5VPXj7jrst/o6VfPCjpa3Tsxh7sGUQ+mNqMl9MC29IXVYTHA7xk0PF9RELEWlz9TSByx8R9yI/pB7+ECrcqno4efTYXw6XNA9dwpTL3iYvRwVb42Pz9n82cnihdFKOlrHbLPO0YkoTW9oxlNNf3IkqlHu50quw+4OV6hc8HguUxZTrvYrUZpy4XZSc13+6TqTLg9Sm2hYua66zeXUTd5JF4fYjr59wdAD0pW+k1662Xs3pT0HwrWygfY5n0jXAFecpRVnIrxfx7BSZPhusVx+Uwyk6/jfXOx3XoSq5VWrALNaXvk5m5tGXrlIZOF6LGgXerNPjdFdfhKu2RsWW3h/gzPhgg03aPMbC6gD7XxjsRUVNfGhsNiDT0tMbN4G8d6WrgCEi4svf+U1Ox7mf3NVh1C51CHczxVVedEhTPCscsXStb7F+NFdO+dL2zevKxouajyivFqHzYvOoVZztbuNfV31vNzD5yXmy6zPl/Yfean5Gh1+vnb+D2m+fgJHTaNa",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -8610,9 +8647,9 @@
     "blackout"
    ],
    "colour": [
-    "teal",
-    "plum",
-    "olive"
+    "mustard",
+    "coral",
+    "mint"
    ],
    "credit": [
     "persistent",
