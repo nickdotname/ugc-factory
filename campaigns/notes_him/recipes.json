@@ -3676,6 +3676,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_notes_him_970528.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "notes_him",
+   "seed": 970528,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "caption": "its settling",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m292",
+    "kind": "self",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNr7GK/62d/4s73zF/vgr/aqn+JNwGznr/bJn/xVPvtD2d/tTcBsoJrkH/aTv9gj2L/sg77qB4HVANmbv8q3fo9v/Zm/7Hf+8T/2ST/iS37ET/2Vv/VP/uGv8onf5Ft+xi8FKvtjD2Qnfpdv+qm/6Lf95m8gqcIf8pN+gbgQqUYI9xt/wnf+gh/yjT9B3AIgG8ydCORC2N/5gVJALrLUxI9DzF8Jo/4a9deov0b9NeovkvwFAGf3pf4=",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
@@ -3685,7 +3724,6 @@
     "m244",
     "m245",
     "m251",
-    "m253",
     "m254",
     "m256",
     "m257",
@@ -3943,7 +3981,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "notes_him": null,
    "punch_him": null,
