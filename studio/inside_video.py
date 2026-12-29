@@ -1,105 +1,125 @@
 #!/usr/bin/env python3
-"""nostalgia.hub.vhs `inside` (2026-12-23): a paper plane is thrown in a bedroom at night, flies into a toy, and there is a
-whole world in there, with another toy at its far end, and another in that. The last one opens on the bedroom it left, at the
-moment it was thrown, so the video has no end.
-
-    python studio/inside_video.py SONG_DIR SEED OUT.mp4 [--frames 0,40,90] [--small]      (CQ_WINDOW="t0,t1")
-
-One camera, no cuts: every window is a real hole into the next set (studio/inside/render.py), every way through lands on a
-bar line. Eight sets modelled in felt, card, wood and sweets (studio/inside/worlds.py), nothing real or branded, lit and
-rendered in Blender's Cycles. Something is hidden in every one of them (knob `hunt`); the video never says where.
-Why (what nostalgia pages go viral with, 2026-12): the everyday detail of a childhood room (the Korean car reel past 100 M,
-"POV: you woke in 2007" 6 M: https://www.koreajoongangdaily.com, 'I can practically smell the quince') and, on this
-network, one thing to look for. Knobs: route (the four worlds), hunt, line, pals (three palettes a world)."""
-import json, os, random, shutil, subprocess, sys, tempfile, threading, time
-import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import knobs as K, pagetake as PT
-
-W, H, FPS = 1080, 1920, 24
-PLACES = ['globe', 'weather', 'lunch', 'tank', 'book', 'space', 'play']
-HUNT = {'duck': 'a yellow duck', 'sock': 'one red sock', 'key': 'a red key'}
-LINES = {'hunt': ['{x} is hiding\nin every toy', 'every toy has\n{x} in it'],
-         'home': ['every toy you lost\nis inside another one', 'you threw it in 1999.\nit never landed', "it's bigger\non the inside", 'where the toys go\nwhen you grow up']}
+"""What's really inside a song? (@how.does.that, 2026-12-29, after a reel Dylan sent of a hot dog cut down to an atom): a knife halves 16 bars of our song 21 times and you hear every half,
+until it is a note, then nothing; the knife is set down on the record like a needle and the whole song is back.
+    python studio/inside_video.py studio/songs/wont-be-the-same-again 1 out.mp4        all of it
+    ... --part 0-360 DIR | --join DIR | --frames 0,150 (a sheet) | --sound"""
+import glob, os, subprocess, sys, tempfile
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from inside import story as S
+W, H, FPS, N = 1080, 1920, 30, S.N
+SUNG = ["I'm crying,", "cause we|could have", "been so|much more.", "Baby girl you|threw it away", "and you'll be|regretting that", "for your life,", "I don't care,", "I don't|give a f***,"]          # his confirmed words, in handfuls
+_C, _W = {}, None
 
 
-def bars(song, t0):
-    """The bar lines from t0 on, and the beats, in seconds from the first bar line."""
-    b = song['beat_times']; t0 = min(t0, max(b[0], b[-1] - 24)); dn = song.get('downbeats') or song.get('downbeat_times') or b[::4]; dn = [x for x in dn if x >= t0 - .02]; a = dn[0]
-    return a, [x - a for x in dn], [x - a for x in b if x >= a - 1e-6]
+def sung():
+    """[[from, to, [[word, when, line]]]], in film seconds"""
+    global _W
+    if _W is None:
+        import lyrics
+        off = S.SLAM - S.START; w = [x for x in lyrics.words(S.DIR, S.START, S.START + S.MUSIC * S.BEAT + .3) if x[1] + off < S.DUR - .4]; want = [(x, h, l) for h, t in enumerate(SUNG) for l, q in enumerate(t.split('|')) for x in q.split()]; say = lambda x: 'f***,' if x.lower().startswith('fuck') else x; assert [say(a[0]) for a in w] == [x for x, _, _ in want], [a[0] for a in w]; _W = []
+        for (x, h, l), a in zip(want, w):
+            if h == len(_W): _W.append([a[1] + off, None, []])
+            _W[h][2].append([x, a[1] + off, l])
+        for a, b in zip(_W, _W[1:] + [[S.DUR - .12]]): a[1] = min(b[0], a[2][-1][1] + 1.5)
+    return _W
 
 
-def plan(song, seed, r, small=False):
-    t0, dn, beats = bars(song, PT.window_start()); bar = (dn[min(8, len(dn) - 1)] - dn[0]) / min(8, len(dn) - 1); step = min((.5, 1, 1.5, 2), key=lambda k: abs(k * bar - 2.75)); T = step * bar      # a world lasts one bar, one and a half, or two
-    grid = [min(beats, key=lambda x: abs(x - k * T)) for k in range(7)]
-    route = K.pick('route', PLACES, r); rest = [p for p in PLACES if p != route]; r.shuffle(rest); way = [route] + rest[:3]                                   # the knob is the first world (frame 0 shows it); the others are drawn
-    if os.environ.get('CQ_INSIDE'): way = os.environ['CQ_INSIDE'].split(',')
-    n = len(way); hunt = K.pick('hunt', list(HUNT), r); kind = K.pick('words', ['hunt', 'hunt', 'home'], r); line = r.choice(LINES[kind]).format(x=HUNT[hunt])
-    x = [grid[k + 1] - T * .28 for k in range(n + 1)]; x = [min(beats, key=lambda b: abs(b - v)) for v in x]; x = [(round(v * FPS) + .5) / FPS for v in x]        # ways through, on beats (the first comes sooner), and between two frames
-    half = max(beats[1] - beats[0], min(beats, key=lambda b: abs(b - (x[-1] + T * .55)))); dur = round(half * FPS) / FPS; home = dict(world='bedroom', pal=r.randrange(3), seed=seed % 9973, spot=r.randrange(3))
-    segs = [dict(home, t0=-(dur - x[n]), t1=x[0])] + [dict(world=w, pal=r.randrange(3), seed=seed % 9973 + 17 * (k + 1), t0=x[k], t1=x[k + 1], spot=r.randrange(3)) for k, w in enumerate(way)] + [dict(home, t0=x[n], t1=dur)]
-    w, h, spp = (360, 640, 8) if small else (int(os.environ.get('CQ_IN_W', 540)), int(os.environ.get('CQ_IN_W', 540)) * 16 // 9, int(os.environ.get('CQ_IN_SPP', 4)))
-    return dict(w=w, h=h, fps=FPS, spp=spp, minutes=float(os.environ.get('CQ_IN_MIN', 60)), dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
+def text(lines, size, col=(255, 255, 255), wide=960, h=420, shade=70):
+    """lines in the middle of a W x h strip, each word its own layer: [(premultiplied rgba, middle x, middle y)]"""
+    k = (tuple(map(tuple, lines)), size, col, h, shade)
+    if k in _C: return _C[k]
+    from PIL import Image, ImageDraw, ImageFont
+    import cv2
+    Q = 2
+    while True:
+        f = ImageFont.truetype(os.path.join(HERE, '..', 'fonts', 'Montserrat-ExtraBold.ttf'), size * Q); sp = f.getlength(' ') * .8; tw = [sum(f.getlength(x) for x in r) * 1.06 + sp * (len(r) - 1) for r in lines]
+        if max(tw) < wide * Q: break
+        size -= 4
+    out = []; lh = size * 1.12 * Q; y = h * Q / 2 - lh * (len(lines) - 1) / 2
+    for r, t in zip(lines, tw):
+        x = W * Q / 2 - t / 2
+        for q in r:
+            g = f.getlength(q) * 1.06; im = Image.new('L', (W * Q, h * Q), 0); ImageDraw.Draw(im).text((x + g / 2, y), q, font=f, fill=255, anchor='mm'); a = cv2.resize(np.asarray(im, np.float32) / 255, (W, h), interpolation=cv2.INTER_AREA)[..., None]; s = np.roll(np.pad(cv2.GaussianBlur(a, (0, 0), 7), ((0, 5), (0, 0))), 5, 0)[:h, :, None] * shade / 100; al = a + s * (1 - a); out.append((np.concatenate([a * np.float32(col) + s * (1 - a) * np.float32((18, 10, 30)), al], 2), (x + g / 2) / Q, y / Q)); x += g + sp
+        y += lh
+    _C[k] = out; return out
 
 
-def _font(): return next((p for p in (os.path.join(REPO, 'fonts', 'Inter-Bold.otf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)), None)
+def pill(s):
+    if ('p', s) in _C: return _C['p', s]
+    from PIL import Image, ImageDraw, ImageFont
+    import cv2
+    Q = 2; f = ImageFont.truetype(os.path.join(HERE, '..', 'fonts', 'Montserrat-ExtraBold.ttf'), 50 * Q); w = f.getlength(s) + 72 * Q; im = Image.new('RGBA', (W * Q, 100 * Q), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((W * Q / 2 - w / 2, 6 * Q, W * Q / 2 + w / 2, 92 * Q), 43 * Q, fill=(28, 18, 40, 255)); d.text((W * Q / 2, 48 * Q), s, font=f, fill=(255, 255, 255, 255), anchor='mm'); a = np.asarray(im, np.float32); al = a[..., 3:] / 255; _C['p', s] = r = cv2.resize(np.concatenate([a[..., :3] * al, al], 2), (W, 100), interpolation=cv2.INTER_AREA); return r
 
 
-class Finish:
-    """Puts the two worlds of a window together, then the lens: glow, a dark edge, grain, the words."""
-    def __init__(self, P, title):
-        self.P = P; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx / W - .5) * .9, (yy / H - .5)); self.vig = (1 - .42 * np.clip(d - .30, 0, 1) ** 1.3)[..., None]
-        rg = np.random.default_rng(P['seed']); self.grain = [cv2.resize(rg.normal(0, 1, (H // 2, W // 2)).astype(np.float32), (W, H))[..., None] * .009 for _ in range(5)]
-        self.text = self.words(P['line'], title)
-
-    def words(self, line, title):
-        f = os.path.join(REPO, 'fonts', 'Fraunces.ttf'); f = f if os.path.exists(f) else _font(); im = Image.new('RGBA', (W, H)); sh = Image.new('L', (W, H)); d, s = ImageDraw.Draw(im), ImageDraw.Draw(sh); F = ImageFont.truetype(f, 82)
-        for k, row in enumerate(line.split('\n')): p = (W / 2, 300 + 94 * k); s.text(p, row, font=F, fill=255, anchor='mm', stroke_width=12); d.text(p, row, font=F, fill=(255, 251, 240, 255), anchor='mm')
-        for x, c, F in ((96, '♪', ImageFont.truetype(os.path.join(REPO, 'fonts', 'LiberationSans-Regular.ttf'), 34)), (122, title, ImageFont.truetype(_font(), 30))): s.text((x, 1480), c, font=F, fill=230, anchor='ls', stroke_width=5); d.text((x, 1480), c, font=F, fill=(255, 251, 240, 235), anchor='ls')       # Inter has no note sign
-        a = np.asarray(im, np.float32) / 255; return cv2.GaussianBlur(np.asarray(sh, np.float32) / 255, (0, 0), 11)[..., None] * .62, a[..., :3], a[..., 3:]
-
-    def over(self, x, img):
-        """Lays a world over the one behind it. A few samples leave the edge of the hole speckled: the edge is smoothed, and its colour is taken from the solid side."""
-        raw = x[..., 3]
-        if raw.min() > .99: return x[..., :3]
-        al = cv2.GaussianBlur(cv2.medianBlur((raw * 255).astype(np.uint8), 5).astype(np.float32) / 255, (0, 0), 1.0)[..., None]; g = cv2.GaussianBlur(np.dstack([x[..., :3] * raw[..., None], raw]), (0, 0), 2.2)
-        rgb = np.where(raw[..., None] > .97, x[..., :3], g[..., :3] / (g[..., 3:] + 1e-4)); return rgb * al + img * (1 - al)
-
-    def frame(self, i, d):
-        def rd(tag): p = os.path.join(d, '%05d_%s.png' % (i, tag)); x = cv2.imread(p, -1) if os.path.exists(p) else None; return None if x is None else cv2.cvtColor(x, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
-        img = np.zeros((self.P['h'], self.P['w'], 3), np.float32)
-        for x in [y for y in (rd('c'), rd('b'), rd('a')) if y is not None]: img = self.over(x, img)       # the farthest world first, each seen through the hole in the one before
-        img = cv2.resize(img, (W, H), interpolation=cv2.INTER_LANCZOS4); img = np.clip(img, 0, 1); soft = cv2.GaussianBlur(img, (0, 0), 1.4); img = img + .55 * (img - soft); lum = img.mean(-1, keepdims=True); img = np.clip(lum + (img - lum) * 1.18, 0, 1); img = np.clip(img * 1.05 - .014, 0, 1); small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hot = np.clip(small.max(-1, keepdims=True) - .72, 0, 1) * 2.4
-        img = img + cv2.resize(cv2.GaussianBlur(small * hot, (0, 0), 14), (W, H)) * .55; img = img * self.vig + self.grain[i % 5]; s, c, al = self.text; img = img * (1 - s); img = img * (1 - al) + c * al; return (np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)
+def finish(im, i):
+    import cv2
+    t = i / FPS; x = im.astype(np.float32)
+    def lay(s, y, z=1., cx=W / 2, cy=None):
+        if z != 1: cy = s.shape[0] / 2 if cy is None else cy; s = cv2.warpAffine(s, np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]]), (W, s.shape[0]), flags=cv2.INTER_LINEAR)
+        x[y:y + s.shape[0]] = x[y:y + s.shape[0]] * (1 - s[..., 3:]) + s[..., :3]
+    n = S.level(t); u = t - (S.CUT[n - 1] if n else -9); pop = 1 + .09 * max(0, 1 - u / .16) ** 2
+    if t < S.CUT[1] - 1e-6:                                    # the question, until the second cut
+        for q in text([["What's", 'really'], ['inside', 'a', 'song?']], 118, h=300): lay(q[0], 120)
+        lay(pill('%d cut%s  =  %s' % (n, '' if n == 1 else 's', S.label(n)[0])), 425, pop)
+    elif t < S.SLAM:
+        a, b = S.label(n); lay(pill('%d cuts' % n), 130, pop)
+        for q in text([a.split()] if n < 21 else [['nothing']], 170, h=260): lay(q[0], 205, pop, W / 2, 130)
+        for q in text([(b if n < 21 else 'less than one sample').split()], 58, h=90): lay(q[0], 428)
+    else:
+        lay(pill('0 cuts  =  16 bars'), 130)
+        for h, (a, b, ws) in enumerate(sung()):
+            if not a - .04 <= t < b - .04: continue
+            ls = [[w[0] for w in ws if w[2] == l] for l in range(max(w[2] for w in ws) + 1)]; W1, W2 = text(ls, 140, h=330), text(ls, 140, (30, 14, 44), h=330, shade=0)
+            for q, y_, (_, tw, _), nx in zip(W1, W2, ws, ws[1:] + [[0, b, 0]]):
+                if t >= tw - .04: v = min(1., (t - tw + .04) / .15); on = t < nx[1] - .04; s = y_ if on else q; lay(s[0], 235, 1 + .06 * (1 - v) ** 2, s[1], s[2])
+    return np.clip(x + .5, 0, 255).astype(np.uint8)
 
 
-def draw(P, tmp, done=lambda i: None):
-    py = os.environ.get('CQ_BPY') or sys.executable; pj = os.path.join(tmp, 'plan.json'); json.dump(P, open(pj, 'w'))
-    p = subprocess.Popen([py, os.path.join(HERE, 'inside', 'render.py'), pj, tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); log = []
-    for ln in p.stdout:
-        if ln.startswith('@@done'): done(ln.split())
-        elif ln.startswith('built'): print(ln.strip(), flush=True)
-        else: log.append(ln)
-    if p.wait(): sys.exit('the worlds did not render:\n' + ''.join(log[-25:]))
+def encoder(out, wav=None, crf=15):
+    v = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709']; return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-'] + (['-i', wav] if wav else []) + ['-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p'] + v + (['-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', '-maxrate', '20M', '-bufsize', '40M'] if wav else []) + [out], stdin=subprocess.PIPE)
+
+
+def pictures(frames):
+    from inside import draw
+    w = draw.World(W, H); n = int(os.environ.get('CQ_LIGHTS', '20'))
+    for i in frames: yield i, w.draw(i / FPS, n)
+
+
+def part(a, b, d):
+    import time
+    os.makedirs(d, exist_ok=True); p = encoder(os.path.join(d, '%05d.mkv' % a), crf=8); t = time.time()
+    for i, im in pictures(range(a, b)): p.stdin.write(im.tobytes())
+    p.stdin.close(); assert p.wait() == 0; print('@@ %d-%d in %.0f s' % (a, b, time.time() - t), flush=True)
+
+
+def sound(out):
+    import soundfile as sf
+    from inside import sound as Q
+    y, rows, head = Q.make(); sf.write(out, y, S.SR)
+
+
+def join(d, song_dir, out):
+    import credit
+    os.environ['CQ_KNOBS'] = '{"credit": "end"}'; cr = credit.Credit('nycfeel', 1, N, song_dir); ps = sorted(glob.glob(os.path.join(d, '**', '*.mkv'), recursive=True), key=lambda p: int(os.path.basename(p)[:-4])); i = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, 'a.wav'); sound(wav); e = encoder(out, wav, 15)
+        for p in ps:
+            assert int(os.path.basename(p)[:-4]) == i, 'a hole before %s (at %d)' % (p, i); f = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+            while len(b := f.stdout.read(W * H * 3)) == W * H * 3: im = finish(np.frombuffer(b, np.uint8).reshape(H, W, 3), i); e.stdin.write(np.ascontiguousarray(cr(im, i)).tobytes()); i += 1
+        assert i == N, '%d of %d frames' % (i, N); e.stdin.close(); assert e.wait() == 0
 
 
 def main():
-    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); song = PT.song_of(song_dir); r = random.Random(seed * 7919 + 1999); small = '--small' in sys.argv; P, t0 = plan(song, seed, r, small); n = int(round(P['dur'] * FPS))
-    print('inside:', ' > '.join('%s@%.2f' % (s['world'], max(0, s['t0'])) for s in P['segs']), '| %.1f s | %s | %r' % (P['dur'], P['hunt'], P['line']), flush=True); fin = Finish(P, song['title'] + ' · @close__quarters'); tmp = tempfile.mkdtemp(prefix='inside-')
-    if '--frames' in sys.argv:
-        v = sys.argv[sys.argv.index('--frames') + 1]; P['frames'] = sorted({min(n - 1, int(x)) for x in v.split(',')}); tic = time.time(); draw(P, tmp, lambda q: print(q[1:], flush=True)); ims = [Image.fromarray(fin.frame(i, tmp)).resize((432, 768), Image.LANCZOS) for i in P['frames']]; c = min(5, len(ims)); sh = Image.new('RGB', (432 * c, 768 * ((len(ims) + c - 1) // c)))
-        for k, im in enumerate(ims): sh.paste(im, (432 * (k % c), 768 * (k // c)))
-        sh.save(out); shutil.rmtree(tmp); print('sheet', out, K.record()['knobs']); return
-    if os.environ.get('CQ_IN_PART'):                              # "0/2": only that share of the frames, as a silent piece (for a sample drawn in two goes)
-        a, b = (int(x) for x in os.environ['CQ_IN_PART'].split('/')); P['frames'] = list(range(n * a // b, n * (a + 1) // b))
-    draw(P, tmp, lambda q: int(q[1]) % 24 == 0 and print(*q[1:], flush=True)); vid = os.path.join(tmp, 'v.mp4')
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
-    for i in P.get('frames') or range(n): ff.stdin.write(fin.frame(i, tmp).tobytes())
-    ff.stdin.close(); ff.wait()
-    if P.get('frames'): shutil.copy(vid, out); shutil.copy(os.path.join(tmp, 'seen.json'), out[:-4] + '.json'); shutil.rmtree(tmp); return
-    PT.mux(vid, song_dir, t0, n / FPS, out); seen = json.load(open(os.path.join(tmp, 'seen.json'))); rec = K.record()
-    json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + n / FPS, route=[s['world'] for s in P['segs']], seen={k: [v[0], v[-1]] for k, v in seen.items()}, line=P['line'].replace('\n', ' '))), open(out[:-4] + '.json', 'w'), ensure_ascii=False); shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % (n / FPS), seen and {k: len(v) for k, v in seen.items()})
+    a = sys.argv[1:]; song_dir, out = a[0], a[2]
+    if os.path.basename(os.path.normpath(song_dir)) != S.SONG: print('skip: this film is cut to %s' % S.SONG); sys.exit(3)
+    if '--part' in a: x, y = a[a.index('--part') + 1].split('-'); return part(int(x), min(int(y), N), a[a.index('--part') + 2])
+    if '--join' in a: return join(a[a.index('--join') + 1], song_dir, out)
+    if '--sound' in a: return sound(out)
+    if '--frames' in a:
+        import cv2
+        return cv2.imwrite(out, np.hstack([finish(im, i) for i, im in pictures([int(x) for x in a[a.index('--frames') + 1].split(',')])])[..., ::-1], [1, 92])
+    with tempfile.TemporaryDirectory() as tmp: part(0, N, tmp); join(tmp, song_dir, out)
 
 
 if __name__ == '__main__': main()

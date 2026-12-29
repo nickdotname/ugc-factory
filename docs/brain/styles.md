@@ -1757,3 +1757,9 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **Not Pac-Man**: red, eyes on top, two teeth, hands and feet, a round mouth in his front that never cuts his outline; no maze, no dots, no ghosts. Keep it so.
 - **Look**: blocks are plain boxes whose round edges are worked out per pixel; shade and borrowed colour come from a small picture of the blocks' heights; one real shadow map. About 2 s a picture. `studio/eater/still.py` is the first Blender version (minutes a picture).
 - **Draw it**: `want.json` with `"film": "eater"`, push to `afterhours-try` first.
+
+## inside: what's really inside a song? (@how.does.that, 2026-12-29, audio draft and stills, not wired)
+`studio/inside_video.py` + `studio/inside/` (`story.py` the arithmetic, `sound.py`, `scene.py`, `draw.py`). After a reel Dylan sent (a hot dog halved down to an atom); ours halves 16 bars of Won't Be the Same Again (86.35 s, 140.0 beats a minute, 1,209,600 samples) and plays exactly the piece that is left, until it is a note, a sample, nothing; the knife is laid on the record like a needle and the song is back.
+- Every number on screen is `size(n)`, `hz(n)` or `samples(n)`. The blocks are the four stems' loudness (cuts 0 to 9), then the record's own wave, then one block a sample.
+- Short loops are added up from their own overtones, so they are in tune and do not click; tones above 1 kHz go down in level.
+- `draw.py`: the average of about 20 quick OpenGL drawings, each with its own instant, lens point, lamp spot and piece of sky. No Blender.
