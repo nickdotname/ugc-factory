@@ -1,0 +1,565 @@
+{
+"title": "hooking up with a girl in",
+"big": "bushwick",
+"credit": "♪ Fixation · @close__quarters",
+"song": "fixation",
+"drop": 96.62,
+"drop_shot": "piece",
+"beat": 0.5,
+"song_db": 0,
+"voice_db": -13.5,
+"tell": "bushwick_girl.guy_dry",
+"js": "bushwick_girl_v2",
+"song_cuts": [
+[
+-23.75,
+0.87
+],
+[
+0,
+96.62
+],
+[
+9.0,
+1.62
+]
+],
+"sung": [
+[
+[
+[
+"they",
+96.75
+],
+[
+"only",
+96.85
+],
+[
+"visit",
+96.95
+],
+[
+"me",
+97.09
+],
+[
+"when",
+97.25
+],
+[
+"i'm",
+97.41
+],
+[
+"*sleeping,",
+97.61
+]
+],
+98.09
+],
+[
+[
+[
+"talking",
+98.11
+],
+[
+"to",
+98.43
+],
+[
+"me",
+98.53
+],
+[
+"on",
+98.67
+],
+[
+"my",
+98.79
+],
+[
+"*shoulder",
+98.95
+]
+],
+99.29
+],
+[
+[
+[
+"like",
+99.31
+],
+[
+"damn",
+99.57
+],
+[
+"it's",
+99.83
+],
+[
+"a",
+99.97
+],
+[
+"*demon.",
+100.07
+]
+],
+100.51
+],
+[
+[
+[
+"fillin'",
+100.53
+],
+[
+"the",
+100.85
+],
+[
+"void",
+101.01
+],
+[
+"like",
+101.29
+],
+[
+"a",
+101.49
+],
+[
+"*heathen,",
+101.59
+]
+],
+102.01
+],
+[
+[
+[
+"don't",
+102.03
+],
+[
+"even",
+102.25
+],
+[
+"know",
+102.51
+],
+[
+"what's",
+102.67
+],
+[
+"the",
+102.85
+],
+[
+"*reason.",
+103.09
+]
+],
+103.51
+],
+[
+[
+[
+"stuck",
+103.53
+],
+[
+"in",
+103.77
+],
+[
+"my",
+103.87
+],
+[
+"own",
+104.15
+],
+[
+"*head",
+104.45
+],
+[
+"like",
+104.73
+],
+[
+"it's",
+104.99
+],
+[
+"*treason,",
+105.11
+]
+],
+105.65
+]
+],
+"hits": [
+96.62,
+97.12,
+97.62,
+98.12,
+98.62,
+99.12,
+99.62,
+100.12,
+100.62,
+101.12,
+101.62,
+102.12,
+102.62,
+103.12,
+103.62,
+104.12,
+104.62,
+105.12
+],
+"film": [
+{
+"id": "title",
+"half": 18,
+"words": [
+"okay",
+"so",
+"i",
+"met",
+"this",
+"girl.",
+"first",
+"thing",
+"she",
+"asks",
+"is",
+"what",
+"*time",
+"i",
+"was",
+"*born."
+],
+"cut": [
+[
+"a",
+0,
+15
+]
+],
+"break": 6
+},
+{
+"id": "text",
+"half": 10,
+"words": [
+"so",
+"i",
+"text",
+"my",
+"mom.",
+"now",
+"my",
+"*mom's",
+"involved."
+],
+"cut": [
+[
+"a",
+16,
+24
+]
+],
+"cue": {
+"involved": 8
+}
+},
+{
+"id": "lives",
+"half": 17,
+"words": [
+"and",
+"her",
+"ex",
+"still",
+"lives",
+"there.",
+"this",
+"is",
+"*kyle.",
+"kyle's",
+"on",
+"the",
+"*lease."
+],
+"cut": [
+[
+"b",
+0,
+5
+],
+[
+"b",
+6,
+8,
+0.05
+],
+[
+"b",
+9,
+12
+]
+],
+"cue": {
+"kyle": 8,
+"lease": 12
+},
+"break": 6
+},
+{
+"id": "poem",
+"half": 17,
+"words": [
+"so",
+"we're",
+"all",
+"on",
+"the",
+"couch,",
+"and",
+"she",
+"reads",
+"us",
+"a",
+"*poem.",
+"it's",
+"about",
+"*kyle."
+],
+"cut": [
+[
+"c",
+0,
+11
+],
+[
+"c",
+12,
+14
+]
+],
+"cue": {
+"about": 14
+},
+"break": 6
+},
+{
+"id": "clap",
+"half": 12,
+"words": [
+"kyle",
+"clapped.",
+"so",
+"i",
+"clapped."
+],
+"cut": [
+[
+"c",
+15,
+16
+],
+[
+"c",
+17,
+19
+]
+],
+"cue": {
+"clapped": 1,
+"me": 4
+}
+},
+{
+"id": "dark",
+"half": 21,
+"words": [
+"so",
+"then",
+"it's",
+"one",
+"in",
+"the",
+"morning,",
+"and",
+"i'm",
+"in",
+"her",
+"*performance.",
+"i'm",
+"tied",
+"up.",
+"kyle's",
+"on",
+"*triangle."
+],
+"cut": [
+[
+"d",
+0,
+11
+],
+[
+"d",
+12,
+14
+],
+[
+"d",
+15,
+17
+]
+],
+"cue": {
+"perf": 11,
+"tied": 13,
+"tri": 17
+},
+"break": 12
+},
+{
+"id": "piece",
+"half": 16,
+"words": []
+},
+{
+"id": "exes",
+"half": 12,
+"words": []
+},
+{
+"id": "head",
+"half": 8,
+"words": []
+},
+{
+"id": "trust",
+"half": 14,
+"words": [
+"and",
+"i",
+"panic,",
+"so",
+"i",
+"say,",
+"i",
+"like",
+"your",
+"*bangs."
+],
+"cut": [
+[
+"e",
+0,
+9
+]
+],
+"cue": {
+"like": 7,
+"bangs": 9
+}
+},
+{
+"id": "bangs",
+"half": 7,
+"words": [
+"so",
+"now",
+"i",
+"have",
+"*bangs."
+],
+"cut": [
+[
+"e",
+10,
+14
+]
+]
+},
+{
+"id": "lease",
+"half": 18,
+"words": [
+"in",
+"the",
+"morning",
+"she",
+"moved",
+"*upstate.",
+"so",
+"it's",
+"just",
+"me",
+"and",
+"kyle.",
+"i'm",
+"on",
+"the",
+"*lease."
+],
+"cut": [
+[
+"f",
+0,
+5
+],
+[
+"f",
+6,
+11
+],
+[
+"f",
+12,
+15
+]
+],
+"cue": {
+"lease2": 15
+},
+"break": 6
+},
+{
+"id": "end",
+"half": 9,
+"words": [
+"kyle's",
+"actually",
+"really",
+"nice."
+],
+"cut": [
+[
+"z",
+0,
+3
+]
+],
+"cue": {
+"nice": 3
+},
+"late": 0.5
+}
+]
+}
