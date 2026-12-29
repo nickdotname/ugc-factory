@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-29: **what's really inside popping candy?** (@how.does.that, sample film, not wired): a grain halved down to where nobody knows, on Subway Maintenance. [[styles]]
 - 2026-12-29: **eater** is a film (@glitch.archive.exe, sample, not wired): a small red thing eats a broken picture clean on Talk's drum hits. [[styles]]
 - 2026-12-28 (swarm): **afterhours** for @zoom.into.art, the Great Wave from inside the boat (sample, not wired); `eater` for @glitch.archive.exe (stills only). [[styles]]
 - 2026-12-28 (Dylan: "we need to greatly improve some of this content"): **tripintro is a new cut** (`acts: three`, studio/trip_acts.py, trip_sound.py, sims/tripacts.html): frame one is already the wrong thing beside his face, with the title; every head turns at once; the thing asks him a question and the song's drop answers it; somebody normal has the last line and it loops. 19 to 21 s (was 22.5). New people, rooms and light; no blue panels, no message box. **The voices and the song never overlap**: room tone and dry free voices up to the drop (7 s at most), then at least 10 s of the master as it is, from its biggest lift, in whole bars, with another picture every two bars (the thing, everybody passing something across the universe in time, the ride), then the quiet room for the last line. Hats in at most half. The older cuts stay behind `dice: acts`.
