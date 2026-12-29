@@ -10930,6 +10930,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_spinodd_519909.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "spinodd",
+   "seed": 519909,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.884,
+    "t1": 24.951,
+    "turns": 2,
+    "toys": 128,
+    "line": "Over 110 flamingos.\nOne turns the wrong way.",
+    "answer": [
+     537,
+     726
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "flamingo",
+    "water": "day",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrVVNtt3DAQLCwlXAe+BuwORNgF8OECTpK/LRG+7yN54F/ugQAuyrND8iwFCJAY+UgAgSBI7u7Mzo4e0qjS2KfRxNFwHdKbCbLZXPLz9f3p+v54yd9OeXPeb89Y8/Z7NkeJMowtn+yDNcmZRSpZQ0uOTZTNru3xdbPDiZZDq7kvpfnAdZNVEuK65LqAZ1bzSienDhYbVERpzfxYez7Qwd3PTBKltBQKEqVacvB6uubHT155S3Z3p4zb0g0VKn5VkpAgWPctrTkMhskrl0KTUSW2UJPHpS0A5kf9arV3oFauumAR2M2sGC02enISKGgdiKADOu41zoO0yERh3R9H/4OkCqPwyQuMVrzOlR3LDUQ4VLlD0yig87YSSS/qhsTzahJ1qIJ0G9qpo4TrCSFOkSyiCJjNF6hWdImuAQMRBAodH8d7YedKi3Z8oKGvZ4kiFsfJEo8C2pm8riLZ84rXfoM5LEpxGgvInmj7MJqbiKEeysmxDobhCXCWK0Xdd7MEahkedxtRHdiHIFcA35UT0U46A/C62kcoo5OlIkTEh7QPf8tf8ev+Mv+jv8JX/ZX+yF9u5a/U/JX+MX/Fhb8Ov/RX/xv+8sRAf72p10FNP/sLpLaXfIdpPOU+Vn9VpW7+arNXJ7BRwEsdFxYL1i/8pdf+8sxDkGy7+Iueairvlv5KK3/hL1r89QHLdCPR",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
