@@ -54,4 +54,4 @@ def church(t):
 
 def turn(t):
     """How far the sky has flowed (seconds at full speed): asleep, awake on the drums, slowing as the star comes home, still at both ends."""
-    n = 60; a = np.linspace(0, t, n) if t else np.zeros(n); f = [.10 + .9 * ss(UP, DROP + .3, x) * (1 - ss(HOME - .3, 16.4, x)) - .10 * ss(16, 17.2, x) for x in a]; return float(np.trapezoid(f, a) if hasattr(np, 'trapezoid') else np.trapz(f, a))
+    n = 60; a = np.linspace(0, t, n) if t else np.zeros(n); f = [.10 + .9 * ss(UP, DROP + .3, x) * (1 - ss(HOME - .3, 16.4, x)) - .10 * ss(16, 17.2, x) for x in a]; return float(getattr(np, 'trapezoid', getattr(np, 'trapz', None))(f, a) if hasattr(np, 'trapezoid') else np.trapz(f, a))

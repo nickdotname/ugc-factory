@@ -169,7 +169,7 @@ class Video(Base):
         """The trapped ones now: x y a b gen. The less room, the closer and smaller; at the end pressed between the two."""
         J = self.J; u = max(0.0, (c - .5) / .5); k = len(T['g'])
         if not k: return None
-        lo, hi = J.seam[0] + 26, J.seam[1] - 8; y = T['y'] * (1 - u ** 1.5) + (lo + (hi - lo) * T['rank']) * u ** 1.5 if k > 3 else T['y'] + (np.minimum(T['y'], 92 - 78 * T['rank'] * (k > 1)) - T['y']) * min(1, u / .7) ** .8; e = J.edge(c, y); ys = np.linspace(*J.seam, 40); area = np.trapezoid(2 * J.edge(c, ys), ys) + 1; s = min(1.0, math.sqrt(area * .86 / (k * math.pi * T['r'] ** 2))); r = T['r'] * max(.34, s); w = np.minimum(r, np.maximum(1.2, e)); b = np.minimum(r * np.sqrt(r / w), r * 1.75); return np.stack([T['x'] * np.maximum(0, e - w), y, w, b, T['g']], 1)
+        lo, hi = J.seam[0] + 26, J.seam[1] - 8; y = T['y'] * (1 - u ** 1.5) + (lo + (hi - lo) * T['rank']) * u ** 1.5 if k > 3 else T['y'] + (np.minimum(T['y'], 92 - 78 * T['rank'] * (k > 1)) - T['y']) * min(1, u / .7) ** .8; e = J.edge(c, y); ys = np.linspace(*J.seam, 40); area = getattr(np, 'trapezoid', getattr(np, 'trapz', None))(2 * J.edge(c, ys), ys) + 1; s = min(1.0, math.sqrt(area * .86 / (k * math.pi * T['r'] ** 2))); r = T['r'] * max(.34, s); w = np.minimum(r, np.maximum(1.2, e)); b = np.minimum(r * np.sqrt(r / w), r * 1.75); return np.stack([T['x'] * np.maximum(0, e - w), y, w, b, T['g']], 1)
 
     # ---- the picture
     def rewind(self): self.back_, self.front_ = Canvas(self.LR), Canvas(self.LR)
