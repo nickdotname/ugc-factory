@@ -5132,6 +5132,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_43.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_hue_879862.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "hue",
+   "seed": 879862,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "ym_grey",
+    "page": "light",
+    "flip": "false",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrtkz1PwzAQhv8pbFWyOBOUKRuR6cKKGboRwVVKZ+qQGdprxrLUHV0+bI8pEgvnpM2ABBKIDxXx6HR647OHR8o59x44kTCQWFK0bmHVdG5LH1bR/ipK6k7VuWepYYnuBzoO6PyJRixYxgd6uGd2zuzu4azoLvvdiqV3LKlYWMWhPk4MSx+izqwMdBE+D0e+MqrBY+a+m9deV3/TC/OJ+nkvg7Ihx6+xsgqnat29lyGjpn/Ai3mv2+z3vRSx2OQ5EuvPWrB2dJw4EnwDAOCNgAvRHArhAwHnXI4Ar7m8rKc98KMe+HDCcQx0gR7SHdmSoyz+vT67X2MQp9DuV1tv/YfVVuzXNnu9AFv5WoI=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_38.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s07_hue_569600.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "hue",
+   "seed": 569600,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gv_grey",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNoTFMQHlMzSgMDYEMQUUjJSNjJWNlQSUlRyX9IVPaXLfUmV+/Ya9yXVUUtXRS6pLj9eM/1ptcfSkyC0vCZ9Z63Hki6PJSs9lnYvf9LVcaQrYums7Kmz3LfVpO+qC9+6MmppV86UqvYbNeFbqlWTwkAo2c0ESCZiukMIhBQFqQXQ/GUyXP1l7KwyAP4C2qwEAWR7xNg0VElRUEk1FOQXsbTdW0MFRVx2b0sD+UsRgYjzVw/IX0sHhb+AZoQCQRDUBBfv3UDg4ggSV1JSNgYDIKujo2P3jg4Q6JwJJFatWjVzBogECfacAaGuVTNn74Yq6Jx55kTHqhUg9u6dIO7MOSAFq1aCxHfvWgVU5QIBrqEuIS4g60b9RZYfXdzSQsPSXByFyEqH5OQvUxqlQyr66yTIX54D5C8ArCbqqg==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_44.mp4"
   }
  ],
  "odds": {
