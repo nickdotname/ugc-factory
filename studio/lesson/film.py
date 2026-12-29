@@ -60,8 +60,8 @@ def bro_p(t, who):
         p.update(lids=[mix(mix(.34, .30, red_), .02, shock)] * 2, brow=(.25 + .9 * shock + .5 * smug + .5 * bump(t, 1.3, 1.5, eff, eff + .2) * red_, -.12 - .25 * shock + .2 * smug), mouth=(1.0 + .5 * smug - .35 * shock, .10 + 1.5 * mo + .9 * shock), gaze=(gz, gp), eyes=1 + .22 * shock)
     else:
         lx = -.05 - .05 * sway + .10 * (1 if red_ else .5) * bump(t, OFF, OFF + .2, OFF + .5, OFF + .9) * -1; ly = .07 * sway * (1 if red_ else .6); back_ = bump(b % 8, 4.0, 4.6, 6.4, 7.) * (1 - n); hy = (1.0 * back_ * (1 if red_ else 1)) + .12 * sway; hp = -.06 + .10 * k; gz = .22 * back_; gp = -.05
-        awake = n * (1 - ss(at(83.9), at(84.1), t)); p.update(lids=[mix(.14, .0, awake)] * 2, brow=(.5 + .5 * k + .7 * scare, -.10 - .15 * scare), mouth=(1.25 - .5 * scare, .55 + .45 * k + .6 * scare), gaze=(gz, gp), eyes=1.05 + .18 * awake + .15 * scare)
-        if t > at(83.0): think = bump(t, at(83.0), at(83.3), at(84.6), at(84.8)); p['lids'] = [mix(p['lids'][0], .45, think)] * 2; p['mouth'] = (.8, .3); hp += .10 * think; hy += .1 * math.sin(9 * t) * think
+        awake = n * (1 - ss(at(83.9), at(84.1), t)); p.update(lids=[mix(.14, .0, awake)] * 2, brow=(.5 + .5 * k + .7 * scare, -.10 - .15 * scare), mouth=(1.2 - .4 * scare - .25 * env('sing', t), .12 + 1.55 * env('sing', t) * (1 if red_ else .75) + .5 * scare), gaze=(gz, gp), eyes=1.05 + .18 * awake + .15 * scare)
+        if t > at(83.0): think = bump(t, at(83.0), at(83.3), at(84.6), at(84.8)); p['lids'] = [mix(p['lids'][0], .45, think)] * 2; hp += .10 * think; hy += .1 * math.sin(9 * t) * think
     q = .10 * k * r + .14 * bump(t, D, D + .03, D + .05, D + .2); up = root[:3, :3]
     if r < .5: desk = V(SET(t), 0, 0); hands = [desk + V(-.10 + .02 * i, BEN[who][1] + y * .17, .675 + (.0 if t < D - .1 or t > D + 1 else .2 * shock)) for i, y in enumerate((-1, 1))]; feet = [pos + V(.24, y * .08, -.26) for y in (-1, 1)]
     else:
@@ -88,7 +88,7 @@ def goose_p(t):
     if t < D + 1.2: hd, hp = keys(t, HC).copy(), float(keys(t, HPc)); hy = float(keys(t, [(0, .55), (.9, .4), (1.6, .15), (yes, .35), (gr - .1, .25), (gr + .35, .75), (gr + .8, .5), (D - .2, .1), (D, 0)]))
     else:
         hd = keys(t, [(HOME + .20, (.34, 0, 1.40)), (BACK - .10, (.33, -.02, 1.59)), (BACK, (.80, .22, .84), 'i'), (BACK + .07, (.80, .22, .86)), (END, (.66, 0, 1.13), 's')]).copy(); hp = float(keys(t, [(HOME, 0), (BACK - .10, -.35), (BACK, .55, 'i'), (BACK + .07, .5), (END, .22)])); hy = float(keys(t, [(BACK, 0), (END, .55)]))
-    lunge = bump(b % 4, 1.8, 2.5, 2.8, 3.6); hr_ = V(.60 + .22 * lunge, .04 * math.sin(math.pi * b), 1.06 - .05 * k - .16 * lunge); hd = mix(hd, hr_, r); hp = mix(hp, .05 + .22 * lunge, r); hy = mix(hy, .12 * math.sin(math.pi * b / 2) - np.sign(pos[1]) * .30, r)
+    lunge = bump(b % 4, 1.8, 2.5, 2.8, 3.6); hr_ = V(.60 + .22 * lunge, .07 * math.sin(math.pi * b), 1.08 - .11 * k - .16 * lunge); hd = mix(hd, hr_, r); hp = mix(hp, .05 + .22 * lunge, r); hy = mix(hy, .12 * math.sin(math.pi * b / 2) - np.sign(pos[1]) * .30, r)
     ang = ss(gr + .7, D - .2, t) if t < D + 1 else 1 - ss(BACK + .08, END, t); ang = max(ang, r); th = 2 * math.pi * t * 2.6
     feet = [G.FOOT * V(1, z, 1) + r * V(.17 * math.sin(th + (z > 0) * math.pi), 0, .13 * max(0, math.cos(th + (z > 0) * math.pi))) for z in (-1, 1)]
     hold = t > GR and t < BACK + .06
@@ -191,16 +191,20 @@ def house(i, col, trim, roof):
 HS = [house(i, *q) for i, q in enumerate((('F7E3C2', 'FFFFFF', '51699C'), ('F3A9A0', 'FFF3E6', '6C5B9A'), ('BFE0D8', 'FFFFFF', '3F6C8C'), ('FFD48A', 'FFF8EC', 'A6506A')))]
 for a, b_ in HS: a.location = b_.location = (0, 0, -30)
 HOUS = []
+def dancing(M, t, i, h=.16, lean=.045):
+    '''A house on the beat: it leans left and right, squashes on the kick and hops on every other beat.'''
+    if t < D: return M
+    a = ss(D, D + .3, t) * (1 - ss(HOME, HOME + .3, t)); b = beat(t) + .0; x = b % 1; s_ = 1 if i % 2 else -1; up = h * (4 * x * (1 - x)) ** 1.2 * (1 if (int(b) + i) % 2 else .25); return M @ T(0, 0, a * up) @ R('x', a * lean * s_ * math.sin(math.pi * b)) @ S(1 + .05 * a * pulse(t, 9), 1 + .05 * a * pulse(t, 9), 1 - .07 * a * pulse(t, 9))
 for s in (-1, 1):
     x = XA; i = 0 if s < 0 else 2
     while x < XB:
         k = rng.uniform(.92, 1.15)
         for q in HS[i % 4]: o = inst(q, np.eye(4)); HOUS.append((o, T(x, s * (2.12 + (1.05, 1.25, .95, 1.15)[i % 4] * .72), 0) @ S(1, s, 1) @ S(.95, .72, k), i))
         x += 1.62; i += int(rng.integers(1, 4))
-for o, M, i in HOUS: place(o, F, lambda t, M=M, i=i: M @ S(1, 1, 1 + .035 * pulse(t, 6) * (1 if (int(beat(t)) + i) % 2 else -.4)))
+for o, M, i in HOUS: place(o, F, lambda t, M=M, i=i: dancing(M, t, i))
 v, f = puff(rng, .42, 9, 1.1); lm = merge([(v + [0, 0, 1.35], f, C('5FB548')), (lathe([(.05, 0), (.04, 1.2)], 10)[0], lathe([(.05, 0), (.04, 1.2)], 10)[1], C('8A5A34'))]); tree = mesh('tree', *lm, [mat('leafm', rough=.8, bump=.5, bscale=18)]); tree.location = (0, 0, -30)
 for i in range(int((XB - XA) / 3.2)):
-    for s in (-1, 1): inst(tree, T(XA + 3.2 * i + (1.6 if s > 0 else 0), s * 1.88, .04) @ S(.62, .62, .72))
+    for s in (-1, 1): o = inst(tree, np.eye(4)); place(o, F, lambda t, i=i, s=s: dancing(T(XA + 3.2 * i + (1.6 if s > 0 else 0), s * 1.88, .04) @ S(.62, .62, .72), t, i, .22, .10))
 def eiffel():
     m = lambda z: 1.9 * (1 - z / 11.) ** 1.9 + .10; L = []; c = C('B4654A')
     zs = np.r_[np.linspace(0, 2.4, 5), np.linspace(3.0, 11, 13)]
@@ -212,7 +216,7 @@ def eiffel():
                 if a >= 1.2: L.append((cap_mesh(V(s1[0] * m(u), s1[1] * m(u), u), V(s2[0] * m(w), s2[1] * m(w), w), .035), None, c))
     out = [(v_, f_, c_) for (v_, f_), _, c_ in L] + [cuboid((0, 0, z), (m(z) + .16, m(z) + .16, .10), C('8C4A38')) for z in (2.5, 4.9)] + [cuboid((0, 0, 11.2), (.03, .03, .6), C('8C4A38'))]; return mesh('eiffel', *merge(out), [mat('iron', rough=.5)], smooth=False)
 def cap_mesh(p, q, r): X, f_ = lathe([(r, 0), (r, 1)], 6); d = q - p; M = frame(p, d, (.3, .2, 1)); X = X[:, [2, 0, 1]] * [np.linalg.norm(d), 1, 1]; return ap(M, X), f_
-ei = eiffel(); place(ei, F, lambda t: T(-9 + .80 * ox(t), 2.7, 0) @ S(1.05, 1.05, 1.05 * (1 + .03 * pulse(t))))
+ei = eiffel(); place(ei, F, lambda t: T(-9 + .80 * ox(t), 2.7, 0) @ R('x', .035 * math.sin(math.pi * beat(t)) * ss(D, D + .3, t)) @ S(1.05, 1.05, 1.05 * (1 + .05 * pulse(t))))
 cm = mat('cloud', C('FFFFFF'), rough=1., emit=.45, emitcol=(.95, .97, 1)); CL = []
 for y, z, s in ((-5.0, 9.5, 1.3), (4.5, 12.0, 1.7), (-1.5, 14.5, 1.0)): v, f = puff(rng, s, 8, .7); o = mesh('cloud', v[:, [1, 0, 2]], [q[::-1] for q in f], mats=[cm]); place(o, F, lambda t, y=y, z=z: T(-20 + .92 * ox(t), y + .12 * t, z))
 mo = mesh('moon', *uv_sphere(1.15, 40, 26), mats=[mat('moon', C('FFF1C4'), rough=1., emit=1.1, bump=.3, bscale=3)]); place(mo, F, lambda t: T(-18 + .95 * ox(t), -3.4, 5.0 + 6.2 * back((t - NIGHT0) / .6, 1.1)) if night(t) > .01 else None)

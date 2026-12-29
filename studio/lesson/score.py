@@ -1,4 +1,4 @@
-"""Sound, captions and the join of the lesson film.   python score.py PIECES_DIR out.mp4 [MASTER]      python score.py mouth
+"""Sound, captions and the join of the lesson film.   python score.py PIECES_DIR out.mp4 [MASTER]      python score.py mouth VOCAL_STEM
 Before the drop: the voices (Kokoro, free), a clock and small noises made with numpy. From the drop: the master alone, untouched."""
 import glob, json, math, os, subprocess, sys, tempfile
 import numpy as np
@@ -15,8 +15,9 @@ def takes():
     return out
 
 
-def mouth():
+def mouth(stem):
     n = int(D * 60) + 10; E = {'goose': np.zeros(n), 'red': np.zeros(n)}; w = SR // 60
+    v = filt(load(stem, 1)[:, 0][int(J['at'] * SR):int(J['to'] * SR)], 180, 3500); e = np.array([np.sqrt((v[i:i + w] ** 2).mean()) for i in range(0, len(v) - w, w)]); e = np.convolve(e / np.percentile(e, 90), [.25, .5, .25], 'same').clip(0, 1); E['sing'] = np.r_[np.zeros(int(round(D * 60))), e ** .7]
     for who, at, x in takes():
         e = np.array([np.sqrt((x[i:i + w] ** 2).mean()) for i in range(0, len(x) - w, w)]); e = np.convolve(e / np.percentile(e, 92), [.25, .5, .25], 'same').clip(0, 1); i = int(at * 60); E[who][i:i + len(e)] = np.maximum(E[who][i:i + len(e)], e ** .8)
     json.dump({k: [round(float(x), 3) for x in v] for k, v in E.items()}, open(os.path.join(HERE, 'mouth.json'), 'w'))
@@ -52,7 +53,7 @@ def captions():
 
 
 def main():
-    if sys.argv[1] == 'mouth': return mouth()
+    if sys.argv[1] == 'mouth': return mouth(sys.argv[2])
     import soundfile as sf
     pieces, out = sys.argv[1:3]; master = sys.argv[3] if len(sys.argv) > 3 else os.path.join(REPO, 'studio', 'songs', J['song'], 'master.ogg'); a = tempfile.mktemp(suffix='.wav'); sf.write(a, sound(master), SR, subtype='PCM_24')
     if out.endswith('.wav'): os.replace(a, out); return
