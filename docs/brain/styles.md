@@ -1738,3 +1738,19 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **marble** (`studio/toys_marble.py`, sample 2026-12-27, dice 0): nine marbles in a bucket on a spring, the tenth at the top with three hills to get over, seventy more on a floor that opens when the bucket is down on its button. `marble_run.py`: the hills are cut so high that some starts do not make it; of those that do, the one that comes nearest to stopping is kept, and the film starts as long before the drop as that run takes. Board: `python studio/toys_marble.py --height H.npy`, then `studio/toys/board.py`. Move a hill and the still has to be drawn again.
 - **A still is drawn twice, with and without its sun**, so what moves over it throws a true shadow: picture = shade + (sun - shade) x how much sun gets there. Cheap, and the look is Blender's.
 - Next: **4 NOT THAT ONE** (the bouncy ball you wanted is right at the chute), **5 STILL UP THERE** (a sticky hand lets go of the ceiling finger by finger), **6 HOLD IT STILL** (something comes through the pins).
+
+## wreck (physics.bounce.lab, 2026-12-29, a sample until Dylan has seen it): same wall, same swings, which one gets through first
+Four rooms, the same bricked-up doorway, four things on the same chain: steel, a ball of rubber bands, jelly, a watermelon. A swing lands on every beat of
+Prologue (steel on 1, rubber 2, jelly 3, melon 4); the drums come in at 69.28 s and that is the swing that opens the steel's wall. Everything that falls is
+MuJoCo (`studio/wreck/sim.py`: 72-odd blocks held by mortar that wears and gives; the melon breaks once it has pushed enough). Chosen: the mortar (13 strengths
+tried between 17,000 and 27,000: who wins changes with it, steel most often), weights, aim, the line at 90%. The turn: the jelly
+leads for three swings and sticks near 80%, the melon never moves a brick. `studio/wreck_video.py plan | join`, one room at a time in Cycles (`studio/wreck/draw.py`), only on Actions
+(`wreck-try`: "stills 0,240" or "video", about 5 runner-hours a film; results on `wreck-out`). A film made by hand, not a nightly style. Another one: change THINGS and the materials.
+
+## blox_music (what.if.town, 2026-12-29, samples until Dylan has seen them): the song is the point
+Dylan: "more about the music for a section ... a long enough section to notice it's the point after we hook them in". `studio/blox_music.py`: 9 to 11 s of story with no
+music at all, the song at full level on the last joke word with nobody talking (7 to 11 s, its confirmed words in the mouth of the one who sings, the
+town on its beat: acts `dance`, `jump`, `sing`), the rule pays off inside it, then a line that re-reads the first. Six written: badnews, theme, dreams, late,
+doors, weather. Readings: `songtown-try` "voice a,b" (Chatterbox, free), copied to studio/voices/bank; films: "film a,b". Drawn at scale 1; the live `blox` posts are drawn at 0.75 and
+scaled up, which is part of why they look soft.
+
