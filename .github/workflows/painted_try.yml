@@ -25,13 +25,14 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re, sys
-          w = os.environ['M'].split('\n')[0].split(); ep = w[0][2:] if re.fullmatch(r'ep\d', w[0]) else '1'; w = w[w[0].startswith('ep'):]; os.environ['PAINTED_EP'] = ep; print('ep=' + ep); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch') else 'none'; jobs = []; args = ''
+          w = os.environ['M'].split('\n')[0].split(); ep = w[0][2:] if re.fullmatch(r'ep\d', w[0]) else '1'; w = w[w[0].startswith('ep'):]; os.environ['PAINTED_EP'] = ep; print('ep=' + ep); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch', 'join') else 'none'; jobs = []; args = ''
           if what == 'read': jobs = [x for x in w[1:] if re.fullmatch(r'[a-z_]+', x)]
           elif what == 'keep': args = w[1] if re.fullmatch(r'\d+', w[1]) else ''
           elif what != 'none':
               sys.path.insert(0, 'studio/painted'); import timeline as T
               num = [x for x in w[1:] if re.fullmatch(r'\d+', x)][-2:] or ['60', '24']; args = ' '.join(num); N = T.N; f = []
-              if what == 'patch':                      # "patch RUN 0-58,154-207 40 8": those frames again, over an earlier film run's
+              if what == 'join': print('old=' + str(int(w[1])))      # "join RUN": an earlier film run's frames again, only sound and titles new
+              elif what == 'patch':                      # "patch RUN 0-58,154-207 40 8": those frames again, over an earlier film run's
                   print('old=' + str(int(w[1])))
                   for x in w[2].split(','):
                       a, b = map(int, x.split('-')); k = max(1, round((b - a) / 60)); jobs += ['%d-%d' % (a + (b - a) * i // k, a + (b - a) * (i + 1) // k) for i in range(k)]
@@ -89,12 +90,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: |
-          mkdir -p in out; if [ "$WHAT" = keep ]; then gh run download "$OLD" -D in; else gh run download "$GITHUB_RUN_ID" -D in; fi
+          mkdir -p in out; if [ "$WHAT" = keep ]; then gh run download "$OLD" -D in; elif [ "$WHAT" = join ]; then echo "nothing drawn"; else gh run download "$GITHUB_RUN_ID" -D in; fi
           case "$WHAT" in
             read|keep) mkdir -p out/read$PAINTED_EP; cp -r in/*/. out/read$PAINTED_EP/;;
             stills) mkdir -p out/stills$PAINTED_EP; cp in/*/*.jpg in/*/*.log out/stills$PAINTED_EP/;;
             *) bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
-               mkdir -p out/film$PAINTED_EP frames; if [ -n "$BASE" ]; then gh run download "$BASE" -p 'draw-*' -D base; cp base/*/*.jpg frames/; rm -rf base; fi; cp in/*/*.jpg frames/; cat in/*/*.log > out/film$PAINTED_EP/draw.log; python3 studio/painted/finish.py frames "out/film$PAINTED_EP/$WHAT.mp4"
+               mkdir -p out/film$PAINTED_EP frames; if [ -n "$BASE" ]; then gh run download "$BASE" -p 'draw-*' -D base; cp base/*/*.jpg frames/; rm -rf base; fi; if [ "$WHAT" != join ]; then cp in/*/*.jpg frames/; fi; cat in/*/*.log 2>/dev/null > out/film$PAINTED_EP/draw.log || true; python3 studio/painted/finish.py frames "out/film$PAINTED_EP/$WHAT.mp4"
                pip install -q faster-whisper && python3 -c "
           from faster_whisper import WhisperModel
           for x in WhisperModel('small.en', compute_type='int8').transcribe('out/film$PAINTED_EP/$WHAT.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > out/film$PAINTED_EP/heard.txt || true;;

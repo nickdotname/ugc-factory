@@ -94,7 +94,7 @@ def titles():
         if who == 'laugh': continue
         fo = f('Inter-SemiBoldItalic.otf' if who in ('clerk', 'me', 'old') or (T.EP == '4' and who != 'man') else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get('%s@%s' % (i, T.EP), SUBS[i] if i in SUBS and ' '.join(SUBS[i]) == text else [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
-        for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, {'c5': 1500, 'c8': 1500, 'c10': 1376}.get(i, 1392))))
+        for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, ({'c5': 1500, 'c8': 1500, 'c10': 1376} if T.EP == '1' else {}).get(i, 1392))))
     out.append((T.DROP + .3, T.END - .15, card(['\u266a %s \u00b7 Close Quarters' % {'1': 'Prologue: Before', '2': "Won't Be the Same Again", '3': 'Myth of Sisyphus', '4': 'Suspended'}[T.EP]], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
 
 
