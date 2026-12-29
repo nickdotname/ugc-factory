@@ -28,23 +28,30 @@ def pitch_colour(u):
 
 
 # ------------------------------------------------------------------ materials
-def materials():
-    g = Mat('gummy'); oi = g('ShaderNodeObjectInfo'); c, a = oi.outputs['Color'], oi.outputs['Alpha']
+def gummy(name, clear):
+    g = Mat(name); oi = g('ShaderNodeObjectInfo'); c, a = oi.outputs['Color'], oi.outputs['Alpha']
     fres = g('ShaderNodeLayerWeight', Blend=.35).outputs['Facing']
-    g.set(Base_Color=g.mix(.25, c, (1, .9, .85, 1)), Roughness=.13, Transmission_Weight=.55, IOR=1.22, Subsurface_Weight=.45, Subsurface_Radius=(.5, .3, .25), Subsurface_Scale=.35, Coat_Weight=.6, Coat_Roughness=.05,
+    g.set(Base_Color=g.mix(.08, c, (1, .9, .85, 1)), Roughness=.13, Transmission_Weight=.6 if clear else 0, IOR=1.22, Subsurface_Weight=.5 if clear else 0, Subsurface_Radius=(.5, .3, .25), Subsurface_Scale=.35, Coat_Weight=.6, Coat_Roughness=.05,
           Emission_Color=c, Emission_Strength=g.math('ADD', .05, g.math('MULTIPLY', g.math('MULTIPLY', a, g.math('ADD', .35, fres)), .85)))
+    return g
+
+
+def materials():
+    g, g2 = gummy('gummy', True), gummy('gummy far', False)
     k = Mat('nucleus'); oi = k('ShaderNodeObjectInfo'); k.set(Base_Color=oi.outputs['Color'], Roughness=.4, Emission_Color=k.mix(.45, oi.outputs['Color'], (1, .95, .85, 1)), Emission_Strength=k.math('ADD', .25, k.math('MULTIPLY', oi.outputs['Alpha'], 4.5)))
-    h = Mat('hair'); oi = h('ShaderNodeObjectInfo'); h.set(Base_Color=h.mix(.6, oi.outputs['Color'], (1, .95, .9, 1)), Roughness=.25, Subsurface_Weight=.4, Subsurface_Radius=(.3, .2, .2), Subsurface_Scale=.1, Emission_Color=h.mix(.35, oi.outputs['Color'], (1, 1, 1, 1)), Emission_Strength=h.math('ADD', .08, h.math('MULTIPLY', oi.outputs['Alpha'], 1.3)))
+    h = Mat('hair'); oi = h('ShaderNodeObjectInfo'); h.set(Base_Color=h.mix(.35, oi.outputs['Color'], (1, .95, .9, 1)), Roughness=.25, Emission_Color=h.mix(.2, oi.outputs['Color'], (1, 1, 1, 1)), Emission_Strength=h.math('ADD', .08, h.math('MULTIPLY', oi.outputs['Alpha'], 1.3)))
     w = Mat('white'); w.set(Base_Color=(.95, .95, .95, 1), Roughness=.12, Coat_Weight=1.0, Emission_Color=(1, 1, 1, 1), Emission_Strength=.25)
     b = Mat('black'); b.set(Base_Color=(.012, .008, .012, 1), Roughness=.08, Coat_Weight=1.0)
     t = Mat('tongue'); t.set(Base_Color=(.9, .16, .2, 1), Roughness=.25, Subsurface_Weight=.3, Subsurface_Scale=.05)
-    return [g.m, k.m, h.m, w.m, b.m, t.m]
+    p = Mat('pink'); p.set(Base_Color=(1, .05, .32, 1), Roughness=.35, Emission_Color=(1, .05, .32, 1), Emission_Strength=.15); l = Mat('lips'); l.set(Base_Color=(.85, .01, .06, 1), Roughness=.12, Coat_Weight=1.0)
+    y = Mat('brass'); y.set(Base_Color=(1, .58, .16, 1), Metallic=1.0, Roughness=.2); d = Mat('phones'); d.set(Base_Color=(.02, .022, .03, 1), Roughness=.22, Coat_Weight=.8); e = Mat('phones ring'); e.set(Base_Color=(1, .75, .05, 1), Roughness=.3, Emission_Color=(1, .6, .05, 1), Emission_Strength=.6)
+    return [g.m, k.m, h.m, w.m, b.m, t.m, p.m, l.m, y.m, d.m, e.m], [g2.m, k.m, h.m, w.m, b.m, t.m, p.m, l.m, y.m, d.m, e.m]
 
 
 def flesh():
     m = Mat('flesh'); v = m.coords((1, 1, 1), shift=False); n1 = m.noise(v, .9, 6, .6); n2 = m.noise(v, 5.5, 4, .55); n3 = m('ShaderNodeTexVoronoi', Vector=v, Scale=3.2).outputs['Distance']
-    col = m.ramp(n1, (.25, '#4a0f3c'), (.5, '#8c1f4e'), (.75, '#c84a5e'))
-    m.set(Base_Color=col, Roughness=.32, Subsurface_Weight=.35, Subsurface_Radius=(1.0, .35, .3), Subsurface_Scale=.3, Coat_Weight=.7, Coat_Roughness=.18, Normal=m.bump(m.math('ADD', m.math('MULTIPLY', n2, .6), m.math('MULTIPLY', n3, .5)), .5, .09)); return m.m
+    col = m.ramp(n1, (.28, '#1d0a3a'), (.52, '#4d1150'), (.76, '#a02a62'))
+    m.set(Base_Color=col, Roughness=.32, Coat_Weight=.7, Coat_Roughness=.18, Normal=m.bump(m.math('ADD', m.math('MULTIPLY', n2, .6), m.math('MULTIPLY', n3, .5)), .5, .09)); return m.m
 
 
 # ------------------------------------------------------------------ one cell, in five faces
@@ -85,17 +92,45 @@ def cell(face, fine, mats):
         if face in ('open', 'side'):
             p = front(ex, ez, -.03); ball(bm, p, (.155, .09, .185), 3, 18); d = .05 if face == 'side' else 0; q = front(ex + d * .9, ez, .035); ball(bm, q, (.095, .055, .12), 4, 16); ball(bm, (q[0] - .03, q[1] - .05, q[2] + .05), (.03, .015, .035), 3, 8)
         elif face == 'mask': pass
+        elif face.startswith('diva'): tube(bm, [front(ex + .13 * c, ez + .02 - .075 * (1 - c * c), .015) for c in np.linspace(-1, 1, 9)], .03, 4)
         else:
-            up = -1 if face == 'sleep' else 1; tube(bm, [front(ex + .13 * c, ez + up * .075 * (1 - c * c) - .02 * up, .015) for c in np.linspace(-1, 1, 9)], .026, 4)
+            up = -1 if face in ('sleep', 'zzz') else 1; tube(bm, [front(ex + .13 * c, ez + up * .075 * (1 - c * c) - .02 * up, .015) for c in np.linspace(-1, 1, 9)], .026, 4)
+    if face.startswith('diva'):      # lashes, lids, lips, a feather boa
+        for sx in (-1, 1):
+            for c in np.linspace(-1, 1, 5): p = Vector(front(.20 * sx + .13 * c, ez + .02 - .075 * (1 - c * c), .015)); tube(bm, [p, p + Vector((.05 * c + .03 * sx, -.07, -.06 - .03 * (1 - abs(c)))), p + Vector((.10 * c + .05 * sx, -.12, -.03 - .02 * (1 - abs(c))))], [.022, .018, .008], 4)
+        o = int(face[4]); w, hh = .10 + .015 * o, .035 + .055 * o; q = front(0, .90 - .02 * o, .0); ball(bm, q, (w, .04, hh), 4, 16)
+        if o: ball(bm, (q[0], q[1] - .015, q[2] - hh * .45), (w * .6, .03, hh * .4), 5, 12)
+        tube(bm, [(q[0] + (w + .012) * math.cos(a), q[1] - .02 + .02 * abs(math.cos(a)), q[2] + (hh + .012) * math.sin(a) - (.02 * max(0, math.sin(a)) * math.exp(-(math.cos(a) / .25) ** 2))) for a in np.linspace(0, 2 * math.pi, 29)], .034, 7, 8)
+        q2 = np.random.default_rng(4)
+        for a in np.linspace(0, 2 * math.pi, 46): ball(bm, (.60 * math.cos(a) + q2.normal(0, .025), .60 * math.sin(a) + q2.normal(0, .025), .60 + .07 * math.sin(3 * a) + q2.normal(0, .035)), (q2.uniform(.09, .14),) * 3, 6, 9)
     if face == 'mask':
         for z in np.linspace(1.12, 1.32, 5): tube(bm, [((.53) * math.sin(a), -(.53) * math.cos(a), z) for a in np.linspace(-math.pi, math.pi, 25)], .035, 4, 6)
         tube(bm, [front(.07 * c, .93 - .02 * (1 - c * c), .015) for c in np.linspace(-1, 1, 7)], .02, 4)
     elif face == 'happy': ball(bm, front(0, .90, -.02), (.15, .05, .125), 4, 16); ball(bm, front(0, .855, .005), (.095, .035, .06), 5, 12)
     elif face == 'sleep': ball(bm, front(.02, .93, -.01), (.045, .03, .05), 4, 10)
-    else: tube(bm, [front(.10 * c, .93 - .045 * (1 - c * c), .012) for c in np.linspace(-1, 1, 7)], .022, 4)
+    elif not face.startswith('diva') and face != 'zzz': tube(bm, [front(.10 * c, .93 - .045 * (1 - c * c), .012) for c in np.linspace(-1, 1, 7)], .022, 4)
     me = bpy.data.meshes.new(face); bm.to_mesh(me); bm.free()
     for m in mats: me.materials.append(m)
     return me
+
+
+def phones():
+    """The bass fellow's headphones: a band over the hair, two cups with a yellow ring."""
+    bm = bmesh.new(); tube(bm, [(.60 * math.cos(a), .02, 1.30 + .72 * math.sin(a) ** .8) for a in np.linspace(.0, math.pi, 25)], .055, 9, 10)
+    for s in (-1, 1):
+        for r_, x0, x1, m in ((.25, .47, .60, 9), (.21, .60, .67, 10), (.15, .67, .71, 9)):
+            a = [bm.verts.new((s * x0, r_ * math.cos(q), 1.22 + r_ * math.sin(q))) for q in np.linspace(0, 2 * math.pi, 28, endpoint=False)]; b = [bm.verts.new((s * x1, r_ * .92 * math.cos(q), 1.22 + r_ * .92 * math.sin(q))) for q in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
+            for i in range(28): f = bm.faces.new((a[i], a[(i + 1) % 28], b[(i + 1) % 28], b[i])); f.material_index = m; f.smooth = True
+            f = bm.faces.new(b); f.material_index = m
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+
+
+def cymbal(up):
+    bm = bmesh.new(); k = 1 if up else -1; lathe(bm, [(.03, k * .13), (.10, k * .12), (.15, k * .06), (.30, k * .035), (.62, 0), (.62, -k * .012), (.30, k * .02), (.05, k * .02)], 40, 8); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+
+
+def thing(name, bm, mats):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = obj(name, me, mats); o.rotation_mode = 'XYZ'; return o
 
 
 # ------------------------------------------------------------------ the place
@@ -117,7 +152,7 @@ def place():
         if len(a) != len(b) and len(a) < len(b): ob = 0
         for i in range(k - 1): bm.faces.new((a[oa + i], b[ob + i], b[ob + i + 1], a[oa + i + 1])).smooth = True
     me = bpy.data.meshes.new('shell'); bm.to_mesh(me); bm.free(); fl = flesh(); obj('shell', me, [fl])
-    bm = bmesh.new(); lathe(bm, [(.01, -.35), (1.2, -.4), (2.6, -.5), (4.5, -.9)], 64, 0); me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free(); obj('floor', me, [fl])
+    bm = bmesh.new(); lathe(bm, [(.01, -.35), (1.2, -.4), (2.6, -.5), (4.5, -.75), (7.5, -1.0)], 64, 0); me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free(); obj('floor', me, [fl])
     strips = []; m = Mat('strip'); oi = m('ShaderNodeObjectInfo'); m.set(Base_Color=oi.outputs['Color'], Roughness=.3, Emission_Color=oi.outputs['Color'], Emission_Strength=m.math('ADD', .25, m.math('MULTIPLY', oi.outputs['Alpha'], 5.0)))
     M = 96
     for i in range(M):      # the lit lip of every terrace, a note a piece
@@ -130,7 +165,7 @@ def lamp(kind, at, to, power, colour, size=1.0, **k):
     l = bpy.data.lights.new('l', kind); l.energy = power; l.color = colour
     if kind == 'AREA': l.size = size
     if kind == 'SPOT': l.spot_size = size; l.spot_blend = .6; l.shadow_soft_size = .3
-    o = bpy.data.objects.new('l', l); COL.objects.link(o); o.location = at; o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat('-Z', 'Y').to_euler(); return o
+    o = bpy.data.objects.new('l', l); COL.objects.link(o); o.location = at; o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat('-Z', 'Y').to_euler(); o.visible_glossy = size > 6; o.visible_transmission = False; return o
 
 
 def bubbles():
@@ -144,11 +179,14 @@ def bubbles():
 
 
 # ------------------------------------------------------------------ build
-MATS = materials(); FACES = {f: (cell(f, True, MATS), cell(f, False, MATS)) for f in ('sleep', 'open', 'side', 'happy', 'mask')}; STRIPS = place(); BUB, NOSE, DROPS = bubbles()
+MATS, FAR = materials(); FACES = {f: (cell(f, True, MATS), cell(f, False, FAR)) for f in ('sleep', 'zzz', 'open', 'side', 'happy', 'mask', 'diva0', 'diva1', 'diva2')}; STRIPS = place(); BUB, NOSE, DROPS = bubbles()
 OB = []
 for i in range(n): o = bpy.data.objects.new('c%d' % i, FACES['open'][1]); COL.objects.link(o); o.rotation_mode = 'XYZ'; OB.append(o)
 HUE = np.array([pitch_colour(u) for u in C[:, 1]]); PH = rng.uniform(-.35, .35, n); hx, hy, hz = C[H, 2:5]; SZ = C[:, 6].copy(); SZ[H] = 1.0
-near = np.hypot(C[:, 2] - hx, C[:, 3] - hy); HIDE = (near < 1.15) & (np.arange(n) != H); MASK = int(np.argmin(np.abs(C[:, 0] - 1.27) + 5 * (C[:, 7] != 0)))      # room round the bass fellow; one with a sleep mask who never wakes
+near = np.hypot(C[:, 2] - hx, C[:, 3] - hy); row0 = C[:, 7] == 0
+DIVA = int(np.argmin(np.hypot(C[:, 2] - .25, C[:, 0] * 9 - 1.2 * 9) + 99 * ~row0)); SZ[DIVA] *= 1.5; HUE[DIVA] = (1, .62, .03)
+CREW = [int(i) for i in np.argsort(np.hypot(C[:, 2] + .1, (C[:, 0] - 2.2) * 40) + 99 * ~row0)[:5]]; SZ[CREW] *= 1.2; HATS = {i: (thing('hat', cymbal(True), MATS), thing('hat', cymbal(False), MATS)) for i in CREW}; PHONES = thing('phones', phones(), MATS)
+HIDE = ((near < 1.15) | (np.hypot(C[:, 2] - C[DIVA, 2], C[:, 3] - C[DIVA, 3]) < .85)) & (np.arange(n) != H) & (np.arange(n) != DIVA); MASK = int(np.argmin(np.abs(C[:, 0] - 1.29) + 5 * (C[:, 7] != 0)))      # room round the bass fellow; one with a sleep mask who never wakes
 FINE = (near < 9)
 fast = E; slow = np.zeros_like(E); s = E[:, :8].mean(1)
 for f in range(N): s = np.maximum(E[:, f], s + (E[:, f] - s) * (1 / 26)); slow[:, f] = s
@@ -161,16 +199,16 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link
 R = S.render; R.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = A.spp; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'
 S.cycles.max_bounces = 7; S.cycles.transmission_bounces = 5; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 3; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4
 R.resolution_x, R.resolution_y, R.resolution_percentage = 1080, 1920, A.scale; R.use_persistent_data = True; R.image_settings.file_format = 'JPEG'; R.image_settings.quality = 97
-S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Punchy'; S.view_settings.exposure = .35
+S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = 0
 
 # ------------------------------------------------------------------ the camera: (second, where, at what, lens mm, focus distance or 0 = at what)
 B1 = lambda k: D + k * BAR
 KEYS = [(0, (-.55, -1.7, 2.15), (.05, hy, 1.45), 25), (2.0, (-.45, -1.35, 2.1), (.05, hy, 1.42), 25),
         (3.4, (-.9, 2.3, 4.5), (-.1, 7.4, 3.0), 27), (4.9, (.7, 2.6, 4.4), (.5, 7.4, 2.95), 27),
-        (6.1, (.35, -.1, 1.75), (.03, hy, 1.25), 30), (D - .04, (.28, .35, 1.6), (.02, hy, 1.22), 31),
+        (6.1, (.35, -1.0, 1.75), (.03, hy, 1.35), 28), (D - .04, (.28, -.55, 1.6), (.03, hy, 1.3), 29),
         (D + .30, (-.1, -1.5, 1.0), (.0, hy, 1.75), 22), (B1(1), (-.9, -1.5, .9), (0, hy, 1.8), 21), (B1(2) - .25, (.9, -1.7, 1.2), (0, hy + .4, 1.9), 21),
         (B1(2) + .35, (1.7, 6.2, 5.6), (.6, 11.0, 4.55), 30), (B1(3) - .1, (-1.0, 6.3, 5.7), (-.5, 11.0, 4.5), 30),
-        (B1(4), (0, -9.5, 15.5), (0, .8, 1.2), 25), (B1(5), (-2.2, -6.5, 23), (0, .4, 1), 25), (B1(7) - .1, (.6, -2.0, 28.0), (0, .2, 1), 25),
+        (B1(4), (0, -9.5, 15.5), (0, .8, 1.2), 25), (B1(5), (-2.2, -6.5, 29), (0, .4, 1), 25), (B1(7) - .1, (.6, -2.0, 38.0), (0, .3, 1), 25),
         (B1(7) + .95, (.25, -1.0, 2.0), (.02, hy, 1.45), 27), (B1(8) + .1, (.15, -.6, 1.8), (.02, hy, 1.4), 28)]
 
 
@@ -181,7 +219,7 @@ def camera(t):
     p = Vector(a[1]).lerp(Vector(b[1]), e); q = Vector(a[2]).lerp(Vector(b[2]), e); kick = float(E[H, min(N - 1, int(t * FPS))]) if t >= D else 0
     cam.location = p + Vector((0, 0, -.035 * kick * min(1, 4 / max(p.z, 1)))); d = q - p; cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = a[3] + (b[3] - a[3]) * e
     if abs(d.normalized().z) > .93: cam.rotation_euler = Euler((math.atan2(math.hypot(d.x, d.y), -d.z), 0, math.atan2(-d.x, d.y)))
-    cam.data.dof.focus_distance = d.length; cam.data.dof.aperture_fstop = .55 if p.z < 7 else 8
+    cam.data.dof.focus_distance = d.length; cam.data.dof.aperture_fstop = 1.6 if p.z < 7 else 16
 
 
 def pose(f):
@@ -199,9 +237,13 @@ def pose(f):
             if not after: st = 1 + .035 * math.sin(t * 2 * math.pi / 2.6); side = .10 + .05 * math.sin(t * 2 * math.pi / 2.6)
             else: a = t - D; hop = .55 * e * e + (1.05 * math.sin(math.pi * min(1, a / .55)) if a < .55 else 0); st = 1 + .42 * e + (.25 * math.sin(math.pi * min(1, a / .4)) if a < .4 else 0); side = math.sin(math.pi * beat) * .22
         o.location = (x, y, z + hop * g); o.scale = (g / math.sqrt(st),) * 2 + (g * st,); o.rotation_euler = (-.07 * e * awake, side, yaw + turn)
-        face = 'mask' if i == MASK else 'sleep' if not awake else 'happy' if (e > .52 and i != H) or (i == H and e > .42) else 'side' if turn else 'open'
+        face = 'mask' if i == MASK else 'zzz' if i == H and not awake else 'diva%d' % min(2, int(e * 3.2)) if i == DIVA else 'sleep' if not awake else 'happy' if (e > .52 and i != H) or (i == H and e > .42) else 'side' if turn else 'open'
         o.data = FACES[face][0 if FINE[i] and (Vector((x, y, z)) - eye).length < 9 else 1]
         c = HUE[i] * (.55 + .45 * min(1, sl * 1.6)); o.color = (*c, min(1.2, e * (1 if awake else .3)))
+        if i == H: PHONES.location, PHONES.scale, PHONES.rotation_euler = o.location, o.scale, o.rotation_euler
+        if i in HATS:      # a pair of hi-hats for a hat, clapping on the note
+            up = o.rotation_euler.to_matrix() @ Vector((0, 0, 1))
+            for q, gap in zip(HATS[i], (.20 * (1 - min(1, e * 1.5)) + .05, 0)): q.location = Vector(o.location) + up * g * st * (2.02 + gap); q.scale = (g,) * 3; q.rotation_euler = o.rotation_euler
     for o, j in STRIPS: o.color = (*HUE[j], float(.12 + .6 * slow[j, f] * fast[j, f]))
     for o, x, y, z0, v, r in BUB: o.location = (x + .15 * math.sin(t + z0), y, (z0 + v * t) % 12); o.scale = (r,) * 3
     a = t - D; br = .5 - .5 * math.cos(t * 2 * math.pi / 2.6 + .9); grow = .10 + .17 * br + (.16 * max(0, min(1, (t - D + 1.9) / 1.9)) ** 2)
@@ -215,4 +257,11 @@ print('@@', n, 'cells', N, 'frames', flush=True)
 for f in fr:
     p = os.path.join(A.out, 'f%04d.jpg' % f)
     if f >= N: continue
-    pose(f); R.filepath = p; q = time.time(); bpy.ops.render.render(write_still=True); print('@@ frame', f, round(time.time() - q, 1), 's', flush=True)
+    pose(f); R.filepath = p
+    if A.spp == 1:      # where the time goes
+        S.cycles.samples = 16
+        def T(w): q = time.time(); bpy.ops.render.render(write_still=False); print('@@ prof', f, w, round(time.time() - q, 1), flush=True)
+        R.resolution_percentage = 10; T('10%'); T('10% again'); pose(f + 1); T('10% next pose'); R.resolution_percentage = 100; T('100% 16spp'); S.cycles.adaptive_threshold = .1; T('100% thr .1')
+        for m in MATS[:1] + FAR[:1]: m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0
+        T('no sss'); MATS[0].node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0; T('no trans'); S.cycles.max_bounces = 3; T('3 bounces'); S.cycles.samples = 8; T('8 spp'); continue
+     q = time.time(); bpy.ops.render.render(write_still=True); print('@@ frame', f, round(time.time() - q, 1), 's', flush=True)
