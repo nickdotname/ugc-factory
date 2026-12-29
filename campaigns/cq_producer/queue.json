@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T09:39:29.946564Z",
+  "generated_at": "2026-12-29T11:33:33.335750Z",
   "items": [
     {
       "id": "417e137e-f6b0-41d7-85dc-e319a3f11efd",
@@ -414,6 +414,51 @@
       "posts": [],
       "captions": {
         "instagram": "same song, five rooms. Talk changes more than you'd think\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #mixing #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6846d08b-a188-4f15-9919-252440c9a633",
+      "scheduled_for": "2026-12-30T16:10:00-05:00",
+      "rendered_at": "2026-12-29T11:33:33.335750Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-29/6846d08b-a188-4f15-9919-252440c9a633.mp4",
+      "caption": "the street signs are the real track names in Hair of the Dog. yes some of them are just called audio\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.644,
+        "anchor_y": 0.27,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Hair of the Dog – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "the street signs are the real track names in Hair of the Dog. yes some of them are just called audio\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Hair of the Dog — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
