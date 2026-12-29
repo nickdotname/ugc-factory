@@ -10746,6 +10746,110 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_lift_285918.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "lift",
+   "seed": 285918,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "mint",
+    "floor": "grid",
+    "way": "right",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrN1O0NgjAQBuAaF7A6gWwgLOAP3aDdxkGIugARFwAdQFpdgDKCO9gPoKcESASSXi5wJJDw5L0UofaaB77nrVe+vKEZhnV+cNuZuIJ+ibftXNyZ7SdXzdPIDLqLchB6FtWs3udxqh73O0IJKa9bNEJN4wLNoesSS1dh5jtj9SdaRN1xyd8DruR4arqaeRUgL+Ci367FIBZeenVhPEVewJWHClW55AZ2uLAzrlsS9bgM6jcvZl3ERVdbXuFBdLpsXhS6MHbeBfMSnS46lkueFYFGBRs89DzMwn/2MLN7aCKrXb2r+AGmiOwO",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_lift_220838.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "lift",
+   "seed": 220838,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "grid",
+    "way": "right",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrN09ENgjAQBmCIC3g6gWwgLOADbtDO4g7u4AIQJygsANd3E3tugDMICrSYlD5UE/5caJvw0C93DQJ7VkkcRbtt3C5BCGaaBxnVPG1FiqS9qpwk9XsibPd9FGGtht/YMeWc8SPjPGWH4Af5j0t0nPGoXb3o85UdDcvRxZfvykrjWGdTF2nXpF9T13qJLrNOF6NfZtdmXeDngk00BsDLJVDoqyKqmTmU2oUFahdfosteg+teiFLPIWL93S/TBeAFCyF5o5I9+M5hlWfXWZfzfXVZnsvZr9vZdNWlw+UcxRfTYB/0",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s06_lift_650278.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "lift",
+   "seed": 650278,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "night",
+    "floor": "grid",
+    "way": "right",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrV1MENgjAUBuAaF/DhBBQHUKoD6MEF1LqASesAVvEsarjDBqJjSkHbqigmSILNHyjh0i//A4TeryZxMbbbbnJ7egO2ZaRjDXXIZKAz5eOdDou3LPbS6y1rsWWRfuRxIDcnLwn1vXkoN45LnFE/DXG66AerEpeRy1GilCsyXcsE9Qcun80WL67UYvQVmH19crVKscDCakGrgr6kKLi5zke2164M9c4FtXFRn9O7ayPMT+zukqIsqi9efxdbMeWSZ47yXV/OIQDUsK/HqDkUpouGFbpQA0iKIj0o+d+gB1Hgyu+LZy5MCHZllKtwFK/2t1um",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
