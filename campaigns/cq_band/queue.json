@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e1d4d26d-60ae-4af4-ac05-914c23001e9a",
           "last_error": null,
           "scheduled_for": "2026-12-30T12:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "one take of us dancing to Full Ride. the world didn't hold still\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
