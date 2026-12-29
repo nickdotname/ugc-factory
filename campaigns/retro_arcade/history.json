@@ -4423,8 +4423,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-442b8417-172c-44b2-ac40-3fe731a85a5a",
+      "post_ids": {
+        "retro_ig": "igo-442b8417-172c-44b2-ac40-3fe731a85a5a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
