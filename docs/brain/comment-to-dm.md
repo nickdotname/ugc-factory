@@ -1,0 +1,45 @@
+# Comment a word, get a DM (one page: `him_ig`, was @grip.tape.thoughts)
+
+Back to [[README]]. Built 2026-12-29 for the prompt page. **Not live until somebody runs the `cqdm` workflow with `deploy`.**
+
+Somebody comments PIZZA → one DM, "hey 🍕 your 6 prompts are ready" [send them] → they tap → a follower gets the link; anybody else gets
+"almost. follow the page first, then tap below" [i'm following] and the check runs again on that tap.
+
+| piece | where |
+|---|---|
+| words, texts, links, who is answered | `cqdm/rules.json`, read from main within a minute or two: a merge is enough |
+| the worker (Cloudflare `cq-dm`) | `cqdm/worker.js` |
+| the page the link opens | `cqdm/pages/<name>.json` + its song, served at `/<name>` by the same worker |
+| deploy, check, stop | `cqdm` workflow → `scripts/cqdm_setup.py` |
+| tests (pretend Meta) | `tests/cqdm_test.mjs`, `tests/test_cqdm.py` |
+
+The comment half is a port of [diwenne/openreply](https://github.com/diwenne/openreply) (MIT). Clubs runs one too; the two share nothing: no app, token,
+store or account.
+
+## A word for a new post
+Add a block to `rules` in `cqdm/rules.json`: `id`, `words`, the texts, the buttons (20 characters at most), `link` (`/name` for a page here), and `since` = now
+(comments from before are never answered; without it a new word would DM a week of old comments). `posts: []` = every post of the page; put media ids there to
+use one word twice. The word must be nearly the whole comment (3 words at most), so "that pizza place looks real" gets nothing. Add the word to
+`KEYWORDS` in `studio/replies.py` too, or our reply bot answers it as well.
+
+## Switches
+- `mode`: `test` answers only `testers` (it ships like this), `on` everybody, `off` nobody.
+- Whole thing off: `cqdm` workflow, `off`.
+- A reconnected page has a new token: run `deploy` again, the worker holds its own copy of `IG_TOKEN_5`.
+
+## Webhooks and the look every minute
+Webhooks bring comments and taps in seconds. A look every minute reads comments and, while a DM waits for an answer, the conversations; it covers for whatever does not
+arrive: 0 to 60 seconds plus a few. After a webhook has been seen, that kind is looked at every 5 minutes. The look does not see replies to other comments,
+and only the 12 newest posts with comments (plus those in `posts`). `/status` on the worker says which way things came in (`dm by webhook`, `dm by poll`), how long it took (sums of seconds) and Meta's refusals by code.
+
+## What was measured on 2026-12-29 (read only)
+- Our token (`IG_TOKEN_5`): system user, never expires, has `instagram_manage_messages` and `instagram_manage_comments`; conversations are readable; a send to a comment that
+  does not exist fails on the comment, not on permission.
+- The app had no webhook at all and the page was not subscribed. Both are set by API with the app's own secret, nobody has to click.
+- `is_user_follow_business` for the one person in the inbox: "(#230) User consent is required". It opens when they write or, we expect, tap. If a tap is not enough, the worker asks
+  them once to type "done". If Meta still does not say, the link is sent anyway: a follower is never kept out.
+- **Not known until the first real test:** whether Meta sends comment webhooks to our app (its page says Advanced Access; Clubs gets them on Standard), and whether a tap opens the follow field.
+
+## Kept, and not
+Durable Object, not KV (the account's KV allowance is spent, [[traps]], and our key may not make a store). Comment ids 8 days; for a person a keyed hash of their id and the rule, 7 days. No names,
+no words, nothing in logs. 200 private replies an hour at most; one per comment, ever.
