@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T13:26:25.575876Z",
+  "generated_at": "2026-12-29T09:50:22.187022Z",
   "items": [
     {
       "id": "fa02b105-ae46-427b-8703-4b25a2d51eb5",
@@ -108,59 +108,6 @@
       "last_error": null
     },
     {
-      "id": "fcac1eeb-11d0-4228-ac9e-f9ee6cd89cf8",
-      "scheduled_for": "2026-12-28T16:20:00-05:00",
-      "rendered_at": "2026-12-28T09:36:07.289329Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-28/fcac1eeb-11d0-4228-ac9e-f9ee6cd89cf8.mp4",
-      "caption": "one song, seven places you've heard it\n🎧 Silver and Gold – @close__quarters #acoustics #sounddesign #musicproducer #audio",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.262,
-        "anchor_y": 0.483,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 18000,
-      "posts": [
-        {
-          "account": "vintage_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c6a26f15-c715-4597-a25f-67ff0708ee5f",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T12:40:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "a938b57d-8a4b-40c4-878c-d47157822d94",
       "scheduled_for": "2026-12-28T20:00:00-05:00",
       "rendered_at": "2026-12-28T09:36:07.289329Z",
@@ -214,11 +161,11 @@
       "last_error": null
     },
     {
-      "id": "9fc7a7e2-bec9-4557-94ee-b0cddb3547d9",
+      "id": "ec42493c-e50f-44bd-9a6f-5540f15af90b",
       "scheduled_for": "2026-12-29T12:40:00-05:00",
-      "rendered_at": "2026-12-28T13:26:25.575876Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-28/9fc7a7e2-bec9-4557-94ee-b0cddb3547d9.mp4",
-      "caption": "the two of them are exhausted and the tortoise is fine\n🎧 Suspended – @close__quarters #soundillusion #drums #animation #musictheory",
+      "rendered_at": "2026-12-29T09:50:22.187022Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-29/ec42493c-e50f-44bd-9a6f-5540f15af90b.mp4",
+      "caption": "someone else's earbuds are all hi-hat\n🎧 Prologue: Before – @close__quarters #sounddesign #mixing #audio #musicproducer",
       "title": null,
       "parts": {
         "hook": "hook_04.mp4",
@@ -228,8 +175,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.709,
-        "anchor_y": 0.717,
+        "anchor_x": 0.705,
+        "anchor_y": 0.544,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -238,30 +185,106 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "suspended",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "vintage_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b1fef229-dba9-489c-8f75-58fed61e21d9",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T16:20:00-05:00"
-        }
-      ],
+      "cover_at_ms": 18000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "19a86fa0-a4b1-40f8-b567-16a5d34e56f8",
+      "scheduled_for": "2026-12-29T16:20:00-05:00",
+      "rendered_at": "2026-12-29T09:50:22.187022Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-29/19a86fa0-a4b1-40f8-b567-16a5d34e56f8.mp4",
+      "caption": "the second time round you'll see it\n🎧 Prologue: Before – @close__quarters #sounddesign #3danimation #acoustics #producer",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.295,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 12000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9d931b3b-bffa-410b-a951-51d54be00d32",
+      "scheduled_for": "2026-12-29T20:00:00-05:00",
+      "rendered_at": "2026-12-29T09:50:22.187022Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-29/9d931b3b-bffa-410b-a951-51d54be00d32.mp4",
+      "caption": "you only get to not know this once\n🎧 Won't Be the Same Again – @close__quarters #audioillusion #hearing #lyrics #animation",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.348,
+        "anchor_y": 0.66,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
