@@ -36,6 +36,18 @@
    "saves": 0
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Talk",
+   "style": "tripintro",
+   "what": "breathing · Fun +1000 / reality: loading... · mustard",
+   "posted": "2026-12-28T18:31:28.864727Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-25/b7846a8d-1694-4096-a37b-99cc1befacd4.mp4",
+   "score": 103.2,
+   "views": 1119,
+   "shares": 9,
+   "saves": 5
+  },
+  {
    "handle": "algorithm.races",
    "song": "Full Ride",
    "style": "plow",
@@ -44,6 +56,18 @@
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4",
    "score": 79.6,
    "views": 7963
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Evil Close Quarters",
+   "style": "mind",
+   "what": "lsd · drug · snap · on · stick",
+   "posted": "2026-12-28T22:56:44.434189Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-26/4a44051b-3514-4eae-93bf-60725582f979.mp4",
+   "score": 78.3,
+   "views": 1427,
+   "shares": 5,
+   "saves": 6
   },
   {
    "handle": "algorithm.races",
@@ -57,39 +81,15 @@
   },
   {
    "handle": "psychedelic.station",
-   "song": "Talk",
+   "song": "Myth of Sisyphus",
    "style": "tripintro",
-   "what": "breathing · Fun +1000 / reality: loading... · mustard",
-   "posted": "2026-12-28T18:31:28.864727Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-25/b7846a8d-1694-4096-a37b-99cc1befacd4.mp4",
-   "score": 76.0,
-   "views": 801,
-   "shares": 6,
-   "saves": 5
-  },
-  {
-   "handle": "nyc.daily.aesthetic",
-   "song": "Won't Be the Same Again",
-   "style": null,
-   "what": null,
-   "posted": "2026-12-29T02:37:23.225294Z",
-   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-28/6750cb54-79e9-4fb3-b792-b4d6419ceb71.mp4",
-   "score": 44.1,
-   "views": 1610,
-   "shares": 3,
-   "saves": 1
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Recess (Rewind)",
-   "style": "spinodd",
-   "what": "boat · day · scatter",
-   "posted": "2026-12-29T00:41:53.590760Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/de459ba6-ad52-4b9e-8c87-67633c404e7e.mp4",
-   "score": 43.4,
-   "views": 3143,
-   "shares": 1,
-   "saves": 1
+   "what": "seconds · Family dinner / the roast is staring · sky",
+   "posted": "2026-12-29T02:17:37.243934Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-26/7c3a6b26-26da-44c9-92a7-0d84e11ad32c.mp4",
+   "score": 69.4,
+   "views": 1344,
+   "shares": 4,
+   "saves": 6
   }
  ]
 }

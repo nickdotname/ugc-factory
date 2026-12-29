@@ -9,8 +9,8 @@ For each one you want: download the video (the link), post it from @close__quart
 | 1 | algorithm.races | Subway Maintenance | 99265 |  |  | - | vacuum bedroom · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4) |
 | 2 | digital.petri.dish | Evil Close Quarters | 15057 | 1 | 3 | - | satisfy groove · scoop · mint · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-28/f61e1d63-d85f-432e-9a3a-f7c0bd2eb36c.mp4) |
 | 3 | rotation.illusions | Evil Close Quarters | 11854 | 1 | 0 | - | spinodd duck · day · scatter | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-26/3433f11c-5ceb-4ad1-a84a-4440b5e67f46.mp4) |
-| 4 | algorithm.races | Full Ride | 7963 |  |  | - | plow square · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4) |
-| 5 | algorithm.races | Suspended | 7780 |  |  | - | mower garden · nearest | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/70075b10-e99c-4547-afc0-3aa2b47734ff.mp4) |
-| 6 | psychedelic.station | Talk | 801 | 6 | 5 | - | tripintro breathing · Fun +1000 / reality: loading... · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-25/b7846a8d-1694-4096-a37b-99cc1befacd4.mp4) |
-| 7 | nyc.daily.aesthetic | Won't Be the Same Again | 1610 | 3 | 1 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-28/6750cb54-79e9-4fb3-b792-b4d6419ceb71.mp4) |
-| 8 | rotation.illusions | Recess (Rewind) | 3143 | 1 | 1 | - | spinodd boat · day · scatter | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-26/de459ba6-ad52-4b9e-8c87-67633c404e7e.mp4) |
+| 4 | psychedelic.station | Talk | 1119 | 9 | 5 | - | tripintro breathing · Fun +1000 / reality: loading... · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-25/b7846a8d-1694-4096-a37b-99cc1befacd4.mp4) |
+| 5 | algorithm.races | Full Ride | 7963 |  |  | - | plow square · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4) |
+| 6 | psychedelic.station | Evil Close Quarters | 1427 | 5 | 6 | - | mind lsd · drug · snap · on · stick | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-26/4a44051b-3514-4eae-93bf-60725582f979.mp4) |
+| 7 | algorithm.races | Suspended | 7780 |  |  | - | mower garden · nearest | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/70075b10-e99c-4547-afc0-3aa2b47734ff.mp4) |
+| 8 | psychedelic.station | Myth of Sisyphus | 1344 | 4 | 6 | - | tripintro seconds · Family dinner / the roast is staring · sky | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-26/7c3a6b26-26da-44c9-92a7-0d84e11ad32c.mp4) |
