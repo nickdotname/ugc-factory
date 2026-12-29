@@ -545,7 +545,7 @@ targets:
   - campaign: algo_races     # studio/fight_video.py (2026-12-20, after a reel Dylan sent): algorithms fight for one arena,
     style: fight               # same speed, own strategy (studio/fight_sim.py). Live 2026-12-20 after Dylan saw the samples
     experiment: true           # ("These are strong"); no narration on this page (Dylan).
-    per_night: 1   # 2026-12-27: one slot to the cleaning races. Was 2              # the page's second best (median 1,720, one 16.8K)
+    per_night: 0   # 2026-12-29 Muse builder: its slot to mower (fight's last three 181-275, median 1,698 n=12; mower 4 of 4 past 11.9K, median 42K). Was 1: 2026-12-27: one slot to the cleaning races. Was 2
     join: 20
   - campaign: toon_edits     # @math.explainer: one idea as a solid 3D object (studio/math3d_video.py), what Dylan asked for on 2026-12-18
     style: math3d
@@ -1316,7 +1316,7 @@ targets:
     style: spinodd          # paused until Dylan has seen the sample. When un-pausing: spinodd: 1 in campaigns/illusions/config.yaml style_quota, from angle's 1 (the page's weakest: 1,241, skipped 53%, n=6)
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-29 Muse builder: turbine's slot (spinodd 4 of its last 5 past 3,000, duck 37K in 12 h; median 3,181). Was 1
     join: 16
   - campaign: illusions     # studio/freeze_video.py (2026-12-23): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
     style: freeze
@@ -1354,7 +1354,7 @@ targets:
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-29 Muse builder: its slot to spinodd (3 of its last 5 at 135-153, median 153 n=5). Was 1
     join: 24
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
@@ -1396,7 +1396,7 @@ targets:
     paused: false            # live 2026-12-24: Dylan saw the sample and said yes ("And yes to all of those")
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-29 Muse builder: fight's slot (4 of 4 past 11.9K: 91K, 56K, 28K, 12K). Was 1
     join: 24
   - campaign: algo_races     # studio/plow_video.py (2026-12-24): vacuum's race on a snowed-in lot or a street grid
     style: plow              # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota plow: 1, and take
