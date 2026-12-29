@@ -2817,6 +2817,72 @@
    "lyrics_proven": false,
    "series": 55,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "fixation",
+   "file": "fixation_s03_pentip_360208.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "pentip",
+   "seed": 360208,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "t0": 102.114,
+    "t1": 114.094
+   },
+   "knobs": {
+    "work": "nga:69391",
+    "ink": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNqtVD1vUzEUVd4vwH6PPc9+6Zzk+jVrkvqFZEvSOC2ZIFBTKgYkJIJQhw6orcpUAQOiSHxIDJQNVSDoBBMSnZlY4AfwF7h+9ktS1NIiKnnwx/H1Ofee69w5kjtuUCakUqovuyz3F5gdeZrNaTRsLGxzt5zZWXy/L9oOxnvXaTFD0qRwM5uHvLn3hhbdftRdaD5P7NHgU5+GnJaQA/X4naDDc3kXLeqAl59E8/LkZJ4GyZ2u+gm6eBl4KcP4Mh4KXnQaL2z9Wn61ZQl70dbqz+WdH3EaXFUe7Ub9J5bMYG83aFOUbJbnd5vbIt03nJsPRn6J0TCNT3VUm5CZGSqKuqwcfxTUIEfcqb1OGYgMj0hcGmJW15JuXFXpEQaHqCajOljOfllXbuk4rYXHZOX2h5WX2sxDHqvN1sPHg2dYCIgHBytvNyvr+3iU9Ed33x3c+DwqXCLIIelwv679Yvo0OT57hJGQnaoW2fDyh/BeyGhWTVSX9FR/SRsfEpsxdgjmPMCQGM38QLniJRlUHTKQG6tfvkdtyxyW1/effvsoqiZg3NOFrpq9ojCHSRfEnKSWDAUcUJziGUgoTXiKqZJRdnq99A8fJra/jnZvVuXQWUXWmKhLHIZk0BOJvnhvFNWwEYjqci42WtvpEWFQZZHU1oeYQzTS4tqhDP9PvU7RX+rE/jrKOTDTgXGiCq2v919kSwoLS9q5Aq3YBZI3E9MLc2CzB1LJORhjoAxyXCNCydnoyv7D1Irjt+zPkLTdv4GeRLgxD/4b81LWgYMwnmm8nh1C0hiJqlEUYx0jee2yC4gXk3nh3CV7aDBmfYUFLEPa7GT89JnVK5XG2CRRdKr7RB1ISJOqmTMuzb4veapLzZtfiKfEOADeShraSMbMY5sEUltdJjhgXTJdyuhy/x4+y6d1/asPfwNv+83v",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_pentip_589896.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "pentip",
+   "seed": 589896,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 55.788,
+    "t1": 69.122
+   },
+   "knobs": {
+    "work": "nga:46114",
+    "ink": "gold",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqlVD1v1EAQvf0HN+OI2t5xqM8369Deh8+0IXe+Ix1KuDuFDgQJSY1QEgQFHVEaKgQSFRJNJCQilB+BFNLSQEMXCcGs1+e7iPBtbeH1jHfem/dmK1VVObtU+Y5kkk6W9ZMlqvyQJkv75TsCcfkdF24k17DYevNP3u/rWhHKHp18+hIXhS4uH5/uQxFCHi7rRvGO9Vg3oKjSimkpxAhBymGMsr1CZcisprSY14KQ2qlZMcrHc9H+lhf6M/moJV8FUtTC0AGogLiXjm56SksIdLr2+euH8dNQSwJ4nYcn307fcJdVjmT8bGv82HBNCRhshtyNuYmSloMPoWYRYstQ13JB6QCG1E11y4CPyldYN9SKselJK+xfTUtf+aD8n/ECq0XJq2tcCACTGjiZ4MKQTRtQ5yHopb2EOQ+B0pS0QpKGAwoqvrp78PGB6ELdy/HtwcHxyfZhWPE64erAjHc3j7ZoEYSIboXjWzkXIAisAYpCvrLbINerekaLnMXkC5DK06YJHgskmHCUAwu0llc2GvY7E70UalFk2oGClDsWYcaWHLk0W5eXd7BWlMN4vPNqgA33u9l5vb91mEp7QfN4++XmuzVrKo91RLlkng3JqhNGlGNGAe/o2JWThYBcIbGKfHEh6Q9yQnKOFUgnSWJkNS0MPZ+JWNlolFle1mlyAkW6JEJRWCguugTkwOdN0wIjDwHaLWEDnWnlSe9vwuQvvrS399YrLc0tMzMFetrqXD44z11/vmQoKlVweiWd/sb6aH2FHIzdo7vcyZw9FMmQhkmroKkCr3SOQ8LMDqS1ZZuTJhYKwhSklWMGsIykbEtqtgv+hFeAOoJZnH9L8xf3hg7bHE0MPMeJabM/xVCneimlkEomF5qcwguZgwFhpsUQDiGawb3+i+11cGnpJqVDmd/88A7JBUhaVae8/lOvMz3RJHBnR0/7MJ1K09YzvFhPLSrbAmEVOO7xwvWC11zbNseFAIT+8407BfiLPT3fcyGZXK5rmBz4D7y+A+LJvnQ=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
@@ -3342,7 +3408,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "morph": 24,
    "pentip": 5,
@@ -3354,10 +3420,10 @@
   "subjects": {
    "morph": 24,
    "pentip": 5,
-   "pens": 0,
-   "gears": 0,
+   "pens": 8,
+   "gears": 4,
    "reveal": 159,
-   "mystery": 10
+   "mystery": null
   },
   "extra": [
    "gears",
@@ -3365,6 +3431,8 @@
    "pens",
    "pentip"
   ],
-  "winners": []
+  "winners": [
+   "mystery"
+  ]
  }
 }
