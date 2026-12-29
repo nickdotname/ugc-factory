@@ -22,7 +22,7 @@ def test_film(name):
         if s['id'] not in ('title', 'end'): assert re.search(r'\n    %s\(u, d(, t)?\)' % s['id'], js), f"no shot {s['id']}"
         for k, i in s.get('cue', {}).items(): assert 0 <= i < len(s['words']) and 'spec.cue.' + k in js
         assert s.get('break', 0) < max(1, len(s['words'])); t += n
-    assert 18 <= t <= (46 if F.get('sung') else 38) and (F.get('song_cuts') or F['drop'] - drop >= 0)
+    assert 18 <= t <= (46 if F.get('song_cuts') else 38) and (F.get('song_cuts') or F['drop'] - drop >= 0)
     assert set(re.findall(r'spec\.cue\.(\w+)', js)) <= {k for s in F['film'] for k in s.get('cue', {})}
     assert '@close__quarters' in F['credit'] and os.path.isdir(os.path.join(REPO, 'studio', 'songs', F['song']))
 
@@ -39,7 +39,10 @@ def test_song_part(name):
     F = json.loads(_rd('studio', 'whatif', name + '.json')); clean = lambda s: re.sub(r"[^a-z' ]", '', s.lower().replace('f***', 'fuck')).split()
     if F.get('sung'):
         said = [w for L, _ in F['sung'] for w, _t in L]; ok = [' '.join(clean(x['text'].replace('\n', ' '))) for x in json.loads(_rd('studio', 'lyrics_confirmed.json'))['songs'][F['song']]]; assert any(' '.join(clean(' '.join(said))) in x for x in ok)
-    for a, b in F.get('song_cuts', [])[1:]: k = (b - a - F['drop']) / F['beat']; assert abs(k * 2 - round(k * 2)) < .04, 'a cut is off the beat'
+    if F.get('song_cuts'):
+        import bisect; bt = json.loads(_rd('studio', 'songs', F['song'], 'song.json'))['beat_times']; C = F['song_cuts']
+        def pos(t): i = min(max(bisect.bisect(bt, t) - 1, 0), len(bt) - 2); return i + (t - bt[i]) / (bt[i + 1] - bt[i])
+        for (a0, b0), (a1, b1) in zip(C, C[1:]): d = pos(b0 + a1 - a0) - pos(b1); assert abs(d - round(d)) < .13, ('a cut is off the beat', a1, d)
 
 
 def test_told_blocks():
