@@ -29,7 +29,7 @@ def eye(d, cx, cy, r, shut, col, back):
         P = [(cx - r + 2 * r * i / 40, cy - r * .62 * math.sin(math.pi * i / 40)) for i in range(41)]; Q = [(cx + r - 2 * r * i / 40, cy + r * .62 * math.sin(math.pi * i / 40)) for i in range(41)]; d.polygon(P + Q, fill=col); d.ellipse([cx - r * .42, cy - r * .42, cx + r * .42, cy + r * .42], fill=back); d.ellipse([cx - r * .02, cy - r * .26, cx + r * .20, cy - r * .04], fill=col)
 
 
-def cards(im, a, b, y0=1120, y1=1560):
+def cards(im, a, b, y0=1165, y1=1575):
     """A is blue, B is orange. Nothing asks for a vote: the two ways on just stand there."""
     s = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(s)
     for x0, let, words, col, dark, shut in ((56, 'A', a, (38, 112, 232), (12, 40, 108), True), (554, 'B', b, (244, 112, 28), (118, 40, 6), False)):
