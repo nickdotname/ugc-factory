@@ -1,0 +1,3 @@
+  over at: [6.2]
+  together: 6 swings, most in one second 6 (limit 6) biggest 103%
+out/schrodinger-vs-heisenberg.mp4 worst share >3 flashes/s: 27% at 6.8s; frames over 25%: 6 | >=3: 45%
