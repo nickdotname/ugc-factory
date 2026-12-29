@@ -1,4 +1,4 @@
-# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE".
+# Samples of style made (scripts/build_made.py, studio/madein/). Runs only on pushes to swarm-earth-try; first line of the commit message: "ground PLACE", "read PLACE".
 # Results: branch swarm-earth-out. Nothing is posted.
 name: made-try
 on:
@@ -25,3 +25,21 @@ jobs:
           url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"
           git clone -q --depth 1 --branch swarm-earth-out "$url" o 2>/dev/null || { git init -q -b swarm-earth-out o; git -C o remote add origin "$url"; }
           cp out/* o/; git -C o add -A; git -C o commit -qm "ground $P"; git -C o push -q origin swarm-earth-out
+  read:
+    if: startsWith(github.event.head_commit.message, 'read ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {M: "${{ github.event.head_commit.message }}", T: "${{ github.token }}"}
+        run: |
+          P=$(printf '%s' "$M" | head -1 | cut -d' ' -f2 | tr -cd 'a-z-')
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          python -u studio/madein/read.py "$P" out
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch swarm-earth-out "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" o
+          cp out/* o/; git -C o add -A; git -C o commit -qm "read $P"; git -C o push -q origin swarm-earth-out
