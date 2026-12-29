@@ -7376,6 +7376,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_mower_920267.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "mower",
+   "seed": 920267,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 55.58,
+    "land": 13.9,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 523,
+    "at_the_line": {
+     "greedy": 0.993,
+     "nearest": 0.989,
+     "bounce": 0.698,
+     "rows": 1.0
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "campsite",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNq91E1v0zAYB3D1G7BUcG/iMnFsYqcITo1fMrFbmrdd60k0uXoHtnJzxJB6rKV9gYAG517g0/HE6dZyACExVXpkWbKd/H+x8gyenQz+VMOAZxlUlgQwZ4GPAzaOKPJoea4FksW7TY4kJjrHUhC1hNGPSrzolrASWCIvYV6EgzkOKHIpfinFeM6JFHjOgugednrzO7IQbiSIhv0ELQRWaKxieBSWlWhrmg5ORs7IdVzXGY0Gf0n77/Wbi+ZM8iAN6RwF4DIFUcV5C5beVfNmSXS8c6mSqRJf9S6GU6ARn5JTXZIHF07uQ/PoiqfbFZMiNFXauxR8qBpcTB3Nha3rPbeu0HDSrCGAdV0AJ2whVecKTRwkOU64dYkDV87AtehcSH6L29KPxGl7w2TR6TRCasWO66Kdi1hXtXO1nOi1MJ1LmN615LrkeiX2LsIu965QL0XDsLQu1bvg1AV+cI01PPzo95Ueuq7F3rWOt71rBa54W1uXsC5hXfHrthaXOxfRvev72XZF5YGrIeToru6+LnsXvHR54LoQBly1TQiuCua8CQ9dgXVx68qsC3oFuOL2Y6r2Lm5Kom8eXfzpXSfWlaUZo+CK8q6JUQLNzQvEW10JU7wxVWgwUTd8A2GqvK1oUoQQRnc5iSZexL0EjkCBS0xNRSSPmwrui6u7cBMj+aO8XV+pGDoG9I3p1+tPt/BvVmIjxler4kudNQcu9+ldjot9P/B9b+Q7jsteaeElHpp5zsRxIHyEXKgZcibQAwlM3G5p6Piea8t3u3HYbcBT64omdDj7PG16l+fM0PPFh9i6ogl+sfg5Nf/j+gV6g3il",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -7878,14 +7926,10 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ],
    "floor": [
     "plain",
