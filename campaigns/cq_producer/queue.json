@@ -95,9 +95,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c6e45d7b-0abc-483d-8487-794d70358d37",
           "last_error": null,
           "scheduled_for": "2026-12-30T12:30:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the whole session of Prologue: Before as a city. every building is a track, every window is a hit\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
