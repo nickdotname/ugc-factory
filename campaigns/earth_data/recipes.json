@@ -9698,6 +9698,221 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_duel_718355.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "duel",
+   "seed": 718355,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "pair": "lighthouses_ski",
+    "mode": "duel",
+    "reveal": 292,
+    "winner": "lighthouses",
+    "tally": [
+     31,
+     15
+    ],
+    "seconds": 14.3,
+    "source": "Lighthouses: OpenStreetMap (ODbL); Ski areas: OpenStreetMap (ODbL), 2026",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "lighthouses_ski",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "print": "eNrN00tOwzAQBuDjcQIeEhdoxQWouACQA1SQrBEo2ZM2zo5Xid0tUusxG0A86ukNEmbspA0IseJRy1LHqSz/X8ZBgzjHco48jPW1W1qcyXooSeveddRTcHobFWOElzy+r+ws1/MKwSoAsGDRgAG0GpSGMZQItItrpWOl0fCKl1LCmE/TBi3Qc1u6wytsJeGNUFf00P3Wfy0TUuC6Ln14bGoK/xMuoYFl3vUqBkUybFy6SPpCLlxaCi2LrO2aKh+/dJkXg97A/7goVdtF07RchSzt0tUdCli4RvFBDgsXTMTStRyW+2V8qTOR8XC7/spVfnY97HkXzqgRdn0Y9jPRSUNJBz0nw1HQOw97wrsMtFzVp35Bcw//2EUXj134tesmMa8U2G6k2+RaOwky77rb6Z6Hm7ULDi/24lGyWi7DlwXvK7TsUuziiU8BuyjtG384+1l0NIi7acT9ekl2ByH3yyWk9xBeRfEk9/dOTFU8VcJxFBU0JznvWhHXY3BW94sD77Ir3Eoj4Vwd5+o0ruPLIByJb1xqlV1p43r+6IJfdL0DcnnNPQ==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_duel_297942.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "duel",
+   "seed": 297942,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "pair": "pizza",
+    "mode": "duel",
+    "reveal": 501,
+    "winner": "dominos",
+    "tally": [
+     37,
+     12
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "pizza",
+    "palette": "night",
+    "order": "sweep",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrF1EtOwzAQBmA5qF1nJj2APZMWwSp1mn1BJBJLsmhZkoIosEJwgYK4AOIkvSF2mhf0pUqURl7Ysjz2p38U4YJYNzBkHZpPazZLL5127ujrkpUEUIl3TvqY0z6iBEeikAQECgBwQJqpT2YmgEYvzGapGSSIzpR0mO/a+o45S4yKiuvMWdeOfI6sbbnFVvFteOpOY4srrF2BdQmJ+UvG3duLwuVCazb20tLlRu23Ue0KCHXtgh8uskcO4+LcRbRwqSIv63qN/YxL1/XFo6dLV+sj+aTKhdkJrnE18jKFFKHCivlXrnCDSxNKXHZ1bmKhSteTN5iEuSs2rnmv4TrFs2YfVqEA/INrUx/q1XktuaIqr3kvaj1j5bqS0YpmQyLi2kWHdInfLq5dWeIE61yDZl7V7WTykgfpw7D479k+JEeZgQuXP8ld+YPbswf/nv0sORraPmy/J5PQuGjh6nc9XeRlijAG7A0tGTiO0thPTZE95rXNBXt37Z7XNzE8uDs=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s03_duel_341897.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "duel",
+   "seed": 341897,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "pair": "most_dairy_queen",
+    "mode": "most",
+    "reveal": 389,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 16.53,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "most_dairy_queen",
+    "palette": "night",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrd01FuwjAMAFDlBtigfW/OBUYctm9ac4FSsxOUI7Drz0lKySYhbUJTEVY+4iR29ZTGLcBdG0tmjpzDUkAvFi2DbcEY5SSxSOdpDfAMDjnKjoKlmKrIe5sHn6vQuth6OrbI9dO3gMpiGWNcSW8dv3cF5gQByi7P8ZuLhUOuQsoumlzuzl0blebsWom2Fxf6aEWxqVzhzy43k8tvVPfRXPwK8KR6SEy/JtuyDv1UdXbh/bqwdqlFL1y5Bkub7Ho/9jux3VtcMKPr41O3eHGZpLjeNLlUa5cd++lC8vm/dXnRXmWBwOz3ZTdWuw7D0I2uk80n16o9daOLKDGtSXqVS5YtFuAjuF7+y/UFlA6kmw==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_duel_322959.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "duel",
+   "seed": 322959,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "pair": "most_quakes",
+    "mode": "most",
+    "reveal": 496,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 21.0,
+    "source": "USGS, M2.5+ earthquakes 2016-2025"
+   },
+   "knobs": {
+    "pair": "most_quakes",
+    "palette": "night",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrt1FFqwzAMAFByg0kd+06lHWCWdILG3v/A2QFGuyPs/LWStHY/OshX2zGjGGRbwg9MuiforsXGWE2nUVJAijGnnUDZgmXMJ0mUAlEA7KFDLan6CnoVMQuT8FSF3iUg9F51LvcAmhfngMv+y/jlqqtilUvVWpdGDnTNRY/morPLskl1sWrjIl7lKj2I/NvewMU6WEB+O7li/v6qLou5ukTu14XUutLuwsWWk590F75mFk2P4vIbNq50SMPJ9Tx+jof36tqnIf4BF7z8tC6zfUkX10aBh9JhdlF5r0JYLtz71vgxvVsUn7dU/xX/riaOGTKhMQ==",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s02_duel_120716.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "duel",
+   "seed": 120716,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "pair": "subs",
+    "mode": "duel",
+    "reveal": 520,
+    "winner": "subway",
+    "tally": [
+     13,
+     38
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "subs",
+    "palette": "night",
+    "order": "sweep",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNrF1E9LwzAUAHA2UCvz0BfL8CIsL+rEeTEFhYmHdgPBk8rw7JzzvoE9Tw+Kt7lddpSd5kfYV+hH2KfxdWmXVp2CyFpCSUjz59f3kowJmXmF2ULa6qFm3m3uXOBg9aFpAsPaloN2sd4ExgqQLfCsiYxxhGAUSoEHVGU0ypJCUFMKKNCcFZSqN5i/Ql+goEHBWhA94dI4nSHaybQnY/5T+dnlKheiclFFucyGb7RnruWz3l3MtZ1w8biL3toFQH+D8TRcKl4UnakL17kMXbd+rvusXa8vG62Z67TcHWUjF+NPuU7CpZdGIZEhX7zLCl0icPHAhTHXaMnRrs23AdOuidGKuboU8W/yEBjFK5U8TLiQy08u4xpjLt+oa9da1wPtul85BxWvSKYglMksFZc7L16NyIXatdoRpnaNs/yrC8ykS6Zzb1iu0OeLh+dLxl2WAzGX/ZsrES8ziJc+botyAdq0LibzMEjFYHsVv9R7322j5dLGrHJ/cDKc7D3alIcgr477k/3heHohVMlV6nnFG+WqWg4ld01dIPmGd9TwDi/hr64PKQ7SfQ==",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
