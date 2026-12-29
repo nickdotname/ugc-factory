@@ -170,8 +170,8 @@ def dress(p, i, n, V, ride):
 def join(a):
     import glob, lens
     os.makedirs(a.out, exist_ok=True); ride = Ride(); n = json.load(open(glob.glob(a.parts + '/count.json')[0])); V = json.load(open('%s/audio/mix_%s/mix.json' % (a.have, a.voice)))['voices']; g = lambda i, v: cv2.imread('%s/f_%05d_%d.jpg' % (a.parts, i, v))[..., ::-1]; h, w = g(0, 6).shape[:2]; k = w / 1080; mp4 = a.out + '/pizza.mp4'
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (w, h), '-r', str(FPS), '-i', '-', '-i', '%s/audio/mix_%s/mix.flac' % (a.have, a.voice), '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-maxrate', '20M', '-bufsize', '30M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', '44100', '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
-    for i in range(N):
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (w, h), '-r', str(FPS), '-i', '-', '-i', '%s/audio/mix_%s/mix.flac' % (a.have, a.voice), '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-maxrate', '20M', '-bufsize', '30M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', '44100', '-movflags', '+faststart', '-shortest', mp4], stdin=subprocess.PIPE)
+    for i in range(min(N, a.until or N)):
         s = shows(i); f = [g(i, v).astype(np.float32) / 255 for v in s]; f = [lens.grain(x, i, k) if v == 6 else x for x, v in zip(f, s)]; x = f[-1]
         if len(s) == 2:
             c = [q for q in ORDER if K[q] <= i][-1]; u = (i - K[c] + 1) / SWEEP; u = u * u * (3 - 2 * u); X = -40 * k + (w + 80 * k) * u; q = np.arange(w)[None, :, None]; m = np.clip(X - q, 0, 1); x = f[1] * m + f[0] * (1 - m); d = np.abs(q - X) / k; x = x + np.exp(-(d / 4.5) ** 2) * 1.2 + np.exp(-d / 26) * .30 * np.array([.85, .95, 1])
@@ -181,4 +181,4 @@ def join(a):
 
 
 if __name__ == '__main__':
-    q = argparse.ArgumentParser(); q.add_argument('do'); q.add_argument('--hits'); q.add_argument('--frames'); q.add_argument('--size', type=float, default=100); q.add_argument('--spp', type=int, default=8); q.add_argument('--out'); q.add_argument('--parts'); q.add_argument('--voice', default='guy_dry'); q.add_argument('--have'); q.add_argument('--crf', type=int, default=16); a = q.parse_args(); {'draw': draw, 'join': join}[a.do](a)
+    q = argparse.ArgumentParser(); q.add_argument('do'); q.add_argument('--hits'); q.add_argument('--frames'); q.add_argument('--size', type=float, default=100); q.add_argument('--spp', type=int, default=8); q.add_argument('--out'); q.add_argument('--parts'); q.add_argument('--voice', default='guy_dry'); q.add_argument('--have'); q.add_argument('--until', type=int); q.add_argument('--crf', type=int, default=16); a = q.parse_args(); {'draw': draw, 'join': join}[a.do](a)
