@@ -4291,6 +4291,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "full_ride",
+   "file": "full-ride_s02_skit_223751.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "skit",
+   "seed": 223751,
+   "window": [
+    72.281,
+    82.77
+   ],
+   "plan": {
+    "t0": 72.281,
+    "t1": 82.77,
+    "hit": 77.717,
+    "moment": "full-ride.3",
+    "line": "Like to keep it cool, 68 degrees up in this bitch",
+    "explicit": true,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "full-ride.3",
+    "script": "full-ride.3#1",
+    "room": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "print": "eNp9lH9MW1UUx7tpgPJ+jH9cnEBhxCxjyohGw/gx/AMcDT+2OR3jt38IK8xJyIQC6pYihXXImjLa0jqEFigFxmJb2FoK6mPA5L0y1j9E6XvFsD+WGPqQaeIf6qt472uBYIjJzcs5ueeedz/3fM9BZDQq82Cqef4LbBJTkShcHrSZSjNNFGudJSYmSs34H69wjxe4xQXf+ATa5AivMSNgyRwgGFOBs55cA/xCt8NOPGfGoQtTtWbHnji7xrseTNdKN3ThhjX+CFlZpr5UE7RBpOddB7Q77dkX5TaR4MELdfAaTY7z6YJVXPAgAt4qssm8XHbYjZtSZSTaRKLtH/xZKveI7aWGtZfq6LHICBUipa+6/DjBHSA43AK+LL92XHzGmzbgSutnEqwcPrPp31jkNn72b2z6x70nvXeob0aZxUcbm9Rb8Aj7/HBjqYXms7GY9dCSjuNTsbhlMPS1pK+DaX2odqJKyuLBLTK1tiWGCEZit+w5HVzwAsRIgd6ZbqFwC8gmdPcKn/WI242scOz2Oz3CZ71hTyqZGKI9594NVU88M6TIs3Io+VfJ4Ei7uauoj4lx+wMs8Edu3w4X/yPRrDd3wFVs9iZYWXwpwLUIuea8ed4p+tGUD3K53ofxvn3dSV8ZKP5BfOGdJ8a6A6l8uKUzNPbIqC0AQkeZHZeuU+n8Fmbw5NTKow1bXOpl8bngBQ4QnmO1dLQFxIDkk2/eKZrTgy0qhiiUAcZe4W/tgIXdd1O4ClxlqKOTevGh7+Nu4ZOeNlsVg00jMhrZpUPP3jrUMJub6xyU4srmH1Tu3V9XvCNUt3PKtZAiA2dhfECNAVlKCjJKtnT4andGc8SWDtWa+RItpgpqL7vapD+7o8PlTDuvw/tAh2PHD48d4XXY3AVECBYRWg7coSIgQoE79HX7Kbu4sPbYVcEqJkh6b76txhNfQRIgErm+/i0TfCtYLDdvQwMUzg9eHulwxjcPpzSPpN4CZVVkteiS5fqsOj0vPGdO/3CR1nmG8AUzBPNsyW86UCzoho9PwgK5HUByuNVc1AnrK7wCDtJRGkciwWFGMvyKL9o4mA5U10eKLLq4ypSZ7k8kClIEkhAFNb3C3xuHRbyQQszCVWXDaZjQi00XypRhTB/4i/TlOUzVHua+OZlI+ELOgftDBB6HDagIQPGAHGJ0xqv1yeqRVHhQJ5Yr8mvr86WKM+AmtuEPTRPZGv1ncIvDrPpGra7Utt1TgIgRQfsnzMihRg7pHwavgcjJ4wQZbaFfkYN3WE4wgLCho5oqxeASKAcmA65Ypiy43OxGYj2JBBtmCvtFQycIjAcH2dDZSIOy6pqlpeBtVy61cHsgX9HKhkgkH5GgOpN1UkkZcT6/fOEasz45ID1VvjcXvjdXQ36tJMCF2hoqNbqslguf8lyoVSKVSkp2cbkSof0jz8UKTRMxkIsSETRmpHiueZ7LcUhdeePeD0EuUJqepC8+Xw1wIX1hT3Wek4K+g4Mc4JIpj941qsWZTshlu6BtYEPqJZd5ror6i9UWyKVk1qfGAdf/9Bfy3/7i5/x3K/88Bf21vuJ1UqO7+itve853dk3vd2zP+ZaU2OTtOf/lrjnfcNq0M+c7HMsZwf7KqdAMpMcNvNEa6C/3Adhflv1aVE3fLxbA/gqPc9RTRdWzbPVDtnqOzetry/z+762Zs4aq/wXc9Z7J",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4509,12 +4548,14 @@
     "notta-problem.1",
     "myth-of-sisyphus.1",
     "fixation.2",
-    "fixation.3"
+    "fixation.3",
+    "full-ride.3"
    ],
    "script": [
     "notta-problem.1#1",
     "myth-of-sisyphus.1#1",
-    "fixation.3#1"
+    "fixation.3#1",
+    "full-ride.3#1"
    ],
    "room": [
     "mint",
@@ -4629,11 +4670,10 @@
   },
   "skit": {
    "moment": [
-    "fixation.2",
-    "fixation.3"
+    "full-ride.3"
    ],
    "script": [
-    "fixation.3#1"
+    "full-ride.3#1"
    ],
    "room": [
     "mint",
@@ -4644,7 +4684,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": null,
    "skit": null,
@@ -4652,7 +4692,7 @@
   },
   "subjects": {
    "sides": 2,
-   "skit": 1,
+   "skit": 2,
    "type": 3
   },
   "extra": [],
