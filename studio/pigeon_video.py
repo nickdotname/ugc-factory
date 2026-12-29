@@ -31,7 +31,7 @@ def words(k):
     if k in _L: return _L[k]
     t, s = SAY[k]; out = []; c = font('jetbrains-mono', 38); f = font('Newsreader', 96); d = ImageDraw.Draw(Image.new('L', (8, 8))); sp = d.textlength(' ', f); ws = s.split(); w = [d.textlength(x, f) for x in ws]; x = (W - sum(w) - sp * (len(ws) - 1)) / 2
     def layer(draw):
-        im = Image.new('L', (W, H), 0); draw(ImageDraw.Draw(im)); a = np.asarray(im, np.float32) / 255; sh = np.maximum(cv2.GaussianBlur(a, (0, 0), 9), cv2.GaussianBlur(a, (0, 0), 3) * .8); return a, np.clip(sh * 1.25, 0, 1) * .62
+        im = Image.new('L', (W, H), 0); draw(ImageDraw.Draw(im)); a = np.asarray(im, np.float32) / 255; sh = np.maximum(cv2.GaussianBlur(a, (0, 0), 7) * 1.5, cv2.GaussianBlur(a, (0, 0), 3) * 1.1); sh = np.clip(sh, 0, 1) * .62; wide = np.clip(cv2.GaussianBlur(a, (0, 0), 34) * 1.9, 0, 1) * .55; return a, 1 - (1 - sh) * (1 - wide)          # a tight shadow, and a broad dim one for pale pavement
     ck = '  '.join(t) if 0 else t; out.append((0.0, *layer(lambda q: [q.text((W / 2 - (len(ck) * 27) / 2 + i * 27 + 13, 330), ch, font=c, fill=255, anchor='mm') for i, ch in enumerate(ck)])))
     for i, (a, b) in enumerate(zip(ws, w)): out.append((.12 + .13 * i, *layer(lambda q, a=a, x=x: q.text((x, 436), a, font=f, fill=255, anchor='lm')))); x += b + sp
     _L[k] = out; return out
