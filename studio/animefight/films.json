@@ -1,4 +1,258 @@
 {
- "movie": {"script": "movie.py", "titles": "titles.py", "name": "alien-invasion", "frames": 360, "parts": 6, "nowords": true, "sheet": "10,40,70,90,115,130,150,175,200,230,265,285,300,320,340,355"},
- "tesla": {"script": "tesla.py", "titles": "titles3.py", "name": "tesla-vs-edison", "frames": 396, "parts": 6, "sheet": "8,30,48,62,82,100,120,140,166,192,214,232,244,256,268,282,305,313,325,345,380"}
+ "movie": {
+  "script": "movie.py",
+  "titles": "titles.py",
+  "name": "alien-invasion",
+  "frames": 360,
+  "parts": 6,
+  "nowords": true,
+  "sheet": "10,40,70,90,115,130,150,175,200,230,265,285,300,320,340,355"
+ },
+ "tesla": {
+  "script": "tesla.py",
+  "titles": "titles3.py",
+  "name": "tesla-vs-edison",
+  "frames": 396,
+  "parts": 6,
+  "sheet": "8,30,48,62,82,100,120,140,166,192,214,232,244,256,268,282,305,313,325,345,380"
+ },
+ "schrodinger": {
+  "script": "schrodinger.py",
+  "titles": "titles5.py",
+  "parts": 6,
+  "name": "schrodinger-vs-heisenberg",
+  "frames": 276,
+  "t0": 33.78,
+  "song": "myth-of-sisyphus",
+  "title": "MYTH OF SISYPHUS",
+  "accent": [
+   18,
+   120,
+   110
+  ],
+  "end_at": 238,
+  "bars": [
+   [
+    6,
+    40,
+    "SCHR\u00d6DINGER",
+    [
+     18,
+     120,
+     110
+    ],
+    "$1935$",
+    52,
+    "#bff5e8",
+    -1
+   ],
+   [
+    44,
+    84,
+    "HEISENBERG",
+    [
+     40,
+     70,
+     190
+    ],
+    "$\\Delta x\\,\\Delta p \\geq \\hbar/2$",
+    62,
+    "#cfe0ff",
+    1
+   ],
+   [
+    96,
+    134,
+    "SUPERPOSITION",
+    [
+     18,
+     120,
+     110
+    ],
+    "$i\\hbar\\,\\partial\\psi/\\partial t = \\hat{H}\\psi$",
+    58,
+    "#bff5e8",
+    -1
+   ],
+   [
+    180,
+    214,
+    "ALIVE",
+    [
+     214,
+     110,
+     20
+    ],
+    null,
+    0,
+    "#fff",
+    1
+   ]
+  ],
+  "sheet": "6,24,56,76,100,120,142,157,161,168,180,196,208,252"
+ },
+ "galileo": {
+  "script": "galileo.py",
+  "titles": "titles5.py",
+  "parts": 6,
+  "name": "galileo-vs-aristotle",
+  "frames": 264,
+  "t0": 3.23,
+  "song": "hair-of-the-dog",
+  "title": "HAIR OF THE DOG",
+  "accent": [
+   150,
+   35,
+   45
+  ],
+  "end_at": 232,
+  "bars": [
+   [
+    36,
+    62,
+    "ARISTOTLE",
+    [
+     170,
+     120,
+     30
+    ],
+    "$\\mathrm{heavy\\ falls\\ first?}$",
+    52,
+    "#ffe7ae",
+    1
+   ],
+   [
+    65,
+    96,
+    "GALILEO",
+    [
+     150,
+     35,
+     45
+    ],
+    "$1590$",
+    52,
+    "#ffd0c8",
+    -1
+   ],
+   [
+    100,
+    140,
+    "FREE FALL",
+    [
+     150,
+     35,
+     45
+    ],
+    "$d = \\frac{1}{2}\\,g\\,t^{2}$",
+    70,
+    "#ffffff",
+    -1
+   ],
+   [
+    150,
+    180,
+    "THEY LAND TOGETHER",
+    [
+     150,
+     35,
+     45
+    ],
+    null,
+    0,
+    "#fff",
+    1
+   ],
+   [
+    190,
+    228,
+    "AND YET IT MOVES",
+    [
+     150,
+     35,
+     45
+    ],
+    null,
+    0,
+    "#fff",
+    -1
+   ]
+  ],
+  "sheet": "6,28,48,80,110,134,145,149,160,175,196,216,240,258"
+ },
+ "darwin": {
+  "script": "darwin.py",
+  "titles": "titles5.py",
+  "parts": 6,
+  "name": "darwin-vs-lamarck",
+  "frames": 288,
+  "t0": 9.6,
+  "song": "subway-maintenance",
+  "title": "SUBWAY MAINTENANCE",
+  "accent": [
+   40,
+   100,
+   60
+  ],
+  "end_at": 248,
+  "bars": [
+   [
+    46,
+    84,
+    "LAMARCK",
+    [
+     200,
+     100,
+     15
+    ],
+    "$1809$",
+    52,
+    "#ffe0a8",
+    1
+   ],
+   [
+    89,
+    110,
+    "BABY: NOT STRETCHED",
+    [
+     200,
+     100,
+     15
+    ],
+    null,
+    0,
+    "#fff",
+    -1
+   ],
+   [
+    115,
+    154,
+    "CHARLES DARWIN",
+    [
+     40,
+     100,
+     60
+    ],
+    "$1859$",
+    52,
+    "#d8ffd8",
+    -1
+   ],
+   [
+    202,
+    240,
+    "NATURAL SELECTION",
+    [
+     40,
+     100,
+     60
+    ],
+    null,
+    0,
+    "#fff",
+    1
+   ]
+  ],
+  "sheet": "6,30,60,78,98,120,146,157,161,172,190,215,232,270"
+ }
 }

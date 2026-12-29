@@ -15,6 +15,6 @@ else:
     T=H+'/'+F['titles']
     out=[(f'out/{F["name"]}.mp4',{})]+([(f'out/{F["name"]}-nowords.mp4',{'NOWORDS':'1'})] if F.get('nowords') else [])
     for dst,env in out:
-        run(T,'fr',dst,env={**os.environ,**env})
+        run(T,'fr',dst,env={**os.environ,'FILM':name,**env})
         r=subprocess.run([sys.executable,H+'/flashcheck.py',dst],capture_output=True,text=True,check=True).stdout; print(r); open(dst[:-4]+'.flash.txt','w').write(r)
-    run(T,'fr',f'out/{F["name"]}-sheet.jpg',F['sheet'])
+    run(T,'fr',f'out/{F["name"]}-sheet.jpg',F['sheet'],env={**os.environ,'FILM':name})
