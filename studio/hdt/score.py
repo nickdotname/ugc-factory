@@ -107,10 +107,11 @@ def main():
         for p in P:
             if st(p) not in J.get('patches', []): L += [cv2.resize(f, (18, 32), interpolation=cv2.INTER_AREA).astype('f4').mean(-1) + 6 for f in read(p)]
         L = np.stack(L); t = np.arange(len(L)) / 30; k = np.max([a * np.clip((t - x + .2) / .2, 0, 1) * np.clip((y + .2 - t) / .2, 0, 1) for x, y, a in J['steady']], 0); G = np.clip(uniform_filter1d(gaussian_filter(L, (0, 1, 1)), 13, axis=0) / gaussian_filter(L, (0, 1, 1)), .55, 1.8) ** k[:, None, None]; gain = lambda i: None if k[i] == 0 else cv2.resize(G[i].astype('f4'), (1080, 1920), interpolation=cv2.INTER_CUBIC)[..., None]
-    for p in P:
-        if st(p) in J.get('patches', []): continue
+    Q = [p for p in P if st(p) not in J.get('patches', [])]; ends = [st(p) for p in Q[1:]] + [J['frames']]
+    for p, end in zip(Q, ends):                                                # a piece gives way to the next one that starts inside it
         assert st(p) == i, (p, i)
         for f in read(p):
+            if i >= end: break
             f = over.get(i, f); o = c(i); g = gain(i) if gain else None
             if g is not None: f = np.clip(f * g + .5, 0, 255).astype(np.uint8)
             if o is not None: m = np.flatnonzero(o[..., 3].any(1)); s = slice(m[0], m[-1] + 1); al = o[s, :, 3:].astype('f4') / 255; f = f.copy(); f[s] = (f[s] * (1 - al) + o[s, :, :3] * al + .5).astype(np.uint8)

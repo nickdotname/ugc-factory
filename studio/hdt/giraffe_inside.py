@@ -29,13 +29,20 @@ def make_muscles(side='far'):
     return np.concatenate(V_), F_, np.concatenate(A_), np.concatenate(T_)
 
 
+def thread(C, R, id_):
+    """Round threads through the points C (many at once, id_ says which belongs to which): a ring of six round every point."""
+    a = np.r_[False, id_[1:] == id_[:-1]]; b = np.r_[id_[1:] == id_[:-1], False]; mid = (a & b)[:, None]
+    for _ in range(5): C = np.where(mid, .25 * np.roll(C, 1, 0) + .5 * C + .25 * np.roll(C, -1, 0), C)
+    t = np.where(b[:, None], np.roll(C, -1, 0), C) - np.where(a[:, None], np.roll(C, 1, 0), C); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-9; e = np.where(np.abs(t[:, 1:2]) < .8, V(0, 1, 0), V(1, 0, 0)); u = np.cross(t, e); u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9; w = np.cross(t, u); an = np.arange(6) * math.pi / 3; return (C[:, None] + R[:, None, None] * (np.cos(an)[None, :, None] * u[:, None] + np.sin(an)[None, :, None] * w[:, None])).reshape(-1, 3)
+
+
 def twig(r, tree, sv, sn, p, d, L, rad, depth, out, inset=.026, col=ART):
     """A vessel that walks under the skin and forks."""
     n = max(5, int(L / .022)); P = [p]; q = p.copy(); k = r.uniform(0, 6)
     for i in range(n): d = d + r.normal(0, .20, 3) + .10 * V(math.sin(k + i * .7), 0, math.cos(k + i * .7)); d /= np.linalg.norm(d); q = q + d * L / n; j = tree.query(q)[1]; q = sv[j] - sn[j] * inset; P.append(q.copy())
     P = np.array(P); P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-4]]
     if len(P) < 4: return
-    n = len(P); c = curve(P, n * 2); out.append(tube(c, np.linspace(rad, rad * .45, len(c)), 6, np.array(col) * r.uniform(.85, 1.25)))
+    n = len(P); c = curve(P, n * 2); x = np.linspace(0, 1, len(c)); out.append((c, rad * (1 - .55 * x) * np.clip((1 - x) / .08, .25, 1), np.array(col) * r.uniform(.85, 1.25)))
     if depth: 
         for m in range(r.integers(2, 4)): i = r.integers(max(1, n // 3), n); t = P[i] - P[i - 1]; t = t / (np.linalg.norm(t) + 1e-9) + r.normal(0, .65, 3); twig(r, tree, sv, sn, P[i], t / np.linalg.norm(t), L * r.uniform(.45, .75), rad * .6, depth - 1, out, inset, col)
 
@@ -80,7 +87,9 @@ class Innards(Body, Rig):
         def network(tag, starts, L, rad, depth, inset):
             out = []
             for p, d_, col in starts: twig(r, tr, sv, sn, p, d_, L * r.uniform(.7, 1.3), rad, depth, out, inset, col)
-            v, f, c = merge(out); dd, j = tr.query(v, 4); q = sv[j].mean(1); nn = sn[j].mean(1); nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9; over = np.einsum('ij,ij->i', v - q, nn) + inset * .7; v = v - nn * np.maximum(over, 0)[:, None]; far_ = np.linalg.norm(v - q, axis=1) > .09; bad = far_ & (over > -.04); f = [g_ for g_ in f if not any(bad[i] for i in g_)]; dd, j = tr.query(v, 4); wt = 1 / (dd + 1e-3); wt /= wt.sum(1, keepdims=True); q = np.einsum('nk,nkj->nj', wt, sv[j]); nn = np.einsum('nk,nkj->nj', wt, sn[j]); nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9; s.bind[tag] = (j, wt, np.minimum(np.einsum('ij,ij->i', v - q, nn), -.006)); s.add(tag, v, f, c, 1)      # nothing outside the hide
+            C_ = np.concatenate([q[0] for q in out]); Rd = np.concatenate([q[1] for q in out]); K_ = np.concatenate([np.tile(q[2], (len(q[0]), 1)) for q in out]); id_ = np.concatenate([np.full(len(q[0]), i) for i, q in enumerate(out)]); m = len(C_)
+            dd, j = tr.query(C_, 5); wt = 1 / (dd + 4e-3); wt /= wt.sum(1, keepdims=True); q = np.einsum('nk,nkj->nj', wt, sv[j]); nn = np.einsum('nk,nkj->nj', wt, sn[j]); nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9; dep = np.minimum(np.einsum('ij,ij->i', C_ - q, nn), -Rd - .004); F_ = [(a * 6 + k, a * 6 + (k + 1) % 6, a * 6 + 6 + (k + 1) % 6, a * 6 + 6 + k) for a in range(m - 1) if id_[a] == id_[a + 1] for k in range(6)]
+            s.bind[tag] = (j, wt, dep, Rd, id_); s.add(tag, thread(q + nn * dep[:, None], Rd, id_), F_, np.repeat(K_, 6, 0), 1)      # whole rings, always under the hide
         near = lambda q: sv[tr.query(q)[1]]
         st = [(near(neck_c(np.array(u)) + V(0, y * .2, 0) + o * r.uniform(-.1, .1)), V(r.normal(), 0, r.choice([-1, 1])) , (ART, VEN)[i % 2]) for i, (u, y) in enumerate((r.uniform(.03, .97), r.choice([-1, 1])) for _ in range(46))]; network('netneck', st, .34, .0052, 2, .020)
         st = [(near(V(r.uniform(-1.0, .6), y * .35, r.uniform(1.75, 2.45))), V(r.normal(), 0, r.normal()), (ART, VEN)[i % 2]) for i, y in enumerate(r.choice([-1, 1], 44))]; network('netbody', st, .36, .0055, 2, .020)
@@ -120,7 +129,7 @@ class Innards(Body, Rig):
             for j, (x, y) in enumerate(L_):
                 kk = k[j] if np.ndim(k) else k; Q = P[x:y].copy()
                 if kk <= .002: O[x:y] = V(0, 0, -30) + Q * 1e-4; continue
-                if tag in s.bind: jj, wt, dep = s.bind[tag]; nn = np.einsum('nk,nkj->nj', wt, no[jj]); nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9; O[x:y] = np.einsum('nk,nkj->nj', wt, sk[jj]) + nn * dep[:, None]; continue
+                if tag in s.bind: jj, wt, dep, Rd, id_ = s.bind[tag]; nn = np.einsum('nk,nkj->nj', wt, no[jj]); nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9; O[x:y] = thread(np.einsum('nk,nkj->nj', wt, sk[jj]) + nn * dep[:, None], Rd, id_); continue
                 if tag not in s.wt: s.wt[tag] = {}
                 w = s.wt[tag].get(j)
                 if w is None: w = s.wt[tag][j] = s.weigh(Q)
