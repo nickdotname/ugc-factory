@@ -48,17 +48,17 @@ def dress(ims, i, op, won):
     for a, xy in zip(ims, at): im.paste(Image.fromarray(a), xy)
     d = ImageDraw.Draw(im, 'RGBA'); W = (255, 255, 255); K = (10, 14, 18); Y = (255, 200, 40)
     for nm, (x, y) in zip(ROOMS, at):
-        v = float(op[nm][i]); y1 = y + (846 if y == 0 else 646); cx = x + 269; w = nm in won and i >= won[nm]; first = won and nm == min(won, key=won.get)
-        d.text((cx, y1 - 88), NAMES[nm], font=F(38), fill=W, anchor='mm', stroke_width=5, stroke_fill=K)
-        d.text((cx, y1 - 22), ('%d%%' % round(v * 100)), font=F(86), fill=Y if v >= LINE else W, anchor='mm', stroke_width=7, stroke_fill=K)
-        b = (x + 60, y1 + 38, x + 478, y1 + 60); d.rounded_rectangle(b, 11, fill=(10, 14, 18, 220)); 
-        if v > .03: d.rounded_rectangle((b[0] + 4, b[1] + 4, b[0] + 4 + (b[2] - b[0] - 8) * v, b[3] - 4), 7, fill=Y)
+        v = float(op[nm][i]); y1 = 268 if y == 0 else 1000; cx = x + 269; w = nm in won and i >= won[nm]; first = won and nm == min(won, key=won.get)
+        d.text((cx, y1), NAMES[nm], font=F(38), fill=W, anchor='mm', stroke_width=5, stroke_fill=K)
+        d.text((cx, y1 + 62), ('%d%%' % round(v * 100)), font=F(84), fill=Y if v >= LINE else W, anchor='mm', stroke_width=7, stroke_fill=K)
+        b = (x + 60, y1 + 116, x + 478, y1 + 140); d.rounded_rectangle(b, 12, fill=(10, 14, 18, 230))
+        if v > .03: d.rounded_rectangle((b[0] + 4, b[1] + 4, b[0] + 4 + (b[2] - b[0] - 8) * v, b[3] - 4), 8, fill=Y)
         lx = b[0] + 4 + (b[2] - b[0] - 8) * LINE; d.rectangle((lx - 3, b[1] - 9, lx + 3, b[3] + 9), fill=W)
         if w and first:
             u = min(1, (i - won[nm]) / 6); g = int(6 + 8 * u); d.rectangle((x + g // 2, y + g // 2, x + 537 - g // 2, y + 955 - g // 2), outline=Y, width=g)
-            s = int(92 * (1.35 - .35 * u)); d.text((cx, y + 392), 'THROUGH', font=F(s), fill=Y, anchor='mm', stroke_width=9, stroke_fill=K)
-    d.text((540, 172), 'SAME WALL. SAME SWINGS.', font=F(56), fill=W, anchor='mm', stroke_width=8, stroke_fill=K); d.text((540, 244), 'which one gets through first?', font=F(50), fill=Y, anchor='mm', stroke_width=8, stroke_fill=K)
-    d.text((540, 1036), '♪ Prologue: Before · @close__quarters'.replace('♪ ', ''), font=F(30, 'Montserrat-ExtraBold.ttf'), fill=W, anchor='mm', stroke_width=5, stroke_fill=K)
+            s = int(78 * (1.35 - .35 * u)); d.text((cx, y + 600), 'THROUGH', font=F(s), fill=Y, anchor='mm', stroke_width=9, stroke_fill=K)
+    d.text((540, 126), 'SAME WALL. SAME SWINGS.', font=F(56), fill=W, anchor='mm', stroke_width=8, stroke_fill=K); d.text((540, 194), 'which one gets through first?', font=F(50), fill=Y, anchor='mm', stroke_width=8, stroke_fill=K)
+    d.text((540, 926), 'Prologue: Before · @close__quarters', font=F(30, 'Montserrat-ExtraBold.ttf'), fill=W, anchor='mm', stroke_width=5, stroke_fill=K)
     return np.asarray(im)
 
 

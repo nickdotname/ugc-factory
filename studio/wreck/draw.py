@@ -4,7 +4,7 @@ import math, os, subprocess, sys
 import numpy as np, bpy
 from mathutils import Vector, Quaternion, Matrix
 
-TW, TH = 538, 956; SPP = int(os.environ.get('CQ_SPP', 40)); W2, TOPZ = 1.2, 2.64
+TW, TH = 538, 956; SPP = int(os.environ.get('CQ_SPP', 12)); W2, TOPZ = 1.2, 2.64
 GOLD = (1.0, .56, .10)
 
 
@@ -125,6 +125,8 @@ def keys(o, path, vals, fr, interp='LINEAR'):
         d = np.abs(np.diff(vals, axis=0)).max(1) > 1e-5; keep = np.ones(len(f), bool); keep[1:-1] = d[:-1] | d[1:]; f, vals = f[keep], vals[keep]
     for i in range(vals.shape[1]):
         c = o.animation_data.action.fcurves.new(path, index=i); c.keyframe_points.add(len(f)); c.keyframe_points.foreach_set('co', np.stack([f, vals[:, i]], 1).ravel()); c.keyframe_points.foreach_set('interpolation', [1 if interp == 'LINEAR' else 0] * len(f)); c.update()
+    ad = o.animation_data
+    if hasattr(ad, 'action_slot') and ad.action_slot is None and ad.action.slots: ad.action_slot = ad.action.slots[0]      # Blender 4.4 on: without its slot nothing moves
 
 
 def build(Z, name):
@@ -138,8 +140,8 @@ def build(Z, name):
         o = obj('side', box(6, .4, 9), concrete('side', '#35626d')); o.location = (s * (W2 + .41 + 3), .05, 4.5)
     o = obj('over', box(20, .4, 6), concrete('overw', '#35626d')); o.location = (0, .16, 3.5 + 3)
     # what is behind the wall: a gold room
-    o = obj('gold', box(2 * W2 + 2.2, .05, 3.6), glow('gold', GOLD, 7.)); o.location = (0, 3.3, 1.85)
-    L = bpy.data.lights.new('through', 'AREA'); L.shape = 'RECTANGLE'; L.size, L.size_y = 3.2, 3.2; L.energy = 1500; L.color = (1, .60, .16); o = bpy.data.objects.new('through', L); o.location = (0, 3.0, 2.1); o.rotation_euler = (math.radians(-84), 0, 0); sc.collection.objects.link(o)
+    o = obj('gold', box(2 * W2 + 2.2, .05, 3.6), glow('gold', (1., .40, .035), 3.4)); o.location = (0, 3.3, 1.85)
+    L = bpy.data.lights.new('through', 'AREA'); L.shape = 'RECTANGLE'; L.size, L.size_y = 3.2, 3.2; L.energy = 1100; L.color = (1, .52, .10); o = bpy.data.objects.new('through', L); o.location = (0, 3.0, 2.1); o.rotation_euler = (math.radians(-84), 0, 0); sc.collection.objects.link(o)
     # light on this side
     for loc, e, sz, col in (((-3.6, -4.2, 5.2), 520, 2.6, (1, .95, .88)), ((3.8, -3.4, 3.4), 170, 2.2, (.45, .75, 1.)), ((0, -6.5, 1.2), 60, 4., (.8, .9, 1.))):
         L = bpy.data.lights.new('l', 'AREA'); L.size = sz; L.energy = e; L.color = col; o = bpy.data.objects.new('l', L); o.location = loc; o.rotation_euler = (Vector((0, 0, 1.3)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); sc.collection.objects.link(o)
@@ -186,12 +188,12 @@ def build(Z, name):
                 if low.any(): j = low.argmax(); p[j:] = p[j]; p[j:, 2] = .008
                 o = obj('j', ds, jm); o.scale = (q.uniform(.010, .034),) * 3; keys(o, 'location', p, f0 + np.arange(m_)); keys(o, 'hide_render', ((fr < f0) | (fr > f0 + 40)).astype(float), fr, 'CONST')
     # the camera: on the left of the swing, a little above the middle
-    cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co; co.location = (-3.55, -6.7, 2.05); tgt = Vector((-.22, -.35, 1.42)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.sensor_fit = 'HORIZONTAL'; cam.angle = math.radians(29.5); cam.shift_y = .05
+    cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co; co.location = (-3.55, -6.7, 2.05); tgt = Vector((-.22, -.35, 1.42)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.sensor_fit = 'HORIZONTAL'; cam.angle = math.radians(29.5); cam.shift_y = .366 if name in ('steel', 'rubber') else -.024      # the upper two leave room for the title
     return N
 
 
 def setup():
-    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = 7; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 6; c.volume_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 5; c.volume_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6
     r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = TW, TH, 100; r.fps = 30; r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = .45; r.motion_blur_position = 'START'; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 5
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = float(os.environ.get('CQ_EXPO', .35))
 
