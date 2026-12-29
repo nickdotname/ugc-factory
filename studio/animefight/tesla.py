@@ -218,7 +218,7 @@ def scene(g):
             k=io((g-250)/22); M=set_cam((lerp(1.3,.8,k),lerp(3.1,2.4,k),lerp(.9,.8,k)),(EP.x,-.3,lerp(1.30,1.38,k)),lerp(29,34,k),lerp(7,-2,k),g,.03*sh+.02)
         else:
             k=io((g-272)/18); M=set_cam((lerp(.0,.3,k),lerp(3.6,3.9,k),lerp(.45,.6,k)),(TP.x,TP.y,lerp(1.45,1.35,k)),lerp(28,32,k),lerp(-7,-2,k),g,.04*math.exp(-(g-272)/6)+.005)
-        if g<DROP+3: X['ink']=(Ec,G-DROP)
+        if g<DROP+3: X['ink']=(Ec,1)
         elif g<DROP+8: X['star']=(hE,(g-DROP-3)/5)
         li+=[(hE+Vector((.4,.7,.3)),BC,7,2.6*fade+.3),(CT,BC,10,1.8*fade),(hT+Vector((0,-.3,0)),PUR,4,1.6*fade)]; X['bloom']=.2+.5*fade*math.exp(-v/20)
         return *M,li,X
