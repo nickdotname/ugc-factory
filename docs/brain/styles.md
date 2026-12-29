@@ -1749,5 +1749,11 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **Draw it**: change `studio/afterhours/want.json`, push to `afterhours-try` BEFORE pushing the same commit to another branch (a new branch with no new commits matches no path filter); the film comes back on `afterhours-out-<id>`.
 - **Another picture** needs its own `film.py` and sky; hands, crew, fish, ink and paper stay.
 
-## eater (glitch.archive.exe, 2026-12-28: stills only)
-`studio/eater/still.py K out.png` (Blender): a broken picture is a floor of loose blocks and something small and hungry eats the bad ones; behind it the picture is whole.
+## eater (glitch.archive.exe, 2026-12-29, one film, not wired to the night)
+`studio/eater_video.py` + `studio/eater/` (`film.py` what happens, `draw.py` OpenGL). A broken picture is a floor of 19,776 loose blocks; a small red thing eats the bad ones and Van Gogh's Irises (1890, public domain) is under them. 21.6 s, loops. Dylan on the stills: "Yeah this is all great".
+- **No words**: a plate shows the picture as it should be, a broken block, the real count of broken blocks left in the picture (7,056 in all) and a bar.
+- **Song**: Talk 8.73 to 30.36 s, untouched from the first frame; 7.9 s of quiet hook (small bites on the beat, it all grows back, he breathes in), drop at 16.60, then 9.8 s in which each of his 26 bites is a drum hit measured on the drums stem (`HITS`). Every block belongs to the bite nearest to it.
+- **The end**: one block left, he is too full, and out it all comes on the hit at 29.38: that is frame 0 again. `tests/test_eater.py` checks the loop, the count and the hits.
+- **Not Pac-Man**: red, eyes on top, two teeth, hands and feet, a round mouth in his front that never cuts his outline; no maze, no dots, no ghosts. Keep it so.
+- **Look**: blocks are plain boxes whose round edges are worked out per pixel; shade and borrowed colour come from a small picture of the blocks' heights; one real shadow map. About 2 s a picture. `studio/eater/still.py` is the first Blender version (minutes a picture).
+- **Draw it**: `want.json` with `"film": "eater"`, push to `afterhours-try` first.

@@ -1,5 +1,5 @@
 # Draws the film studio/afterhours_video.py on runners: only a push to the branch afterhours-try that changes studio/afterhours/want.json
-# ({"id": "a1", "ss": 2, "parts": ["0-177", ...]}). The finished film comes back on the branch afterhours-out-<id>. Nothing is posted.
+# ({"id": "a1", "film": "afterhours" or "eater", "ss": 2, "parts": ["0-177", ...]}). The finished film comes back on the branch afterhours-out-<id>. Nothing is posted.
 name: afterhours try
 on:
   push:
@@ -11,7 +11,7 @@ concurrency: {group: afterhours-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {parts: "${{ steps.p.outputs.parts }}", id: "${{ steps.p.outputs.id }}", ss: "${{ steps.p.outputs.ss }}", eater: "${{ steps.p.outputs.eater }}"}
+    outputs: {parts: "${{ steps.p.outputs.parts }}", id: "${{ steps.p.outputs.id }}", ss: "${{ steps.p.outputs.ss }}", eater: "${{ steps.p.outputs.eater }}", film: "${{ steps.p.outputs.film }}", song: "${{ steps.p.outputs.song }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/afterhours}
@@ -19,6 +19,7 @@ jobs:
         run: |
           echo "parts=$(jq -c '[.parts[] | select(test("^[0-9]+-[0-9]+$"))]' studio/afterhours/want.json)" >> "$GITHUB_OUTPUT"
           echo "eater=$(jq -c '[.eater[]? | select(type == "number")]' studio/afterhours/want.json)" >> "$GITHUB_OUTPUT"
+          if [ "$(jq -r .film studio/afterhours/want.json)" = eater ]; then echo "film=eater"; echo "song=talk"; else echo "film=afterhours"; echo "song=fixation"; fi >> "$GITHUB_OUTPUT"          # which film
           echo "id=$(jq -r .id studio/afterhours/want.json | tr -cd 'a-z0-9')" >> "$GITHUB_OUTPUT"; echo "ss=$(jq -r .ss studio/afterhours/want.json | tr -cd '0-9.')" >> "$GITHUB_OUTPUT"
   eater:                                                        # "eater": [1, 2, 3]: stills of studio/eater/still.py, to the branch eater-out-<id>
     needs: plan
@@ -43,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy: {fail-fast: false, max-parallel: 3, matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
-    env: {PART: "${{ matrix.part }}", CQ_SS: "${{ needs.plan.outputs.ss }}"}
+    env: {PART: "${{ matrix.part }}", CQ_SS: "${{ needs.plan.outputs.ss }}", FILM: "${{ needs.plan.outputs.film }}", SONG: "${{ needs.plan.outputs.song }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,7 +52,7 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libgl1-mesa-dri libsndfile1
           pip install -q numpy scipy opencv-python-headless scikit-image moderngl pillow
-          python -u studio/afterhours_video.py studio/songs/fixation 1 x.mp4 --part "$PART" out
+          python -u "studio/${FILM}_video.py" "studio/songs/$SONG" 1 x.mp4 --part "$PART" out
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ strategy.job-index }}", path: out, retention-days: 2, if-no-files-found: error}
   join:
@@ -59,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: {contents: write, actions: read}
-    env: {ID: "${{ needs.plan.outputs.id }}", GH_TOKEN: "${{ github.token }}"}
+    env: {ID: "${{ needs.plan.outputs.id }}", GH_TOKEN: "${{ github.token }}", FILM: "${{ needs.plan.outputs.film }}", SONG: "${{ needs.plan.outputs.song }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -69,6 +70,6 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q numpy scipy opencv-python-headless pillow soundfile pyyaml librosa
-          mkdir -p "$RUNNER_TEMP/o"; python -u studio/afterhours_video.py studio/songs/fixation 1 "$RUNNER_TEMP/o/film.mp4" --join parts
+          mkdir -p "$RUNNER_TEMP/o"; python -u "studio/${FILM}_video.py" "studio/songs/$SONG" 1 "$RUNNER_TEMP/o/film.mp4" --join parts
           cd "$RUNNER_TEMP/o" && git init -q -b "afterhours-out-$ID" && git config user.name ugc-factory && git config user.email "ugc-factory@users.noreply.github.com" && git add -A && git commit -q -m "afterhours $ID [skip ci]"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && git push -q -f origin "afterhours-out-$ID"
