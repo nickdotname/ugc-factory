@@ -181,7 +181,7 @@ def camera(img, Z, cam, old, focus, who, moves, glow=1., shutter=.62):
     y, x = np.mgrid[0:cam.H, 0:cam.W].astype(np.float32); r2 = ((x / cam.W - .5) ** 2 * 1.1 + (y / cam.H - .5) ** 2 * 1.3); return out * (1 - .75 * r2)[..., None]
 
 
-def grain(p, seed, k, amount=.028):
+def grain(p, seed, k, amount=.019):
     r = np.random.default_rng(seed); H, W = p.shape[:2]; n = r.standard_normal((H, W)).astype(np.float32); n = .75 * n + .9 * cv2.GaussianBlur(n, (0, 0), max(.4, .9 * k)); L = p.mean(2); return p + (n * amount * (.35 + 1.3 * np.sqrt(np.clip(L, 0, 1)) * (1 - .55 * np.clip(L, 0, 1))))[..., None]
 
 

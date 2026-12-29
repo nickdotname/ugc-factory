@@ -49,7 +49,7 @@ def mix(d, vd, out):
         i = round((C['cuts'][s['id']] - C['start'] + (.10 if s['id'] != 'back' else .22)) * SR); y = y[:n - i]; say[i:i + len(y)] += y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .1; rec[s['id']] = [round(i / SR, 3), round((i + len(y)) / SR, 3), J[s['id']].get('words')]
     lo = sosfiltfilt(butter(2, 95, 'high', fs=SR, output='sos'), say); pres = sosfiltfilt(butter(2, [2200, 5200], 'band', fs=SR, output='sos'), lo); say = lo + .45 * pres
     e = np.sqrt(np.convolve(say ** 2, np.ones(1764) / 1764, 'same')); say = say * np.minimum(1, (np.maximum(e, 1e-6) / .1) ** -.45)       # an even voice
-    on = np.abs(say) > .01; vo = db(V[(t < C['vocal_out']) & (np.abs(V[:, 0]) > .02)]); g = 10 ** ((vo + float(os.environ.get('OVER', 3.5)) - db(say[on])) / 20); say *= g      # it sits where the singer sat, a touch over
+    on = np.abs(say) > .01; vo = db(V[(t < C['vocal_out']) & (np.abs(V[:, 0]) > .02)]); g = 10 ** ((vo + float(os.environ.get('OVER', 5.5)) - db(say[on])) / 20); say *= g      # it sits where the singer sat, a touch over
     y = band + say[:, None]; k = np.abs(y).max(1); lim = np.ones(n)                                             # only the peaks the voice adds are held, never the band under them
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
     top = max(.98, np.abs(M).max()); need = np.minimum(1, (top - np.abs(band).max(1)) / np.maximum(np.abs(say), 1e-9)).clip(.75, 1); need = uniform_filter1d(minimum_filter1d(need, 529), 265); y = band + (say * need)[:, None]; hot = np.abs(say) > 1e-6; z = np.abs(y[hot]); y[hot] = np.sign(y[hot]) * np.where(z > .9, .9 + .1 * np.tanh((z - .9) / .1), z)

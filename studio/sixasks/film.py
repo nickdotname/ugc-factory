@@ -163,7 +163,7 @@ def dress(p, i, n, V, ride):
             if w[-1] in '.,?!' or sum(len(q[0]) + 1 for q in cur) > 24: L.append(cur); cur = []
         if cur: L.append(cur)
         on = [l for l in L if t0 + l[0][1] - .05 <= t]
-        if on and t < V[s][1] + .45: text(im, (540, 1420), ' '.join(w for w, x in on[-1]).lower(), 58, k, font='Inter-SemiBold.otf')
+        if on and t < V[s][1] + .45 and not (s[0] == 'u' and len(on) == 1): text(im, (540, 1420), ' '.join(w for w, x in on[-1]).lower(), 58, k, font='Inter-SemiBold.otf')
     return np.asarray(im)
 
 
