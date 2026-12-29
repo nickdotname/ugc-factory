@@ -10,12 +10,12 @@ class Goose(Hen):
     def __init__(s):
         super().__init__()
     def make(s, name, mats):
-        W = V(.94, .93, .90)
+        W = V(1., .985, .955)
         for tag in ('skin', 'down', 'wing', 'wing2', 'tail'):
             for a, b in s.tag[tag]:
                 i = 0
                 for v, c in zip(s.v, s.c):
-                    if i <= a < i + len(v): c[a - i:b - i] = W * (.86 + .14 * np.clip(c[a - i:b - i].mean(1, keepdims=True) * 1.1, 0, 1))
+                    if i <= a < i + len(v): c[a - i:b - i] = W * (.90 + .10 * np.clip(c[a - i:b - i].mean(1, keepdims=True) * 1.1, 0, 1))
                     i += len(v)
         o = super().make(name, mats); P = s.P
         for tag in ('comb', 'wattle'):
