@@ -452,10 +452,10 @@ accounts:
     trial_graduation: SS_PERFORMANCE
     title_strategy: derive
 
-  # @grip.tape.thoughts: text-on-gradient reels in a skater guy's voice (studio/text_him_video.py, campaign notes_him).
+  # @prompt.by.prompt: text-on-gradient reels in a skater guy's voice (studio/text_him_video.py, campaign notes_him).
   # No Facebook Page (Unified login, 2026-11-24); its own token.
   - name: him_ig
-    handle: "grip.tape.thoughts"
+    handle: "prompt.by.prompt"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram

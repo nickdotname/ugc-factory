@@ -55,7 +55,7 @@ ACCOUNTS = {
     'tests8_ig': ('17841466661331560', '8bit.tests'),
     'notes_ig': ('17841472459232759', 'moth.ate.my.notes'),
     'her_ig': ('17841467209821848', 'crying.in.trader.joes'),
-    'him_ig': ('17841410524775171', 'grip.tape.thoughts'),
+    'him_ig': ('17841410524775171', 'prompt.by.prompt'),
     'fourier_ig': ('17841441390199531', 'fourier.reveal'),
     'eyetrick_ig': ('17841480852316614', 'eye.trick.lab'),
     'college_ig': ('17841436062088232', 'dining.hall.philosopher'),
