@@ -6505,6 +6505,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_bauhaus_751676.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "bauhaus",
+   "seed": 751676,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "look": "dots",
+    "palette": "swiss",
+    "chars": 156,
+    "lines": 5,
+    "beats": [
+     0.001,
+     39.929
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "dots",
+    "palette": "swiss",
+    "credit": "end",
+    "songcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNpdlE9y4kYUxs+QK3iq5gAWN7BzggSqsp4gTaUq2bgMcmrGO2MxA1lOkBjIMpH4413KIAS7MbZaYhmD1K0tAnXrAGPaeS0wTtxFFd1Sd+v93vu+5/iUpewxZYxRB+YMVlysGNU/KeWSIpfkfD6vVeQDKXd4eCDGa1k+kaScdHQkSdIr+byzbBtfZ+irbyzbnbhvPPhwCXvwjbhfXY3pY8ofGV2Nq/CWRRyWjIgj8RVijLMUwRF4G1+NHmYjccRG08/lL+/UL++UaRMZf2qXqnzxVq6UNb0tIiOUEZYN8QfRcjEPQljylPPt/MWglM8S7gnA6idg2mLl1Urx8DAn7biKpe9y0nHu+AievCr94HgiMxAw82KnG4k5y5bdwIMPsQRSx/naG8Erxnwi0jhaiFePTGDyldcMiVjCPCFNPD0bjNyR7Q5GZ87U1CqFU7Vw8bagnZrvKZ+s+FX2c0SQJEogYEJecgA8DqkfUgxZCEPnLmzdBq270EGhevHEdZxXSsVDac+VL73Zch1DwUq/JBlFVgiWQM54ivEMc8bha4BgDy17IogyOtvq2AIWWFO2weEmYikE6G8zw8U279ZGyEMhQsj2bk21opU19VLV1Ip5FtYn84xrXh+Enhv2bsPWIOy5oQdiwxhAfIwBSm+4QNEDnKmr64ETUR4xHlFnHugVoUPlSYf/4ZLLJ0/1kiTlHOoP8qvG/U6WNntpWMCybNsQ/MrUkc/Qrb7qwTZL/4xYgvS2BTvX4yowWv3qegw6IasxyNhYOTDHyEV3XeOuA3jYamj7YbT/l8OWiyFUnlIe4NZArw0ECJDWBjrytp6C2xgEwNj+FNv6a8918KxD8Bdwgb/giST/6oBxHmb4we8sDadJjA0R1dkQo3nfW43Ztgqr694H0mG7yzsf5k58hZlQLI5Np0OqqwnaRAiM1lmMzv5u3tTUm0rzbDiyfleVC6FD5VIV/kpF2iH52/Fc5QRlahSRkxA9+y8zFwNzTdZ8kjCPNipyqSgXfizkv/1eKxX3XN+8Lhbe7P0lFX7yaLTLBl14wmu7LzKPYXAQWYSEwKcxbEsp7Xk0hZ2ZodhWnAnpEvwUIe7+0zRGdugJGRo3TfNUUSqq+F0o5vl6czX/eO98jOab/poQMNdaBOw/WYzueIWhroP6ddAahs7U3fwB0l2DgDcNt1GSRb1ORb0uZdEP9/VSTp79BTqEloRDhKMsWSlDd5ZuWGgm7t8Ew/owrNtDKCKUxv4r6E0DGyoFmU2QZepWF21PcZCfh0UvToAIAVeGhsxnGWrmbws+oaIfgvbGi9rWa6KTzGs2KFCA1AcB2K0GOFnfcBZhzcYs2nU2FuAXOnzpr1ymQ+B6D04xAERvG2uHJb4BoQKm1TcS3142bSG2tQ12A0PZY1FNewyeQrFlAQgkIe4jwuwYGE097tvQyRqX5TL0rGJe/hnDQw2W2TDaVDhl19upQ+iui8L83u25Wd8IcG/q/gu0x95Q",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_bauhaus_461700.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "bauhaus",
+   "seed": 461700,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "look": "tiles",
+    "palette": "swiss",
+    "chars": 146,
+    "lines": 5,
+    "beats": [
+     0.001,
+     43.918
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "tiles",
+    "palette": "swiss",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNqNlctPG0cAhyWggR4ZR0muzC42qtauvTO7RgYssw/bJBCBd/2IKiHk3bWrHFDrtaHhECU2pW566aVqlUg5QA+9Bki58+iZOGrJMbZJ+x+0187MAsG0lXr0ai6/+b75fBzIffikXpOz/avXXwXBLxPVQdv80o9NO1mVkSXqWBUjkBsZ4SCEIoTDI8PD18E0+YmAyAHfCBRvoKLG7c6iNveF7Lg/BQxnfuZxCJwGsoPfbkgzGUtP6ovKUYyPNpyyjA2b355qtENibf5r73AjBLuCsZnY0GcytiNlPkJHArhZyZb8SC3K/TZojIlqOOnwoiHrZhWdCmgzsYILGUuS0SfgJATHLSd3u+7I2YGm2AmBWuLBccAZYrtAKtcKKQcx9YN1sks31HRFRraosV0AToOeXRACBEUOgghUyC4U3ZxT21wzrbNdC7j2EL4lN/aooNNdMn4O3kzYUbdWjuIi5l/Oom6wb+WzH9jhaOUubAvqXniFHc5ra2hHADfqNt2lAsCjx2NASehsF85a6W7Q/THBbkzmlAltPw7lRjYfoysGvvKRG3MSD1779cGn7EtTbIVEcqtDlFfSMKEro+I5LxgZ7dkVIbzILgAigPAybOlFsNLhNuSszRCkCYI244XvZeySlIkrJzEUtXLlJDas9O4k+iMEa/NrbJdcWQSE11a4rNHDmnYHHQrKraLtyCgjpvttuksLm2xX0tbQO0HdChekNOEl4Wfifqg4btVyMcoLpOR2sG91qXkcKBEPyRdfGbeC4GDC9TzMuim3x0N4xUNw7iHlhYmHXIf79NzD9Odx0KW7PARJbVn5jXpIeRk2tzPndkKw+q8eZpNKjPE681AiHtbfe0geiEZ2kcPoHvVQueM7iYNxK0c8rJ15CAmvlt+8xnj5yqOvKC90raoTXpaG2fsyPQ/BAt+zS4RsF/WQ8jJmdgTuT24j5fFawO4yeBtYIR56vPRl5WjCilpOKYmLaHx7zqAeLjUvpD0V1JfhQpLs0iX8hOxSbhaphxmOB5ivj/Wpiaz3viyt0BXQXrhMeckcus8fkl3r63nGy5fKkfdVXWq2/PrQ07MXd8lD3bRh5f94OAIU6uHoiym3zW1Ijn2BoMN4XfUwRTwc351Uf6fduPCQ8FK3Equeh+pt7kgQbxWzDuGl/MNDnXtHpaU3RnjhZ8r+x8xDxsuX95972NONw5jBuoENI+3Sbuhn3Yj8ZzdoD5G8Oau2+UvdWPa6kfd6iJ/DNzEz6q6zbnBeN2pLrBvzqcpd0BaMvcRKkh7OaffR9kU3DACw2NMNl3Zji3SD8uJJNw7iINooebwGmqAdUoiHXeahQzuPWQ/5QUv/zk+fZ0VWL3l4hReEHHjfDZKCKfTXRTdYCoiHQ4/KWoEgwNoivTFS41KKeDizM2mcEg/J+/LTS6g+hF4K6PvKYekbsZHSdNM0EflzkYEu1aNAmzZNjnpoaHki7c/EQ9ZDtMb/GofkxrweglS+Q2/s+78BCF8JMQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -6759,24 +6843,23 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": null
+   "tinycode": 34
   },
   "subjects": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": null
+   "tinycode": 34
   },
   "extra": [
    "bauhaus",
    "tinycode"
   ],
   "winners": [
-   "bauhaus",
-   "tinycode"
+   "bauhaus"
   ]
  }
 }
