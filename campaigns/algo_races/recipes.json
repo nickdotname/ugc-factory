@@ -501,7 +501,8 @@
     "bounce+greedy+rows+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral",
+    "bounce+nearest+rows+spiral"
    ]
   }
  },
@@ -7472,6 +7473,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_sweeper_505601.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "sweeper",
+   "seed": 505601,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 149.34,
+    "land": 13.43,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 499,
+    "at_the_line": {
+     "rows": 1.0,
+     "greedy": 0.996,
+     "nearest": 0.997,
+     "spiral": 0.759
+    },
+    "missed": 5,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "park",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNrF1MFu2jAYB/BnYGv3AJQoQHZZDG2l7hSHUsEtcUhVdiI2bQW3JtYoHJtk03ptw2FXQniBlvACXfsE255mXxJaKk29TBv7y7Jixfnknz7FudzL2agYrZYBISi3KVvbMqliUlH1ArKlTljWXKkzPepQUZmUtUlRCyV3IipOwwmlzkVZm7c7VMDcJDATAesCpiUtONDsknZV1HRRuZHcsKTdlLVQVOxkv+bCs9SxReUKShWhLI2OWe5VPr+Vz5L7K/nNRcFVJURduW7bHhXJvB1krvkJ40fB/TBz2T5LXdXExQwCruiEPnMFi8HKFffP3L3guWvaDNbiMkht5YrPPb93tnT1gkmJhnsrl9ew5n330aWylrF0nTreEX9yPXz2vjWeXBfj3tI1ka7jAYvaa3KxGul2WeZafAnG/at4mLr60f3AD99Hmeth5I3PrdnoJZc/GzjgutvLXBRcDhhHK9e8F/1n1/nKFcOcuS7Bdb1YugwOqMRl8Mb1LHWNB5zs0Ltm6mp68bHOm9Ol661lizQers2lOmbiaqUu/4ObuHouHICbLB49uj7yF101wpsBdCrtV+aKMtfC7yauy8x1Zu/QWW/6D12vkZGyDB3l3qieaTiGCkEo7/fdxTDwDimvM7LLvn89/fGJO3XGa6qXuvxjwk0d/kfPZBy+qiBcQQQ27Osg4vsEC9jddfwucWFpYLLrBCc6r9PbosbgFj10PNPy6pTX8DpcBEGgfuZyiIwLSC6mLuhNAeEtOXNxeFWRkbB0yVt5GHjbCqoKiDCS8xsyFQhTsb6pwBILOttXWEX+WX3nFOTkdtqxAEgK8p+5fgFFxNTx",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -8067,14 +8116,9 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
     "bounce+greedy+nearest+rows",
-    "bounce+greedy+nearest+spiral",
     "bounce+greedy+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   }
