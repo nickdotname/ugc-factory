@@ -5,7 +5,7 @@ import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import timeline as T
-SR, FPS = 48000, 30; W, H = 1080, 1920
+SIZE, PRESET = 94.5e6, os.environ.get('PAINTED_PRESET', 'veryslow'); SR, FPS = 48000, 30; W, H = 1080, 1920
 FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'g1@4': ["Finally.", "I've been here since nine."], 'c5@4': ["Be nice.", "You're her next."], 'c6@4': ["You.", "You were late."], 'c7@4': ["Not yet.", "You'll see how tired he was."], 'm3': ["Nobody invents it.", "Things that connect, connect."], 'm4': ["First, cells.", "Then roots.", "Then cities.", "Then the thing in your hand."], 'g6': ["I send emails.", "About the other emails."], 'm8': ["The roots never asked me that.", "You're the part that asks."], 'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
 
 
@@ -101,14 +101,19 @@ def titles():
 def main(a):
     d, out = a[0], a[1]; wav = tempfile.mktemp(suffix='.wav'); sf.write(wav, mix_(), SR)
     if '--sound' in a: os.replace(wav, a[a.index('--sound') + 1]); return
-    import cv2; F = sorted(int(f[:5]) for f in os.listdir(d) if f[:5].isdigit()); a0 = F[0]; assert F == list(range(a0, F[-1] + 1)), 'frames missing: %s' % sorted(set(range(a0, F[-1] + 1)) - set(F))[:20]; t = titles(); ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-ss', '%.4f' % (a0 / FPS), '-i', wav, '-t', '%.4f' % (len(F) / FPS), '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '22M', '-bufsize', '44M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], stdin=subprocess.PIPE); th = []
-    for f in F:
-        im = cv2.imread(os.path.join(d, '%05d.jpg' % f)).astype('f4'); s = f / FPS
-        for u, v, c in t:
-            if u <= s < v: k = min(1, (v - s) / .12) * (min(1, (s - u) / .08 + .35) if u > 0 else 1); al = c[..., 3:] / 255 * k; im = im * (1 - al) + c[..., 2::-1] * al
-        im = (im + .5).clip(0, 255).astype('u1'); ff.stdin.write(im.tobytes()); 
-        if (f - a0) % max(1, len(F) // 40) == 0: th.append(cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA))
-    ff.stdin.close(); assert ff.wait() == 0; th += [th[0] * 0] * (-len(th) % 10); cv2.imwrite(out[:-4] + '_sheet.jpg', np.vstack([np.hstack(th[i:i + 10]) for i in range(0, len(th), 10)]), [1, 90])
+    import cv2; F = sorted(int(f[:5]) for f in os.listdir(d) if f[:5].isdigit()); a0 = F[0]; assert F == list(range(a0, F[-1] + 1)), 'frames missing: %s' % sorted(set(range(a0, F[-1] + 1)) - set(F))[:20]; t = titles(); th = []; dur = len(F) / FPS
+    # Twice, slowly, at the rate that fills SIZE: the posting route takes 100 MB at most and encodes anything bigger again
+    kb = int(min(24000, SIZE * 8 / dur / 1000 - 256)); log = tempfile.mktemp(); col = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']; print('%.1f s at %d kbit' % (dur, kb), flush=True)
+    for n in (1, 2):
+        cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-'] + (['-ss', '%.4f' % (a0 / FPS), '-i', wav, '-t', '%.4f' % dur, '-map', '0:v', '-map', '1:a'] if n == 2 else []) + ['-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', PRESET, '-b:v', '%dk' % kb, '-maxrate', '%dk' % min(25000, kb * 1.6), '-bufsize', '%dk' % (2 * kb), '-pass', str(n), '-passlogfile', log, '-pix_fmt', 'yuv420p'] + col + (['-an', '-f', 'null', os.devnull] if n == 1 else ['-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out]); ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for f in F:
+            im = cv2.imread(os.path.join(d, '%05d.jpg' % f)).astype('f4'); s = f / FPS
+            for u, v, c in t:
+                if u <= s < v: k = min(1, (v - s) / .12) * (min(1, (s - u) / .08 + .35) if u > 0 else 1); al = c[..., 3:] / 255 * k; im = im * (1 - al) + c[..., 2::-1] * al
+            im = (im + .5).clip(0, 255).astype('u1'); ff.stdin.write(im.tobytes())
+            if n == 2 and (f - a0) % max(1, len(F) // 40) == 0: th.append(cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA))
+        ff.stdin.close(); assert ff.wait() == 0
+    th += [th[0] * 0] * (-len(th) % 10); cv2.imwrite(out[:-4] + '_sheet.jpg', np.vstack([np.hstack(th[i:i + 10]) for i in range(0, len(th), 10)]), [1, 90])
 
 
 if __name__ == '__main__': main(sys.argv[1:])
