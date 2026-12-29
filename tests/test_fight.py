@@ -176,10 +176,11 @@ def test_video_frames_and_lengths():
         os.environ.pop("CQ_KNOBS", None); importlib.reload(knobs)
 
 
-def test_live_on_algorithm_races_with_its_own_slot():
+def test_off_on_algorithm_races_its_slot_to_mower():
+    # 2026-12-29 Muse builder: fight off (last three 181-275), its slot to mower (4 of 4 past 11.9K)
     yaml = pytest.importorskip("yaml")
     with open(REPO / "studio" / "nightly.yaml") as fh: y = yaml.safe_load(fh)
     t = [t for t in y["targets"] if t.get("campaign") == "algo_races" and t.get("style") == "fight"]
-    assert len(t) == 1 and not t[0].get("paused") and t[0]["per_night"] == 1
+    assert len(t) == 1 and t[0]["per_night"] == 0
     with open(REPO / "campaigns" / "algo_races" / "config.yaml") as fh: c = yaml.safe_load(fh)
-    assert c["selection"]["style_quota"].get("fight") == 1 and c["posting"]["posts_per_day"] == 11  # 2026-12-28: + 1 object race. 2026-12-25 experiments: + 1 race2. 2026-12-23 experiments: + 1 race2 again. 2026-12-22 experiments: + 1 race2
+    assert "fight" not in c["selection"]["style_quota"] and c["selection"]["style_quota"]["mower"] == 2 and c["posting"]["posts_per_day"] == 11  # 2026-12-28: + 1 object race. 2026-12-25 experiments: + 1 race2. 2026-12-23 experiments: + 1 race2 again. 2026-12-22 experiments: + 1 race2
