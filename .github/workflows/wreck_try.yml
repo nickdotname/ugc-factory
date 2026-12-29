@@ -1,0 +1,61 @@
+# The wall film of @physics.bounce.lab (studio/wreck_video.py) for review: pushes to wreck-try only. The commit message says what:
+# "stills 0,120,300" or "video". Results are artifacts of the run. Nothing is posted.
+name: wreck-try
+on:
+  push:
+    branches: [wreck-try]
+permissions:
+  contents: read
+concurrency:
+  group: wreck-try
+  cancel-in-progress: false
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: {mode: "${{ steps.a.outputs.mode }}", frames: "${{ steps.a.outputs.frames }}", parts: "${{ steps.a.outputs.parts }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: a
+        env: {ASK: "${{ github.event.head_commit.message }}"}
+        run: |
+          read -r MODE FRAMES <<< "$(printf '%s' "$ASK" | head -1)"
+          [[ "$MODE" =~ ^(stills|video)$ && "${FRAMES:-0}" =~ ^[0-9,]+$ ]] || exit 1
+          { echo "mode=$MODE"; echo "frames=${FRAMES:-0}"; } >> "$GITHUB_OUTPUT"
+          python - "$MODE" >> "$GITHUB_OUTPUT" <<'P'
+          import json, sys
+          R = ('steel', 'rubber', 'jelly', 'melon'); C = (0, 111, 222, 333, 445)
+          print('parts=' + json.dumps([dict(room=r, lo=a, hi=b) for a, b in zip(C, C[1:]) for r in R] if sys.argv[1] == 'video' else [dict(room=r, lo=0, hi=1) for r in R]))
+          P
+      - run: pip install -q "numpy<2.3" mujoco==4.2.0 && python studio/wreck_video.py plan plan
+      - uses: actions/upload-artifact@v4
+        with: {name: plan, path: plan, retention-days: 3}
+  draw:
+    needs: ask
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {part: "${{ fromJSON(needs.ask.outputs.parts) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: plan}
+      - name: setup
+        run: |
+          pip install -q "numpy<2.3" mujoco==4.2.0 "bpy>=4.2,<5" imageio-ffmpeg
+          command -v ffmpeg || sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          python -c 'import bpy' || bash scripts/apt_install.sh libegl1 libgl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+      - name: draw
+        env: {ROOM: "${{ matrix.part.room }}", LO: "${{ matrix.part.lo }}", HI: "${{ matrix.part.hi }}", FRAMES: "${{ needs.ask.outputs.frames }}", MODE: "${{ needs.ask.outputs.mode }}"}
+        run: |
+          mkdir -p out
+          if [ "$MODE" = stills ]; then python studio/wreck/draw.py plan/run.npz "$ROOM" out/still --stills "$FRAMES"
+          else python studio/wreck/draw.py plan/run.npz "$ROOM" "$(printf 'out/%s_%04d.mp4' "$ROOM" "$LO")" --frames "$LO,$HI"; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "drawn-${{ matrix.part.room }}-${{ matrix.part.lo }}", path: out, retention-days: 3}
