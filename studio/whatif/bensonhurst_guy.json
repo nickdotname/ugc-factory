@@ -309,7 +309,7 @@
 },
 {
 "id": "basement",
-"half": 12,
+"half": 11,
 "words": [
 "so",
 "it's",
@@ -351,7 +351,7 @@
 },
 {
 "id": "coffee",
-"half": 13,
+"half": 14,
 "words": [
 "then",
 "he",
@@ -546,7 +546,7 @@
 },
 {
 "id": "text",
-"half": 8,
+"half": 7,
 "words": [
 "he",
 "never",
@@ -577,7 +577,7 @@
 },
 {
 "id": "end",
-"half": 9,
+"half": 8,
 "words": [
 "his",
 "mom's",
