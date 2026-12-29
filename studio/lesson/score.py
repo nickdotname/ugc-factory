@@ -62,7 +62,7 @@ def main():
     pieces, out = sys.argv[1:3]; master = sys.argv[3] if len(sys.argv) > 3 else os.path.join(REPO, 'studio', 'songs', J['song'], 'master.ogg'); a = tempfile.mktemp(suffix='.wav'); sf.write(a, sound(master), SR, subtype='PCM_24')
     if out.endswith('.wav'): os.replace(a, out); return
     P = sorted(glob.glob(os.path.join(pieces, 'lesson_*.mkv')), key=lambda p: int(os.path.basename(p)[7:].split('.')[0].split('_')[0])); c = captions(); i = 0
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', a, '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', a, '-vf', 'unsharp=5:5:.6:5:5:0,scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
     for p in P:
         r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
         while len(b := r.stdout.read(1080 * 1920 * 3)) == 1080 * 1920 * 3:
