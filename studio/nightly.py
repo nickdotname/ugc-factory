@@ -125,6 +125,7 @@ import used as _used                    # footage an account has already shown: 
 import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
 sys.path.append(REPO); from src import variety as _variety      # how often a style and a subject may come round, shared with booking (src/cli.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
+import sung as _sung                    # no video without singing in it (Dylan, 2026-12-29)
 import songcard as _songcard          # the small card with the song on it over the last seconds (off until nightly.yaml says so)
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
@@ -1339,6 +1340,7 @@ def run_target(t):
         if cr not in creatives or not os.path.exists(os.path.join(sd, 'song.json')): continue
         song = json.load(open(os.path.join(sd, 'song.json')))
         if not any(os.path.exists(os.path.join(sd, 'master' + e)) for e in ('.wav', '.flac', '.ogg')): continue
+        if _sung.why_not(slug, None, camp): continue      # the three songs without a vocal
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'crowd' and slug in NO_CROWD: continue
@@ -1368,6 +1370,7 @@ def run_target(t):
         own_lines = os.path.join(HERE, 'lofi', 'lines', slug + '.json')
         proven = {sid for sid, win in own.items() if _sync.window_ok(sd, win[0], win[1], own_lines if os.path.exists(own_lines) else None)}
         for sid, win in every.items():
+            if _sung.why_not(slug, win, camp): continue
             if style in FOOTAGE and lofi_cover(slug, win) < 0.7: continue          # only where the band filmed themselves
             if gags and min(win[1], gags[1]) - max(win[0], gags[0]) < .8 * (gags[1] - gags[0]): continue
             if style in NEEDS_WORDS and sid not in sure: continue                  # the words are the picture: only where they are proven
