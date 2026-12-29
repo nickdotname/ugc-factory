@@ -36,12 +36,22 @@
       "first_comment": "🎧 Full Ride, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-30T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "one take of us dancing to Full Ride. the world didn't hold still\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "Suspended is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
       "cover_at_ms": 12000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every part of Suspended soloed in front of a crowd that only answers what is playing\nSuspended – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
