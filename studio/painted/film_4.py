@@ -41,12 +41,14 @@ class Film(One):
             stop = o[i + 1][0][1] if i + 1 < len(o) else T.END - .15; wd = [word(w)[1] for w, _t in c]; tot = sum(wd) + .56 * (len(c) - 1); x = -tot / 2
             for (w, t), d in zip(c, wd): out.append((t, stop, w, x + d / 2, max(tot, 3.2))); x += d + .56
         return out
-    def say_(s, t, cam, y=-.40, size=.88):
+    # how much higher than its shot's row a phrase stands (in half heights), so that no word covers a face: found with a scan of every second frame
+    LIFT = {'remain': -.10, "Trippin'": -.05, 'and gives': .60, 'the stained': 1.10}
+    def say_(s, t, cam, y=-.40, size=.72):
         """The words stand in the room in front of the camera, and jump when they are sung. Every word of the shot is always there (tiny when it is not its turn), so the strokes on it stay."""
         a, b, _f = s.of(t); eye_, at, fov = [np.asarray(x, float) for x in cam[:3]]; f = unit(at - eye_); r = unit(np.cross(f, [0, 0, 1.])); u = np.cross(r, f); ro = cam[3] if len(cam) > 3 else 0.; r, u = r * np.cos(ro) + u * np.sin(ro), u * np.cos(ro) - r * np.sin(ro); d = .9; h = 2 * d * np.tan(np.radians(float(fov)) / 2); w = h * 9 / 16; o = []
         for t0, t1, txt, x, tot in s.words:
             if t1 < a or t0 > b: continue
-            k = w * size / tot; on = float(t0 - .04 <= t < t1 - .04); pop = 1 + .12 * np.exp(-(max(0, t - t0) / .09) ** 1.5); p = eye_ + f * d + r * x * k + u * (y * h / 2 + .012 * h * s.kick(t)); o.append(word(txt)[0].at(np.stack([r, f, u], 1), p, k * (pop if on else 1e-4)))
+            k = w * size / tot; on = float(t0 - .04 <= t < t1 - .04); pop = 1 + .12 * np.exp(-(max(0, t - t0) / .09) ** 1.5); first = [w for w in s.words if w[1] == t1]; y_ = y + next((v for q, v in s.LIFT.items() if ' '.join(w[2] for w in first).startswith(q)), 0.); p = eye_ + f * d + r * x * k + u * (y_ * h / 2 + .012 * h * s.kick(t)); o.append(word(txt)[0].at(np.stack([r, f, u], 1), p, k * (pop if on else 1e-4)))
         return o
     def pulse(s, t):
         """How far the strokes turn, and how often all of them have been laid again."""
@@ -130,10 +132,10 @@ class Film(One):
         for nm in names: f = s.p[nm].face(jaw=j, wide=.1, lid=.74, brow=.25 + .5 * k, smile=.4, sad=.6, gaze=(0, 0)); f.V = f.V / s.p[nm].L['head']; o.append(f.at(rot('y', .07 * w) @ rot('x', -.06 * j), (0, 0, 1.56), .30 * (1 + .07 * k) * (1. if nm == names[min(n, 5)] else 1e-4)))
         bg = [BUTTER, CYAN, MAG]; m = max(n, 0); o += [box((0, .75, 1.5), (3, .04, 3), INK, 1., sub=8)]
         for q in range(6): r = 1.45 - .22 * q + .05 * k; th = np.linspace(0, 2 * np.pi, 60); o.append(Mesh(np.concatenate([[[0, .70 - .02 * q, 1.56]], np.stack([r * np.cos(th) * .8, 0 * th + .70 - .02 * q, 1.56 + r * np.sin(th)], 1)]), [(0, i + 1, i + 2) for i in range(59)], bg[(m + q) % 3], (1, 0, .4), 1.0, .22 + .25 * k))
-        cam = ((0, -1.62 + .20 * u, 1.50), (0, 0, 1.42), 42, .05 * w); return s.song(t, o, cam, s.rig(face=(0, 0, 1.55), f=34, frm=(-1.0, -1.9, 2.1), key=((1.2, -1.6, 2.4), 38, (1, .88, .88)), at=(0, 0, 1.5), deep=0), -.43)
+        cam = ((0, -1.74 + .16 * u, 1.46), (0, 0, 1.33), 43, .05 * w); return s.song(t, o, cam, s.rig(face=(0, 0, 1.55), f=34, frm=(-1.0, -1.9, 2.1), key=((1.2, -1.6, 2.4), 38, (1, .88, .88)), at=(0, 0, 1.5), deep=0), -.43)
     def ring(s, t, u):
         """Looking at the wall, and the bends: a queue with no front, and he walks past all of himself."""
-        k = s.kick(t); y = -1.6 + 3.6 * u; wk = 6. * t; m = s.person('man', t, walk=wk, big=1.25, smile=.6, brow=.5, lid=.8, jaw=.8 * s.jaw(t), head=(-.35, -.05, .1 * np.sin(wk))); R, p = s.hall.seat(-.42 + .85 * u, y + 3.0, -.45); cam = ((.4 * np.sin(1.4 * t), y, CZ + .2 * np.cos(1.1 * t)), (.2 * np.sin(t), y + 4, CZ - .35), 74, .8 * u - .3); return s.song(t, [m.at(R, p, 1.), *s.room(t, bend=.55, spin=-.8 * u, n=18, y0=3.6, dy=.42)], cam, s.srig((0, y + 1.5, CZ), k))
+        k = s.kick(t); y = -1.6 + 3.6 * u; wk = 6. * t; m = s.person('man', t, walk=wk, big=1.25, smile=.6, brow=.5, lid=.8, jaw=.8 * s.jaw(t), head=(-.35, -.05, .1 * np.sin(wk))); R, p = s.hall.seat(-.42 + .85 * u, y + 3.0, -.45); cam = ((.4 * np.sin(1.4 * t), y, CZ + .2 * np.cos(1.1 * t)), (.2 * np.sin(t), y + 4, CZ - .35), 74, .8 * u - .3); return s.song(t, [m.at(R, p, 1.), *s.room(t, bend=.55, spin=-.8 * u, n=17, y0=4.9, dy=.42)], cam, s.srig((0, y + 1.5, CZ), k))
     def photo(s, t, u):
         """Everybody, at last, in one picture: all of him, singing, straight into the lens. His father has the seat."""
         k, j = s.kick(t), s.jaw(t); w = np.sin(np.pi * s.nb(t)); w = .13 * (1 if s.nb(t) % 2 else -1); o = []
