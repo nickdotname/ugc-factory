@@ -1777,3 +1777,10 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **A sugar molecule**: `sucrose.json` is its true shape (C12H22O11, made with RDKit); 1.06 nm long (J. Nanoparticle Res. 2007, 10.1007/s11051-007-9317-4), shown at 1.2 nm = 22 cuts.
 - **Drawing it**: 12 samples, denoised, the same seed for every frame (the wall stays still). 55 to 125 s a glass frame, about 30 to 50 s the rest: some 9 runner-hours for 396 frames. `whats_try.yml`: push `studio/whats/want.json` to `whats-try`; frames that the runs in `old` drew are kept, a renderer that is silent for 9 minutes is started again.
 - **Flicker**: strokes faster than two a beat, and a deep pink next to orange, failed the check; keep the fast part light.
+
+## halves: one piece, one shot (@how.does.that, 2026-12-29, ice cream, 8 s test only)
+`studio/halves/` (`story.py` cuts, knife, what leaves; `draw.py` one GLSL shader; `test_film.py` the rough test). Dylan on popping candy: "the transition is way too much and not accurate to the reference". So here there is none.
+- **Fixed camera, one piece, always sharp.** A cut halves ONE direction (left, right, flat), so the size halves every third cut. The offcut slides off along the cut's own direction in about 0.4 s; the kept piece swells back over 0.46 s, still doing so when the next stroke lands.
+- **The texture sits in the piece's own coordinates** and is counted from where the last piece will be (`goal`), so it grows with the piece and nothing is swapped. A new world gets its share of the passes: a dissolve inside the same outline, 0.1 s after a cut, 0.3 s long; the room's colour follows over 0.8 s.
+- **The knife** rests crisp above the piece, strokes in 3 to 4 frames and swings to the next cut in about 5. Only it and what leaves are smeared.
+- **Keep the piece inside the thing**: the first two sides that leave, then the far two (`TURN`).
