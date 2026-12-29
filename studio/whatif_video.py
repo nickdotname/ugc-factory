@@ -38,7 +38,7 @@ def spec(F):
     # the sung words, from confirmed lyrics: [[[word, song second], ...], song second it leaves]; "drop" is the song second of the drop shot
     for line, off in F.get('sung', ()):
         for w, a in line: says.append(dict(w=w.strip('*'), y=w.startswith('*'), s=1, at=round(F['drop_at'] + a - F['drop'], 3), off=round(F['drop_at'] + off - F['drop'], 3)))
-    return dict(stop=F.get('stop', 99), comment=F.get('comment', ''), hits=[round(F['drop_at'] + a - F['drop'], 3) for a in F.get('hits', ())], drop_at=F['drop_at'], title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
+    return dict(**F.get('extra', {}), stop=F.get('stop', 99), comment=F.get('comment', ''), hits=[round(F['drop_at'] + a - F['drop'], 3) for a in F.get('hits', ())], drop_at=F['drop_at'], title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
 
 
 def page(F, name, work):

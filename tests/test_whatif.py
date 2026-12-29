@@ -40,8 +40,10 @@ def test_song_part(name):
     if F.get('sung'):
         said = [w for L, _ in F['sung'] for w, _t in L]; ok = [' '.join(clean(x['text'].replace('\n', ' '))) for x in json.loads(_rd('studio', 'lyrics_confirmed.json'))['songs'][F['song']]]; assert any(' '.join(clean(' '.join(said))) in x for x in ok)
     if F.get('song_cuts'):
-        import bisect; bt = json.loads(_rd('studio', 'songs', F['song'], 'song.json'))['beat_times']; C = F['song_cuts']
-        def pos(t): i = min(max(bisect.bisect(bt, t) - 1, 0), len(bt) - 2); return i + (t - bt[i]) / (bt[i + 1] - bt[i])
+        import bisect; bt = json.loads(_rd('studio', 'songs', F['song'], 'song.json'))['beat_times']; C = F['song_cuts']; mean = (bt[-1] - bt[0]) / (len(bt) - 1)
+        def pos(t):
+            if t < bt[0]: return (t - bt[0]) / mean                  # an intro before the first beat that was found
+            i = min(max(bisect.bisect(bt, t) - 1, 0), len(bt) - 2); return i + (t - bt[i]) / (bt[i + 1] - bt[i])
         for (a0, b0), (a1, b1) in zip(C, C[1:]): d = pos(b0 + a1 - a0) - pos(b1); assert abs(d - round(d)) < .13, ('a cut is off the beat', a1, d)
 
 

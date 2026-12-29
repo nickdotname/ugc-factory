@@ -1,0 +1,413 @@
+{
+"title": "hooking up with a girl in the",
+"big": "west village",
+"credit": "♪ Myth of Sisyphus · @close__quarters",
+"song": "myth-of-sisyphus",
+"drop": 40.5,
+"drop_shot": "studio",
+"beat": 0.4388,
+"song_db": 0,
+"voice_db": -13.5,
+"tell": "west_village_girl.guy_dry",
+"js": "west_village_girl_v2",
+"song_cuts": [
+[
+-23.9146,
+16.5854
+],
+[
+9.0431,
+7.1982
+]
+],
+"sung": [],
+"hits": [
+40.5,
+40.721,
+41.187,
+41.618,
+42.05,
+42.458,
+42.928,
+43.367,
+43.814,
+44.272,
+44.693,
+45.134,
+45.567,
+46.016,
+46.486,
+46.895,
+47.32,
+47.763,
+48.215,
+48.654,
+49.097,
+49.543,
+50.001,
+50.427,
+50.871,
+51.305,
+51.746,
+52.195
+],
+"extra": {
+"tuck": 10
+},
+"film": [
+{
+"id": "title",
+"half": 20,
+"words": [
+"okay",
+"so",
+"i",
+"met",
+"this",
+"girl.",
+"and",
+"her",
+"best",
+"friend's",
+"on",
+"*speaker.",
+"that's",
+"*jess."
+],
+"cut": [
+[
+"a",
+0,
+5
+],
+[
+"a",
+6,
+11
+],
+[
+"a",
+12,
+13
+]
+],
+"cue": {
+"jess": 13
+},
+"break": 6
+},
+{
+"id": "room",
+"half": 26,
+"words": [
+"so",
+"she",
+"lives",
+"in",
+"one",
+"room.",
+"it's",
+"*four",
+"*thousand",
+"dollars.",
+"jess",
+"said",
+"don't",
+"ask.",
+"i'd",
+"already",
+"asked."
+],
+"cut": [
+[
+"b",
+0,
+5
+],
+[
+"b",
+6,
+9
+],
+[
+"b",
+10,
+13
+],
+[
+"b",
+14,
+16
+]
+],
+"cue": {
+"money": 7,
+"ask": 13,
+"already": 15
+},
+"break": 10
+},
+{
+"id": "olive",
+"half": 20,
+"words": [
+"then",
+"we",
+"got",
+"dinner.",
+"it",
+"was",
+"one",
+"*olive.",
+"jess",
+"said,",
+"give",
+"him",
+"the",
+"*big",
+"*half."
+],
+"cut": [
+[
+"c",
+0,
+3
+],
+[
+"c",
+4,
+7
+],
+[
+"c",
+8,
+14
+]
+],
+"cue": {
+"olive": 7,
+"half": 14
+},
+"break": 8
+},
+{
+"id": "dad",
+"half": 21,
+"words": [
+"so",
+"i",
+"start",
+"telling",
+"jess",
+"about",
+"my",
+"*dad.",
+"for",
+"like",
+"an",
+"*hour.",
+"she's",
+"a",
+"really",
+"good",
+"*listener."
+],
+"cut": [
+[
+"d",
+0,
+7
+],
+[
+"d",
+8,
+11
+],
+[
+"d",
+12,
+16
+]
+],
+"cue": {
+"hour": 11,
+"listener": 16
+},
+"break": 12
+},
+{
+"id": "curtain",
+"half": 7,
+"words": [
+"and",
+"then",
+"a",
+"*curtain",
+"opens."
+],
+"cut": [
+[
+"d",
+17,
+21
+]
+],
+"cue": {
+"opens": 4
+}
+},
+{
+"id": "reveal",
+"half": 15,
+"words": [
+"it's",
+"a",
+"*podcast.",
+"i'm",
+"the",
+"*episode.",
+"jess",
+"is",
+"the",
+"*host."
+],
+"cut": [
+[
+"e",
+0,
+2
+],
+[
+"e",
+3,
+5
+],
+[
+"e",
+6,
+9
+]
+],
+"cue": {
+"episode": 5,
+"host": 9
+},
+"break": 6
+},
+{
+"id": "studio",
+"half": 19,
+"words": []
+},
+{
+"id": "tucked",
+"half": 16,
+"words": []
+},
+{
+"id": "okay",
+"half": 6,
+"words": []
+},
+{
+"id": "mom",
+"half": 12,
+"words": [
+"so",
+"now",
+"it's",
+"out.",
+"my",
+"mom",
+"gave",
+"it",
+"*five",
+"*stars."
+],
+"cut": [
+[
+"f",
+0,
+3
+],
+[
+"f",
+4,
+9
+]
+],
+"cue": {
+"stars": 9
+},
+"break": 4
+},
+{
+"id": "heard",
+"half": 18,
+"words": [
+"everybody",
+"on",
+"this",
+"platform's",
+"heard",
+"it.",
+"jess",
+"*called",
+"to",
+"see",
+"if",
+"i",
+"was",
+"okay."
+],
+"cut": [
+[
+"g",
+0,
+5
+],
+[
+"g",
+6,
+13
+]
+],
+"cue": {
+"called": 7
+},
+"break": 6
+},
+{
+"id": "end",
+"half": 13,
+"words": [
+"*hi.",
+"jess",
+"is",
+"actually",
+"really",
+"nice."
+],
+"cut": [
+[
+"west_village_jess.gossip-a",
+0,
+0,
+0,
+-2
+],
+[
+"z",
+0,
+4,
+0.28
+]
+],
+"cue": {
+"hi": 0
+},
+"late": 0.35,
+"break": 1
+}
+]
+}
