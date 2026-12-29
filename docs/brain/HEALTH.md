@@ -6,40 +6,39 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 
 | page | state | pass this week | before | median views | skip | watch | followers | why |
 |---|---|---|---|---|---|---|---|---|
-| digital.petri.dish | **growing** | 96% | 86% | 2569 | 33% | 7.2 s | 566 |  |
-| 8bit.tests | **growing** | 85% | 41% | 1459 | – | – | 258 |  |
-| algorithm.races | **growing** | 72% | 43% | 1550 | – | – | 177 |  |
-| tiny.code.loops | **growing** | 67% | 83% | 907 | 58% | 5.2 s | 343 |  |
-| earth.data.live | **growing** | 60% | 33% | 1313 | 40% | 8.0 s | 231 |  |
-| ascii.terminal.dreams | **growing** | 58% | 36% | 600 | 69% | 3.6 s | 598 |  |
-| what.if.town | **growing** | 55% | 10% | 497 | – | – | 366 |  |
-| ascii.cinema.tty | **improving** | 46% | 0% | 196 | 45% | 5.0 s | 165 | was 0% |
-| psychedelic.station | **improving** | 45% | 5% | 210 | 51% | 6.7 s | 120 | was 5% |
-| dylancantor23 | **improving** | 29% | 4% | 130 | 40% | 7.2 s | 3025 | was 4% |
-| fourier.reveal | **improving** | 20% | 4% | 167 | 42% | 7.2 s | 65 | was 4% |
-| physics.bounce.lab | **mixed** | 43% | 39% | 178 | 59% | 4.3 s | 626 | some formats pass, some never do |
-| rotation.illusions | **slipping** | 38% | 77% | 242 | 37% | 9.2 s | 291 | was 77% |
-| eye.trick.lab | **slipping** | 21% | 59% | 178 | 45% | 7.8 s | 87 | was 59% |
-| sonic.dancer | **held back** | 6% | 0% | 169 | 39% | 9.6 s | 183 | people stay (39% skip, 10 s) and it still stops early: look at Account Status on the phone |
-| how.does.that | **stuck** | 11% | 0% | 175 | – | – | 23 | no skip or watch numbers from Instagram, so the reason is a guess |
-| glitch.archive.exe | **stuck** | 8% | 6% | 121 | 66% | 4.8 s | 176 | the opening: 66% swipe away |
-| nyc.daily.aesthetic | **stuck** | 6% | 0% | 98 | 51% | 4.4 s | 24 | the opening: 51% swipe away |
-| retro.vibes.arcade | **stuck** | 5% | 0% | 122 | 60% | 4.5 s | 30 | the opening: 60% swipe away |
-| close__quarters | **stuck** | 0% | 0% | 70 | 70% | 3.9 s | 312 | the opening: 70% swipe away |
-| crying.in.trader.joes | **stuck** | 0% | 0% | 123 | – | – | 150 | no skip or watch numbers from Instagram, so the reason is a guess |
-| dining.hall.philosopher | **stuck** | 0% | 0% | 146 | – | – | 255 | no skip or watch numbers from Instagram, so the reason is a guess |
-| grip.tape.thoughts | **stuck** | 0% | 0% | 173 | – | – | 68 | no skip or watch numbers from Instagram, so the reason is a guess |
-| moth.ate.my.notes | **stuck** | 0% | 0% | 152 | – | – | 94 | no skip or watch numbers from Instagram, so the reason is a guess |
-| nostalgia.hub.vhs | **stuck** | 0% | 0% | 143 | 49% | 5.9 s | 128 | the opening: 49% swipe away |
-| situationship.notes | **stuck** | 0% | 0% | 130 | – | – | 449 | no skip or watch numbers from Instagram, so the reason is a guess |
-| the.loose.change | **stuck** | 0% | 0% | 150 | – | 7.9 s | 278 | no skip or watch numbers from Instagram, so the reason is a guess |
-| zoom.into.art | **stuck** | 0% | 0% | 117 | – | – | 117 | no skip or watch numbers from Instagram, so the reason is a guess |
+| digital.petri.dish | **growing** | 96% | 87% | 2523 | 33% | 7.3 s | 566 |  |
+| 8bit.tests | **growing** | 88% | 45% | 1469 | – | – | 258 |  |
+| algorithm.races | **growing** | 76% | 41% | 1646 | – | – | 177 |  |
+| tiny.code.loops | **growing** | 67% | 83% | 834 | 58% | 5.1 s | 343 |  |
+| ascii.terminal.dreams | **growing** | 62% | 39% | 661 | 71% | 3.5 s | 598 |  |
+| earth.data.live | **growing** | 57% | 37% | 1301 | 41% | 8.2 s | 231 |  |
+| ascii.cinema.tty | **growing** | 50% | 0% | 704 | 47% | 5.1 s | 165 |  |
+| psychedelic.station | **improving** | 49% | 5% | 240 | 50% | 7.0 s | 120 | was 5% |
+| what.if.town | **improving** | 43% | 12% | 294 | – | – | 366 | was 12% |
+| dylancantor23 | **improving** | 36% | 4% | 177 | 39% | 7.8 s | 3025 | was 4% |
+| fourier.reveal | **improving** | 26% | 3% | 169 | 38% | 7.2 s | 65 | was 3% |
+| how.does.that | **improving** | 19% | 0% | 203 | – | – | 23 | was 0% |
+| physics.bounce.lab | **mixed** | 45% | 38% | 177 | 59% | 4.4 s | 626 | some formats pass, some never do |
+| rotation.illusions | **slipping** | 48% | 74% | 315 | 37% | 9.7 s | 291 | was 74% |
+| eye.trick.lab | **slipping** | 24% | 53% | 176 | 45% | 7.9 s | 87 | was 53% |
+| sonic.dancer | **held back** | 6% | 0% | 177 | 39% | 9.0 s | 181 | people stay (39% skip, 9 s) and it still stops early: look at Account Status on the phone |
+| close__quarters | **hardly shown** | 0% | 0% | 59 | 73% | 3.9 s | 312 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
+| glitch.archive.exe | **stuck** | 8% | 6% | 146 | 57% | 5.4 s | 176 | the opening: 57% swipe away |
+| retro.vibes.arcade | **stuck** | 8% | 0% | 120 | 60% | 4.8 s | 30 | the opening: 60% swipe away |
+| nyc.daily.aesthetic | **stuck** | 6% | 0% | 131 | 51% | 6.8 s | 24 | the opening: 51% swipe away |
+| crying.in.trader.joes | **stuck** | 0% | 0% | 123 | – | – | 149 | no skip or watch numbers from Instagram, so the reason is a guess |
+| dining.hall.philosopher | **stuck** | 0% | 0% | 142 | – | – | 255 | no skip or watch numbers from Instagram, so the reason is a guess |
+| grip.tape.thoughts | **stuck** | 0% | 0% | 173 | – | – | 69 | no skip or watch numbers from Instagram, so the reason is a guess |
+| moth.ate.my.notes | **stuck** | 0% | 0% | 147 | – | – | 94 | no skip or watch numbers from Instagram, so the reason is a guess |
+| nostalgia.hub.vhs | **stuck** | 0% | 0% | 143 | 48% | 5.9 s | 128 | the opening: 48% swipe away |
+| situationship.notes | **stuck** | 0% | 0% | 129 | – | – | 449 | no skip or watch numbers from Instagram, so the reason is a guess |
+| the.loose.change | **stuck** | 0% | 0% | 154 | – | 7.7 s | 278 | no skip or watch numbers from Instagram, so the reason is a guess |
+| zoom.into.art | **stuck** | 0% | 0% | 118 | – | – | 117 | no skip or watch numbers from Instagram, so the reason is a guess |
 
 ## Stop making these
 
-- @crying.in.trader.joes `notes_her`: 33 posts, none passed, median 132
-- @moth.ate.my.notes `notes`: 34 posts, none passed, median 135
-- @dining.hall.philosopher `notes_college`: 36 posts, none passed, median 139
-- @zoom.into.art `artplay`: 27 posts, none passed, median 143
-- @situationship.notes `notes_date`: 10 posts, none passed, median 127
-- @grip.tape.thoughts `notes_him`: 39 posts, none passed, median 162
+- @zoom.into.art `artplay`: 28 posts, none passed, median 141
+- @moth.ate.my.notes `notes`: 34 posts, none passed, median 136
+- @situationship.notes `notes_date`: 11 posts, none passed, median 125
+- @crying.in.trader.joes `notes_her`: 32 posts, none passed, median 132
+- @dining.hall.philosopher `notes_college`: 35 posts, none passed, median 139
