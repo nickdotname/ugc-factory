@@ -10972,6 +10972,47 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_freeze_899697.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "freeze",
+   "seed": 899697,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 125.0104,
+    "land": 8.9,
+    "balls": 515,
+    "spin": 0.34,
+    "cycle": 1.9,
+    "free": 12.37,
+    "lift": 6.4,
+    "trial": true
+   },
+   "knobs": {
+    "form": "rings",
+    "change": "size",
+    "palette": "coral",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNpdlF1v2lgax79LNRlN0hmtVMCE9GWkYh9D0u5IsY8N5GUkfM4hEEql2thAmEQaCIYJYaQNhrBNuhcNkL3dNNC5zgvsBwjJztyuion2A4S7PaTa0e5Kf1mWjiXrd37/52n5xabHa00/t2ZgK7pYnYHVOVydXmyGsDW9WPXDWhTW1vX2Eu4tmf1ssRMv9pbUQWJ/lDDtXXK7mbxegeMdvCdBbUEebjWu1oAScalrbmTIozqnmm6BuDQC1KCsYKClfL8eO9/rLoFzoQivZqDgdu4hVkm5xCCfT4F8eja3EETGvIIZBfBiNDLal5VowPozQFHWPuA+zBukEMnFo/YhGcS947807lO8LcOr7xvjQ3j+XWNUqVvT3laQ5rk1zd5zOf40I1bnUCumN+cEK0jqaVLP4PYLo79Rv+fav1wIDyjUMuzG4W1FtzeN6wKnQqAE3J2txgcdIHlKkadEHXS3nZRLlMCEi7gUyGupwG9/de6tMV6WEWWfmsHIzf6IOCHiFIO+XArkom416Ee6TwBfhDmgSHyvNqX+5E82Ilh39N46LBlyOv8mNNvbxRfL7Piw9PfDEkW7zYoXEy727NvG+F2t5vG2/N6W53cudo/6mhFaMWx5kBWkvnA9o7fjRj9b75eL3azZW1i8WN0frSTtXXy7qds/wNG+oRI+V5r4ugjwWpMRsROmeLsUQNilGLNom1cDEgIBLcL+2pbCJKAgZi8j5fySkgKIfJGXQS40Ww0yQoDT1gkMyBrmcySIXkh2iRMDcqEE0CwZHcCTJ6VCWm4epO928SDOUqK7n4vjd9QXS03d7Tj+9oeGXcbWV4+O/A7qqzn3uYcPKFdznrRCydYSboWM459gN4NbX5N+tnC5bJwu13vL6HrT7Pkkyy9fJ3S7kmoRp6oDUZ4yK40qglQNSrKCzpuaa3L/DKuIvKJPKVDOp7l//cKrKhQRr0QlFIW4BryMO8y7czEfvQpV51niFHXpDceqNU4lXEtj8wF521jLS/xgw3HkZxTpyzDPT3zREXi3f7NpULrRBkt7+JlrfJi0vnp+z+WdsAQp16MJV2jC1VnXuzGjHiXdGGo+hP1srRsvduP1y+Xk1eq+vSR8WBdvEgbtea8OwhIDCXv6ujgosJrFKcStki9PowBjt2jSBgKII6LOaabvts39SHgh4oE8r6xBxcMgyG0b/rBfxmmgJqXtJVMJ+JSCE6d96kvjnCeSyeSJRNYjVyvk7FmjexDoVIp3m8effZ09cVBfN6+S57SBu4WL74rDuNAMwVaM3AdOcGL/k3rGaKeNdoa0aA/LxY/ZIn32y4ZdMc4XhNOnyetV06a/2HlwNPP88vHiyTficP3BicdbXRA+PHx0tSQcASBioBCul8BHU7wXMMfbXFh23aTZMHEi0RGmH4QixzpPG5ijLgCXXxDEKEARV1UiysuiXSZvoFOUnMoTbvC6cfbY8X72wfvHjqvV4nBDPHnoOHk8CR3505lHJ3M09NT7fyD/nU5Mb1OujNFaJ514svvC/LhRoMp6WeN6RR2uqDcv0acEXT66/a05TJBhInm7dWy/bthvi1YscvlUtf9Yu2xJWA8hAjqr7X7EDSP8L3VeI1LHp2t1Ca6JakTS0sA0fUjm80FGi5B2dk0la1pqCgUIihf/OQ8wJ+Uh3l4u3VXM8Tujv1PobU1W36hi/GcfNgav4KfvJy/DLTpuDWtasDxC00PrR+dLoG2kBpu0mSHciZF2GlfniTWPWnQf7ugfl83OerIztziq0NnUu+WSXfb+I1G7TrlAASAenj6rdYGIdBdMMQiLvYATQReSJI1h3hBZJHRVSr+1xSSmS81FDDds8JokIYlRDRmuMVqJFyM+JUZEn4wRi1Oz0CB2OYAkkDSAEioNfyCfXhUv3wZqZZ0i2HHv2VMyPnBcvGQHifrtZv3ihff8mWGX0b8BzvcfMw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
