@@ -100,10 +100,11 @@ jobs:
           from faster_whisper import WhisperModel
           for x in WhisperModel('small.en', compute_type='int8').transcribe('out/film$PAINTED_EP/$WHAT.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > out/film$PAINTED_EP/heard.txt || true;;
           esac
+          find out -name '*.mp4' -size +90M | while read -r f; do split -b 90M -d -a 1 "$f" "$f."; rm "$f"; done      # GitHub takes no file over 100 MB: cat film.mp4.? > film.mp4
           url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             rm -rf o; git clone -q --depth 1 --branch painted-out "$url" o 2>/dev/null || { git init -q -b painted-out o; git -C o remote add origin "$url"; }
-            cp -r out/. o/; git -C o add -A; git -C o commit -qm "painted $WHAT" || exit 0
+            for d in out/*/; do rm -rf "o/$(basename "$d")"; done; cp -r out/. o/; git -C o add -A; git -C o commit -qm "painted $WHAT" || exit 0
             git -C o push -q origin painted-out && exit 0
             sleep $((i * 5))
           done; exit 1
