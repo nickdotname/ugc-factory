@@ -94,7 +94,7 @@ def scene(t):
         m, hc, HR, r = geo.rower((x, y, .33), i + 1, lean=lean, turn=turn, nod=nod, lift=.07 * look if i == 0 else 0., hands=H, kind='fist' if u < .5 else 'palm', twist=tw, headtilt=tilt, hop=hop, fine=i == 0); ms += m; ms += geo.oar((x - .70, y + .50, 1.0 - .14 * u), (x + (2.6 if x > 0 else -2.9) * (1 if x > 0 else 1), y + .9, .30), 500 + i) if i else geo.oar((x + .62, y + .50, .99 - .14 * u), (x - 2.7, y + .95, .28), 500)
         if i == 0: fishat = hc + HR @ np.array([0, -.03, r * 1.33]), HR; shoulder = np.array([hc[0] + .46, hc[1] - .12, hc[2] + .03])
     # the fish
-    fc, HR = fishat; fl = .16 * np.sin(ta * 2 * np.pi * 9 / DUR) + .5 * bump(.7, .8, .9, 1.1, t) * np.sin(t * 40) + .5 * bump(16.9, 17.0, 17.1, 17.25, t) * np.sin(t * 40); yaw = rot('z', .42)
+    fc, HR = fishat; fl = .16 * np.sin(ta * 2 * np.pi * 9 / DUR) + .5 * bump(.05, .12, .60, .85, t) * np.sin(t * 40) + .5 * bump(16.9, 17.0, 17.1, 17.25, t) * np.sin(t * 40); yaw = rot('z', .42)
     if t < DROP + .06 or t >= SLAP: q = np.exp(-max(0, t - SLAP) * 5) * np.cos((t - SLAP) * 26) if SLAP <= t < SPLASH else 0.; ms += geo.fish(fc + [0, 0, .05 * q], HR @ rot('z', .42) @ rot('y', .05), .56 * (1 + .12 * q), fl + .6 * q)
     elif t < SHOULDER: u = (t - DROP) / (SHOULDER - DROP); ms += geo.fish(mix(np.array([-.34, 1.0, 1.75]), shoulder, sm(0, 1, u)) + np.array([-1.1, 1.5, 3.4]) * 2.5 * u * (1 - u), rot('z', .42 + 6.3 * u * (1 - u) - .2 * u) @ rot('y', .30 * u - 6.283 * sm(.05, .95, u)), .56, .5 * np.sin(t * 30))
     elif t <= CLIMB + .1: v = voice(t); ms += geo.fish(shoulder + [0, 0, .03 * v], rot('z', .22 + .10 * np.sin(t * 9)) @ rot('y', .30 + .42 * v), .56 * (1 + .05 * v), .35 * np.sin(t * 22) * (.4 + v))          # it has things to say

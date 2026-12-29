@@ -126,13 +126,13 @@ def sound(song_dir, wav):
 
 
 def join(d, song_dir, out):
-    import glob, credit
+    import glob, credit, cv2
     os.environ['CQ_KNOBS'] = '{"credit": "end"}'; cr = credit.Credit('nycfeel', 1, N, song_dir); ps = sorted(glob.glob(os.path.join(d, '**', '*.mkv'), recursive=True), key=lambda p: int(os.path.basename(p)[:-4])); i = 0
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, 'a.wav'); sound(song_dir, wav); e = encoder(out, wav, 15)
         for p in ps:
             assert int(os.path.basename(p)[:-4]) == i, 'a hole before %s (at %d)' % (p, i); f = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-            while len(b := f.stdout.read(W * H * 3)) == W * H * 3: im = finish(np.frombuffer(b, np.uint8).reshape(H, W, 3), i); e.stdin.write(np.ascontiguousarray(cr(im, i)).tobytes()); i += 1
+            while len(b := f.stdout.read(W * H * 3)) == W * H * 3: im = np.frombuffer(b, np.uint8).reshape(H, W, 3); im = cv2.addWeighted(im, 1.35, cv2.GaussianBlur(im, (0, 0), 1.0), -.35, 0); im = finish(im, i); e.stdin.write(np.ascontiguousarray(cr(im, i)).tobytes()); i += 1
         assert i == N, '%d of %d frames' % (i, N); e.stdin.close(); assert e.wait() == 0
 
 
