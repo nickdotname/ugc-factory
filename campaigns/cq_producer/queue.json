@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d3533793-4a7e-4c89-8ef1-3a189343e722",
           "last_error": null,
           "scheduled_for": "2027-01-01T12:30:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
