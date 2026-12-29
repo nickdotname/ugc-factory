@@ -19,6 +19,8 @@ class Film:
         g = S['song']; self.T0 = g['start']; self.items = S['items']; self.H = [i['hit'] - self.T0 for i in self.items]; self.name_hit = g['name_hit'] - self.T0; self.tip = g['roll_hit'] - self.T0; self.cover = g['cover'] - self.T0; self.dur = round((g['end'] - self.T0) * FPS) / FPS; self.n = round(self.dur * FPS); self.wide = self.H[-1] + 1.42
         self.towns = [np.array(forward(*i['at'], *S['centre'])) / 10 for i in self.items]; self.stand = [np.array(i.get('stand', t), float) for i, t in zip(self.items, self.towns)]; self.path()
 
+    def stay(self, gap): return min(.66, gap * .54)                         # how long the camera stays with a thing
+
     # ---- the camera: where it looks, how far off, from which side, how steeply (degrees from straight down)
     def path(self):
         from scipy.interpolate import PchipInterpolator; from scipy.ndimage import gaussian_filter1d
@@ -26,7 +28,7 @@ class Film:
         K += [(1.22, *(w + [0, 0, 0, .07, -9, 0])), (2.42, *(w + [0, 0, 0, -.07, 1, -1]))]
         for k, (i, h, s) in enumerate(zip(self.items, self.H, self.stand)):
             c = i['cam']; gap = (self.H[k + 1] if k + 1 < len(self.H) else h + 1.5) - h; d = math.log2(c.get('far', 31)); a = c.get('side', 0); z = c.get('z', 3.2); q = (s[0] + c.get('dx', 0), s[1] + c.get('dy', -1.6), z); t = c.get('tilt', 50); turn = c.get('turn', 7)
-            K += [(h - .16, *q, d + .06, a - turn, t + 1), (h + min(.56, gap * .46), *q, d - .06, a + turn, t - 1)]
+            K += [(h - .16, *q, d + .06, a - turn, t + 1), (h + self.stay(gap), *q, d - .06, a + turn, t - 1)]
         K += [(self.wide, *(w + [0, 0, 0, .05, -6, 1])), (self.cover + .4, *(w + [0, 0, 0, -.07, 7, -1]))]; K = np.array(K); f = PchipInterpolator(K[:, 0], K[:, 1:]); sub = 240; self.ts = np.arange(-.6, self.dur + .6, 1 / sub); P = f(np.clip(self.ts, K[0, 0], K[-1, 0])); self.P = gaussian_filter1d(P, .060 * sub, axis=0)
 
     def cam(self, t):

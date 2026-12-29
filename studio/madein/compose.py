@@ -45,9 +45,9 @@ def letter(F, img, t):
         a = ease(t, .62, .80) * (1 - ease(t, F.H[0] - 1.50, F.H[0] - 1.25)); N = S['name']; x, y, _z = F.project(t, (N['at'][0], N['at'][1] + 9.5, 7)); p = plate(((lead, BIG, 66, WHITE),)); put(img, p, 540, float(np.clip(y - 96, 250, 900)), a)
     b = F.back(t)
     for k, it in enumerate(F.items):
-        x = t - F.H[k]; nxt = F.H[k + 1] if k + 1 < n else F.wide; e = F.cam(t); d = np.array([e[0][0] - e[1][0], e[0][1] - e[1][1]]); d /= np.linalg.norm(d) + 1e-9; foot = np.array([*(F.stand[k] + d * .60 * it['size']), .4]); X, Y, z = F.project(t, foot)
+        x = t - F.H[k]; nxt = F.H[k + 1] if k + 1 < n else F.wide; e = F.cam(t); d = np.array([e[0][0] - e[1][0], e[0][1] - e[1][1]]); d /= np.linalg.norm(d) + 1e-9; foot = np.array([*(F.stand[k] + d * .60 * it['size']), .4]); go = F.H[k] + F.stay(nxt - F.H[k]); slow = go + .30 * (t - go) if go < t < nxt else t; X, Y, z = F.project(slow, foot)      # when the camera leaves, the words follow slowly: they can be read to the end
         if 0 <= x and z > 0:
-            a = ease(x, .0, .10) * (1 - ease(t, nxt - .46, nxt - .26)); s = 1 + .16 * max(0, 1 - x / .13) ** 2
+            a = ease(x, .0, .10) * (1 - ease(t, nxt - .26, nxt - .10)); s = 1 + .16 * max(0, 1 - x / .13) ** 2
             if a > 0: p = plate(tuple((r, BIG, 72, WHITE) for r in even(it['text'])) + (('%s  %s' % (it['town'], it['year']), SMALL, 50, GOLD),)); w = width(p) / 2 + 48; put(img, p, float(np.clip(X, w, 1080 - w)), float(np.clip(Y + 34, 900, 1500 - p.shape[0] + 100)), a, s)
         a = ease(b, .80, 1.) * gone * (1 - ease(t, F.tip - .42, F.tip - .30) if k == n - 1 else 1)
         if a > 0: p = plate(((it['town'], SMALL, 38, WHITE), (it['year'], SMALL, 38, GOLD))); q = it.get('nudge', (0, 0)); w = width(p) / 2 + 22; put(img, p, float(np.clip(X + q[0], w, 1080 - w)), Y + 6 + q[1], a)

@@ -1,6 +1,10 @@
 {
  "title": "NEW YORK",
- "voice": {"file": "new-york-hook.flac", "at": 0.48, "db": -13.5},
+ "voice": {
+  "file": "new-york-hook.flac",
+  "at": 0.48,
+  "db": -13.5
+ },
  "lead": "all of this started in",
  "hook": "All of this started in New York.",
  "about": "Nine things that started in New York State drop onto the town each one comes from, on real satellite land.",
@@ -8,9 +12,9 @@
   "slug": "myth-of-sisyphus",
   "start": 36.3,
   "name_hit": 38.1,
-  "roll_hit": 51.53,
-  "cover": 53.17,
-  "end": 53.95
+  "roll_hit": 51.96,
+  "cover": 53.5,
+  "end": 54.18
  },
  "centre": [42.75, -75.75],
  "outline": "new-york-outline.json",
@@ -138,9 +142,9 @@
    "year": "1958",
    "at": [40.8695, -72.8868],
    "size": 9.3,
-   "stand": [25, -29.5],
+   "stand": [22.3, -29.5],
    "turn": -0.35,
-   "hit": 46.01,
+   "hit": 46.68,
    "cam": {
     "side": -9,
     "tilt": 66,
@@ -159,9 +163,9 @@
    "year": "1902",
    "at": [40.7145, -73.934],
    "size": 9.5,
-   "stand": [12, -36],
+   "stand": [9.6, -36],
    "turn": 0.25,
-   "hit": 47.34,
+   "hit": 47.99,
    "cam": {
     "side": 16,
     "tilt": 56,
@@ -177,9 +181,9 @@
    "year": "1973",
    "at": [40.847, -73.9247],
    "size": 9.5,
-   "stand": [-1.5, -29.5],
+   "stand": [-4, -29.5],
    "turn": 0.1,
-   "hit": 48.44,
+   "hit": 49.1,
    "cam": {
     "side": -16,
     "tilt": 44
@@ -194,7 +198,7 @@
    "at": [42.6526, -73.7562],
    "size": 8.6,
    "turn": -0.1,
-   "hit": 49.54,
+   "hit": 50.21,
    "stand": [15, 2],
    "cam": {
     "side": 14,
@@ -211,7 +215,7 @@
  },
  "cams": {
   "open": [15.2, -21.6, 0, 2.75, 0, 24],
-  "wide": [0.7, -1.5, 0, 6.63, 0, 25]
+  "wide": [1.0, -1.5, 0, 6.63, 0, 25]
  },
  "haze": [45, 120],
  "bands": [
