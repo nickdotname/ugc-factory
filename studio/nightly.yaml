@@ -881,7 +881,7 @@ targets:
     # 2026-12-21 review: the style's 166 median was two things: the wind tunnel (152, n=24; the older shapes 165, n=26) and the
     # exact pour (1,212, n=18, 10 over 600; bulb 4 of 4). Off on 12-18 with the tunnel; the pour comes back, two a night.
     mix: {scene: {pour: 1}}
-    per_night: 1   # 0 from 2026-12-18 Muse audit: fluid sims were 40% of output and the bottom of the table (11-21 views); ball-in-rings gets the slots               # 2026-12-14 audit: a slot to stopit. 3 until 12-14, 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
+    per_night: 0   # 2026-12-28: 170 median over 73 posts, its slot to escape. 1 until then. 0 from 2026-12-18 Muse audit: fluid sims were 40% of output and the bottom of the table (11-21 views); ball-in-rings gets the slots               # 2026-12-14 audit: a slot to stopit. 3 until 12-14, 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
@@ -921,6 +921,12 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: physics_sims     # studio/escape_video.py (2026-12-28, after a page Dylan sent): one ball, some 1,800 rings; the song is muffled while it is locked in
+    style: escape              # and opens up when it gets out. Live 2026-12-28: Dylan saw the sample ("Yeah this is all great"), one a day, another song each time
+    experiment: true
+    per_night: 1
+    join: 48                   # it takes its own stretch round the song's drop (DROP in the renderer: eight songs have one)
+    songs: {evil_close_quarters: 0.001, fixation: 0.001, full_ride: 0.001, notta_problem: 0.001}      # these have no drop picked (the renderer skips them)
   - campaign: physics_sims     # studio/burst_video.py (2026-12-23): twice the balls every time into one tank of glass, until it bursts on the drop
     style: burst
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")

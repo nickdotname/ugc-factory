@@ -1044,6 +1044,7 @@ WHOLE |= {'shadowplay', 'mirrorshape'}; OWN_CREDIT |= {'shadowplay', 'mirrorshap
 WHOLE |= {'afterglow'}; OWN_CREDIT |= {'afterglow'}; OWN_SOUND |= {'afterglow'}; SUBJECT.update(afterglow='place')      # 2026-12-24, whole beats to the song's drop; its sound is stare's own mix (no vocal, the drums held until the drop)
 WHOLE |= {'remade', 'toys'}; OWN_CREDIT |= {'remade', 'toys'}; SUBJECT.update(remade='game', toys='toy')      # 2026-12-27; both run to their song's own drop (ring_video.DROPS), whatever stretch they are given
 WHOLE |= {'ring', 'restore', 'crush'}; OWN_CREDIT |= {'ring', 'restore', 'crush'}; SUBJECT.update(ring='thing', restore='work', crush='palette')      # 2026-12-27; ring runs to its song's own drop (ring_video.DROPS), whatever stretch it is given
+VISUAL['escape'] = 'escape_video.py'; WHOLE |= {'escape'}; OWN_CREDIT |= {'escape'}; SUBJECT.update(escape='ink')      # physics.bounce.lab, live 2026-12-28: one ball among some 1,800 rings, and the song is locked in with it
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
 WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.update(missed='act')      # 2026-12-24, 8bit.tests: whole bars; its drums version makes its own sound

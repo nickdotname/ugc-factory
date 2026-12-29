@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28 (Dylan sent a page with one format and 31.5M on its best): **`escape`** on physics.bounce.lab, one a day in fluid's slot: a ball locked in the rings, and the song locked in with it until it gets out. First one by hand Tue 12-29 6pm (Talk). [[styles]]
 - 2026-12-28 (Dylan: anime.vs.science looks a little blurry): Euler vs Pythagoras (Tue 8pm) replaced by a lightly sharpened copy (`unsharp=5:5:0.35`), checked against overcompression: after a simulated 720p encode at 1.1 Mbit it is no blockier than the original (1.042 to 1.039) and a hair closer to the source; stronger sharpening (0.7) lost more at 1080p. One white flash at 15.9 s dimmed (7 light swings in a second, now 5).
 - 2026-12-28: the studio was started twice on 12-24 (06:46 and 06:49 UTC), so several pages got two copies of each film, one without a recipe (style empty), which nothing knew as a repeat. The second copy mostly died (1,977 then 157; 1,442 then 154; 1,326 then 130). Four queued copies taken back (three physics, one psychedelic).
 - 2026-12-28 (Dylan: "why didn't rotation illusions post today?", "same with earth data live"): 8 and 8 posts went out, every one a trial reel, so both profiles showed nothing. `trial_mix` on all pages that had shown nothing for a day: rotation.illusions, earth.data.live, ascii.terminal.dreams, digital.petri.dish, situationship.notes, dining.hall.philosopher. Not on @close__quarters and @dylancantor23 (trials only).
