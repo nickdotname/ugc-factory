@@ -199,6 +199,8 @@ def test_the_new_cut_is_the_night_s_and_the_song_is_left_alone():
     yaml = pytest.importorskip('yaml')
     with open(os.path.join(ROOT, 'studio', 'nightly.yaml'), encoding='utf-8') as fh: cfg = yaml.safe_load(fh)
     t = next(x for x in cfg['targets'] if x.get('style') == 'tripintro'); assert t['dice']['acts'] == {'three': 1, 'one': 0, 'four': 0}
+    assert t['require'] == ['drop']
+    with open(os.path.join(ROOT, 'studio', 'trip_acts.py'), encoding='utf-8') as fh: assert "K.pick('drop'" in fh.read()      # the knob the older clips do not have
     d = t['dice']['duo']; assert d['santa'] + d['elf'] <= d['none']
     with open(os.path.join(ROOT, 'studio', 'animkit', 'skills', 'sims', 'tripacts.html'), encoding='utf-8') as fh: h = fh.read()
     assert h.count('/*@@SIMS_KIT@@*/') == 1 and '@@' not in h.replace('/*@@SIMS_KIT@@*/', '')

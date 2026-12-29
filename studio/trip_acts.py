@@ -72,6 +72,7 @@ def speak(sp):
 
 def make(song_dir, seed, out, sp, K, t0, t1, snap=None):
     with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: song = json.load(fh)
+    K.pick('drop', ['answers'], random.Random(seed))                    # only this cut has the knob: nightly.yaml `require: [drop]` keeps every older clip from being booked
     for k in ('message', 'talk'): K.drop(k)                              # not in this cut
     try:
         sys.path.insert(0, os.path.join(HERE, 'spheres')); from drop import lift
