@@ -1,1 +1,1 @@
-galileo full
+darwin full
