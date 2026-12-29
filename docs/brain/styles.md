@@ -1763,3 +1763,12 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - Every number on screen is `size(n)`, `hz(n)` or `samples(n)`. The blocks are the four stems' loudness (cuts 0 to 9), then the record's own wave, then one block a sample.
 - Short loops are added up from their own overtones, so they are in tune and do not click; tones above 1 kHz go down in level.
 - `draw.py`: the average of about 20 quick OpenGL drawings, each with its own instant, lens point, lamp spot and piece of sky. No Blender.
+
+## whats: what's really inside a ___? (@how.does.that, 2026-12-29, scales and stills, not wired)
+`studio/whats/` (`lists.py` the scales, `still.py` the pictures, Blender Cycles). A real thing on a board is halved again and again; the song plays normally. Replaces `inside` (Dylan on that one: "not good... make the inside of foods and objects etc that are actually interesting and we don't need to chop the audio").
+- **A size is START / 2**cuts**, worked out in `lists.py`, never typed.
+- **candy**: grains 1.4 to 4.8 mm, bubbles 150 to 350 micrometres (patent US4289794), carbon dioxide at about 50 atm (Wikipedia, Pop Rocks); boiled sugar is a glass (PMC11214042); C=O 116 pm (Wikipedia).
+- **icecream**: air about 50%, air cells 20 to 150 micrometres, ice crystals 10 to 75, fat 0.4 (RSC Adv. 2017, c7ra00642j); O-O in ice 275 pm (Wikipedia, Ice Ih).
+- **pearl**: bead of mussel shell (Wikipedia, Cultured pearl); nacre 0.15 to 0.5 mm on a usual akoya (GIA, summer 2025); tablets 340 to 500 nm thick, sheets between them 10 to 20 nm (PMC8545470), 10 to 20 micrometres wide (Wikipedia, Nacre); aragonite and chalk are both calcium carbonate.
+- **phone**: 19 billion transistors on 104 mm2 (Wikipedia, Transistor count: a 2023 phone chip); gates 45 to 54 nm apart (3 nm process); fins 27 nm apart (WikiChip N5), 6 nm wide (WikiChip N7), silicon 0.235 nm atom to atom (0.543 nm cell, HyperPhysics).
+- **Nuclei** (charge radius, times two): C 2.47, O 2.7, Si 3.1, Ca 3.48 fm (arXiv 2505.04876); proton 0.84 (PDG, by Wikipedia). Quarks: no structure seen above 1e-19 m (Wikipedia, Quark), so the list stops there with "nobody knows".
