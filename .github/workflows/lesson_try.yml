@@ -22,7 +22,7 @@ jobs:
           if what == 'stills': f = w[1].split(','); assert all(x.isdigit() for x in f); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]; nums = [x for x in w[2:] if x.isdigit()]
           if what == 'slate': f = w[1].split(','); assert all(x.isalnum() for x in f); jobs = [' '.join(f[i::3]) for i in range(min(3, len(f)))]; nums = [x for x in w[2:] if x.isdigit()]
           if what == 'film':
-              n = json.load(open('studio/lesson/film.json'))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = max(1, round((b - a) / 36)); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:])]
+              n = json.load(open('studio/lesson/film.json'))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = max(1, round((b - a) / 24)); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:])]
           nums += ['50', '16'][len(nums):]
           print('what=' + what); print('jobs=' + json.dumps(jobs)); print('scale=' + nums[0]); print('spp=' + nums[1])
           E
@@ -62,4 +62,4 @@ jobs:
           python3 studio/lesson/film.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E "@@|Error|error|File|line"
           ls -la out
       - env: {T: "${{ github.token }}"}
-        run: bash studio/lesson/publish.sh ${{ needs.plan.outputs.what }}
+        run: bash studio/lesson/publish.sh ${{ needs.plan.outputs.what }}${{ needs.plan.outputs.what == 'film' && needs.plan.outputs.scale || '' }}

@@ -9,6 +9,7 @@ BEATS = [at(x) for x in J['beats']]; BP = .42857
 def beat(t): return (t - BEATS[0]) / BP
 def pulse(t, d=7.): b = beat(t); return math.exp(-d * (b % 1) * BP) * min(1, (b % 1) * BP / .03) if t > D else 0.
 F, still = frames(A.frames); sc = begin(A.scale, A.spp, 0 if still and A.blur == .5 else A.blur); rng = np.random.default_rng(8)
+CUTS.update(int(math.ceil(at(x) * FPS - 1e-6)) for x in (77.351, 80.780, 82.494))
 FF = sorted({g for x in F for g in (x - 1, x, x + 1)})
 ENV = json.load(open(os.path.join(HERE, 'mouth.json'))) if os.path.exists(os.path.join(HERE, 'mouth.json')) else {'goose': [], 'red': []}
 def env(who, t): q = ENV[who]; i = int(round(t * 60)); return q[i] if 0 <= i < len(q) else 0.
@@ -225,7 +226,7 @@ mo = mesh('moon', *uv_sphere(1.15, 40, 26), mats=[mat('moon', C('FFF1C4'), rough
 LOOK = {'stone': ('FFF1D2', '7A5A3A', 'E9CFA0'), 'pink': ('FF5FA8', '5A1246', 'FFC0DC'), 'glass': ('6FE3FF', '123E7A', '2F7BC8'), 'stairs': ('FFD21F', '7A2A00', 'FF9A2A'), 'gold': ('FFC21A', '5A3200', '3E9C86'), 'wheels': ('FFFFFF', 'C0101A', 'FFD21F'), 'banner': ('FFE14A', '123E9A', 'FFFFFF'), 'eyes': ('FFE9A8', '2A1A6A', '6A4AD0'), 'neon': ('7CFFD8', '0E3A5A', 'FF4FA0'), 'cloud': ('5A3AB0', 'FFFFFF', 'FFFFFF')}
 bpy.context.view_layer.update(); eyeb = mesh('leye', *(lambda e: (e[0], e[1], e[2]))(eyeball(a=.55, b=.55)), [mat('leye', rough=.06, coat=1., emit=.35)]); eyeb.location = (0, 0, -9)
 for gi, g in enumerate(J['gates']):
-    face, edge, post = LOOK[g['look']]; fm = mat('face%d' % gi, C(face), rough=.3, coat=.5, emit=.42); em = mat('edge%d' % gi, C(edge), rough=.45, emit=.15); pm = mat('post%d' % gi, C(post), rough=.45, coat=.3, emit=.08); on, off = at(g['on']), at(g['off']); roll = g['look'] == 'wheels'; x0 = ox(on) - 1.35; nr = len(g['rows']); size = .66 if nr == 3 else .80; top = 3.24 if nr == 3 else 3.42
+    face, edge, post = LOOK[g['look']]; fm = mat('face%d' % gi, C(face), rough=.3, coat=.5, emit=.42); em = mat('edge%d' % gi, C(edge), rough=.45, emit=.15); pm = mat('post%d' % gi, C(post), rough=.45, coat=.3, emit=.08); on, off = at(g['on']), at(g['off']); roll = g['look'] == 'wheels'; x0 = ox(on) - 1.35; nr = len(g['rows']); size = .66 if nr == 3 else .80; up_ = {3: .85, 4: .60, 5: .62, 6: .55, 8: .34, 9: .42, 10: .42}.get(gi, 0.); top = (3.24 if nr == 3 else 3.42) + up_
     def base(t, on=on, off=off, x0=x0, roll=roll):
         if t < on - .10 or t > off + .22: return None
         fall = ss(off, off + .22, t); return T(ox(t) - 1.35 if roll else x0, 0, .03 * pulse(t)) @ R('y', -1.45 * fall * fall) @ S(1 - .3 * fall)
@@ -239,7 +240,7 @@ for gi, g in enumerate(J['gates']):
     if roll:
         for y in (-1.42, 1.42): o = inst(wheel, np.eye(4)); place(o, F, lambda t, y=y, base=base: (lambda B: None if B is None else B @ T(0, y, .50) @ R('y', ox(t) / .5) @ R('x', math.pi / 2) @ S(2.7))(base(t)))
     if g['look'] == 'cloud':
-        fs = [(ell((0, y, z), (.30, r, r * .8)), (1, 1, 1), .10) for y, z, r in ((-1.15, 3.62, .52), (-.6, 3.98, .60), (.1, 4.10, .66), (.75, 3.95, .60), (1.2, 3.58, .52), (.5, 3.35, .55), (-.4, 3.32, .58))]; v, f, _ = sculpt(fs, (-.5, -1.9, 2.5), (.5, 1.9, 5.0), .035); o = mesh('think', v, f, mats=[mat('think', C('FFFFFF'), rough=.9, emit=.55)]); place(o, F, lambda t, base=base, rise=rise: (lambda B: None if B is None else B @ T(-.35, 0, 4.0) @ S(rise(t)) @ T(0, 0, -3.7))(base(t)))
+        fs = [(ell((0, y, z), (.30, r, r * .8)), (1, 1, 1), .10) for y, z, r in ((-1.15, 3.62, .52), (-.6, 3.98, .60), (.1, 4.10, .66), (.75, 3.95, .60), (1.2, 3.58, .52), (.5, 3.35, .55), (-.4, 3.32, .58))]; v, f, _ = sculpt(fs, (-.5, -1.9, 2.5), (.5, 1.9, 5.0), .035); o = mesh('think', v, f, mats=[mat('think', C('FFFFFF'), rough=.9, emit=.55)]); place(o, F, lambda t, base=base, rise=rise, up_=up_: (lambda B: None if B is None else B @ T(-.35, 0, 4.0 + up_) @ S(rise(t)) @ T(0, 0, -3.7))(base(t)))
         for j, (y, z, r) in enumerate(((.30, 3.02, .14), (.22, 2.80, .09))): X, q = uv_sphere(r, 16, 12); o = mesh('bub', X, q, mats=[bpy.data.materials['think']]); place(o, F, lambda t, y=y, z=z, base=base, rise=rise: (lambda B: None if B is None else B @ T(.2, y, z) @ S(rise(t)))(base(t)))
     for r, row in enumerate(g['rows']):
         z = top + (nr - 1 - r) * size * .87; obs = [(text(w, size, fm, ext=.13, bev=.018), text(w, size, em, ext=.10, bev=.018, off=size * .045), ts) for w, ts in row]; bpy.context.view_layer.update(); wd = [a.dimensions.x for a, _, _ in obs]; gap = size * .26; tot = sum(wd) + gap * (len(wd) - 1); fit = min(1.10, 2.75 / tot); x = -tot * fit / 2
@@ -273,7 +274,15 @@ k1 = lamp('AREA', 'key', (3.4, -2.4, 3.6), (0, 0, 1.2), (1., .92, .84), 0, 1.8);
 KE = [(0, (3.45, -.42, 1.36)), (1.2, (3.40, -.42, 1.35)), (2.2, (2.75, -.62, 1.18), 'e'), (SAY['yes'] - .1, (2.70, -.66, 1.18)), (SAY['yes'] + .35, (3.35, -.42, 1.36), 'e'), (SAY['grade'] + .6, (3.35, -.42, 1.36)), (D - .12, (3.6, -.46, 1.46), 'e'), (D, (3.5, -.46, 1.42)), (D + .30, (5.6, -.75, 1.75), 'o'), (at(76.0), (5.4, -.60, 1.45)), (at(78.4), (5.4, .45, 1.30), 'e'), (at(80.2), (5.3, .55, 1.60)), (at(81.6), (5.6, -.2, 1.95), 'e'), (at(83.0), (5.2, -.7, 1.5)), (HOME - .1, (5.3, -.4, 1.6)), (HOME + .42, (3.6, -.46, 1.46), 'e'), (BACK, (3.5, -.46, 1.42)), (END, (3.45, -.42, 1.36), "e")]
 KA = [(0, (-.1, .06, 1.20)), (1.2, (-.1, .05, 1.19)), (2.2, (-.2, -.12, 1.06), 'e'), (SAY['yes'] - .1, (-.2, -.14, 1.06)), (SAY['yes'] + .35, (-.1, .06, 1.22), 'e'), (SAY['grade'] + .6, (-.1, .06, 1.22)), (D - .12, (-.1, .0, 1.36), 'e'), (D, (-.1, -.02, 1.14)), (D + .30, (-.3, 0, 2.22), 'o'), (at(76.0), (-.3, 0, 2.26)), (HOME - .1, (-.3, 0, 2.26)), (HOME + .42, (-.1, .0, 1.34), 'e'), (BACK, (-.1, -.02, 1.14)), (END, (-.1, .06, 1.20), "e")]
 FO = [(0, 40), (D - .12, 41), (D, 40), (D + .30, 47, 'o'), (HOME - .1, 47), (HOME + .42, 41, 'e'), (END, 40)]
+# three cuts, on bar lines of the song: the third bar, the bar where the drums drop out, the bar where they are back
+SHOT = [(at(77.351), [(0, (3.95, -1.25, .55)), (1.7, (4.15, -.70, .62)), (3.43, (4.35, .15, .80))], [(0, (-.3, -.02, 2.20)), (3.43, (-.3, .0, 2.20))], 60),
+        (at(80.780), [(0, (8.8, 1.0, 5.9)), (1.72, (8.0, .45, 4.9))], [(0, (-1.2, .0, 1.95)), (1.72, (-1.2, .0, 2.0))], 42),
+        (at(82.494), [(0, (4.3, .62, 1.75)), (2.13, (4.7, -.30, 1.65))], [(0, (-.3, .0, 2.42)), (2.13, (-.3, 0, 2.34))], 52)]
+CUTS.update(int(math.ceil(q[0] * FPS - 1e-6)) for q in SHOT)
 def cam(t):
-    X = V(ox(t), 0, 0); e, a = keys(t, KE) + X, keys(t, KA) + X; q = .028 * (math.exp(-6 * (t - D)) if t > D else 0) + .022 * (math.exp(-9 * (t - BACK)) if t > BACK else 0); e = e + V(0, math.sin(t * 61), math.sin(t * 53 + 1)) * q + V(0, 0, -.012) * pulse(t); return e, a, float(keys(t, FO)), 0., float(np.linalg.norm(e - X - V(.1, 0, 1.2)))
+    X = V(ox(t), 0, 0); e, a, fov = keys(t, KE), keys(t, KA), float(keys(t, FO)); f = t * FPS
+    for t0, E_, A_, fv in SHOT:
+        if f >= math.ceil(t0 * FPS - 1e-6) - 1e-6 and t < HOME + .5: k = ss(HOME - .12, HOME + .40, t) if t0 == SHOT[-1][0] else 0.; e, a, fov = mix(keys(t - t0, E_), keys(t, KE), k), mix(keys(t - t0, A_), keys(t, KA), k), mix(fv, float(keys(t, FO)), k)
+    e, a = e + X, a + X; q = .028 * (math.exp(-6 * (t - D)) if t > D else 0) + .022 * (math.exp(-9 * (t - BACK)) if t > BACK else 0); e = e + V(0, math.sin(t * 61), math.sin(t * 53 + 1)) * q + V(0, 0, -.012) * pulse(t); return e, a, float(fov), 0., float(np.linalg.norm(e - X - V(.1, 0, 1.2)))
 camera(F, cam, 7.)
 linear(); draw(F, A.out, 'lesson', still)
