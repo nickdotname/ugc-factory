@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T13:25:21.735286Z",
+  "generated_at": "2026-12-29T09:40:24.917276Z",
   "items": [
     {
       "id": "3c84dd43-b108-4936-8cf9-f8e25d75b940",
@@ -216,6 +216,49 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "311b6422-7c35-4259-9e19-7c636865f9ff",
+      "scheduled_for": "2026-12-29T17:38:00-05:00",
+      "rendered_at": "2026-12-29T09:40:24.917276Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-29/311b6422-7c35-4259-9e19-7c636865f9ff.mp4",
+      "caption": "you could prove this with a kitchen knife and some patience\n🎧 Evil Close Quarters – @close__quarters #math #geometry #3danimation #mathvisualization #stem",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.317,
+        "anchor_y": 0.517,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 8000,
       "posts": [],
