@@ -6290,8 +6290,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-629e09b7-dc20-4366-b06f-7e28025e53e7",
+      "post_ids": {
+        "races_ig": "igo-629e09b7-dc20-4366-b06f-7e28025e53e7"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
