@@ -527,16 +527,16 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-30T12:20:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -578,7 +578,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -949,7 +959,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -994,7 +1014,17 @@
         "kw": "line"
       },
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1039,7 +1069,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1082,7 +1122,17 @@
       "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1127,7 +1177,17 @@
         "kw": "none"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1170,7 +1230,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1215,7 +1285,17 @@
         "kw": "line"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1258,7 +1338,17 @@
       "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1303,7 +1393,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1348,7 +1448,17 @@
         "kw": "none"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1393,7 +1503,17 @@
         "kw": "line"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1438,7 +1558,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1483,7 +1613,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
