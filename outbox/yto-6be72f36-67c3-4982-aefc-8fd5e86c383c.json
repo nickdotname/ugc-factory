@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-6be72f36-67c3-4982-aefc-8fd5e86c383c",
   "notify_subscribers": false,
+  "published_at": "2026-12-29T00:01:41.689202+00:00",
   "scheduled_for": "2026-12-29T00:00:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "The plan matters more than the motor",
   "upload_size": 1466432,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnHlu9PZseosnElJ7SqxqPt9knE4lS6rHNS8ZadBWytBsRZZGCM5nbPpiwNMfv23kcNiHs9chgMO_FrI37QrN19V-qhZah4tmJmm7EXaHtA",
+  "video_id": "F19dBOk68iM",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4"
 }
