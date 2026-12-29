@@ -33,7 +33,7 @@ def wave(t):
     else: ae = keys(t, (SPLASH, 84), (SPLASH + .12, 84), (OPEN - .30, 247), (OPEN + .05, 238)); R = keys(t, (SPLASH, 6.0), (OPEN - .3, 7.2))
     rd = sm(DROP, DROP + .4, t) if t < SPLASH else 0.; k = sm(DROP - .02, DROP + .35, t) if t < SPLASH else 0.; y = trip(t)
     dim = .80 * sm(SHUT, SHUT + .10, t) * (1 - sm(DROP - .03, DROP + .14, t)) if t < SPLASH else .52 * (1 - sm(OPEN, OPEN + .09, t))
-    return dict(uAe=ae * D, uR=R, uTrem=tr, uRide=rd, uK=k, uDim=dim, uYc=y, uFlow=y * .55, uT=ta, uBig=1.0 + .10 * k)
+    return dict(uAe=ae * D, uR=R, uTrem=tr, uRide=rd, uK=k, uDim=dim, uYc=y, uFlow=y * .55, uT=ta, uBig=(1.0 + .10 * k) * (1 - .92 * bump(LAUNCH - .22, LAUNCH - .10, LAUNCH + .12, LAUNCH + .5, t)))
 
 
 def ring(phi, R):
@@ -47,8 +47,8 @@ def boat(t):
     w = wave(t); y = trip(t); R = w['uR']
     if t < DROP or t >= SPLASH: b = .06 * np.sin(1.9 * w['uT'] * 2 * np.pi / DUR * 5); return np.array([0, 0, .02 + .04 * np.sin(w['uT'] * 2 * np.pi * 6 / DUR)]), rot('y', .03 * np.sin(w['uT'] * 2 * np.pi * 5 / DUR) + .10 * bump(SHUT + .4, DROP, 99, 100, t)) @ rot('x', .02 * np.sin(w['uT'] * 2 * np.pi * 4 / DUR))
     P = lambda t: through(t, [DROP, 8.35, 9.05, 9.85, 10.55, 11.05, LAUNCH, LAUNCH + .1], [0, -3, 62, 2, 46, 40, 158, 172]) * D
-    if t < LAUNCH: o, F = ring(P(t), R); dv = (P(t + .03) - P(t - .03)) / .06; return o + [0, y, 0] + F[:, 2] * (.05 + .45 * float(sm(10 * D, 70 * D, P(t))) + .55 * float(sm(85 * D, 135 * D, P(t)))), F @ rot('z', .13 * np.clip(dv, -2.5, 2.5)) @ rot('x', .05 * np.sin(t * 7) + .16 * bump(DROP, DROP + .2, DROP + .35, DROP + .8, t))
-    o0, F0 = ring(P(LAUNCH), wave(LAUNCH)['uR']); o0 = o0 + F0[:, 2] * 1.05; u = t - LAUNCH; roll = keys(t, (LAUNCH, 0.), (LAUNCH + .92, 202 * D), (SPLASH, 202 * D)); roll = 202 * D * (1 - (1 - np.clip(u / .95, 0, 1)) ** 2.2); o = o0 + [2.6 * u, y, 8.6 * u - .5 * 11.5 * u * u]; up = F0[:, 2]; c = up * 1.0          # it turns about its own middle, not its keel
+    if t < LAUNCH: o, F = ring(P(t), R); dv = (P(t + .03) - P(t - .03)) / .06; return o + [0, y, 0] + F[:, 2] * (.05 + .40 * float(sm(DROP + .25, DROP + .7, t)) + .25 * float(sm(10 * D, 70 * D, P(t))) + .45 * float(sm(85 * D, 135 * D, P(t)))), F @ rot('z', .13 * np.clip(dv, -2.5, 2.5)) @ rot('x', .05 * np.sin(t * 7) + .16 * bump(DROP, DROP + .2, DROP + .35, DROP + .8, t))
+    o0, F0 = ring(P(LAUNCH), wave(LAUNCH)['uR']); o0 = o0 + F0[:, 2] * 1.15; u = t - LAUNCH; roll = keys(t, (LAUNCH, 0.), (LAUNCH + .92, 202 * D), (SPLASH, 202 * D)); roll = 202 * D * (1 - (1 - np.clip(u / .95, 0, 1)) ** 2.2); o = o0 + [2.6 * u, y, 8.6 * u - .5 * 11.5 * u * u]; up = F0[:, 2]; c = up * 1.0          # it turns about its own middle, not its keel
     F = rot('y', roll) @ F0; return o + c - F[:, 2] * 1.0, F @ rot('x', .16 * bump(LAUNCH, LAUNCH + .25, LAUNCH + .35, LAUNCH + .8, t) - .16 * sm(LAUNCH + .4, LAUNCH + .9, t) - .36 * sm(LAUNCH + 1.0, SPLASH, t))
 
 
@@ -100,7 +100,7 @@ def scene(t):
     # the camera: my head
     ride = w['uRide']; beat = np.exp(-(((t - DROP) % BEAT) / .16)) * ride; e = np.array([.05, -1.0, 1.47]); at = np.array([.45, 12., 2.75]); at = at + [-.5 * sm(2.9, 3.4, t) * (1 - sm(5.2, 5.8, t)), 0, -.9 * bump(2.9, 3.4, 5.2, 5.8, t) - .7 * bump(6.1, 6.5, 7.3, 7.7, t) - .5 * bump(16.05, 16.45, 17.0, 17.5, t) - .8 * ride - .7 * bump(SPLASH, SPLASH + .1, OPEN - .5, OPEN, t)]; at = at + [.16 * np.sin(ta * 2 * np.pi * 3 / DUR), 0, .12 * np.sin(ta * 2 * np.pi * 4 / DUR)]
     if t < DROP: at = at + [0, 0, 1.5 * bump(6.9, 7.7, 99, 100, t)]
-    kick = .10 * np.exp(-max(0, t - DROP) * 5) * np.sin((t - DROP) * 40) * (t >= DROP) * (t < SPLASH); e = e + [kick * .3, -.10 * bump(DROP, DROP + .12, DROP + .3, DROP + 1.1, t), kick * .2]; eye = o + F @ e; at = o + F @ at; f = unit(at - eye); upv = F[:, 2]; r = unit(np.cross(f, upv)); uu = np.cross(r, f); w.update(eye=eye, cam=(r, uu, f), fov=80 + 13 * ride + 1.6 * beat - 3 * bump(6.2, 7.6, 99, 100, t) * (t < DROP), uWho=tuple(float(x) for x in who), uHz=-.004)
+    kick = .10 * np.exp(-max(0, t - DROP) * 5) * np.sin((t - DROP) * 40) * (t >= DROP) * (t < SPLASH); e = e + [kick * .3, -.10 * bump(DROP, DROP + .12, DROP + .3, DROP + 1.1, t), kick * .2]; eye = o + F @ e; at = o + F @ at; f = unit(at - eye); upv = F[:, 2]; r = unit(np.cross(f, upv)); uu = np.cross(r, f); w.update(eye=eye, cam=(r, uu, f), fov=80 + 13 * ride + 1.6 * beat - 3 * bump(6.2, 7.6, 99, 100, t) * (t < DROP), uWho=tuple(float(x) for x in who), uHz=-.004, sun=F @ np.array([.55, -.45, .70]))          # the light turns with the boat: no flicker on the deck in the roll
     # drops
     q = DOTS; y0 = w['uYc']
     if t < DROP or t >= SPLASH: fall_ = 0; c = np.stack([-2.5 + 11 * q[:, 0], 1.5 + 40 * q[:, 1] ** 1.3, 3.2 + 8.5 * q[:, 2]], 1); c += .05 * np.stack([np.sin(ta * 2 * np.pi * 6 / DUR + 9 * q[:, 3]), 0 * q[:, 0], np.sin(ta * 2 * np.pi * 9 / DUR + 7 * q[:, 4])], 1); rr = .02 + .085 * q[:, 3] ** 2.5; rr = rr * (1 if t < DROP else sm(SPLASH + .9, OPEN, t))
