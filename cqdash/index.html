@@ -77,7 +77,7 @@ select{background:var(--raise);border:1px solid var(--rule);border-radius:8px;mi
 .kv{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
 .kv span{display:block;font-size:14px;color:var(--dust)}.kv b{font-weight:600}
 details{margin-top:28px;border-top:1px solid var(--rule);font-size:15px;color:var(--dust)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--chalk)}details li{margin:6px 0}details ul{padding-left:18px;margin:0 0 12px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--raise);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--raise);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
 nav a{min-height:57px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--dust);font-size:15px}
 nav a[aria-current]{color:var(--chalk);font-weight:650;box-shadow:inset 0 3px var(--chalk)}
 #player{position:fixed;inset:0;z-index:20;background:rgba(8,14,12,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
@@ -85,9 +85,14 @@ nav a[aria-current]{color:var(--chalk);font-weight:650;box-shadow:inset 0 3px va
 #player video{max-width:100%;max-height:74vh;border-radius:8px;background:#000;display:block}
 #player .x{position:absolute;top:calc(6px + env(safe-area-inset-top));right:10px;min-height:44px;padding:0 12px;font-size:16px}
 #player a{min-height:44px;display:flex;align-items:center}#player p{max-width:26em;text-align:center;margin:0}
+.clubs .pick3{grid-template-columns:repeat(3,1fr)}.clubs .pic{height:80px}.clubs .post{contain-intrinsic-size:auto 120px}
+.clubs .two{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px}.clubs .two .num{font-size:30px;line-height:1.1;display:block}
+.clubs .two2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.said .go{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dust);text-underline-offset:3px;margin-bottom:-10px}
+.said{padding:14px 0;border-top:1px solid var(--rule)}.said p{margin:0 0 4px;overflow-wrap:anywhere}
 @media (min-width:900px){
  body{padding-bottom:0}header{padding-left:32px;padding-right:32px}.top,.nets{max-width:1096px;margin-left:auto;margin-right:auto}.nets{max-width:1096px;grid-template-columns:repeat(4,130px)}
- main{padding:0 32px 60px}nav{top:calc(45px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(32px,calc(50vw - 548px));background:none;border:0;grid-template-columns:repeat(4,104px)}nav a{min-height:44px}nav a[aria-current]{box-shadow:none}
+ main{padding:0 32px 60px}nav{top:calc(45px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(32px,calc(50vw - 548px));background:none;border:0;grid-template-columns:repeat(5,96px)}nav a{min-height:44px}nav a[aria-current]{box-shadow:none}
  #home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 56px;align-items:start}#home .left{grid-column:1}#home .side{grid-column:2;grid-row:1/3}#home .soon{grid-column:1;grid-row:2}#home .left{grid-row:1}
  #home .pages,#home .fine{grid-column:1/3}.chart svg{height:130px}
  .page{grid-template-columns:44px minmax(150px,1.3fr) 110px 150px 96px minmax(0,1.6fr);gap:0 20px;padding:10px 0;contain-intrinsic-size:auto 66px}.page .pfp{grid-row:1/3}
@@ -117,7 +122,7 @@ nav a[aria-current]{color:var(--chalk);font-weight:650;box-shadow:inset 0 3px va
   </section>
   <section id="view" class="wide" hidden></section>
 </main>
-<nav aria-label="Sections"><a href="#/">Pages</a><a href="#/top">Blew up</a><a href="#/latest">Posted</a><a href="#/next">Up next</a></nav>
+<nav aria-label="Sections"><a href="#/">Pages</a><a href="#/top">Blew up</a><a href="#/latest">Posted</a><a href="#/next">Up next</a><a href="#/clubs">Clubs</a></nav>
 <div id="player" role="dialog" aria-modal="true" aria-label="Video" hidden><button class="x" data-close>Close</button><div class="box"></div><p hidden></p><a target="_blank" rel="noopener noreferrer"></a></div>
 <script>
 'use strict';
@@ -318,13 +323,45 @@ async function drawPage(turn, name) {
   paged(v, arr(d.posts).slice().sort((x, y) => val(y) - val(x) || 0), p => postRow(p, {one: 1}), 'Nothing posted yet.');
 }
 
+// Clubs is its own project with its own accounts and repository: nothing of it is mixed into the numbers of the other screens.
+const CLUBS = 'https://raw.githubusercontent.com/djc8582/clubs-social/stats/', CTABS = {posts: 'Posts', comments: 'Comments', next: 'Up next'};
+async function clubsData() {
+  if (S.clubs && Date.now() - S.clubs.at < 6e4) return S.clubs.data;
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+  try { const r = await fetch(CLUBS + 'clubs.json', {cache: 'no-cache', signal: stop.signal}); if (!r.ok) throw new Error(r.status); S.clubs = {at: Date.now(), data: await r.json()}; oops(''); }
+  catch (e) { oops('The Clubs numbers could not be loaded.'); } finally { clearTimeout(t); }
+  return S.clubs ? S.clubs.data : null;
+}
+function clubsPost(p) {
+  const d = date(p.t), m = p.m || {}, more = [m.follows && `<span><b>${n(m.follows)}</b> ${m.follows === 1 ? 'follow' : 'follows'}</span>`, p.asks && `<span><b>${full(p.asks)}</b> asked for the link</span>`].filter(Boolean).join('');
+  return `<div class="post"><div class="pic">${p.pic ? `<img class="cover" loading="lazy" decoding="async" width="64" height="80" alt="" src="${CLUBS}${encodeURIComponent(p.id)}.jpg">` : ''}</div><div>
+    ${num(m.views) != null ? `<div class="v num">${full(m.views)}<small>views</small></div>` : '<div>No numbers yet</div>'}<div class="two2">${esc(p.title)}</div>
+    <div class="dim sm">${esc(p.kind)} on ${esc(p.a)}, ${d ? ago(p.t) : ''}</div>${facts(p)}${more ? `<div class="facts">${more}</div>` : ''}
+    ${web(p.link) ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Open on Instagram</a>` : ''}</div></div>`;
+}
+const clubsSaid = c => `<div class="said"><p>${esc(c.text)}</p><div class="dim sm">${ago(c.t)}${c.likes ? ', ' + plural(c.likes, 'like') : ''}${c.answered ? ', answered' : ''}</div><div class="dim sm two2">On: ${esc(c.post)}</div>
+  ${web(c.link) ? `<a class="go" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">Reply on Instagram</a>` : ''}</div>`;
+const clubsNext = p => { const d = date(p.t); return `<div class="said"><div><b>${d ? F.time.format(d) : 'No time'}</b></div><div class="two2">${esc(p.title)}</div><div class="dim sm">${esc(p.kind)} on ${esc(p.a)}</div></div>`; };
+async function drawClubs(turn, tab) {
+  tab = CTABS[tab] ? tab : 'posts';
+  const v = frame('clubs/' + tab, `<div class="clubs"><div class="head"><h2>Clubs</h2><span class="dim sm age"></span></div><div class="two"></div><div class="pick4 pick3">${Object.entries(CTABS).map(([k, t]) => `<button data-clubs="${k}">${t}</button>`).join('')}</div><div class="bad"></div>${LIST}</div>`);
+  pressed(v, 'clubs', tab); const d = await clubsData(); if (turn !== S.turn || gone(v, d)) return;
+  put($('.age', v), 'Updated ' + ago(d.generated));
+  put($('.two', v), arr(d.accounts).map(a => `<div><span class="dim sm">${esc(a.handle)}</span><b class="num">${full(a.followers)}</b><span class="dim sm">${a.error ? esc(a.error) : 'followers'}</span></div>`).join(''));
+  put($('.bad', v), arr(d.failed).map(p => `<p class="red sm">Did not go out: ${esc(p.title)}</p>`).join(''));
+  if (tab === 'posts') paged(v, arr(d.posts), clubsPost, 'Nothing posted yet.');
+  else if (tab === 'comments') paged(v, arr(d.comments), clubsSaid, 'No comments yet.');
+  else paged(v, days(arr(d.next)), x => x.day ? dayRow(x) : clubsNext(x), 'Nothing is booked right now.');
+}
 async function draw() {
   if (!S.sum) return;
-  const turn = ++S.turn, [, where = '', arg = ''] = (location.hash || '#/').split('/'), home = !['top', 'latest', 'next', 'page'].includes(where);
+  const turn = ++S.turn, [, where = '', arg = ''] = (location.hash || '#/').split('/'), home = !['top', 'latest', 'next', 'page', 'clubs'].includes(where);
+  $('#nets').hidden = where === 'clubs';
   $$('[data-net]').forEach(b => b.setAttribute('aria-pressed', b.dataset.net === S.net));
   $$('nav a').forEach(a => { const on = a.getAttribute('href') === (home || where === 'page' ? '#/' : '#/' + where); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#home').hidden = !home; $('#view').hidden = home;
   if (home) { $('#view').replaceChildren(); $('#view').dataset.id = ''; drawHome(); return; }
+  if (where === 'clubs') { await drawClubs(turn, arg); return; }
   if (where !== 'page' && !accs().length) { $('#view').dataset.id = 'none'; $('#view').innerHTML = notYet(); return; }
   await (where === 'top' ? drawTop(turn) : where === 'latest' ? drawLatest(turn) : where === 'next' ? drawNext(turn) : drawPage(turn, decodeURIComponent(arg)));
 }
@@ -345,7 +382,7 @@ function play(p, el) {
 function shut() { const box = $('#player'), v = $('video', box); if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } box.hidden = true; document.body.style.overflow = ''; if (from && from.isConnected) from.focus({preventScroll: true}); from = null; }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-net],[data-page],[data-play],[data-close],[data-more],[data-span],[data-back],[data-retry],[data-allpages]');
+  const t = e.target.closest('[data-net],[data-page],[data-play],[data-close],[data-more],[data-span],[data-clubs],[data-back],[data-retry],[data-allpages]');
   if (!t) { if (e.target.id === 'player') shut(); return; }
   const d = t.dataset;
   if (d.net) { S.net = d.net; S.shown = STEP; store.set('cq.net', d.net); if (location.hash.startsWith('#/page/')) location.hash = '#/'; else { draw(); scrollTo(0, 0); } }
@@ -354,6 +391,7 @@ document.addEventListener('click', e => {
   else if ('close' in d) shut();
   else if ('more' in d) { S.shown += STEP; draw(); }
   else if (d.span) { S.span = d.span; S.shown = STEP; draw(); }
+  else if (d.clubs) location.hash = '#/clubs/' + d.clubs;
   else if ('allpages' in d) { S.allPages = true; drawHome(); }
   else if ('back' in d) location.hash = '#/';
   else if ('retry' in d) { S.cache.clear(); refresh().then(draw); }
