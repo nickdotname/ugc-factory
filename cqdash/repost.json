@@ -8,8 +8,8 @@
    "what": "bedroom · greedy",
    "posted": "2026-12-28T19:38:07.319784Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4",
-   "score": 985.8,
-   "views": 98578
+   "score": 992.6,
+   "views": 99265
   },
   {
    "handle": "digital.petri.dish",
@@ -24,6 +24,26 @@
    "saves": 3
   },
   {
+   "handle": "algorithm.races",
+   "song": "Full Ride",
+   "style": "plow",
+   "what": "square · rows",
+   "posted": "2026-12-28T20:48:04.708322Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4",
+   "score": 79.6,
+   "views": 7963
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Suspended",
+   "style": "mower",
+   "what": "garden · nearest",
+   "posted": "2026-12-29T01:12:27.444192Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/70075b10-e99c-4547-afc0-3aa2b47734ff.mp4",
+   "score": 77.8,
+   "views": 7780
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Talk",
    "style": "tripintro",
@@ -34,16 +54,6 @@
    "views": 801,
    "shares": 6,
    "saves": 5
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Full Ride",
-   "style": "plow",
-   "what": "square · rows",
-   "posted": "2026-12-28T20:48:04.708322Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4",
-   "score": 51.3,
-   "views": 5134
   },
   {
    "handle": "rotation.illusions",
@@ -80,18 +90,6 @@
    "views": 3924,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "sonic.dancer",
-   "song": "Hair of the Dog",
-   "style": null,
-   "what": null,
-   "posted": "2026-12-29T01:03:27.434913Z",
-   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-25/59fef076-9ac9-4b73-98f9-1b35c5d8d4db.mp4",
-   "score": 35.5,
-   "views": 1549,
-   "shares": 1,
-   "saves": 3
   }
  ]
 }
