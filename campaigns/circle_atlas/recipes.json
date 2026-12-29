@@ -2883,6 +2883,85 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "fixation",
+   "file": "fixation_s01_gears_215867.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "gears",
+   "seed": 215867,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "t0": 174.505,
+    "t1": 196.575,
+    "drop": 192.598,
+    "wheel": 40,
+    "ring": 96,
+    "laps": 5,
+    "petals": 12,
+    "trial": true
+   },
+   "knobs": {
+    "gear": "40",
+    "inks": "berry",
+    "plastic": "pink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNqllL9y2zAMxp+3j5Be+wCNh86Ne9exvUidm9aUunUxKa+2RZBjY1mEXyBh+gGU/yy53KU6DoRIgN8PIPGwyk/y5TwGE/PTQUZmxnhiJvLkfAqUD5mxim1MHJmj+ugeDqxenMUxZZ3LwNI0cUNbc0gwMYa2GlpL6pUZ88o7YsZqTn7unZf4MIm+2oV4iUkkpuVAj1G08fj9mzVjp2IS0fbdr84mbOaUqOHt+/svtrDw3r1dmVzQEGjvVHMCFKKxqmW2YyfyVLMb7GzfJaE75IdQ/VhcS+QItWFwFVTpQZwgmMOdX2BJIiIRyf0MwsiaQN7XWbkwchKpYgahwfaMjGGmoVQJ60cQVriwmpD9YMUULofx92M1cQ3gqh5WU71cP3HJoMKF3zgIdSlcOcsRci4fVB4MKUrYByeyDuI+dPPd7+wxk/xUu3buA0nEwCN98F1xI7iP7hNFZZH4aTC31Onpwk59YwUNvlEyuasX1oELNZJs39dm2VHqRF6iajDmWa7ti1wyUjhxgYWUC7l2MoJcUfz0kfvOJU11goZ2NnTCBXOk+a6tED9rwF1zJXdSuYCwqW9PXIC6/4wLMHEx2XW1OHLhtVTb9sTlPF3/D1c6cqVIjwJy5ApNSubE1UfeigDlCnbXgMUVroQK3s2ReeWSJ778U9Fq4kK0Zm1OXKhrfeIK8uIuuJxcgzOXey0XLlhTQGDKZWvqiYvtxsxGMr5wkbnqUk9TvXxv3pgKGgoXbZqbho71ymndLBt/qpfbNLY916vuadmeud6SO3N5N7vk2jSvr5e8JhpLvdA3vdk086GVelkyiWbrtoL4NLo+5q25vlla4fJmaY2FKn1Z0APGM9fF+yr1uryHzOf39WK9LvohzSJpl9bWN9KRS/qh/JdvaulPBzR5CZ2Kb3LWG4uiREgiS3IPl+XiQXnMvTfS2AXE9ODSREGt9c5q05MgoI6aL81baUSlH4pw2fZsP6RzP+TSD/8B7N/95A==",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_gears_622011.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "gears",
+   "seed": 622011,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "t0": 67.27,
+    "t1": 86.529,
+    "drop": 82.085,
+    "wheel": 42,
+    "ring": 96,
+    "laps": 7,
+    "petals": 16
+   },
+   "knobs": {
+    "gear": "42",
+    "inks": "candy",
+    "plastic": "green",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "print": "eNq1lU1y00AQha/LEahwgghYQ9mGPdhOloRYcpYo9oyztaPp8QGsbl0gGfG6R3bMgiqoApXKbs2f3tdvplV2qcfVpdQ17XVCYLekyL0IUwieJFLqkuwFXWgTjfMseY6CS6f0kjqEnKfLYVdNGgxDY2qb21E9fx807tLmtv52WdPGZon46ZebicPMpBqScLG6E4mMmwivLkSXJYra2EKMPmoLR/Jo7HLsGEJVDGsc3eumyixJmsObjWQuvGXT4BdLYXrmskfEulTPPB/v6A6zGM3+63b+dpe5hNp5sS2vDTNy4nD/WXjPyAgyk2RWXxGU2DqYPl5dMdKn62BZKdaVs2HKxVS4Kpy4OI7DRpGScR02Yx/IHpVrO/Me2ThyvXo8csXV4aLyA6M8L1eZy25Sg9Qs1ZNUgFjyFUR/NaYMomo7etrT817y4DZyWBoLhnGYFXV1ZfnvhG7rWXEP1SaVq9G9KwvdGJofqOVdOc3umF+0nWuQLMNMpQvWjlRuHKw0f4Hv8Ph3XPHExRX8ehi4zK/7gYtbKF9ceeNSv5qbyWqp22aw88e79XLgQgZ4+wmmqNROBfvt3N0ZV1Qu91idcfGUzrgi/TOuX/2CyMGviEHedqxuJ47+iTxnLonNpl2fuNr17LIuj35VX+vJx9G5X5erxckvinQZ1i9cwY/8Gdfj/L9w6QEIvhq4qC0nRT3/rFwhVOH7DVwjDBFqHmjxYeR0KwqFqnHlYjsmPSkxEA47TXfT7BdHLVWj/Ytf+vYzv+TP/WqWCYXHY9jq8WLpydlxJgZX6wYujEdKu96KnlLTHqF2KKOe+hjaCi+xMx7B9RTKEKNKJQ+uxnsOrgeWclUUFvSAQkRrMJYL6E9WRTlrHvJmV+YiuzKX/J7LBmeuIsTBr645vI/ppc6Ho1/HemiFPQswT/XoSo7xPVAuj3T16kL5RODSXmZwSeO0CPeGDL+cdtkK5DUb0b4O+It04uozl9XJzKVuGsapzjvLZK6HrfMGLbke/gTZ9vjZ",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
