@@ -8,10 +8,11 @@ import json, os, subprocess, sys, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'afterhours'))
 W, H, FPS, SR = 1080, 1920, 30, 48000
-SONG, T0 = 'talk', 8.73                                      # Talk: the bar line at 16.60 is the drop
+SONG = 'fixation'                                            # "They only visit me when I'm sleeping": the wave falls on the bar line at 97.12 s
 import film
 N = film.N
-SAY = [(0.0, 2.80, None, ['This wave has been', 'about to fall since 1831.']), (2.96, 5.62, None, ['We hold it all day.', 'My arms are killing me.']), (5.94, 7.72, '5:00 PM', ['The museum closes.']), (8.05, 9.75, None, ['So we let it fall.']), (13.98, 15.60, '9:59 AM', ['PLACES!']), (15.92, 17.66, '10:00 AM', ['Nobody ever notices', 'the fish.'])]
+SAY = [(0.0, 1.92, None, ['This wave has been', 'about to fall since 1831.']), (2.00, 3.66, None, ['We hold it all day.', 'My arms are killing me.']), (3.84, 5.10, '5:00 PM', ['The museum closes.']), (14.32, 15.50, '9:59 AM', ['PLACES!']), (15.72, 17.56, '10:00 AM', ['Nobody ever notices', 'the fish.'])]
+SUNG = ["They only visit me", "when I'm sleeping,", "talking to me", "on my shoulder", "like damn|it's a demon.", "Fillin' the void", "like a heathen,", "don't even know", "what's the reason.", "Stuck in|my own head", "like it's|treason,"]          # his confirmed words, in handfuls
 _C = {}
 
 
@@ -31,6 +32,41 @@ def slip(k):
     a = np.asarray(im, np.float32); al = a[..., 3:] / 255; a = cv2.resize(np.concatenate([a[..., :3] * al, al], 2), (W, 620), interpolation=cv2.INTER_AREA); _C[k] = a; return a
 
 
+_W = None
+def sung():
+    """[[from, to, [[word, when, line]]]]: only words the band has confirmed (lyrics.py), at the times they are sung"""
+    global _W
+    if _W is None:
+        import lyrics
+        w = lyrics.words(os.path.join(HERE, 'songs', SONG), 96.6, 105.9); want = [(x, h, l) for h, t in enumerate(SUNG) for l, q in enumerate(t.split('|')) for x in q.split()]; assert [a[0] for a in w] == [x for x, _, _ in want], [a[0] for a in w]; _W = []
+        for (x, h, l), a in zip(want, w):
+            if h == len(_W): _W.append([a[1] - film.REC, None, []])
+            _W[h][2].append([x, a[1] - film.REC, l])
+        for a, b in zip(_W, _W[1:] + [[film.SPLASH + .62]]): a[1] = min(b[0], a[2][-1][1] + 1.6)
+    return _W
+
+
+def big(h):
+    """a handful of sung words, cut like a poster: each word its own layer in cream and in red"""
+    if ('s', h) in _C: return _C['s', h]
+    from PIL import Image, ImageDraw, ImageFont
+    import cv2
+    ws = sung()[h][2]; n = max(w[2] for w in ws) + 1; S = 2; rows = [[w[0] for w in ws if w[2] == l] for l in range(n)]; size = 168
+    while True:
+        f = ImageFont.truetype(os.path.join(HERE, '..', 'fonts', 'Fraunces.ttf'), size * S); f.set_variation_by_axes([900 if b'eight' in a['name'] else 144 if b'ptical' in a['name'] else a['default'] for a in f.get_variation_axes()]); sp = f.getlength(' ') * 1.7; tw = [sum(f.getlength(x) for x in r) + sp * (len(r) - 1) for r in rows]
+        if max(tw) < 930 * S: break
+        size -= 4
+    out = []; lh = size * 1.02 * S; y = 620 * S / 2 - lh * (n - 1) / 2; dark = (14, 20, 56, 255)
+    for r, t in zip(rows, tw):
+        x = W * S / 2 - t / 2
+        for q in r:
+            two = []
+            for c in ((255, 243, 214, 255), (255, 92, 48, 255)): im = Image.new('RGBA', (W * S, 620 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.text((x + 7 * S, y + 9 * S), q, font=f, fill=dark, anchor='lm', stroke_width=10 * S, stroke_fill=dark); d.text((x, y), q, font=f, fill=dark, anchor='lm', stroke_width=9 * S, stroke_fill=dark); d.text((x, y), q, font=f, fill=c, anchor='lm'); a = np.asarray(im, np.float32); al = a[..., 3:] / 255; two.append(cv2.resize(np.concatenate([a[..., :3] * al, al], 2), (W, 620), interpolation=cv2.INTER_AREA))
+            out.append((*two, (x + f.getlength(q) / 2) / S, y / S)); x += f.getlength(q) + sp
+        y += lh
+    _C['s', h] = out; return out
+
+
 def finish(im, i):
     """the words over a drawn frame (rgb, any size)"""
     import cv2
@@ -40,6 +76,11 @@ def finish(im, i):
         o = 1. if a == 0 else min(1., (t - a) / .10 + .34); o = min(o, (b - t) / .10); s = slip(k); y = 150
         if a > 0 and t - a < .2: z = 1 + .10 * (1 - (t - a) / .2) ** 2; s = cv2.warpAffine(s, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 200 * (1 - z)]]), (W, 620), flags=cv2.INTER_LINEAR)          # stamped on
         x[y:y + 620] = x[y:y + 620] * (1 - s[..., 3:] * o) + s[..., :3] * o
+    for h, (a, b, ws) in enumerate(sung()):
+        if not a - .04 <= t < b - .04: continue
+        for (cream, red, cx, cy), (_, tw, _), nx in zip(big(h), ws, ws[1:] + [[0, b, 0]]):
+            if t < tw - .04: continue
+            s = red if t < nx[1] - .04 else cream; u = min(1., (t - tw + .04) / .16); z = 1 + .28 * (1 - u) ** 2 + .035 * film.hit(t); s = cv2.warpAffine(s, np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]]), (W, 620), flags=cv2.INTER_LINEAR); x[60:680] = x[60:680] * (1 - s[..., 3:]) + s[..., :3]
     return np.clip(x + .5, 0, 255).astype(np.uint8)
 
 
@@ -64,19 +105,23 @@ def part(a, b, d):
 def sound(song_dir, wav):
     import soundfile as sf
     from scipy.signal import butter, sosfilt
-    n = int(round(N / FPS * SR)); raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % T0, '-t', '%.4f' % (n / SR + .1), '-i', os.path.join(song_dir, 'master.ogg'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; y = np.frombuffer(raw, 'f4').reshape(-1, 2)[:n].copy(); r = np.random.default_rng(5); fx = np.zeros((n, 2), 'f4')
+    from scipy.signal import fftconvolve
+    n = int(round(N / FPS * SR)); k0 = int(film.SONG_IN * SR); raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % (film.REC + film.SONG_IN), '-t', '%.4f' % ((n - k0) / SR + .1), '-i', os.path.join(song_dir, 'master.ogg'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; y = np.zeros((n, 2), 'f4'); y[k0:] = np.frombuffer(raw, 'f4').reshape(-1, 2)[:n - k0]; f = int(.012 * SR); y[k0:k0 + f] *= np.linspace(0, 1, f)[:, None]; r = np.random.default_rng(5); fx = np.zeros((n, 2), 'f4')
     bp = lambda x, a, b: sosfilt(butter(2, (a, b), 'band', fs=SR, output='sos'), x); T = lambda s: np.arange(int(s * SR)) / SR
     def add(t, x, g, pan=0.):
         i = int(t * SR); x = x[:n - i]; fx[i:i + len(x), 0] += x * g * (1 - max(0, pan)); fx[i:i + len(x), 1] += x * g * (1 + min(0, pan))
     clunk = lambda: (lambda t: np.sin(2 * np.pi * 88 * t) * np.exp(-t * 16) + .5 * bp(r.normal(0, 1, len(t)), 900, 3800) * np.exp(-t * 60) + .3 * np.sin(2 * np.pi * 412 * t) * np.exp(-t * 30))(T(.5))
     clap = lambda: (lambda t: (np.sin(2 * np.pi * 1180 * t) + .6 * np.sin(2 * np.pi * 1905 * t) + .3 * np.sin(2 * np.pi * 2960 * t)) * np.exp(-t * 34) + .4 * bp(r.normal(0, 1, len(t)), 1500, 6000) * np.exp(-t * 120))(T(.35))
     add(film.SHUT, clunk(), .42); add(film.OPEN, clunk(), .30)
-    t = T(film.DROP - film.SHUT - .1); add(film.SHUT + .1, bp(r.normal(0, 1, len(t)), 45, 170) * (t / t[-1]) ** 2, .55)                                            # the wave leaning
-    for a, f0, p in ((.9, 210, -.5), (3.3, 180, -.3), (4.9, 240, .4), (6.9, 160, 0.)): t = T(.42); add(a, bp(np.sign(np.sin(2 * np.pi * np.cumsum(f0 * (.55 + .5 * np.sin(np.pi * t / .42))) / SR * .25)), 300, 1500) * np.sin(np.pi * t / .42) ** 2, .045, p)          # wood
+    t = T(film.SONG_IN); room = bp(r.normal(0, 1, len(t)), 90, 420) * .10 + bp(r.normal(0, 1, len(t)), 500, 2400) * .05 * (.6 + .4 * np.sin(2 * np.pi * t / 3.1)) ** 2; add(0, room * np.minimum(1, (t[-1] - t) / .15), .55)          # a big quiet room, and the sea holding its breath
+    ir = r.normal(0, 1, int(1.1 * SR)) * np.exp(-T(1.1) * 6); ir /= np.sqrt((ir ** 2).sum())
+    for a, p, g in ((.12, .7, .8), (.66, .55, 1.), (1.20, .4, .9), (1.75, .2, 1.), (2.31, 0, .8), (2.86, -.2, .65), (3.40, -.4, .5)): t = T(.09); q = np.sin(2 * np.pi * 150 * t) * np.exp(-t * 70) + .5 * bp(r.normal(0, 1, len(t)), 900, 3000) * np.exp(-t * 110); q = np.concatenate([q, np.zeros(SR)]); add(a, q + .55 * fftconvolve(q, ir)[:len(q)], .30 * g, p)          # the last visitor walks away
+    t = T(film.DROP - film.SHUT - .1); add(film.SHUT + .1, bp(r.normal(0, 1, len(t)), 45, 170) * (t / t[-1]) ** 2, .8)                                            # the wave leaning
+    for a, f0, p in ((.5, 210, -.5), (2.2, 180, -.3), (3.1, 240, .4), (4.7, 160, 0.)): t = T(.42); add(a, bp(np.sign(np.sin(2 * np.pi * np.cumsum(f0 * (.55 + .5 * np.sin(np.pi * t / .42))) / SR * .25)), 300, 1500) * np.sin(np.pi * t / .42) ** 2, .09, p)          # wood
     t = T(1.1); add(film.SPLASH - .16, bp(r.normal(0, 1, len(t)), 350, 7000) * np.minimum(t / .10, 1) * np.exp(-np.maximum(t - .12, 0) * 5.0), .34)
     t = T(.16); add(film.SLAP, bp(r.normal(0, 1, len(t)), 500, 2600) * np.exp(-t * 42) + .7 * np.sin(2 * np.pi * 170 * t) * np.exp(-t * 34), .55, -.2)
     for k in (0, .492, .861, 1.107, 1.291, 1.414, 1.537): add(film.SPLASH + .246 + k, clap(), .20)                                                                                # the stage clappers, faster and faster
-    g = min(1., .94 / np.abs(y).max()); m = y * g; k = int(.008 * SR); m = m + fx * min(1., .5); over = np.abs(m).max(); m = m if over <= .985 else np.where(np.abs(m) > .9, np.sign(m) * (.9 + .085 * np.tanh((np.abs(m) - .9) / .085)), m); m[:k] *= np.linspace(0, 1, k)[:, None]; m[-k:] *= np.linspace(1, 0, k)[:, None]; sf.write(wav, m, SR); lv = lambda a, b: 10 * np.log10((m[int(a * SR):int(b * SR)] ** 2).mean()); print('sound: song gain %.2f, before the drop %.1f dB, after %.1f, peak %.2f' % (g, lv(5, film.DROP), lv(film.DROP, film.SPLASH), np.abs(m).max()))
+    g = min(1., .94 / np.abs(y).max()); fx[k0:] *= .5; m = y * g; k = int(.008 * SR); m = m + fx; over = np.abs(m).max(); m = m if over <= .985 else np.where(np.abs(m) > .9, np.sign(m) * (.9 + .085 * np.tanh((np.abs(m) - .9) / .085)), m); m[:k] *= np.linspace(0, 1, k)[:, None]; m[-k:] *= np.linspace(1, 0, k)[:, None]; sf.write(wav, m, SR); lv = lambda a, b: 10 * np.log10((m[int(a * SR):int(b * SR)] ** 2).mean()); print('sound: song gain %.2f, before the drop %.1f dB, after %.1f, peak %.2f' % (g, lv(.5, film.SONG_IN), lv(film.DROP, film.SPLASH), np.abs(m).max()))
 
 
 def join(d, song_dir, out):

@@ -51,7 +51,7 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libgl1-mesa-dri libsndfile1
           pip install -q numpy scipy opencv-python-headless scikit-image moderngl pillow
-          python -u studio/afterhours_video.py studio/songs/talk 1 x.mp4 --part "$PART" out
+          python -u studio/afterhours_video.py studio/songs/fixation 1 x.mp4 --part "$PART" out
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ strategy.job-index }}", path: out, retention-days: 2, if-no-files-found: error}
   join:
@@ -69,6 +69,6 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q numpy scipy opencv-python-headless pillow soundfile pyyaml
-          mkdir -p "$RUNNER_TEMP/o"; python -u studio/afterhours_video.py studio/songs/talk 1 "$RUNNER_TEMP/o/film.mp4" --join parts
+          mkdir -p "$RUNNER_TEMP/o"; python -u studio/afterhours_video.py studio/songs/fixation 1 "$RUNNER_TEMP/o/film.mp4" --join parts
           cd "$RUNNER_TEMP/o" && git init -q -b "afterhours-out-$ID" && git config user.name ugc-factory && git config user.email "ugc-factory@users.noreply.github.com" && git add -A && git commit -q -m "afterhours $ID [skip ci]"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && git push -q -f origin "afterhours-out-$ID"
