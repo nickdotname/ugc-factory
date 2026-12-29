@@ -8,8 +8,8 @@
    "what": "bedroom · greedy",
    "posted": "2026-12-28T19:38:07.319784Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4",
-   "score": 992.6,
-   "views": 99265
+   "score": 1001.4,
+   "views": 100138
   },
   {
    "handle": "digital.petri.dish",
@@ -24,6 +24,16 @@
    "saves": 3
   },
   {
+   "handle": "algorithm.races",
+   "song": "Full Ride",
+   "style": "plow",
+   "what": "square · rows",
+   "posted": "2026-12-28T20:48:04.708322Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4",
+   "score": 143.6,
+   "views": 14361
+  },
+  {
    "handle": "rotation.illusions",
    "song": "Evil Close Quarters",
    "style": "spinodd",
@@ -34,6 +44,16 @@
    "views": 11854,
    "shares": 1,
    "saves": 0
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Suspended",
+   "style": "mower",
+   "what": "garden · nearest",
+   "posted": "2026-12-29T01:12:27.444192Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/70075b10-e99c-4547-afc0-3aa2b47734ff.mp4",
+   "score": 118.2,
+   "views": 11825
   },
   {
    "handle": "psychedelic.station",
@@ -48,16 +68,6 @@
    "saves": 5
   },
   {
-   "handle": "algorithm.races",
-   "song": "Full Ride",
-   "style": "plow",
-   "what": "square · rows",
-   "posted": "2026-12-28T20:48:04.708322Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4",
-   "score": 79.6,
-   "views": 7963
-  },
-  {
    "handle": "psychedelic.station",
    "song": "Evil Close Quarters",
    "style": "mind",
@@ -68,16 +78,6 @@
    "views": 1427,
    "shares": 5,
    "saves": 6
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Suspended",
-   "style": "mower",
-   "what": "garden · nearest",
-   "posted": "2026-12-29T01:12:27.444192Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/70075b10-e99c-4547-afc0-3aa2b47734ff.mp4",
-   "score": 77.8,
-   "views": 7780
   },
   {
    "handle": "psychedelic.station",
