@@ -117,6 +117,8 @@ def packs():
     import specs, moment_video as MV, mind_video as MD
     out.update({'trip-' + p['name']: MV.lines_of(p['beats']) for pl in specs.TRIP_PLOTS.values() for p in pl})
     out.update({'mind-' + k: MD.lines_of(k) for k in MD.S.TOPICS})
+    import blox_music as BM                                              # films made by hand: only the ones that were read, so no night reads the rest
+    out.update({k: [(w, t) for w, _x, t in L] for n in BM.STORIES for k, L in BM.packs(n).items() if os.path.exists(os.path.join(BANK, k + '.json'))})
     return out
 
 
