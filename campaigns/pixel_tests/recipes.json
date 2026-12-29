@@ -8328,6 +8328,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_oddone_510972.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "oddone",
+   "seed": 510972,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "caption": "one record spins backwards",
+    "answer": "C8, H10, I2",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "records",
+    "palette": "neon",
+    "level": "three",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq9VG1ugzAMhZ5gMRcg9vq/idF+V1C0A7SbtL/TbrKLz3YSoGUfaqdNilDgxfF7fjZVu6mm5YF74qFD7ngP8oUO43gccZdQbALXHmzfgCcXAHzj2g1Gpp5iZAmvkDCWpdD8egbtFlD4GrIo0g1TZIEgEASU7BiUifOga6livW7QFYquSCx5/0MX2iLvf6GrO5yGSRdEii7rQsBGkoJHl2hwyk6Vnyn5zPDenpjI88CFPJMkEqNLNdiiwExJejE0CaJSKBcRMoQ36zo+jm8vz8Pe0C29PtD7SOlknS+EWi5vdV/ba6XfmymdQoZqQXze6OFEKRSo1fA6HTYI/Bw1QXW5sM5Rm5zrSl3Yjae5D7W1HSa/AJCsyVH7EEs9g5nCnRa/zx3F5mZpNk7FB2tRPWOHly4nqOuJLiHN5QKKiaCt8he6Gie6pBmD3on+R12supRhd6FrIg+FfNHFtJa8UyslC+If6ZKN/De0/7/3C/LUcJkvnhhe6ELkhV+c/KIzyTZ6XvzC6/yae17ZVtvx6dTJmDvn5gmV2+6yLvDFL7RBnv5sSpU/8Wuhy130IaoFS2iQCq91tfJLgZWuZq3rA2QIzBI=",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_oddone_390535.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 390535,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "D9"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "wave",
+    "palette": "paper",
+    "level": "one",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq1lN11wjAMhR+YgIYNkgEAqX2O7RsGaKIFyv47VP6LnUCh9DQ+epCP7ESfdK3dkXaVHax0n+hGOfS0O+NylY+rXL7gQwbJQogtOjWHzhA7qPnl0BDSVkN9CnmzJcTxVjgfTzacfB4E+YMMkTHfggwibKgx3Fhu1QyXrPoFxa29wOUymqGAlBIuGQLUE1zBLFx62BRkRGSkxRHZUw9D5kK+1Z6pPbHStRabcAWoWHnUladSeZ77BQyl8rokcaHqsnZk8ha4vINUqOJ7rtApz2VoC67OZrunw1T5xzp0ZVvrUJNP/qQ6HFY69FDpv7wVl//71FWVF1cpygWu2Y/JZ59XXdamjEWiD9Qb3ldS44b9cov3tZoAtQ7luQ4zddahknr1LnUYOxXe1ws6XNi7yARytN+/6bY5RWsbDVGeG7fvq5ob/HRu1FxT3MhipOQHe29u8P9zFR3iRx3itzpcTVENzZr8sw6/AdWqcE8=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
