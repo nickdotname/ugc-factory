@@ -5,7 +5,7 @@ import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import timeline as T
-SIZE, PRESET = 94.5e6, os.environ.get('PAINTED_PRESET', 'veryslow'); SR, FPS = 48000, 30; W, H = 1080, 1920
+SIZE, PRESET = 93.2e6, os.environ.get('PAINTED_PRESET', 'veryslow'); SR, FPS = 48000, 30; W, H = 1080, 1920
 FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'g1@4': ["Finally.", "I've been here since nine."], 'c5@4': ["Be nice.", "You're her next."], 'c7@4': ["Not yet.", "You'll see how tired he was."], 'm3': ["Nobody invents it.", "Things that connect, connect."], 'm4': ["First, cells.", "Then roots.", "Then cities.", "Then the thing in your hand."], 'g6': ["I send emails.", "About the other emails."], 'm8': ["The roots never asked me that.", "You're the part that asks."], 'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
 
 

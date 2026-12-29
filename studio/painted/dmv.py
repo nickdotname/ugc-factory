@@ -59,7 +59,7 @@ def ticket(): return join([box((0, 0, 0), (.055, .004, .075), PALE, .4, .15), bo
 
 # ---- sung words, as painted letters ----------------------------------------------------------------------------------------
 _W = {}
-def word(txt, C=BUTTER, back=INK):
+def word(txt, C=rgb('#ffffff'), back=INK):
     """A word as a solid thing, 1 high, its middle at 0, read from -y; an ink shadow stands behind it. -> mesh, width"""
     if (txt, tuple(C)) in _W: return _W[txt, tuple(C)]
     import os
@@ -67,6 +67,6 @@ def word(txt, C=BUTTER, back=INK):
     from scipy.ndimage import gaussian_filter
     from skimage.measure import marching_cubes
     n = 46; f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'Inter-Bold.otf'), n); x0, y0, x1, y1 = f.getbbox(txt); a, d = f.getmetrics(); W = x1 - x0 + 16; H = a + d + 16; im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).text((8 - x0, 8), txt, font=f, fill=255); m = np.asarray(im, 'f4') / 255; o = []
-    for g, y, col, e in ((m, 0., C, .95), (np.clip(gaussian_filter(m, 2.6) * 4.5, 0, 1), .13, back, 0.)):
-        v = np.zeros((W, 7, H), 'f4'); v[:, 2:5] = gaussian_filter(g, .6)[::-1].T[:, None]; V, F, _, _ = marching_cubes(v, .5); V = (V - [W / 2, 3, H * .47]) / n; V[:, 1] = V[:, 1] * .8 + y; o.append(Mesh(V, F[:, ::-1], col, (1, 0, .15), .30, e))
+    for g, y, col, e in ((m, 0., C, .95), (np.clip(gaussian_filter(m, 3.4) * 9, 0, 1), .13, back, 0.)):
+        v = np.zeros((W, 7, H), 'f4'); v[:, 2:5] = gaussian_filter(g, .6)[::-1].T[:, None]; V, F, _, _ = marching_cubes(v, .5); V = (V - [W / 2, 3, H * .47]) / n; V[:, 1] = V[:, 1] * .8 + y; o.append(Mesh(V, F[:, ::-1], col, (1, 0, .15), .20, e))
     r = _W[txt, tuple(C)] = (join(o), (x1 - x0) / n); return r

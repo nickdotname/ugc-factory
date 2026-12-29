@@ -19,6 +19,7 @@ def blink(t, seed):
 
 
 class Film(One):
+    BUSY = ('seat', 'morph', 'ring', 'photo', 'home')
     def __init__(s):
         s.p, s.hall, s.dk = everyone(), Hall(), desk(); s.cache = {}; c = lambda k: L[k][0]; e = lambda k: L[k][1]; D = T.DROP; b = T.BARS; q = lambda v: round(v * FPS) / FPS
         B = T.BEATS; s.shots = [(0, s.wide), (c('g1') - .15, s.me1), (c('c2') - .20, s.c2), (c('g2') - .25, s.me2), (c('c3') - .20, s.c3), (e('c3') + .12, s.cards), (c('c4') - .15, s.c4), (c('g4') - .40, s.front), (c('c5') - .15, s.c5), (e('c5') + .25, s.stare), (c('g6') - .45, s.me4), (c('c7') - .50, s.c7), (e('c7') + .25, s.me5), (c('c8') - .30, s.look),
@@ -61,7 +62,7 @@ class Film(One):
     def room(s, t, bend=0., **q):
         """The hall while the song is in: its rings turn on the beat, it breathes in on the hit, its queue is singing."""
         k = s.kick(t); o = []
-        for m in s.hall.pose(): V = m.V.copy(); a = s.turned(t, V[:, 1]); x, z = V[:, 0], V[:, 2] - CZ; g = 1 - .055 * k * (V[:, 1] < 14); V[:, 0], V[:, 2] = (x * np.cos(a) - z * np.sin(a)) * g, CZ + (x * np.sin(a) + z * np.cos(a)) * g; o.append(Mesh(V, m.F, m.C, m.D, m.S, m.E * (1 + .8 * k)))
+        for m in s.hall.pose(): V = m.V.copy(); a = s.turned(t, V[:, 1]); x, z = V[:, 0], V[:, 2] - CZ; g = 1 - .045 * k * (V[:, 1] < 14); V[:, 0], V[:, 2] = (x * np.cos(a) - z * np.sin(a)) * g, CZ + (x * np.sin(a) + z * np.cos(a)) * g; o.append(Mesh(V, m.F, m.C, m.D, m.S, m.E * (1 + .15 * k)))
         o += s.choir(t, **q)
         if bend:
             for m in o: e = np.maximum(m.V[:, 1] - 1.5, 0); m.V = m.V + np.stack([bend * .30 * e * np.sin(.55 * e - 2.4 * t), 0 * e, bend * .22 * e * np.cos(.48 * e - 2.0 * t)], 1)
@@ -120,7 +121,7 @@ class Film(One):
     def me5(s, t, u): return s._me(t, u, d=.92, fov=33, push=.10, look=1., brow=.5, sad=1.3, lid=mix(.62, .50, sm(.2, .7, u)), smile=.30 * sm(.4, 1., u), head=(.02, .05 + .06 * sm(.2, .8, u), .05), gaze=(0, -.10))
     def look(s, t, u): q = sm(.80, 1., u); return [camera(q).at(rot('z', .15), (-.52, -.30, 1.42)), s.clerk(t, 'c8', at=CL + [.02, .1, 0], big=1.1, smile=.9, lid=.7, hands=((.30, -.38, 1.12), (-.62, -.30, 1.42)), grip=('rest', 'open'), head=(-.12, 0, .08)), *s.set(t, look=1., spin=.02 * t)], ((-.16, -2.25 + .22 * u, 1.62), (-.03, .3, 1.50), 47), s.rig(face=(.32, .7, 1.6), f=40, extra=[((-.52, -.85, 1.50), 24 * q, (1, .95, .85), .1)])
     # -- the song --------------------------------------------------------------------------------------------------------------
-    def srig(s, p, k): p = np.asarray(p, float); return s.rig(face=tuple(p), f=0, key=(tuple(p + [1.6, -2.6, 1.6]), 95, (1, .86, .92)), at=tuple(p), deep=190 + 120 * k, extra=[(tuple(p + [-1.2, -1.2, .3]), 9 + 10 * k, (1, .35, .65), .2)])
+    def srig(s, p, k): p = np.asarray(p, float); return s.rig(face=tuple(p), f=0, key=(tuple(p + [1.6, -2.6, 1.6]), 95, (1, .86, .92)), at=tuple(p), deep=210 + 25 * k, extra=[(tuple(p + [-1.2, -1.2, .3]), 11 + 4 * k, (1, .35, .65), .2)])
     def song(s, t, meshes, cam, li, y=-.40): return [*meshes, *s.say_(t, cam, y)], cam, li
     def seat(s, t, u):
         """Now you're coming back: the seat takes off, and everybody on the walls is singing it to him."""
@@ -128,10 +129,10 @@ class Film(One):
         return s.song(t, [join([m, chair4()]).at(Q, (0, -.5 + .5 * u, z)), *s.room(t, spin=.5 * u)], cam, s.srig((0, -.3, 1.6 + z * .6), k))
     def morph(s, t, u):
         """Story repeats itself. The eyes and the voice stay; on every beat it is somebody else's face round them, and the last one is his father's."""
-        k, j = s.kick(t), s.jaw(t); a = s.of(t)[0]; n = s.nb(t) - s.nb(a + .01); names = ['man', 'gran', 'barber', 'mom', 'kid', 'dad']; w = np.sin(np.pi * (n + .5)); o = []
+        k, j = s.kick(t), s.jaw(t); a = s.of(t)[0]; n = s.nb(t) - s.nb(a + .01); names = ['man', 'gran', 'mom', 'kid', 'barber', 'dad']; w = np.sin(np.pi * (n + .5)); o = []
         for nm in names: f = s.p[nm].face(jaw=j, wide=.1, lid=.74, brow=.25 + .5 * k, smile=.4, sad=.6, gaze=(0, 0)); f.V = f.V / s.p[nm].L['head']; o.append(f.at(rot('y', .07 * w) @ rot('x', -.06 * j), (0, 0, 1.56), .30 * (1 + .07 * k) * (1. if nm == names[min(n, 5)] else 1e-4)))
         bg = [BUTTER, CYAN, MAG]; m = max(n, 0); o += [box((0, .75, 1.5), (3, .04, 3), INK, 1., sub=8)]
-        for q in range(6): r = 1.45 - .22 * q + .05 * k; th = np.linspace(0, 2 * np.pi, 60); o.append(Mesh(np.concatenate([[[0, .70 - .02 * q, 1.56]], np.stack([r * np.cos(th) * .8, 0 * th + .70 - .02 * q, 1.56 + r * np.sin(th)], 1)]), [(0, i + 1, i + 2) for i in range(59)], bg[(m + q) % 3], (1, 0, .4), 1.0, .22 + .25 * k))
+        for q in range(6): r = 1.45 - .22 * q + .05 * k; th = np.linspace(0, 2 * np.pi, 60); o.append(Mesh(np.concatenate([[[0, .70 - .02 * q, 1.56]], np.stack([r * np.cos(th) * .8, 0 * th + .70 - .02 * q, 1.56 + r * np.sin(th)], 1)]), [(0, i + 1, i + 2) for i in range(59)], bg[q % 3], (1, 0, .4), 1.0, .25))
         cam = ((0, -1.74 + .16 * u, 1.46), (0, 0, 1.33), 43, .05 * w); return s.song(t, o, cam, s.rig(face=(0, 0, 1.55), f=34, frm=(-1.0, -1.9, 2.1), key=((1.2, -1.6, 2.4), 38, (1, .88, .88)), at=(0, 0, 1.5), deep=0), -.43)
     def ring(s, t, u):
         """Looking at the wall, and the bends: a queue with no front, and he walks past all of himself."""
@@ -141,7 +142,7 @@ class Film(One):
         k, j = s.kick(t), s.jaw(t); w = np.sin(np.pi * s.nb(t)); w = .13 * (1 if s.nb(t) % 2 else -1); o = []
         for i, (nm, x, y, z) in enumerate((('gran', -.68, -.45, 0), ('mom', .68, -.45, 0), ('barber', -.42, .15, .34), ('kid', .44, .15, .34), ('guy', -1.12, .25, .28))): o.append(s.person(nm, t, big=1.35, lid=.78, smile=.8, brow=.5, jaw=j, wide=.1, head=(-x * .15, -.08 * j, w * (-1) ** i), hands=((.34, -.34, 1.10 + .2 * k), (-.34, -.34, 1.10 + .2 * k)), grip=('open', 'open'), seed=60 + i).at(rot('z', -x * .15), (x, y, z)))
         o += [s.person('dad', t, legs=False, big=1.3, lid=.74, smile=.95, sad=.8, brow=.5, jaw=j, head=(.08, -.06 * j, w * .5)).at(None, (-.10, -.75, -.34)), chair4().at(None, (-.10, -.75, 0)), s.person('man', t, big=1.35, lid=.8, smile=.95, sad=.6, brow=.5, jaw=j, head=(.10, .04, -w * .6), hands=((.24, -.24, 1.0), (-.26, -.36, 1.28)), grip=('rest', 'open')).at(rot('z', -.10), (.34, -.25, .05))]
-        cam = ((0, -4.0 + .7 * u, 1.62), (0, 0, 1.50), 50 + 9 * k, .03 * w); return s.song(t, [*o, *s.room(t, spin=.4 * u)], cam, s.srig((0, -.8, 1.6), k), -.42)
+        cam = ((0, -4.0 + .7 * u, 1.62), (0, 0, 1.50), 50 + 4 * k, .03 * w); return s.song(t, [*o, *s.room(t, spin=.4 * u)], cam, s.srig((0, -.8, 1.6), k), -.42)
     def home(s, t, u):
         """An insane lens: back out of it, the clerk going through all of them on the beat, to number one."""
         tt = t - T.END; e = 1 - (1 - sm(0, .92, u)) ** 2; q = 1 - e; names = ['man', 'dad', 'kid', 'gran']; n = min(3, s.nb(t) - s.nb(s.of(t)[0] + .01)); j = s.jaw(t) * float(sm(.98, .85, u)); C = [s.person(nm, tt, jaw=j, seed=5 + 4, big=1.3, gaze=(-.08, 0), legs=False, smile=.3, hands=((.34, -.40, 1.10), (-.34, -.40, 1.10))).at(rot('z', YC), CL, 1. if nm == names[n] else 1e-4) for nm in names]
