@@ -4820,8 +4820,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-a517110a-24c3-415f-8835-dccb96170806",
+      "post_ids": {
+        "tests8_ig": "igo-a517110a-24c3-415f-8835-dccb96170806"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
