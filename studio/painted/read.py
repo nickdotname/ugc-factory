@@ -22,8 +22,8 @@ _D = {'a': "There has been signal here for four hundred million years. That's me
 THREE = {'kid': _N, 'deep': _D}; SET.update(kid=dict(ex=(.5, .6, .55, .7), cfg=(.4, .35, .45, .35), pace=3.3), deep=dict(ex=(.4, .55, .45, .6), cfg=(.4, .35, .45, .35), pace=2.7))
 # episode 4, the DMV: the clerk is somebody else every time, so the clerk is five voices
 FOUR = {'blue': {'a': "Finally. I've been here since nine.", 'b': "I just need to renew my license.", 'c': "Those aren't me.", 'd': "Can she hurry up?", 'f': "What about my dad?"},
-        'elder': {'a': "Number one.", 'b': "Look here, please."}, 'suit': {'a': "You've been here since the beginning."}, 'woman': {'a': "Which one?", 'b': "Be nice. You're her next."},
-        'kid': {'a': "Not at the same time."}, 'hush': {'a': "Not yet. You'll see how tired he was."}}
+        'elder': {'a': "Not yet. You'll see how tired he was."}, 'suit': {'a': "You've been here since the beginning."}, 'woman': {'a': "Which one?", 'b': "Be nice. You're her next.", 'c': "Number one.", 'd': "Look here, please."},
+        'kid': {'a': "Not at the same time."}}
 SET.update(woman=dict(ex=(.5, .65, .6, .75), cfg=(.4, .35, .45, .3), pace=3.2), hush=dict(ex=(.35, .5, .4, .55), cfg=(.45, .35, .4, .3), pace=2.5))
 TWO = {'guy_soft': _G, 'calm': _R, 'suit': _B, 'blue': _B}
 STOCK = ('elder', 'blue', 'suit', 'kid', 'deep', 'woman', 'hush')
@@ -32,6 +32,7 @@ STOCK = ('elder', 'blue', 'suit', 'kid', 'deep', 'woman', 'hush')
 def main(who, out, ep='1'):
     import numpy as np, soundfile as sf, torch, librosa, narrator as N
     N.VOICES[who] = dict(SET[who], ref=who if who in STOCK else 'tell_guy_soft' if who == 'calm' else 'tell_' + who); os.makedirs(out, exist_ok=True); m, asr = N.models(); v = N.VOICES[who]; rec = []
+    only = sys.argv[4:] or None
     todo = dict(GUY if who.startswith('guy') else CLERK)
     if who == 'elder': todo.update(LAUGH)
     if ep != '1': todo = {'2': TWO, '3': THREE, '4': FOUR}[ep][who]
