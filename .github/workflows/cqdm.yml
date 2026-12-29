@@ -1,0 +1,19 @@
+# probe only for now
+name: cqdm
+on:
+  push:
+    branches: [swarm-dm]
+    paths: ["cqdm/probe.py", ".github/workflows/cqdm.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_5 }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 cqdm/probe.py
