@@ -1789,6 +1789,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s10_notes_date_481377.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "notes_date",
+   "seed": 481377,
+   "window": [
+    230.63,
+    243.72
+   ],
+   "plan": {
+    "caption": "its fine",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d211",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNr7WC/+sV7j03yrz+uBCMiW+NSvCWZbfawXh7M/rweJf4KyraDs/daf9wO5mpd6NA7N1jgMRPOtP6+13NStcXiO5aZeS5CC3Rqbeyw3z9EEsr/stwaKH56tuWm+zePzPl/OW4MUnLd5fE7nK4hrA2R/Pqdz6X4slAtk35H7BuZ+PmcDZB98nwvkfrlnC2RvfM3//X7u1/u+j+/qHXzNv+F/7bf7uU+BUq/lN/zi/zjqr1F/jfpr1F+j/hrW/gIA9rEdnQ==",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.65,
+    "bass": 0.52,
+    "other": 0.91
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1799,7 +1839,6 @@
     "d203",
     "d204",
     "d205",
-    "d208",
     "d210",
     "d211",
     "d212",
@@ -2001,7 +2040,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "notes_date": null,
    "punch_date": null,
