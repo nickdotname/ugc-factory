@@ -1,6 +1,6 @@
 # what.if.town's episodes with a music section (studio/blox_music.py), for review: pushes to songtown-try only. The commit message says what:
 # "voice badnews,theme" (the free storytellers, Chatterbox, read them once; the readings come back for studio/voices/bank) or "film badnews,theme"
-# (needs the readings in the bank; three at a time). Results: branch songtown-out. Nothing is posted.
+# (needs the readings in the bank; two at a time). Results: branch songtown-out. Nothing is posted.
 name: songtown-try
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix: {name: "${{ fromJSON(needs.ask.outputs.list) }}"}
     steps:
       - uses: actions/checkout@v4
