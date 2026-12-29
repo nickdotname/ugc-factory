@@ -11013,6 +11013,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_finespin_974310.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "finespin",
+   "seed": 974310,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.12,
+    "land": 12.17,
+    "points": 49612,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "crown",
+    "tint": "white",
+    "line": "try to make it\nturn the other way",
+    "way": "-1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNlL1SwzAMx90PBjYMPACoMLC1EWWGi9h7nM3MHdRlhAFnZWtH1vAGvCVKk1jirnThAug8SIm//vrJMmabwQjhhOCo8u0+YFaNOjR9IMQ0My7i6qkNdjxd+/SLfRy3Qc8WD9T4Awxzz6OOcOqJ7bI9GtqDOrBtugaISlcRw1LpckoXX1jr8jfQ+ENylLMUu1dFjgjPia7sn+uiDNLM1TKGu828cOoSBV7lZ+IHtnYVXsz9bZCjAWq9v62rD7niFRZh9ap0TUWXu6Z8LHtKHRqTnZXlm0n4wmORftkD/Be8ihi/5eWF15CKZ5um8eOK901yuA71S+y6DtnS/iJqzYtNeHEHmMnl2WSTU5JVPZvYMZHKJrb+zm42wuO29ixbd3UIILr4aOY1semGqHh579X7ctwBpB9SrjOvKcMheUcpUaTJ9jvkVae0ydsakIQDzHUdxvClb6j3VXW5jX3DmI/3Ulrlbrl88apUsp/w+gQNFWk9",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_finespin_821080.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "finespin",
+   "seed": 821080,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": {
+    "t0": 205.82,
+    "land": 11.83,
+    "points": 49202,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "headphones",
+    "tint": "white",
+    "line": "which way\nis it turning?",
+    "way": "-1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNVLFOAzEMzbWgMl7USqw0FYKxnFvmojMtI9AYMTJwgR+gWdnaz8alFycnQRd0gJXBURzHz+/FSu0zPUAA0PnnJtPGGLjQcpr6jqx7CreOPS5cfUspIsJZiMtyWkLtd8FZJIt1tikhog2R/JY5US3ZPlyZbuCqIi5z5uzcSVU4T3Fpuje1f4AWt2uXnx2YIF7pv8c1jpH+jeg2bHrevXg5wuvkqAup79hCN+CS6MHJLX5LGP9VXE0d4o2XClVv5f1KjrjayBdvRYdc/Pl6866EPvcau6H7xX/gy1VU3cr/WuHC59/xdZcLEP5cblnLknXIkZKzVR2aEcMCyQ9F463UJwtCijklrlBUBFMbO5DpciyMQMnZd43iLrGNYBhuabbWdLglSHDx00VDh2YYI2FSRh0eEi6iDpmHVIdlYWKGAVZhHqqOKafJhOm0OTf6EHXYMTuYIsuGDh99LGn7v+IEwLmj2VdzQ6nNZh2LP/LuGROpFD/h6wOPx2Nf",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
