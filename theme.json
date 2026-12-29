@@ -1,0 +1,16 @@
+{
+ "style": "blox_music",
+ "story": "theme",
+ "song": "prologue",
+ "music": [
+  64.91,
+  74.19
+ ],
+ "song_at": [
+  8.73,
+  18.010000000000005
+ ],
+ "caption": "in this town, your song plays whenever you walk in",
+ "about": "In a town where everyone has a theme song when they enter a room, Red's always sounded like something was missing, until his brother walks in beside him and is the drums.",
+ "plan": "theme | prologue 64.91-74.19 | talk 8.7 s, song 9.3 s, whole 22.5 s\n         n: In this town, your song plays whenever you walk *in*.\n         n: Mine always sounded like something was *missing*.\n         n: My brother doesn't have *one*.\n         n: People *sit* on him.\n         n: Last night, I walked in *first*.\n    8.7  SONG 64.91  ['dance', 'shrug'], crowd idle, walk\n   10.4  SONG 66.55  ['jump', 'still'], crowd still, shrug\n   11.7  SONG 67.92  crowd still, down, walk\n   13.1  SONG 69.28  crowd jump, jump\n   15.3  SONG 71.46  crowd dance, dance\n   16.9  SONG 73.10  crowd dance, dance\n   18.0  after  blue: I'm the *drums*?\n   18.0  after  red: You were always the *drums*."
+}
