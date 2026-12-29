@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:35:11.711260Z",
+  "generated_at": "2026-12-29T12:50:38.021828Z",
   "items": [
     {
       "id": "54bcaf46-b366-426a-bf64-1fe2f63485a5",
@@ -1631,6 +1631,141 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "cc59f0c7-6104-4cdf-8711-a4b023603732",
+      "scheduled_for": "2026-12-30T22:06:40-05:00",
+      "rendered_at": "2026-12-29T12:50:38.021828Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-29/cc59f0c7-6104-4cdf-8711-a4b023603732.mp4",
+      "caption": "stare at the middle and wait\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_22.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.585,
+        "anchor_y": 0.319,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b24cb600-892e-40b6-ade7-a91b32d47755",
+      "scheduled_for": "2026-12-31T12:20:00-05:00",
+      "rendered_at": "2026-12-29T12:50:38.021828Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-29/b24cb600-892e-40b6-ade7-a91b32d47755.mp4",
+      "caption": "a point-light walker: fifteen dots, no body, no depth\npoint light walker · biological motion · optical illusion · perception\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.272,
+        "anchor_y": 0.554,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "887c9d05-b012-4c2d-a768-54f2e67d4d35",
+      "scheduled_for": "2026-12-31T13:33:20-05:00",
+      "rendered_at": "2026-12-29T12:50:38.021828Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-29/887c9d05-b012-4c2d-a768-54f2e67d4d35.mp4",
+      "caption": "it hasn't done anything. you have\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_25.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.554,
+        "anchor_y": 0.501,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 5000,
       "posts": [],
       "captions": {},
       "titles": {},
