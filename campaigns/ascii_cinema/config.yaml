@@ -65,7 +65,7 @@ accounts:
   names: [cinema_ig]
 
 posting:
-  posts_per_day: 3 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-08: cover art, 2 a day. 1 from the 2026-12-06 review (median 50): 3 until 12-06, 5 until docs/brain/reviews/2026-11-26
+  posts_per_day: 4 # 2026-12-29 experiments: + 1 stunt as a trial reel (docs/brain/reviews/2026-12-29-experiments.md). 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-08: cover art, 2 a day. 1 from the 2026-12-06 review (median 50): 3 until 12-06, 5 until docs/brain/reviews/2026-11-26
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -163,7 +163,7 @@ funnel:
 
 selection:
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
-  style_quota: {cover: 3}   # 2026-12-27 (Dylan: "continue pushing it in that direction"; docs/brain/reviews/2026-12-27-crowds.md): the paintings that put themselves back together, 6 of 6 past 1,200; stunt (122, 123) off.    # 2026-12-24 (Dylan: "These are all great!"): one real stunt a day, the rest `cover`
+  style_quota: {cover: 3, stunt: 1}   # 2026-12-29 experiments: stunt back as a trial, 1 a day, the paintings keep 3. 2026-12-27 (Dylan: "continue pushing it in that direction"; docs/brain/reviews/2026-12-27-crowds.md): the paintings that put themselves back together, 6 of 6 past 1,200; stunt (122, 123) off.    # 2026-12-24 (Dylan: "These are all great!"): one real stunt a day, the rest `cover`
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
   hook_cooldown_days: 10     # a video is not reposted for ten days

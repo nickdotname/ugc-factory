@@ -1138,7 +1138,7 @@ targets:
     paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
     trial: true
     experiment: true
-    per_night: 0
+    per_night: 1             # 2026-12-29 experiments: the page had no test running; stunt's 3 posts (124 median, sends 2.75/1k, the page's best) all went out as normal reels, never in the trial lane. One a night as a trial, beside the paintings (cover keeps its 3). Was 0 (2026-12-27 crowds review)
     join: 26
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
