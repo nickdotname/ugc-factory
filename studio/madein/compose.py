@@ -67,15 +67,15 @@ def sound(F, song, wav):
 
 def main():
     import cv2
-    a = sys.argv[1:]; F = Film(a[0]); read = lambda f: cv2.cvtColor(cv2.imread(os.path.join(a[1], '%05d.png' % f)), cv2.COLOR_BGR2RGB).astype('f4')
+    a = sys.argv[1:]; F = Film(a[0]); read = lambda f: cv2.cvtColor(cv2.imread(os.path.join(a[1], '%05d.png' % f)), cv2.COLOR_BGR2RGB).astype('f4'); full = lambda im: im if im.shape[1] == 1080 else cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_CUBIC)      # (only drafts are drawn smaller)
     if '--stills' in a:
         os.makedirs(a[3], exist_ok=True)
-        for f in [int(x) for x in a[a.index('--stills') + 1].split(',')]: im = read(f); im = cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_CUBIC) if im.shape[1] != 1080 else im; letter(F, im, f / FPS); Image.fromarray(np.clip(im + .5, 0, 255).astype('u1')).save(os.path.join(a[3], '%05d.png' % f))
+        for f in [int(x) for x in a[a.index('--stills') + 1].split(',')]: im = full(read(f)); letter(F, im, f / FPS); Image.fromarray(np.clip(im + .5, 0, 255).astype('u1')).save(os.path.join(a[3], '%05d.png' % f))
         return
     miss = [f for f in range(F.n) if not os.path.exists(os.path.join(a[1], '%05d.png' % f))]
     if miss: sys.exit('frames missing: %s' % miss[:20])
     wav = a[3] + '.wav'; sound(F, a[2], wav); e = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', wav, '-vf', 'scale=in_range=full:out_range=limited:out_color_matrix=bt709', '-c:v', 'libx264', '-crf', '15', '-preset', 'slow', '-maxrate', '34M', '-bufsize', '68M', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', a[3]], stdin=subprocess.PIPE)
-    for f in range(F.n): im = read(f); letter(F, im, f / FPS); e.stdin.write(np.clip(im + .5, 0, 255).astype('u1').tobytes())
+    for f in range(F.n): im = full(read(f)); letter(F, im, f / FPS); e.stdin.write(np.clip(im + .5, 0, 255).astype('u1').tobytes())
     e.stdin.close(); os.remove(wav) if not e.wait() else sys.exit('encode failed')
 
 

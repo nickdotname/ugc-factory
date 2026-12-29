@@ -49,8 +49,8 @@ class Move:
 
     def puffs(self, k, x, y, z, q):
         rs = np.random.RandomState(40 + k); m = bpy.data.materials.get('puff') or puff_mat(); out = []
-        for i in range(30):
-            a = 2 * math.pi * (i + rs.uniform(-.45, .45)) / 30; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1)
+        for i in range(16):
+            a = 2 * math.pi * (i + rs.uniform(-.4, .4)) / 16; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1)
             for v in bm.verts: v.co *= 1 + .22 * T.noise.noise(v.co * 1.7 + Vector((i * 3.1, k, 0)))
             o = T.new('puff', bm); o.data.materials.append(m); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; o.visible_shadow = False; out.append((o, a, rs.uniform(.8, 1.25), rs.uniform(.75, 1.2), rs.uniform(.5, 1.)))
         self_at = (x, y, z, q); return out, self_at
@@ -105,7 +105,7 @@ class Move:
         P, (px, py, pz, pq) = K['puffs']
         for o, a, s, out, up in P:
             here = 0 <= x < .85 and not after; self.show(o, f, here)
-            if here: g = 1 - math.exp(-x * 5.5); d = pq * .50 + pq * .42 * g * out; key(o, 'location', f, Vector((px + d * math.cos(a), py + d * math.sin(a) * .92, pz + .35 + 1.7 * g * up))); key(o, 'scale', f, Vector((1, 1, .8)) * (pq * (.07 + .19 * g) * s)); key(o, 'color', f, (1, 1, 1, .34 * (1 - x / .85) ** 1.5))
+            if here: g = 1 - math.exp(-x * 5.5); d = pq * .50 + pq * .42 * g * out; key(o, 'location', f, Vector((px + d * math.cos(a), py + d * math.sin(a) * .92, pz + .35 + 1.7 * g * up))); key(o, 'scale', f, Vector((1, 1, .8)) * (pq * (.09 + .22 * g) * s * it.get('dust', 1))); key(o, 'color', f, (1, 1, 1, .42 * it.get('dust', 1) * (1 - x / .85) ** 1.5))
         if not on: return
         off, tilt, (sx, sz) = p; b = F.back(t) if k < len(F.items) - 1 else 0.; a = math.radians(it['from']); turn = Quaternion((0, 0, 1), it.get('turn', 0) + tilt * .8); lean = Quaternion((-math.sin(a), math.cos(a), 0), tilt); rest = Quaternion((1, 0, 0), -LEAN.get(it['thing'], 0) * b); L = Vector((F.stand[k][0], F.stand[k][1], K['z'])) + Vector(off); L.z += 1.2 * abs(math.sin(LEAN.get(it['thing'], 0) * b)); last = k == len(F.items) - 1
         if last and self.strip and t > F.tip - .42: return self.rolling(r, f, t, K)
@@ -131,13 +131,13 @@ LEAN = dict(scope=.72, aircon=.62, camera=.52)                           # tippe
 
 
 def setup(out, size, samples):
-    s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.adaptive_min_samples = 12; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 12; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4.; c.use_animated_seed = True
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .06; c.adaptive_min_samples = 6; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'FAST'; c.max_bounces = 5; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 5; c.transparent_max_bounces = 8; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4.; c.use_animated_seed = True
     r = s.render; r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = SHUT; r.fps = FPS; r.resolution_x, r.resolution_y = size; s.view_settings.view_transform = 'Khronos PBR Neutral'; s.view_settings.look = 'None'; s.view_settings.exposure = S.LIFT; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 30; r.filepath = os.path.join(out, '#####')
 
 
 def main():
     a = sys.argv[1:]; g = lambda n, d: a[a.index(n) + 1] if n in a else d; lo, hi = (int(x) for x in g('--range', '0-1').split('-')); size = tuple(int(q) for q in g('--size', '1080x1920').split('x')); os.makedirs(a[2], exist_ok=True); t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); pick = [int(x) for x in g('--frames', '').split(',') if x]; hi = max(pick) + 1 if pick else hi; lo = min(pick) if pick else lo
-    m = Move(a[0], a[1], (lo, min(hi, 10 ** 6))); setup(a[2], size, int(g('--samples', 40))); s = bpy.context.scene; print('built in %.0f s, %d frames in the film' % (time.time() - t0, m.F.n), flush=True); base = s.render.filepath
+    m = Move(a[0], a[1], (lo, min(hi, 10 ** 6))); setup(a[2], size, int(g('--samples', 16))); s = bpy.context.scene; print('built in %.0f s, %d frames in the film' % (time.time() - t0, m.F.n), flush=True); base = s.render.filepath
     for f in pick or range(lo, min(hi, m.F.n)): t1 = time.time(); s.frame_set(f); s.render.filepath = os.path.join(a[2], '%05d.png' % f); bpy.ops.render.render(write_still=True); print('@ %d %.1f s' % (f, time.time() - t1), flush=True)
 
 
