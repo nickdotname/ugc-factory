@@ -28,5 +28,6 @@ def test_old_clips_are_not_booked():
 
 
 def test_nightly_asks():
-    src = open(os.path.join(REPO, "studio", "nightly.py"), encoding="utf-8").read()
+    with open(os.path.join(REPO, "studio", "nightly.py"), encoding="utf-8") as fh:
+        src = fh.read()
     assert src.count("_sung.why_not(") == 2
