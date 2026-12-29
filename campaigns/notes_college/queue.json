@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-28T13:25:20.443690Z",
+  "generated_at": "2026-12-29T09:48:44.967627Z",
   "items": [
     {
-      "id": "8c3957db-f6c1-4938-a7fc-ff2c77d7aa68",
-      "scheduled_for": "2026-12-26T17:52:00-05:00",
-      "rendered_at": "2026-12-26T03:44:04.461214Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-26/8c3957db-f6c1-4938-a7fc-ff2c77d7aa68.mp4",
-      "caption": "it looks so good in here\n🎧 Evil Close Quarters – @close__quarters #college #relatable #studentlife",
+      "id": "3a93a966-5676-41d1-84d0-f68adb51452d",
+      "scheduled_for": "2026-12-29T17:52:00-05:00",
+      "rendered_at": "2026-12-29T09:48:44.967627Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-29/3a93a966-5676-41d1-84d0-f68adb51452d.mp4",
+      "caption": "i promise\n🎧 Evil Close Quarters – @close__quarters #dormlife #collegelife #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.372,
-        "anchor_y": 0.636,
+        "anchor_x": 0.456,
+        "anchor_y": 0.291,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -33,23 +33,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bf821fbb-891a-4b0b-bd82-f25d9ee6c137",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T17:52:00-05:00"
-        }
-      ],
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
