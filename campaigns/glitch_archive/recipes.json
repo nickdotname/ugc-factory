@@ -4152,6 +4152,69 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_glitch_709601.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 709601,
+   "window": [
+    67.41,
+    76.58
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpVlE1sE0cUx6PYoYXTOv6IKa20E9LEVKhinSIRWql4gqhoy8FroAgqVdgbIgK0qmwntEE9VPHmi4pTEjsQcmpsByecCLGJ41MFWdvkVKlh1/apqkQ862Olqt7tm3WAdP20+r+Z3fX7zX/e8HaOd3ABCDvCLYi3o4CR+mysp4V9NcXxZqahfaBhfA8X6sKQUt2CAm041OUJtXkCjiPwmNAFKQ4ZLxpTRtBZd0OH4d6JBSr4iIvfGXT5IscaEQgbd/FYYPq0oEyEEpci6WvTqxcjiW/q2mZdr2l6rarl6vrrq6b/79KUI6YmGs1NO8IItrmJbWgz46GC4QzN05ThzDQokSFgBFM61gP6zRSLzQx+NUXTFta3X5w+ZaQQsICd3MwFIdGPQy5+5juN5DS9rEipuHxHNyqv6xUQ5HWtdGTzNYhG4w3ULm1MoWYLarWgZgZEeytDBVTejNpbEWvaKRuZULeV8dgsXijbxLhNHGezYJtBYWK6TchtQ9iAwma2286fPIh7O2CExW8Fejtwd4en18aNDkSHPov0feQ+1xMtrIZ9dn70QriwTkorWDgUXJw3alOrTx7ElYbW60aRu0zRd3FRTK2wK639NdT/U4nUKBX8AKoduAwizoSottJqIdCOpk4BKbJaoPITO/Yxr3QTZ7J47GBW0wngsjLYhrwGI28Dyzi3jcF26pd4LXaywy108vzb4Uy0z9cW7HMFAS16Bfuc/tEzijSX18rVTDKSv6NqNVXJEb0CpHWilnRVIRWDq6JqqlLN5pV5AlxKsZBeLqoqIeuycnc2fLVfzsei91W42q3I3WqhFM2MG7QVtQML1UbaajBSX+gUZxR8xMyCbvgF4aV+sd4Wxkt3F+sGihaGbjM78puQH/QeaEwU/jKDHfAYG3gnqiSEgB0LnRy/bzR/N5qeEMM9gyGXoCwr0n1CtkT977OhTzXt+QbJPobFV/IJpazqtX+1HNCppCQtLpV1jRBSyGclUiGG1+WVuTzJzCbnqZWN4t10+1mwwQVFciYW29gGZmODeQztc3BQv8eM6Go4/TNHaZvwVtRrd6eHp8OdCE6P3jZP8D0J/k6a25g+Ss+N/LKqE0Up5oE05BosbWr69qL2J+dzoL7jY7Dm+VRGeJ/z7RcK66XMQ1VZ8fkcODOvqUWJrC3AA8lf8qQM9m1XfxiV1zKkmM8sSfr6MyUVV+5L1eUt8lDTq4virSdqmWhGb0JrgF+AhqgFCNCwnYPWgPPQ3UobB3ocFtlDfURQs5ceCxx9y+kXjzJ+pydo4wQHludWIl3clMsrOPmRDyU5E9q4Hk+c8oScuJqr6XVFWZeDDi7SI8IeU8sldSOcGBCT3xKqKy+lW3F5aUN7XtUqmrYqRM6sarltbfkFWZZFF5++Gi5tblfnNlQlkbm3mriRL1VoG5FSET6rbRrHRf3BzL20klMb7ZaKx28/Whr4fW5MdAcPyOePFQb+yF5d9c1ciBSfhpa2ShPPYvFPph5/XPoxVronFSfWAltfT2X/Kd+Wimtbsd8OBx8dLs9upVLy86w89vjz6cLL7GxmPSWXX0z6f3UOLz6bjK1MTm49mDkdDpz7ajBy/mYiFT8emnJdGRq8cq5/InotGO/xRm+GZwYHx5Oxpwe+X9iDz+4XY+PJ8buX44f8wkFGvJiMjYmP9l1e2RvGewNnu4aGxn0LH1yWh6ekiyOx4eTGjZ+fvjsifjGSvp6Qby9Il6b+A6jxIXY=",
+   "playing": {
+    "vocals": 0.42,
+    "drums": 0.62,
+    "bass": 0.99,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+    "svs:5622"
+   ],
+   "segments": [
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     115.7,
+     117.7
+    ],
+    [
+     "svs:5622",
+     91.97,
+     93.97
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     115.97,
+     118.23
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     115.97,
+     119.13
+    ]
+   ],
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
