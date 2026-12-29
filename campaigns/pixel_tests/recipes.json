@@ -236,7 +236,10 @@
    "colour": [
     "maple",
     "black",
-    "jade"
+    "jade",
+    "aqua",
+    "pink",
+    "lemon"
    ],
    "credit": [
     "persistent",
@@ -8253,6 +8256,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "full_ride",
+   "file": "full-ride_s02_oddscene_99545.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "oddscene",
+   "seed": 99545,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "caption": "one washer spins backwards",
+    "answer": "17",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "washers",
+    "colour": "lemon",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNq1lEFuE0EQRS8ZVgGW3sABsITYetocIK4as8501cDSpOv3lij2+ATcIAuuEFHdbTtRhARYimSNrJnuUb35r//Dt5+/jr+Hr1eb968272a3r2ebN1f3ny5uL2eby9mPtxf3Hw0SoSK9yZfdHpFYg042hEnN7yKJ2EjrCaIkeSlqN7zP09CLbjs1DuMEHQU5Aki8h0kMMPLdtLZJmIDVmCVSeWSCrfpi8l2JI6NbqmjA9bwj/rAKwf9EpiHQwCFyFzUMgW+CXwNxR/pwFtekcWDMFXAumKVe70SgPryIRuSlqSbaZxtYp7Qwk8LlyJrZdyX14WNk25H5zbW/nBnoFGrkL4QpdqKNK3IqXKNzTd/P47r+C5cc81Ja9U4BqVzsY9ypGMoYKkGVhaXkZZFl2i6wpcblEfgyn7lwma8JAkeGc0XJqz4jBX+kyfMqXFK5pJfuMwgvxnXKC/6xda57q1zFw617qM1DtpOHcA/hXM3DGiUdPWT3cEu+m0ZMsebVZ22KVg/15GGPRcvrhTyUE9dAvc5rXmWM1OPooUNGzSTuoT+C64q0QKKTh77Ox/ZdlHpLLiwKl58vzZ0vtnq+knvoXIi55aWHvF74fFUPMR+n+MzDdfUQuvQv0PLimtfRQ24eNi5bSnruoVg45sWPHnLhiuf3xr+er9ob2XvDDnmxVg9bb4iV3sCfeiM+6Q1ylXeEp73Ro7RNKSIt52t/8LD1hp3v4T/3hve8e+j19eihdwKah24UxYOHPjsKV6yhoHnYeuOZh7F6OKX2Qs3Fwyzu4U3xcOEe2n9w/QbW4GnD",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -8557,9 +8595,9 @@
     "sushi"
    ],
    "colour": [
-    "maple",
-    "black",
-    "jade"
+    "aqua",
+    "pink",
+    "lemon"
    ],
    "credit": [
     "persistent",
