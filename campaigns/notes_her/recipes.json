@@ -3558,6 +3558,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_notes_her_444652.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 444652,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "thank u bathroom girl",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h176",
+    "kind": "friend",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNr7w3/gteymVe7Loot32Mw/8Idv4y3tJV1h272bT/zm3/BKdtJOy6lVpTu8+xf85Jt4Q6d5RcS0rNIVP/gbXsgVXbcpWR7RVllf8Jw38ZpO8FbrlGmRbd+5ArdKOy3RMl5i4bItvmCrTOAWHefN1sZLfEK/8yVu0XE6bGN82MblanziN/mgL/bOX+xdnsS6fdWHsE2e+LkeyXcGsf1dvvi5Xsnx+ORv8tnf5DGQne2xZL7IR3+Vx3GmQPElK70/xIt+ilO9nGO+ZaZ3y3lWIPdRrPnmLq8pJ3z+jPpr1F+j/hr116i/hrW/AGeZRv4=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3659,7 +3698,6 @@
     "h189",
     "h190",
     "h191",
-    "h192",
     "h193",
     "h194",
     "h195",
@@ -3832,7 +3870,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "notes_her": null,
    "punch_her": null,
