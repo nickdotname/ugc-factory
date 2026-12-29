@@ -1,10 +1,10 @@
 """Things in the print, as meshes made of numbers (no files): a row is x y z, normal, colour, a place on the thing itself, material, id.
-Materials: 0 plain, 1 robe, 2 head (its face is a drawing), 3 wood, 4 fish, 5 oar."""
+Materials: 0 plain, 1 robe, 2 head (its face is a drawing), 3 wood, 4 fish, 5 oar, 6 skin."""
 import os, hashlib, tempfile
 import numpy as np
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 def srgb(h): h = h.lstrip('#'); return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)]) / 255.
-INK, SKIN, ROBE, WHITE, WOOD, HAIR, OAR = map(srgb, ('#14243a', '#f0cda4', '#27528a', '#f6ecd9', '#dfb872', '#1b2433', '#c99a58'))
+INK, SKIN, ROBE, WHITE, WOOD, HAIR, OAR = map(srgb, ('#14243a', '#f3e6cd', '#27528a', '#f6ecd9', '#dfb872', '#1b2433', '#c99a58'))
 def rot(ax, a):
     c, s = np.cos(a), np.sin(a); return np.array({'x': [[1, 0, 0], [0, c, -s], [0, s, c]], 'y': [[c, 0, s], [0, 1, 0], [-s, 0, c]], 'z': [[c, -s, 0], [s, c, 0], [0, 0, 1]]}[ax])
 
@@ -100,7 +100,7 @@ def hand(kind, right=False, fine=True):
                 c += np.bincount(F[:, i], minlength=len(V)) + np.bincount(F[:, j], minlength=len(V))
             V = .4 * V + .6 * a / np.maximum(c, 1)[:, None]
         if right: V = V * [-1, 1, 1]; F = F[:, ::-1]
-        _H[k] = M(V, F, SKIN, 0)
+        _H[k] = M(V, F, SKIN, 6)
     return _H[k]
 
 
@@ -116,11 +116,11 @@ def rower(base, i, lean=.9, turn=0., nod=0., look=0., hands=None, kind='fist', b
     H = Z @ rot('x', -.35 * lean + nod) @ rot('z', turn) @ rot('y', headtilt); hc = q(neck + .16 * unit(ln + [0, .1, .9]) + [0, 0, .02 + lift]); r = .165 * big; hd = ball((0, 0, 0), (r * .90, r * .98, r * 1.10), 36, mat=2, id=I + 2, col=SKIN); hd = hd.at(H, hc); out.append(hd); hr = lambda v: np.asarray(v, float) * r @ H.T + hc
     out.append(tube(hr(spline([(0, -.80, .62), (0, -.62, 1.02), (0, -.2, 1.26), (0, .22, 1.22)], 9)), np.array([.10, .15, .17, .17, .16, .15, .14, .13, .10]) * r, 10, up=(1, 0, 0), col=HAIR, id=I + 3))          # the topknot, brought forward
     a = np.linspace(0, 2 * np.pi, 33); out.append(tube(hr(np.stack([.93 * np.sin(a), 1.01 * np.cos(a), .40 + .06 * np.cos(a)], 1)), (.095 + .02 * np.sin(a * 9)) * r, 8, col=WHITE, id=I + 4))                    # the twisted headband
-    for s in (-1, 1): out.append(ball((0, 0, 0), (.10 * r, .16 * r, .25 * r), 12, col=SKIN, id=I + 2).at(H, hr((s * .92, -.02, -.05))))
+    for s in (-1, 1): out.append(ball((0, 0, 0), (.10 * r, .16 * r, .25 * r), 12, col=SKIN, mat=6, id=I + 2).at(H, hr((s * .92, -.02, -.05))))
     if hands is not None:
         sh = [q(neck - .07 * ln + np.array([s * .22, 0, 0])) for s in (-1, 1)]
         for s, a, b, j in zip((-1, 1), sh, hands, (0, 1)):
-            b = np.asarray(b, float); e = elbow(a, b, .30, .30, np.array([s * .9, -.3, -.6]) if kind == 'fist' else np.array([s * 1., -.1, -.25])); w = e + (b - e) * .74; out.append(tube(spline([a, a + (e - a) * .55, e, e + (w - e) * .5], 12), np.interp(np.linspace(0, 1, 12), [0, .5, 1], [.105, .115, .15]), 14, col=ROBE, mat=1, id=I + 6 + j)); out.append(tube([e + (w - e) * .3, w, b], [.045, .040, .034], 10, col=SKIN, id=I + 10 + j)); f = unit(b - e)
+            b = np.asarray(b, float); e = elbow(a, b, .30, .30, np.array([s * .9, -.3, -.6]) if kind == 'fist' else np.array([s * 1., -.1, -.25])); w = e + (b - e) * .74; out.append(tube(spline([a, a + (e - a) * .55, e, e + (w - e) * .5], 12), np.interp(np.linspace(0, 1, 12), [0, .5, 1], [.105, .115, .15]), 14, col=ROBE, mat=1, id=I + 6 + j)); out.append(tube([e + (w - e) * .3, w, b], [.045, .040, .034], 10, col=SKIN, mat=6, id=I + 10 + j)); f = unit(b - e)
             if kind == 'fist': y = f; x = unit(np.cross(y, [0, 0, 1.])); z = np.cross(x, y); h = hand('fist', s > 0, fine).at(np.stack([x, y, z], 1), b, 1.15, id=I + 10 + j)
             else: z = f; x = unit(np.cross(np.array([0, 1., 0]), z)); y = np.cross(z, x); h = hand('palm', s > 0, fine).at(np.stack([x, y, z], 1), b, 1.25, id=I + 10 + j)
             out.append(h)

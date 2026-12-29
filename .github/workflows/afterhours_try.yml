@@ -68,7 +68,7 @@ jobs:
         with: {pattern: "part-*", path: parts, merge-multiple: true}
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1
-          pip install -q numpy scipy opencv-python-headless pillow soundfile pyyaml
+          pip install -q numpy scipy opencv-python-headless pillow soundfile pyyaml librosa
           mkdir -p "$RUNNER_TEMP/o"; python -u studio/afterhours_video.py studio/songs/fixation 1 "$RUNNER_TEMP/o/film.mp4" --join parts
           cd "$RUNNER_TEMP/o" && git init -q -b "afterhours-out-$ID" && git config user.name ugc-factory && git config user.email "ugc-factory@users.noreply.github.com" && git add -A && git commit -q -m "afterhours $ID [skip ci]"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && git push -q -f origin "afterhours-out-$ID"

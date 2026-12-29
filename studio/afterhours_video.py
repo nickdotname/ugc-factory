@@ -32,6 +32,7 @@ def slip(k):
     a = np.asarray(im, np.float32); al = a[..., 3:] / 255; a = cv2.resize(np.concatenate([a[..., :3] * al, al], 2), (W, 620), interpolation=cv2.INTER_AREA); _C[k] = a; return a
 
 
+POP = 1.10                                                   # a word is never drawn larger than this
 _W = None
 def sung():
     """[[from, to, [[word, when, line]]]]: only words the band has confirmed (lyrics.py), at the times they are sung"""
@@ -53,7 +54,7 @@ def big(h):
     import cv2
     ws = sung()[h][2]; n = max(w[2] for w in ws) + 1; S = 2; rows = [[w[0] for w in ws if w[2] == l] for l in range(n)]; size = 168
     while True:
-        f = ImageFont.truetype(os.path.join(HERE, '..', 'fonts', 'Fraunces.ttf'), size * S); f.set_variation_by_axes([900 if b'eight' in a['name'] else 144 if b'ptical' in a['name'] else a['default'] for a in f.get_variation_axes()]); sp = f.getlength(' ') * 1.7; tw = [sum(f.getlength(x) for x in r) + sp * (len(r) - 1) for r in rows]
+        f = ImageFont.truetype(os.path.join(HERE, '..', 'fonts', 'Fraunces.ttf'), size * S); f.set_variation_by_axes([900 if b'eight' in a['name'] else 144 if b'ptical' in a['name'] else a['default'] for a in f.get_variation_axes()]); sp = f.getlength(' '); wide = lambda x: f.getlength(x) * POP + 18 * S; tw = [sum(wide(x) for x in r) + sp * (len(r) - 1) for r in rows]          # each word has the room it takes at its largest, ink line and all
         if max(tw) < 930 * S: break
         size -= 4
     out = []; lh = size * 1.02 * S; y = 620 * S / 2 - lh * (n - 1) / 2; dark = (14, 20, 56, 255)
@@ -61,8 +62,8 @@ def big(h):
         x = W * S / 2 - t / 2
         for q in r:
             two = []
-            for c in ((255, 243, 214, 255), (255, 92, 48, 255)): im = Image.new('RGBA', (W * S, 620 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.text((x + 7 * S, y + 9 * S), q, font=f, fill=dark, anchor='lm', stroke_width=10 * S, stroke_fill=dark); d.text((x, y), q, font=f, fill=dark, anchor='lm', stroke_width=9 * S, stroke_fill=dark); d.text((x, y), q, font=f, fill=c, anchor='lm'); a = np.asarray(im, np.float32); al = a[..., 3:] / 255; two.append(cv2.resize(np.concatenate([a[..., :3] * al, al], 2), (W, 620), interpolation=cv2.INTER_AREA))
-            out.append((*two, (x + f.getlength(q) / 2) / S, y / S)); x += f.getlength(q) + sp
+            for c in ((255, 243, 214, 255), (255, 92, 48, 255)): im = Image.new('RGBA', (W * S, 620 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); xq = x + (wide(q) - f.getlength(q)) / 2; d.text((xq + 7 * S, y + 9 * S), q, font=f, fill=dark, anchor='lm', stroke_width=10 * S, stroke_fill=dark); d.text((xq, y), q, font=f, fill=dark, anchor='lm', stroke_width=9 * S, stroke_fill=dark); d.text((xq, y), q, font=f, fill=c, anchor='lm'); a = np.asarray(im, np.float32); al = a[..., 3:] / 255; two.append(cv2.resize(np.concatenate([a[..., :3] * al, al], 2), (W, 620), interpolation=cv2.INTER_AREA))
+            out.append((*two, (x + wide(q) / 2) / S, y / S)); x += wide(q) + sp
         y += lh
     _C['s', h] = out; return out
 
@@ -80,7 +81,7 @@ def finish(im, i):
         if not a - .04 <= t < b - .04: continue
         for (cream, red, cx, cy), (_, tw, _), nx in zip(big(h), ws, ws[1:] + [[0, b, 0]]):
             if t < tw - .04: continue
-            s = red if t < nx[1] - .04 else cream; u = min(1., (t - tw + .04) / .16); z = 1 + .28 * (1 - u) ** 2 + .035 * film.hit(t); s = cv2.warpAffine(s, np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]]), (W, 620), flags=cv2.INTER_LINEAR); x[60:680] = x[60:680] * (1 - s[..., 3:]) + s[..., :3]
+            s = red if t < nx[1] - .04 else cream; u = min(1., (t - tw + .04) / .16); z = min(POP, 1 + .10 * (1 - u) ** 2 + .035 * film.hit(t)); s = cv2.warpAffine(s, np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]]), (W, 620), flags=cv2.INTER_LINEAR); x[60:680] = x[60:680] * (1 - s[..., 3:]) + s[..., :3]
     return np.clip(x + .5, 0, 255).astype(np.uint8)
 
 
