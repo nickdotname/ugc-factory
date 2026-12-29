@@ -13,7 +13,7 @@ def Q(t):
     """A moment just before a cut belongs to the new shot (nothing is blurred across it)."""
     f = t * FPS
     for c in CF[1:]:
-        if c - .75 < f < c: return c / FPS
+        if c - .6 < f < c: return c / FPS
     return t
 def shot(t): f = Q(t) * FPS + 1e-6; return max(i for i, c in enumerate(CF) if f >= c or i == 0)
 def beat(t): return (t - HIT) / BP
@@ -160,7 +160,7 @@ FC = [x for x in F]
 for B, fn, nm in ((RED, red_p, 'red'), (BLU, blue_p, 'blue'), (ROO, roo_p, 'rooster'), (FA, farm_p, 'farmer')):
     B.make(nm, B.mats())
     def pose(t, P, B=B, fn=fn): p = fn(Q(t)); return HIDE(P) if p is None else B.pose(p, P)
-    B.cache(pose, FC)
+    B.cache(pose, FC, 4)                                                         # quarter frames: the last picture before a cut stays in its own shot
     atexit.register(lambda f=B.file: os.path.exists(f) and os.remove(f))         # hundreds of MB each
 
 # ---------- what they hold: the clock, the cake (Blue's, then Red's, then the farmer's), the fork
@@ -209,7 +209,7 @@ for w, x, y, z, s, m, a, b in [("GOT A FULL", -.55, .06, 2.40, .325, W1, 57.03, 
 
 # ---------- dust when it lands, clouds, light, camera; what changes is set before every frame
 kv, bg = world(sc); cm = mat('cloud', C('FFFFFF'), rough=1., emit=.35, emitcol=(1, 1, 1)); mix3 = lambda a, b, k: tuple(float(p + (q - p) * k) for p, q in zip(a, b)); r2 = np.random.default_rng(9)
-for y, z, s in ((-5.6, 7.2, 1.0), (3.6, 9.4, 1.3), (-2.2, 11.6, .8)): v, f = puff(rng, s, 8, .7); place(mesh('cloud', v[:, [1, 0, 2]], [q[::-1] for q in f], mats=[cm]), F, lambda t, y=y, z=z: T(-13, y * 1.25 + .02 * t, z - 1. + LIGHT(t)))
+for y, z, s in ((-5.6, 7.2, 1.0), (3.6, 9.4, 1.3), (-6.6, 11.0, .8)): v, f = puff(rng, s, 8, .7); place(mesh('cloud', v[:, [1, 0, 2]], [q[::-1] for q in f], mats=[cm]), F, lambda t, y=y, z=z: T(-13, y * 1.25 + .02 * t, z - 1. + LIGHT(t)))
 dm = mat('dust', C('F3D9B0'), rough=1.); PF = [mesh('puff%d' % i, *puff(r2, .16, 7, 1.), mats=[dm]) for i in range(3)]
 for o in PF: o.location = (0, 0, -30)
 for i in range(16):
