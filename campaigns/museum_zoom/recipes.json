@@ -4468,6 +4468,91 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_madeof_855844.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "madeof",
+   "seed": 855844,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.1239,
+    "land": 12.17,
+    "work": "pearl",
+    "grains": 359252,
+    "shares": {
+     "blue": 9.0,
+     "cream": 4.1,
+     "ochre": 12.1,
+     "brown": 13.0,
+     "near-black": 61.8
+    },
+    "lift": -5.0,
+    "trial": true
+   },
+   "knobs": {
+    "work": "pearl",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqNlMFu20YQhoEiuSQXUbJatKfuSgbc3jxLqUZ60y5FOcdwlgraYzl061zNFfIAIf0ElvoEdt4gfoSgL9UZUpKjNgkM7GHJwS7/j/PPb2xstsuMTJzkZSi9x8S9MrF1fhnqJZUenXVmFqlvetDv+bmPbayP7KYp1FPnpaTq88rFalt6Cus8owlSxqWeenaFJ1VbMurJ6W36CoZyChNbLYowzyhxceJ8TiH3/C18uW5+39B54xeNOwvkTMiAeFntrVYD0O2K+kpHkdYR6EirSA8UDDSMAUYaBsrsuWbCJSzeyyMIl1usNqvAWMa4WO5UdgDkkUt8w8e3BRwjK+QS/lzVCZR5W9I/rlMWTMS3ZQp+uCrGQAm6BHGKdVrwHhNPaVm+DmVOzNVc0P0711TINzijQfO3tGbl/Yh1bsX3Fb+cjaHVy/qV7NslLEfaPjx+nivec6Vhsyr3XLrjyrdc938WMNxx/VTVjrm8lEbqJs0q5spcPFPw7KqIgeYYO4fTrE6RW4nO45xKNkPumev6gv65wU3AUBLyh4YWdlzWQGV1yxV9ics+hospPuFqLh64QHq9E3/ApQ64Bmq9xD3X6fOahMszVzbN1mlWTOQUt6/lQp+496uOy69KYrPBSJwmvtKKudAogi0XHFs7sXbE1S9x6f9zGcdcSdw+8rDlF8wV+B/yfLFC9iH0VSdeH8H9Za06rpmiX9e3CLvS6d1f1Y6rp57f3OaZlJyDb+3Hy9oeI1sU5xiWssSHJV4HakofCOm8xhdr9wvhlNyUoDVht/QQ9XdkTwrWH7UW5SVQI8Vcs7Hecg3U7W/13WV9V3rx/Mv67o08dt7g/YfL9fsm8Mhz6cMbWfyejVKlWL8ueFJ4XtyUhWHIRR46cRQumkCWpbrz61UBf18He9KEP4DTh/vrjOKN5j8vwpTkQD8qJhAdAUQ9Fq++Lyod4fiUk0GxD7k1IzCsfCTJIMpjKz7kn7xv1mBXakk/nxsHPizrnLY+TFwxzXhS3IQnJaEl1TniCBz3OLF0VtDUugl70mEMIZWUk1YmFk84G9uSzJctJjMcd6fEh3ToQ47E//iQqSU9dvPFJdH7eB9uc57Y4Pucp2XZPOR858Nol/Pwac4HznnT5bzTw5nk/PQg56k99cicr9ucp0WDZ8E7TnhAK1PGUcn9hbFhuq/n/L8V3sKW",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_madeof_360763.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "madeof",
+   "seed": 360763,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 46.4943,
+    "land": 12.0,
+    "work": "impression",
+    "grains": 359568,
+    "shares": {
+     "grey": 40.8,
+     "pale green": 25.9,
+     "peach": 15.4,
+     "blue-green": 17.4,
+     "orange red": 0.5
+    },
+    "lift": 1.3
+   },
+   "knobs": {
+    "work": "impression",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lE1y2zgQhQ9h12QtysoBQCep2RqkLM/WAEUmWzZEymuCkr0HeIIQR5DmBs4Vcql5DcmSnXGZ1cVqsFGs/vrnaa1JxydXWa5N40NvrTFaZ1Ro345j6z3p7JbGkuxSuUVtl3DIFHRwesN+UZhC400Wfo4vCkeEVgVRruwt9UtbFMrM62Je493j5i35Jfmyc2WnC/KNY1uRqXz/Y2crb+48LazOBEWDo65FcpmKK7bkIhHTSTqdSFgyEVdCvjJ9eiIX/5+hlM7BRXYd9htvtMrmNLZdaOqfVQdMU7nQ2NDyGyB+ZQ3S1jUA4QyNG1oHEISQGN9cdT1KoYStnK/cWHZ0S3phcc0jRAr1CbYeLBdN5VKlAnmKKSwBSzpN5DTBGx/vZ0J9kTA5jf7sBsYs7MsYep+rXxk6cbUhbIc/uMKBa+PAtWsdkodvgFZ0Hr37Pu63Lqzd/nHk0MP4vHX7p3HfE5UWUAiF1tKcTGmHjRtWlrmM+tdT6HkAdC6zrwq5pVMmApeWAk0Bo7hE/vLIFVnuZzegu489gv8RF7Be9Stsj/3aPY77R49smSsmz8ftC1cDLjpwhebMtXsClz1yVUcuVAMzYdCjjR16cGXe1L8iV7/C3MrsWqZXMfMXrk6Ca3LmuuZ+RS7xJ9c1+1T5sHXIR2cZlggUHl821uhst2YK2I7r75Hb8+HYcs7PT2xAC+ujz9HYGvi7B755Dj2dQ4eboelGsD/83EdMWrjQK2RiS2uXZmi8bxgZlfk9dqH1dOdtoTyp7IsCOOWZ/Kyyw7heCIH9mql0JoGvZTq5SHiW1mzYguwODjAjKYELuQUGaZz6x+3XR66hlnZBmCVXWbew2bcOOz40FiuPLnNNKu+NClbru7EnuR8s/e1tfUyG1z9HO3i0UFi0ALvfzWXyF7QBOiDEJ1WLic5kcilukkmcN3TwKAj3r+fw6tys41h+pBtRIE9z2LzoRgntIgcN1MqwHkL+FM2VxqZgbuMfYBzK8b2Ggz+YosYdCCAUkpY1feUjFFLlPIfDhqsBycMcnvcr48ROc8hrlUTFe71fb+dQ/m8O9Xs6bwzP5UHnMQP9G52P8l52H+m8fk/nyzc671nn65POowL9SedLbw86v2CdhzYiVYUupyKLOg/k9EXn5bs6PxX/ATdBdJM=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -5421,7 +5506,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "madeof": null,
    "spot": null,
