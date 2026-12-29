@@ -55,6 +55,20 @@
    "title": "One crumb is still a dirty floor",
    "at": "2026-12-30T00:00:00+00:00",
    "views": 415868.0
+  },
+  {
+   "id": "igo-b2d9a82f-2695-4901-a6de-6ff57a2fce31",
+   "style": "plow",
+   "title": "The route matters more than the engine",
+   "at": "2026-12-30T17:30:00+00:00",
+   "views": 37657.0
+  },
+  {
+   "id": "igo-385da24e-9731-43e1-a315-a82f02b28a1e",
+   "style": "vacuum",
+   "title": "Every robot covers one tile a step. count the wasted ones",
+   "at": "2026-12-31T00:00:00+00:00",
+   "views": 101699.0
   }
  ]
 }
