@@ -1,5 +1,6 @@
 # Frames of a daily remake sample (docs/brain/research/shorts-remakes.md), drawn in parts. Runs only when studio/remake_try.txt changes on a remake-*
-# branch; posts and books nothing. The frames are kept as run artifacts for 3 days; the video is put together from them (CQ_SHOTS=dir).
+# branch; posts and books nothing. The frames go to the branch corners-out as
+# short clips (delete it afterwards); the video is put together from them (CQ_SHOTS=dir).
 # TRY: `SCRIPT SONG SEED SCALE SAMPLES`. 12 parts at a time, so that the publisher always finds a runner.
 name: remake try
 on:
@@ -7,7 +8,7 @@ on:
     branches: ['remake-*']
     paths: ['studio/remake_try.txt']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: remake-try
   cancel-in-progress: true
@@ -30,14 +31,17 @@ jobs:
         with: {python-version: "3.13"}
       - name: draw
         run: |
-          bash scripts/apt_install.sh libsndfile1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
           pip install -q bpy==5.3.1 numpy scipy soundfile librosa opencv-python-headless Pillow fonttools brotli PyYAML
           read -r what song seed scale spp < studio/remake_try.txt; mkdir -p "$RUNNER_TEMP/f"
           CQ_SHOTS="$RUNNER_TEMP/f" CQ_RS=$scale CQ_SPP=$spp CQ_PART=${{ matrix.part }}/12 timeout 6000 python "studio/$what" "studio/songs/$song" "$seed" "$RUNNER_TEMP/x.mp4"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: part-${{ matrix.part }}
-          path: ${{ runner.temp }}/f/f*.jpg
-          retention-days: 3
-          compression-level: 0
+      - name: publish the part to the branch corners-out
+        run: |
+          mkdir "$RUNNER_TEMP/p"; ffmpeg -loglevel error -framerate 30 -pattern_type glob -i "$RUNNER_TEMP/f/f*.jpg" -c:v libx264 -preset medium -crf 9 -pix_fmt yuv444p "$RUNNER_TEMP/p/part$(printf %02d ${{ matrix.part }}).mp4"
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch corners-out "$url" "$RUNNER_TEMP/o" || { git init -q -b corners-out "$RUNNER_TEMP/o"; git -C "$RUNNER_TEMP/o" remote add origin "$url"; }
+            d="$RUNNER_TEMP/o/${{ github.sha }}"; mkdir -p "$d"; cp "$RUNNER_TEMP/p/"*.mp4 "$d/"; cd "$RUNNER_TEMP/o"; git add -A; git commit -qm "corners part ${{ matrix.part }}"; git push -q origin corners-out && exit 0
+            cd /; sleep $((i * 2 + ${{ matrix.part }}))
+          done; exit 1
