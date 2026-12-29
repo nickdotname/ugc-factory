@@ -1,6 +1,6 @@
 # Draws studio/whats/candy_film.py on runners: only a push to the branch whats-try that changes studio/whats/want.json
-#   {"id": "t1", "scale": 100, "spp": 12, "frames": "18-48,195-225", "jobs": 6, "old": [123], "join": "18-48,195-225"}
-# frames: what to draw (B is not drawn in A-B), dealt out over that many jobs, three at a time; old: earlier runs whose pictures are used too;
+#   {"id": "t1", "scale": 100, "spp": 12, "frames": "18-48,195-225", "jobs": 6, "par": 2, "old": [123], "join": "18-48,195-225"}
+# frames: what to draw (B is not drawn in A-B), dealt out over that many jobs, par (at most 3) at a time; old: earlier runs whose pictures are used too;
 # join: stretches to put together with words and song, or "all". They come back on the branch whats-out-<id>, with two of the pictures. Nothing is posted.
 name: whats try
 on:
@@ -13,7 +13,7 @@ concurrency: {group: whats-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {jobs: "${{ steps.p.outputs.jobs }}", id: "${{ steps.p.outputs.id }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}", join: "${{ steps.p.outputs.join }}"}
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", id: "${{ steps.p.outputs.id }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}", join: "${{ steps.p.outputs.join }}", par: "${{ steps.p.outputs.par }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/whats}
@@ -25,14 +25,14 @@ jobs:
           for x in filter(None, w.get('frames', '').split(',')):
               m = re.fullmatch(r'(\d+)(?:-(\d+))?', x); F += list(range(int(m[1]), int(m[2]))) if m[2] else [int(m[1])]
           k = max(1, min(int(w['jobs']), len(F) or 1)); print('jobs=' + json.dumps([','.join(map(str, F[i::k])) for i in range(k)] if F else []))
-          print('id=' + re.sub('[^a-z0-9]', '', w['id'])); print('scale=%d' % w['scale']); print('spp=%d' % w['spp']); print('old=' + ' '.join(str(int(x)) for x in w.get('old', []))); print('join=' + re.sub('[^a-z0-9,-]', '', w.get('join', '')))
+          print('id=' + re.sub('[^a-z0-9]', '', w['id'])); print('scale=%d' % w['scale']); print('spp=%d' % w['spp']); print('par=%d' % min(3, int(w.get('par', 1)))); print('old=' + ' '.join(str(int(x)) for x in w.get('old', []))); print('join=' + re.sub('[^a-z0-9,-]', '', w.get('join', '')))
           P
   draw:
     needs: plan
     if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.par) }}", matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
     env: {F: "${{ matrix.f }}", SCALE: "${{ needs.plan.outputs.scale }}", SPP: "${{ needs.plan.outputs.spp }}"}
     steps:
       - uses: actions/checkout@v4
