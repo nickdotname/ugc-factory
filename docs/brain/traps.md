@@ -594,3 +594,11 @@ Read off about 190 public reels in one evening.
   a lit sample (2 or 3) beside a dark one won the whole pixel and every edge was a staircase. `clay.html` squeezes by `1 + max` in the material and opens it in the finish.
 - **Bumps from `dFdx(height)` come out in 2x2 blocks** (the pixelated make-up of Gary's day 6): work the slope out with the noise (`n4` in `clay.html`) and leave out
   noise finer than a pixel. Asking the height three times looks the same but took 31 minutes for a 19 s part, against 23 this way and about 16 before; the job stops at 60, so an episode is now cut in six.
+
+## The same film twice, because the night was made twice (2026-12-24, found 12-28)
+The 06:45 start of the own-runner pages went out twice (06:46 and 06:49 UTC). A campaign's two runs waited for each other, then the second made the
+same films from the same seeds and its recipes.json replaced the first's: about ten pages had pairs of one film in their library, one of each with
+no recipe. The week between copies (2026-12-26) compares prints of clips that have a recipe, so the other went out a day or two later: 1,977 views then
+157, 1,442 then 154, 1,342 then 130. Now: `studio.yml` has a first job, `once` (scripts/studio_once.py), that stands down when the campaign's run of the last six
+hours made its videos (`again=yes`, `count` or `set` go past it); booking reads prints of clips without a recipe too; `scripts/print_orphans.py CAMPAIGN
+--write` finds such pairs in a library and gives both one print in `studio/prints.json`. Run on physics_sims and lowpoly_stories; the other pages of that night are still to do.
