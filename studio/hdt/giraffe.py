@@ -33,8 +33,8 @@ def big(t):
         h0 = NB + V(0, 0, (leg - 1) * .93); hd = h0 + (NH - NB) * mix(.60, 1., g) + V(wob, 0, 0); p.update(body=body, leg=leg, fat=.018 * (1 - g), neckfat=mix(1.25, 1, g), head=T(hd + V(.24 * e, 0, -.34 * e * e)) @ R('y', wob * 1.2 + .95 * e) , t0=1.1, t1=.9, i_brain=ss(w(0, 'its') - .1, w(0, 'its') + .1, t), lids=mix(.25, .97, e), gaze=(0, -.7 * e), eyes=1.12 - .1 * e)
         p['pale'] = e
     if n in ('heart', 'twice'):
-        k = back((t - w(0, 'heart') + .30) / .28, 2.6); pu = max(0, math.sin(2 * math.pi * t * 1.9)) ** 3 * min(1, k); r = ss(0, .75, u) if n == 'twice' else 0; low = 1 - r
-        p.update(i_heart=k, pump=pu, wave=(t * 1.9 % 1) * 1.2, i_brain=1, i_art=1 if n == 'twice' else min(1, .25 * k), i_vein=.9 * r, i_legs=.3 * k * (n == 'heart') + r, head=T(NH + V(.24 * low, 0, -.34 * low * low) + V(0, 0, .02 * ring(u - .7, 4, 5) * r)) @ R('y', .95 * low), lids=mix(.97, .10, r), eyes=1 + .18 * r, gaze=(0, -.4 * low), pale=low)
+        k = .5 * back((u - .10) / .22, 2.4) * (n == 'heart') + (.5 if n == 'heart' else 1.) * back((t - w(0, 'heart') + .30) / .28, 2.6); pu = max(0, math.sin(2 * math.pi * t * 1.9)) ** 3 * min(1, k); r = ss(0, .75, u) if n == 'twice' else 0; low = 1 - r
+        p.update(i_heart=k, pump=pu, wave=(t * 1.9 % 1) * 1.2, i_brain=1, i_art=1 if n == 'twice' else .25 * clamp((t - w(0, 'heart') + .30) / .28), i_vein=.9 * r, i_legs=.3 * clamp((t - w(0, 'heart') + .30) / .28) * (n == 'heart') + r, head=T(NH + V(.24 * low, 0, -.34 * low * low) + V(0, 0, .02 * ring(u - .7, 4, 5) * r)) @ R('y', .95 * low), lids=mix(.97, .10, r), eyes=1 + .18 * r, gaze=(0, -.4 * low), pale=low)
         if n == 'heart': p.update(i_skull=0)
     if n in ('ankle', 'sock'):
         s = ss(0, .9, u) if n == 'ankle' else 1 - ss(.05, LEN['sock'] * .55, u); pu = .5 + .5 * math.sin(t * 13); p.update(i_legs=1, i_heart=1, pump=max(0, math.sin(t * 12)) ** 3, w_legs=1 + 1.1 * s, leak=[(.15, .075, .050 * s * (1 + .12 * pu))] + ([(mix(-.05, .62, ss(.05, LEN['sock'] * .6, u)), .035, -.014)] if n == 'sock' else []), i_spine=.0)
@@ -223,8 +223,8 @@ def lit(o, fn): stepkeys(o.data, fn, 'energy')
 XS = ('heart', 'twice', 'ankle', 'flood', 'valve', 'bones', 'nerve')
 lit(lamp('AREA', 'key', (-2.6, -4.2, 5.0), (.2, 0, 1.0), (1, .93, .82), 0, 1.6), lambda t: 0 if DARK(t) else 260 if shot(t)[0] == 'show' else 640)
 lit(lamp('AREA', 'fill', (4.5, -3.0, 2.0), (0, 0, 1.), (.78, .92, 1), 0, 3.), lambda t: 0 if DARK(t) else 110)
-lit(lamp('AREA', 'rim', (1.8, 2.8, 4.2), (0, 0, 1.2), (1., .85, .62), 0, 1.), lambda t: 40 if DARK(t) else 190)
-lit(lamp('AREA', 'moonl', (-2.6, -2.2, 4.6), (0, 0, 1.), (.52, .64, 1.), 0, 1.2), lambda t: 230 if DARK(t) else 0)
+lit(lamp('AREA', 'rim', (1.8, 2.8, 4.2), (0, 0, 1.2), (1., .85, .62), 0, 1.), lambda t: 90 if DARK(t) else 190)
+lit(lamp('AREA', 'moonl', (-2.6, -2.2, 4.6), (0, 0, 1.), (.52, .64, 1.), 0, 1.2), lambda t: 430 if DARK(t) else 0)
 lit(lamp('AREA', 'skyl', (0, 1.5, 5.5), (0, 5.4, 2.6), (1, 1, 1), 0, 3.), lambda t: 60 if DARK(t) else 120 if shot(t)[0] == 'show' else 330)
 lit(lamp('SPOT', 'spotl', (-1.4, -2.6, 5.2), (.1, -.2, 1.), (1, .92, .72), 0, .15, .62, .25), lambda t: 900 if shot(t)[0] == 'show' else 0)
 
@@ -242,12 +242,12 @@ def cam(t):
     if n == 'valve': return m((1.30, -2.45, .95), (1.20, -2.05, .90)), m((.76, 0, .66), (.72, 0, .66)), 36, 0, 0
     if n == 'bones': q = ss(w(4, 'same') - .2, w(4, 'same') + .1, t); return m((1.30, -2.75, 1.70), (1.45, -3.0, 1.70), q), m((.40, 0, 1.64), (.56, 0, 1.62), q), 32, 0, 0
     if n == 'nerve': return m((1.35, -3.3, 1.75), (1.25, -3.6, 1.62)), m((.42, 0, 1.62), (.34, 0, 1.56)), 33, 0, 0
-    if n == 'tongue': return m((1.55, -1.75, 2.10), (1.42, -1.50, 2.05)), m((.96, 0, 2.0), (1.0, 0, 2.0)), 36, 0, 0
+    if n == 'tongue': return m((1.55, -1.75, 2.10), (1.42, -1.50, 2.05)), m((.88, 0, 2.0), (.92, 0, 2.0)), 42, 0, 0
     if n == 'hot': return m((1.7, -4.2, 1.35), (1.55, -3.9, 1.35)), V(.15, 0, 1.18), 36, 0, 0
-    if n == 'patch': a = -1.20 + .62 * e_; return V(.1 + 4.2 * math.cos(a), 4.2 * math.sin(a), 1.35 - .25 * e_), V(.10, 0, 1.18), 36, 0, 0
+    if n == 'patch': a = -1.25 + .42 * e_; return V(.1 + 4.2 * math.cos(a), 4.2 * math.sin(a), 1.35 - .25 * e_), V(.10, 0, 1.18), 36, 0, 0
     if n == 'night': return m((1.9, -4.4, 1.05), (1.7, -4.0, 1.15)), m((.25, 0, 1.22), (.25, 0, 1.25)), 38, 0, 0
     if n == 'birth': return m((1.75, -1.35, 2.20), (1.50, -1.05, 2.18)), V(.56, 0, 2.07), 36, 0, 0
-    if n == 'drop': q = ss(w(9, 'two') - .02, w(9, 'two') + .40, t); sh_ = .02 * ring(t - w(9, 'two') - .40, 9, 7); return m((-.35, -3.9, 1.35), (-.45, -2.9, .62), q) + V(0, 0, sh_), m((-.30, 0, 1.12), (-.66, 0, .46), q) + V(0, 0, sh_), 36, 0, 0
+    if n == 'drop': q = ss(w(9, 'two') - .02, w(9, 'two') + .40, t); sh_ = .02 * ring(t - w(9, 'two') - .40, 9, 7); return m((-.05, -4.9, 1.5), (-.45, -2.9, .62), q) + V(0, 0, sh_), m((-.05, 0, 1.22), (-.66, 0, .46), q) + V(0, 0, sh_), 36, 0, 0
     if n == 'up': return m((.35, -1.9, .34), (.25, -2.0, .46)), m((-.62, 0, .32), (-.66, 0, .50)), 36, 0, 0
     if n == 'song': return m((.8, -4.9, 1.05), (.5, -4.7, 1.15)), m((.10, 0, 1.50), (.10, 0, 1.52)), 42, 0, 0
     if n == 'plate': return m((2.0, -2.6, 2.05), (1.8, -2.25, 1.98)), m((.80, 0, 1.92), (.82, 0, 1.92)), 40, 0, 0

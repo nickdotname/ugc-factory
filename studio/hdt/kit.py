@@ -209,13 +209,13 @@ def begin(scale=100, spp=16, blur=.5):
     r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = 1080, 1920, scale, FPS; r.use_persistent_data = True; r.use_motion_blur = blur > 0; r.motion_blur_shutter = blur or .5; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 15; sc.view_settings.view_transform = 'Khronos PBR Neutral'; return sc
 
 
-def draw(F, out, name, stills):
+def draw(F, out, name, stills, before=None):
     """Stills as jpg, a run of frames as one all but lossless piece of film (no pictures left on the disk)."""
     import subprocess, time
     sc = bpy.context.scene; os.makedirs(out, exist_ok=True); W, H = sc.render.resolution_x * sc.render.resolution_percentage // 100, sc.render.resolution_y * sc.render.resolution_percentage // 100; t = os.path.join(tempfile.gettempdir(), 'hdt_%d.png' % os.getpid()); sc.render.filepath = t; p = None; t0 = time.time()
     if not stills: p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'png', '-framerate', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '9', '-preset', 'medium', '-pix_fmt', 'yuv444p', os.path.join(out, '%s_%04d.mkv' % (name, F[0]))], stdin=subprocess.PIPE)
     for f in F:
-        sc.frame_set(f); bpy.ops.render.render(write_still=True); print('@@ %d  %.0f s' % (f, time.time() - t0), flush=True)
+        before and before(f); sc.frame_set(f); bpy.ops.render.render(write_still=True); print('@@ %d  %.0f s' % (f, time.time() - t0), flush=True)
         if p: p.stdin.write(open(t, 'rb').read())
         else: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t, '-q:v', '2', os.path.join(out, '%s_%04d.jpg' % (name, f))], check=True)
     if p: p.stdin.close(); assert p.wait() == 0
