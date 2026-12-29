@@ -6,10 +6,10 @@ the museum shuts, and on the drop the wave is let go. Everything is made of numb
 The song is one stretch of the master, never touched; the film's own few sounds lie on top of it."""
 import json, os, subprocess, sys, tempfile
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'afterhours'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 SONG = 'fixation'                                            # "They only visit me when I'm sleeping": the wave falls on the bar line at 97.12 s
-import film
+from afterhours import film
 N = film.N
 SAY = [(0.0, 1.92, None, ['This wave has been', 'about to fall since 1831.']), (2.00, 3.66, None, ['We hold it all day.', 'My arms are killing me.']), (3.84, 5.10, '5:00 PM', ['The museum closes.']), (14.32, 15.50, '9:59 AM', ['PLACES!']), (15.72, 17.56, '10:00 AM', ['Nobody ever notices', 'the fish.'])]
 SUNG = ["They only visit me", "when I'm sleeping,", "talking to me", "on my shoulder", "like damn|it's a demon.", "Fillin' the void", "like a heathen,", "don't even know", "what's the reason.", "Stuck in|my own head", "like it's|treason,"]          # his confirmed words, in handfuls
@@ -89,7 +89,7 @@ def encoder(out, wav=None, crf=15):
 
 
 def pictures(frames):
-    import world
+    from afterhours import world
     w = world.World(W, H, ss=float(os.environ.get('CQ_SS', '1.5')))
     for i in frames:
         yield i, w.draw(*film.scene(i / FPS))                    # no smear: averaged moments show as three ghosts, and the ink must stay sharp

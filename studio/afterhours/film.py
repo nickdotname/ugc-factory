@@ -1,7 +1,7 @@
 """What happens, by the second: The Great Wave after the museum closes, from the last seat of the boat. state(t) -> what world.py draws."""
 import numpy as np
-import geo
-from geo import unit, rot
+from afterhours import geo, faces
+from afterhours.geo import unit, rot
 DUR = 17.6; N = 528; FPS = 30
 SHUT, SONG_IN, DROP, SHOULDER, CHOIR, CLIMB, LAUNCH, SLAP, SPLASH, OPEN = 3.80, 5.16, 5.60, 7.43, 8.80, 11.10, 12.00, 12.60, 13.60, 15.60          # Fixation: the drop is 97.12 s of the record, "shoulder" is sung at 7.43
 BEAT = .4995; REC = 97.12 - DROP                             # film second + REC = the record's second
@@ -48,7 +48,7 @@ def wave(t):
     elif t < SPLASH: ae = keys(t, (DROP, 245), (DROP + .55, 304), (LAUNCH - 1.1, 300), (LAUNCH - .12, 196), (LAUNCH + .10, 112), (SPLASH, 150)); R = keys(t, (DROP, 7.2), (DROP + .6, 6.3), (LAUNCH - .8, 6.3), (LAUNCH, 7.0), (LAUNCH + .25, 7.0), (LAUNCH + .8, 4.6))
     else: ae = keys(t, (SPLASH, 84), (SPLASH + .12, 84), (OPEN - .30, 247), (OPEN + .05, 238)); R = keys(t, (SPLASH, 6.0), (OPEN - .3, 7.2))
     rd = sm(DROP, DROP + .4, t) if t < SPLASH else 0.; k = sm(DROP - .02, DROP + .35, t) if t < SPLASH else 0.; y = trip(t)
-    dim = .80 * sm(SHUT, SHUT + .10, t) * (1 - sm(DROP - .03, DROP + .14, t)) if t < SPLASH else .52 * (1 - sm(OPEN, OPEN + .09, t))
+    dim = .80 * sm(SHUT, SHUT + .10, t) * (1 - sm(DROP - .03, DROP + .14, t)) if t < SPLASH else .68 * (1 - sm(OPEN, OPEN + .09, t))
     return dict(uAe=ae * D, uR=R, uTrem=tr, uRide=rd, uK=k, uDim=dim, uYc=y, uFlow=y * .55, uT=ta, uBig=(1.0 + .10 * k + .22 * k * hit(t)) * (1 - .92 * bump(LAUNCH - .22, LAUNCH - .10, LAUNCH + .12, LAUNCH + .5, t)))
 
 
@@ -61,9 +61,9 @@ def ring(phi, R):
 def boat(t):
     """origin and frame of our boat"""
     w = wave(t); y = trip(t); R = w['uR']
-    if t < DROP or t >= SPLASH: b = .06 * np.sin(1.9 * w['uT'] * 2 * np.pi / DUR * 5); return np.array([0, 0, .02 + .04 * np.sin(w['uT'] * 2 * np.pi * 6 / DUR)]), rot('y', .03 * np.sin(w['uT'] * 2 * np.pi * 5 / DUR) + .10 * bump(SHUT + .4, DROP, 99, 100, t)) @ rot('x', .02 * np.sin(w['uT'] * 2 * np.pi * 4 / DUR))
+    if t < DROP or t >= SPLASH: b = .06 * np.sin(1.9 * w['uT'] * 2 * np.pi / DUR * 5); return np.array([0, 0, .27 + .04 * np.sin(w['uT'] * 2 * np.pi * 6 / DUR)]), rot('y', .03 * np.sin(w['uT'] * 2 * np.pi * 5 / DUR) + .10 * float(sm(SHUT + .4, DROP, t)) * (t < DROP)) @ rot('x', .02 * np.sin(w['uT'] * 2 * np.pi * 4 / DUR))
     P = lambda t: through(t, [DROP, DROP + .5, DROP + 1.5, DROP + 2.5, DROP + 3.5, DROP + 4.5, CLIMB - .1, LAUNCH - .55, LAUNCH, LAUNCH + .1], [0, -3, 58, 0, 48, -2, 34, 84, 158, 170]) * D
-    if t < LAUNCH: o, F = ring(P(t), R); dv = (P(t + .03) - P(t - .03)) / .06; return o + [0, y, 0] + F[:, 2] * (.05 + .40 * float(sm(DROP + .25, DROP + .7, t)) + .25 * float(sm(10 * D, 70 * D, P(t))) + .45 * float(sm(85 * D, 135 * D, P(t)))), F @ rot('z', .13 * np.clip(dv, -2.5, 2.5)) @ rot('x', .05 * np.sin(t * 7) + .16 * bump(DROP, DROP + .2, DROP + .35, DROP + .8, t))
+    if t < LAUNCH: o, F = ring(P(t), R); dv = (P(t + .03) - P(t - .03)) / .06; return o + [0, y, 0] + F[:, 2] * (.27 + .18 * float(sm(DROP + .25, DROP + .7, t)) + .25 * float(sm(10 * D, 70 * D, P(t))) + .45 * float(sm(85 * D, 135 * D, P(t)))), F @ rot('z', .13 * np.clip(dv, -2.5, 2.5)) @ rot('x', .05 * np.sin(t * 7) + .16 * bump(DROP, DROP + .2, DROP + .35, DROP + .8, t))
     o0, F0 = ring(P(LAUNCH), wave(LAUNCH)['uR']); o0 = o0 + F0[:, 2] * 1.15; u = t - LAUNCH; roll = keys(t, (LAUNCH, 0.), (LAUNCH + .92, 202 * D), (SPLASH, 202 * D)); roll = 202 * D * (1 - (1 - np.clip(u / 1.25, 0, 1)) ** 2.0); o = o0 + [2.6 * u, y, 8.6 * u - .5 * 11.5 * u * u]; up = F0[:, 2]; c = up * 1.0          # it turns about its own middle, not its keel
     F = rot('y', roll) @ F0; return o + c - F[:, 2] * 1.0, F @ rot('x', .16 * bump(LAUNCH, LAUNCH + .25, LAUNCH + .35, LAUNCH + .8, t) - .16 * sm(LAUNCH + .4, LAUNCH + .9, t) - .36 * sm(LAUNCH + 1.0, SPLASH, t))
 
@@ -133,5 +133,5 @@ def scene(t):
     return w, ms, dots
 
 
-import faces
+
 FACES = faces.NAMES

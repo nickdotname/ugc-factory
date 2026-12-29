@@ -1,7 +1,7 @@
 """Draws the print as a place: OpenGL (Mesa's software one is enough), one picture of colours and one of distances, then the ink lines, the paper and the sky."""
 import os, sys
 import numpy as np, moderngl
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import geo
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); from afterhours import geo, faces
 
 WAVE = """
 uniform float uAe, uR, uYc, uT, uTrem, uRide, uBig;
@@ -100,7 +100,7 @@ void main() { vec4 g = texture(uG, uv); vec2 q = uv * 2. - 1.; vec3 d = normaliz
   float I = clamp(ink * .42, 0., 1.); I = max(I, clamp(cr * .30, 0., .85)); vec3 inkc = mix(C(24, 42, 70), C(16, 20, 62), uK); c = mix(c, inkc, I);
   // the paper
   vec2 pp = uv * uRes / uPx; float fib = fb(pp * vec2(.05, .35)) * .5 + fb(pp * vec2(.5, .06) + 9.) * .5; c *= .955 + .085 * fib; c = mix(c, C(236, 222, 190), .045);
-  c *= mix(vec3(1.), vec3(.20, .27, .48), uDim); float v = length(q * vec2(.72, .62)); c *= 1. - .20 * smoothstep(.55, 1.1, v); o = vec4(c, 1.); }
+  c *= mix(vec3(1.), vec3(.15, .25, .60), uDim); float v = length(q * vec2(.72, .62)); c *= 1. - .20 * smoothstep(.55, 1.1, v); o = vec4(c, 1.); }
 """)
 
 
@@ -114,7 +114,7 @@ class World:
         a, b = 170, 420; u = np.stack(np.meshgrid(np.linspace(0, 1, a), np.linspace(0, 1, b), indexing='ij'), -1).reshape(-1, 2).astype('f4'); s.sheet = c.vertex_array(s.P['sheet'], [(c.buffer(u.tobytes()), '2f', 'q')], c.buffer(geo.grid(a, b, False).astype('i4').tobytes()))
         s.L = 24.; R, F = geo.claws(s.L); s.off = c.buffer(reserve=4 * 8, dynamic=True); s.claw = c.vertex_array(s.P['claw'], [(c.buffer(R.tobytes()), '3f 3f 3f', 'q', 'n', 'k'), (s.off, '1f/i', 'off')], c.buffer(F.tobytes()))
         m = geo.ball((0, 0, 0), 1., 22); s.dv, s.di = c.buffer(m.V.astype('f4').tobytes()), c.buffer(m.F.astype('i4').tobytes()); s.db = c.buffer(reserve=16 * 4000, dynamic=True); s.dots = c.vertex_array(s.P['dots'], [(s.dv, '3f', 'p'), (s.db, '4f/i', 'b')], s.di)
-        s.quad = c.vertex_array(s.P['post'], [(c.buffer(np.float32([-1, -1, 1, -1, -1, 1, 1, 1]).tobytes()), '2f', 'p')]); s.vb = s.ib = None; import faces; T = faces.sheet(); s.face = c.texture_array((T.shape[2], T.shape[1], T.shape[0]), 4, T.tobytes()); s.face.build_mipmaps(); s.face.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); s.names = faces.NAMES
+        s.quad = c.vertex_array(s.P['post'], [(c.buffer(np.float32([-1, -1, 1, -1, -1, 1, 1, 1]).tobytes()), '2f', 'p')]); s.vb = s.ib = None; T = faces.sheet(); s.face = c.texture_array((T.shape[2], T.shape[1], T.shape[0]), 4, T.tobytes()); s.face.build_mipmaps(); s.face.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); s.names = faces.NAMES
 
     def draw(s, S, meshes, dots=None):
         """S: the state (uniforms by name, eye, R = rows right, up, forward, fov) -> the picture at full size, uint8 rgb, top row first"""

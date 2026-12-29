@@ -3,7 +3,7 @@
 The picture is NASA's Blue Marble (public domain)."""
 import os, sys
 import numpy as np, bpy, cv2, mathutils
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'afterhours')); import geo
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); from afterhours import geo
 K, OUT = int(sys.argv[1]), sys.argv[2]; SPP = int(sys.argv[sys.argv.index('--spp') + 1]) if '--spp' in sys.argv else 96
 NX, NY = 45, 80; B = .10                                       # blocks across and down; the size of one
 rng = np.random.default_rng(11); lin = lambda c: np.where(c < .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
