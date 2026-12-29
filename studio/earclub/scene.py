@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 from plan import FPS, TURNS, radius, rise, width, angle, crowd, hero
 from bl import Mat, srgb
 ap = argparse.ArgumentParser()
-for k, v in dict(npz=HERE + '/hair.npz', drop=7.9, bar=1.6902, frames='0', scale=67, spp=40, out='out').items(): ap.add_argument('--' + k, type=type(v), default=v)
+for k, v in dict(npz=HERE + '/hair.npz', drop=7.9, bar=1.6902, frames='0', scale=67, spp=40, out='out', prof=0).items(): ap.add_argument('--' + k, type=type(v), default=v)
 A = ap.parse_args(); D, BAR, BEAT = A.drop, A.bar, A.bar / 4
 Z = np.load(A.npz); E = Z['e'].astype(np.float32); N = E.shape[1]; C = crowd(); H = hero(C); n = len(C); rng = np.random.default_rng(8)
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; COL = S.collection
@@ -196,7 +196,7 @@ W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; W.node_tree.nodes
 lamp('AREA', (0, 2, 19), (0, 0, 0), 2600, (1, .62, .70), 9); lamp('AREA', (-13, -7, 11), (0, 2, 1), 1500, (.35, .5, 1), 5); lamp('AREA', (12, 9, 13), (0, 2, 1), 1500, (1, .45, .25), 5)
 HL = lamp('AREA', (hx - 2.2, hy - 4.2, 4.6), (hx, hy, 1.2), 170, (1, .86, .76), 1.6); lamp('AREA', (hx + 2.6, hy + 2.6, 3.4), (hx, hy, 1.2), 120, (.45, .6, 1), 1.0)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link(cam); S.camera = cam; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24; cam.data.dof.use_dof = True
-R = S.render; R.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = A.spp; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'
+R = S.render; R.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = A.spp; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_prefilter = 'NONE'; S.cycles.denoising_quality = 'FAST'
 S.cycles.max_bounces = 7; S.cycles.transmission_bounces = 5; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 3; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4
 R.resolution_x, R.resolution_y, R.resolution_percentage = 1080, 1920, A.scale; R.use_persistent_data = True; R.image_settings.file_format = 'JPEG'; R.image_settings.quality = 97
 S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = 0
@@ -258,10 +258,7 @@ for f in fr:
     p = os.path.join(A.out, 'f%04d.jpg' % f)
     if f >= N: continue
     pose(f); R.filepath = p
-    if A.spp == 1:      # where the time goes
-        S.cycles.samples = 16
+    if A.prof and f == fr[0]:      # where the time goes
         def T(w): q = time.time(); bpy.ops.render.render(write_still=False); print('@@ prof', f, w, round(time.time() - q, 1), flush=True)
-        R.resolution_percentage = 10; T('10%'); T('10% again'); pose(f + 1); T('10% next pose'); R.resolution_percentage = 100; T('100% 16spp'); S.cycles.adaptive_threshold = .1; T('100% thr .1')
-        for m in MATS[:1] + FAR[:1]: m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0
-        T('no sss'); MATS[0].node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0; T('no trans'); S.cycles.max_bounces = 3; T('3 bounces'); S.cycles.samples = 8; T('8 spp'); continue
+        T('as it is'); S.cycles.use_denoising = False; T('no denoise'); S.cycles.samples = 4; T('4 spp, no denoise'); S.cycles.samples = A.spp; S.cycles.use_denoising = True
     q = time.time(); bpy.ops.render.render(write_still=True); print('@@ frame', f, round(time.time() - q, 1), 's', flush=True)

@@ -38,7 +38,7 @@ jobs:
       - run: |
           set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy opencv-python-headless
-          time python3 -W ignore studio/earclub/scene.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out 2>&1 | grep -E --line-buffered "@@|Error|error|File|line"
+          time python3 -W ignore studio/earclub/scene.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --prof 1 --out out 2>&1 | grep -E --line-buffered "@@|Error|error|File|line"
       - name: to earclub-out
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
