@@ -166,7 +166,7 @@ def draw(g,scene):
     if X.get('speed'): im=lines(im,(W/2,H*.42),X.get('speedc',(236,240,255)),g,46,.30,X['speed']*.8)
     if 'ink' in X:                                    # the hit, as a drawing: (point, which frame of it, two colours)
         p,kk,c1,c2=X['ink']; z=seen(M,L,p); z=z[:2] if z else (W/2,H*.4); x=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_RGB2GRAY),(0,0),2*SS); keep=np.isin(I,range(10,30)); bg=lines(np.full_like(im,255),z,(0,0,0),g,80,.17,1,1.6); o=np.where(keep[...,None],np.stack([np.where(x>120,255,0).astype(np.uint8)]*3,-1),bg); o=star(o,z,W*.36,(255,255,255),g,12,.13)
-        im=np.where(o>127,np.array(c1,np.uint8),np.array(c2,np.uint8)) if kk else o
+        im=np.where(o>127,np.array(c1,np.uint8),np.array(c2,np.uint8))
     if 'star' in X:
         p,u,c1=X['star']; z=seen(M,L,p)
         if z: im=star(im,z,W*max(.08,.36-.2*u),c1,int(g),12,.08); im=star(im,z,W*max(.05,.22-.12*u),(255,255,246),int(g)+1,10,.11)
