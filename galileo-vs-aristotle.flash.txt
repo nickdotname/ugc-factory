@@ -1,0 +1,3 @@
+  over at: []
+  together: 11 swings, most in one second 4 (limit 6) biggest 92%
+out/galileo-vs-aristotle.mp4 worst share >3 flashes/s: 19% at 5.3s; frames over 25%: 0 | >=3: 30%
