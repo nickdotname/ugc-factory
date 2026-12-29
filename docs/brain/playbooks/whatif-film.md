@@ -18,6 +18,13 @@ a narrator who reads it like bad news, every word on screen as it is said, and t
 - **One stranger carries it** (dev, kyle, other matt, jess): in every shot, beside the lead in frame 0, and in the last line: "___'s actually really nice." Texts: [[../reviews/2026-12-28-whatif-texts]].
 - **The voice is Chatterbox**, not Kokoro (he had already called Kokoro "a little too robotic"): `studio/whatif/tell.py`, five invented voices; which two are the leads is his to say. Reading: put the script in `studio/whatif/tell/<name>.json`, one line `<name> <voice>` in `want.txt`, push to `whatif-read`; it comes back in `studio/whatif/tell/out` on that branch. About 5 minutes a script.
 
+## Since 2026-12-29: the viewer asks, and the song gets its own part
+- **A request opens the film**: `"comment": "do bensonhurst"` in the film's json shows a plain bubble with those words for the first 1.35 s, then the title takes its place. Never the name or the picture of who wrote it.
+- **The song's part**: 7 to 11 s in the middle where nobody talks and the joke pays off (shots with `"words": []`, the first of them is `drop_shot`). `sung` puts confirmed lyrics on screen at their song seconds; `hits` are song seconds the shots can move on.
+- **`song_cuts`**: [seconds from the drop, song second] for each piece. A quiet part of the same song plays under the story, the loud part starts on the drop shot, and a quiet part comes back for the last lines. Cuts are on the beat only, nothing is turned up or down (`tests/test_whatif.py` checks both).
+- Films made this way: `bensonhurst_guy` (Subway Maintenance), `bushwick_girl_v2` (Fixation), `murray_hill_guy_v2` (Talk), `west_village_girl_v2` (Myth of Sisyphus).
+- Rendering on a runner: `.github/workflows/whatif_try.yml`, one film name in `studio/whatif/render.txt`; about 11 to 35 minutes; the film comes back on a branch `whatif-out-<film>-<run>`.
+
 ## The files
 | what | where |
 |---|---|
