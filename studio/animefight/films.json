@@ -1,0 +1,4 @@
+{
+ "movie": {"script": "movie.py", "titles": "titles.py", "name": "alien-invasion", "frames": 360, "parts": 6, "nowords": true, "sheet": "10,40,70,90,115,130,150,175,200,230,265,285,300,320,340,355"},
+ "tesla": {"script": "tesla.py", "titles": "titles3.py", "name": "tesla-vs-edison", "frames": 396, "parts": 6, "sheet": "8,30,48,62,82,100,120,140,166,192,214,232,244,256,268,282,305,313,325,345,380"}
+}

@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
-      full: ${{ steps.p.outputs.full }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/animefight}
       - id: p
         run: |
-          if [ "$(cat studio/animefight/try.txt)" = full ]; then echo 'parts=[0,1,2,3,4,5]' >>$GITHUB_OUTPUT; echo full=1 >>$GITHUB_OUTPUT
-          else echo 'parts=[0]' >>$GITHUB_OUTPUT; echo full=0 >>$GITHUB_OUTPUT; fi
+          read FILM MODE < studio/animefight/try.txt
+          N=$(python3 -c "import json;print(json.load(open('studio/animefight/films.json'))['$FILM']['parts'])")
+          if [ "$MODE" = full ]; then echo "parts=$(python3 -c "print(list(range($N)))")" >>$GITHUB_OUTPUT; else echo 'parts=[0]' >>$GITHUB_OUTPUT; fi
   draw:
     needs: plan
     runs-on: ubuntu-latest
@@ -47,10 +47,7 @@ jobs:
           sha256sum studio/animefight/glb/*.glb
       - name: draw
         working-directory: studio/animefight
-        run: |
-          if [ "${{ needs.plan.outputs.full }}" = 1 ]; then A="a=${{ matrix.part }} n=6"; else A="f=$(cat try.txt)"; fi
-          python tesla.py w=1080 ss=1.4 spp=4 out=fr $A | grep -E '^(g |GPU)' || true
-          rm -f fr/*.exr; ls fr/*.jpg | wc -l
+        run: python film.py draw ${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         with: {name: 'fr-${{ matrix.part }}', path: 'studio/animefight/fr/*.jpg', retention-days: 2}
   join:
@@ -58,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "studio/animefight\nstudio/songs/talk\nfonts"}
+        with: {sparse-checkout: "studio/animefight\nstudio/songs\nfonts"}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - uses: actions/download-artifact@v4
@@ -68,19 +65,14 @@ jobs:
           pip install -q opencv-python-headless numpy pillow matplotlib
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           mkdir out
-          if [ "${{ needs.plan.outputs.full }}" = 1 ]; then
-            test "$(ls fr/*.jpg | wc -l)" = 396
-            python studio/animefight/titles3.py fr out/tesla-vs-edison.mp4
-            python studio/animefight/titles3.py fr out/sheet.jpg 8,30,48,62,82,100,120,140,166,192,214,232,244,256,268,282,305,313,325,345,380
-            python studio/animefight/flashcheck.py out/tesla-vs-edison.mp4 | tee out/flash.txt
-          else cp fr/*.jpg out/; fi
+          python studio/animefight/film.py join
       - name: push to the out branch
         run: |
           git config --global user.name Claude; git config --global user.email noreply@anthropic.com
           URL=https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
           if git ls-remote --exit-code --heads $URL anime-fights-tesla-out >/dev/null; then git clone -q --depth 1 -b anime-fights-tesla-out $URL o
           else git init -q -b anime-fights-tesla-out o; git -C o remote add origin $URL; fi
-          cp out/* o/; cd o; git add -A
-          git commit -q -m "animefight: tesla vs edison render" -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+          cp -r out/* o/; cd o; git add -A
+          git commit -q -m "animefight: render" -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
           Claude-Session: https://claude.ai/code/session_01A2NREZYNTPfbbzRC31uq3S" || exit 0
           git push -q origin anime-fights-tesla-out
