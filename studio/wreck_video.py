@@ -56,7 +56,7 @@ def dress(ims, i, op, won):
         lx = b[0] + 4 + (b[2] - b[0] - 8) * LINE; d.rectangle((lx - 3, b[1] - 9, lx + 3, b[3] + 9), fill=W)
         if w and first:
             u = min(1, (i - won[nm]) / 6); g = int(6 + 8 * u); d.rectangle((x + g // 2, y + g // 2, x + 537 - g // 2, y + 955 - g // 2), outline=Y, width=g)
-            s = int(78 * (1.35 - .35 * u)); d.text((cx, y + 600), 'THROUGH', font=F(s), fill=Y, anchor='mm', stroke_width=9, stroke_fill=K)
+            s = int(78 * (1.35 - .35 * u)); d.text((cx, y + 520), 'THROUGH', font=F(s), fill=Y, anchor='mm', stroke_width=9, stroke_fill=K)
     d.text((540, 126), 'SAME WALL. SAME SWINGS.', font=F(56), fill=W, anchor='mm', stroke_width=8, stroke_fill=K); d.text((540, 194), 'which one gets through first?', font=F(50), fill=Y, anchor='mm', stroke_width=8, stroke_fill=K)
     d.text((540, 926), 'Prologue: Before · @close__quarters', font=F(30, 'Montserrat-ExtraBold.ttf'), fill=W, anchor='mm', stroke_width=5, stroke_fill=K)
     return np.asarray(im)

@@ -39,7 +39,7 @@ def brick_mat():
     tone = g.ramp(oi.outputs['Random'], [(0, hexc('#8f3a22')), (.35, hexc('#b4502c')), (.7, hexc('#c4693f')), (1, hexc('#7a3324'))]); c = g.mix(g.math('MULTIPLY', n1, .55), tone, hexc('#d98f63')); c = g.mix(g.ramp(n2, [(.52, (0, 0, 0)), (.72, (.5, .5, .5))]), c, hexc('#4a2118'))
     # juice: how much of it has been splashed is the object's own colour (red channel), where is the noise
     wet = g('SeparateColor', _0=oi.outputs['Color']).outputs[0]; ws = g('TexNoise', Vector=g('NewGeometry').outputs['Position'], Scale=6.5, Detail=4., Roughness=.6).outputs[0]
-    k = g.ramp(g.math('ADD', ws, g.math('SUBTRACT', wet, .62)), [(.49, (0, 0, 0)), (.53, (1, 1, 1))]); c = g.mix(k, c, hexc('#d81f33'))
+    k = g.ramp(g.math('ADD', ws, g.math('SUBTRACT', wet, .62)), [(.49, (0, 0, 0)), (.53, (1, 1, 1))]); c = g.mix(k, c, hexc('#c4102a'))
     h = g.math('ADD', g.math('MULTIPLY', n2, .5), g.math('MULTIPLY', n1, .8))
     return g.end(g('BsdfPrincipled', Base_Color=c, Roughness=g.math('SUBTRACT', .86, g.math('MULTIPLY', k, .66)), Normal=g.bump(h, .75, .012)))
 
@@ -99,8 +99,8 @@ def rubber(r):
 
 def jelly(r):
     g = G('jelly'); b = g('BsdfPrincipled', Base_Color=(.62, 1.0, .30, 1), Roughness=.06, IOR=1.36, Transmission_Weight=1.0, Coat_Weight=.4, Coat_Roughness=.03); g.t.links.new(b.outputs[0], g.out.inputs[0])
-    v = g('VolumeAbsorption', Color=(.18, .95, .16, 1), Density=2.6); g.t.links.new(v.outputs[0], g.out.inputs[1])
-    o = obj('jelly', box(2 * r, 2 * r, 2 * r), g.m); m = o.modifiers.new('b', 'BEVEL'); m.width = r * .3; m.segments = 8; return None, o
+    v = g('VolumeAbsorption', Color=(.18, .95, .16, 1), Density=1.15); g.t.links.new(v.outputs[0], g.out.inputs[1])
+    o = obj('jelly', box(2 * r, 2 * r, 2 * r), g.m); m = o.modifiers.new('b', 'BEVEL'); m.width = r * .42; m.segments = 10; return None, o
 
 
 def melon(r):
@@ -140,7 +140,7 @@ def build(Z, name):
         o = obj('side', box(6, .4, 9), concrete('side', '#35626d')); o.location = (s * (W2 + .41 + 3), .05, 4.5)
     o = obj('over', box(20, .4, 6), concrete('overw', '#35626d')); o.location = (0, .16, 3.5 + 3)
     # what is behind the wall: a gold room
-    o = obj('gold', box(2 * W2 + 2.2, .05, 3.6), glow('gold', (1., .40, .035), 3.4)); o.location = (0, 3.3, 1.85)
+    o = obj('gold', box(2 * W2 + 2.2, .05, 3.6), glow('gold', (1., .42, .03), 1.5)); o.location = (0, 3.3, 1.85)
     L = bpy.data.lights.new('through', 'AREA'); L.shape = 'RECTANGLE'; L.size, L.size_y = 3.2, 3.2; L.energy = 1100; L.color = (1, .52, .10); o = bpy.data.objects.new('through', L); o.location = (0, 3.0, 2.1); o.rotation_euler = (math.radians(-84), 0, 0); sc.collection.objects.link(o)
     # light on this side
     for loc, e, sz, col in (((-3.6, -4.2, 5.2), 520, 2.6, (1, .95, .88)), ((3.8, -3.4, 3.4), 170, 2.2, (.45, .75, 1.)), ((0, -6.5, 1.2), 60, 4., (.8, .9, 1.))):
@@ -188,14 +188,14 @@ def build(Z, name):
                 if low.any(): j = low.argmax(); p[j:] = p[j]; p[j:, 2] = .008
                 o = obj('j', ds, jm); o.scale = (q.uniform(.010, .034),) * 3; keys(o, 'location', p, f0 + np.arange(m_)); keys(o, 'hide_render', ((fr < f0) | (fr > f0 + 40)).astype(float), fr, 'CONST')
     # the camera: on the left of the swing, a little above the middle
-    cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co; co.location = (-3.55, -6.7, 2.05); tgt = Vector((-.22, -.35, 1.42)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.sensor_fit = 'HORIZONTAL'; cam.angle = math.radians(29.5); cam.shift_y = .366 if name in ('steel', 'rubber') else -.024      # the upper two leave room for the title
+    cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co; co.location = (-2.75, -7.35, 2.05); tgt = Vector((.10, -.35, 1.42)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.sensor_fit = 'HORIZONTAL'; cam.angle = math.radians(30.5); cam.shift_y = .366 if name in ('steel', 'rubber') else -.024      # the upper two leave room for the title
     return N
 
 
 def setup():
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 5; c.volume_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6
     r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = TW, TH, 100; r.fps = 30; r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = .45; r.motion_blur_position = 'START'; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 5
-    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = float(os.environ.get('CQ_EXPO', .35))
+    sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = float(os.environ.get('CQ_EXPO', .25))
 
 
 if __name__ == '__main__':
