@@ -1,0 +1,11 @@
+{"song": "wont-be-the-same-again", "fps": 30, "beat": 0.428571, "start": 60.2089, "end": 95.19,
+ "cuts": {"v0": 63.6374, "u1": 67.0660, "u2": 69.6374, "u3": 72.2089, "u4": 75.6374, "u5": 78.2089, "u6": 80.7803, "back": 84.2089, "drop": 85.9232},
+ "vocal_out": 62.7803, "vocal_in": 85.4946,
+ "say": [{"id": "v0", "say": ["Don't say, make it better. It doesn't know what you hate."]},
+  {"id": "u1", "say": ["Ask for stuff. Nobody lives in a box."]},
+  {"id": "u2", "say": ["Say what it's made of. Brick, rust, bad decisions."]},
+  {"id": "u3", "say": ["Turn off the sun. Everyone looks better at night."]},
+  {"id": "u4", "say": ["Wet the floor. Now you own every light twice."]},
+  {"id": "u5", "say": ["Oh, and rain. The one thing you asked for."]},
+  {"id": "u6", "say": ["Last one. Tell it there's a person holding the camera."]},
+  {"id": "back", "say": ["Same street."]}]}

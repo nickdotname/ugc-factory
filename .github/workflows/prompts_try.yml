@@ -1,0 +1,89 @@
+# The `sixasks` films (studio/sixasks): one scene asked for six times. Runs only on a push to swarm-prompts that changes studio/sixasks/want.txt; its first
+# line says what: "audio", "mix VOICE", "stills 0,45 100 24", "film 1/1 33 12 2" (every frame, in pieces: size %, samples, runners). Results: branch swarm-prompts-out. Nothing is posted.
+name: prompts try
+on:
+  push:
+    branches: [swarm-prompts]
+    paths: [studio/sixasks/want.txt]
+permissions:
+  contents: write
+concurrency: {group: prompts-try, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", arg: "${{ steps.p.outputs.arg }}", parts: "${{ steps.p.outputs.parts }}", wide: "${{ steps.p.outputs.wide }}", size: "${{ steps.p.outputs.size }}", spp: "${{ steps.p.outputs.spp }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio/sixasks}
+      - id: p
+        run: python3 studio/sixasks/want.py >> "$GITHUB_OUTPUT"
+  sound:
+    needs: plan
+    if: needs.plan.outputs.what == 'audio' || needs.plan.outputs.what == 'mix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout-cone-mode: false, sparse-checkout: "/studio/sixasks\n/studio/songs/wont-be-the-same-again\n/studio/voices/ref\n/scripts\n/studio/*.py"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: stems
+        uses: actions/cache@v4
+        with: {path: hifi, key: "sixasks-street-59-96-v1"}
+      - run: bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q numpy scipy soundfile
+      - if: steps.stems.outputs.cache-hit != 'true'
+        run: |
+          python -m venv "$HOME/.sep"; "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
+          export CQ_SEPARATOR="$HOME/.sep/bin/audio-separator" CQ_SEP_MODELS="$HOME/.sep-models"; mkdir -p "$CQ_SEP_MODELS"
+          python -c "import sys; sys.path.insert(0,'studio'); import hifi; assert hifi.window('wont-be-the-same-again', 60.2, 95.2, 'hifi')"
+      - if: needs.plan.outputs.what == 'audio'
+        run: |
+          python studio/sixasks/audio.py hits hifi/wont-be-the-same-again out
+          python -m venv "$HOME/.nar"; "$HOME/.nar/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          "$HOME/.nar/bin/pip" install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          for v in guy_dry blue; do "$HOME/.nar/bin/python" -u studio/sixasks/read.py $v out/$v; done
+      - run: |
+          git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have 2>/dev/null || mkdir -p have
+          for v in guy_dry blue; do D=have/audio/$v; [ -d out/$v ] && D=out/$v; [ -d $D ] || continue; python studio/sixasks/audio.py mix hifi/wont-be-the-same-again $D out/mix_$v; ffmpeg -v error -y -i out/mix_$v/mix.wav -c:a flac -sample_fmt s16 out/mix_$v/mix.flac; rm out/mix_$v/mix.wav; done; ls -R out
+      - run: bash studio/sixasks/keep.sh out audio
+        env: {T: "${{ github.token }}"}
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.wide) }}", matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "studio/sixasks\nscripts\nfonts"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          pip install -q --extra-index-url https://download.blender.org/pypi/ "bpy==5.3.1"; pip install -q opencv-python-headless pillow scipy numba OpenEXR
+          git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have; nproc
+          set -o pipefail; python -u studio/sixasks/film.py draw --hits have/audio/hits.json --frames "${{ matrix.part }}" --size ${{ needs.plan.outputs.size }} --spp ${{ needs.plan.outputs.spp }} --out out 2>&1 | grep --line-buffered -E "^@|rror|line |File"; ls out | wc -l; du -sh out
+      - if: needs.plan.outputs.what == 'stills'
+        run: bash studio/sixasks/keep.sh out "stills/$GITHUB_RUN_ID"
+        env: {T: "${{ github.token }}"}
+      - if: needs.plan.outputs.what == 'film'
+        uses: actions/upload-artifact@v4
+        with: {name: "part-${{ strategy.job-index }}", path: out, retention-days: 3, if-no-files-found: error, compression-level: 0}
+  join:
+    needs: [plan, draw]
+    if: needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "studio/sixasks\nscripts\nfonts"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {path: parts, merge-multiple: true}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg; pip install -q opencv-python-headless pillow scipy numba soundfile
+          git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have
+          python -u studio/sixasks/film.py join --parts parts --voice "${{ needs.plan.outputs.arg }}" --have have --out out; ls -la out
+      - run: bash studio/sixasks/keep.sh out "film/$GITHUB_RUN_ID"
+        env: {T: "${{ github.token }}"}
