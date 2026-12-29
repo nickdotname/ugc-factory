@@ -70,8 +70,10 @@ def song(J, mix):
 
 
 # ---------- captions: two or three words, the one being said in colour
-def caps(J, W=1080, H=1920):
+def caps(J, W=1080, H=1920, film=''):
     from PIL import Image, ImageDraw, ImageFont
+    from gfx import Graphics
+    GR = Graphics(film)
     F = ImageFont.truetype(os.path.join(REPO, 'fonts', J.get('font', 'BagelFatOne-Regular.ttf')), J.get('capsize', 92)); fc = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 27); hot = tuple(J.get('hot', (255, 92, 70)))
     def row(d, words, k, cy, s=1.):
         f = F if s == 1. else F.font_variant(size=int(F.size * s)); sp = f.getlength(' '); w = [f.getlength(x) for x in words]; x = W / 2 - (sum(w) + sp * (len(w) - 1)) / 2
@@ -79,7 +81,7 @@ def caps(J, W=1080, H=1920):
         x = W / 2 - (sum(w) + sp * (len(w) - 1)) / 2
         for q, (word, ww) in enumerate(zip(words, w)): d.text((x, cy), word, font=f, fill=hot if q == k else (255, 255, 255), anchor='lm'); x += ww + sp
     def draw(i):
-        t = i / 30; im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); any_ = False
+        t = i / 30; im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); any_ = i in GR.g; GR.draw(d, i)
         for c in J['caps']:                                                    # {words: [[word, from]], to, y}
             if c['words'][0][1] - .03 <= t < c['to']:
                 k = max([q for q, (_, a) in enumerate(c['words']) if a - .03 <= t] or [0]); a = (t - c['words'][0][1] + .03) / .10; s = .72 + .28 * min(1, a) + .08 * math.sin(math.pi * min(1, a)); row(d, [w.upper() if J.get('upper') else w for w, _ in c['words']], k, c.get('y', J.get('capy', 1310)), round(s * c.get('s', 1.), 2)); any_ = True
@@ -93,7 +95,7 @@ def main():
     dur = J['frames'] / 30; mix = Mix(dur); sys.path.insert(0, HERE); song(J, mix); lv = loud(mix.y[int(J['drop'] * SR):int(dur * SR)]); speech(J, mix, J.get('voice_lufs', lv - 2.0)); importlib.import_module(film + '_foley').lay(J, mix, sys.modules['__main__']); from scipy.ndimage import maximum_filter1d, uniform_filter1d; n0 = int(J['drop'] * SR); h = mix.y[:n0]; g = np.minimum(1, .92 / np.maximum(maximum_filter1d(np.abs(h).max(1), 481), 1e-6)); mix.y[:n0] = h * uniform_filter1d(g, 241)[:, None]; y = mix.y[:int(dur * SR)]; pk = np.abs(y[:int(J['drop'] * SR)]).max()
     a = tempfile.mktemp(suffix='.wav'); y = np.clip(y, -1, 1); sf.write(a, y, SR, subtype='PCM_24'); print('song %.1f LUFS, before %.1f LUFS, peak before %.2f' % (lv, loud(y[:int(J['drop'] * SR)]), pk))
     if out.endswith('.wav'): os.replace(a, out); return
-    P = sorted(glob.glob(os.path.join(pieces, film + '_*.mkv'))); c = caps(J); enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', '%.4f' % dur, out], stdin=subprocess.PIPE); i = 0
+    P = sorted(glob.glob(os.path.join(pieces, film + '_*.mkv'))); c = caps(J, film=film); enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', '%.4f' % dur, out], stdin=subprocess.PIPE); i = 0
     def read(p):
         r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-vf', 'scale=1080:1920:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
         while len(b := r.stdout.read(1080 * 1920 * 3)) == 1080 * 1920 * 3: yield np.frombuffer(b, np.uint8).reshape(1920, 1080, 3)

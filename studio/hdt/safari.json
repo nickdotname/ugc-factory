@@ -1881,14 +1881,14 @@
 "to": 34.8333
 }
 ],
-"capy": 1370,
+"capy": 1385,
 "credity": 1500,
-"font": "Figtree.ttf",
-"capsize": 102,
+"font": "Montserrat-ExtraBold.ttf",
+"capsize": 88,
 "hot": [
 255,
-203,
-59
+196,
+72
 ],
 "credit": "subway maintenance / close quarters",
 "lines": [
