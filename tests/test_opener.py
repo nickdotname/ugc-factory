@@ -31,6 +31,7 @@ ASKED |= {'shadowplay', 'mirrorshape'}      # 2026-12-24: the question or the tw
 ASKED |= {'finespin', 'stillswim'}      # 2026-12-26: a line on frame 0 and bar lines to wait for
 ASKED |= {'freeze'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'burst', 'ring', 'restore', 'crush', 'remade', 'toys'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
+ASKED |= {'corners'}      # 2026-12-29: the question on frame 0, the wheel already falling
 ASKED |= {'escape'}      # 2026-12-28: a count and a ball on frame 0, its way out to wait for
 ASKED |= {'insides'}      # 2026-12-22: the machine is running on frame 0
 ASKED |= {'spots', 'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0

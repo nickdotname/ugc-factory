@@ -60,6 +60,7 @@ WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_vide
 WHAT.update(poolbot=['room', 'winner'], sweeper=['room', 'winner'], windows=['room', 'winner'], harvest=['room', 'winner'])   # 2026-12-27, the cleaning races
 WHAT.update({k: ['winner'] for k in ('phonebook', 'boarding', 'crossing', 'checkout', 'socks', 'bulbs')})   # 2026-12-27, races with everyday objects
 WHAT.update(remade=['game', 'level', 'look'], toys=['toy', 'line'])   # 2026-12-27
+WHAT.update(corners=['look'])   # 2026-12-29
 WHAT.update(crush=['who', 'palette'], ring=['thing', 'palette'], restore=['work'])   # 2026-12-27
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
 WHAT.update(medium=['scene'])   # 2026-12-23, studio/medium_video.py

@@ -690,6 +690,13 @@ targets:
     experiment: true
     per_night: 0             # 2026-12-27: off (127, n=1): it has to be explained, and Dylan wants this page simple (explaining is @how.does.that's)
     join: 30
+  - campaign: vintage_archive     # @sonic.dancer: how many sides until it rolls? (studio/corners_video.py, 2026-12-29, a daily Shorts remake)
+    style: corners
+    paused: true             # until Dylan has seen the sample AND a runner can draw it: 601 Blender frames, about a minute each on four cores
+    experiment: true
+    per_night: 1
+    weekly: 1
+    join: 22                 # it takes the 20 s round its song's drop itself
   - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
     style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true

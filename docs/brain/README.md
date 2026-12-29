@@ -15,7 +15,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 - [[ready-pages]]: pages built and paused, waiting for their Instagram account (with handle ideas)
 - [[backlog]]: ideas and half-built things, with enough detail to pick up
 - [[log]]: dated changes
-- `research/`: [[research/openers]] (the first second of every video), [[research/satisfying-artsy]] (what makes a clip satisfying; what each artsy page tries), [[research/satisfying]] (the satisfying dishes on digital.petri.dish), ring-escape, munker
+- `research/`: [[research/openers]] (the first second of every video), [[research/satisfying-artsy]] (what makes a clip satisfying; what each artsy page tries), [[research/satisfying]] (the satisfying dishes on digital.petri.dish), ring-escape, munker, [[research/shorts-remakes]] (the daily remake, one line an idea)
 - `reviews/`: dated whole-network reviews; start with `reviews/2026-11-26/README.md` (every account's verdict and the ranked plan); the latest is [[reviews/2026-12-06]] (volume to the winners, insights fix steps); every live format graded: [[reviews/2026-12-22-format-grades]]
 - [[research/discoverability]]: what drives Reels search and reach (2026-12-07), the audit, the cover picker, Facebook and YouTube steps; profile texts in [[reviews/2026-12-07-profiles]]
 - [[HEALTH]]: every page's state, refreshed nightly; how to read it: [[reviews/2026-12-23-page-health]]

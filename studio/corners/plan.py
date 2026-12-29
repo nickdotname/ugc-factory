@@ -94,4 +94,5 @@ def balls(R, spb, seed=3, per=5.2, hz=240):
             X = R._free(b); d = np.abs(x - X); m = (d < .16) & (z < r + .05); vz[m] += g.uniform(3.4, 7.4, m.sum()); vy[m] += np.sign(y[m]) * g.uniform(.0, 1.5, m.sum()); vx[m] += g.uniform(.6, 3.0, m.sum())
         vz -= G * dt; x += vx * dt; y += vy * dt; z += vz * dt; on = np.abs(y) < HALF; hit = on & (z < r) & (z > -.1); z[hit] = r[hit]; q = hit & (vz < -.55); vz[q] *= -.42; vz[hit & ~q] = 0; vx[hit] *= .985; vy[hit] *= .985
         w = (np.abs(y) < THICK / 2 + r + .02) & (z < 2.2); vy[w] = np.sign(y[w]) * np.abs(vy[w]) * .6
-    return np.array(T), r, col, t0
+    T = np.array(T); home = np.stack([T[0][:, 0], T[0][:, 1], r], 1); A = (home[:, 0] > R.x0 - 7) & (home[:, 0] < R.x0 + 12); keep = home[:, 0] < R.fix - 7; k = int((LOOP + PRE - PRE) * spb * 60)      # the end of the film has the balls of its beginning, a loop further on
+    N2 = T[:, A].copy(); N2[k:] = T[:len(T) - k, A]; N2[:k] = T[0][None, A]; N2[..., 0] += L; return np.concatenate([T[:, keep], N2], 1), np.r_[r[keep], r[A]], np.r_[col[keep], col[A]], t0

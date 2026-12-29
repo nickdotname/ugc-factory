@@ -16,7 +16,7 @@ import plan as P
 
 LOOKS = {'evening': dict(bar='cherry', raw='pine', rail='walnut', brass='#d9a650', shell='#d2321f', disc='#f0e4cd', felt='#7c1f1c', air='#1b3a44', wall='#14414a', glow='#ffab45', lamp='#ffb257', key='#ffe6c4', rim='#d8e6f0', low='#ffc88a', wash='#2fb3b8', balls=['#f3ead8', '#f2b32c', '#e2543a', '#2f9aa0', 'raw'])}
 #       beat, width in view, camera's side, its height angle, ahead of the wheel, height looked at, distance
-CAM = ((-4, 5.0, 24, 13, .15, 1.15, 17), (4, 5.0, 24, 13, .15, 1.15, 17), (10, 4.3, 27, 14, .12, .95, 16), (16, 3.8, 24, 13, .10, .85, 15), (22, 3.45, 20, 12, .08, .80, 14), (27.3, 3.2, 17, 11, .05, .78, 13), (28.6, 5.4, 22, 14, .3, 1.2, 16), (31, 5.7, 33, 19, .5, .75, 18), (34, 5.8, 36, 21, .5, .75, 18), (38.5, 5.0, 24, 13, .15, 1.15, 17), (44, 5.0, 24, 13, .15, 1.15, 17))
+CAM = ((-4, 5.0, 24, 13, .15, 1.15, 17), (4, 5.0, 24, 13, .15, 1.15, 17), (10, 4.3, 27, 14, .12, .95, 16), (16, 3.8, 24, 13, .10, .85, 15), (22, 3.45, 20, 12, .08, .80, 14), (27.3, 3.2, 17, 11, .05, .78, 13), (28.6, 5.4, 22, 14, .3, 1.2, 16), (30.5, 4.6, 32, 18, .25, .85, 17), (33, 4.4, 36, 20, .2, .8, 17), (35, 6.0, 36, 21, .3, .75, 18), (38.5, 5.0, 24, 13, .15, 1.15, 17), (44, 5.0, 24, 13, .15, 1.15, 17))
 HITS = {3: '1 hit a beat', 6: '2 hits a beat', 12: '4 hits a beat', 24: '8 hits a beat', 48: '16 hits a beat'}
 
 
@@ -43,7 +43,7 @@ class Video(Base):
     def frame(self, i):
         a = cv2.imread(os.path.join(self.dir, 'f%04d.jpg' % i))[..., ::-1]
         if a.shape[1] != W: a = cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)
-        return self.words(a, i)
+        return self.words(a, i)                                                              # no cross-fade at the end (Base.frame): the last frame runs into the first by itself
 
     def sides(self, b): return 3 + sum(t <= b + 1e-6 for t in self.cut)
 
@@ -51,7 +51,7 @@ class Video(Base):
         b = float(self.b[i]); la = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(la)
         def put(t, y, size, a=1.0, name=HEAD, col=(255, 250, 240)):
             if a > 0: d.text((W / 2, y), t, font=fit(t, name, size, 900), fill=col + (int(255 * a),), anchor='mm')
-        ask = 1 - ease((b - 3.55) / .45) if b < P.LOOP - 1 else ease((b - P.LOOP + .6) / .5); cnt = ease((b - 3.95) / .3) * (1 - ease((b - P.DROP + .05) / .12))
+        ask = 1 - ease((b - 3.55) / .45) if b < P.LOOP - 1 else ease((b - P.LOOP + .9) / .5); cnt = ease((b - 3.95) / .3) * (1 - ease((b - P.DROP + .05) / .12))
         put('how many sides', 262, 92, ask); put('until it rolls?', 366, 92, ask)
         if cnt > 0:
             n = self.sides(b); last = max([t for t in self.cut if t <= b + 1e-6] or [0]); put(str(n), 285, 190 + (10 * max(0, 1 - (b - last) / .3) if n < 13 else 0), cnt); put('sides', 408, 58, cnt); full = {3 * 2 ** k for k in range(1, 5)}
