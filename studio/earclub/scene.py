@@ -66,13 +66,13 @@ def flesh():
     m.set(Base_Color=tx[0], Roughness=.3, Coat_Weight=.5, Coat_Roughness=.18, Normal=m.bump(tx[1], .55, .12)); return m.m
 
 
-def unwrap(bm):
+def unwrap(bm, flat=False):
     """The picture laid round the axis: 9 to a turn, one to every 5 units outward or up."""
     L = bm.loops.layers.uv.new('uv')
     for f in bm.faces:
         a0 = math.atan2(f.verts[0].co.y, f.verts[0].co.x)
         for l in f.loops:
-            p = l.vert.co; a = math.atan2(p.y, p.x); a += 2 * math.pi * round((a0 - a) / (2 * math.pi)); l[L].uv = (a / (2 * math.pi) * 9, (math.hypot(p.x, p.y) + p.z) / 5)
+            p = l.vert.co; a = math.atan2(p.y, p.x); a += 2 * math.pi * round((a0 - a) / (2 * math.pi)); l[L].uv = (a / (2 * math.pi) * 9, (math.hypot(p.x, p.y) + p.z) / 5) if not flat else (p.x / 5, p.y / 5)
 
 
 # ------------------------------------------------------------------ one cell, in five faces
@@ -173,7 +173,7 @@ def place():
         if len(a) != len(b) and len(a) < len(b): ob = 0
         for i in range(k - 1): bm.faces.new((a[oa + i], b[ob + i], b[ob + i + 1], a[oa + i + 1])).smooth = True
     unwrap(bm); me = bpy.data.meshes.new('shell'); bm.to_mesh(me); bm.free(); fl = flesh(); obj('shell', me, [fl])
-    bm = bmesh.new(); lathe(bm, [(.01, -.35), (1.2, -.4), (2.6, -.5), (4.5, -.75), (7.5, -1.0)], 64, 0); unwrap(bm); me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free(); obj('floor', me, [fl])
+    bm = bmesh.new(); lathe(bm, [(.01, -.35), (1.2, -.4), (2.6, -.5), (4.5, -.75), (7.5, -1.0)], 64, 0); unwrap(bm, True); me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free(); obj('floor', me, [fl])
     strips = []; m = Mat('strip'); oi = m('ShaderNodeObjectInfo'); m.set(Base_Color=oi.outputs['Color'], Roughness=.3, Emission_Color=oi.outputs['Color'], Emission_Strength=m.math('ADD', .25, m.math('MULTIPLY', oi.outputs['Alpha'], 5.0)))
     M = 96
     for i in range(M):      # the lit lip of every terrace, a note a piece
@@ -217,7 +217,7 @@ W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; W.node_tree.nodes
 lamp('AREA', (0, 2, 19), (0, 0, 0), 2600, (1, .62, .70), 9); lamp('AREA', (-13, -7, 11), (0, 2, 1), 1500, (.35, .5, 1), 5); lamp('AREA', (12, 9, 13), (0, 2, 1), 1500, (1, .45, .25), 5)
 HL = lamp('AREA', (hx - 2.2, hy - 4.2, 4.6), (hx, hy, 1.2), 260, (1, .86, .76), 1.6); lamp('AREA', (hx + 2.6, hy + 2.6, 3.4), (hx, hy, 1.2), 120, (.45, .6, 1), 1.0)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link(cam); S.camera = cam; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24; cam.data.dof.use_dof = True
-R = S.render; R.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = A.spp; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_prefilter = 'NONE'; S.cycles.denoising_quality = 'FAST'
+R = S.render; R.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = A.spp; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_prefilter = 'ACCURATE'; S.cycles.denoising_quality = 'HIGH'
 S.cycles.max_bounces = 5; S.cycles.transmission_bounces = 5; S.cycles.diffuse_bounces = 1; S.cycles.glossy_bounces = 2; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4
 R.resolution_x, R.resolution_y, R.resolution_percentage = 1080, 1920, A.scale; R.use_persistent_data = True; R.image_settings.file_format = 'JPEG'; R.image_settings.quality = 97
 S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = 0
@@ -228,9 +228,9 @@ KEYS = [(0, (-.55, -1.7, 2.15), (.05, hy, 1.45), 25), (2.0, (-.45, -1.35, 2.1), 
         (3.4, (-.9, 2.3, 4.5), (-.1, 7.4, 3.0), 27), (4.9, (.7, 2.6, 4.4), (.5, 7.4, 2.95), 27),
         (6.1, (.35, -1.0, 1.75), (.03, hy, 1.35), 28), (D - .04, (.28, -.55, 1.6), (.03, hy, 1.3), 29),
         (D + .30, (-.1, -1.5, 1.0), (.0, hy, 1.75), 22), (B1(1), (-.9, -1.5, .9), (0, hy, 1.8), 21), (B1(2) - .25, (.9, -1.7, 1.2), (0, hy + .4, 1.9), 21),
-        (B1(2) + .35, (1.7, 6.2, 5.6), (.6, 11.0, 4.55), 30), (B1(3) - .1, (-1.0, 6.3, 5.7), (-.5, 11.0, 4.5), 30),
-        (B1(4), (0, -9.5, 15.5), (0, .8, 1.2), 25), (B1(5), (-2.2, -6.5, 29), (0, .4, 1), 25), (B1(7) - .1, (.6, -2.0, 38.0), (0, .3, 1), 25),
-        (B1(7) + .95, (.25, -1.0, 2.0), (.02, hy, 1.45), 27), (B1(8) + .1, (.15, -.6, 1.8), (.02, hy, 1.4), 28)]
+        (B1(2) + .35, (.9, 6.5, 5.35), (.1, 11.0, 4.72), 34), (B1(3) - .1, (-.9, 6.6, 5.4), (-.25, 11.0, 4.7), 34),
+        (B1(4), (0, -9.5, 15.5), (0, .8, 1.2), 25), (B1(4.7), (-2.2, -6.5, 29), (0, .4, 1), 25), (B1(6) - .1, (.6, -2.0, 38.0), (0, .3, 1), 25),
+        (B1(6) + .95, (.25, -1.0, 2.0), (.02, hy, 1.45), 27), (B1(7) + .1, (.15, -.6, 1.8), (.02, hy, 1.4), 28)]
 
 
 def camera(t):
@@ -260,7 +260,7 @@ def pose(f):
         o.location = (x, y, z + hop * g); o.scale = (g / math.sqrt(st),) * 2 + (g * st,); o.rotation_euler = (-.07 * e * awake, side, yaw + turn)
         face = 'mask' if i == MASK else 'zzz' if i == H and not awake else 'diva%d' % min(2, int(e * 3.2)) if i == DIVA else 'sleep' if not awake else 'happy' if (e > .52 and i != H) or (i == H and e > .42) else 'side' if turn else 'open'
         o.data = FACES[face][0 if FINE[i] and (Vector((x, y, z)) - eye).length < 9 else 1]
-        c = HUE[i] * (.55 + .45 * min(1, sl * 1.6)); o.color = (*c, min(1.2, e * (1 if awake else .3)))
+        c = HUE[i] * (.78 + .22 * min(1, sl * 1.6)); o.color = (*c, min(1.2, e * (1 if awake else .3)))
         if i == H: PHONES.location, PHONES.scale, PHONES.rotation_euler = o.location, o.scale, o.rotation_euler
         if i in HATS:      # a pair of hi-hats for a hat, clapping on the note
             up = o.rotation_euler.to_matrix() @ Vector((0, 0, 1))
