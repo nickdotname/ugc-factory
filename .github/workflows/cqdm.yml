@@ -1,0 +1,38 @@
+# The comment-to-DM worker of one Instagram page (cqdm/, docs/brain/comment-to-dm.md). By hand only:
+#   check:  read only, says what is in place        deploy: worker + Meta's webhooks (main only)        off: stop it (main only)
+# Words, texts and links are cqdm/rules.json: a merge is enough for those, no deploy.
+name: cqdm
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "check, deploy or off"
+        type: choice
+        options: [check, deploy, off]
+        default: check
+  push:
+    branches: [swarm-dm]          # tries: tests and check, never a deploy
+    paths: ["cqdm/**", "scripts/cqdm_setup.py", "tests/*cqdm*", ".github/workflows/cqdm.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cqdm
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/cqdm_test.mjs
+      - name: The worker
+        env:
+          JOB: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.job || 'check' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN_5 }}
+        run: python3 scripts/cqdm_setup.py "$JOB"

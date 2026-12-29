@@ -1,0 +1,40 @@
+{
+ "title": "you asked claude for a pizza delivery",
+ "intro": "The six prompts from the video, in the order they were asked. Same ride, same camera. Only the ask changed.",
+ "song": {
+  "title": "Won't Be the Same Again",
+  "file": "wont-be-the-same-again.m4a"
+ },
+ "prompts": [
+  {
+   "term": "Procedural city",
+   "note": "",
+   "prompt": "Generate the street from rules, not boxes: floors, framed windows, ledges, shopfronts, fire escapes, kerbs, wires overhead, parked cars, bins and crates. Blocks must differ. Give the scooter a real shape and put a rider in a raincoat on it. Leave it all unpainted, but let things cast shadows."
+  },
+  {
+   "term": "PBR materials",
+   "note": "",
+   "prompt": "Every surface gets a colour map, a roughness map and a height map: brick with mortar lines, stained plaster, cracked asphalt, slabs, metal that rusts where water runs. Nothing one flat colour."
+  },
+  {
+   "term": "Emissive lighting",
+   "note": "",
+   "prompt": "Switch the sun off. The signs, windows, shop fronts, street lamps and headlights are the lights. Nothing else is."
+  },
+  {
+   "term": "Wet roughness map",
+   "note": "",
+   "prompt": "The road is wet: a mask for the low spots where water stands and is as smooth as a mirror, damp and dark everywhere else."
+  },
+  {
+   "term": "Particles and fog",
+   "note": "",
+   "prompt": "Rain that falls in front of the lights, spray off the tyres, steam from the drains, sparks when the scooter leans too far, and mist in the air so light has something to hit."
+  },
+  {
+   "term": "Motion blur",
+   "note": "",
+   "prompt": "A real camera with a slow shutter: the street smears, the scooter stays sharp, bright things glow, it shakes, there is grain."
+  }
+ ]
+}
