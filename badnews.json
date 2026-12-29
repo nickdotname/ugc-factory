@@ -1,0 +1,16 @@
+{
+ "style": "blox_music",
+ "story": "badnews",
+ "song": "wont-be-the-same-again",
+ "music": [
+  86.71,
+  93.57
+ ],
+ "song_at": [
+  7.64,
+  14.5
+ ],
+ "caption": "in this town, bad news has to be sung",
+ "about": "In a town where bad news must be sung, Blue sings his heart out on the street because the dog knocked his pizza into the trash.",
+ "plan": "badnews | wont-be-the-same-again 86.71-93.57 | talk 7.6 s, song 6.9 s, whole 18.3 s\n         n: In this town, bad news has to be *sung*.\n         n: My root canal had a *key change*.\n         n: Then the dog got my brother's *pizza*.\n         n: He didn't say a *word*.\n    7.6  SONG 86.71  sing\n    9.1  SONG 88.21  crowd sing, sing\n   10.5  SONG 89.55  crowd sing\n   11.5  SONG 90.53  crowd dance, sing\n   13.0  SONG 92.09  crowd jump, jump\n  sung   I'M CRYING / CAUSE WE COULD HAVE / BEEN SO MUCH MORE / BABY GIRL YOU THREW / IT AWAY AND YOU'LL / BE REGRETTING THAT / FOR YOUR LIFE / I DON'T CARE\n   14.5  after  n: She said she's *sorry*.\n   14.5  after  n: In *B flat*."
+}
