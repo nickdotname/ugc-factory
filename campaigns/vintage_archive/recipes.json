@@ -3155,6 +3155,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s09_places_387008.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "places",
+   "seed": 387008,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.823,
+    "t1": 220.368,
+    "places": [
+     "wall",
+     "phone",
+     "water",
+     "car",
+     "buds",
+     "club",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "wall first",
+    "ask": "which one is your life?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqdlF1M21YUgDVp7HnhJ9krBid5mCYll9hhS0CJDYYNEmE7BNSRjMRmSSeNKY69Bqlb6U+8unsooSJZ0abxM0pfB6rGXpuuG3scgam8rlB1eR1BGpF2blIm2FSVzfpkfeeec8/1kWxbedl6EkGmhAnqmWsJLZ/U9ISiwTot6X2q3pfW6bhMxbXreoGLg2vgdPKucUvrU3AI9KmFkQsb84W74Jkb+dW0tjq1cn5Jo0StV5TD7xeS2TwcgTdKuJ6KyZAakfURRYN1kg9xkgaE4SA+RApyL34qfCd5kfSfiT+6hdNIB0EM+EFQPZzUDyezh5MqrFSiKnCI77igck5++K5aCdbr1Z3otZ1ouubpylj+zy/zFQgDOKylVPC9gFQZUB++Le5HwAUItwfUnZo/7sLhk0/0Jx+qj73CdkDaj6j7EXlvTNjyStuDdYQtD1P0MFtepi7F1/3Po+HSyGmSr9zE1N29PN+/Pu/+OtkwnTTnDPe3hn3RsMwkLbOGfWnePTsPoW0maV8wqDRyjRv2BVyWXPnsUfbj/kXDDKll4/ZXc7eXDTdOTdlXrldY4zVI3UzYclOjXxTsCxno0HI5Q39jjC5mzDOJhumwNZex5TJ0Lmm+FG5IJehcwno5YZ0Ov/wRd4r3ep9Ho6/9BM2NPpLgSWKIxM6T8rA8EZZlngRH8jAbp1h5GMVIQqCQQrMKjRSK4K1EnP4xeutXgSZiVkKiSgHmty6m1NMLIZoQxRAnDosIUgLFShxKc9AHnwIrsdoWaMj2iKEeNobXG/3tiHExoosVXAQ8Bupg2Q7EdCB/m8nRdEZeOJf291yh47n42lyp/zMXE4ctHFOfiz+ei8dzsXgu6/FcHf+Yi/2Pc1W7fznB/aPuYjW4VQ0Wj7rvl71rmwPLmMG1clexHHhQjmB+DxSPgqVqdLsc3a5GS0fBIrjY1sq88aAaLZaDpV2hVfLO7UZLZaiM/DB3Tn968d5RBHeojt17enEF9wms44ZjK7s13/WuQ9vy4PrmO7O73qVND+Z7z9IG+FuzGzV+8iw98jxLvZAh2TwkW4ZUS03M45olptlimmVcBXen86Nq/nx6zj2u2RS982qh80q+U8naUlm3P0T7h0f2vutM6XblKslIpPjpB7N5e0p3O1jK0cMdbNRSV5qZeLN4gQKP4V0coEzYYlmbYtxY/fnza3dwQ16DH21/Ot8PPoT/xO54FiOoZl+IElUOk7b6xJYzYvrX1dpoaq1bo0mgQyoXEpzYHS1E3IYUF+HA7mRcKEXCd+B0NJuENqfQ6RSQU2g3+cwIXrc1KwOvqg9SLiS96ZRcSOgwOcysOiymuZDcKzqaCBFSFJSJIiJaW7BjXAhOR7XvCUAOk6nJWXcGESbTS6+ejb8Au+phnA==",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -3349,7 +3391,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "years": null,
    "feel": 4,
