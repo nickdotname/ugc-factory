@@ -91,7 +91,17 @@
       "first_comment": "🎧 Won't Be the Same Again, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a different world every four beats of Won't Be the Same Again\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
@@ -136,12 +146,22 @@
       "first_comment": "Suspended is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-31T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "five times round a vase that will not behave\n\nSuspended – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
