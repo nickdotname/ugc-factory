@@ -6113,8 +6113,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c3574c40-8a64-4008-8a01-44ac4598c50c",
+      "post_ids": {
+        "races_ig": "igo-c3574c40-8a64-4008-8a01-44ac4598c50c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
