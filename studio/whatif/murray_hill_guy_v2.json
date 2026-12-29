@@ -1,0 +1,403 @@
+{
+"title": "hooking up with a guy in",
+"big": "murray hill",
+"credit": "♪ Talk · @close__quarters",
+"song": "talk",
+"drop": 16.5969,
+"drop_shot": "chant",
+"beat": 0.491803,
+"song_db": 0,
+"voice_db": -13.5,
+"tell": "murray_hill_guy.tired",
+"js": "murray_hill_guy_v2",
+"song_cuts": [
+[
+-28.770491803278688,
+3.5641
+],
+[
+-20.1639,
+4.3018
+],
+[
+-12.2951,
+4.3018
+],
+[
+7.1311,
+2.0887
+]
+],
+"sung": [],
+"hits": [
+16.597,
+17.089,
+17.581,
+18.072,
+18.564,
+19.056,
+19.548,
+20.04,
+20.531,
+21.023,
+21.515,
+22.007,
+22.499,
+22.99,
+23.482
+],
+"film": [
+{
+"id": "title",
+"half": 21,
+"words": [
+"okay",
+"so",
+"i",
+"met",
+"this",
+"guy.",
+"his",
+"name's",
+"*matt.",
+"all",
+"his",
+"roommates",
+"are",
+"also",
+"*matt."
+],
+"cut": [
+[
+"a",
+0,
+5
+],
+[
+"a",
+6,
+8
+],
+[
+"a",
+9,
+14
+]
+],
+"break": 6
+},
+{
+"id": "matts",
+"half": 18,
+"words": [
+"there's",
+"big",
+"matt,",
+"tall",
+"matt,",
+"and",
+"other",
+"matt.",
+"this",
+"is",
+"*other",
+"*matt."
+],
+"cut": [
+[
+"b",
+0,
+7
+],
+[
+"b",
+8,
+11
+]
+],
+"cue": {
+"big": 1,
+"tall": 3,
+"other": 6,
+"this": 8
+},
+"break": 8
+},
+{
+"id": "towel",
+"half": 18,
+"words": [
+"so",
+"my",
+"matt",
+"owns",
+"*one",
+"*towel.",
+"other",
+"matt",
+"said",
+"i",
+"could",
+"use",
+"his."
+],
+"cut": [
+[
+"c",
+0,
+5
+],
+[
+"c",
+6,
+12
+]
+],
+"cue": {
+"one": 4,
+"his": 12
+},
+"break": 6
+},
+{
+"id": "open",
+"half": 23,
+"words": [
+"then",
+"i",
+"open",
+"up",
+"to",
+"him",
+"a",
+"little.",
+"and",
+"he",
+"goes,",
+"*let's",
+"*go.",
+"he",
+"was",
+"watching",
+"the",
+"game.",
+"other",
+"matt",
+"was",
+"*listening."
+],
+"cut": [
+[
+"d",
+0,
+7
+],
+[
+"d",
+8,
+12
+],
+[
+"d",
+13,
+17
+],
+[
+"d",
+18,
+21
+]
+],
+"cue": {
+"go": 11,
+"listen": 21
+},
+"break": 13
+},
+{
+"id": "asleep",
+"half": 17,
+"words": [
+"so",
+"then",
+"he",
+"falls",
+"asleep.",
+"mid-sentence.",
+"the",
+"sentence",
+"was,",
+"*bro."
+],
+"cut": [
+[
+"e",
+0,
+4
+],
+[
+"e",
+5,
+5
+],
+[
+"e",
+6,
+9
+]
+],
+"cue": {
+"falls": 3,
+"bro": 9
+},
+"break": 6
+},
+{
+"id": "home",
+"half": 20,
+"words": [
+"which",
+"is",
+"when",
+"the",
+"matts",
+"get",
+"home.",
+"they're",
+"chanting",
+"my",
+"*name.",
+"it's",
+"the",
+"*wrong",
+"name."
+],
+"cut": [
+[
+"f",
+0,
+6
+],
+[
+"f",
+7,
+10
+],
+[
+"f",
+11,
+14
+]
+],
+"cue": {
+"home": 6,
+"name": 10
+},
+"break": 7
+},
+{
+"id": "chant",
+"half": 16,
+"words": []
+},
+{
+"id": "fixes",
+"half": 13,
+"words": []
+},
+{
+"id": "her",
+"half": 7,
+"words": [
+"other",
+"matt",
+"fixed",
+"the",
+"*sign."
+],
+"cut": [
+[
+"f",
+15,
+19
+]
+]
+},
+{
+"id": "shake",
+"half": 8,
+"words": [
+"in",
+"the",
+"morning",
+"he",
+"shook",
+"my",
+"*hand."
+],
+"cut": [
+[
+"g",
+0,
+6
+]
+]
+},
+{
+"id": "vest",
+"half": 14,
+"words": [
+"and",
+"it",
+"was",
+"cold.",
+"so",
+"other",
+"matt",
+"gave",
+"me",
+"his",
+"*vest."
+],
+"cut": [
+[
+"g",
+7,
+10
+],
+[
+"g",
+11,
+17
+]
+],
+"cue": {
+"cold": 3,
+"vest": 10
+},
+"break": 4
+},
+{
+"id": "end",
+"half": 10,
+"words": [
+"other",
+"matt's",
+"actually",
+"really",
+"nice."
+],
+"cut": [
+[
+"z",
+0,
+4
+]
+],
+"cue": {
+"nice": 4
+},
+"late": 0.4
+}
+]
+}
