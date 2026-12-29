@@ -1,0 +1,16 @@
+{
+ "style": "wreck",
+ "song": "prologue",
+ "t0": 57.825,
+ "drop": 69.28,
+ "frames": 409,
+ "through": {
+  "steel": 11.63
+ },
+ "end": {
+  "steel": 0.93,
+  "rubber": 0.78,
+  "jelly": 0.81,
+  "melon": 0.0
+ }
+}
