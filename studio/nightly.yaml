@@ -926,7 +926,7 @@ targets:
     experiment: true
     per_night: 1
     join: 48                   # it takes its own stretch round the song's drop (DROP in the renderer: eight songs have one)
-    songs: {evil_close_quarters: 0, fixation: 0, full_ride: 0, notta_problem: 0}      # these have no drop picked
+    songs: {evil_close_quarters: 0.001, fixation: 0.001, full_ride: 0.001, notta_problem: 0.001}      # these have no drop picked (the renderer skips them)
   - campaign: physics_sims     # studio/burst_video.py (2026-12-23): twice the balls every time into one tank of glass, until it bursts on the drop
     style: burst
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
