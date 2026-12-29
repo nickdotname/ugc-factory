@@ -8195,6 +8195,64 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "full_ride",
+   "file": "full-ride_s04_timing_213866.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "timing",
+   "seed": 213866,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "caption": "pause on the snare",
+    "source": "stems",
+    "hits": [
+     115,
+     195,
+     252,
+     298,
+     378,
+     436,
+     482,
+     499,
+     527
+    ],
+    "final": 641,
+    "traps": [
+     390,
+     413,
+     447,
+     539
+    ],
+    "levels": [
+     3.058,
+     7.644,
+     12.995
+    ],
+    "half_time": true
+   },
+   "knobs": {
+    "test": "catch",
+    "palette": "aurora",
+    "crowd": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNq11E1u1DAUB/CYE+S5ldh27CC2HdsR2w52phKrltouSxD5YMGSmeFj3yL1AHAE5gi9Hc92kmlFNdNSsKJRZGeS99P/2VlGsjxeYRA5o2TCSZwhwHzjnTXuBHCSSiGNcVrClAPjUkqhpBCcTKg2Kl3iiIJUwiimSiYVnXKcbHxlbSlmexSXXv24XrVMFhD/tf62Xr4vxIxCkd5QNu2cAEhdaF1YN69PGewV/VJTAclgM/JYJuRhskfEe8ijJaLwN7lCnaOrbRy6/AnNckpRorQzmhzQ7S6sYXTZN93lcnCVVfPx18Y199dXg2u/fwOKRpd+ycV0dCmtOZD8LhfsdKmQF41PAFblnIt5UbSgi6NLy94VvjW4jv3F6lzb3lV/6BDS51WVF0u3O6//58qSixHoXXgT+vDMtG9DXoARGXQJOEyuB/Rh7b09HVxfvlvvR9flytfvxj5U1qqN6/Wfrof3YRgQ8gqu+FzYX87VmBcJrtSHKS9eSPVP99fzcxQNebFFOx9dk6c+Lf2VKw2Q0YVpk97lowuiRaqQlwx5ca6l1FgFVjjd7Vp0Xo+ur5jXfHT9XGGUQ15Vqc+Ke+eV3XJl28+N4HpyAMO5EfownRtMmbC/TMqLBxR+a8hrueoWnwbXcWe7bnQtura573l4e3893jWc8+YIzw2W8qLPnKlca42tLFZIucRSmZA07i8muNAFu6sP5Y28Fp+7Zdv3IXvhb56HTefXV49xbevD36JMIHY=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
