@@ -63,6 +63,8 @@ def lift(t):
     k = ss(T_TAG - .1, T_TAG + .7, t) if t < T_ESC else 0.; c = V(.52, .172, .80); return None if T_D <= t < T_E else T(.07 * k, -.13 * k, .25 * k + .004 * math.sin(2 * math.pi * t / 3.6)) @ T(c) @ R('y', -.22 * k) @ R('z', -.12 * k + .05 * k * math.sin(3 * t)) @ T(-c)
 for o in left: put_ = np.array(o.matrix_world); place(o, F, lambda t, M0=put_: (lambda L_: None if L_ is None else L_ @ M0)(lift(t)))
 
+SHO, _ = new(lambda: mesh('shoulder', *(lambda q: (q[0], q[1], q[2] * np.where(np.floor((q[0][:, 0:1] - q[0][:, 1:2]) / .024) % 2 > 0, 1., .62)))(sculpt([(ell((0, 0, 0), (.13, .15, .13)), C('5E7C9A'), 0), (cap((0, 0, -.02), (-.22, -.10, -.10), .12, .12), C('5E7C9A'), .06), (cap((.02, .05, -.05), (.05, .12, -.3), .09, .08), C('5E7C9A'), .06)], (-.4, -.3, -.42), (.2, .3, .2), .009)), [CLOTH])); place(SHO[0], F, lambda t: T(.150, .355, .835 + .004 * math.sin(2 * math.pi * t / 3.6)) if T_B <= t < T_C else None)
+
 # ---------- her: the parts are made once, at nought, and carried
 HER, _ = new(goodnight, (0, 0), [(0, 0, 2.02), (0, 0, 2.3), (0, 0, 2.5)], np.eye(4), 1., None, 1.); gown = [o for o in HER if o.name.startswith('gown')][0]; old = [o for o in HER if o.name.startswith('neck')][0]; bpy.data.objects.remove(old); FACE = [o for o in HER if o != old and o != gown] if False else []
 FACE = [o for o in bpy.data.objects if o.name.split('.')[0] in ('face', 'lash', 'rim', 'screw', 'slit', 'pin')]
@@ -70,7 +72,8 @@ def pose(t):
     """root (x, y, z), face 4x4 (-x is where she looks), hands: [(palm 4x4, curl, tap)] left of her = +y. Hand frames: x to the fingertips, z the back of the hand."""
     s = seg(t); b = beat(t); br = .012 * math.sin(1.7 * t); up = R('y', -.2); H = {}
     down = lambda x, y, z, a=0., c=.8: (T(x, y, z) @ R('z', a) @ R('y', .9), c, 0.)
-    if s in ('eyes', 'look', 'tag', 'nb'): return (15.1, .1, 0), T(14.9, .1, 2.55 + br) @ R('y', .08), {}
+    if s in ('look', 'tag', 'nb'): return (30, 0, -20), T(30, 0, -20), {}                          # when you look again she is gone
+    if s == 'eyes': k = ss(4.3, 5.6, t); return (15.1, .1, 0), T(14.9 - .5 * k, .1 + .05 * math.sin(.8 * t), 2.55 + br + .10 * k) @ R('y', .08 + .10 * k) @ R('x', .55 * k), {}
     if s == 'esc': k = ss(T_ESC + .7, T_WALK + .1, t); x = mix(19.0, 15.1, k); z = -max(0, x - 15.6) * .63; return (x, 0, z), T(x - .15, .03 * math.sin(3 * t), z + 2.55) @ R('y', .10) @ R('x', .10 * math.sin(2.2 * t)), {-1: down(x - .45, -.74, z + 1.02), 1: down(x - .45, .74, z + 1.02)}
     if s == 'walk':
         K = [(T_WALK, (13.4, .1)), (21.6, (10.4, .35), 's'), (23.2, (10.4, .35)), (24.0, (7.3, -.35), 's'), (26.3, (7.3, -.30)), (T_SLIT, (4, 0), 's')]; x, y = keys(t, K); st = .03 * abs(math.sin(5 * t)) * (1 - bump(t, 21.4, 21.6, 23.2, 23.4)) * (1 - ss(23.9, 24.1, t)); g1, g2_ = bump(t, 21.4, 21.9, 23.0, 23.4), bump(t, 23.8, 24.25, 25.0, 25.35); f = V(x - .22, y, 2.5 + st)
@@ -84,7 +87,7 @@ def pose(t):
         if s == 'c': spin = -.35 * beat(u); fa = T(5.2, 0, 2.62 - .05 * k) @ R('z', .5 * math.sin(spin)) @ R('y', .08)
         if s == 'e': g_ = ss(at(106.55), T_F, t) ** 1.6; fa = slerp_p(fa, T(.80, .0, 1.38) @ R('y', -.12) @ R('x', -.10), g_); Hn = {s_: (slerp_p(h[0], T(4.7, s_ * .7, 1.5) @ R('y', .9), ss(at(106.2), at(106.8), t)), .4, 0.) for s_, h in Hn.items()}; return (mix(5.35, 2.35, g_), .55 * g_, 0), fa, Hn
         return (x0, 0, 0), fa, Hn
-    if s == 'b': k = [bump((beat(t) * 1) % 1, 0, .08, .16, .34) if int(beat(t)) % 4 == j else 0. for j in range(4)]; return (1.35, 1.75, 0), T(.60, .66, 1.42 + br) @ R('z', .80) @ R('y', -.12) @ R('x', .22 + .10 * math.sin(math.pi * beat(t) / 2)), {-1: (T(.38, .40, .955) @ R('z', 3.70) @ R('y', .22), .50, k), 1: down(1.1, 2.3, 1.3)}
+    if s == 'b': k = [bump((beat(t) * 1) % 1, 0, .08, .16, .34) if int(beat(t)) % 4 == j else 0. for j in range(4)]; return (.95, 1.95, 0), T(.86, .72, 1.41 + br) @ R('z', .80) @ R('y', -.12) @ R('x', .22 + .10 * math.sin(math.pi * beat(t) / 2)), {-1: (T(.250, .460, 1.03) @ R('z', 3.95) @ R('y', .25), .58, k), 1: down(1.1, 2.3, 1.3)}
     if s == 'd': return (30, 0, -20), T(30, 0, -20), {}
     k = clamp((t - T_F) / 2.6); return (2.35, .55, 0), T(.68 - .035 * k, .0, 1.355) @ R('y', -.12) @ R('x', -.10 + .05 * k), {-1: (T(1.02, -.44, 1.13) @ R('z', 3.05) @ R('y', .55), .55, 0.)}
 def slerp_p(A_, B_, k): M = slerp(A_, B_, clamp(k)); M[:3, 3] = mix(A_[:3, 3], B_[:3, 3], clamp(k)); return M
@@ -104,7 +107,7 @@ for i in range(NR):
     def rm(t, u=u): c = neck(t); d = c(min(1, u + .01)) - c(max(0, u - .01)); L_ = np.linalg.norm(c(np.linspace(0, 1, 9))[1:] - c(np.linspace(0, 1, 9))[:-1], axis=1).sum(); return frame(c(u), d) @ S(max(1., L_ / NR / .020), 1, 1)
     place(o, F, rm)
 for o in RG: o.location = (0, 0, -30)
-cols = [np.array(C(h)) * .8 for h in PAL[0]]; bone = np.array(C('A88A72')); up_ = mesh('upper', *sculpt([(cap((0, 0, 0), (.75, 0, 0), .105, .085), cols[0], 0)], (-.15, -.15, -.15), (.90, .15, .15), .02), [CLOTH]); lo_ = mesh('lower', *sculpt([(cap((0, 0, 0), (.62, 0, 0), .085, .118), cols[2], 0), (cap((.58, 0, 0), (.80, 0, 0), .030, .030), bone, .0)], (-.12, -.15, -.15), (.90, .15, .15), .016), [CLOTH])
+cols = [np.array(C(h)) * .8 for h in PAL[0]]; bone = np.array(C('A88A72')); up_ = mesh('upper', *sculpt([(cap((0, 0, 0), (.75, 0, 0), .105, .085), cols[0], 0)], (-.15, -.15, -.15), (.90, .15, .15), .02), [CLOTH]); lo_ = mesh('lower', *sculpt([(cap((0, 0, 0), (.62, 0, 0), .085, .092), cols[2], 0), (cap((.58, 0, 0), (.80, 0, 0), .030, .030), bone, .0)], (-.12, -.15, -.15), (.90, .15, .15), .016), [CLOTH])
 pm = mesh('palm', *sculpt([(ell((0, 0, 0), (.066, .056, .026)), bone, 0), (cap((-.10, 0, 0), (-.03, 0, 0), .028, .032), bone, .02)] + [(ell((.045, u, .004), (.02, .014, .016)), bone, .01) for u in (-.042, -.014, .014, .042)], (-.16, -.09, -.06), (.10, .09, .06), .005), [SKIN]); SL = (.115, .100, .085); sg = [mesh('seg%d' % i, *sculpt([(cap((0, 0, 0), (L_, 0, 0), a, b_), bone, 0), (ell((0, 0, 0), (a * 1.15,) * 3), bone, .004)], (-.03, -.03, -.03), (L_ + .03, .03, .03), .0035), [SKIN]) for i, (L_, a, b_) in enumerate(zip(SL, (.0165, .0150, .0135), (.0145, .0130, .0115)))]
 X, q = lathe([(.0205, -.024), (.0225, -.022), (.0195, -.018), (.0175, .014), (.012, .024), (0, .027)], 20); thb = mesh('thim', X[:, [2, 0, 1]], q, C('D8D8DC'), [M_('steel', None, rough=.3, metal=.8)])
 for o in [up_, lo_, pm, thb] + sg: o.location = (0, 0, -30)
@@ -136,7 +139,7 @@ def hung(rows, t0, t1, C_, yaw=0., k=1., m=wm):
         place(o, F, lambda t, f=wf: (lambda M: None if M is None else M @ TOUS)(f(t)))
         for e in (-1, 1): st = inst(STR, np.eye(4)); place(st, F, lambda t, f=wf, e=e, hw=hw, s=s: (lambda M: None if M is None else T(M[:3, 3] + M[:3, :3] @ V(0, e * hw * .7, s * k * .7)) @ S(1, 1, 1.6))(f(t)))
 hung([('THEY', 96.75, .33, 1.02, .19), ('ONLY', 96.85, -.33, 1.04, .19), ('VISIT ME', 96.95, .02, .76, .21), ("WHEN I'M", 97.25, -.02, .53, .175), ('SLEEPING,', 97.61, .02, .27, .21)], SONG, T_B, T(2.45, 0, 2.03))
-YB = .735; QB = T(1.40 * math.cos(YB), 1.40 * math.sin(YB), 1.60) @ R('z', YB); hung([('TALKING TO ME', 98.11, .0, .93, .165), ('ON MY SHOULDER', 98.67, .0, .69, .155)], T_B, at(99.27), QB, 0., .76); hung([("LIKE DAMN IT'S", 99.31, .0, .93, .16), ('A DEMON.', 99.97, .0, .66, .22)], at(99.27), T_C, QB, 0., .76)
+YB = .735; QB = T(1.40 * math.cos(YB), 1.40 * math.sin(YB), 1.45) @ R('z', YB); hung([('TALKING TO ME', 98.11, .0, .93, .165), ('ON MY SHOULDER', 98.67, .0, .69, .155)], T_B, at(99.27), QB, 0., .76); hung([("LIKE DAMN IT'S", 99.31, .0, .93, .16), ('A DEMON.', 99.97, .0, .66, .22)], at(99.27), T_C, QB, 0., .76)
 hung([("STILL THINKIN'", 105.79, .0, 1.02, .18), ('BOUT STRESS', 106.31, .0, .77, .19), ("WHILE I'M", 106.85, .0, .53, .175), ('BREATHING.', 107.11, .0, .27, .21)], T_E, T_F, T(2.45, 0, 2.03))
 star = [(0, (.10 if k % 2 == 0 else .042) * math.sin(k * math.pi / 5), (.10 if k % 2 == 0 else .042) * math.cos(k * math.pi / 5)) for k in range(10)]; v = np.array([(-.012, y, z) for _, y, z in star] + [(.012, y, z) for _, y, z in star] + [(-.03, 0, 0), (.03, 0, 0)]); f = [(k, (k + 1) % 10, 20) for k in range(10)] + [((k + 1) % 10 + 10, k + 10, 21) for k in range(10)] + [(k, k + 10, (k + 1) % 10 + 10, (k + 1) % 10) for k in range(10)]; SM = mesh('star', v, f, C('FFE2A8'), [wm], smooth=False); SM.location = (0, 0, -30)
 for i in range(6):
@@ -154,7 +157,7 @@ if show('d'):                                                                   
         lamp('POINT', 'win', (x - .2, Y0 - .9, 1.9), (0, 0, 0), C('FF8A3A'), 60, .15); slat = mesh('slat', *cuboid((0, 0, 0), (1.34, .03, .062), C('7E8884'), bev=.012), [M_('slat', None, rough=.35, metal=.5)], smooth=False)
         for k in range(20):
             o = inst(slat, np.eye(4))
-            def slf(t, k=k, i=i, x=x): op = clamp(sum(.34 * ss(d, d + .10, t) for d in DRUM if d >= T_D + (.0 if i == 0 else .9)) ) if t >= T_D else 0.; op -= .10 * hit(t, 6) * (op > .3); z = .08 + .125 * k + 2.45 * op; return T(x, -5.00, min(z, 2.55 + .0 * k)) if z < 2.60 else None
+            def slf(t, k=k, i=i, x=x): op = clamp(sum(.52 * ss(d, d + .10, t) for d in DRUM if d >= T_D + (.0 if i == 0 else .9)) ) if t >= T_D else 0.; op -= .10 * hit(t, 6) * (op > .3); z = .08 + .125 * k + 2.45 * op; return T(x, -5.00, min(z, 2.55 + .0 * k)) if z < 2.60 else None
             place(o, F, slf)
         slat.location = (0, 0, -30)
         for r, (w, ts) in enumerate(rows): n = len(rows); o = text(w, .40, wm, .08); bpy.context.view_layer.update(); fit = min(1., 2.1 / o.dimensions.x); place(o, F, lambda t, x=x, r=r, n=n, ts=ts, fit=fit: T(x, -4.88, 2.62 + (n - 1 - r) * .42) @ WY @ S(fit * back(clamp((t - at(ts) + .05) / .14), 1.8)) if at(ts) - .05 <= t < T_E else None)
@@ -168,11 +171,11 @@ def keyed(o, fn, at_=None):
     for g in FF:
         o.data.energy = fn(g / 30); o.data.keyframe_insert('energy', frame=g)
         if at_: o.location = at_(g / 30); o.keyframe_insert('location', frame=g)
-cold = lambda t: ss(at(106.0), T_F, t); DIM = lambda t: 1 - .8 * cold(t); PW = dict(eyes=1500, look=1300, tag=900, nb=900, esc=1500, walk=520, face=3.6, a=330, b=3.6, c=420, d=0, e=330, freeze=1.2)
+cold = lambda t: ss(at(106.0), T_F, t); DIM = lambda t: 1 - .8 * cold(t); PW = dict(eyes=1500, look=1300, tag=0, nb=900, esc=1500, walk=520, face=3.6, a=330, b=3.6, c=420, d=0, e=330, freeze=1.2)
 def glow_at(t): r, m, _ = pose(t); s = seg(t); return tuple(m[:3, 3] + m[:3, :3] @ (V(-.36, .0, -.36) if s in ('face', 'b', 'freeze') else V(-.75, 0, -.08)))
 g_ = lamp('POINT', 'g', (0, 0, 0), (0, 0, 0), C('FF7A28'), 1, .22); keyed(g_, lambda t: mix(PW[seg(t)], 1.4, cold(t) if seg(t) == 'e' else 0) * (1 + .03 * math.sin(23 * t) * (t < T_F)), glow_at)
-keyed(lamp('AREA', 'up', (17.5, 0, .3), (12, 0, 3), ORANGE_, 1, 1.2), lambda t: 900 * (t < T_WALK) + 260 * ss(T_ESC, T_ESC + 2, t) * (t < T_WALK)); keyed(lamp('AREA', 'sky', (5.5, 0, 6.2), (5, 0, 0), C('8FC0BC'), 1, 6.), lambda t: {'face': 70, 'b': 80, 'freeze': 230, 'd': 160}.get(seg(t), 230)); keyed(lamp('AREA', 'me', (-.9, .9, 2.1), (.7, 0, .7), C('9CC4BE'), 1, .8), lambda t: {'face': 3, 'b': 4, 'freeze': 9, 'tag': 34, 'a': 60, 'c': 60, 'e': 60}.get(seg(t), 20)); keyed(lamp('AREA', 'back', (4.2, 1.8, 2.8), (1.4, 0, 1.3), C('9CCCC8'), 1, 1.2), lambda t: {'face': 60, 'b': 45, 'freeze': 130}.get(seg(t), 0)); keyed(lamp('POINT', 'mob', (2.0, 0, 2.3), (0, 0, 0), C('FFB060'), 1, .3), lambda t: 14 * DIM(t) if seg(t) in 'ae' else 0); keyed(lamp('AREA', 'nbl', (.2, 0, 2.2), (.4, 1.5, .8), C('A8CCC4'), 1, .7), lambda t: 60 if seg(t) in ('nb', 'look') else 0); keyed(lamp('AREA', 'shopl', (8.5, -1.6, 3.6), (8.5, -5.2, 1.6), C('9CC4BE'), 1, 2.), lambda t: 240 if seg(t) == 'd' else 0)
-FOG = {}; fc = lambda t: mix(np.array(C('4A1A08')) * 1.0, np.array(C('20343A')), cold(t)) if seg(t) not in ('face', 'b', 'd', 'nb', 'look') else np.array(C('0E1615'))
+keyed(lamp('AREA', 'up', (17.5, 0, .3), (12, 0, 3), ORANGE_, 1, 1.2), lambda t: 900 * (t < T_L) + (260 + 900 * ss(T_ESC + .2, T_ESC + 3, t)) * (T_L <= t < T_WALK)); keyed(lamp('AREA', 'sky', (5.5, 0, 6.2), (5, 0, 0), C('8FC0BC'), 1, 6.), lambda t: {'face': 70, 'b': 80, 'freeze': 230, 'd': 160}.get(seg(t), 230)); keyed(lamp('AREA', 'me', (-.9, .9, 2.1), (.7, 0, .7), C('9CC4BE'), 1, .8), lambda t: {'face': 3, 'b': 13, 'freeze': 9, 'tag': 60, 'a': 60, 'c': 60, 'e': 60}.get(seg(t), 20)); keyed(lamp('AREA', 'back', (4.2, 1.8, 2.8), (1.4, 0, 1.3), C('9CCCC8'), 1, 1.2), lambda t: {'face': 60, 'b': 45, 'freeze': 130}.get(seg(t), 0)); keyed(lamp('POINT', 'mob', (2.0, 0, 2.3), (0, 0, 0), C('FFB060'), 1, .3), lambda t: 14 * DIM(t) if seg(t) in 'ae' else 0); keyed(lamp('AREA', 'nbl', (.2, 0, 2.2), (.4, 1.5, .8), C('A8CCC4'), 1, .7), lambda t: 60 if seg(t) in ('nb', 'look') else 0); keyed(lamp('AREA', 'shopl', (8.5, -1.6, 3.6), (8.5, -5.2, 1.6), C('9CC4BE'), 1, 2.), lambda t: 240 if seg(t) == 'd' else 0)
+FOG = {}; fc = lambda t: mix(np.array(C('4A1A08')) * (.35 if seg(t) == 'tag' else 1.0), np.array(C('20343A')), cold(t)) if seg(t) not in ('face', 'b', 'd', 'nb', 'look') else np.array(C('0E1615'))
 for m in bpy.data.materials:                                                       # colour of the air, and how thick
     nt = m.node_tree; out = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL']
     if not out or not out[0].inputs['Surface'].links: continue
@@ -181,7 +184,7 @@ for m in bpy.data.materials:                                                    
 hm = bpy.data.materials.new('halo'); hm.use_nodes = True; nt = hm.node_tree; nt.nodes.clear(); N, K_ = nt.nodes.new, nt.links.new; tc, vm, rp, em, tr, ad, ot = N('ShaderNodeTexCoord'), N('ShaderNodeVectorMath'), N('ShaderNodeValToRGB'), N('ShaderNodeEmission'), N('ShaderNodeBsdfTransparent'), N('ShaderNodeAddShader'), N('ShaderNodeOutputMaterial'); vm.operation = 'LENGTH'; K_(tc.outputs['Object'], vm.inputs[0]); K_(vm.outputs['Value'], rp.inputs[0]); E_ = rp.color_ramp.elements; E_[0].position = .0; E_[0].color = (.75, .20, .040, 1); E_[1].position = 1.; E_[1].color = (0, 0, 0, 1)
 for p_, c_ in ((.16, (.36, .085, .016, 1)), (.42, (.085, .019, .004, 1))): e_ = E_.new(p_); e_.color = c_
 K_(rp.outputs[0], em.inputs[0]); K_(em.outputs[0], ad.inputs[0]); K_(tr.outputs[0], ad.inputs[1]); K_(ad.outputs[0], ot.inputs[0]); a = np.linspace(0, 2 * np.pi, 48, endpoint=False); halo = mesh('halo', np.r_[[[0, 0, 0]], np.c_[np.zeros(48), np.cos(a), np.sin(a)]], [(0, i + 1, (i + 1) % 48 + 1) for i in range(48)], mats=[hm], smooth=False); halo.visible_shadow = halo.visible_diffuse = halo.visible_glossy = False
-HS = lambda t: {'eyes': 7., 'look': 7., 'tag': 7., 'nb': 0, 'esc': 6., 'walk': 4., 'a': 2.6, 'c': 2.8, 'e': 2.6 * (1 - cold(t))}.get(seg(t), 0)
+HS = lambda t: {'eyes': 7., 'nb': 0, 'esc': 6., 'walk': 4., 'a': 2.6, 'c': 2.8, 'e': 2.6 * (1 - cold(t))}.get(seg(t), 0)
 
 # ---------- the camera: your head on the pillow
 E0 = V(-.18, 0, 1.13)
@@ -195,7 +198,7 @@ def cam_(t):
     if s == 'walk': r = pose(t)[0]; return e, V(r[0], r[1] * .6, 1.42), float(keys(t, [(T_WALK, 28), (23.2, 30), (25.2, 40), (26.3, 38)])), r[0]
     if s == 'face': return e, V(1.2, -.01, 1.30 + .28 * ss(31.2, 31.7, t)), 58, 1.02
     if s in ('a', 'e'): k = clamp((t - (SONG if s == 'a' else T_E)) / 2.); kf = ss(at(106.6), T_F, t) if s == 'e' else 0; return e + V(.10 * k, 0, 0), mix(V(3.0, 0, 1.64), V(1.0, .0, 1.22), kf), mix(66, 60, kf), mix(2.7, .85, kf)
-    if s == 'b': k = clamp((t - T_B) / 2.4); an = .70 - .06 * k; return e, e + V(math.cos(an), math.sin(an), .40), 64, .95
+    if s == 'b': k = clamp((t - T_B) / 2.4); an = .70 - .06 * k; return e, e + V(math.cos(an), math.sin(an), .13), 64, .85
     if s == 'c': return e + V(.1, 0, .22), V(4.4, 0, 1.52), 62, 1.9
     if s == 'd': x = CX(t); return V(x, -1.15, 1.35), V(x + .06, -5.0, 1.96), 64, 3.9
     k = clamp((t - T_F) / 3.); return E0 + V(.02 * k, 0, 0), V(1.0, .0, 1.22), 60 - 1.5 * k, .72
