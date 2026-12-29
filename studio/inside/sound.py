@@ -11,7 +11,8 @@ def loop(n, dur, song):
     if n <= 9:
         i = int(round(a * SR)); k = int(round(P * SR)); q = song[i:i + k].copy(); f = min(96, k // 8); w = np.linspace(0, 1, f)[:, None]; tail = song[i + k:i + k + f]; q[:f] = q[:f] * w + tail * (1 - w) if k < m else q[:f]
         t = np.round(np.arange(m) % (P * SR)).astype(int) % k; return q[t]          # the turn comes where the arithmetic says, not where the rounded length does
-    M = 4096; x = a + P * np.arange(M) / M; X = np.stack([np.interp(x * SR, np.arange(len(song)), song[:, c]) for c in (0, 1)], 1); F = np.fft.rfft(X, axis=0) / M; f0 = 1 / P; t = np.arange(m) / SR; out = np.zeros((m, 2))
+    M = 4096; x = a + P * np.arange(M) / M; X = np.stack([np.interp(x * SR, np.arange(len(song)), song[:, c]) for c in (0, 1)], 1); X = X if n < 12 else np.repeat(X.mean(1, keepdims=True), 2, 1);          # the notes in the middle: left and right half out of step would vanish on a phone
+    F = np.fft.rfft(X, axis=0) / M; f0 = 1 / P; t = np.arange(m) / SR; out = np.zeros((m, 2))
     for h in range(1, min(len(F), int(19500 / f0) + 1)): roll = 1 / (1 + (h * f0 / 2600) ** 2) * (h ** -2. if n > 13 else 1.); out += 2 * roll * (F[h][None] * np.exp(2j * np.pi * h * f0 * t)[:, None]).real
     return out
 
