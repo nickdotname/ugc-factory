@@ -5008,6 +5008,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s06-s07_stare_677580.mp4",
+   "song": "prologue",
+   "section": "s06-s07",
+   "style": "stare",
+   "seed": 677580,
+   "window": [
+    126.2,
+    168.33
+   ],
+   "plan": {
+    "t0": 126.2,
+    "t1": 139.233,
+    "switch": 8.53
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "desert",
+    "length": "short",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "print": "eNrr6EAFnTOBAEhCeDPBAMRqKzNnnarOVABCbGUVaY2zpjZEsIJQRUZbB0cDDLV1ZE1YyQVBDR3pHVZLV2ZmTl4pOaV9W2fGgvVcH0BI6nN/xrJOCJvzwTzOZ50VLd0eW7o9t4DICojdXas6qAhw+0sdxV8Ns4n015KVmRlAf01F9pfk5/kwf83H6S+YG2jvryko/lpKmr/KyfZXezkQpKWDyA6qA4r8NWXUX7Tz18wZUARPhyB2e3laRkcaBICtWLW8HAoqsKRkeAJGZmMB7eVYQAUWNaP+Gt7+AgBouWEA",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.65,
+    "bass": 0.61,
+    "other": 0.25
+   },
+   "lyrics_proven": false,
+   "clip": "hook_42.mp4"
   }
  ],
  "odds": {
@@ -5283,28 +5320,27 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
-   "stare": null,
+   "stare": 10,
    "stillswim": null,
    "afterglow": null,
-   "hue": 22,
+   "hue": null,
    "measure": 7
   },
   "subjects": {
-   "stare": null,
+   "stare": 10,
    "stillswim": 7,
    "afterglow": 4,
-   "hue": 22,
+   "hue": null,
    "measure": 7
   },
   "extra": [
    "afterglow",
-   "measure",
    "stillswim"
   ],
   "winners": [
-   "stare"
+   "hue"
   ]
  }
 }
