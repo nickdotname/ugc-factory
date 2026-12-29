@@ -1,0 +1,60 @@
+# The clay sun and the miniature weather of @what.if.town (studio/town2), for review. Pushes to town2-try only; the commit message says what:
+# "voice", "sun stills 0,90,200 100 12" (frames, scale %, samples), "sun film 100 12 [0-120]", "sun rest 100 12" (only the pieces that are missing).
+# Results: branch town2-out. Nothing is posted.
+name: town2-try
+on:
+  push:
+    branches: [town2-try]
+permissions:
+  contents: write
+concurrency: {group: town2-try, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {what: "${{ steps.p.outputs.what }}", film: "${{ steps.p.outputs.film }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", par: "${{ steps.p.outputs.par }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}", T: "${{ github.token }}"}
+        run: python3 studio/town2/plan.py >> "$GITHUB_OUTPUT"
+  voice:
+    needs: plan
+    if: needs.plan.outputs.what == 'voice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache@v4
+        with: {path: ~/.narrator-hf, key: narrator-chatterbox-v1}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q numpy; python studio/town2/story.py lines out; python -m venv "$HOME/.narrator"
+          "$HOME/.narrator/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          "$HOME/.narrator/bin/pip" install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          HF_HOME="$HOME/.narrator-hf" "$HOME/.narrator/bin/python" -c "
+          import json, sys; sys.path.insert(0, 'studio'); import narrator
+          for pack, lines in json.load(open('out/lines.json')).items(): narrator.read_pack(pack, 'out', [tuple(x) for x in lines])"
+          rm out/lines.json
+      - env: {T: "${{ github.token }}"}
+        run: bash studio/town2/publish.sh voice
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.par) }}
+      matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "numpy<2.3" "bpy>=4.5,<5" scipy scikit-image
+          python -u studio/town2/${{ needs.plan.outputs.film }}.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out 2>&1 | grep -E "@@|Error|error|File|line"; ls -la out
+      - env: {T: "${{ github.token }}"}
+        run: bash studio/town2/publish.sh ${{ needs.plan.outputs.film }}_${{ needs.plan.outputs.what }}
