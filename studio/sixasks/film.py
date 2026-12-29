@@ -56,7 +56,7 @@ class Song:
         if v >= 3: S['glow']['hat'] *= .82 + .18 * (math.sin(t * 47) * math.sin(t * 13.7) > -.35)
         if loud:
             k, n, q = s.env('kick', t, .16), s.env('snare', t, .20), s.env('hat', t, .07); vo = np.mean([s.lev('voice', t - d / 30) for d in range(3)]); S['k'], S['n'] = k, n; S['glow'].update(voice=.45 + 1.1 * min(1, vo), kick=.60 + .9 * k, snare=.60 + 1.0 * n, hat=.75 + .5 * q, bulb=.7 + .8 * k, tail=.5 + 1.5 * n, head=.6 + 1.0 * n, room=.7 + .7 * k, roomb=.7 + .7 * n, lamp=.9 + .2 * k)
-            S['car'] = [s.env('kick', t, .11), s.env('snare', t, .11)]; S['lid'] = s.env('snare', t, .09); S['swing'] = {'kick': k * math.cos(9 * t), 'snare': n * math.cos(9 * t + 1), 'hat': .3 * math.sin(3 * t)}; b = np.array(s.h['bands']); b = np.max([b[max(0, i - d)] * (1 - .13 * d) for d in range(6)], 0); r = (np.arange(7)[:, None] + .2) / 7; S['level'] = np.where(r < b[None] ** 1.2, 1.15, .045)
+            S['car'] = [s.env('kick', t, .11), s.env('snare', t, .11)]; S['lid'] = s.env('snare', t, .09); S['swing'] = {'kick': k * math.cos(9 * t), 'snare': n * math.cos(9 * t + 1), 'hat': .3 * math.sin(3 * t)}; b = np.array(s.h['bands']); b = np.max([b[min(len(b) - 1, max(0, i - d))] * (1 - .13 * d) for d in range(6)], 0); r = (np.arange(7)[:, None] + .2) / 7; S['level'] = np.where(r < b[None] ** 1.2, 1.15, .045)
         T = C['start'] + t
         for j, (_w, a, b) in enumerate(SUNG): S['say']['gan%d' % j] = min(1, max(0, (T - a) / .05 + 1)) * (1. if T < b + .05 else .22) if T >= a - .05 and v == 6 else 0.
         return S

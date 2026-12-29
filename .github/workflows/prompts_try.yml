@@ -7,11 +7,12 @@ on:
     paths: [studio/sixasks/want.txt]
 permissions:
   contents: write
+  actions: read
 concurrency: {group: "prompts-try-${{ github.sha }}", cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {what: "${{ steps.p.outputs.what }}", arg: "${{ steps.p.outputs.arg }}", parts: "${{ steps.p.outputs.parts }}", wide: "${{ steps.p.outputs.wide }}", size: "${{ steps.p.outputs.size }}", spp: "${{ steps.p.outputs.spp }}"}
+    outputs: {what: "${{ steps.p.outputs.what }}", arg: "${{ steps.p.outputs.arg }}", parts: "${{ steps.p.outputs.parts }}", wide: "${{ steps.p.outputs.wide }}", size: "${{ steps.p.outputs.size }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/sixasks}
@@ -70,9 +71,9 @@ jobs:
       - if: needs.plan.outputs.what == 'stills'
         run: bash studio/sixasks/keep.sh out "stills/$GITHUB_RUN_ID"
         env: {T: "${{ github.token }}"}
-      - if: needs.plan.outputs.what == 'film'
+      - if: always() && needs.plan.outputs.what == 'film'
         uses: actions/upload-artifact@v4
-        with: {name: "part-${{ strategy.job-index }}", path: out, retention-days: 3, if-no-files-found: error, compression-level: 0}
+        with: {name: "part-${{ matrix.part }}", path: out, retention-days: 3, if-no-files-found: error, compression-level: 0}
   join:
     needs: [plan, draw]
     if: needs.plan.outputs.what == 'film'
@@ -85,6 +86,9 @@ jobs:
         with: {python-version: "3.13"}
       - uses: actions/download-artifact@v4
         with: {path: parts, merge-multiple: true}
+      - if: needs.plan.outputs.old != ''
+        uses: actions/download-artifact@v4
+        with: {path: parts, merge-multiple: true, run-id: "${{ needs.plan.outputs.old }}", github-token: "${{ github.token }}"}
       - run: |
           bash scripts/apt_install.sh ffmpeg; pip install -q opencv-python-headless pillow scipy numba soundfile
           git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have
