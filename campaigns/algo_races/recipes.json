@@ -7424,6 +7424,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_poolbot_921949.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "poolbot",
+   "seed": 921949,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "t0": 141.4,
+    "land": 14.03,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 465,
+    "at_the_line": {
+     "nearest": 0.991,
+     "greedy": 1.0,
+     "rows": 0.999,
+     "spiral": 0.751
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "hotel",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq91M1uElEUB/DwBhaeoGV4AOeLrpnPbhlmgIIbhg6YGTYFBpSysWUKS5UPdWkjkNZdhUqnu1bqYlhJ0M10Vd/Dc6dGbYzGGDE5ubm5Nzc5v/xPru/Oiu9X5Sc4WeFispwhYE8SDIkzWITBYCWLAlukSBVWjJDiQl8gJGG9H48witzQR2WetzY7k3CJ5ViNkjguymIEiwVVniyShEST8IoR+A56RTeECEORpXysBOd5uYzRZl4b1sbNVmNfP9Z8K37/3aB/FWrN95tu/7x+cvEZ5KIkBbl4F7m4CSUxcWGQPkcu/SVypU9s5OpeiXvfXDJdVG65cOSKM8iVYGSK6tb6jpAt5pXDsGk+sJz64nmrYelvqst3sfy2HIrmaFUGV950w1k1obniUykuDgofTHAZ503kGrsJE1yu2GY5RuFLCuSFXKFssmvzqkRTTUqSwGVcmODSD7Y8l+u5HM9lG57LuFi6i4opfFGjiznUIXVqTN2NTs9zMfpwUJi3xER/B1zxZ+BK9pz01EV53bgyCrwSynZqbCfaTbF8BK5kZVKYV5KVoeeybrkatjH18lq2K8BxKnKFtyEvhVPcOri6jj4GV9Z4P6jPW+m3gzq4crP0wnMtkEvJagK4VA25GsgFkSU7h5RcKXwE135yf6IfyILl/OCqPOyCq/U/8gpwfInni0r4EeQli113B+LoIZ3YboIL8ip8GuxcNBMWJHUFrtR0hlyq9j0vE7nE7tnmyKZiTc/V2uyBa0u0HL3nCCXkEsxKbewg155lnP9710qQRKiszEZJ3xoHjdEZJbxbhU3YctEc9t36YoZcl/3C/EXh8+t71y3PNbs/QHO40QYXmkNeRdNLm4epkb3esJOvjkJM1ThBLuNy+NXVnYmd07xsQ1610dmNK3VcWa5rNRjEiSDOhXdRhwEcPhCZNpFr4zGBMXhIqhSuj8AVxFkswvJVN/3OFZ+sEThBMtyNKxCRKVWBWyiWYKt8mc6wIYnhWAlj4NvUSDabI2LwQVFRDa4UcY+KEH/n+gLJ0tzL",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -7992,7 +8040,6 @@
    "lineup": [
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
-    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   },
