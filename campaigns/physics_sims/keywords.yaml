@@ -38,6 +38,9 @@ crush:
 ring:
   - [physics simulation, doubling, satisfying, exponential growth]
   - [oddly satisfying, will it burst, simulation, music visualizer]
+escape:
+  - [satisfying, will it escape, muffled music, oddly satisfying]
+  - [physics simulation, countdown, music visualizer, satisfying]
 burst:
   - [physics simulation, glass breaking simulation, satisfying, countdown]
   - [oddly satisfying, contact physics, doubling, 3d simulation]
