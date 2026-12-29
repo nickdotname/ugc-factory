@@ -14,7 +14,7 @@ def take(who, i, sp):
 
 def words(x, text):
     """When each word is said: shares of the letters, moved to the nearest dip in the voice."""
-    ws = text.split(); g = np.array([len(w) + 1.6 + 3.2 * (w[-1] in ',.') for w in ws], float); a = np.r_[0, np.cumsum(g)[:-1]] / (g.sum() - 3.2) * len(x) / SR; w = 480; e = np.convolve(np.array([np.sqrt((x[k:k + w] ** 2).mean()) for k in range(0, len(x) - w, w)]), np.ones(3) / 3, 'same'); out = [0.]
+    ws = text.split(); g = np.array([len(w if w[:4] != '1998' else 'nineteen ninety eight') + 1.6 + 3.2 * (w[-1] in ',.') for w in ws], float); a = np.r_[0, np.cumsum(g)[:-1]] / (g.sum() - 3.2) * len(x) / SR; w = 480; e = np.convolve(np.array([np.sqrt((x[k:k + w] ** 2).mean()) for k in range(0, len(x) - w, w)]), np.ones(3) / 3, 'same'); out = [0.]
     for q in a[1:]: i = int(q * SR / w); lo, hi = max(0, i - 14), min(len(e), i + 15); out.append(max(out[-1] + .08, (lo + int(np.argmin(e[lo:hi]))) * w / SR))
     return list(zip(ws, out))
 
@@ -54,15 +54,15 @@ def sound(master, talk=None):
         if who == 'tell': y = y + filt(y, None, 220) * .5; v.add(np.stack([y, y], 1) + hall(y, 1.2, .05)[:len(y)] * .3, at, 1.)
         else:
             y = y + filt(y, 2500, 9000) * .8
-            if i < 2: f.add(hall(filt(y, 250, 5000), 3.0, .9), at, .50, .3 if i == 0 else -.3)
+            if i < 2: f.add(hall(filt(y, 250, 6000), 2.4, .32), at, .62, .3 if i == 0 else -.3)
             else: z = y * 1.25; d = int(.0006 * SR); st = np.stack([z, np.pad(filt(z, None, 2600), (d, 0))[:len(z)] * .30], 1); f.add(st if i == 2 else st[:, ::-1], at, 1.)
     y = v.y[:n]; y *= 10 ** ((lv - 4.0 - loud(y[:i0])) / 20); y = np.tanh(y * 1.15) / 1.15
     t = t_(END); room = filt(np.cumsum(ns(END)) * .004, 35, 240) * 1.0 + filt(ns(END), 300, 2400) * .006; buzz = sum(np.sin(2 * np.pi * 120 * k_ * t + k_) * a_ for k_, a_ in ((1, .4), (2, .5), (4, .3), (8, .15))) * .012 * (1 - .6 * (R.random(int(END * 9) + 2)[(t * 9).astype(int)] < .10)); quiet = np.interp(t, [0, 25.2, 25.4, 26.2, SONG, 45.3, 46, END], [1, 1, .35, .25, .25, .25, .5, .6]); f.add(np.stack([room + buzz, np.roll(room, 900) + buzz * .8], 1) * quiet[:, None], 0, 1.)
-    f.add(hall(clunk(), 3.2, .8), 15.15, .8); e = motor(10.2); e *= np.interp(t_(10.2)[:len(e)], [0, 2.6, 4.6, 9.7, 9.78, 10.2], [.4, 1., .55, .5, 0, 0]); f.add(hall(e, 2.4, .5), 15.6, .34); f.add(hall(clunk() * .7, 3.2, .9), 25.35, .7)      # she looks at you, and it stops
+    f.add(hall(clunk(), 3.2, .8), 15.15, .8); e = motor(10.2); e *= np.interp(t_(10.2)[:len(e)], [0, 2.6, 4.6, 9.7, 9.78, 10.2], [.4, 1., .55, .5, 0, 0]); f.add(hall(e, 2.4, .5), 15.6, .50); f.add(hall(clunk() * .7, 3.2, .9), 25.35, .7)      # she looks at you, and it stops
     for at, g, p, w in [(18.6 + .11 * j, .20, .3, .9) for j in range(4)] + [(21.45 + .10 * j, .34, .45, .8) for j in range(4)] + [(23.75 + .10 * j, .44, -.45, .7) for j in range(4)] + [(26.55 + .09 * j, .50, .15, .6) for j in range(4)] + [(27.15 + .08 * j, .72, -.35, .45) for j in range(4)] + [(27.70 + .07 * j, 1.0, -.7, .3) for j in range(4)]: f.add(hall(thimble(R.uniform(.94, 1.06)), 2.2, w), at, g, p)
     f.add(hall(rail(), 1.8, .3), 27.93, 1.0, -.6); f.add(hall(rail(.7), 1.8, .2), 28.02, .8, -.5)
     for at, d, i, g in ((.35, 1.5, 1, .35), (2.1, 1.7, 0, .35), (13.2, 1.2, 1, .4), (14.4, 1.5, 0, .4), (25.45, .45, 1, 1.0), (26.30, .55, 0, .8), (26.95, .45, 1, .9), (27.45, .40, 0, .8)): y_ = breath(d, i); f.add(np.stack([y_, y_ * .9], 1), at, g)
-    h = lamp_(4.0); h *= np.interp(t_(4.0), [0, .3, 3.9, 4.0], [0, 1, 1, 0]); f.add(np.stack([h, h * .8], 1), 28.6, .9); mo = moth(3.6); f.add(mo, 28.9, 1.1, -.4); f.add(hall(creak(1.2), 1.0, .15), 30.75, .9, -.2)
+    h = lamp_(4.0); h *= np.interp(t_(4.0), [0, .3, 3.9, 4.0], [0, 1, 1, 0]); f.add(np.stack([h, h * .8], 1), 28.6, .45); mo = moth(3.6); f.add(mo, 28.9, 1.1, -.4); f.add(hall(creak(1.2), 1.0, .15), 30.75, .9, -.2)
     for k_ in range(5): f.add(heart(), 28.75 + .62 * k_, .55)
     for at in (31.60, 31.95, 32.30): f.add(hall(ratchet(), .9, .2)[:int(.36 * SR)], at, .85, .25)
     f.add(np.stack([lamp_(2.2)] * 2, 1) * np.interp(t_(2.2), [0, .3, 2.1, 2.2], [0, 1, 1, 0])[:, None], 45.35, .6); f.add(hall(thimble(.97), 1.6, .3)[:int(.45 * SR)], 47.05, .8, -.4)
