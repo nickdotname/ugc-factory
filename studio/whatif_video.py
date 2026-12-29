@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent; KIT = HERE / 'animkit' / 'kit'; SK = HER
 
 def load(name):
     F = json.loads((HERE / 'whatif' / f'{name}.json').read_text()); R = HERE / 'whatif' / 'reads' / name
-    F['reads'] = {w['id']: w for w in json.loads((R / 'words.json').read_text())}; F['dir'] = R; b = F['beat']; t = 0.0; F['shots'] = []
+    F['reads'] = {w['id']: w for w in json.loads((R / 'words.json').read_text() if (R / 'words.json').exists() else '[]')}; F['dir'] = R; b = F['beat']; t = 0.0; F['shots'] = []
     for s in F['film']:
         e = t + s['half'] * b / 2; F['shots'].append(dict(id=s['id'], at=round(t, 4), end=round(e, 4), clock=s.get('clock', ''))); s['at'] = t; t = e
     F['dur'] = t; F['drop_at'] = next(s['at'] for s in F['film'] if s['id'] == F['drop_shot']); F['song_from'] = F['drop'] - F['drop_at']; return F
@@ -38,7 +38,7 @@ def spec(F):
     # the sung words, from confirmed lyrics: [[[word, song second], ...], song second it leaves]; "drop" is the song second of the drop shot
     for line, off in F.get('sung', ()):
         for w, a in line: says.append(dict(w=w.strip('*'), y=w.startswith('*'), s=1, at=round(F['drop_at'] + a - F['drop'], 3), off=round(F['drop_at'] + off - F['drop'], 3)))
-    return dict(**F.get('extra', {}), stop=F.get('stop', 99), comment=F.get('comment', ''), hits=[round(F['drop_at'] + a - F['drop'], 3) for a in F.get('hits', ())], drop_at=F['drop_at'], title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
+    return dict(**F.get('extra', {}), look=F.get('look', ''), stop=F.get('stop', 99), comment=F.get('comment', ''), hits=[round(F['drop_at'] + a - F['drop'], 3) for a in F.get('hits', ())], drop_at=F['drop_at'], title=F['title'], big=F['big'], after=F.get('after', ''), credit=F['credit'], dur=F['dur'], shots=F['shots'], says=says, cue=cue)
 
 
 def page(F, name, work):
@@ -57,10 +57,14 @@ def sound(F, out):
     for s in F['film']:
         if not s['words']: continue
         x, r = sf.read(F['dir'] / f"{s['id']}.ogg", dtype='float32'); x = np.interp(np.arange(0, len(x) / r, 1 / SR), np.arange(len(x)) / r, x); q = x[np.abs(x) > .02]; x *= 10 ** (s.get('db', F['voice_db']) / 20) / np.sqrt((q ** 2).mean()); j = int((s['at'] + s.get('late', .03)) * SR); x = x[:n - j]; v[j:j + len(x)] += x
+    # a soft tap when a message arrives, never over the song's own part: "taps": [[film second, 1 hers / 0 theirs], ...]
+    taps = np.zeros(n, np.float32)
+    for at, own in F.get('taps', ()):
+        q = np.arange(int(.09 * SR)) / SR; x = np.sin(2 * np.pi * ((520 if own else 760) * q + 1500 * q ** 2)) * np.exp(-q * 45) * np.minimum(1, q / .002) * .16; j = int(at * SR); taps[j:j + len(x)] += x[:n - j]
     tmp = Path(out).with_suffix('.v.wav'); sf.write(tmp, v, SR)
     # the voice only: no rumble, some presence, even loudness. The song is not touched by any of it.
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', tmp, '-af', f'highpass=f=85,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=5,acompressor=threshold=0.08:ratio=4:attack=4:release=80:makeup=2,volume={F.get("voice_up", 3)}dB', '-f', 'f32le', '-ac', '1', '-'], capture_output=True, check=True).stdout; tmp.unlink()
-    v = np.frombuffer(p, np.float32)[:n]; v = np.pad(v, (0, n - len(v))); mix = song + v[:, None]; over = np.abs(mix).max(1) > .97
+    v = np.frombuffer(p, np.float32)[:n]; v = np.pad(v, (0, n - len(v))); v = v + taps; mix = song + v[:, None]; over = np.abs(mix).max(1) > .97
     if over.any():                                  # where the sum would clip, the voice gives way, not the song
         g = np.minimum(1, (.97 - np.abs(song).max(1)) / np.maximum(np.abs(v), 1e-6)); from scipy.ndimage import minimum_filter1d, uniform_filter1d; g = uniform_filter1d(minimum_filter1d(np.clip(g, .1, 1), 480), 480); mix = song + (v * g)[:, None]
     sf.write(out, np.clip(mix, -.99, .99), SR); rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); k = np.abs(v) > .03; print(f"song {rms(song):.1f} dB, voice where it speaks {rms(v[k]):.1f} dB, song under it {rms(song[k]):.1f} dB, clipped {int(over.sum())} samples (voice held)")

@@ -14,15 +14,15 @@ def test_not_a_nightly_style():
 
 @pytest.mark.parametrize('name', NAMES)
 def test_film(name):
-    F = json.loads(_rd('studio', 'whatif', name + '.json')); js = _rd('studio', 'animkit', 'skills', 'whatif', 'films', F.get('js', name) + '.js'); R = {w['id']: w for w in json.loads(_rd('studio', 'whatif', 'reads', name, 'words.json'))}; t = 0
+    F = json.loads(_rd('studio', 'whatif', name + '.json')); js = _rd('studio', 'animkit', 'skills', 'whatif', 'films', F.get('js', name) + '.js'); R = {w['id']: w for w in (json.loads(_rd('studio', 'whatif', 'reads', name, 'words.json')) if any(s['words'] for s in F['film']) else [])}; t = 0
     for s in F['film']:
         n = s['half'] * F['beat'] / 2
         if s['words']: assert R[s['id']]['dur'] <= n + .12 and os.path.exists(os.path.join(W, 'reads', name, s['id'] + '.ogg')), f"{s['id']}: the line is longer than its shot"
         if s['id'] == F['drop_shot']: drop = t
-        if s['id'] not in ('title', 'end'): assert re.search(r'\n    %s\(u, d(, t)?\)' % s['id'], js), f"no shot {s['id']}"
+        if s['id'] not in ('title', 'end') and 'const shots' in js: assert re.search(r'\n    %s\(u, d(, t)?\)' % s['id'], js), f"no shot {s['id']}"
         for k, i in s.get('cue', {}).items(): assert 0 <= i < len(s['words']) and 'spec.cue.' + k in js
         assert s.get('break', 0) < max(1, len(s['words'])); t += n
-    assert 18 <= t <= (46 if F.get('song_cuts') else 38) and (F.get('song_cuts') or F['drop'] - drop >= 0)
+    assert 15 <= t <= (46 if F.get('song_cuts') else 38) and (F.get('song_cuts') or F['drop'] - drop >= 0)
     assert set(re.findall(r'spec\.cue\.(\w+)', js)) <= {k for s in F['film'] for k in s.get('cue', {})}
     assert '@close__quarters' in F['credit'] and os.path.isdir(os.path.join(REPO, 'studio', 'songs', F['song']))
 

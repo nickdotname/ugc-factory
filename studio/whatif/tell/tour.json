@@ -1,0 +1,32 @@
+[
+{
+"id": "a",
+"say": [
+"So, this is the living room.",
+"And this is the bedroom."
+]
+},
+{
+"id": "b",
+"say": [
+"So this is the second bedroom.",
+"And that's the gym."
+]
+},
+{
+"id": "c",
+"say": [
+"There's been a lot of interest."
+]
+},
+{
+"id": "d",
+"say": [
+"So, this is the living room.",
+"And, this is the bedroom.",
+"This is the second bedroom.",
+"That's the gym.",
+"There's been a lot of interest."
+]
+}
+]
