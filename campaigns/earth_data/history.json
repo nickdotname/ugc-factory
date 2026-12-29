@@ -9380,8 +9380,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9a472a99-054d-4760-b57f-1ea1a07a58ee",
+      "post_ids": {
+        "earth_ig": "igo-9a472a99-054d-4760-b57f-1ea1a07a58ee"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
