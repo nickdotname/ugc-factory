@@ -102,7 +102,7 @@ def _smoke():
 
 
 def mist(img, Z, cam, P, C, fog=1.):
-    o = np.zeros(Z.shape + (4,), np.float32); _air(Z.astype(np.float32), cam.R, cam.eye, cam.f, P, C, o); e = o[..., 3:]; return img * e + o[..., :3] * .0015 * fog + (1 - e) * np.array([.006, .009, .020], np.float32)
+    o = np.zeros(Z.shape + (4,), np.float32); _air(Z.astype(np.float32), cam.R, cam.eye, cam.f, P, C, o); e = o[..., 3:]; return img * e + o[..., :3] * .0012 * fog + (1 - e) * np.array([.006, .009, .020], np.float32)
 
 
 def steam(img, Z, cam, t, vents, P, C, gain, puff=0.):
@@ -123,7 +123,7 @@ def _dof(img, Z, zf, A, cap, out):
     H, W = Z.shape; N = 56; g = 2.399963
     for y in prange(H):
         for x in range(W):
-            c0 = min(cap, A * abs(1 / Z[y, x] - 1 / zf)); r = g_ = b = w = 0.; j = ((x * 7 + y * 13) % 16) * .39
+            c0 = min(cap, A * abs(1 / Z[y, x] - 1 / zf)); r = g_ = b = w = 0.; j = 0.
             for i in range(N):
                 q = math.sqrt((i + .5) / N) * cap; u, v = int(x + q * math.cos(i * g + j) + .5), int(y + q * math.sin(i * g + j) + .5)
                 if u < 0 or v < 0 or u >= W or v >= H: continue
@@ -138,7 +138,7 @@ def _smear(img, U, V, Z, out):
     H, W = U.shape
     for y in prange(H):
         for x in range(W):
-            u, v = U[y, x], V[y, x]; n = max(1, min(33, int(math.sqrt(u * u + v * v)) + 1)); r = g = b = s = 0.
+            u, v = U[y, x], V[y, x]; n = max(1, min(72, int(math.sqrt(u * u + v * v)) + 1)); r = g = b = s = 0.
             for i in range(n):
                 t = (i + .5) / n - .5; a, c = min(W - 1, max(0, int(x + u * t + .5))), min(H - 1, max(0, int(y + v * t + .5))); m = 1. if Z[c, a] > Z[y, x] * .82 - .25 else 0.; r += img[c, a, 0] * m; g += img[c, a, 1] * m; b += img[c, a, 2] * m; s += m
             if s < 1: r, g, b, s = img[y, x, 0], img[y, x, 1], img[y, x, 2], 1.
@@ -175,7 +175,7 @@ class Settle:
 
 def camera(img, Z, cam, old, focus, who, moves, glow=1., shutter=.62):
     """Prompt 6: focus, movement, glow, grain (the sway itself is in the picture: the camera really moved)."""
-    k = cam.H / 1920; Z = Z.astype(np.float32); out = np.empty_like(img); _dof(img, Z, focus, 26. * k, 16. * k + .01, out)
+    k = cam.H / 1920; Z = Z.astype(np.float32); out = np.empty_like(img); _dof(img, Z, focus, 15. * k, 9. * k + .01, out)
     if old is not None: U, V, _ = flow(Z, cam, old, who, moves); y, x = np.mgrid[0:cam.H, 0:cam.W].astype(np.float32); me = who == 1; U[me], V[me] = (x + (U - x) * .22)[me], (y + (V - y) * .22)[me]; o2 = np.empty_like(img); _smear(out, np.clip((x - U) * shutter, -70 * k, 70 * k), np.clip((y - V) * shutter, -70 * k, 70 * k), Z, o2); out = o2
     s = cv2.resize(np.minimum(out, 30), None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); hot = np.maximum(s - .35, 0); b = sum(w * cv2.GaussianBlur(hot, (0, 0), r * k) * np.array(c, np.float32) for r, w, c in ((3, .10, (1, .9, .85)), (11, .055, (1, .8, .75)), (38, .032, (1, .85, .95)))); out = out + glow * cv2.resize(b, (cam.W, cam.H), interpolation=cv2.INTER_CUBIC)
     y, x = np.mgrid[0:cam.H, 0:cam.W].astype(np.float32); r2 = ((x / cam.W - .5) ** 2 * 1.1 + (y / cam.H - .5) ** 2 * 1.3); return out * (1 - .75 * r2)[..., None]
