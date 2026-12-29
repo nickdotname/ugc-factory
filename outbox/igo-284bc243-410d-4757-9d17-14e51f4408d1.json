@@ -11,10 +11,11 @@
   "id": "igo-284bc243-410d-4757-9d17-14e51f4408d1",
   "scheduled_for": "2026-12-30T20:23:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-26/99fcb060-ed75-4592-8a5b-dee351d58cd6.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "the page is changing (Dylan, 2026-12-29); not sent"
 }
