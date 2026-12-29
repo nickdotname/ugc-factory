@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Evil Close Quarters \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "same mower, same grass, a different idea of mowing\nlawn mower \u00b7 lawn stripes \u00b7 coverage algorithm \u00b7 algorithms\n\ud83c\udfa7 Evil Close Quarters \u2013 @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-29T16:39:21.980124+00:00",
+  "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+  "id": "igo-0ae13407-2df3-435e-bea5-236816293c56",
+  "scheduled_for": "2027-01-02T15:26:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/219df2a1-37fa-4c44-8639-8269503b8b2f.mp4",
+  "video_volume": null
+}
