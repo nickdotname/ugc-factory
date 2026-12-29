@@ -373,7 +373,17 @@
   },
   "remade": {
    "game": [
-    "moth"
+    "moth",
+    "wayin"
+   ],
+   "level": [
+    "far",
+    "long",
+    "one"
+   ],
+   "look": [
+    "evening",
+    "morning"
    ]
   }
  },
@@ -4809,6 +4819,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_remade_773624.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "remade",
+   "seed": 773624,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 70.69529999999999,
+    "land": 14.4,
+    "blocks": 728,
+    "first": 1.94,
+    "second": 8.76,
+    "speed": 1.078,
+    "tries": 403,
+    "give": 0.75,
+    "empty": 3.7,
+    "left": 0,
+    "balls": 360,
+    "trial": true
+   },
+   "knobs": {
+    "game": "wayin",
+    "level": "long",
+    "look": "morning",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNq1k01T21YUhsv0DxDD4ExXlc20aXaWscFeZKb+AJuuassfmAwLIkHsTFe2roG0LOr6amq3WZQOMqnDoowTGQc2LBppYjbpopGAbduR+gNoLP+Gnit/0WbSTdqZdzRH972SznPfo7F3xsf+IRttGyeF7RoFclIOq3DYKKq3YoMVZ3wr1dhKNnLxONx6PI1FppFJNDwuh80R9wW/9wVAxJp0fHU9QDRNrMCU6w4RHQBrggpMWpqAFzpoJ8gqbO9bX58I9togIl93jPVvr42N9/Ra5/+u/4Wr9DpXOMynEnwyZnHd4HCa49NcIkC4nE63czrkpKh+S38DeVuuWt494npP4D8dcUlFfsR1UygmRlwSYkdcN4X12IgLrBEXPMWNuMS7V7gcdMj9n3K96w7R9JBLq8vKl/SQC+eEGWrIVahe5Qq/kav4Zi4hMeKSNq5wfYgSQeBi3obLvDCInitGW9WOjS7UbVWuK8aprv3QVKqStImk+zUhJ+KMIGYRSnFwtrLAVj76seL9rjKbF5draP5k2XOy5D256+ObmPW7D/x0yT+TF+/VUKx03VWyu0peH5IxYydcsSl3HCycYJNhNhxmuSjqceFUggS3opunutmW1H0DCqOtEZEONeO002vYOAWLdNu96HTPte6FbkLRtzpdq4YreY+ypx8T1yR7dKXeNGSE0wxOBVmPO3irI66FUIRHC4W1SKH7EvHRF3Xfi6p3pwpWkrnnOQC0qPek+wvHhQ78MweLdN5/q4NT3A26j0asj/N2FyhmByvJTFGroEnqDlh4jUPzHEoyaKVDGIkYPorMM0WBEwY9rBG0p4r2VFEfFqVvNav/zgCtzwIa4pvnqtZqKoO81EckO5O4utFqase6AQnNcXgJ4Syqfa7IG3xxLr/miXOzjFIRsG81+cHB1tzP+JOamGV+Wlj1OneWF1j5a/TkdvlxMGCnd9CigDL8r9H4NBWwe1lpncOReIiCvykGeaF5JjETD3lCeIkXP1OVPXFjnat9Q4i0lnxYgYHZs4JTjSMVuKAlaM84hvNXDh8N89LPjnQFUiZJ9bmslC2uc02DZwfZwQBYXKgwx5UjHEoj4X5T2mQeR5nyQqgwy8hbeHdFvNwWf98u40VRzHKv9qXLL/DlZqGWRc+2lVcPpN+2d8U0whkOtoH15yYnwMjl8JMcv5vhdyN8OcKKS0hMw5Cz+DZJRKtLCvzgFbE3hHK1edZqHj4YDBu0dyiZvWFrq+aR+ny/MwhL/6P17C/kyJff",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "offers": {
@@ -5176,7 +5230,16 @@
   },
   "remade": {
    "game": [
-    "moth"
+    "wayin"
+   ],
+   "level": [
+    "far",
+    "long",
+    "one"
+   ],
+   "look": [
+    "evening",
+    "morning"
    ]
   }
  },
@@ -5262,7 +5325,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "remade": null,
    "arcade3d": null,
@@ -5277,7 +5340,7 @@
    "arcadetake": 6
   },
   "subjects": {
-   "remade": 0,
+   "remade": 1,
    "arcade3d": 5,
    "boss": 5,
    "jump": 4,
@@ -5291,7 +5354,6 @@
   },
   "extra": [
    "arcade3d",
-   "claw",
    "jump",
    "remade"
   ],
