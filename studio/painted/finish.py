@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import timeline as T
 SR, FPS = 48000, 30; W, H = 1080, 1920
-FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
+FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'m3': ["Nobody invents it.", "Things that connect, connect."], 'm4': ["First, cells.", "Then roots.", "Then cities.", "Then the thing in your hand."], 'g6': ["I send emails.", "About the other emails."], 'm8': ["The roots never asked me that.", "You're the part that asks."], 'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
 
 
 def bed(n):
@@ -49,14 +49,22 @@ def foley2(put):
         t += r.choice([.20, .24, .28, .62]); k += 1
     put(slide(1.0, 5), L['b7'][0] - .22, .12, 0.); put(thud(7, 85), L['b7'][0] + .80, .16); put(step(3), L['b9'][0] + .2, .08, .3); put(slide(.7, 12), T.DROP - .75, .10, .2)
 
+def foley3(put):
+    """A forest that is paying attention: an owl that thinks better of it, wings of paper, something waking under the floor."""
+    L = T.T; r = np.random.default_rng(5); tt = np.arange(int(.5 * SR)) / SR; hoot = np.sin(2 * np.pi * (330 * tt - 40 * tt ** 2)) * np.sin(np.pi * tt / .5) ** 2; put(hoot, .15, .05, -.6); put(hoot, L['g3'][0] - .8, .04, -.5); pop = np.sin(2 * np.pi * (500 * tt + 900 * tt ** 2)) * np.exp(-tt / .05); put(pop, L['m2'][1] + .45, .12, .1)
+    for i, k in enumerate((1, 3, 5, 7)): w = T.R['m4']['words'][k][1] if 'm4' in T.R else i; put(thud(30 + i, 70 + 14 * i), L['m4'][0] + w - .15, .10)
+    put(slide(1.6, 21), L['g4'][0] - .2, .07, .4)
+    for i in range(26): put(noise(.05, 1200, 5000, .014, 200 + i, .006), L['g6'][0] + .5 + i * .16 + r.uniform(-.04, .04), .05 * r.uniform(.5, 1.2), r.uniform(-.7, .7))
+    d = 1.3; t = np.arange(int(d * SR)) / SR; put(np.sin(2 * np.pi * (45 * t + 22 * t ** 2)) * (t / d) ** 2, T.DROP - d - .02, .16)
+
 
 def mix_():
     n = round(T.N / FPS * SR); di = round(T.DROP * SR); dry = np.zeros((n, 2)); fx = np.zeros((n, 2))
     def put(b, x, t, g=1., pan=0.):
         i = int(t * SR); x = x[:max(0, n - i)]; b[i:i + len(x), 0] += x * g * np.sqrt((1 - pan) / 2) * 1.414; b[i:i + len(x), 1] += x * g * np.sqrt((1 + pan) / 2) * 1.414
     for i, who, _g, _x in T.LINES:
-        y, sr = sf.read(os.path.join(HERE, T.READS, i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3, 'barber': .28, 'me': 0.}[who])
-    (foley if T.EP == '1' else foley2)(lambda x, t, g=1., pan=0.: put(fx, x, t, g, pan)); L = T.T
+        y, sr = sf.read(os.path.join(HERE, T.READS, i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3, 'sam': -.12, 'old': .12, 'barber': .28, 'me': 0.}[who])
+    {'1': foley, '2': foley2, '3': foley3}[T.EP](lambda x, t, g=1., pan=0.: put(fx, x, t, g, pan)); L = T.T
     y = hall_verb(dry, .13 if T.EP == '1' else .07) + hall_verb(fx, .35) + bed(n); lvl = 1.55; y *= lvl; y[di:] *= 0; m = int(.012 * SR); y[di - m:di] *= np.linspace(1, 0, m)[:, None]; y = np.tanh(y * .9) / .9
     s, sr = sf.read(os.path.join(HERE, '..', 'songs', T.SONG, 'master.ogg'), always_2d=True); from scipy.signal import resample_poly; from math import gcd; g = gcd(SR, sr); s = resample_poly(s[int(T.S_IN * sr) - sr // 10:int((T.S_END + 1) * sr)], SR // g, sr // g, axis=0)[SR // 10:]; s = s[:n - di]; m = int(.004 * SR); s[:m] *= np.linspace(0, 1, m)[:, None]; m = int(.10 * SR); s[-m:] *= np.linspace(1, 0, m)[:, None]; pk = np.abs(s).max(); y[di:di + len(s)] += s * min(1, .97 / pk); return y
 
@@ -75,13 +83,13 @@ def titles():
         L = [' '.join(q) for q in L]
         if len(L) == 2: w = s.split(); k = min(range(1, len(w)), key=lambda k: abs(d.textlength(' '.join(w[:k]), font=font) - d.textlength(' '.join(w[k:]), font=font))); L = [' '.join(w[:k]), ' '.join(w[k:])]      # no word alone on the second row
         return L
-    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card({'1': ['what if everything', 'you ever lost', 'is in one place?'], '2': ['tripping at the barber.', 'my reflection', 'has questions.']}[T.EP], q, 300, gap=1.14)))
+    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card({'1': ['what if everything', 'you ever lost', 'is in one place?'], '2': ['tripping at the barber.', 'my reflection', 'has questions.'], '3': ['what if AI', 'was never invented?']}[T.EP], q, 300, gap=1.14)))
     for i, who, _g, text in T.LINES:
         if who == 'laugh': continue
-        fo = f('Inter-SemiBoldItalic.otf' if who in ('clerk', 'me') else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
+        fo = f('Inter-SemiBoldItalic.otf' if who in ('clerk', 'me', 'old') else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
         for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, {'c5': 1500, 'c8': 1500, 'c10': 1376}.get(i, 1392))))
-    out.append((T.DROP + .3, T.END - .15, card(['\u266a %s \u00b7 Close Quarters' % {'1': 'Prologue: Before', '2': "Won't Be the Same Again"}[T.EP]], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
+    out.append((T.DROP + .3, T.END - .15, card(['\u266a %s \u00b7 Close Quarters' % {'1': 'Prologue: Before', '2': "Won't Be the Same Again", '3': 'Myth of Sisyphus'}[T.EP]], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
 
 
 def main(a):

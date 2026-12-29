@@ -46,12 +46,12 @@ def eye(c, R, yaw, pitch, iris=IRIS, k=.50, S=.32, white=WHITE, slot=False, shin
 
 class Guy:
     K = .118
-    LOOK = dict(skin=SKIN, hair=HAIR, sheen=rgb('#4a3aa8'), coat=COAT, coat2=COAT2, coatd=COATD, iris=IRIS, stub=.55, lip=LIP, bag=1., build=1., head=(1, 1, 1), hairf=None, name='guy', rain=True, brow=1.)
+    LOOK = dict(skin=SKIN, hair=HAIR, sheen=rgb('#4a3aa8'), coat=COAT, coat2=COAT2, coatd=COATD, iris=IRIS, stub=.55, lip=LIP, bag=1., build=1., head=(1, 1, 1), blush=RED, hairf=None, name='guy', rain=True, brow=1.)
     def __init__(s, **look):
         s.L = L = dict(s.LOOK, **look); SKIN, HAIR, LIP, SHEEN = L['skin'], L['hair'], L['lip'], L['sheen']
         V, F = carve(_head, (-1.1, -1.55, -1.95), (1.1, 1.25, 1.35), .034, 'guyhead'); s.HV, s.HF = V, F; x, y, z = V.T; ax = np.abs(x); C = np.broadcast_to(SKIN, V.shape).copy(); C *= (1 + .10 * noise(V, 3.1))[:, None]
         def blot(c, r, col, k): nonlocal C; q = np.exp(-(((np.stack([ax, y, z], 1) - c) / r) ** 2).sum(1)); C = mix(C, col, (q * k)[:, None])
-        blot((0, -1.22, -.30), (.24, .24, .20), RED, .75); blot((.50, -.7, -.32), (.26, .4, .22), RED, .5); blot((.92, .1, 0), (.16, .4, .34), RED, .7); blot((.36, -.8, -.20), (.24, .3, .10), BAG, .85 * L['bag']); blot((.36, -.8, .20), (.26, .3, .08), BAG, .35)
+        blot((0, -1.22, -.30), (.24, .24, .20), L['blush'], .75); blot((.50, -.7, -.32), (.26, .4, .22), L['blush'], .5); blot((.92, .1, 0), (.16, .4, .34), L['blush'], .7); blot((.36, -.8, -.20), (.24, .3, .10), BAG, .85 * L['bag']); blot((.36, -.8, .20), (.26, .3, .08), BAG, .35)
         st = sm(-.42, -.62, z) * sm(.35, -.25, y) * (z > -1.45); st *= 1 - np.exp(-((ax / .2) ** 2 + ((z + .50) / .1) ** 2)); C = mix(C, STUB, (L['stub'] * st * (.8 + .3 * noise(V, 9)))[:, None]); C = mix(C, SKIN * .7, sm(-1.15, -1.5, z)[:, None] * .8)
         lp = np.maximum(np.exp(-(((ax - .0) / .27) ** 4 + ((z + .612 + .12 * ax) / .042) ** 2)), np.exp(-(((ax) / .24) ** 4 + ((z + .752 - .12 * ax) / .058) ** 2))) * (y < -.72); C = mix(C, LIP, (lp * .95)[:, None]); inn = (np.abs(z + .672) < .05) & (ax < .27) & (y > -.90) & (y < -.45); C[inn] = rgb('#3a0a16'); s.inn = inn
         D = np.stack([.0 * x, -.2 + 0 * y, -1 + 0 * z], 1); rad = np.stack([x, 0 * y, z + .67], 1); near = np.exp(-((ax / .5) ** 2 + ((z + .67) / .28) ** 2)); D = D * (1 - near)[:, None] + near[:, None] * np.stack([-(z + .67) * 3, 0 * x, x * 3 + .001], 1); D += np.stack([-(z - .05) * 3, 0 * x, (ax - .36) * 3 * np.sign(x)], 1) * np.exp(-(((ax - .36) / .35) ** 2 + ((z - .05) / .3) ** 2))[:, None]

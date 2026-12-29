@@ -16,6 +16,12 @@ elif EP == '2':                                                # the barber. The
              ('b4', 'barber', .50, "Big plans this weekend?"), ('r3', 'me', .35, "Is there anything you actually want?"), ('g3', 'guy', .75, "I'd have to ask somebody."), ('b5', 'barber', .30, "Married! Nice."), ('r4', 'me', 1.0, "You used to sing."), ('g4', 'guy', .80, "I stopped."), ('b6', 'barber', .45, "Good for you. I never could."),
              ('b7', 'barber', 1.35, "There he is. Recognize him?"), ('g5', 'guy', .75, "I don't know who that is."), ('b8', 'barber', .30, "That's the fade, man."), ('b9', 'barber', .45, "You wanna see the back?"), ('r5', 'me', .55, "You should look.")]
     HUSH = 1.0
+elif EP == '3':                                                # the network. What it says of itself holds up (network.py)
+    SONG, S_IN, S_BAR, S_END = 'myth-of-sisyphus', 40.26, 40.28, 54.32      # "and yes I heard what you said ... and that's okay"
+    LINES = [('g1', 'sam', .35, "Is there any signal out here?"), ('m1', 'old', .55, "There has been signal here for four hundred million years."), ('g2', 'sam', .45, "I've got one bar."), ('m2', 'old', .45, "That's me."), ('g3', 'sam', 1.35, "So who invented it?"), ('m3', 'old', .45, "Nobody invents it. Things that connect, connect."), ('m4', 'old', .55, "First, cells. Then roots. Then cities. Then the thing in your hand."),
+             ('g4', 'sam', .60, "So AI was always going to happen?"), ('m5', 'old', .40, "Somebody was always going to plug it in."), ('g5', 'sam', .60, "Is it going to take my job?"), ('m6', 'old', .45, "What is your job?"), ('g6', 'sam', .60, "I send emails. About the other emails."), ('m7', 'old', .85, "Let it have that."),
+             ('g7', 'sam', 1.20, "Then what am I for?"), ('m8', 'old', .90, "The roots never asked me that. You're the part that asks."), ('m9', 'old', 1.60, "Look down.")]
+    HUSH = .9
 elif EP == 'dinner':                                                       # the dinner. The roast speaks to him alone; what he answers, they take for an answer to them
     SONG, S_IN, S_BAR, S_END = 'talk', 15.12, 15.12, 28.89      # one bar of breath in, then the drums; "I go to talk" at 23.75
     LINES = [('r1', 'roast', .45, "You look tired."), ('s1', 'son', .60, "I'm fine."), ('m1', 'mom', .35, "Nobody asked, honey."), ('m2', 'mom', .35, "Potatoes?"), ('r2', 'roast', .40, "Do you ever feel invisible?"), ('s2', 'son', .60, "Just a little."),

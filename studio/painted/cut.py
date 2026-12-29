@@ -8,12 +8,15 @@ CLERK, GUY, OLD = 'flat', 'guy_dry', 'elder'
 # line: (take, first word, last word + 1)
 PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a3', 0, 3), 'c2': (CLERK + '-a3', 3, 8), 'c3': (CLERK + '-b1', 0, 3), 'c4': (CLERK + '-b1', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c2', 0, 8), 'g4': (GUY + '-b2', 6, 10),
         'c7': (CLERK + '-d2', 0, 5), 'g5': (GUY + '-c1', 0, 9), 'g6': (GUY + '-c1', 9, 15), 'c8': (CLERK + '-d2', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e2', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f4', 0, 9)}
-SR = 48000; EP = os.environ.get('PAINTED_EP', '1'); OUT = os.path.join(HERE, 'reads' if EP == '1' else 'reads' + EP); TUNE = {GUY: (.8, 1.0), CLERK: (-3.2, 1.08), 'guy_soft': (2.0, 1.0), 'calm': (-2.0, 1.05), 'suit': (.0, 1.0), 'blue': (-1.5, 1.0)}          # semitones (the whole throat: a bigger animal), and how much slower it talks
+SR = 48000; EP = os.environ.get('PAINTED_EP', '1'); OUT = os.path.join(HERE, 'reads' if EP == '1' else 'reads' + EP); TUNE = {GUY: (.8, 1.0), CLERK: (-3.2, 1.08), 'guy_soft': (2.0, 1.0), 'calm': (-2.0, 1.05), 'suit': (.0, 1.0), 'blue': (-1.5, 1.0), 'deep': (-1.2, 1.04), 'kid': (-1.0, 1.0)}          # semitones (the whole throat: a bigger animal), and how much slower it talks
 
 if EP == '2':
     M, G, B = 'calm', 'guy_soft', 'suit'
     PICK = {'b1': (B + '-a5', 0, 6), 'b2': (B + '-a5', 6, 10), 'g1': (G + '-a3', 0, 6), 'g2': (G + '-a3', 6, 10), 'r1': (M + '-a1', 0, 5), 'r2': (M + '-a1', 5, 8), 'b3': (B + '-b0', 0, 2), 'b4': (B + '-b0', 2, 6), 'r3': (M + '-b2', 0, 6), 'g3': (G + '-b0', 0, 5), 'b5': (B + '-c1', 0, 2), 'r4': (M + '-c3', 0, 4), 'g4': (G + '-c3', 0, 2), 'b6': (B + '-d3', 0, 6), 'b7': (B + '-e3', 0, 5), 'g5': (G + '-d0', 0, 6), 'b8': (B + '-f1', 0, 4), 'b9': (B + '-f1', 4, 9), 'r5': (M + '-d3', 0, 3)}
-SONG = {'1': ('prologue', 110.56, 126.1), '2': ('wont-be-the-same-again', 37.90, 51.7)}[EP]
+if EP == '3':
+    O, G = 'deep', 'kid'
+    PICK = {'g1': (G + '-a1', 0, 6), 'g2': (G + '-a1', 6, 10), 'm1': (O + '-a4', 0, 10), 'm2': (O + '-a4', 10, 12), 'g3': (G + '-b3', 0, 4), 'g4': (G + '-b3', 4, 11), 'm3': (O + '-b0', 0, 7), 'm4': (O + '-c2', 0, 12), 'g5': (G + '-c3', 0, 7), 'm5': (O + '-d2', 0, 8), 'm6': (O + '-d2', 8, 12), 'g6': (G + '-d2', 0, 7), 'm7': (O + '-e0', 0, 4), 'g7': (G + '-e1', 0, 5), 'm8': (O + '-f0', 0, 11), 'm9': (O + '-g0', 0, 2)}
+SONG = {'3': ('myth-of-sisyphus', 40.26, 54.4), '1': ('prologue', 110.56, 126.1), '2': ('wont-be-the-same-again', 37.90, 51.7)}[EP]
 
 
 def env(y, sr, fps=30):
