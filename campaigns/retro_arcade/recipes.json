@@ -4863,6 +4863,85 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_arcade3d_834775.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "arcade3d",
+   "seed": 834775,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.8839,
+    "t1": 31.9942,
+    "route": [
+     "kart"
+    ],
+    "stunts": [],
+    "what": "kart (mint): one of them is fragile"
+   },
+   "knobs": {
+    "world": "kart",
+    "look": "b",
+    "hook": "2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_arcade3d_625330.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "arcade3d",
+   "seed": 625330,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "t0": 67.065,
+    "t1": 84.9198,
+    "route": [
+     "fish"
+    ],
+    "stunts": [],
+    "what": "fish (brass): IT SAYS THERE IS 1 FISH",
+    "trial": true
+   },
+   "knobs": {
+    "world": "fish",
+    "look": "b",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNptVEtT21YU/hGBSbtkCPa0zcYEZJpOF1i2JTrtIrKNH51ukGSw6KrWw9hkVeteP+gOdCVDdplaFmSXpJINy04Hm203BX5C/0POlQ3JMJn55s45V0f3nnO/75yCRooaKWi4OAMJMTMKOt4BaJiXMB+GAXgZF1TMiZqnHHk7Fl/Vl14kmYLVyms7Et6ATxLLZNGGSniJFFW5ucjOJWQOTlBJelNKrSfnYmwki4oqAuPJevJRLAnBzAt2LvyUTpINODO055ZZXrOLJlnNN6m7gosqJBAGx1heRZAkJAY5xCWdp7fDjYRXsbMfXJ2NQwwnTt/bH07dyUnQq/fbNbvdsntdf9Qmzl7f6wZgex23vWN5e8Rr90cd1zHInmHvtdx6y+20XCZHa+dEmV4kwnUyJ5YZQWYy5bgoMyGOnsdktsyI5UiBTW0kjiIZJqPHy/JhVPz98YK4qMdF3SiI5Pn61vwCfOLKSIoKzS8Wqo/oJ6ZQvfzxdcBX4QpO1Gt5AcWF7KLOSRQrKwvCfAzyn9zXdRbab8Y3oUuNO0yLpfbF5OZiPHJc7yW41L459R0l8f47dxpTR8go9evYBShNzCuJfyMIHpaXUIqVD5+um6sSk8kxuYVVbvnvp1saI+UFGccl7Zv1t/OQ0vJmKgZP8O7rLSmaIPEEG82gb5vjX95d/3xorUjo+3fjUhMzgra08IRly8+ycdWObOVWE9mlzDN2MRf/rbwk5GhdDzGcGWd3dQF9Xn9W5jnlt1d3aVHnl6OOP7ItcK9O/dN23zFQbRvoI3uK34NVRfRJJY3bRK+j6kaobT2dsdZiesot6u7JALlcQvxSVZDbOL45e29VKkdSxK1xVoNcNiy/axH4S2mPD/70d5EPYbs4OOgHpSaB3xUc0J1wXzGJgvxdiwJc+sgnlAWqPaDseCrLS+CrF+qKoj3oWbiik3sUZm047biZDcqn8tbcEnJbMt0pmS6sO4q0nbtzDfH9mlmBYNMtmaTMS0YSesQu6tBEeDtHNyGyljZLcI4ZArlFmjY9ChoNqIeigP3i/b3m9Hadv9/RyPDgI1Pjz3AXUHFOjTtN0vI/lWhI6M2by8mxP3k1vvHRsGPZReS1MDyXUzMhY8Bgf3hta0Y4BQDefmAUaHIuuBXUszEQMOigAbStPahxptMdOvCkTgB67jrB8SA4doIu8Rs46NozKJi6jdCuQ+1GaBO3gf27/MNsZyXctxus7kyHoSYvX057bQg73olFe42WNvGaWfLT9S1tvcmgpulr4j8lawTBf4nGmoqfC60fDvEGgq4xGOFtVLTpKBFxOiM8Fg6/asrRapkx0ylpMy3nU5KRhjEiMVkN1nReLcfVVsE0YEDEKTBXhcGK06K+purxqr6aAENeEnAYkI0IOiMmI+Kn1Hyer5OHfF2dBVcP+Hozvn4V0BkSlnl7jv77A8qk8r69uIad/8/HkwMIuL4dkkGjP6gg51f6eqMesSumo7inRyhfRjuyls6Bsl0mI+clPQ/Dc5N0WgPaC9NBFK7UoN300Z6qN4Qdqpd8APtxiSQ=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "offers": {
