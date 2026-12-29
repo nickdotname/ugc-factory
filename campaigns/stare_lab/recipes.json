@@ -5045,6 +5045,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_42.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s05_stillswim_600375.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "stillswim",
+   "seed": 600375,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "t0": 93.56,
+    "land": 12.63,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lagoon",
+    "line": "not one fish here\nis moving",
+    "shoal": "lanes",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNrNlM1O3TAQhZ8KHgHYI7j2mt6b2OsbT+LbJfEksMbjwLok3HZdpPJyPQ4QqYtK/aE/khfOeCKdb46PbZjsd1dqeF4hYW+eP8OEjeW9TdOexMseRzaiIsblHnPVD3G8K8d+d99UYm/EUNJOfCWG90ZSYvb1vXEyFKLDg2FOAT2CZvxeUoejuyL2u9gUD/6DqErUmsuKVV5BrX9o2V/j6p585pp8erKt+DiZegSXR9v17SDjp3q8ev8IqR5c9cL1xac0SLpqHiH+lmZSTkNET+bCfNCMI/ze78aG9tef09/k0mGwkgduwmDaPGcM3FSzX03dBenPY29bAxacEmtsKtFugDsc2BQR4rsioKKJ2bGmUK5Ft1JSFt+vYm3bet2ZG5lZuFy/MZfnqZn32abXjd6SosBH4WRLEKNA5AKUK4eLdOTWcXXQkj6F1JOM43SeuagtnThXbUidbdWG6Sigohw5aHYVlB9DudtA/PlBVajT8h0dvrCwekuuTOF5wckVM/sFm2ya/YqDDa9+ucWvsV+NvW/nyLzkK3sHc7mDY83sV19EnSsMfzVFk/3CWDgfrbLdzWaY/VruofxpLuRrN00fka/pCVweuaCcr2zx9X7Jl3/O1/JudDlfD9/my/6DfP2eX/Z/9YuTmR+NGQ3aXki1S/qy1sj/sahLAgtiZSjgiVAOD+M5OVkdhM5cNC4nzjjK0dtITmUgt+HybAvxdBxyxTEqhqo5jFw6V1ZhdYh4XtRLvqqfztdXfvlI+w==",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
