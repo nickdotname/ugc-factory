@@ -44,7 +44,7 @@ jobs:
           python -m venv "$HOME/.nar"; "$HOME/.nar/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           "$HOME/.nar/bin/pip" install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
           git clone -q --depth 1 --branch swarm-prompts-out "https://github.com/$GITHUB_REPOSITORY" have
-          for v in guy_dry; do ONLY=hook,v0 "$HOME/.nar/bin/python" -u studio/sixasks/read.py $v out/$v; done
+          for v in guy_dry; do ONLY=v0 "$HOME/.nar/bin/python" -u studio/sixasks/read.py $v out/$v; done
       - uses: actions/cache/save@v4
         if: steps.stems.outputs.cache-hit != 'true'
         with: {path: hifi, key: "sixasks-street-59-96-v2"}
