@@ -29,6 +29,7 @@ def hits(d, out):
                 if r[i] > .28 and r[i] == r[max(0, i - 12):i + 13].max(): on.append([round(i / 300, 3), round(float(min(1, r[i])), 2)])
         R[k] = dict(level=[round(float(min(1.2, e[i * 10:i * 10 + 10].max())), 3) for i in range(len(e) // 10)], on=on)
         print(k, len(on), 'hits')
+    m = master().mean(1); n = SR // 30; E = np.geomspace(45, 12000, 13); sp = np.array([np.abs(np.fft.rfft(np.pad(m, (2048, 2048))[i * n:i * n + 4096] * np.hanning(4096))) for i in range(len(m) // n)]); f = np.fft.rfftfreq(4096, 1 / SR); b = np.array([[np.sqrt((s[(f >= x) & (f < y)] ** 2).mean()) for x, y in zip(E, E[1:])] for s in sp]); R['bands'] = [[round(float(v), 3) for v in q] for q in np.clip(b / np.percentile(b, 98, axis=0), 0, 1.1)]
     os.makedirs(out, exist_ok=True); json.dump(R, open(out + '/hits.json', 'w'))
 
 
