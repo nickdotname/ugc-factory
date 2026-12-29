@@ -25,6 +25,7 @@ Back to [[README]].
 - **Clubs** (`#/clubs`, 2026-12-28, Dylan asked for it): posts, comments and what is booked on @clubs.create and @nickbenakcasting. Its
   numbers come from `clubs.json` on the `stats` branch of `djc8582/clubs-social`, written there about every 20 minutes with Clubs' own keys.
   Only the page reads it: no Clubs data, key or account is in this repository, and none of it counts in the other screens. `NOT_CQ` stays.
+  Up next has a preview of each post: tap for its slides, or a small copy of its video (`next-*` on that branch), and the caption.
   Comments come without the names of the people who wrote them (that branch is public); comments that only say "create" are counted, not listed.
 - **Serving:** Cloudflare Worker `cq-dashboard` on the `closequarters.vip` zone serves the page and data from
   `raw.githubusercontent.com` main, and refuses any request without Cloudflare Access's JWT header. It serves

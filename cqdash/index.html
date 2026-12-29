@@ -87,6 +87,9 @@ nav a[aria-current]{color:var(--chalk);font-weight:650;box-shadow:inset 0 3px va
 #player a{min-height:44px;display:flex;align-items:center}#player p{max-width:26em;text-align:center;margin:0}
 .clubs .pick3{grid-template-columns:repeat(3,1fr)}.clubs .pic{height:80px}.clubs .post{contain-intrinsic-size:auto 120px}
 .clubs .two{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px}.clubs .two .num{font-size:30px;line-height:1.1;display:block}
+.demo p{max-height:18vh;overflow:auto;white-space:pre-line;text-align:left!important;font-size:14px;color:var(--dust)}
+#player.demo video{max-height:62vh}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;width:min(92vw,calc(62vh*.8));-webkit-overflow-scrolling:touch;border-radius:8px}
+.slides img{flex:0 0 100%;width:100%;height:auto;scroll-snap-align:center;display:block;background:var(--press)}
 .clubs .two2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .said .go{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dust);text-underline-offset:3px;margin-bottom:-10px}
 .said{padding:14px 0;border-top:1px solid var(--rule)}.said p{margin:0 0 4px;overflow-wrap:anywhere}
@@ -341,7 +344,23 @@ function clubsPost(p) {
 }
 const clubsSaid = c => `<div class="said"><p>${esc(c.text)}</p><div class="dim sm">${ago(c.t)}${c.likes ? ', ' + plural(c.likes, 'like') : ''}${c.answered ? ', answered' : ''}</div><div class="dim sm two2">On: ${esc(c.post)}</div>
   ${web(c.link) ? `<a class="go" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">Reply on Instagram</a>` : ''}</div>`;
-const clubsNext = p => { const d = date(p.t); return `<div class="said"><div><b>${d ? F.time.format(d) : 'No time'}</b></div><div class="two2">${esc(p.title)}</div><div class="dim sm">${esc(p.kind)} on ${esc(p.a)}</div></div>`; };
+const clubsNext = p => {
+  const d = date(p.t), can = p.video || arr(p.slides).length, pic = p.pic ? `<img class="cover" loading="lazy" decoding="async" width="64" height="80" alt="" src="${CLUBS}${encodeURIComponent(p.pic)}">` : ''; NEXT.set(p.id, p);
+  return `<div class="post">${can ? `<button class="pic" data-demo="${esc(p.id)}" aria-label="Preview this post">${pic}${p.video ? '<i></i>' : ''}</button>` : `<div class="pic">${pic}</div>`}<div><div><b>${d ? F.time.format(d) : 'No time'}</b></div><div class="two2">${esc(p.title)}</div><div class="dim sm">${esc(p.kind)} on ${esc(p.a)}</div>
+    ${can ? `<button class="go" data-demo="${esc(p.id)}">${p.video ? 'Watch it' : `See all ${arr(p.slides).length} slides`}</button>` : ''}</div></div>`;
+};
+const NEXT = new Map();
+async function clubsDemo(p, el) {        // a post before it goes out: its slides to swipe, or its video, with the caption under it
+  shut(); from = el; const box = $('#player'), say = $('p', box), at = $('.box', box); $('a', box).hidden = true; box.classList.add('demo'); say.hidden = !p.cap; say.textContent = p.cap || ''; say.scrollTop = 0;
+  box.hidden = false; document.body.style.overflow = 'hidden'; $('.x', box).focus();
+  if (!p.video) { at.innerHTML = `<div class="slides">${arr(p.slides).filter(web).map((u, i) => `<img alt="Slide ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}" width="1080" height="1350" src="${esc(u)}">`).join('')}</div>`; return; }
+  at.textContent = 'Loading the video';  // GitHub hands videos out as plain files, which an iPhone will not play: fetched whole and played from memory
+  try {
+    const r = await fetch(CLUBS + encodeURIComponent(p.video)); if (!r.ok) throw new Error(r.status); const b = new Blob([await r.arrayBuffer()], {type: 'video/mp4'}); if (box.hidden || from !== el) return;
+    const v = document.createElement('video'); DEMO = URL.createObjectURL(b); Object.assign(v, {controls: true, playsInline: true, src: DEMO}); at.replaceChildren(v); v.play().catch(() => {});
+  } catch (e) { if (!box.hidden && from === el) at.textContent = 'The video could not be loaded.'; }
+}
+let DEMO = '';
 async function drawClubs(turn, tab) {
   tab = CTABS[tab] ? tab : 'posts';
   const v = frame('clubs/' + tab, `<div class="clubs"><div class="head"><h2>Clubs</h2><span class="dim sm age"></span></div><div class="two"></div><div class="pick4 pick3">${Object.entries(CTABS).map(([k, t]) => `<button data-clubs="${k}">${t}</button>`).join('')}</div><div class="bad"></div>${LIST}</div>`);
@@ -379,10 +398,10 @@ function play(p, el) {
   v.addEventListener('error', () => { if (!v.isConnected) return; v.remove(); say.hidden = false; say.textContent = 'This video file is no longer kept here. Old files are cleared out.'; }, {once: true});
   $('.box', box).replaceChildren(v); a.hidden = !l; if (l) { a.href = l.url; a.textContent = l.text; } box.hidden = false; document.body.style.overflow = 'hidden'; $('.x', box).focus(); v.play().catch(() => {});
 }
-function shut() { const box = $('#player'), v = $('video', box); if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } box.hidden = true; document.body.style.overflow = ''; if (from && from.isConnected) from.focus({preventScroll: true}); from = null; }
+function shut() { const box = $('#player'), v = $('video', box); if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } if (DEMO) { URL.revokeObjectURL(DEMO); DEMO = ''; } if (box.classList.contains('demo')) { box.classList.remove('demo'); $('.box', box).replaceChildren(); $('p', box).hidden = true; } box.hidden = true; document.body.style.overflow = ''; if (from && from.isConnected) from.focus({preventScroll: true}); from = null; }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-net],[data-page],[data-play],[data-close],[data-more],[data-span],[data-clubs],[data-back],[data-retry],[data-allpages]');
+  const t = e.target.closest('[data-net],[data-page],[data-play],[data-close],[data-more],[data-span],[data-clubs],[data-demo],[data-back],[data-retry],[data-allpages]');
   if (!t) { if (e.target.id === 'player') shut(); return; }
   const d = t.dataset;
   if (d.net) { S.net = d.net; S.shown = STEP; store.set('cq.net', d.net); if (location.hash.startsWith('#/page/')) location.hash = '#/'; else { draw(); scrollTo(0, 0); } }
@@ -391,6 +410,7 @@ document.addEventListener('click', e => {
   else if ('close' in d) shut();
   else if ('more' in d) { S.shown += STEP; draw(); }
   else if (d.span) { S.span = d.span; S.shown = STEP; draw(); }
+  else if (d.demo) { const p = NEXT.get(d.demo); if (p) clubsDemo(p, t); }
   else if (d.clubs) location.hash = '#/clubs/' + d.clubs;
   else if ('allpages' in d) { S.allPages = true; drawHome(); }
   else if ('back' in d) location.hash = '#/';
