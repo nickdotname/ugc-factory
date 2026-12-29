@@ -4936,6 +4936,141 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_cover_165517.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "cover",
+   "seed": 165517,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "window": [
+     94.33,
+     109.27
+    ],
+    "piece": "sorted_monet_garden",
+    "band": false,
+    "trial": true,
+    "title": "The Artist's Garden at V\u00e9theuil",
+    "artist": "Claude Monet",
+    "year": "1881",
+    "source": "National Gallery of Art",
+    "licence": "CC0 (National Gallery of Art open access)",
+    "page": "https://www.nga.gov/collection/art-object-page.52189.html"
+   },
+   "knobs": {
+    "scene": "sorted_monet_garden",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNqtlE1z2lYUhmGm2SPNdG9Jcb0O4sPuEiRdcFdJ0Afpqjb6wN1ZQrrKMgiQyBKEEV0W2wHWbdz4H/RX9VxJxnbTmU5neueKke45w7zPfc85hcKT9U1DljqG2FNEXeqJxsk4seZYGmm65/njzcXNqjXvywvVC5cX8Zfu2q/NWx0PR4PND+ukPtMqQd0MF98Pt8czq/KhzhteeH51MsSHl3X27FDxrJbtVX+S6Nff0h3lrMxzPHdQKhQpimbgoUpUkexigWb4lzzPlcssy9JUgaJZlqMgpUQVSkV4Zxk6zS8WKApS9iFI5F+x5Bz2cy5dfNupNiqiLHcE42jstQKMRhZwDZzECoDLV8YaDvG7eNVe+yi2ZC+cDDan6wTNLGGErDA8nW2OZ7g6RIKLx8Nle4hrHxB3XlMnfTSMtBiLNhIH/TeEiy8zLKhOuYj4dOVcPCQAGZNx0cBykIvn9uJTLpbJPynCCMjp5Tzn6ojNTqXBVwmXcuiqUo9wKa6h2xgFCQp8ZaSaE9SOk/achGQX95xlexahwBIhNMbtIEm5VOAa2Ph4HtaGatVBstNFQ//ibuvfrvC628i42IyrCL/l7OaJX+WXfBO4cr8oluMBvZCL59gysSzloglv6dEv8icH/+DXcy5Dks+xOjYVV9Ftq+aAeKyMTHWAUBy1oEQD4PJ6jtmeh4TLUVXXQnYELtcCUxyYom3WRokVY3VkNc+60tD/+W43vdviX4GLy7jSSiKaylx228DFcmWBBJn0gE5NofemAGMxMyWN0RkjhJj0kOzCv3NJrmm4SufcrNq4tcDgiGojoKgHlhRgcWB1HPGIuGlJjir3TOkyR5YG5qFt1kcr/yrxrzF/puVcn7YecLHc3q+MK0MspXXI7fuLyZvoINdMOovUZFaHNPvg42MoM/0/cZ3cJloc1gmXejSP1HHUc1XBEQ8vTckx0QilXInkeK1JpDgZV+JfbaL4GVfqF/+Ei2Cl3pCV1iEs0jkPZ8VSrp9heXovPt2PHj2c/L0OX7w1lB6MDkEyDF326qFmBFNzGeEr7AYRmq9+/GP3/vdVd97v3vgn1/fe7S/jpa/HKppBH7Xan/vuONJm99YiefdpZ8VRfR61bu93X+53n6fC8L22Xn2E9z/vt79dkLnRJFwc9NHTeUj9//PwxRuAkqsN4JJhztc8VXcidYK9iakHvhRMT+9W/ZukFWhabB1fb43FdDDxoQ6rtvGdXavHSNYFQZCbTVkmjvMVwTCM0DU82DZfqTRlSZcV2RCESvnBL+DK5mHWX8zjPITxkNYhzWaD7mvxee+xX7feX0PVqAg=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_cover_840753.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "cover",
+   "seed": 840753,
+   "window": [
+    133.41,
+    140.27
+   ],
+   "plan": {
+    "window": [
+     133.41,
+     140.27
+    ],
+    "piece": "sorted_sudden_shower",
+    "band": false,
+    "trial": false,
+    "title": "Sudden Shower over Shin-\u014chashi Bridge",
+    "artist": "Utagawa Hiroshige",
+    "year": "1857",
+    "source": "The Cleveland Museum of Art",
+    "licence": "CC0 (Cleveland Museum of Art Open Access)",
+    "page": "https://clevelandart.org/art/1921.318"
+   },
+   "knobs": {
+    "scene": "sorted_sudden_shower",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqFlcGSozYQhk1VHsBiK/dFTG22chuJzVZyHMCz5x3JDHPMIrCd6yCx59Qg2AdY8LxA7DxB8nbpFng82aRqKBXVojHVn/6/24vFs+u7hEdCxnGSCikSvSmGTCcrVZXamKv6l7ZToqps09hPb+JDpuVKN8Z29aX4sTZzqrv6ng2Zktcu9XsQvy20FMalYh6Id8KljP5I3cVpEFAaeITQwCeB7y29hU8w4wcBcZdPGaNTSJaeT0N6iW9CvIAcpSTA54ulR3xI4RbixTdcPI5iznkSJUkpZblWcqXKtS5vrc1rvVam0sBVr0R7rcpMQ8FdzYqf78tTSqZxuyrmVNOK94VeF5AylRpyoVIBqVKKcubCggEBqidL4uGCCoEr9AOsELb0FY0jzkPK4AhgC1wARdwJEHLiIo6LcuDCLyz+zYVIZy4h0kTItYKgzEzTaH2NxVdQv6ltpnRWu+Kt/lCXLmW2bWdUmxUauXSb6+G2xl+VOv4JuG7qKIaPwtnNXFD5xAUHf3k6eT9gFzzm7gUkmPEnvchJrxMX9yeBHJejfkkv5Jou4EL7wfnbyqwz3Rm9b7Td2M4gV/e5tZu224CmwAXPYbVjdWOBK78/bGqVMP5m4mLsVcAvzlwLx+VqCqfawYcs5Jyd5MQMn14mrvhwFmXWiwbzlqB2cBBO9Je4In7iMrhMWcoM9NLNZvzzeMQmcs/3X45jU4NAIKX6UBzu7ofrG9QrLyC4CelLXJQy8J6P3nvGNTXYOZ7Mxuis0czltJu50AD/5QKcNIa7SFNRKbWWMk1kKpXZjPv+uO/GztpqY/tugLjvjl/GEYJ9f9h3ttu2427oO2vyh79/+3q4LezOHncPf+VFEbH4vT7s7tv0Kr5gyTthfp25iJsSHvrQn/TyoLVC8CFj4QyGejkhlpPZGLaY4/J911xP/UWfpPxWrySJ4yhC85VKSiEgSFNZAkszguWgycrKoPca+xnRYHV4b6zZapuDfFrn9eHu4Y/bT3bbHvIaAuT6QQ274iFiPEQu/fEZl089d/DootfE9ReYhjHXX9iA2DVns+FIWU56+fj89YkLMeEL/8N10kuCXmA5GIcw8iXotR0f++NjP/ZOr30PGo2P+yOsOeiHbod6gXD2rgW9QCbYTnqB/RKn19c0ftKLOQvNeuE0n7sD3QXsnNN50OMLk/fcnHfBZDb8d6DnuYGKThPV+wdECJ7L",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.7,
+    "bass": 0.74,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_cover_147053.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "cover",
+   "seed": 147053,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "window": [
+     67.12,
+     80.87
+    ],
+    "piece": "sorted_farmhouse",
+    "band": false,
+    "trial": true,
+    "title": "Farmhouse in Provence",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "source": "National Gallery of Art",
+    "licence": "CC0 (National Gallery of Art open access)",
+    "page": "https://www.nga.gov/collection/art-object-page.52178.html"
+   },
+   "knobs": {
+    "scene": "sorted_farmhouse",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNptlM1T20YUwO2STGrcAxJl8EcOkRwaxzkhAQ254hjSWwd/yDdIbFmiF1sylkwvVrC9Er1A46AVvZR0wJJ6aWfKJIb/IP2nursyXyk7O57ZfZLn/fR774VCN9Y9sVisiEuVYqFVaopSW3ETHWeubwFHslT32cEociDI53uudZh4O0ruO/d7v3x0TOdHN9kZRfYF4WLLtd4nGm5yH97b/vnsCIWGsYYb66yuXpQhcOObrdkNcWL9J9ce0gzPkpXiWJqh0CI/4alwCIV4nkux6J6lqRBFo6dwbIoKTYXRCyxDU2ijJymKxU/R1CMcQg+m5ll8j/ZtrlxVLOaruaqWq1SF/jZ4qoClntlyBPMNeGG4cUMqe+2uCWKKmzHgTO/Ihpqu2BkcKq15bQhAXIEZA8w092zHsgzwXIHpRm7t3ClvepEGSCtgVhlm6sMJhiNEDE6ewbmjlBiSPOJ6zGd5lqCh42WIIskjEsxFvgDiSvHo7RBhIZQoSt3JhUzlKmgXhK5mSqq21Jd7jgBea8u7dlqRBNtSNS2mwmUFfLdt6UAUUPKqHVNKa7bT7sKYCl69BXOVttX3j/bhkyZCK74YDOOIqz5MNOxE/XSyPvzqNhdKiUvRQcKEi0+RJLEviuVYImgshcdHknxAwtDhgIvF9+FA+p1cga8ukAdA7vtbJ5gLzDbhWlcXbHPd1OIDuKyCpSYstUShbi537fSu9sp29rowsmv+sAu+b7rLPcTlfq3A56iGjY+Ey57E+wsuLvDFBcWG65B7zK/wHH/FdVMKqkMOlyLhomnCe4WM/+TRnXWIO6tY1VabotAD8jtNIFxl+zX49s1LhLaKuUB8oJdtT4biaqsmdMzkH97We08HhMsYJQ49qWnHCdeDDXt2Yxg1PsUbXqSDuaL102hnODEfcAUb5xRIoaiAK4tajGXGXOx1wqShqPEXQCFi+7IOMSBxdwsrdF8silptu1VraYhOPjR3ToBs+jtDX4a7zlyzlB74ZfeoCp3M2Z7kHlmeLkC9few//PvfZ2f+nuf/duInP3z+5p+R1fUSh+d//nUeaXixxujhh/OEcTH5uxfdHyUPPkWPR9PzfMA1zfDTTHgshQ7mBpfiVxbQ8Ah8kYaibvTX1XCgqKt7tBk2RTr0/74KRTQ3KiL5LWBfA00AnnyI6lAFM5XcExX7yptmfNCuAUs3ayVQkwwneTxKDGDbxL4SB6PoO6irgS/vwaY9u+kmD9x4w4904CRS1hlOdlz6mosLfJEV1CGfQv3FccRN4AtNvHETUWQYBsWG3rqUdR0K0L6Y89gXrkNEJ/VBG/UX8HdOHRmqcK5ZTHc9wXYqppM5sSSI5jhqN10yzMSv3tOBqZtmu5tdzBcKBbGSf5nNZ7MrhQI65kVRLKzz2YWV/OJ6dnG9sLCS5W9x4dwZdpwS8YXL8JKLwiF6LIi5lEWOSHEwbXDtXd1Phf8DcAO66w==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -5266,7 +5401,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": null,
    "cinema": null,
