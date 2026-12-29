@@ -1,1 +1,1 @@
-tips road,light,speed 100 8
+tips road,light,speed,paint 100 8

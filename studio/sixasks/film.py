@@ -103,7 +103,7 @@ def draw(a):
     for j, (w, t1, t2) in enumerate(SUNG): st.gantry(j, float(ride.g('y', t2 - C['start'])) + 9., lamps(w))
     json.dump(dict(parts=int(st.parts), first=int(st.firstn + st.hero.n0), lights=int(st.lights), hero=int(st.hero.n), puddles=int(cv2.connectedComponents((st.pud > .5).astype(np.uint8))[0] - 1), drops=9000), open(a.out + '/count.json', 'w')); print('@ built %.0f s' % (time.time() - t0), open(a.out + '/count.json').read(), 'ride %.0f m, %d blocks, %d cars' % (ride.y[-61] - 30, segs, len(ride.cars)), flush=True)
     song = Song(a.hits); rip = Ripples(song); rain, spray = lens.Rain(), lens.Spray(); one = '-' not in a.frames
-    want = [tuple(map(int, x.split(':'))) if ':' in x else (int(x), shows(int(x))[-1]) for x in a.frames.split(',')] if one else [(i, v) for i in range(*map(int, a.frames.split('-'))) for v in shows(i)]
+    want = [tuple(map(int, x.split(':'))) if ':' in x else (int(x), shows(int(x))[-1]) for x in a.frames.split(',')] if one else [] if '@' in a.frames else [(i, v) for i in range(*map(int, a.frames.split('-'))) for v in shows(i)]
     if '@' in a.frames: want = [(i, int(q.split('@')[0])) for q in a.frames.split(',') for i in range(*map(int, q.split('@')[1].split('-')))]           # version@from-to: the tips
     pud = cv2.GaussianBlur(st.pud, (0, 0), 6)
     def wetat(x, y): u, v = ((np.asarray(x) - scene.X0) * scene.PX).astype(int).clip(0, pud.shape[1] - 1), (np.mod(np.asarray(y) - scene.Y0, 62.) * scene.PX).astype(int).clip(0, pud.shape[0] - 1); return .35 + .65 * pud[v, u]

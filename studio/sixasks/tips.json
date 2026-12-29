@@ -64,5 +64,27 @@
    "the street smears,",
    "the scooter stays sharp"
   ]
+ },
+ "paint": {
+  "old": 1,
+  "new": 2,
+  "frames": [
+   420,
+   486,
+   636
+  ],
+  "song": "full-ride",
+  "at": 69.7,
+  "name": "Full Ride",
+  "top": "your AI city looks like soap",
+  "ask": [
+   "stop saying \"realistic\"",
+   "say this instead"
+  ],
+  "say": [
+   "give every surface a map:",
+   "brick is rough, paint isn't,",
+   "metal rusts where it's wet"
+  ]
  }
 }
