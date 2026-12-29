@@ -1,0 +1,16 @@
+{
+ "style": "blox_music",
+ "story": "dreams",
+ "song": "fixation",
+ "music": [
+  96.75,
+  107.81
+ ],
+ "song_at": [
+  7.922,
+  18.982
+ ],
+ "caption": "in this town, everybody can hear your dreams",
+ "about": "In a town where everyone's dreams play out loud, Blue stays awake for days, falls asleep, and the whole street dances to what he sings in his sleep.",
+ "plan": "dreams | fixation 96.75-107.81 | talk 7.9 s, song 11.1 s, whole 23.6 s\n         n: In this town, everybody can *hear* your dreams.\n         n: The mayor dreams about *ducks*.\n         n: So my brother hasn't slept since *Monday*.\n         n: Last night, I made him warm *milk*.\n    7.9  SONG 96.75  sleep\n    9.3  SONG 98.11  crowd dance, dance\n   10.5  SONG 99.31  sleep\n   11.7  SONG 100.53  crowd jump, jump\n   13.2  SONG 102.03  \n   14.7  SONG 103.53  crowd dance, dance\n   17.0  SONG 105.79  crowd still, still\n  sung   THEY ONLY VISIT ME / WHEN I'M SLEEPING / TALKING TO ME / ON MY SHOULDER / LIKE DAMN IT'S A DEMON / FILLIN' THE VOID / LIKE A HEATHEN / DON'T EVEN KNOW / WHAT'S THE REASON / STUCK IN MY OWN HEAD / LIKE IT'S TREASON / STILL THINKIN' / BOUT STRESS WHILE / I'M BREATHING\n   19.0  after  blue: ...how much did you *hear*?\n   19.0  after  red: Go back to *sleep*."
+}
