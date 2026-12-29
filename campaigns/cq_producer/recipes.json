@@ -25363,6 +25363,134 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "talk",
+   "file": "talk_s02_breakdown_376355.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "breakdown",
+   "seed": 376355,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "Talk in five rooms.",
+    "window": [
+     46.6,
+     68.24
+    ],
+    "parts": [],
+    "hits": "project",
+    "mode": "room",
+    "sections": [
+     [
+      "CLUB SYSTEM",
+      0.0,
+      3.93
+     ],
+     [
+      "PHONE SPEAKER",
+      3.93,
+      7.87
+     ],
+     [
+      "THROUGH THE WALL",
+      7.87,
+      11.8
+     ],
+     [
+      "IN THE CAR",
+      11.8,
+      15.73
+     ],
+     [
+      "AS MIXED",
+      15.73,
+      21.6
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "coral",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlEtSwzAMhu1ygUi5QCzlALUdpts2dVl3UW7ADTgOR+CSSE7imjJdMJSC5h+N3Iftz3oYU9mKiLisoE/pWFYWGmsWgUPbIXRoHYLrwbfgJ8809rVQ/C57UWDyjOIDo0dU304y1eamMeZhiPsoMjexL1yHmgvg/Mt8AdvgfBNAfjzReqHm9P6a8udiyEMiD4uhEIHTQOWyYN4HCteKYowp0N9zDZ+43l5O17joOpe5E9chHW3hstOJFVeRfIXjE26npRQn445NyUKuWOis6VbGaelq0Gklo+9xrcEFFzjmceCRodOjz+feKF9pe85XU79nfvn81DC1GxCr76YYiZZcEO43z0FzhAakuSgEzdf8LzF5B0E2eefZy02ka6Mj+KU6vMI1CfSqTeGimSvz0lJg4vebw8KFEFC5OjCQhw9oMd+d61Bz1fOwVE5myVNRvczDjMNDHGXWsSQxyoSUVvE5mzIwnU6/HGCtyzpE0nk4EjRmhm3sf+Bi5WqFK/iWlavVFvsh13e67APvT1lG",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_breakdown_412353.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 412353,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus, one part first.",
+    "window": [
+     77.33,
+     93.22
+    ],
+    "parts": [
+     "DRUMS"
+    ],
+    "hits": "stems",
+    "mode": "solo",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      8.8
+     ],
+     [
+      "FULL MIX",
+      8.8,
+      15.87
+     ]
+    ],
+    "lift_db": {
+     "G0": 3.0
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "dusk",
+    "look": "foamroom",
+    "order": "drums-bass-vocals",
+    "mode": "solo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNrNlE1v0zAYx9MdOo5xLowbcSoBx9nJGONW2+l6jp12iJ3WpBTELjQtcOACoS33wsbOK3R8gGmtxHm8fQEm7nyIrcJJ+qZJ40WwCiuKLMWy/Xt+/zyKMj1SQAfDoSrQMLFJMZYvCjSgywekknXZa9QxMdJTcpmS5nKeNWA0V1Iby349IJxgVe6RZidfGyWbIhhtHK7vdSqCYB1qAFykVZs4hh4dmFLjzYGqji4yBzHBOAuVfzN+l4uscG6NuOaF5CJ4yFXK+82AcifmmhcnR81gxNXe7O/f9ZyEa4GHOeJgOOHSABhxqXOAmBgjMAOuRajJj8k656YosQnXhjXhqubrzedUJFwX3MHRduDyhKvzpL9/b8R1iYdF/j9wnfLljH2lxXQOSzemfTHpqzrx1XszzuECD3KncwimcihjiNAscohiXwkeWYl8EWyJp0soJ5zYFyIWZrmhL+FS/xEtxr4KrlcQ3d1yZzPy5d3afvtu79NB7EsGmDHuukNfo6MB0CA24aKW1EpRU+fGpcG45glX9mrcN4wMfWBBm0pZyIAQZyBdKi37vmdGXKJCC+z4g89tIQTdCt1wvdsucr5ab7Sa3VdR3yCGvL7JGQNjqLO41Bn40oY5NEz2zEaMEjPxZSJqhfl6XebQdan7WNzxB7If5oTnsV5H+vrcqXjBWmtr5/XHA9EuRsWhjHll/9e+/krZz7giX5qmQ0NHmvQlWVDGcnfXMMfZTOQLS1Rukys1n2NRKIuHO37LPz70+XVRq4lvhy9e3u+Fqzy43e+9/zL4LqJ+aGKvXG60WsP/K8bTL5/B9SfKfgBr3/Ug",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
