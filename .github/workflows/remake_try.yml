@@ -1,0 +1,43 @@
+# Frames of a daily remake sample (docs/brain/research/shorts-remakes.md), drawn in parts. Runs only when studio/remake_try.txt changes on a remake-*
+# branch; posts and books nothing. The frames are kept as run artifacts for 3 days; the video is put together from them (CQ_SHOTS=dir).
+# TRY: `SCRIPT SONG SEED SCALE SAMPLES`. 12 parts at a time, so that the publisher always finds a runner.
+name: remake try
+on:
+  push:
+    branches: ['remake-*']
+    paths: ['studio/remake_try.txt']
+permissions:
+  contents: read
+concurrency:
+  group: remake-try
+  cancel-in-progress: true
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: not while the nightly runs
+        run: |
+          h=$(date -u +%H%M); if [ "$h" -ge 0530 ] && [ "$h" -lt 0830 ]; then echo "between 05:30 and 08:30 UTC"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: draw
+        run: |
+          bash scripts/apt_install.sh libsndfile1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 numpy scipy soundfile librosa opencv-python-headless Pillow fonttools brotli PyYAML
+          read -r what song seed scale spp < studio/remake_try.txt; mkdir -p "$RUNNER_TEMP/f"
+          CQ_SHOTS="$RUNNER_TEMP/f" CQ_RS=$scale CQ_SPP=$spp CQ_PART=${{ matrix.part }}/12 timeout 6000 python "studio/$what" "studio/songs/$song" "$seed" "$RUNNER_TEMP/x.mp4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.part }}
+          path: ${{ runner.temp }}/f/f*.jpg
+          retention-days: 3
+          compression-level: 0
