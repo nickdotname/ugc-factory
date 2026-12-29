@@ -1,0 +1,75 @@
+# what.if.town's episodes with a music section (studio/blox_music.py), for review: pushes to songtown-try only. The commit message says what:
+# "voice badnews,theme" (the free storytellers, Chatterbox, read them once; the readings come back for studio/voices/bank) or "film badnews,theme"
+# (needs the readings in the bank; two at a time). Results: branch songtown-out. Nothing is posted.
+name: songtown-try
+on:
+  push:
+    branches: [songtown-try]
+permissions:
+  contents: write
+concurrency:
+  group: songtown-try
+  cancel-in-progress: false
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {mode: "${{ steps.a.outputs.mode }}", names: "${{ steps.a.outputs.names }}", list: "${{ steps.a.outputs.list }}"}
+    steps:
+      - id: a
+        env: {ASK: "${{ github.event.head_commit.message }}"}
+        run: |
+          read -r MODE NAMES <<< "$(printf '%s' "$ASK" | head -1)"
+          [[ "$MODE" =~ ^(voice|film)$ && "$NAMES" =~ ^[a-z,]+$ ]] || exit 1
+          { echo "mode=$MODE"; echo "names=$NAMES"; echo "list=[\"${NAMES//,/\",\"}\"]"; } >> "$GITHUB_OUTPUT"
+  voice:
+    needs: ask
+    if: needs.ask.outputs.mode == 'voice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache@v4
+        with: {path: ~/.narrator-hf, key: narrator-chatterbox-v1}
+      - name: read
+        env: {NAMES: "${{ needs.ask.outputs.names }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          python studio/blox_music.py "$NAMES" out --lines
+          python -m venv "$HOME/.narrator"
+          "$HOME/.narrator/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          "$HOME/.narrator/bin/pip" install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          HF_HOME="$HOME/.narrator-hf" "$HOME/.narrator/bin/python" -c "
+          import json, sys; sys.path.insert(0, 'studio'); import narrator
+          for pack, lines in json.load(open('out/lines.json')).items(): narrator.read_pack(pack, 'out', [tuple(x) for x in lines])"
+          rm -f out/lines.json; ls -la out
+      - name: publish to songtown-out
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd out; git init -q -b songtown-out; git add -A; git commit -qm voice; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" songtown-out
+  film:
+    needs: ask
+    if: needs.ask.outputs.mode == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {name: "${{ fromJSON(needs.ask.outputs.list) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: film
+        env: {N: "${{ matrix.name }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt; bash studio/animkit/setup.sh
+          python studio/blox_music.py "$N" out --film; ls -la out
+      - name: publish to songtown-out
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5 6; do rm -rf o; { git clone -q --depth 1 --branch songtown-out "$U" o || { mkdir o; git -C o init -q -b songtown-out; }; }; cp out/*.mp4 out/*.json o/; (cd o && git add -A && git commit -qm "film ${{ matrix.name }}" && git push -q "$U" songtown-out) && break; sleep $((i * 7)); done

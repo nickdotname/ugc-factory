@@ -3,7 +3,9 @@
 enough section to notice it's the point after we hook them in"). Not in the nightly: for review.
 
     python studio/blox_music.py STORY OUT_DIR --stills          one still for every shot (no voice, no sound)
-    python studio/blox_music.py STORY OUT_DIR --plan            the timed plan as text: every shot, every sung word, where the song starts
+    python studio/blox_music.py STORY OUT_DIR                   the timed plan as text (--read: by the read voices in studio/voices/bank)
+    python studio/blox_music.py STORY[,STORY] OUT_DIR --lines   lines.json: what studio/narrator.py has to read (read_pack)
+    python studio/blox_music.py STORY OUT_DIR --film            the finished film
 
 The shape: a hook of 10 to 16 s in which the song is NOT heard (voice and sounds only), then the song at full level with nobody talking, 5 to 11 s,
 its words on screen from studio/lyrics.py (confirmed lines only) in the mouth of the one who sings, the town moving on its beat; the rule
@@ -32,9 +34,7 @@ STORIES = {
             ('n', "In this town, everybody can *hear* your dreams.", [S('town', C((2.6, 6.2, 11.5), (0, 1.7, .4)), night=True, who=['mayor'], pos={'mayor': [0, 3.2, 0, 1.55]}, acts={'mayor': 'sleep'}, moods={'mayor': 'closed'}, props=[P('bed', (0, 0, 2.0)), P('speaker', (-3.3, 0, -1), ry=18), P('speaker', (3.3, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.4], line=1.5, crowdmood='shock')], {'sfx': [('siren', .1)]}),
             ('n', "The mayor dreams about *ducks*.", [S('town', 'board', night=True, who=[], card='MAYOR, 3 AM|QUACK')], {}),
             ('n', "So my brother hasn't slept since *Monday*.", [S('kitchen', C((0, 3.2, 7.2), (0, 2.3, -.6)), night=True, who=['blue'], pos={'blue': [0, -1.0, 0]}, moods={'blue': 'shock'}, acts={'blue': 'still'}, props=[P('mug', (x, 1.56, z), s=.7) for x, z in ((-1.5, 1.2), (-.8, 1.45), (0, 1.3), (.8, 1.45), (1.5, 1.2))])], {}),
-            ('blue', "I'm *fine*.", [S('kitchen', 'close', night=True, who=['blue'], focusOn='blue', moods={'blue': 'shock'})], {}),
-            ('n', "Last night, I made him warm *milk*.", [S('bedroom', 'bed', night=True, who=['blue', 'red'], pos={'red': [1.4, .6, -100]}, acts={'blue': 'sleep', 'red': 'hold'}, moods={'blue': 'closed', 'red': 'grin'})], {}),
-            ('n', "And the whole street came *out*.", [S('town', C((0, 2.4, 11), (0, 2.0, -3)), night=True, who=['kim', 'mail'], pos={'kim': [-1.3, 2.6, 160], 'mail': [1.3, 2.6, 200]}, extras=8, crowdat=[0, -2], line=1.5, crowdmood='grin')], {'sfx': [('creak', .4)]})],
+            ('n', "Last night, I made him warm *milk*.", [S('bedroom', 'bed', night=True, who=['blue', 'red'], pos={'red': [1.4, .6, -100]}, acts={'blue': 'sleep', 'red': 'hold'}, moods={'blue': 'closed', 'red': 'grin'})], {})],
         stage=[(96.75, S('bedroom', 'bed', night=True, who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'closed'})),
                (98.11, S('town', WIDE, night=True, who=['red', 'kim', 'mayor', 'mail'], pos=ROW, acts=every('dance'), moods=every('grin'), props=[P('speaker', (-4.6, 0, -1), ry=18), P('speaker', (4.6, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.6], line=1.7, crowdact='dance', crowdmood='grin')),
                (99.31, S('bedroom', C((3.6, 3.6, 6.4), (-1.6, 2.0, -.6)), night=True, who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'closed'}, props=[P('eyes', (-2.6, 4.2, -3.2), s=1.2)])),
@@ -49,7 +49,6 @@ STORIES = {
         about="In a town where bad news must be sung, Blue sings his heart out on the street because the dog knocked his pizza into the trash.",
         beats=[
             ('n', "In this town, bad news has to be *sung*.", [S('town', C((0, 2.6, 12), (0, 2.4, 1)), who=['mail', 'red'], pos={'mail': [.9, 3.4, -20], 'red': [-1.6, 3.8, 50]}, acts={'mail': 'sing'}, moods={'mail': 'sad', 'red': 'shock'}, extras=8, crowdat=[0, -1.6], line=1.4, crowdact='sing', crowdmood='sad')], {}),
-            ('n', "Lost package? Full *choir*.", [S('town', LOW, who=['mail'], pos={'mail': [0, 3.2, 0]}, acts={'mail': 'sing'}, moods={'mail': 'sad'}, extras=8, crowdat=[0, -1], line=1.2, crowdact='sing', crowdmood='sad')], {}),
             ('n', "My root canal had a *key change*.", [S('kitchen', C((0, 3.3, 7.6), (0, 2.2, -.8)), who=['kim', 'red'], pos={'kim': [1.2, -1.0, -20], 'red': [-1.1, -.9, 20]}, acts={'kim': 'sing', 'red': 'still'}, moods={'kim': 'sad', 'red': 'shock'})], {}),
             ('n', "Then the dog got my brother's *pizza*.", [S('town', C((.4, 2.0, 9.2), (.2, 1.2, 2.4)), who=['blue'], pos={'blue': [-1.9, 1.4, 50]}, moods={'blue': 'shock'}, acts={'blue': 'still'}, props=[P('dog', (1.3, 0, 3.2), ry=-140), P('pizza', (.2, .05, 4.2), rx=8)])], {'sfx': [('bark', .4), ('thud', .9)]}),
             ('n', "He didn't say a *word*.", [S('town', 'close', who=['blue'], focusOn='blue', moods={'blue': 'sad'})], {'pause': .2})],
@@ -82,9 +81,11 @@ STORIES = {
             ('n', "Mine always sounded like something was *missing*.", [S('town', C((0, 2.4, 8), (0, 2.3, -4)), who=['red'], pos={'red': [0, -6, 0]}, go={'red': [0, -2]}, acts={'red': 'walk'}, moods={'red': 'blank'})], {}),
             ('n', "My brother doesn't have *one*.", [S('kitchen', C((0, 3.4, 7.4), (0, 2.1, -.8)), who=['blue', 'mayor'], pos={'blue': [-1.2, -1.0, 0], 'mayor': [1.0, -1.0, -10]}, moods={'blue': 'blank', 'mayor': 'smile'})], {}),
             ('n', "People *sit* on him.", [S('hill', C((1.6, 2.6, 8), (0, 1.6, .6)), who=['mayor', 'blue'], pos={'blue': [0, .8, 0, 0], 'mayor': [0, .5, 0, 1.5]}, sz={'blue': .8}, acts={'mayor': 'sit', 'blue': 'still'}, moods={'mayor': 'smile', 'blue': 'blank'})], {'sfx': [('thud', .3)]}),
-            ('n', "Then one night we walked in *together*.", [S('town', C((0, 1.4, 9), (0, 2.4, -6)), night=True, who=['red', 'blue'], pos={'red': [-.9, -9, 0], 'blue': [2.6, -13, 0]}, go={'red': [-.9, -6], 'blue': [2.2, -10]}, acts=every('walk'), moods=every('blank'))], {})],
-        stage=[(64.91, S('town', C((0, 1.6, 7), (0, 2.4, -6)), night=True, who=['red'], pos={'red': [-.9, -7, 0]}, go={'red': [-.9, -2]}, acts={'red': 'walk'}, moods={'red': 'blank'}, extras=8, crowdat=[0, -12], line=2.2, crowdact='idle')),
-               (67.10, S('town', C((0, 2.6, 11.5), (.2, 2.3, 1)), night=True, who=['red', 'blue'], pos={'red': [-1.0, 1.6, 0], 'blue': [3.6, -3, 0]}, go={'red': [-1.0, 2.2], 'blue': [1.0, 2.0]}, acts=every('walk'), moods={'red': 'blank', 'blue': 'smile'})),
+            ('n', "Last night, I walked in *first*.", [S('town', C((0, 1.4, 9), (0, 2.4, -6)), night=True, who=['red', 'blue'], pos={'red': [-.9, -9, 0], 'blue': [2.6, -13, 0]}, go={'red': [-.9, -6], 'blue': [2.2, -10]}, acts=every('walk'), moods=every('blank'))], {})],
+        # his song has no beat: the street tries to dance to it, gives up, and looks at him. Then Blue
+        stage=[(64.91, S('town', C((0, 1.7, 7.4), (0, 2.4, -6)), night=True, who=['red', 'mayor', 'kim'], pos={'red': [0, -7, 0], 'mayor': [2.1, -4.5, -70], 'kim': [-2.1, -4.5, 70]}, go={'red': [0, -3]}, acts={'red': 'walk', 'mayor': ['dance', 'shrug'], 'kim': ['dance', 'shrug']}, moods={'red': 'blank', 'mayor': ['grin', 'worried'], 'kim': ['grin', 'worried']}, extras=8, crowdat=[0, -12], line=2.2, crowdact='idle', crowdmood='blank')),
+               (66.55, S('town', C((0, 2.7, 9.6), (0, 2.5, 2)), night=True, who=['mayor', 'kim', 'mail'], pos={'mayor': [0, 3.0, 0], 'kim': [-1.75, 2.0, 12], 'mail': [1.75, 2.0, -12]}, acts={'mayor': ['jump', 'still'], 'kim': 'shrug', 'mail': 'shrug'}, moods={'mayor': ['grin', 'blank'], 'kim': 'blank', 'mail': 'worried'}, extras=8, crowdat=[0, -2], line=1.5, crowdact='still', crowdmood='blank')),
+               (67.92, S('town', C((0, 2.6, 11.5), (.2, 2.3, 1)), night=True, who=['red', 'blue'], pos={'red': [-1.0, 2.2, 10], 'blue': [3.4, -3, 0]}, acts={'red': 'down', 'blue': 'walk'}, go={'red': [-1.0, 2.2], 'blue': [1.0, 2.4]}, moods={'red': 'sad', 'blue': 'smile'}, extras=8, crowdat=[0, -4], line=1.7, crowdact='still', crowdmood='blank')),
                (69.28, S('town', WIDE, night=True, who=ALL, pos=ROW, acts=every('jump'), moods=every('grin'), fx='hit', props=[P('speaker', (-4.7, 0, -1), ry=18), P('speaker', (4.7, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.4], line=1.7, crowdact='jump', crowdmood='shock')),
                (71.46, S('town', C((0, 2.8, 10.6), (0, 2.5, 2)), night=True, who=['red', 'blue'], pos={'red': [-1.0, 2.6, 22], 'blue': [1.0, 2.6, -22]}, acts=every('dance'), moods=every('grin'), extras=8, crowdat=[0, -2.4], line=1.5, crowdact='dance', crowdmood='grin')),
                (73.10, S('town', HIGH, night=True, who=ALL, pos=ROW, acts=every('dance'), moods=every('grin'), props=[P('speaker', (-4.7, 0, -1), ry=18), P('speaker', (4.7, 0, -1), ry=-18)], extras=8, crowdat=[0, -3.4], line=1.7, crowdact='dance', crowdmood='grin'))],
@@ -123,12 +124,26 @@ STORIES = {
 }
 
 
-def spec(name):
-    """-> (what story.html draws, the plan as text). The spoken parts are timed by estimate until they are read; the song's part is exact."""
+def packs(name): return {'blox-%s_%s' % (name, k): [(CAST[w], w, t) for w, t, _s, _x in STORIES[name][part]] for k, part in (('a', 'beats'), ('z', 'end'))}
+
+
+CAST = {'n': 'narrator', 'red': 'narrator', 'blue': 'blue', 'kim': 'woman', 'mayor': 'elder', 'mail': 'kid'}          # as blox_video's: the page's own storytellers
+AIR = .10                                               # after the last joke word the song is there
+
+
+def spec(name, tmp=None):
+    """-> (what story.html draws, the plan as text, [(wav, at, seconds)], [(sound, at)], where the song starts and stops in the film).
+    tmp: the read voices are used (studio/voices/bank); without it the spoken parts are timed by estimate. The song's part is exact."""
     import blox_video as V, lyrics
-    st = STORIES[name]; song_dir = os.path.join(HERE, 'songs', st['song']); a, b = st['music']; song = json.load(open(os.path.join(song_dir, 'song.json')))
-    V.STORIES['_a'] = dict(counter=None, beats=st['beats']); V.STORIES['_z'] = dict(counter=None, beats=st['end'])
-    A = V.build('_a', None, None)[0]; Z = V.build('_z', None, None)[0]; t0 = round(A['dur'] - V.TAIL + .12, 3); A['shots'][-1]['t1'] = t0; dt = t0 - a; t9 = b + dt
+    st = STORIES[name]; song_dir = os.path.join(HERE, 'songs', st['song']); a, b = st['music']; song = json.load(open(os.path.join(song_dir, 'song.json'))); tell = None
+    if tmp:
+        import voice
+        def tell(pack, lines, d): os.makedirs(d, exist_ok=True); return voice.perform(pack, lines, d)
+    V.STORIES[name + '_a'] = dict(counter=None, beats=st['beats']); V.STORIES[name + '_z'] = dict(counter=None, beats=st['end'])
+    A, va, sa = V.build(name + '_a', tmp and os.path.join(tmp, 'a'), None, tell); Z, vz, sz = V.build(name + '_z', tmp and os.path.join(tmp, 'z'), None, tell)
+    last = max(w['t1'] for w in A['words']); t0 = round((max(o + d for _w, o, d in va) if va else last) - (.05 if va else 0) + AIR, 3)
+    for x in A['shots']: x['t1'] = min(x['t1'], t0)
+    A['shots'][-1]['t1'] = t0; dt = t0 - a; t9 = b + dt
     mid = [dict(sh, t0=round(s + dt, 3), t1=round((st['stage'][i + 1][0] if i + 1 < len(st['stage']) else b) + dt, 3)) for i, (s, sh) in enumerate(st['stage'])]
     ws = []
     if st['sing']:
@@ -136,13 +151,44 @@ def spec(name):
         for g, (x, y, hand) in enumerate(lyrics.cards(W, b)):
             for i, w in enumerate(hand): ws.append(dict(t0=round(w[1] + dt, 3), t1=round((hand[i + 1][1] if i + 1 < len(hand) else y) + dt, 3), w=w[0].upper().strip('.,'), k=0, c=st['sing'], g='s%d' % g))
     late = lambda q: dict(q, t0=round(q['t0'] + t9, 3), t1=round(q['t1'] + t9, 3)); beat = min(song['beat_times'], key=lambda x: abs(x - st['stage'][-1][0]))
-    out = dict(shots=A['shots'] + mid + [late(x) for x in Z['shots']], words=A['words'] + ws + [dict(late(x), g='z%s' % x['g']) for x in Z['words']], counter=None, dur=round(t9 + Z['dur'], 2), light='day', seed=7, scale=1, credit='♪ %s — Close Quarters' % song['title'], beat=dict(at=beat + dt, spb=60 / song['tempo']))
-    text = ['%s | %s %.2f-%.2f | talk %.1f s, song %.1f s, whole %.1f s' % (name, st['song'], a, b, t0, b - a, out['dur'])] + ['  %5.1f  %s: %s' % (0, w, t) for w, t, _, _ in st['beats']] + ['  %5.1f  SONG %.2f  %s' % (s + dt, s, ', '.join(sorted({str(v) for v in (sh.get('acts') or {}).values()} | ({'crowd ' + sh['crowdact']} if sh.get('crowdact') else set())))) for s, sh in st['stage']] + ['  sung   ' + ' / '.join(' '.join(x['w'] for x in ws if x['g'] == g) for g in dict.fromkeys(x['g'] for x in ws))] * bool(ws) + ['  after  %s: %s' % (w, t) for w, t, _, _ in st['end']]
-    return out, '\n'.join(text)
+    out = dict(shots=A['shots'] + mid + [late(x) for x in Z['shots']], words=[dict(w, t1=min(w['t1'], t0)) for w in A['words']] + ws + [dict(late(x), g='z%s' % x['g']) for x in Z['words']], counter=None, dur=round(t9 + Z['dur'] - .5, 2), light='day', seed=7, scale=1,
+               credit='%s · @close__quarters' % song['title'], creditsize=46, beat=dict(at=beat + dt, spb=60 / song['tempo']))
+    voices = [(w, o, d) for w, o, d in va] + [(w, o + t9, d) for w, o, d in vz]; sounds = [(x[0], x[1]) + tuple(x[2:]) for x in sa] + [(x[0], x[1] + t9) + tuple(x[2:]) for x in sz]
+    when = [w['t0'] for w in A['words']]
+    text = ['%s | %s %.2f-%.2f | talk %.1f s, song %.1f s, whole %.1f s%s' % (name, st['song'], a, b, t0, b - a, out['dur'], '' if tmp else ' (talk times are estimates)')] + ['         %s: %s' % (w, t) for w, t, _, _ in st['beats']] + ['  %5.1f  SONG %.2f  %s' % (s + dt, s, ', '.join(sorted({str(v) for v in (sh.get('acts') or {}).values()} | ({'crowd ' + sh['crowdact']} if sh.get('crowdact') else set())))) for s, sh in st['stage']] + ['  sung   ' + ' / '.join(' '.join(x['w'] for x in ws if x['g'] == g) for g in dict.fromkeys(x['g'] for x in ws))] * bool(ws) + ['  %5.1f  after  %s: %s' % (t9, w, t) for w, t, _, _ in st['end']]
+    return out, '\n'.join(text), voices, sounds, (t0, t9)
+
+
+def sound(name, voices, sounds, song, dur, tmp, out):
+    """Voices and effects, no music, until the song; then the record as it is, at full level, nothing over it, to the end of its phrase."""
+    import numpy as np, sfx, voice
+    SR = 48000; y = np.zeros((int(dur * SR) + SR, 2), 'float32'); st = STORIES[name]
+    def rd(p, *pre): r = subprocess.run(['ffmpeg', '-v', 'error', *pre, '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; return np.frombuffer(r, 'float32').reshape(-1, 2)
+    def put(w, at, g=1.0): k = int(round(at * SR)); y[k:k + len(w)] += w[:max(0, len(y) - k)] * g
+    m = rd(os.path.join(HERE, 'songs', st['song'], 'master.ogg'), '-ss', '%.4f' % st['music'][0], '-t', '%.4f' % (song[1] - song[0])).copy()
+    k = int(.004 * SR); m[:k] *= np.linspace(0, 1, k)[:, None]; k = int(.09 * SR); m[-k:] *= np.linspace(1, 0, k)[:, None]; put(m, song[0])
+    for w, o, d in voices: put(rd(w), o, 10 ** ((-14.0 - voice.loudness(w)) / 20))
+    fx = sfx.track([e for e in sounds if not song[0] - .05 < e[1] < song[1]], dur, os.path.join(tmp, 'fx.wav'))
+    if fx: put(rd(fx), 0, 10 ** (-10 / 20))
+    y = y[:int(dur * SR)]; peak = float(np.abs(y).max()); print('peak %.2f' % peak)
+    talk = np.ones(len(y), 'float32'); talk[int(song[0] * SR):int(song[1] * SR)] = 0; y = np.where(talk[:, None] > 0, np.tanh(y * 1.02) if peak > .97 else y, y)      # only the talk is ever held down, never the song
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', out], input=np.clip(y, -1, 1).astype('float32').tobytes()); return out
+
+
+def film(name, out):
+    tmp = tempfile.mkdtemp(prefix='bloxmusic-'); sp, text, voices, sounds, song = spec(name, tmp); print(text, flush=True); j = os.path.join(tmp, 'v.json'); vid = os.path.join(tmp, 'v.mp4')
+    json.dump(dict(sp, out=vid), open(j, 'w'), ensure_ascii=False); wav = sound(name, voices, sounds, song, sp['dur'], tmp, os.path.join(tmp, 'a.wav'))
+    env = dict(os.environ); env.setdefault('HYPERFRAMES_BROWSER_PATH', '/usr/bin/google-chrome'); r = subprocess.run([sys.executable, os.path.join(HERE, 'animkit', 'skills', 'blox', 'build_story.py'), j], env=env, capture_output=True, text=True)
+    if not os.path.exists(vid): sys.exit(r.stdout[-2000:] + r.stderr[-2000:])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '14', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], check=True)
+    st = STORIES[name]; json.dump(dict(style='blox_music', story=name, song=st['song'], music=st['music'], song_at=song, caption=st['caption'], about=st['about'], plan=text), open(out.replace('.mp4', '.json'), 'w'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
-    n, out = sys.argv[1], os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); sp, text = spec(n); print(text)
+    n, out = sys.argv[1], os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True)
+    if '--lines' in sys.argv: json.dump({p: [[w, t] for w, _x, t in L] for q in n.split(',') for p, L in packs(q).items()}, open(os.path.join(out, 'lines.json'), 'w')); sys.exit()
+    if '--film' in sys.argv: film(n, os.path.join(out, n + '.mp4')); sys.exit()
+    read = '--read' in sys.argv; sp, text, *_ = spec(n, tempfile.mkdtemp(prefix='bloxmusic-') if read else None); print(text)
     if '--stills' in sys.argv:
-        j = os.path.join(out, n + '.json'); json.dump(dict(sp, out=os.path.join(out, n + '.mp4')), open(j, 'w'), ensure_ascii=False); q = sys.argv[sys.argv.index('--stills') + 1] if len(sys.argv) > sys.argv.index('--stills') + 1 else ','.join('%.2f' % (x['t0'] + (x['t1'] - x['t0']) * .6) for x in sp['shots'])
+        j = os.path.join(out, n + '.json'); json.dump(dict(sp, out=os.path.join(out, n + '.mp4')), open(j, 'w'), ensure_ascii=False); i = sys.argv.index('--stills'); q = sys.argv[i + 1] if len(sys.argv) > i + 1 and sys.argv[i + 1][:1].isdigit() else ','.join('%.2f' % (x['t0'] + (x['t1'] - x['t0']) * .6) for x in sp['shots'])
         r = subprocess.run([sys.executable, os.path.join(HERE, 'animkit', 'skills', 'blox', 'build_story.py'), j, '--snap', q], env=dict(os.environ, HYPERFRAMES_BROWSER_PATH=os.environ.get('HYPERFRAMES_BROWSER_PATH', '/usr/bin/google-chrome')), capture_output=True, text=True); print(r.stdout[-300:], r.stderr[-900:])
