@@ -3132,6 +3132,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_notes_college_621482.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 621482,
+   "window": [
+    21.65,
+    27.58
+   ],
+   "plan": {
+    "caption": "i promise",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c234",
+    "kind": "friend",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqbzbGxRvWwTdAx2YLrvJUbesQO+Tgf1Um8zltwvUf8UIwxkH1cBihVBmQf0Uk8JlN4QqbxRAxQTSCQfVym8aTM4qNagUu5AqZKJU6XbNqtk7iUM2ApV+I0qaaZ2hePSQZM5QxYJpk4Q2PxPpnC7VwJyzgCp2stWmv98IRMw3Gewh3Sk/ZYP94vMxFkrMyk09qX91l/OiUz8aTMxFPam/YCpXQWnQKhTXusQVKndTYB0W6QssfrwezT2oeBytZbQaQOgZRZfV4/e9Rfo/4a9deov0b9Naz9BQBXv0JW",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.67,
+    "bass": 0.79,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3239,7 +3278,6 @@
     "c229",
     "c231",
     "c232",
-    "c233",
     "c234",
     "c235",
     "c236",
@@ -3377,7 +3415,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "notes_college": null,
    "punch_college": null,
