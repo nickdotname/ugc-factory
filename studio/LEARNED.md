@@ -7007,9 +7007,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -9611,10 +9611,10 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - silver_and_gold/s02: weight 1.07 — 3 posts, 1293 views, 4.5s watched, 9 shares+saves per 1,000 views
 - suspended/s02: weight 1.06 — 3 posts, 426 views, 3.4s watched, 9 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.06 — 3 posts, 1276 views, 2.9s watched, 9 shares+saves per 1,000 views
+- epilogue_dismissal/s04: weight 1.06 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.05 — 2 posts, 773 views, 3.0s watched, 13 shares+saves per 1,000 views
 - full_ride/s04: weight 1.05 — 2 posts, 948 views, 4.1s watched, 8 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.05 — 3 posts, 1321 views, 4.1s watched, 6 shares+saves per 1,000 views
-- epilogue_dismissal/s04: weight 1.05 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - talk/s02: weight 1.04 — 1 post, 1709 views, 5.7s watched, 4 shares+saves per 1,000 views
 
 **length**
@@ -15206,9 +15206,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15446,9 +15446,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15686,9 +15686,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15926,9 +15926,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -16166,9 +16166,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -19127,9 +19127,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -29850,7 +29850,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -30123,10 +30123,10 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - silver_and_gold/s02: weight 1.07 — 3 posts, 1293 views, 4.5s watched, 9 shares+saves per 1,000 views
 - suspended/s02: weight 1.06 — 3 posts, 426 views, 3.4s watched, 9 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.06 — 3 posts, 1276 views, 2.9s watched, 9 shares+saves per 1,000 views
+- epilogue_dismissal/s04: weight 1.06 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.05 — 2 posts, 773 views, 3.0s watched, 13 shares+saves per 1,000 views
 - full_ride/s04: weight 1.05 — 2 posts, 948 views, 4.1s watched, 8 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.05 — 3 posts, 1321 views, 4.1s watched, 6 shares+saves per 1,000 views
-- epilogue_dismissal/s04: weight 1.05 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - talk/s02: weight 1.04 — 1 post, 1709 views, 5.7s watched, 4 shares+saves per 1,000 views
 
 **length**
@@ -30284,10 +30284,10 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - silver_and_gold/s02: weight 1.07 — 3 posts, 1293 views, 4.5s watched, 9 shares+saves per 1,000 views
 - suspended/s02: weight 1.06 — 3 posts, 426 views, 3.4s watched, 9 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.06 — 3 posts, 1276 views, 2.9s watched, 9 shares+saves per 1,000 views
+- epilogue_dismissal/s04: weight 1.06 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.05 — 2 posts, 773 views, 3.0s watched, 13 shares+saves per 1,000 views
 - full_ride/s04: weight 1.05 — 2 posts, 948 views, 4.1s watched, 8 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.05 — 3 posts, 1321 views, 4.1s watched, 6 shares+saves per 1,000 views
-- epilogue_dismissal/s04: weight 1.05 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - talk/s02: weight 1.04 — 1 post, 1709 views, 5.7s watched, 4 shares+saves per 1,000 views
 
 **length**
@@ -38594,9 +38594,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -38834,9 +38834,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39074,9 +39074,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39314,9 +39314,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39554,9 +39554,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39794,9 +39794,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40034,9 +40034,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40274,9 +40274,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40514,9 +40514,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40754,9 +40754,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40994,9 +40994,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41234,9 +41234,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41474,9 +41474,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41714,9 +41714,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41954,9 +41954,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -42194,9 +42194,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
