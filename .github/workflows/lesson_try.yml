@@ -36,7 +36,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           bash scripts/apt_install.sh espeak-ng ffmpeg
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -q kokoro soundfile
           python -u studio/lesson/lines.py out
       - env: {T: "${{ github.token }}"}
