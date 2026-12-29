@@ -57,7 +57,7 @@ class Video(Base):
             n = self.sides(b); last = max([t for t in self.cut if t <= b + 1e-6] or [0]); put(str(n), 285, 190 + (10 * max(0, 1 - (b - last) / .3) if n < 13 else 0), cnt); put('sides', 408, 58, cnt); full = {3 * 2 ** k for k in range(1, 5)}
             if n in full: put(HITS[n], 482, 42, cnt * ease((b - last) / .3), BODY, (255, 214, 150))
         put('round.', 300, 132, ease((b - P.DROP) / .12) * (1 - ease((b - P.DROP - 4) / .8)))
-        d.text((W / 2, 1500), self.credit, font=fit(self.credit, 'DejaVuSansMono-Bold.ttf', 30, 820), fill=(255, 246, 230, 240), anchor='mm')
+        d.text((W / 2, 1500), self.credit, font=fit(self.credit, 'DejaVuSansMono-Bold.ttf', 32, 860), fill=(255, 250, 240, 255), anchor='mm', stroke_width=5, stroke_fill=(24, 12, 6, 215))
         m = np.asarray(la)[..., 3].astype(np.float32) / 255; s = np.zeros_like(m)
         for y0, y1 in ((130, 560), (1440, 1560)): s[y0:y1] = np.clip(cv2.GaussianBlur(m[y0:y1], (0, 0), 14) * 1.2, 0, 1) * .5 + cv2.GaussianBlur(m[y0:y1], (0, 0), 3) * .3
         o = (img.astype(np.float32) * (1 - np.clip(s, 0, .8))[..., None]).astype(np.uint8); return np.asarray(Image.alpha_composite(Image.fromarray(o).convert('RGBA'), la).convert('RGB'))
