@@ -4942,6 +4942,89 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_jump_958477.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "jump",
+   "seed": 958477,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "t0": 35.5094,
+    "t1": 55.3054,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "chicken, garden, giant: jump 8 breaks the game"
+   },
+   "knobs": {
+    "hero": "chicken",
+    "light": "day",
+    "start": "garden",
+    "beyond": "giant",
+    "line": "jump 8 breaks the game",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNp1lVtv2mYYxxu1H2ALgS+wjUN70zYJ5MAumowQ0ouNUg72ehOlDQaiSV1WjA25aNoGYyfTRmji1ySrCoZwyqRSAuSwSYWc1BwuuuUmXVttVaWpk9KLXnWdtr02ISGdZv2w/s9Rz2sjP25rP+Wh9q8ACyC0O265hehusx487rqS/9zMWmKotnPufOeK1rTc3ulojgpC2ynQ2odqTStQfJzcDbtJXTSnNeXaTb/Mp7gJXqhqd2+EZ1jXPNocTWB+uzfBOotOXRRtS1LMfAqPoZo8qosucgnSVoA5Th2PqnnYx2udc1lDc81RVB1CdCFHV8yh7zMIJt8D0/SDM62DaFMU1kKns21wRM0L4hMhwaG5Mf3m2SF/Pps9wlbm5XZmdzvzcmv27asfa9j+6yhv9zKPn1Z0mChy8PEQCUCxNJlKL6TTi+nUAmSxH2EBYDeLVAqw/Uhq7+89ruzDZvf23qT2/lj0+D0elrOPPYV+6toVs0nXdFG3+8WrrZ8tusuQLmhu7ViaoL+CuUb/B03Z11LytZRHkZ3p7rJPUWaQeNI5kiQLSxk2QWJx0i7g7OKd+hwjAgXZFXV25RjbHGOBJi9G5xhHAT5kWs8z3bk0iIXtuSk6lkJ4zsCH0TzjXOcuPQ47eJiQHthdYkNLFM8hBcIQC5PrRE+R6+YZJMbZ+LA3R/fEUj0rm66JFUN+M1kk0EKYLDxJx5e+/ueHGX5pdHfDt77kXZvCYw7D6uKltc3AGm2Gr5Une2IZ73oG5+G5ahhr+amGF2O2nWnbzhg8csvz71r/jxdTjjxHxDmEZ5RZnz7qld9zye4NyB5UWc9oHhya+mxN6IAcKb/rErVw148T+uCQrIzmjAOykkuedbU88lVCAuU7yl+rhaWhntd3DvogD5+lf/NCcez08brTx4+JiEJS1ZJjZ5sbTc2NF4S7EDojeTdBLKk43z/7oegRo2cki1l13UHnxg/qzknq9gsb6j/7qN4Ik4/Xn9Oc+MZw4luruumypJ9QX0ekd7Fu9U1rkxsLYeobmM08uNx9M4Ak5BGnFb9NXxzE8BDZ55UXJhB1yNBBMu4QkUwuuOLIRSArxEkbm6bjKXNAsTw66XDXgE8Sh8yQ/gRJJeCdpma8/uIR8EKVos9f1Vje51/12Q8hlZGAMkIjQVoQQUYVxGV9dkUQarI1GlYZzVKjRXrVoRwm4CvSBAklzIzGpV/pdYNo130gXz5/6SqmGac0w4Sy16YIUkLtOFAOX5MO+06WMidLadWwW2q0yl8/OQXNxO8Go1VmtClmSPyQd4eHUEXGX2QoOPx6Das+bHW0ChyeE6FVEVopzHwApbhOqoIEHEYBz5XlVL2oKuKXBWHJLWkkrLqKKUoppdEi+xLT359qNXZKgkPtJV5iUjctT6NlVl7Wy8rzLR16RXSqLTgiNX6qjYQa3mtogId6NK98vqEydtSf61Zkp06WvtdCT+8F+C+QZWdP2d04AIAKwB8bCFnsHvjFgg42EAAWXHAD4dtPgUncQ0FD2AMgAOw4LqwFCgQolvJ7YGx/RwDWjnugBYQwACNi3uhD2BzW4rjQcXM+CTskJ8SiSY/YtNIQiBcLhJaiwVHLBlDZQMIkYH8dgf1EivILOypQMSc9Hn/VYNl/Acz4QMs=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_jump_886472.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "jump",
+   "seed": 886472,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 57.9494,
+    "t1": 81.35839999999999,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "pig, farm, gumballs: how high does this game go?",
+    "trial": true
+   },
+   "knobs": {
+    "hero": "pig",
+    "light": "morning",
+    "start": "farm",
+    "beyond": "gumballs",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNp9lM1TGncYx6P9BxK1TuypJE3QTA7RMCWWOBMLsqnGSWcaWBjbcWo0uOBMJ1HAXWgPJoiI7QF5W3yZqYACoo4dUZZFnRpfIi/hYDIdgTWnngQ89NLOFLe/hRjTQ5z57jOf7/N7nmd/u7+dpVZT8Qg1lyyISqbn0qspajVNZcEVT4VD5GwoHI5R8YNMNhyN+iMU4DTlG+p6yGY9udjl/SWV22ENVLFct0XOGpauJWSqYpk+efRKKzRdq1NJWcCOXv/8lZzlrOEDdrd0LrWJp66xzPWgjO/mdS1LWVNVdaYqvrv5wXKb2lVf56ypjf68u9Km28WUW62p8Eg0Ou4hWoPZcARrcUbuTaf9pmiLmWg2e2oe63mjwevO4LUB4qsBW1UvwRsgeE+J2+bjROZDIjU75LDXN0aQE/uUzYxKrAbEaui34vJpPawcktvs/Sq9RImrO0HUdwOnssttuF4vQ+34oErdrdS3RQ04vusfipHkrNc7pBM9ahFa5XafPxp/0atqEnl1IhHUqYeUAmEX6fMKBALcqtJzRLGJSMyL9/8YWuILYmRIBKvxySy1KeC0pkXfCDiQOrePc/iCJsCCpthaVvxQACyQ7Kcs6WKAOZ13SlMv08xxFHVAgSMiZ0kyHM8CBiosMJA7eE9vssdFJU5iInO4cPp+8mEYRDrxb3w+k4tHVhQ7uUQ+l6Bp+pjOeMckAaN0mabSYBR9kM/FkmM/0NRailrL0LnY63aazmVzVHpWu0+DgiOaPjqmj/KY0BybzDATgM28CLW4yPsMgyGk1hW5F6j8vecMQQGNxG3kLhat4upviquLPWe3FPW/sm0N9KGuDS17Q8vAEnZ1UfHWbii4LpT7a0/lJrLJH6nc0EABB3fJqBk0Gx/3sHc8GpnbCAcwOMDeGjd2L2skyxpg+SPGmQDI+w0rRpn73KelZ+jyA6GoT3z566ItL6ktv3DjI4ZBPFu15adcV1F254Rvcraecgpcce5GOfGdMngHVFZc4DSJvh1N8UYvN4J8hUjcRdxzEl9ybDcquKJBCeIlgx5JkxLu6OMKBhG9765Jze5QV4JXseJHnmsqF9s+BryokG6P39oA0BbzR0419/5HySg2y/w4mPxaKgu+DfBzmWcgvxbJrEUZzUfz66nkfCg570vOOZILqa1x6dYE9ocf3QaAV5uGqwMj3FG02mSoHsAY+xxjeApnm7Aa5zDXNMRmrAHqVdQDnrKzB1SVnc2QS93UC1/ZbG6est968vCzDqR6ygr1TfD2lioa66v3wl+cv1By/iL7rzet9j3h+bLSxsbS5wsNxD/rYlPZ9+0Nx+uHZyjtD5H+UHqhaMHjJLPrqbNbgKjdN9q/X1IJhrO768Y/5/QvRhgbPggue6T4oF1BgaXw/og+6CGlM3NHh3kf6YgaZhzmfm2Mua8RtyEeH97/+v5hfjUUkDscQUNHAwGWMv5Lznpxx5WS4q62sZuDyku69uKuUhGHmphkGBG65EIz8lauImCwGxObgdBum0FtQ2VukDmpMWOSaQx2oSfWKHNh75ZgtxxihhhgCwJNI+LC8Fa7XWYZllmKNQZYNyyzIuJCi1iHSKZRsQWBdd2QBYWZMhDV0DMUMqNw3yZIglUxSIL6Zwhk6QZd0Ns7ooUh8uIj3LUUZgJmNvAfyEOyag==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "offers": {
