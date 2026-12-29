@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T13:25:49.617028Z",
+  "generated_at": "2026-12-29T09:39:29.946564Z",
   "items": [
     {
       "id": "417e137e-f6b0-41d7-85dc-e319a3f11efd",
@@ -52,61 +52,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "59c87533-5dc5-4da1-9577-87f734325955",
-      "scheduled_for": "2026-12-27T12:30:00-05:00",
-      "rendered_at": "2026-12-26T09:33:46.473492Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-26/59c87533-5dc5-4da1-9577-87f734325955.mp4",
-      "caption": "the whole session of Prologue: Before as a city. every building is a track, every window is a hit\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.362,
-        "anchor_y": 0.483,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Prologue: Before – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c6e45d7b-0abc-483d-8487-794d70358d37",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the whole session of Prologue: Before as a city. every building is a track, every window is a hit\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -379,6 +324,96 @@
       ],
       "captions": {
         "instagram": "the street signs are the real track names in Prologue: Before. yes some of them are just called audio\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "149fa7d0-6061-4464-bb22-4af76814e12d",
+      "scheduled_for": "2026-12-29T19:50:00-05:00",
+      "rendered_at": "2026-12-29T09:39:29.946564Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-29/149fa7d0-6061-4464-bb22-4af76814e12d.mp4",
+      "caption": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.35,
+        "anchor_y": 0.423,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Myth of Sisyphus – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "da01e2d3-97aa-401d-bd50-0a8f40787b1a",
+      "scheduled_for": "2026-12-30T12:30:00-05:00",
+      "rendered_at": "2026-12-29T09:39:29.946564Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-29/da01e2d3-97aa-401d-bd50-0a8f40787b1a.mp4",
+      "caption": "same song, five rooms. Talk changes more than you'd think\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #mixing #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.468,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "same song, five rooms. Talk changes more than you'd think\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #mixing #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",

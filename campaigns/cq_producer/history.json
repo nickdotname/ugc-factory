@@ -5420,6 +5420,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-29T09:39:29.946564Z",
+      "item_id": "149fa7d0-6061-4464-bb22-4af76814e12d",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.35,
+        "anchor_y": 0.423,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-29T09:39:29.946564Z",
+      "item_id": "da01e2d3-97aa-401d-bd50-0a8f40787b1a",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same song, five rooms. Talk changes more than you'd think\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #mixing #newmusic",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "same song, five rooms. Talk changes more than you'd think\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #mixing #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.468,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
