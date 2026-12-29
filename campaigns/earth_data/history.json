@@ -8880,8 +8880,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-d2d7e9e0-f2ce-4c0e-ba06-6649d0ea0132",
+      "post_ids": {
+        "earth_ig": "igo-d2d7e9e0-f2ce-4c0e-ba06-6649d0ea0132"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
