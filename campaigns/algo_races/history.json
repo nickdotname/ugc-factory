@@ -5648,8 +5648,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-ec09328e-9151-443d-87d4-208fc5ef5f3d",
+      "post_ids": {
+        "races_ig": "igo-ec09328e-9151-443d-87d4-208fc5ef5f3d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
