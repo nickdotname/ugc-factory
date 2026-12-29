@@ -41,6 +41,20 @@
    "title": "The plan matters more than the motor",
    "at": "2026-12-29T00:00:00+00:00",
    "views": 29158.0
+  },
+  {
+   "id": "igo-253d0250-d74c-49f0-9405-912db1eaf164",
+   "style": "mower",
+   "title": "The fastest mower here is the one that wastes the fewest turns",
+   "at": "2026-12-29T17:30:00+00:00",
+   "views": 56328.0
+  },
+  {
+   "id": "igo-5219f537-51ff-4bef-a18e-a58d65f13d85",
+   "style": "vacuum",
+   "title": "One crumb is still a dirty floor",
+   "at": "2026-12-30T00:00:00+00:00",
+   "views": 415868.0
   }
  ]
 }
