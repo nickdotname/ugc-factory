@@ -1,114 +1,6 @@
 {
-  "generated_at": "2026-12-28T13:25:18.951887Z",
+  "generated_at": "2026-12-29T09:41:18.158237Z",
   "items": [
-    {
-      "id": "fe6ba801-6816-4978-a3a4-c4978a667684",
-      "scheduled_for": "2026-12-26T15:45:00-05:00",
-      "rendered_at": "2026-12-26T09:33:05.832564Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-26/fe6ba801-6816-4978-a3a4-c4978a667684.mp4",
-      "caption": "ASCII cover art for Epilogue: Dismissal — Close Quarters\nthe picture is code, the code is underneath\nascii cover art · album cover · ascii art · creative coding\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.268,
-        "anchor_y": 0.525,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1e6f1cfc-5672-471e-9e1c-148c960822e6",
-          "last_error": null,
-          "scheduled_for": "2026-12-30T12:05:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "1467be40-a8e0-45eb-bd2d-c286c7f35b02",
-      "scheduled_for": "2026-12-27T12:05:00-05:00",
-      "rendered_at": "2026-12-27T11:49:34.431918Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-27/1467be40-a8e0-45eb-bd2d-c286c7f35b02.mp4",
-      "caption": "the front of a house falls on him and he stands in the attic window\nBuster Keaton, Steamboat Bill, Jr., 1928. every frame redrawn in letters\n🎧 Passage (Waiting) – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.477,
-        "anchor_y": 0.254,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style stunt is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "2a069951-7400-42a8-b8b1-8d0db8a4d198",
       "scheduled_for": "2026-12-27T15:45:00-05:00",
@@ -267,6 +159,141 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "236f02b3-3b4d-4f26-b799-2c927008de69",
+      "scheduled_for": "2026-12-29T12:05:00-05:00",
+      "rendered_at": "2026-12-29T09:41:18.158237Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-29/236f02b3-3b4d-4f26-b799-2c927008de69.mp4",
+      "caption": "Van Gogh's Farmhouse in Provence from its own palette, in ASCII\nnothing added, nothing taken away\nascii art · creative coding · generative art · python art\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.326,
+        "anchor_y": 0.421,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b6ac7ce4-a462-49ce-aa37-98f99c34e068",
+      "scheduled_for": "2026-12-29T15:45:00-05:00",
+      "rendered_at": "2026-12-29T09:41:18.158237Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-29/b6ac7ce4-a462-49ce-aa37-98f99c34e068.mp4",
+      "caption": "Sudden Shower over Shin-Ōhashi Bridge, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.444,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "bbff7340-6c91-4ab8-81b1-adfed4a893a4",
+      "scheduled_for": "2026-12-29T19:25:00-05:00",
+      "rendered_at": "2026-12-29T09:41:18.158237Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-29/bbff7340-6c91-4ab8-81b1-adfed4a893a4.mp4",
+      "caption": "The Artist's Garden at Vétheuil, sorted by colour, in ASCII\nthen every mark goes home\nascii art · creative coding · generative art · python art\n🎧 Passage (Waiting) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.709,
+        "anchor_y": 0.613,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
