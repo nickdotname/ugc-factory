@@ -44,4 +44,6 @@ def tiles():
     z = b.astype(np.uint8).copy(); w = np.array([-(cs - cl)[1], (cs - cl)[0]]); w = w / np.linalg.norm(w) * 38; cv2.fillConvexPoly(z, np.round(np.array([cs + w, cl + w, cl - w, cs - w]) * 16).astype(np.int32), [float(v) for v in g], cv2.LINE_AA, 4); save(z, 'tiles_3', 'told you')
 
 
-beds(); tiles()
+if __name__ == '__main__':
+    for f in (beds, tiles):
+        if __import__('os').path.exists(f'{src}/{f.__name__}_mask.png'): f()
