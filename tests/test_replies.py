@@ -321,20 +321,20 @@ def test_own_account_only_trial_reels(tmp_path, monkeypatch):
 def test_a_generic_answer_is_tried_once_more_then_left_unsent(monkeypatch):
     said = iter(["glad you love it!", "he was tired", "FINE"])
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: next(said))
-    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=False) == "he was tired"
+    assert R.ai_reply("races_ig", "c", "why did the orange one give up", "Talk", "1", "k", song=False) == "he was tired"
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "appreciate you")
-    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k") is None      # no stock thank-you
+    assert R.ai_reply("races_ig", "c", "why did the orange one give up", "Talk", "1", "k") is None      # no stock thank-you
     assert R.ai_reply("races_ig", "c", "🔥🔥", "Talk", "1", "k") is None                          # only emoji: nothing to answer
 
 
 def test_the_song_line_comes_once_a_post(tmp_path, monkeypatch):
     now = dt.datetime(2026, 12, 24, 16, 0, tzinfo=dt.timezone.utc); ts = (now - dt.timedelta(minutes=30)).isoformat()
-    fake = FakeGraph([{"id": "s%d" % i, "text": "row %d is moving" % i, "username": "u%d" % i, "timestamp": ts} for i in range(4)], now)
+    fake = FakeGraph([{"id": "s%d" % i, "text": "why is row %d moving" % i, "username": "u%d" % i, "timestamp": ts} for i in range(4)], now)
     monkeypatch.setattr(R, "graph", fake); monkeypatch.setattr(R, "ask_model", lambda prompt, key: "that row has places to be")
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json")); monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
     monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.setenv("OPENAI_API_KEY", "k")
     R.run(now=now)
-    assert len(fake.posted) == 4 and sum("🎧" in str(m) for m in fake.posted) == 1
+    assert len(fake.posted) == 4 and sum("🎧" in str(m) for m in fake.posted) == 0     # 2026-12-29: only the passive pages name it in a chat
 
 
 def test_the_model_is_told_what_the_video_is():
@@ -362,10 +362,10 @@ def test_passive_pages_name_the_song_every_time_in_changing_words():
 def test_the_answer_comes_before_the_song(monkeypatch):
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "he has a family to think about")
     for song in (True, "again"):
-        got = R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song=song)
+        got = R.ai_reply("races_ig", "c", "why did the orange one give up", "Talk", "1", "k", song=song)
         assert got.startswith("he has a family to think about 🎧") and "Talk" in got
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "SKIP")
-    assert R.ai_reply("races_ig", "c", "the orange one gave up", "Talk", "1", "k", song="again") is None    # nothing to say: no song on its own
+    assert R.ai_reply("races_ig", "c", "why did the orange one give up", "Talk", "1", "k", song="again") is None    # nothing to say: no song on its own
 
 
 def test_replies_people_called_ai_are_not_sent(monkeypatch):
@@ -379,3 +379,33 @@ def test_replies_people_called_ai_are_not_sent(monkeypatch):
     assert R.ai_reply("petri_ig", "c", "this makes no sense", "Talk", "1", "k", about="a dish") is None        # the second look says no
     monkeypatch.setattr(R, "ask_model", lambda prompt, key: "FINE" if "CALLED or FINE" in prompt else "the dish turns under the comb")
     assert R.ai_reply("petri_ig", "c", "this makes no sense", "Talk", "1", "k", about="a dish that turns under a comb", song=False) == "the dish turns under the comb"
+
+
+def test_a_request_gets_a_yes_and_a_compliment_a_thank_you():
+    """2026-12-29, Dylan: "we need to respond like a human. Like 'on it!'"."""
+    for c in ("Do Bensonhurst", "do astoria next", "can you do the bronx", "you should do williamsburg", "part 2 pls"):
+        assert R.plain_reply(c, "1") in ("on it", "on it!"), c
+    assert R.plain_reply("Do Queens", "2", ["on it", "on it!"]) not in ("on it", "on it!", None)      # not the same words twice under a post
+    for c in ("this is so cool", "amazing"): assert R.plain_reply(c, "1") in R.THANKS, c
+    for c in ("do you even live here", "do it", "what song", "E4", "make sense", "my ex next door", "what comes next", "love this song"): assert R.plain_reply(c, "1") is None, c
+
+
+def test_we_do_not_promise_a_stranger_something_awful(monkeypatch):
+    monkeypatch.setattr(R, "ask_model", lambda p, k: "NO")
+    assert not R.fine_to_promise("do a school shooting", "k")
+    monkeypatch.setattr(R, "ask_model", lambda p, k: "YES.")
+    assert R.fine_to_promise("do bensonhurst", "k")
+
+
+def test_the_model_picks_a_line_and_never_writes_one(monkeypatch):
+    """2026-12-29: in its own words it answered "everyone in bushwick is from ohio" with "lmao at this ohioness"."""
+    say = lambda c, v, **k: (monkeypatch.setattr(R, "ask_model", lambda p, key: v), R.ai_reply("nyc_ig", "c", c, "Talk", "1", "k", about="a couch", song=False, **k))[1]
+    assert say("everyone in bushwick is from ohio", "1") == R.SAY[0] and say("everyone in bushwick is from ohio", "2.") == R.SAY[1]
+    assert say("everyone in bushwick is from ohio", "1", said=[R.SAY[0]]) == R.SAY[1]                       # not the same line twice under a post
+    for v in ("0", "lmao at this ohioness", "999", "SKIP"): assert say("everyone in bushwick is from ohio", v) is None, v
+    for c in ("is this ai", "ai slop", "are you a bot", "trump would love this"): assert say(c, "1") is None, c
+    assert R.AGREES < set(R.SAY)
+    monkeypatch.setattr(R, "ask_model", lambda p, key: p); seen = []
+    monkeypatch.setattr(R, "ask_model", lambda p, key: seen.append(p) or "0")
+    R.ai_reply("tests8_ig", "c", "its the one at the top", "Talk", "1", "k", about="a puzzle", song=False)
+    assert "ur right" not in seen[0] and "so true" not in seen[0]                                            # a puzzle: nothing that says right or wrong
