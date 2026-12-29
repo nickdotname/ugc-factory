@@ -6728,7 +6728,7 @@ this game go?: weight 1.05 — 2 posts, 130 views, 5.4s watched, 0 shares+saves 
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -7007,9 +7007,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -7369,8 +7369,8 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - Melies: weight 1.00 — 3 posts, 40 views, 3.3s watched, 6 shares+saves per 1,000 views
 - Grand Central: weight 1.00 — 1 post, 130 views, 2.5s watched, 8 shares+saves per 1,000 views
 - automobile: weight 0.99 — 1 post, 112 views, 2.6s watched, 0 shares+saves per 1,000 views
+- escalator: weight 0.98 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 - Brooklyn Bridge: weight 0.98 — 3 posts, 107 views, 2.6s watched, 9 shares+saves per 1,000 views
-- escalator: weight 0.97 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 
 **knob:stunt**
 - bridge: weight 1.04 — 1 post, 144 views, 4.7s watched, 7 shares+saves per 1,000 views
@@ -9611,10 +9611,10 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - silver_and_gold/s02: weight 1.07 — 3 posts, 1293 views, 4.5s watched, 9 shares+saves per 1,000 views
 - suspended/s02: weight 1.06 — 3 posts, 426 views, 3.4s watched, 9 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.06 — 3 posts, 1276 views, 2.9s watched, 9 shares+saves per 1,000 views
-- epilogue_dismissal/s04: weight 1.06 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.05 — 2 posts, 773 views, 3.0s watched, 13 shares+saves per 1,000 views
 - full_ride/s04: weight 1.05 — 2 posts, 948 views, 4.1s watched, 8 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.05 — 3 posts, 1321 views, 4.1s watched, 6 shares+saves per 1,000 views
+- epilogue_dismissal/s04: weight 1.05 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - talk/s02: weight 1.04 — 1 post, 1709 views, 5.7s watched, 4 shares+saves per 1,000 views
 
 **length**
@@ -10641,7 +10641,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -10932,7 +10932,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -15206,9 +15206,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15446,9 +15446,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15686,9 +15686,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15926,9 +15926,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -16166,9 +16166,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -16418,7 +16418,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -18848,7 +18848,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -19127,9 +19127,9 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -27231,7 +27231,7 @@ No posts with numbers yet.
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -27522,7 +27522,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -27813,7 +27813,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -28104,7 +28104,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -28395,7 +28395,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -28686,7 +28686,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -28977,7 +28977,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -29268,7 +29268,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -29559,7 +29559,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -29850,7 +29850,7 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - notta_problem: weight 0.98 — 27 posts, 169 views, 4.9s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s01: weight 1.08 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.07 — 4 posts, 177 views, 5.5s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.07 — 3 posts, 1793 views, 5.5s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s06: weight 1.06 — 3 posts, 1266 views, 5.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 3 posts, 1429 views, 5.7s watched, 1 shares+saves per 1,000 views
@@ -30123,10 +30123,10 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - silver_and_gold/s02: weight 1.07 — 3 posts, 1293 views, 4.5s watched, 9 shares+saves per 1,000 views
 - suspended/s02: weight 1.06 — 3 posts, 426 views, 3.4s watched, 9 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.06 — 3 posts, 1276 views, 2.9s watched, 9 shares+saves per 1,000 views
-- epilogue_dismissal/s04: weight 1.06 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.05 — 2 posts, 773 views, 3.0s watched, 13 shares+saves per 1,000 views
 - full_ride/s04: weight 1.05 — 2 posts, 948 views, 4.1s watched, 8 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.05 — 3 posts, 1321 views, 4.1s watched, 6 shares+saves per 1,000 views
+- epilogue_dismissal/s04: weight 1.05 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - talk/s02: weight 1.04 — 1 post, 1709 views, 5.7s watched, 4 shares+saves per 1,000 views
 
 **length**
@@ -30284,10 +30284,10 @@ watch the front: weight 0.96 — 1 post, 1205 views, 3.3s watched, 0 shares+save
 - silver_and_gold/s02: weight 1.07 — 3 posts, 1293 views, 4.5s watched, 9 shares+saves per 1,000 views
 - suspended/s02: weight 1.06 — 3 posts, 426 views, 3.4s watched, 9 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.06 — 3 posts, 1276 views, 2.9s watched, 9 shares+saves per 1,000 views
-- epilogue_dismissal/s04: weight 1.06 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.05 — 2 posts, 773 views, 3.0s watched, 13 shares+saves per 1,000 views
 - full_ride/s04: weight 1.05 — 2 posts, 948 views, 4.1s watched, 8 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.05 — 3 posts, 1321 views, 4.1s watched, 6 shares+saves per 1,000 views
+- epilogue_dismissal/s04: weight 1.05 — 2 posts, 1000 views, 4.6s watched, 56 shares+saves per 1,000 views
 - talk/s02: weight 1.04 — 1 post, 1709 views, 5.7s watched, 4 shares+saves per 1,000 views
 
 **length**
@@ -32616,8 +32616,8 @@ this game go?: weight 1.05 — 2 posts, 130 views, 5.4s watched, 0 shares+saves 
 - Melies: weight 1.00 — 3 posts, 40 views, 3.3s watched, 6 shares+saves per 1,000 views
 - Grand Central: weight 1.00 — 1 post, 130 views, 2.5s watched, 8 shares+saves per 1,000 views
 - automobile: weight 0.99 — 1 post, 112 views, 2.6s watched, 0 shares+saves per 1,000 views
+- escalator: weight 0.98 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 - Brooklyn Bridge: weight 0.98 — 3 posts, 107 views, 2.6s watched, 9 shares+saves per 1,000 views
-- escalator: weight 0.97 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 
 **knob:stunt**
 - bridge: weight 1.04 — 1 post, 144 views, 4.7s watched, 7 shares+saves per 1,000 views
@@ -32779,8 +32779,8 @@ this game go?: weight 1.05 — 2 posts, 130 views, 5.4s watched, 0 shares+saves 
 - Melies: weight 1.00 — 3 posts, 40 views, 3.3s watched, 6 shares+saves per 1,000 views
 - Grand Central: weight 1.00 — 1 post, 130 views, 2.5s watched, 8 shares+saves per 1,000 views
 - automobile: weight 0.99 — 1 post, 112 views, 2.6s watched, 0 shares+saves per 1,000 views
+- escalator: weight 0.98 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 - Brooklyn Bridge: weight 0.98 — 3 posts, 107 views, 2.6s watched, 9 shares+saves per 1,000 views
-- escalator: weight 0.97 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 
 **knob:stunt**
 - bridge: weight 1.04 — 1 post, 144 views, 4.7s watched, 7 shares+saves per 1,000 views
@@ -32942,8 +32942,8 @@ this game go?: weight 1.05 — 2 posts, 130 views, 5.4s watched, 0 shares+saves 
 - Melies: weight 1.00 — 3 posts, 40 views, 3.3s watched, 6 shares+saves per 1,000 views
 - Grand Central: weight 1.00 — 1 post, 130 views, 2.5s watched, 8 shares+saves per 1,000 views
 - automobile: weight 0.99 — 1 post, 112 views, 2.6s watched, 0 shares+saves per 1,000 views
+- escalator: weight 0.98 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 - Brooklyn Bridge: weight 0.98 — 3 posts, 107 views, 2.6s watched, 9 shares+saves per 1,000 views
-- escalator: weight 0.97 — 2 posts, 99 views, 2.4s watched, 5 shares+saves per 1,000 views
 
 **knob:stunt**
 - bridge: weight 1.04 — 1 post, 144 views, 4.7s watched, 7 shares+saves per 1,000 views
@@ -38594,9 +38594,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -38834,9 +38834,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39074,9 +39074,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39314,9 +39314,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39554,9 +39554,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -39794,9 +39794,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40034,9 +40034,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40274,9 +40274,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40514,9 +40514,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40754,9 +40754,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -40994,9 +40994,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41234,9 +41234,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41474,9 +41474,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41714,9 +41714,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -41954,9 +41954,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -42194,9 +42194,9 @@ No posts with numbers yet.
 - prologue/s07: weight 1.10 — 2 posts, 209000 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.09 — 2 posts, 2110 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s08: weight 1.08 — 2 posts, 46342 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.08 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 195240 views, 0.0s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.07 — 2 posts, 1831 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.07 — 2 posts, 1938 views, 0.0s watched, 0 shares+saves per 1,000 views
 - full_ride/s04: weight 1.07 — 2 posts, 29015 views, 0.0s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.07 — 2 posts, 5388 views, 0.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s04: weight 1.06 — 2 posts, 1732 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -43566,8 +43566,8 @@ No posts with numbers yet.
 - told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
 - the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
 - "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #lateni: weight 1.03 — 1 post, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
 - when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she's not wrong: weight 1.03 — 1 post, 1397 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -46313,8 +46313,8 @@ No posts with numbers yet.
 - told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
 - the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
 - "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #lateni: weight 1.03 — 1 post, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
 - when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she's not wrong: weight 1.03 — 1 post, 1397 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -46763,8 +46763,8 @@ No posts with numbers yet.
 - told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
 - the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
 - "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #lateni: weight 1.03 — 1 post, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
 - when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she's not wrong: weight 1.03 — 1 post, 1397 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -46878,458 +46878,8 @@ No posts with numbers yet.
 - told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
 - the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
 - "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #lateni: weight 1.03 — 1 post, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
 - when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:cut**
-- short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full: weight 0.99 — 9 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tight: weight 0.96 — 26 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:face**
-- round: weight 1.02 — 24 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
-- strong: weight 0.98 — 42 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- plain: weight 0.96 — 2 posts, 128 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:ink**
-- black: weight 1.08 — 16 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- white: weight 0.95 — 52 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:kind**
-- list: weight 1.00 — 1 post, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
-- friend: weight 1.00 — 12 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
-- self: weight 0.99 — 26 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- two-beat: weight 0.98 — 1 post, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pov: weight 0.93 — 1 post, 118 views, 0.0s watched, 0 shares+saves per 1,000 views
-- song: weight 0.92 — 3 posts, 120 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:line**
-- h003: weight 1.10 — 2 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h071: weight 1.06 — 1 post, 250 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h004: weight 1.06 — 2 posts, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h039: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h033: weight 1.05 — 2 posts, 768 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h034: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h075: weight 1.03 — 1 post, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h069: weight 1.03 — 1 post, 190 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h065: weight 1.03 — 1 post, 190 views, 0.0s watched, 0 shares+saves per 1,000 views
-- h037: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:look**
-- sorbet: weight 1.02 — 7 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- rainbow: weight 1.02 — 26 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
-- meadow: weight 1.01 — 4 posts, 147 views, 0.0s watched, 0 shares+saves per 1,000 views
-- dusk: weight 1.01 — 7 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- citrus: weight 0.99 — 8 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
-- spectrum: weight 0.96 — 2 posts, 128 views, 0.0s watched, 0 shares+saves per 1,000 views
-- orchid: weight 0.95 — 6 posts, 122 views, 0.0s watched, 0 shares+saves per 1,000 views
-- blush: weight 0.95 — 8 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:paper**
-- tint: weight 1.07 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-- white: weight 0.98 — 1 post, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
-- lime: weight 0.95 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- black: weight 0.95 — 2 posts, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:set**
-- card: weight 0.98 — 19 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- block: weight 0.96 — 5 posts, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-## notes_him
-
-75 posts counted (2 more are too new). Typical post: 163 views, 0.0 seconds watched.
-
-**style**
-- notes_him: weight 1.03 — 73 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-- punch_him: weight 1.01 — 1 post, 172 views, 0.0s watched, 0 shares+saves per 1,000 views
-- sign_him: weight 0.95 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**song**
-- subway_maintenance: weight 1.10 — 4 posts, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- recess_rewind: weight 1.07 — 6 posts, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog: weight 1.06 — 2 posts, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
-- passage_waiting: weight 1.02 — 3 posts, 169 views, 0.0s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 1.01 — 7 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk: weight 1.01 — 6 posts, 170 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full_ride: weight 1.01 — 4 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- epilogue_dismissal: weight 1.01 — 5 posts, 175 views, 0.0s watched, 0 shares+saves per 1,000 views
-- silver_and_gold: weight 0.99 — 3 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
-- prologue: weight 0.99 — 8 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**section**
-- subway_maintenance/s02: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
-- recess_rewind/s07: weight 1.07 — 1 post, 187 views, 0.0s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog/s02: weight 1.07 — 1 post, 192 views, 0.0s watched, 0 shares+saves per 1,000 views
-- epilogue_dismissal/s08: weight 1.07 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again/s05: weight 1.06 — 1 post, 295 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s07: weight 1.06 — 1 post, 196 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full_ride/s03: weight 1.05 — 1 post, 217 views, 0.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s02: weight 1.05 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s01: weight 1.04 — 1 post, 213 views, 0.0s watched, 0 shares+saves per 1,000 views
-- suspended/s01: weight 1.04 — 1 post, 182 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**length**
-- under 20s: weight 1.03 — 34 posts, 170 views, 0.0s watched, 0 shares+saves per 1,000 views
-- under 10s: weight 1.03 — 26 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.99 — 13 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
-- over 35s: weight 0.96 — 2 posts, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**hour posted** (shown, not learned: the publisher sets this)
-- 20:00: weight 1.06 — 28 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 16:00: weight 1.03 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 11:00: weight 1.01 — 5 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 21:00: weight 1.00 — 1 post, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 15:00: weight 1.00 — 26 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 17:00: weight 0.98 — 5 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 14:00: weight 0.97 — 4 posts, 151 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 08:00: weight 0.96 — 5 posts, 169 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**caption**
-- the boys, by how they say i love you:: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
-- we just drove around: weight 1.07 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- he was in the shower: weight 1.07 — 1 post, 187 views, 0.0s watched, 0 shares+saves per 1,000 views
-- every guy has one jacket that makes him feel unstoppable: weight 1.07 — 1 post, 192 views, 0.0s watched, 0 shares+saves per 1,000 views
-- my love language is you holding my phone while i try the same trick fo: weight 1.06 — 1 post, 295 views, 0.0s watched, 0 shares+saves per 1,000 views
-- i don't cuddle. unless it's cold. or you're warm. or it's tuesday: weight 1.06 — 1 post, 196 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #skateboarding #relatable #th: weight 1.05 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- my girl: "you'll get hurt": weight 1.05 — 1 post, 217 views, 0.0s watched, 0 shares+saves per 1,000 views
-- she said "it's me or the board": weight 1.04 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
-- just push: weight 1.04 — 2 posts, 186 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:cut**
-- short: weight 1.07 — 32 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full: weight 0.99 — 25 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tight: weight 0.97 — 18 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:face**
-- plain: weight 1.08 — 6 posts, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tall: weight 1.06 — 17 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- strong: weight 1.00 — 38 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
-- round: weight 0.96 — 13 posts, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:ink**
-- white: weight 1.06 — 62 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- black: weight 0.89 — 12 posts, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:kind**
-- list: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
-- friend: weight 1.05 — 11 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
-- two-beat: weight 1.04 — 4 posts, 185 views, 0.0s watched, 0 shares+saves per 1,000 views
-- statement: weight 1.01 — 1 post, 172 views, 0.0s watched, 0 shares+saves per 1,000 views
-- self: weight 1.01 — 29 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
-- song: weight 0.96 — 4 posts, 156 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:line**
-- m122: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m252: weight 1.07 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m248: weight 1.07 — 1 post, 187 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m010: weight 1.07 — 1 post, 192 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m086: weight 1.06 — 1 post, 295 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m052: weight 1.06 — 1 post, 196 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m103: weight 1.05 — 1 post, 217 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m018: weight 1.05 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m098: weight 1.04 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
-- m072: weight 1.04 — 1 post, 182 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:look**
-- sunup: weight 1.08 — 6 posts, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
-- meadow: weight 1.08 — 16 posts, 178 views, 0.0s watched, 0 shares+saves per 1,000 views
-- cobalt: weight 1.04 — 12 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
-- citrus: weight 1.01 — 7 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-- sunset: weight 1.00 — 4 posts, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
-- lagoon: weight 1.00 — 10 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
-- asphalt: weight 1.00 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
-- dusk: weight 0.99 — 4 posts, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-- reef: weight 0.95 — 10 posts, 158 views, 0.0s watched, 0 shares+saves per 1,000 views
-- rainbow: weight 0.91 — 4 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:paper**
-- lime: weight 1.03 — 1 post, 175 views, 0.0s watched, 0 shares+saves per 1,000 views
-- white: weight 1.02 — 3 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:set**
-- card: weight 1.08 — 26 posts, 169 views, 0.0s watched, 0 shares+saves per 1,000 views
-- block: weight 1.04 — 4 posts, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-## notes_date
-
-18 posts counted (2 more are too new). Typical post: 132 views, 0.0 seconds watched.
-
-**song**
-- prologue: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk: weight 1.04 — 4 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- suspended: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- myth_of_sisyphus: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
-- subway_maintenance: weight 0.99 — 2 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full_ride: weight 0.97 — 1 post, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters: weight 0.97 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 0.94 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog: weight 0.92 — 1 post, 117 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**section**
-- prologue/s03: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s04: weight 1.04 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s01: weight 1.04 — 1 post, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
-- suspended/s02: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- myth_of_sisyphus/s04: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again/s07: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s07: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s10: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- subway_maintenance/s02: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s03: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**length**
-- under 10s: weight 1.05 — 8 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-- under 20s: weight 1.00 — 5 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.96 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**hour posted** (shown, not learned: the publisher sets this)
-- 18:00: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 17:00: weight 1.02 — 4 posts, 127 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 15:00: weight 1.00 — 3 posts, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 08:00: weight 0.99 — 2 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 12:00: weight 0.98 — 8 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**caption**
-- just wondering: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
-- so chill: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
-- he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
-- be so serious: weight 1.04 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-- wearing the matching set for absolutely no one is self care: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- he likes my posts like he hasn't seen everything already: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
-- i'd ghost him but he's the only one who knows how i like it: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- date idea: you pay, i look good, we both win: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- no because why is this me: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:cut**
-- short: weight 1.05 — 8 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tight: weight 1.00 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full: weight 0.98 — 5 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:endcard**
-- off: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
-- on: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:face**
-- round: weight 1.05 — 6 posts, 141 views, 0.0s watched, 0 shares+saves per 1,000 views
-- plain: weight 1.04 — 4 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- strong: weight 0.94 — 6 posts, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:ink**
-- black: weight 1.08 — 2 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-- white: weight 0.98 — 14 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:kind**
-- two-beat: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- friend: weight 1.03 — 7 posts, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
-- self: weight 0.96 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:line**
-- d233: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d207: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d045: weight 1.04 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d033: weight 1.04 — 1 post, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d057: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d024: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d056: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d053: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d050: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d037: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:look**
-- sunset: weight 1.04 — 3 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
-- fuchsia: weight 1.04 — 4 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- ember: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- orchid: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
-- flamingo: weight 1.00 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-- dusk: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
-- rainbow: weight 0.99 — 1 post, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- mauve: weight 0.95 — 2 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:paper**
-- lime: weight 1.06 — 3 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- white: weight 0.99 — 2 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- black: weight 0.92 — 1 post, 117 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:set**
-- card: weight 1.04 — 5 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- block: weight 0.99 — 6 posts, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-## notes_college
-
-58 posts counted (2 more are too new). Typical post: 138 views, 0.0 seconds watched.
-
-**style**
-- notes_college: weight 1.02 — 55 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
-- punch_college: weight 0.97 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**song**
-- suspended: weight 1.10 — 3 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- passage_waiting: weight 1.10 — 3 posts, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk: weight 1.07 — 7 posts, 160 views, 0.0s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog: weight 1.07 — 2 posts, 157 views, 0.0s watched, 0 shares+saves per 1,000 views
-- subway_maintenance: weight 1.04 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- silver_and_gold: weight 1.00 — 3 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- myth_of_sisyphus: weight 1.00 — 2 posts, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
-- epilogue_dismissal: weight 1.00 — 3 posts, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
-- recess_rewind: weight 0.99 — 2 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem: weight 0.99 — 6 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**section**
-- subway_maintenance/s03: weight 1.10 — 1 post, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
-- passage_waiting/s01: weight 1.10 — 1 post, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.08 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- suspended/s04: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- prologue/s04: weight 1.06 — 1 post, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog/s03: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again/s03: weight 1.05 — 1 post, 272 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s05: weight 1.05 — 1 post, 205 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s02: weight 1.05 — 1 post, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.04 — 1 post, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**length**
-- under 10s: weight 1.03 — 29 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- under 20s: weight 1.02 — 19 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.95 — 8 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**hour posted** (shown, not learned: the publisher sets this)
-- 12:00: weight 1.03 — 27 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 17:00: weight 1.02 — 25 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 08:00: weight 1.00 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 15:00: weight 0.98 — 3 posts, 126 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**caption**
-- you're not a real college kid until you've snuck someone out past the : weight 1.10 — 1 post, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
-- present: weight 1.10 — 1 post, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
-- the carpet and everything: weight 1.08 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- he lives in the dorm across the quad and i know exactly how many steps: weight 1.08 — 2 posts, 189 views, 0.0s watched, 0 shares+saves per 1,000 views
-- the library 3rd floor is not for studying and everyone knows it: weight 1.06 — 1 post, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
-- people at every house party:: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- group project: you did the slides, i did the talking, he said "looks g: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Talk – @close__quarters #collegelife #dormlife #relatable #college: weight 1.05 — 1 post, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
-- the omelet guy knows your order, your ex and your midterm grade. he is: weight 1.05 — 1 post, 272 views, 0.0s watched, 0 shares+saves per 1,000 views
-- the parking ticket was the most committed thing anyone did for me this: weight 1.04 — 1 post, 153 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:cut**
-- short: weight 1.04 — 30 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- full: weight 1.02 — 12 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tight: weight 0.95 — 14 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:face**
-- plain: weight 1.13 — 4 posts, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tall: weight 1.04 — 10 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- strong: weight 0.97 — 13 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-- round: weight 0.97 — 29 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:ink**
-- black: weight 1.07 — 21 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- white: weight 0.98 — 35 posts, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:kind**
-- friend: weight 1.10 — 10 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
-- list: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- two-beat: weight 1.05 — 2 posts, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
-- self: weight 0.97 — 36 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- me: weight 0.97 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:line**
-- c194: weight 1.10 — 1 post, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c046: weight 1.10 — 1 post, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c204: weight 1.08 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c068: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c057: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c027: weight 1.06 — 1 post, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c054: weight 1.05 — 1 post, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c053: weight 1.05 — 1 post, 272 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c037: weight 1.05 — 1 post, 205 views, 0.0s watched, 0 shares+saves per 1,000 views
-- c015: weight 1.04 — 1 post, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:look**
-- lawn: weight 1.13 — 4 posts, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
-- mint: weight 1.08 — 6 posts, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
-- citrus: weight 1.03 — 1 post, 1427 views, 0.0s watched, 0 shares+saves per 1,000 views
-- tangerine: weight 0.99 — 14 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
-- sky: weight 0.99 — 12 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- meadow: weight 0.99 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- rainbow: weight 0.96 — 2 posts, 126 views, 0.0s watched, 0 shares+saves per 1,000 views
-- paper: weight 0.95 — 5 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- lilac: weight 0.95 — 9 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:paper**
-- white: weight 1.07 — 4 posts, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
-- lime: weight 1.03 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
-- black: weight 0.92 — 1 post, 42 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:reveal**
-- none: weight 0.98 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
-- beat: weight 0.95 — 3 posts, 122 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**knob:set**
-- card: weight 1.09 — 21 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- block: weight 1.02 — 6 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-## notes_her
-
-71 posts counted. Typical post: 132 views, 0.0 seconds watched.
-
-**style**
-- notes_her: weight 1.00 — 67 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
-- sign_her: weight 0.93 — 1 post, 28 views, 0.0s watched, 0 shares+saves per 1,000 views
-- punch_her: weight 0.93 — 1 post, 118 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**song**
-- epilogue_dismissal: weight 1.08 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
-- subway_maintenance: weight 1.07 — 4 posts, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
-- passage_waiting: weight 1.05 — 3 posts, 160 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk: weight 1.04 — 6 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
-- silver_and_gold: weight 1.01 — 3 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.01 — 11 posts, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
-- suspended: weight 0.98 — 5 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog: weight 0.98 — 2 posts, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
-- fixation: weight 0.98 — 3 posts, 128 views, 0.0s watched, 0 shares+saves per 1,000 views
-- recess_rewind: weight 0.97 — 3 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**section**
-- evil_close_quarters/s07: weight 1.07 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
-- suspended/s05: weight 1.06 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s10: weight 1.06 — 1 post, 250 views, 0.0s watched, 0 shares+saves per 1,000 views
-- subway_maintenance/s04: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s07: weight 1.04 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s02: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- passage_waiting/s05: weight 1.04 — 1 post, 160 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s06: weight 1.03 — 1 post, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
-- silver_and_gold/s03: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- prologue/s09: weight 1.03 — 1 post, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**length**
-- under 20s: weight 0.99 — 30 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.99 — 6 posts, 141 views, 0.0s watched, 0 shares+saves per 1,000 views
-- under 10s: weight 0.98 — 33 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**hour posted** (shown, not learned: the publisher sets this)
-- 14:00: weight 1.09 — 4 posts, 157 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 17:00: weight 1.04 — 5 posts, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 11:00: weight 1.04 — 5 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 13:00: weight 1.00 — 18 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 08:00: weight 1.00 — 5 posts, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 20:00: weight 0.97 — 5 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 12:00: weight 0.97 — 7 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 18:00: weight 0.96 — 1 post, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 19:00: weight 0.93 — 21 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
-
-**caption**
-- i don't need a man i need someone to hold the bag while i try things o: weight 1.10 — 2 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
-- literally me: weight 1.08 — 3 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Suspended – @close__quarters #girlhumor #relatable #latenightthought: weight 1.06 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Prologue: Before – @close__quarters #relatable #girlhumor #overthink: weight 1.06 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #girlyt: weight 1.06 — 1 post, 250 views, 0.0s watched, 0 shares+saves per 1,000 views
-- told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
-- the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
-- "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #lateni: weight 1.03 — 1 post, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
-- when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she's not wrong: weight 1.03 — 1 post, 1397 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -47778,8 +47328,458 @@ No posts with numbers yet.
 - told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
 - the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
 - "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
-- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #lateni: weight 1.03 — 1 post, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
 - when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she's not wrong: weight 1.03 — 1 post, 1397 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:cut**
+- short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full: weight 0.99 — 9 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tight: weight 0.96 — 26 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:face**
+- round: weight 1.02 — 24 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
+- strong: weight 0.98 — 42 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- plain: weight 0.96 — 2 posts, 128 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:ink**
+- black: weight 1.08 — 16 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- white: weight 0.95 — 52 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:kind**
+- list: weight 1.00 — 1 post, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
+- friend: weight 1.00 — 12 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
+- self: weight 0.99 — 26 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- two-beat: weight 0.98 — 1 post, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
+- pov: weight 0.93 — 1 post, 118 views, 0.0s watched, 0 shares+saves per 1,000 views
+- song: weight 0.92 — 3 posts, 120 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:line**
+- h003: weight 1.10 — 2 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h071: weight 1.06 — 1 post, 250 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h004: weight 1.06 — 2 posts, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h039: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h033: weight 1.05 — 2 posts, 768 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h034: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h075: weight 1.03 — 1 post, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h069: weight 1.03 — 1 post, 190 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h065: weight 1.03 — 1 post, 190 views, 0.0s watched, 0 shares+saves per 1,000 views
+- h037: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:look**
+- sorbet: weight 1.02 — 7 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- rainbow: weight 1.02 — 26 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
+- meadow: weight 1.01 — 4 posts, 147 views, 0.0s watched, 0 shares+saves per 1,000 views
+- dusk: weight 1.01 — 7 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- citrus: weight 0.99 — 8 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
+- spectrum: weight 0.96 — 2 posts, 128 views, 0.0s watched, 0 shares+saves per 1,000 views
+- orchid: weight 0.95 — 6 posts, 122 views, 0.0s watched, 0 shares+saves per 1,000 views
+- blush: weight 0.95 — 8 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:paper**
+- tint: weight 1.07 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+- white: weight 0.98 — 1 post, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
+- lime: weight 0.95 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- black: weight 0.95 — 2 posts, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:set**
+- card: weight 0.98 — 19 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- block: weight 0.96 — 5 posts, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+## notes_him
+
+75 posts counted (2 more are too new). Typical post: 163 views, 0.0 seconds watched.
+
+**style**
+- notes_him: weight 1.03 — 73 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+- punch_him: weight 1.01 — 1 post, 172 views, 0.0s watched, 0 shares+saves per 1,000 views
+- sign_him: weight 0.95 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**song**
+- subway_maintenance: weight 1.10 — 4 posts, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- recess_rewind: weight 1.07 — 6 posts, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog: weight 1.06 — 2 posts, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
+- passage_waiting: weight 1.02 — 3 posts, 169 views, 0.0s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 1.01 — 7 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk: weight 1.01 — 6 posts, 170 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full_ride: weight 1.01 — 4 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- epilogue_dismissal: weight 1.01 — 5 posts, 175 views, 0.0s watched, 0 shares+saves per 1,000 views
+- silver_and_gold: weight 0.99 — 3 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
+- prologue: weight 0.99 — 8 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**section**
+- subway_maintenance/s02: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
+- recess_rewind/s07: weight 1.07 — 1 post, 187 views, 0.0s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog/s02: weight 1.07 — 1 post, 192 views, 0.0s watched, 0 shares+saves per 1,000 views
+- epilogue_dismissal/s08: weight 1.07 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s05: weight 1.06 — 1 post, 295 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s07: weight 1.06 — 1 post, 196 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full_ride/s03: weight 1.05 — 1 post, 217 views, 0.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s02: weight 1.05 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s01: weight 1.04 — 1 post, 213 views, 0.0s watched, 0 shares+saves per 1,000 views
+- suspended/s01: weight 1.04 — 1 post, 182 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**length**
+- under 20s: weight 1.03 — 34 posts, 170 views, 0.0s watched, 0 shares+saves per 1,000 views
+- under 10s: weight 1.03 — 26 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 20-35s: weight 0.99 — 13 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
+- over 35s: weight 0.96 — 2 posts, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**hour posted** (shown, not learned: the publisher sets this)
+- 20:00: weight 1.06 — 28 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 16:00: weight 1.03 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 11:00: weight 1.01 — 5 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 21:00: weight 1.00 — 1 post, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 15:00: weight 1.00 — 26 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 17:00: weight 0.98 — 5 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 14:00: weight 0.97 — 4 posts, 151 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 08:00: weight 0.96 — 5 posts, 169 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**caption**
+- the boys, by how they say i love you:: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
+- we just drove around: weight 1.07 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- he was in the shower: weight 1.07 — 1 post, 187 views, 0.0s watched, 0 shares+saves per 1,000 views
+- every guy has one jacket that makes him feel unstoppable: weight 1.07 — 1 post, 192 views, 0.0s watched, 0 shares+saves per 1,000 views
+- my love language is you holding my phone while i try the same trick fo: weight 1.06 — 1 post, 295 views, 0.0s watched, 0 shares+saves per 1,000 views
+- i don't cuddle. unless it's cold. or you're warm. or it's tuesday: weight 1.06 — 1 post, 196 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 🎧 Evil Close Quarters – @close__quarters #skateboarding #relatable #th: weight 1.05 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- my girl: "you'll get hurt": weight 1.05 — 1 post, 217 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she said "it's me or the board": weight 1.04 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
+- just push: weight 1.04 — 2 posts, 186 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:cut**
+- short: weight 1.07 — 32 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full: weight 0.99 — 25 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tight: weight 0.97 — 18 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:face**
+- plain: weight 1.08 — 6 posts, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tall: weight 1.06 — 17 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- strong: weight 1.00 — 38 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
+- round: weight 0.96 — 13 posts, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:ink**
+- white: weight 1.06 — 62 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- black: weight 0.89 — 12 posts, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:kind**
+- list: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
+- friend: weight 1.05 — 11 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
+- two-beat: weight 1.04 — 4 posts, 185 views, 0.0s watched, 0 shares+saves per 1,000 views
+- statement: weight 1.01 — 1 post, 172 views, 0.0s watched, 0 shares+saves per 1,000 views
+- self: weight 1.01 — 29 posts, 162 views, 0.0s watched, 0 shares+saves per 1,000 views
+- song: weight 0.96 — 4 posts, 156 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:line**
+- m122: weight 1.08 — 1 post, 248 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m252: weight 1.07 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m248: weight 1.07 — 1 post, 187 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m010: weight 1.07 — 1 post, 192 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m086: weight 1.06 — 1 post, 295 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m052: weight 1.06 — 1 post, 196 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m103: weight 1.05 — 1 post, 217 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m018: weight 1.05 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m098: weight 1.04 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
+- m072: weight 1.04 — 1 post, 182 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:look**
+- sunup: weight 1.08 — 6 posts, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
+- meadow: weight 1.08 — 16 posts, 178 views, 0.0s watched, 0 shares+saves per 1,000 views
+- cobalt: weight 1.04 — 12 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+- citrus: weight 1.01 — 7 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+- sunset: weight 1.00 — 4 posts, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- lagoon: weight 1.00 — 10 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+- asphalt: weight 1.00 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- dusk: weight 0.99 — 4 posts, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+- reef: weight 0.95 — 10 posts, 158 views, 0.0s watched, 0 shares+saves per 1,000 views
+- rainbow: weight 0.91 — 4 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:paper**
+- lime: weight 1.03 — 1 post, 175 views, 0.0s watched, 0 shares+saves per 1,000 views
+- white: weight 1.02 — 3 posts, 159 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:set**
+- card: weight 1.08 — 26 posts, 169 views, 0.0s watched, 0 shares+saves per 1,000 views
+- block: weight 1.04 — 4 posts, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+## notes_date
+
+18 posts counted (2 more are too new). Typical post: 132 views, 0.0 seconds watched.
+
+**song**
+- prologue: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk: weight 1.04 — 4 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- suspended: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- myth_of_sisyphus: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
+- subway_maintenance: weight 0.99 — 2 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full_ride: weight 0.97 — 1 post, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters: weight 0.97 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 0.94 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog: weight 0.92 — 1 post, 117 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**section**
+- prologue/s03: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s04: weight 1.04 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s01: weight 1.04 — 1 post, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
+- suspended/s02: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- myth_of_sisyphus/s04: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s07: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s07: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s10: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- subway_maintenance/s02: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s03: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**length**
+- under 10s: weight 1.05 — 8 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+- under 20s: weight 1.00 — 5 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 20-35s: weight 0.96 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**hour posted** (shown, not learned: the publisher sets this)
+- 18:00: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 17:00: weight 1.02 — 4 posts, 127 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 15:00: weight 1.00 — 3 posts, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 08:00: weight 0.99 — 2 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 12:00: weight 0.98 — 8 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**caption**
+- just wondering: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
+- so chill: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
+- he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
+- be so serious: weight 1.04 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+- wearing the matching set for absolutely no one is self care: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+- he likes my posts like he hasn't seen everything already: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
+- i'd ghost him but he's the only one who knows how i like it: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- date idea: you pay, i look good, we both win: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- no because why is this me: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:cut**
+- short: weight 1.05 — 8 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tight: weight 1.00 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full: weight 0.98 — 5 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:endcard**
+- off: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
+- on: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:face**
+- round: weight 1.05 — 6 posts, 141 views, 0.0s watched, 0 shares+saves per 1,000 views
+- plain: weight 1.04 — 4 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- strong: weight 0.94 — 6 posts, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:ink**
+- black: weight 1.08 — 2 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+- white: weight 0.98 — 14 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:kind**
+- two-beat: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- friend: weight 1.03 — 7 posts, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
+- self: weight 0.96 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:line**
+- d233: weight 1.11 — 1 post, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d207: weight 1.04 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d045: weight 1.04 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d033: weight 1.04 — 1 post, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d057: weight 1.03 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d024: weight 1.02 — 1 post, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d056: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d053: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d050: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d037: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:look**
+- sunset: weight 1.04 — 3 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
+- fuchsia: weight 1.04 — 4 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- ember: weight 1.01 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- orchid: weight 1.00 — 1 post, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
+- flamingo: weight 1.00 — 3 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+- dusk: weight 1.00 — 1 post, 144 views, 0.0s watched, 0 shares+saves per 1,000 views
+- rainbow: weight 0.99 — 1 post, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- mauve: weight 0.95 — 2 posts, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:paper**
+- lime: weight 1.06 — 3 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+- white: weight 0.99 — 2 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- black: weight 0.92 — 1 post, 117 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:set**
+- card: weight 1.04 — 5 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- block: weight 0.99 — 6 posts, 123 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+## notes_college
+
+58 posts counted (2 more are too new). Typical post: 138 views, 0.0 seconds watched.
+
+**style**
+- notes_college: weight 1.02 — 55 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
+- punch_college: weight 0.97 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**song**
+- suspended: weight 1.10 — 3 posts, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- passage_waiting: weight 1.10 — 3 posts, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk: weight 1.07 — 7 posts, 160 views, 0.0s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog: weight 1.07 — 2 posts, 157 views, 0.0s watched, 0 shares+saves per 1,000 views
+- subway_maintenance: weight 1.04 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- silver_and_gold: weight 1.00 — 3 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- myth_of_sisyphus: weight 1.00 — 2 posts, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
+- epilogue_dismissal: weight 1.00 — 3 posts, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
+- recess_rewind: weight 0.99 — 2 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem: weight 0.99 — 6 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**section**
+- subway_maintenance/s03: weight 1.10 — 1 post, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
+- passage_waiting/s01: weight 1.10 — 1 post, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s04: weight 1.08 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- suspended/s04: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- prologue/s04: weight 1.06 — 1 post, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog/s03: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s03: weight 1.05 — 1 post, 272 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.05 — 1 post, 205 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s02: weight 1.05 — 1 post, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 1.04 — 1 post, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**length**
+- under 10s: weight 1.03 — 29 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- under 20s: weight 1.02 — 19 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 20-35s: weight 0.95 — 8 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**hour posted** (shown, not learned: the publisher sets this)
+- 12:00: weight 1.03 — 27 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 17:00: weight 1.02 — 25 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 08:00: weight 1.00 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 15:00: weight 0.98 — 3 posts, 126 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**caption**
+- you're not a real college kid until you've snuck someone out past the : weight 1.10 — 1 post, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
+- present: weight 1.10 — 1 post, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
+- the carpet and everything: weight 1.08 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- he lives in the dorm across the quad and i know exactly how many steps: weight 1.08 — 2 posts, 189 views, 0.0s watched, 0 shares+saves per 1,000 views
+- the library 3rd floor is not for studying and everyone knows it: weight 1.06 — 1 post, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
+- people at every house party:: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- group project: you did the slides, i did the talking, he said "looks g: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 🎧 Talk – @close__quarters #collegelife #dormlife #relatable #college: weight 1.05 — 1 post, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
+- the omelet guy knows your order, your ex and your midterm grade. he is: weight 1.05 — 1 post, 272 views, 0.0s watched, 0 shares+saves per 1,000 views
+- the parking ticket was the most committed thing anyone did for me this: weight 1.04 — 1 post, 153 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:cut**
+- short: weight 1.04 — 30 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- full: weight 1.02 — 12 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tight: weight 0.95 — 14 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:face**
+- plain: weight 1.13 — 4 posts, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tall: weight 1.04 — 10 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- strong: weight 0.97 — 13 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+- round: weight 0.97 — 29 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:ink**
+- black: weight 1.07 — 21 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- white: weight 0.98 — 35 posts, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:kind**
+- friend: weight 1.10 — 10 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
+- list: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- two-beat: weight 1.05 — 2 posts, 150 views, 0.0s watched, 0 shares+saves per 1,000 views
+- self: weight 0.97 — 36 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- me: weight 0.97 — 1 post, 121 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:line**
+- c194: weight 1.10 — 1 post, 314 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c046: weight 1.10 — 1 post, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c204: weight 1.08 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c068: weight 1.06 — 1 post, 168 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c057: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c027: weight 1.06 — 1 post, 173 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c054: weight 1.05 — 1 post, 174 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c053: weight 1.05 — 1 post, 272 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c037: weight 1.05 — 1 post, 205 views, 0.0s watched, 0 shares+saves per 1,000 views
+- c015: weight 1.04 — 1 post, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:look**
+- lawn: weight 1.13 — 4 posts, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- mint: weight 1.08 — 6 posts, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
+- citrus: weight 1.03 — 1 post, 1427 views, 0.0s watched, 0 shares+saves per 1,000 views
+- tangerine: weight 0.99 — 14 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
+- sky: weight 0.99 — 12 posts, 139 views, 0.0s watched, 0 shares+saves per 1,000 views
+- meadow: weight 0.99 — 3 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- rainbow: weight 0.96 — 2 posts, 126 views, 0.0s watched, 0 shares+saves per 1,000 views
+- paper: weight 0.95 — 5 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- lilac: weight 0.95 — 9 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:paper**
+- white: weight 1.07 — 4 posts, 149 views, 0.0s watched, 0 shares+saves per 1,000 views
+- lime: weight 1.03 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
+- black: weight 0.92 — 1 post, 42 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:reveal**
+- none: weight 0.98 — 1 post, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
+- beat: weight 0.95 — 3 posts, 122 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**knob:set**
+- card: weight 1.09 — 21 posts, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- block: weight 1.02 — 6 posts, 136 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+## notes_her
+
+71 posts counted. Typical post: 132 views, 0.0 seconds watched.
+
+**style**
+- notes_her: weight 1.00 — 67 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
+- sign_her: weight 0.93 — 1 post, 28 views, 0.0s watched, 0 shares+saves per 1,000 views
+- punch_her: weight 0.93 — 1 post, 118 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**song**
+- epilogue_dismissal: weight 1.08 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
+- subway_maintenance: weight 1.07 — 4 posts, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
+- passage_waiting: weight 1.05 — 3 posts, 160 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk: weight 1.04 — 6 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
+- silver_and_gold: weight 1.01 — 3 posts, 138 views, 0.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.01 — 11 posts, 137 views, 0.0s watched, 0 shares+saves per 1,000 views
+- suspended: weight 0.98 — 5 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog: weight 0.98 — 2 posts, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
+- fixation: weight 0.98 — 3 posts, 128 views, 0.0s watched, 0 shares+saves per 1,000 views
+- recess_rewind: weight 0.97 — 3 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**section**
+- evil_close_quarters/s07: weight 1.07 — 1 post, 167 views, 0.0s watched, 0 shares+saves per 1,000 views
+- suspended/s05: weight 1.06 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s10: weight 1.06 — 1 post, 250 views, 0.0s watched, 0 shares+saves per 1,000 views
+- subway_maintenance/s04: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s07: weight 1.04 — 1 post, 193 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s02: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- passage_waiting/s05: weight 1.04 — 1 post, 160 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s06: weight 1.03 — 1 post, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
+- silver_and_gold/s03: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- prologue/s09: weight 1.03 — 1 post, 155 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**length**
+- under 20s: weight 0.99 — 30 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 20-35s: weight 0.99 — 6 posts, 141 views, 0.0s watched, 0 shares+saves per 1,000 views
+- under 10s: weight 0.98 — 33 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**hour posted** (shown, not learned: the publisher sets this)
+- 14:00: weight 1.09 — 4 posts, 157 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 17:00: weight 1.04 — 5 posts, 145 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 11:00: weight 1.04 — 5 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 13:00: weight 1.00 — 18 posts, 134 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 08:00: weight 1.00 — 5 posts, 130 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 20:00: weight 0.97 — 5 posts, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 12:00: weight 0.97 — 7 posts, 133 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 18:00: weight 0.96 — 1 post, 124 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 19:00: weight 0.93 — 21 posts, 132 views, 0.0s watched, 0 shares+saves per 1,000 views
+
+**caption**
+- i don't need a man i need someone to hold the bag while i try things o: weight 1.10 — 2 posts, 163 views, 0.0s watched, 0 shares+saves per 1,000 views
+- literally me: weight 1.08 — 3 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 🎧 Suspended – @close__quarters #girlhumor #relatable #latenightthought: weight 1.06 — 1 post, 210 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 🎧 Prologue: Before – @close__quarters #relatable #girlhumor #overthink: weight 1.06 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
+- 🎧 Evil Close Quarters – @close__quarters #girlhumor #relatable #girlyt: weight 1.06 — 1 post, 250 views, 0.0s watched, 0 shares+saves per 1,000 views
+- told myself i'd go to bed early and then learned the entire history of: weight 1.05 — 1 post, 171 views, 0.0s watched, 0 shares+saves per 1,000 views
+- the delusion is strong today: weight 1.04 — 2 posts, 148 views, 0.0s watched, 0 shares+saves per 1,000 views
+- "we should hang out soon" is the most beautiful lie two girls can tell: weight 1.04 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- when the barista spells my name right i take it as a sign from the uni: weight 1.03 — 1 post, 140 views, 0.0s watched, 0 shares+saves per 1,000 views
+- she's not wrong: weight 1.03 — 1 post, 1397 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.00 — 34 posts, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
