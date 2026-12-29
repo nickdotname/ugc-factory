@@ -9590,6 +9590,114 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_drops_671225.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "drops",
+   "seed": 671225,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "place": "bohemia",
+    "apart": 216,
+    "km": [
+     813.544099441569,
+     1134.0704631529295,
+     2309.0
+    ],
+    "ends": [
+     [
+      53.93,
+      14.28
+     ],
+     [
+      53.97,
+      8.6
+     ],
+     [
+      45.248,
+      29.698
+     ]
+    ],
+    "t0": 3.311,
+    "t1": 30.345,
+    "trial": true
+   },
+   "knobs": {
+    "place": "bohemia",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNo9lc1y2zYUhUd6gpB6AROgsrZIUNnGIkDNdNWIAKhkuoksQnK7i2RS2iaWLT1AbY+77E+m6brTn6fruaAbzR3OFQBq7odz7lWh6wJh6qI0WZcjKaXIJfJqddzdHe2ljCdSSGNrZ5cGeZZjRcT0lDylZ5zrjILWOZ45ncmkxlumpC2cKbRWsi5yLfCu1EiU1Bl+YSJZLMOIhYz5Z6pmrPciCM6CXhDiK084rUdhECb+QMIjxpOEJ6lIsEsx+D/hOD9iammLpXuOS0JTBAg0AzT7zOVJPdfq2mErk0blxC6oNkPhi1faKK2z4royiNrOUjFJhXJKEYIgXiHnzeNWYp0n9AtSGZlLxiXqxyKLGD5yxrASRAE+IeMsIWRsBYEHBxSn+gkwSfFVJDlhMsIcsARBEqDapqXYmkKbom6q2hU16lfgOh4fq6UhWEPHdk2jjMue1SH8rNRjgiLGTjLi9dfiRTTVdTtd1uNS0a501eE0vWmLBd2tF1pmuiWuiBMsSh0xecFCWgm8OsQVRBRfxSK0hHTpVIvTXFz4LUIjRl8YhfIORG2CLATAGgU/67U0FrzGdZdAptV0gIxa11ZTIF8/nAqfr5aman+qbpyCZO8em++P/+7v8AvW1O6qrd/efsHl0CvGSO3m2NKp0MzrRS5KyIdcSDKet2UnShc4xiOP5sXiRJF7E3LcQAc7GCXZpaVAnZ0PnxlRNvmNuI5H6JWVjvRyzWrpxaL6YUVNhpTa2rpxDpqSsvP2Yd8+/fZ09RcwTXN196VtqsOu2GpT3bbV1slddkndp6SUqR4vJIpJuCSukS8+YR0XfNgLOq4OKvhKR3qxBGis60qeP+cRkfOIZ1sjJurlRzVcqFhaAWNMKnyFQ4aLyrbH/ecTzY18Xyzb6rCf3pCmr35sb6/ag+nQavfd3//sXYPOktRH7bv731ctzY08R+tZ26x/WaEBRSrHl7if3f5PJyY5Bg6uOrNP1UYSF4eBURzVKWdoIBWeh9RgEfd68fCcBy/C/ogjINDggvdGMT8f9M754HzQp+D9izjEylk4eD8dfgKFjSdKLObDrUmRz2hGvfxoC/LhqVgAdv3qZmWX++mW5mHRXj/OXW2kJN8a9c39w6pW3sNCaPv20EJ6MOY5GqqoT9NPK5qNQmalnd8/FRtjZyIu7XBjp3dPkD4EBVOiTPMELcPlG0ArziIvDWcj3otCQsO4uBDg7UW8/zp2uRp8G/cAMor7mREXov8aOcdKDK6NEaXNNiZ7Px5uVAcFTDCq6oT+UjMSMUPXHHboNRQ/ba6dcdBG0pRYHX+4J7FIII3R9zhv4MmCjJpn2k23u/Fmvf55Db3g5/mvp/XnP+IPaVya4QfMXlssigBcGI8ly9M0jYgLfxYk08jP+QmHBBTD0ox88WeQKYT/s5mCRkYbYWgWo2GFMUj/A0QZxB4=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_drops_476170.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "drops",
+   "seed": 476170,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "place": "pennsylvania",
+    "apart": 180,
+    "km": [
+     439.3,
+     956.6,
+     3705.7
+    ],
+    "ends": [
+     [
+      39.569,
+      -76.098
+     ],
+     [
+      46.815,
+      -71.194
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 48.81,
+    "t1": 67.077,
+    "trial": true
+   },
+   "knobs": {
+    "place": "pennsylvania",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNpNlE1v4zYQhmv/glhK7xtRztkWSQO9xeaHe9yNSMnoqWuLknMrsrHl9FR428S+tml2F3vtAgX6J/uS8n4YA2OGHNPz8plhKmQ6+2zf+sFU0e4eWn0tedhVtta59VsZQvNNpuAI/YpIZxSZDEdRpAl/pjSnExBmQhunrgVDZkZJJpQw+E6IJOMkSpLowpsysnc2GFwM8IkSpGExCuEp4YuRLAtOxsY+jL1l4QT71XLDc8tCVTCEujwcD4eiMlw5jbDYFs4hc3dnuXFMOp6jYMrhCBNKFco6rraNc0UOvdgy2rbKGCYEk9KW2+PxXZPnSkhXuGbxWBdb/IoSKZEgKJtmUZJZI5PUklAqdCVJ0vlJqDnCJVCKA8nYh0zir2mXMIBSgnxauNq6uuhsZaGL54rlqhPY8Qp6JZNW2y38L5iCFuCw7DNuHpAxYfi1B8qFBIuUt3oJWDTwQv4uEPdpzMMtvK5U0ozSsa+fZNQai+JRJ6gRj5UmgU5vcEpIp4FOEs6cEggBKWzFY9rh41Wtq7p0W72pC+9bhJP9Tblp0TBlczg+HOZ/3ujKadtpv7l8qoN8r4Ivb/Rd7VUbq1d2ctd47qq5//dDg58Y1963j7uHw807hNxaXKKSRuGKchAMJyAUBn3IoCvzsDpehEKXb8PPfXjC0ZUdf205+BkEnuCedrMy6OKrZrhXzPhKJsvFcL8YvlF6tS7aw/G5nexVaixfrfV2W1cOdJSpJ7elXjV65Xlpt5s/bN7Xx2IlUbybt4UyWOTS2tJugBtoMFmL9l3r3EwMM0Eo5EhGUXMGlJR6XV8az+tiMnoxAK84Y2TGojGBzN5Anb/yFr/CShK/0uevTxZfxb1R2r9icUgY3irU6ccc/zJdDG9Z9yywmR0uNT/1IRLMcFkOKzQn3geprwu+slaawk+T0841TXu4f8CD0Nhm/nh8X1YKHULN+vljfVNbAR90Gr11D5VROQ7HijBzW4n15X6dYGAyjAyjM9LL/LtBqIpGUe9FP/CiwY++i8CCxlcEPux8qs5/Tnuj2IcXPH4JP+q2eFVM9uvLt6VarfnbMFm3a8DCNA2XzM/Xc6dL+TmS4VWZKS4sryyIPv7wOzBzWQB6+9PftbBKOt1sit2jFebyqSpsW/7xsXbucl9y1d5/OuqNtBWP/PT50/is6F/FHS+8G+jEXpJYoyh0ZcnFWS/yvCh4QeN3Zx5KPKX9q1D/KO5PVTxlQQ7DOX3sXqXInH/6tfx0P39alx/+m//TKMh8s1bLRfqmhEZVH+6fW5ur9M6w3L/zGJ/0ugQpnhfQ1XIzrCtdNV5Xbi5/S2vVzje7YmvV67Q3wdZu8VSoGR+M4lrWP/5l+azpv4x7vJrc3UPs97/4CxcZJ7M0zb0uQFG5IkJG6MwRVBL0Z0ehdxaFCSJBV+zljEk8IvgmHbUXBDdAkux/gE2sFw==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
