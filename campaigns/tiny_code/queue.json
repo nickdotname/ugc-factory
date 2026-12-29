@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T09:49:02.151050Z",
+  "generated_at": "2026-12-29T11:39:24.099404Z",
   "items": [
     {
       "id": "bf1a4310-3440-441c-81e5-9ac26452623d",
@@ -326,6 +326,49 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "84b73ff1-848b-48c1-b688-da46090c72de",
+      "scheduled_for": "2026-12-30T17:19:00-05:00",
+      "rendered_at": "2026-12-29T11:39:24.099404Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-29/84b73ff1-848b-48c1-b688-da46090c72de.mp4",
+      "caption": "bauhaus colours, python loops\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #python #bauhaus #motiondesign",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.399,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
       "posts": [],
       "captions": {},
       "titles": {},
