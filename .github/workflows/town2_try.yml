@@ -7,7 +7,7 @@ on:
     branches: [town2-try]
 permissions:
   contents: write
-concurrency: {group: town2-try, cancel-in-progress: true}
+concurrency: {group: "town2-${{ startsWith(github.event.head_commit.message, 'harbour') && 'harbour' || 'sun' }}", cancel-in-progress: true}
 jobs:
   plan:
     runs-on: ubuntu-latest
