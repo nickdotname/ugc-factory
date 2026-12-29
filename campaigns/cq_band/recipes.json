@@ -22989,6 +22989,72 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s03_breakdown_703650.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 703650,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "caption": "Prologue: Before, the voice over each part.",
+    "window": [
+     71.46,
+     93.28
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS"
+    ],
+    "hits": "project",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + BASS",
+      0.0,
+      6.53
+     ],
+     [
+      "VOCALS + DRUMS",
+      6.53,
+      13.1
+     ],
+     [
+      "FULL MIX",
+      13.1,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "G0": -1.8,
+     "G1": -1.4
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ember",
+    "look": "bedroom",
+    "order": "bass-drums-vocals",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNrd1FEOgyAMAFB7A1ouIK0XoHABI97/SqPqCH+bmcvMmoaQxlhfigxDF4AY8AgHPK2llLTkVAqOAA4HB3vCSPsGA+FIcKweI1mFhaJg9MjMkYJKiPaAVYKnutqG+mxv3tK+xFrPOFwSF7p0d8nm8nzSRZxEa2Ycv+EqvavW3nZZdK7T80JvsEUZ3a1c8nTZOWT1/+JiluMcajuH4T6uNfWurvUrV6rR5qVL1vnkvEisb/1JzfW8TH7ukiyHSyR6XSad/ccuuMO8JOV2b2wuusB1ZmQPCBpu/A==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
