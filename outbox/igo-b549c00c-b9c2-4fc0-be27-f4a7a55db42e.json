@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Prologue: Before \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "short enough to read before the drop\ncreative coding \u00b7 generative art \u00b7 python \u00b7 numpy\n\ud83c\udfa7 Prologue: Before \u2013 @close__quarters #creativecoding #generativeart #mathart #python",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 2000,
+  "created_at": "2026-12-29T17:00:06.101106+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+  "id": "igo-b549c00c-b9c2-4fc0-be27-f4a7a55db42e",
+  "scheduled_for": "2027-01-02T12:55:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-28/215649dc-c1b5-4807-8a93-7cc4c993f783.mp4",
+  "video_volume": null
+}
