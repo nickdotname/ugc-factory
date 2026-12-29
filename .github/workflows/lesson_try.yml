@@ -18,8 +18,9 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'E'
           import json, os, re
-          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('voice', 'stills', 'film') else 'none'; jobs = []; nums = [x for x in w[1:] if re.fullmatch(r'\d+', x)]
+          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('voice', 'stills', 'film', 'slate') else 'none'; jobs = []; nums = [x for x in w[1:] if re.fullmatch(r'\d+', x)]
           if what == 'stills': f = w[1].split(','); assert all(x.isdigit() for x in f); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]; nums = [x for x in w[2:] if x.isdigit()]
+          if what == 'slate': f = w[1].split(','); assert all(x.isalnum() for x in f); jobs = [' '.join(f[i::3]) for i in range(min(3, len(f)))]; nums = [x for x in w[2:] if x.isdigit()]
           if what == 'film':
               n = json.load(open('studio/lesson/film.json'))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = max(1, round((b - a) / 36)); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:])]
           nums += ['50', '16'][len(nums):]
@@ -43,7 +44,7 @@ jobs:
         run: bash studio/lesson/publish.sh voice
   draw:
     needs: plan
-    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film'
+    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film' || needs.plan.outputs.what == 'slate'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -57,6 +58,7 @@ jobs:
       - run: |
           set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy opencv-python-headless pillow scikit-image
+          if [ "${{ needs.plan.outputs.what }}" = slate ]; then for s in ${{ matrix.frames }}; do case $s in lesson*) W="film.py --blur 0 --frames ${s#lesson}";; *) W="slate.py --scene $s";; esac; python3 studio/lesson/$W --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E "@@|rror|File|line"; done; exit 0; fi
           python3 studio/lesson/film.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E "@@|Error|error|File|line"
           ls -la out
       - env: {T: "${{ github.token }}"}
