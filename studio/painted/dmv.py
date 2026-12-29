@@ -55,3 +55,18 @@ def camera(on=0.):
     return join([box((0, 0, 0), (.16, .13, .12), INK, .6, sub=2), tube([(0, -.12, 0), (0, -.24, 0)], (.085, .095), CYAN2, 16, .5), ball((0, -.235, 0), (.075, .03, .075), mix(CYAN, PALE, on), 16, .4, .3 + 4 * on), box((0, -.02, .16), (.10, .06, .045), BUTTER, .5, .2 + 5 * on)] + [tube([(0, 0, -.12), (.32 * np.cos(a), .32 * np.sin(a), -1.35)], .016, INK, 6, .4) for a in (.4, 2.5, 4.6)])
 def chair4(): return join([box((0, 0, .46), (.24, .24, .035), MAG, .7, D=(1, 0, 0), sub=3), box((0, .24, .78), (.24, .03, .26), MAG, .7, sub=3)] + [tube([(x, y, .45), (x * 1.1, y * 1.1, 0)], .016, PALE, 6, .4) for x in (-.2, .2) for y in (-.2, .2)])
 def ticket(): return join([box((0, 0, 0), (.055, .004, .075), PALE, .4, .15), box((.004, -.006, 0), (.009, .002, .045), MAG, .25, .5), box((.004, -.006, -.042), (.026, .002, .007), MAG, .25, .5), box((-.008, -.006, .034), (.013, .002, .007), MAG, .25, .5)])
+
+
+# ---- sung words, as painted letters ----------------------------------------------------------------------------------------
+_W = {}
+def word(txt, C=BUTTER, back=INK):
+    """A word as a solid thing, 1 high, its middle at 0, read from -y; an ink shadow stands behind it. -> mesh, width"""
+    if (txt, tuple(C)) in _W: return _W[txt, tuple(C)]
+    import os
+    from PIL import Image, ImageDraw, ImageFont
+    from scipy.ndimage import gaussian_filter
+    from skimage.measure import marching_cubes
+    n = 46; f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'Inter-Bold.otf'), n); x0, y0, x1, y1 = f.getbbox(txt); a, d = f.getmetrics(); W = x1 - x0 + 16; H = a + d + 16; im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).text((8 - x0, 8), txt, font=f, fill=255); m = np.asarray(im, 'f4') / 255; o = []
+    for g, y, col, e in ((m, 0., C, .95), (np.clip(gaussian_filter(m, 2.6) * 4.5, 0, 1), .13, back, 0.)):
+        v = np.zeros((W, 7, H), 'f4'); v[:, 2:5] = gaussian_filter(g, .6)[::-1].T[:, None]; V, F, _, _ = marching_cubes(v, .5); V = (V - [W / 2, 3, H * .47]) / n; V[:, 1] = V[:, 1] * .8 + y; o.append(Mesh(V, F[:, ::-1], col, (1, 0, .15), .30, e))
+    r = _W[txt, tuple(C)] = (join(o), (x1 - x0) / n); return r

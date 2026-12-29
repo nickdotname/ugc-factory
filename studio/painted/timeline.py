@@ -22,11 +22,11 @@ elif EP == '3':                                                # the network. Wh
              ('g4', 'sam', .60, "So AI was always going to happen?"), ('m5', 'old', .40, "Somebody was always going to plug it in."), ('g5', 'sam', .60, "Is it going to take my job?"), ('m6', 'old', .45, "What is your job?"), ('g6', 'sam', .60, "I send emails. About the other emails."), ('m7', 'old', .85, "Let it have that."),
              ('g7', 'sam', 1.20, "Then what am I for?"), ('m8', 'old', .90, "The roots never asked me that. You're the part that asks."), ('m9', 'old', 1.60, "Look down.")]
     HUSH = .9
-elif EP == '4':                                                # the DMV. "Please have a seat. We have a lot to discuss": the song says it
-    SONG, S_IN, S_BAR, S_END = 'suspended', 7.36, 8.12, 22.95
-    LINES = [('c1', 'gran', .45, "Number one."), ('g1', 'man', .45, "Finally. I've been here since nine."), ('c2', 'barber', .40, "You've been here since the beginning."), ('g2', 'man', .60, "I just need to renew my license."), ('c3', 'mom', .45, "Which one?"), ('g3', 'man', 1.30, "Those aren't me."), ('c4', 'kid', .35, "Not at the same time."),
-             ('g4', 'man', .80, "Can she hurry up?"), ('c5', 'mom', .35, "Be nice. You're her next."), ('g5', 'man', 1.90, "The guy who cut me off this morning?"), ('c6', 'barber', .40, "You. You were late."), ('g6', 'man', 1.80, "What about my dad?"), ('c7', 'dad', .90, "Not yet. You'll see how tired he was."), ('c8', 'gran', 1.90, "Look here, please.")]
-    HUSH = 1.0
+elif EP == '4':                                                # the DMV. The song says it: "now you coming back ... story repeats itself ... gives you an insane lens" (all four lines confirmed, 1.0)
+    SONG, S_IN, S_BAR, S_END = 'suspended', 16.19, 16.97, 26.20
+    LINES = [('c1', 'gran', .45, "Number one."), ('g1', 'man', .45, "Finally. I've been here since nine."), ('c2', 'barber', .40, "You've been here since the beginning."), ('g2', 'man', .55, "I just need to renew my license."), ('c3', 'mom', .45, "Which one?"), ('g3', 'man', 1.20, "Those aren't me."), ('c4', 'kid', .35, "Not at the same time."),
+             ('g4', 'man', .75, "Can she hurry up?"), ('c5', 'mom', .35, "Be nice. You're her next."), ('g6', 'man', 1.75, "What about my dad?"), ('c7', 'dad', .85, "Not yet. You'll see how tired he was."), ('c8', 'gran', 1.60, "Look here, please.")]
+    HUSH = .8
 elif EP == 'dinner':                                                       # the dinner. The roast speaks to him alone; what he answers, they take for an answer to them
     SONG, S_IN, S_BAR, S_END = 'talk', 15.12, 15.12, 28.89      # one bar of breath in, then the drums; "I go to talk" at 23.75
     LINES = [('r1', 'roast', .45, "You look tired."), ('s1', 'son', .60, "I'm fine."), ('m1', 'mom', .35, "Nobody asked, honey."), ('m2', 'mom', .35, "Potatoes?"), ('r2', 'roast', .40, "Do you ever feel invisible?"), ('s2', 'son', .60, "Just a little."),
@@ -41,5 +41,5 @@ for i, who, gap, text in LINES:
 DROP = round((t + HUSH) * FPS) / FPS; END = DROP + S_END - S_IN; N = round(END * FPS); at = lambda s: DROP + s - S_IN      # at: a moment of the song on the film's clock
 try: BEATS = [at(b) for b in json.load(open(os.path.join(HERE, '..', 'songs', SONG, 'song.json')))['beat_times'] if S_IN - .01 <= b <= S_END + .02]
 except OSError: BEATS = []
-BARS = BEATS[::4]
+BARS = [b for b in BEATS if min(abs(b - at(S_BAR) - k) for k in [4 * q * (BEATS[-1] - BEATS[0]) / max(1, len(BEATS) - 1) for q in range(12)]) < .06] if EP == '4' else BEATS[::4]
 if __name__ == '__main__': print('drop %.2f end %.2f' % (DROP, END), N); [print(k, v) for k, v in T.items()]; print([round(b, 2) for b in BARS])

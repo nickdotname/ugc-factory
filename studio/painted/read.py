@@ -21,8 +21,8 @@ _N = {'a': "Is there any signal out here? I've got one bar.", 'b': "So who inven
 _D = {'a': "There has been signal here for four hundred million years. That's me.", 'b': "Nobody invents it. Things that connect, connect.", 'c': "First, cells. Then roots. Then cities. Then the thing in your hand.", 'd': "Somebody was always going to plug it in. What is your job?", 'e': "Let it have that.", 'f': "The roots never asked me that. You're the part that asks.", 'g': "Look down."}
 THREE = {'kid': _N, 'deep': _D}; SET.update(kid=dict(ex=(.5, .6, .55, .7), cfg=(.4, .35, .45, .35), pace=3.3), deep=dict(ex=(.4, .55, .45, .6), cfg=(.4, .35, .45, .35), pace=2.7))
 # episode 4, the DMV: the clerk is somebody else every time, so the clerk is five voices
-FOUR = {'blue': {'a': "Finally. I've been here since nine.", 'b': "I just need to renew my license.", 'c': "Those aren't me.", 'd': "Can she hurry up?", 'e': "The guy who cut me off this morning?", 'f': "What about my dad?"},
-        'elder': {'a': "Number one.", 'b': "Look here, please."}, 'suit': {'a': "You've been here since the beginning.", 'b': "You. You were late."}, 'woman': {'a': "Which one?", 'b': "Be nice. You're her next."},
+FOUR = {'blue': {'a': "Finally. I've been here since nine.", 'b': "I just need to renew my license.", 'c': "Those aren't me.", 'd': "Can she hurry up?", 'f': "What about my dad?"},
+        'elder': {'a': "Number one.", 'b': "Look here, please."}, 'suit': {'a': "You've been here since the beginning."}, 'woman': {'a': "Which one?", 'b': "Be nice. You're her next."},
         'kid': {'a': "Not at the same time."}, 'hush': {'a': "Not yet. You'll see how tired he was."}}
 SET.update(woman=dict(ex=(.5, .65, .6, .75), cfg=(.4, .35, .45, .3), pace=3.2), hush=dict(ex=(.35, .5, .4, .55), cfg=(.45, .35, .4, .3), pace=2.5))
 TWO = {'guy_soft': _G, 'calm': _R, 'suit': _B, 'blue': _B}
