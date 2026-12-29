@@ -17,8 +17,9 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re
-          w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film', w[0]) and re.fullmatch(r'[\d,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
-          if w[0] == 'stills': f = w[1].split(','); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]
+          w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film|illus', w[0]) and re.fullmatch(r'[\w,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
+          if w[0] == 'illus': jobs = w[1].split(',')
+          elif w[0] == 'stills': f = w[1].split(','); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]
           else: a, b = map(int, w[1].split('-')); K = min(12, b - a + 1); e = [round(a + (b + 1 - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y - 1) for x, y in zip(e, e[1:])]
           print('jobs=' + json.dumps(jobs)); print('scale=' + w[2]); print('spp=' + w[3])
           P
@@ -38,12 +39,13 @@ jobs:
       - run: |
           set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy opencv-python-headless
-          time python3 -W ignore studio/earclub/scene.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --prof 1 --out out 2>&1 | grep -E --line-buffered "@@|Error|error|File|line"
+          F='${{ matrix.frames }}'; X=studio/earclub/scene.py; [[ "$F" =~ ^[a-z] ]] && X=studio/earclub/everyday.py
+          time python3 -W ignore $X --frames "$F" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --prof 1 --out out 2>&1 | grep -E --line-buffered "@@|Error|error|File|line"
       - name: to earclub-out
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true; mkdir -p up
-          if [[ '${{ matrix.frames }}' == *-* ]]; then A=$(ls out | head -1 | tr -dc 0-9); ffmpeg -v error -y -framerate 30 -start_number $((10#$A)) -i out/f%04d.jpg -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p "up/c$A.mp4"; else cp out/*.jpg up/; fi
+          if [[ '${{ matrix.frames }}' =~ ^[0-9]+-[0-9]+$ ]]; then A=$(ls out | head -1 | tr -dc 0-9); ffmpeg -v error -y -framerate 30 -start_number $((10#$A)) -i out/f%04d.jpg -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p "up/c$A.mp4"; else cp out/* up/; fi
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           for i in 1 2 3 4 5 6 7 8; do
             rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch earclub-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b earclub-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }

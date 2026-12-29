@@ -31,8 +31,8 @@ def pitch_colour(u):
 def gummy(name, clear):
     g = Mat(name); oi = g('ShaderNodeObjectInfo'); c, a = oi.outputs['Color'], oi.outputs['Alpha']
     fres = g('ShaderNodeLayerWeight', Blend=.35).outputs['Facing']
-    g.set(Base_Color=g.mix(.08, c, (1, .9, .85, 1)), Roughness=.13, Transmission_Weight=.6 if clear else 0, IOR=1.22, Subsurface_Weight=.5 if clear else 0, Subsurface_Radius=(.5, .3, .25), Subsurface_Scale=.35, Coat_Weight=.6, Coat_Roughness=.05,
-          Emission_Color=c, Emission_Strength=g.math('ADD', .05, g.math('MULTIPLY', g.math('MULTIPLY', a, g.math('ADD', .35, fres)), .85)))
+    g.set(Base_Color=g.mix(.08, c, (1, .9, .85, 1)), Roughness=.13, Transmission_Weight=.6 if clear else 0, IOR=1.22, Subsurface_Weight=.0, Subsurface_Radius=(.5, .3, .25), Subsurface_Scale=.35, Coat_Weight=.6 if clear else 0, Coat_Roughness=.05,
+          Emission_Color=c, Emission_Strength=g.math('ADD', .05, g.math('MULTIPLY', g.math('MULTIPLY', a, g.math('ADD', .35, fres)), .42)))
     return g
 
 
@@ -48,10 +48,31 @@ def materials():
     return [g.m, k.m, h.m, w.m, b.m, t.m, p.m, l.m, y.m, d.m, e.m], [g2.m, k.m, h.m, w.m, b.m, t.m, p.m, l.m, y.m, d.m, e.m]
 
 
+def field(n, seed, cells, octaves):
+    """Smooth noise that tiles, 0 to 1."""
+    q = np.random.default_rng(seed); x = np.arange(n) / n; out = np.zeros((n, n)); amp = 1.0
+    for _ in range(octaves):
+        g = q.uniform(size=(cells, cells)); u = x * cells; i = np.floor(u).astype(int); f = u - i; f = f * f * (3 - 2 * f); a, b = i % cells, (i + 1) % cells
+        top = g[a][:, a] * (1 - f) + g[a][:, b] * f; bot = g[b][:, a] * (1 - f) + g[b][:, b] * f; out += amp * (top * (1 - f[:, None]) + bot * f[:, None]); cells *= 2; amp *= .52
+    return (out - out.min()) / (out.max() - out.min())
+
+
 def flesh():
-    m = Mat('flesh'); v = m.coords((1, 1, 1), shift=False); n1 = m.noise(v, .9, 6, .6); n2 = m.noise(v, 5.5, 4, .55); n3 = m('ShaderNodeTexVoronoi', Vector=v, Scale=3.2).outputs['Distance']
-    col = m.ramp(n1, (.28, '#1d0a3a'), (.52, '#4d1150'), (.76, '#a02a62'))
-    m.set(Base_Color=col, Roughness=.32, Coat_Weight=.7, Coat_Roughness=.18, Normal=m.bump(m.math('ADD', m.math('MULTIPLY', n2, .6), m.math('MULTIPLY', n3, .5)), .5, .09)); return m.m
+    """Wet and veined. Two drawn pictures, not noise worked out at every ray: this material fills most of the frame."""
+    n = 1024; c = field(n, 5, 4, 6); h = .65 * field(n, 6, 14, 5) + .35 * (1 - np.abs(2 * field(n, 7, 7, 3) - 1)) ** 3; m = Mat('flesh'); uv = m('ShaderNodeTexCoord').outputs['UV']; tx = []
+    st = [(0, '#160833'), (.42, '#330d4a'), (.62, '#5e1558'), (1, '#b83468')]; lin = np.array([srgb(k)[:3] for _, k in st]); col = np.stack([np.interp(c, [p for p, _ in st], lin[:, k]) for k in range(3)], -1)
+    for name, a in (('fc', col), ('fh', np.repeat(h[..., None], 3, -1))):
+        i = bpy.data.images.new(name, n, n, float_buffer=True); i.colorspace_settings.name = 'Non-Color'; i.pixels.foreach_set(np.concatenate([a, np.ones((n, n, 1))], -1).astype(np.float32).ravel()); i.pack(); t = m('ShaderNodeTexImage', Vector=uv); t.image = i; tx.append(t.outputs[0])
+    m.set(Base_Color=tx[0], Roughness=.3, Coat_Weight=.5, Coat_Roughness=.18, Normal=m.bump(tx[1], .55, .12)); return m.m
+
+
+def unwrap(bm):
+    """The picture laid round the axis: 9 to a turn, one to every 5 units outward or up."""
+    L = bm.loops.layers.uv.new('uv')
+    for f in bm.faces:
+        a0 = math.atan2(f.verts[0].co.y, f.verts[0].co.x)
+        for l in f.loops:
+            p = l.vert.co; a = math.atan2(p.y, p.x); a += 2 * math.pi * round((a0 - a) / (2 * math.pi)); l[L].uv = (a / (2 * math.pi) * 9, (math.hypot(p.x, p.y) + p.z) / 5)
 
 
 # ------------------------------------------------------------------ one cell, in five faces
@@ -151,8 +172,8 @@ def place():
         k = min(len(a), len(b)); oa, ob = len(a) - k, len(b) - k      # rows differ in length where the well and the wall begin: join them from the far end
         if len(a) != len(b) and len(a) < len(b): ob = 0
         for i in range(k - 1): bm.faces.new((a[oa + i], b[ob + i], b[ob + i + 1], a[oa + i + 1])).smooth = True
-    me = bpy.data.meshes.new('shell'); bm.to_mesh(me); bm.free(); fl = flesh(); obj('shell', me, [fl])
-    bm = bmesh.new(); lathe(bm, [(.01, -.35), (1.2, -.4), (2.6, -.5), (4.5, -.75), (7.5, -1.0)], 64, 0); me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free(); obj('floor', me, [fl])
+    unwrap(bm); me = bpy.data.meshes.new('shell'); bm.to_mesh(me); bm.free(); fl = flesh(); obj('shell', me, [fl])
+    bm = bmesh.new(); lathe(bm, [(.01, -.35), (1.2, -.4), (2.6, -.5), (4.5, -.75), (7.5, -1.0)], 64, 0); unwrap(bm); me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free(); obj('floor', me, [fl])
     strips = []; m = Mat('strip'); oi = m('ShaderNodeObjectInfo'); m.set(Base_Color=oi.outputs['Color'], Roughness=.3, Emission_Color=oi.outputs['Color'], Emission_Strength=m.math('ADD', .25, m.math('MULTIPLY', oi.outputs['Alpha'], 5.0)))
     M = 96
     for i in range(M):      # the lit lip of every terrace, a note a piece
@@ -194,10 +215,10 @@ slow[H, :int(D * FPS)] = 0
 
 W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; W.node_tree.nodes['Background'].inputs[0].default_value = (.030, .012, .060, 1); W.node_tree.nodes['Background'].inputs[1].default_value = 1.0
 lamp('AREA', (0, 2, 19), (0, 0, 0), 2600, (1, .62, .70), 9); lamp('AREA', (-13, -7, 11), (0, 2, 1), 1500, (.35, .5, 1), 5); lamp('AREA', (12, 9, 13), (0, 2, 1), 1500, (1, .45, .25), 5)
-HL = lamp('AREA', (hx - 2.2, hy - 4.2, 4.6), (hx, hy, 1.2), 170, (1, .86, .76), 1.6); lamp('AREA', (hx + 2.6, hy + 2.6, 3.4), (hx, hy, 1.2), 120, (.45, .6, 1), 1.0)
+HL = lamp('AREA', (hx - 2.2, hy - 4.2, 4.6), (hx, hy, 1.2), 260, (1, .86, .76), 1.6); lamp('AREA', (hx + 2.6, hy + 2.6, 3.4), (hx, hy, 1.2), 120, (.45, .6, 1), 1.0)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link(cam); S.camera = cam; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24; cam.data.dof.use_dof = True
 R = S.render; R.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = A.spp; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.denoising_prefilter = 'NONE'; S.cycles.denoising_quality = 'FAST'
-S.cycles.max_bounces = 7; S.cycles.transmission_bounces = 5; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 3; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4
+S.cycles.max_bounces = 5; S.cycles.transmission_bounces = 5; S.cycles.diffuse_bounces = 1; S.cycles.glossy_bounces = 2; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4
 R.resolution_x, R.resolution_y, R.resolution_percentage = 1080, 1920, A.scale; R.use_persistent_data = True; R.image_settings.file_format = 'JPEG'; R.image_settings.quality = 97
 S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = 0
 
@@ -260,5 +281,5 @@ for f in fr:
     pose(f); R.filepath = p
     if A.prof and f == fr[0]:      # where the time goes
         def T(w): q = time.time(); bpy.ops.render.render(write_still=False); print('@@ prof', f, w, round(time.time() - q, 1), flush=True)
-        T('as it is'); S.cycles.use_denoising = False; T('no denoise'); S.cycles.samples = 4; T('4 spp, no denoise'); S.cycles.samples = A.spp; S.cycles.use_denoising = True
+        R.use_persistent_data = False; T('fresh'); S.cycles.samples = 4; T('4 spp'); S.cycles.samples = A.spp; S.cycles.use_denoising = False; T('no denoise'); S.cycles.use_denoising = True; R.use_persistent_data = True
     q = time.time(); bpy.ops.render.render(write_still=True); print('@@ frame', f, round(time.time() - q, 1), 's', flush=True)
