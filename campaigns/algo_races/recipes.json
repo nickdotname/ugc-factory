@@ -7227,6 +7227,59 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "full_ride",
+   "file": "full-ride_s02_fight_693711.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "fight",
+   "seed": 693711,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "t0": 29.4758,
+    "t1": 48.2031,
+    "beats": 49,
+    "land": 44,
+    "rounds": 6735,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "walk",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "bfs": 0.2008,
+     "dfs": 0.1553,
+     "spiral": 0.1727,
+     "walk": 0.1651,
+     "levy": 0.265
+    }
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-walk-levy",
+    "shape": "circle",
+    "start": "cross",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrF1U9v0zAUAPD1G8zuF1jecyaOTeyU69okFARI0CZt6Q0GVUN3YRVUHeoBhlRNXGFF/DkhWsHghNCAK7sgce0BiQ+DHTtduU3iEMkHWy9+9i+Jn9fWC2v/tsI6Keg+AR4EvIq8QuSQEEotoBYlKkqIRS3Z3zAhOSQ6JPsOEAupQ1UIBfcF54Js6FlAAPSsQppE9uVycimZGVwuH5DpwKEUEF2kOj+gSf4f7awuVh7cPHW5AWP10LjUNlA+mYag6CJksyhG9NwAVl1W6mJhni7ApcuNz3/ZR+Mq2sGwbd/KXOhR59Tl1YNIfiPtsqfelc+BeRurrphX8nIBcLZ0+a0bi5lnXKwcHyThbuYSbfve0oWjd9Mhd/WsYnneuvqjWzIu5oCbfS/BRW4uIeSKxpX0F0dtWjKuB++T5uOWOkSEguht7obsOqbnyxvN5i+Cqp6F5fnr8cnEuCgLbkdgGZfvB/XcXO7SdXdn8bHTuKZC4NUOvyXd5wmVLsp41NscNGuPhApx5fpVO6QlRRbNr2/GJx8q5hetNWdDF5TLDlnke9EFamG+rmhvZ/Gps61dl/rT7w8n86dq80U7epK0Xx69ehurUNg+OP75p3OMW8rVm/xedV3sKhfRroYfBjGv5+FaqWzRqF8P0UrXhcvj+8+YrOf6P/Qbnt9g7lYaCmvxtu/rukHonf1I2BU/q6IIVZ4mJEV5uCREXQpyA2ltRKxkdQk9OUxvirO2v2Zmw+A=",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -7837,7 +7890,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "sides": 2,
    "race2": null,
@@ -7869,8 +7922,8 @@
    "mazedash": 5,
    "vacuum": null,
    "league": 0,
-   "mower": 6,
-   "plow": 6,
+   "mower": null,
+   "plow": null,
    "poolbot": 6,
    "sweeper": 6,
    "windows": 6,
@@ -7889,6 +7942,8 @@
   "winners": [
    "downhill",
    "fight",
+   "mower",
+   "plow",
    "race",
    "race2",
    "vacuum"
