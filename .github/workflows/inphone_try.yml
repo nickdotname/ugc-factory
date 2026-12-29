@@ -49,7 +49,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
-          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
           mkdir -p out; CQ_FACT_SUB=4 python3 -u studio/inphone_video.py ${{ needs.plan.outputs.film }} out/part${{ matrix.k }}.mp4 --part ${{ matrix.k }}/${{ needs.plan.outputs.n }}
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.k }}", path: out, retention-days: 2, if-no-files-found: error}
@@ -69,7 +69,7 @@ jobs:
         run: |
           mkdir -p out
           if [ "$WHAT" = read ]; then cp -r in/read/. out/; else
-            bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+            bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
             cp in/*/*.mp4 .; python3 studio/inphone_video.py "$FILM" "out/$FILM.mp4" --join "$(seq -s, 0 $((N-1)) | sed 's/[0-9]\+/part&.mp4/g')"
             pip install -q faster-whisper && python3 -c "
           from faster_whisper import WhisperModel

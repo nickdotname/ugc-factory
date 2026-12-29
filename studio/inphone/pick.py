@@ -3,7 +3,8 @@
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
-PICK = {'waiting': {'driving': ('blue-c2', 0, 3), 'double': ('woman-a2', 0, 4), 'ohno': ('blue-a0', 7, 8), 'know': ('woman-a2', 5, 6), 'typing': ('blue-b1', 0, 3), 'stopped': ('woman-b2', 0, 1)}}
+PICK = {'chair': {'every': ('suit-a1', 0, 4), 'hamper': ('suit-a1', 5, 9), 'dont': ('suit-b2', 2, 2)},
+        'waiting': {'driving': ('blue-c2', 0, 3), 'double': ('woman-a2', 0, 4), 'ohno': ('blue-a0', 7, 8), 'know': ('woman-a2', 5, 6), 'typing': ('blue-b1', 0, 3), 'stopped': ('woman-b2', 0, 1)}}
 
 
 def main(d, film):
