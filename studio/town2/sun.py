@@ -2,7 +2,7 @@
     python studio/town2/sun.py --frames 0,90 --scale 50 --spp 12 --out DIR        frames 0-24: one piece of film
 Times, words and mouths: sun.json (sound.py writes it). The people, rooster and farmer are the kit of the hen and The Lesson (studio/lesson).
 +x is towards us. The last frame runs into the first."""
-import json, os, sys
+import atexit, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'lesson'))
 from cast import *
 from farm import grass, puff
@@ -161,6 +161,7 @@ for B, fn, nm in ((RED, red_p, 'red'), (BLU, blue_p, 'blue'), (ROO, roo_p, 'roos
     B.make(nm, B.mats())
     def pose(t, P, B=B, fn=fn): p = fn(Q(t)); return HIDE(P) if p is None else B.pose(p, P)
     B.cache(pose, FC)
+    atexit.register(lambda f=B.file: os.path.exists(f) and os.remove(f))         # hundreds of MB each
 
 # ---------- what they hold: the clock, the cake (Blue's, then Red's, then the farmer's), the fork
 X_, q = lathe([(0, -.05), (.12, -.05), (.135, -.03), (.135, .03), (.12, .05), (.105, .038), (0, .038)], 40); cm_ = [(X_, q, np.where((np.hypot(X_[:, 0], X_[:, 1]) < .108)[:, None] & (X_[:, 2:3] > 0), C('FFF8EA'), C('2C9FD0')))] + [(uv_sphere(.048, 16, 12)[0] * [1, 1, .8] + [.09 * s, .125, 0], uv_sphere(.048, 16, 12)[1], C('FFD23B')) for s in (-1, 1)] + [cuboid((.0, .034, .046), (.008, .036, .004), C('241A1C')), cuboid((-.022, -.012, .046), (.032, .008, .004), C('D9201F'), R('z', .5))]
@@ -203,7 +204,7 @@ def word(w, x, y, z, size, face, edge, t0, t1):
     for m, dx, off, ext in ((face, .07, 0., .13), (edge, -.03, .045, .11)): o = text(w, size, m, ext, .018, size * off * .75); seen(o, F, lambda t, dx=dx: T(x + dx, y, z + size * .3) @ S(max(1e-3, back((Q(t) - t0 + .03) / .16, 2.2) * (1 + .05 * pulse(t)))) @ T(0, 0, -size * .3) @ FACEUS, lambda t: t0 - .02 <= Q(t) < t1 - 1e-3)
 def pair(a, b): return mat('wf' + a, C(a), rough=.28, coat=.6, emit=.35), mat('we' + b, C(b), rough=.45, emit=.10)
 W1, W2 = pair('FFD23B', '7A2A0E'), pair('FFD93B', 'C0301A')
-for w, x, y, z, s, m, a, b in [("GOT A FULL", -.55, .06, 2.40, .325, W1, 57.03, 57.95), ("PLATTER", -.55, .06, 2.40 - .30, .36, W1, 57.52, 57.95), ("I'M EATING", -.55, .06, 2.40, .325, W1, 58.10, 59.45), ("FROM THE", -.55, .06, 2.114, .325, W1, 58.47, 59.45), ("BEST PLATE", -.55, .06, 1.828, .325, W1, 58.79, 59.45), ("I'M THE", -.55, -.15, 2.40, .305, W1, 59.56, 60.88), ("MAIN SHOW", -.55, -.15, 2.10, .305, W1, 59.86, 60.88),
+for w, x, y, z, s, m, a, b in [("GOT A FULL", -.55, .06, 2.40, .325, W1, 57.03, 57.95), ("PLATTER", -.55, .06, 2.40 - .30, .36, W1, 57.52, 57.95), ("I'M EATING", -.55, .06, 2.40, .325, W1, 58.10, 59.45), ("FROM THE", -.55, .06, 2.114, .325, W1, 58.47, 59.45), ("BEST PLATE", -.55, .06, 1.828, .325, W1, 58.79, 59.45), ("I'M THE", -.55, -.09, 2.385, .285, W1, 59.56, 60.88), ("MAIN SHOW", -.55, -.09, 2.10, .285, W1, 59.86, 60.88),
         ("UP TO THE", -1.2, 0, 5.02, .60, W2, 60.93, 61.90), ("SET LATE", -1.2, 0, 4.49, .60, W2, 61.31, 61.90), ("TAKE YOUR", -1.2, 0, 5.02, .60, W2, 61.90, 62.783), ("GIRL HOME", -1.2, 0, 4.49, .60, W2, 62.25, 62.783), ("I'M TALKING", -1.2, 0, 5.02, .50, W2, 64.60, 66.5), ("OUT OF NOTHING", -1.2, 0, 4.56, .44, W2, 65.22, 66.5)]: word(w, x, y, z, s, m[0], m[1], ST(a), min(ST(b), CUT[8]))
 
 # ---------- dust when it lands, clouds, light, camera; what changes is set before every frame
