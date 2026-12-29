@@ -2931,6 +2931,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_notes_636416.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "notes",
+   "seed": 636416,
+   "window": [
+    181.63,
+    190.4
+   ],
+   "plan": {
+    "caption": "just a little",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "n187",
+    "kind": "friend",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "purple mid",
+   "print": "eNpr+eHf8tN/8W/7w3/sLwPZP/yn/LQHcf/at4C5k3/Zb/5jfxjMbv5hD+G2fPcv/m7f/NN+0W/9Td/9WyEagVK/9Ut+5k//Wb/8V/6233Ebv/m3/cyf9jN/6q+4za/5S3/kt/4Eovglf/wOPvVP+WYPNKTpl/yG33yhX8HcH/oLf/NteBzv+tU/GSj1U27Baz61z/Gu3/yBUhNf8S14WA/khnyzb3opN+EVH/vHerUv/sk/9Ca+5JtwoV78U77rN/uiF3ITXvK2jPpr1F+j/hr116i/hrW/AEDW8UY=",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.29,
+    "bass": 0.45,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2995,7 +3035,6 @@
     "n194",
     "n195",
     "n196",
-    "n197",
     "n198",
     "n199",
     "n200",
@@ -3046,7 +3085,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "allowed": {
    "notes": null
   },
