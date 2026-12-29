@@ -9,7 +9,7 @@ import bpy
 from mathutils import Vector
 from madein import things as T
 
-ER = 6371.0088; HIGH = 6.0                                              # how many times the hills are raised
+ER = 6371.0088; LIFT = -.25; HIGH = 6.0                                              # how many times the hills are raised
 DATA = os.path.join(HERE, '..', 'data', 'made'); FONTS = os.path.join(HERE, '..', '..', 'fonts')
 
 
@@ -27,18 +27,40 @@ class Map:
     def __init__(self, place, gdir):
         with open(os.path.join(DATA, place + '.json')) as f: self.S = S = json.load(f)
         with open(os.path.join(DATA, S['outline'])) as f: rings = json.load(f)
-        self.c = S['centre']; self.rings = [np.stack(self.xy(*np.array(r).T), 1) for r in rings]; self.sq = []
+        self.c = S['centre']; self.rings = [np.stack(self.xy(*np.array(r).T), 1) for r in rings]; self.sq = []; self.soft = None
         import cv2
-        for g in S['ground']:
+        for g in S['ground'][::-1]:
             base = os.path.join(gdir, '%s-%s' % (place, g['name']))
             if not os.path.exists(base + '.png'): continue
-            z = cv2.GaussianBlur(cv2.imread(base + '.png', -1).astype('f4') - 1000 + float(g.get('lift', 0)), (0, 0), 1.2); self.sq.append(dict(g, z=np.maximum(z, 0) / 1e4 * HIGH, pic=self.grade(base + '.webp'), at_xy=self.xy(*g['at']), h=g['half'] / 10))
-        self.build()
+            raw = cv2.imread(base + '.png', -1).astype('f4') - 1000; z = cv2.GaussianBlur(raw, (0, 0), 1.2); self.sq.append(dict(g, z=np.maximum(z, 0) / 1e4 * HIGH, pic=self.grade(base + '.webp', raw, g), at_xy=self.xy(*g['at']), h=g['half'] / 10))
+        self.sq.reverse(); self.soft = None; self.build()
 
-    def grade(self, path):
-        """The mosaic is dark and bluish: take the haze off, lift it, warm it. Returns a packed Blender picture."""
+    def grade(self, path, z, sq):
+        """The mosaic is dark and bluish, with specks of cloud and squares of odd blue at sea: haze off, lifted, warmed; clouds filled with the land round
+        them; open water one deep blue from the shore outwards. Worked in strips (8192 px a side). Returns a packed Blender picture."""
         import cv2
-        a = cv2.imread(path).astype('f4') / 255; g = self.S.get('grade', dict(haze=[.075, .050, .025], gain=[1.85, 2.10, 2.35], gamma=.80)); a = np.clip((a - g['haze']) * g['gain'], 0, 1) ** g['gamma']; q = os.path.join('/tmp', 'made-pic-%d.jpg' % os.getpid()); cv2.imwrite(q, a * 255, [1, 96]); im = bpy.data.images.load(q); im.pack(); os.remove(q); return im
+        half, name = sq['half'], sq['name']; a = cv2.imread(path); n = a.shape[0]; q = 1024; f = lambda m: cv2.resize(m, (q, q), interpolation=cv2.INTER_AREA); g = self.S.get('grade', dict(haze=[.075, .050, .025], gain=[1.85, 2.10, 2.35], gamma=.80)); km = 2 * half / q
+        sea = (cv2.resize(z, (q, q), interpolation=cv2.INTER_NEAREST) <= .5).astype(np.uint8); k, lab, st, _ = cv2.connectedComponentsWithStats(sea); big = np.isin(lab, [i for i in range(1, k) if st[i, 4] * km * km > 1500]).astype(np.uint8); out = cv2.distanceTransform(big, cv2.DIST_L2, 5) * km; far = np.clip((out - 2) / 22, 0, 1); far = cv2.GaussianBlur((far * far * (3 - 2 * far)).astype('f4'), (0, 0), 2)
+        cl = name != 'near'
+        def specks(b): b = b.astype('f4'); return np.clip((b.min(-1) - 62) / 34, 0, 1) * np.clip((b[..., 0] - b[..., 2] + 10) / 12, 0, 1)
+        if cl:
+            m = cv2.dilate(specks(a), np.ones((3, 3), np.uint8)); w = 1 - m; lo = np.stack([f(a[..., c].astype('f4') * w) for c in range(3)], -1); lw = f(w); v = lambda sg: (cv2.GaussianBlur(lo, (0, 0), sg) + .02 * 40) / (cv2.GaussianBlur(lw, (0, 0), sg)[..., None] + .02); fill = v(3.); del w, lo
+        o = np.empty_like(a); deep = np.array([.215, .115, .035], 'f4'); xs = ((np.arange(n) + .5) / n * q - .5).astype('f4')
+        for y in range(0, n, 1024):
+            b = a[y:y + 1024].astype('f4'); X, Y = np.meshgrid(xs, xs[y:y + 1024]); up = lambda t: cv2.remap(t, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            if cl: h = m[y:y + 1024, :, None]; b = b * (1 - h) + up(fill.astype('f4')) * h
+            b = np.clip((b / 255 - np.array(g['haze'], 'f4')) * np.array(g['gain'], 'f4'), 0, 1) ** g['gamma']; h = up(far)[..., None]; o[y:y + 1024] = np.clip((b * (1 - h) + deep * h) * 255 + .5, 0, 255)
+        o = self.melt(o, sq); self.soft = (o, sq)
+        q = os.path.join('/tmp', 'made-pic-%d.jpg' % os.getpid()); cv2.imwrite(q, o, [1, 96]); im = bpy.data.images.load(q); im.pack(); os.remove(q); return im
+
+    def melt(self, o, sq):
+        """The outer fifth of a square turns bit by bit into the coarser square under it: no line where the sharp land stops."""
+        import cv2
+        if self.soft is None: return o
+        big, b = self.soft; n, N = o.shape[0], big.shape[0]; m = 1024; g = ((np.arange(m) + .5) / m * 2 - 1) * sq['half']; X, Y = np.meshgrid(g, -g); u, v = forward(*inverse(X, Y, *sq['at']), *b['at']); mx = ((u / b['half'] + 1) / 2 * N - .5).astype('f4'); my = ((1 - v / b['half']) / 2 * N - .5).astype('f4'); t = ((np.arange(n) + .5) / n * m - .5).astype('f4'); e = 1 - np.abs((np.arange(n) + .5) / n * 2 - 1)
+        for y in range(0, n, 1024):
+            A, B = np.meshgrid(t, t[y:y + 1024]); up = lambda q: cv2.remap(q, A, B, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); c = cv2.remap(big, up(mx), up(my), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype('f4'); w = np.clip((np.minimum(e[None, :], e[y:y + 1024, None]) - .05) / .20, 0, 1)[..., None].astype('f4'); w = w * w * (3 - 2 * w); o[y:y + 1024] = np.clip(o[y:y + 1024] * w + c * (1 - w) + .5, 0, 255)
+        return o
 
     def xy(self, la, lo): x, y = forward(np.asarray(la, float), np.asarray(lo, float), *self.c); return x / 10, y / 10
 
@@ -58,7 +80,7 @@ class Map:
         for k, s in enumerate(self.sq):
             q = {'near': 700, 'state': 1500, 'far': 600}.get(s['name'], 800); hole = self.sq[k - 1] if k else None; g = np.linspace(-1, 1, q + 1) * s['half']; X, Y = np.meshgrid(g, g); la, lo = inverse(X, Y, *s['at']); x, y = self.xy(la, lo); z = self.height(x, y); V = np.stack([x, y, z], -1).reshape(-1, 3).astype('f4'); a = np.arange((q + 1) * q).reshape(q, q + 1)[:, :q].ravel(); Fc = np.stack([a, a + 1, a + q + 2, a + q + 1], 1)
             if hole is not None:
-                hx, hy = hole['at_xy']; cx, cy = V[Fc, 0].mean(1), V[Fc, 1].mean(1); keep = np.maximum(abs(cx - hx), abs(cy - hy)) > hole['h'] * .985; Fc = Fc[keep]
+                hx, hy = hole['at_xy']; cx, cy = V[Fc, 0].mean(1), V[Fc, 1].mean(1); keep = np.maximum(abs(cx - hx), abs(cy - hy)) > hole['h'] * .955; Fc = Fc[keep]
                 low = np.maximum(abs(V[:, 0] - hx), abs(V[:, 1] - hy)) < hole['h'] * 1.0; V[low, 2] -= .02
             me = bpy.data.meshes.new(s['name']); me.from_pydata([], [], []); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel()); me.loops.add(Fc.size); me.loops.foreach_set('vertex_index', Fc.ravel().astype('i4')); me.polygons.add(len(Fc)); me.polygons.foreach_set('loop_start', np.arange(0, Fc.size, 4, 'i4')); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(Fc), bool))
             uv = me.uv_layers.new(name='pic'); U = np.stack([(X / s['half'] + 1) / 2, (Y / s['half'] + 1) / 2], -1).reshape(-1, 2); uv.data.foreach_set('uv', U[Fc.ravel()].astype('f4').ravel()); uv = me.uv_layers.new(name='mask'); uv.data.foreach_set('uv', ((V[Fc.ravel(), :2] / w + 1) / 2).astype('f4').ravel())
@@ -76,13 +98,13 @@ class Map:
             for a, v in k.items(): setattr(n, a, v)
             return n
         def uv(name): n = node('ShaderNodeUVMap', uv_map=name); return n.outputs[0]
-        im = node('ShaderNodeTexImage', image=s['pic'], interpolation='Cubic', extension='EXTEND'); L.new(uv('pic'), im.inputs[0]); hs = node('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 1.12; hs.inputs['Value'].default_value = 1.0; L.new(im.outputs[0], hs.inputs['Color'])
+        im = node('ShaderNodeTexImage', image=s['pic'], interpolation='Cubic', extension='EXTEND'); L.new(uv('pic'), im.inputs[0]); hs = node('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = .93; hs.inputs['Value'].default_value = 1.0; L.new(im.outputs[0], hs.inputs['Color'])
         ms = node('ShaderNodeTexImage', image=self.mask, extension='CLIP'); L.new(uv('mask'), ms.inputs[0]); on = node('ShaderNodeValue'); on.outputs[0].default_value = 0.; self.inside.append(on.outputs[0]); mul = node('ShaderNodeMath', operation='MULTIPLY'); L.new(ms.outputs[0], mul.inputs[0]); L.new(on.outputs[0], mul.inputs[1])
-        bw = node('ShaderNodeRGBToBW'); L.new(hs.outputs[0], bw.inputs[0]); rp = node('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position, e[0].color = 0., (.018, .0015, .0012, 1); e[1].position, e[1].color = .55, (.30, .050, .022, 1); L.new(bw.outputs[0], rp.inputs[0]); mx = node('ShaderNodeMix', data_type='RGBA'); L.new(mul.outputs[0], mx.inputs[0]); L.new(hs.outputs[0], mx.inputs[6]); L.new(rp.outputs[0], mx.inputs[7]); L.new(mx.outputs[2], b.inputs['Base Color'])
+        bw = node('ShaderNodeRGBToBW'); L.new(hs.outputs[0], bw.inputs[0]); rp = node('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position, e[0].color = 0., (.018, .0015, .0012, 1); e[1].position, e[1].color = .55, (.30, .050, .022, 1); L.new(bw.outputs[0], rp.inputs[0]); mx = node('ShaderNodeMix', data_type='RGBA'); L.new(mul.outputs[0], mx.inputs[0]); L.new(hs.outputs[0], mx.inputs[6]); L.new(rp.outputs[0], mx.inputs[7]); cd = node('ShaderNodeNewGeometry'); sp = node('ShaderNodeSeparateXYZ'); L.new(cd.outputs['Position'], sp.inputs[0]); mr = node('ShaderNodeMapRange'); L.new(sp.outputs[1], mr.inputs[0]); mr.inputs[1].default_value, mr.inputs[2].default_value, mr.inputs[4].default_value = self.S.get('haze', [27., 88.]) + [.92]; hz = node('ShaderNodeMix', data_type='RGBA'); L.new(mr.outputs[0], hz.inputs[0]); L.new(mx.outputs[2], hz.inputs[6]); hz.inputs[7].default_value = (.12, .27, .50, 1); L.new(hz.outputs[2], b.inputs['Base Color'])      # air: far land goes blue
         b.inputs['Roughness'].default_value = .85; b.inputs['Specular IOR Level'].default_value = .15; return m
 
     def name(self, text, at, width, turn=0., lean=1.25, tall=None):
-        c = bpy.data.curves.new('name', 'FONT'); c.body = text; c.font = bpy.data.fonts.load(os.path.join(FONTS, 'Montserrat-ExtraBold.ttf')); c.align_x = 'CENTER'; c.extrude = .11; c.bevel_depth = .016; c.bevel_resolution = 4; c.resolution_u = 24; c.space_character = 1.02; o = bpy.data.objects.new('name', c); bpy.context.scene.collection.objects.link(o); c.materials.append(T.mat('name', (.97, .94, .88), .28, coat=.6, glow=.4)); bpy.context.view_layer.update(); k = width / o.dimensions.x
+        c = bpy.data.curves.new('name', 'FONT'); c.body = text; c.font = bpy.data.fonts.load(os.path.join(FONTS, 'Montserrat-ExtraBold.ttf')); c.align_x = 'CENTER'; c.extrude = .11; c.bevel_depth = .009; c.bevel_resolution = 3; c.offset = -.004; c.resolution_u = 24; c.space_character = 1.02; o = bpy.data.objects.new('name', c); bpy.context.scene.collection.objects.link(o); c.materials.append(T.mat('name', (.97, .94, .88), .28, coat=.6, glow=.12)); bpy.context.view_layer.update(); k = width / o.dimensions.x
         o.scale = (k, k * (tall or 1), k); o.location = (*at, float(self.height(*at)) + .15); o.rotation_euler = (lean, 0, turn); return o
 
     def things(self, only=None):
@@ -97,17 +119,29 @@ class Map:
 
 def light(sun=(.72, -.62, 0), power=5.0, sky=.75):
     s = bpy.context.scene; w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links; bg = next(n for n in N if n.type == 'BACKGROUND'); tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); r = N.new('ShaderNodeValToRGB'); L.new(tc.outputs['Generated'], sp.inputs[0]); L.new(sp.outputs[2], r.inputs[0]); e = r.color_ramp.elements; e[0].position, e[0].color = 0., (.50, .66, .86, 1); e[1].position, e[1].color = .45, (.05, .16, .42, 1); L.new(r.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = sky
+    # what the camera sees over the edge of the earth: a thin bright rim, then space; `rim` follows the camera's height (see camera())
+    b2 = N.new('ShaderNodeBackground'); mr = N.new('ShaderNodeMapRange'); mr.name = 'rim'; r2 = N.new('ShaderNodeValToRGB'); lp = N.new('ShaderNodeLightPath'); mix = N.new('ShaderNodeMixShader'); out = next(n for n in N if n.type == 'OUTPUT_WORLD'); L.new(sp.outputs[2], mr.inputs[0]); L.new(mr.outputs[0], r2.inputs[0]); L.new(r2.outputs[0], b2.inputs[0]); c = r2.color_ramp
+    for k, (q, col) in enumerate(((0., (.55, .78, 1.)), (.10, (.16, .42, .88)), (.30, (.022, .085, .30)), (.75, (.004, .010, .035)))):
+        z = c.elements[k] if k < 2 else c.elements.new(q); z.position = q; z.color = (*col, 1)
+    L.new(lp.outputs['Is Camera Ray'], mix.inputs[0]); L.new(bg.outputs[0], mix.inputs[1]); L.new(b2.outputs[0], mix.inputs[2]); L.new(mix.outputs[0], out.inputs[0])
     l = bpy.data.lights.new('sun', 'SUN'); l.energy = power; l.angle = .03; l.color = (1., .91, .78); o = bpy.data.objects.new('sun', l); o.rotation_euler = sun; s.collection.objects.link(o)
 
 
 def camera(eye, look, lens=50, blur=None):
     s = bpy.context.scene; c = bpy.data.cameras.new('cam'); c.lens = lens; c.sensor_fit = 'HORIZONTAL'; c.clip_end = 1000; o = bpy.data.objects.new('cam', c); s.collection.objects.link(o); s.camera = o; o.location = eye; o.rotation_euler = (Vector(look) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    w = s.world.node_tree.nodes.get('rim'); R = ER / 10; dip = -math.sin(math.acos(min(1, R / (R + max(eye[2], 0))))); w.inputs[1].default_value = dip; w.inputs[2].default_value = dip + .24
     if blur: c.dof.use_dof = True; c.dof.focus_distance = (Vector(blur[0]) - Vector(eye)).length; c.dof.aperture_fstop = blur[1]
     return o
 
 
 def render(out, size, samples):
-    s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = samples; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .015; s.cycles.use_denoising = True; s.cycles.max_bounces = 8; s.cycles.transmission_bounces = 8; s.render.resolution_x, s.render.resolution_y = size; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Punchy'; s.view_settings.exposure = .45; s.render.image_settings.file_format = 'PNG'; s.render.filepath = out; bpy.ops.render.render(write_still=True)
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = samples; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .015; s.cycles.use_denoising = True; s.cycles.max_bounces = 8; s.cycles.transmission_bounces = 8; s.render.resolution_x, s.render.resolution_y = size; s.view_settings.view_transform = 'Khronos PBR Neutral'; s.view_settings.look = 'None'; s.view_settings.exposure = LIFT; s.render.image_settings.file_format = 'PNG'; s.render.filepath = out; bpy.ops.render.render(write_still=True)
+
+
+def even(t, most=20):
+    """Broken into as few rows as fit, and those as equal as they can be."""
+    import textwrap
+    n = len(textwrap.wrap(t, most)); return textwrap.wrap(t, next(k for k in range(6, 99) if len(textwrap.wrap(t, k)) <= n and max(map(len, textwrap.wrap(t, k))) <= k))
 
 
 def labels(out, png, put, size, mode, loud=None):
@@ -119,7 +153,7 @@ def labels(out, png, put, size, mode, loud=None):
         q = it.get('size', 4.2); p = wc(s, s.camera, at + Vector((0, -.62 * q, 0)));
         if not (-.1 < p.x < 1.1 and 0 < p.y < 1): continue
         big, small = (66, 44) if it['thing'] == loud else (0, 36 if mode == 'near' else 29)
-        x, y = p.x * W + it.get('nudge', (0, 0))[0] * k, (1 - p.y) * H + (it.get('nudge', (0, 0))[1] + (70 if it['thing'] == loud else 0)) * k; rows = ([(q_, F('Montserrat-ExtraBold.ttf', big), (255, 255, 255, 255)) for q_ in __import__('textwrap').wrap(it['text'], 20)] if big else []) + [('%s  %s' % (it['town'], it['year']) if big else it['town'], F('Inter-Bold.otf', small), (255, 205, 120, 255) if big else (255, 255, 255, 255))] + ([] if big else [(it['year'], F('Inter-Bold.otf', small), (255, 205, 120, 255))])
+        x, y = p.x * W + it.get('nudge', (0, 0))[0] * k, (1 - p.y) * H + (it.get('nudge', (0, 0))[1] + (70 if it['thing'] == loud else 0)) * k; rows = ([(q_, F('Montserrat-ExtraBold.ttf', big), (255, 255, 255, 255)) for q_ in even(it['text'])] if big else []) + [('%s  %s' % (it['town'], it['year']) if big else it['town'], F('Inter-Bold.otf', small), (255, 205, 120, 255) if big else (255, 255, 255, 255))] + ([] if big else [(it['year'], F('Inter-Bold.otf', small), (255, 205, 120, 255))])
         for t, f, col in rows:
             w = f.getlength(t); x0 = min(max(x, w / 2 + 40 * k), W - w / 2 - 40 * k); a.text((x0, y), t, font=f, fill=255, anchor='mt', stroke_width=int(3 * k)); b.text((x0, y), t, font=f, fill=col, anchor='mt'); y += f.size * 1.16
     soft = sh.filter(ImageFilter.GaussianBlur(9 * k)).point(lambda v: min(255, int(v * 1.5))); im.paste((0, 0, 0), mask=soft.point(lambda v: int(v * .72))); im.paste(ink, mask=ink); im.save(out, quality=95, subsampling=0)
@@ -131,7 +165,7 @@ def shot(M, which):
     if which == 'open':
         g = S['ground'][0]; x, y = (float(q) for q in M.xy(*g['at'])); inside = 0.
         for l in M.lines: l.hide_render = True
-        camera((x + .2, y - 5.6, 8.2), (x + .1, y + .15, 0), 50)
+        camera((x + .15, y - 2.7, 6.3), (x + .1, y + .1, 0), 50)
     elif which == 'name': M.name(S['title'], S['name']['at'], S['name']['width']); camera(*S['cams']['name'])
     elif which == 'two': put = M.things([i['thing'] for i in S['items'][:2]]); camera(*S['cams']['two']); loud = S['items'][1]['thing']
     else: put = M.things(); mode = 'wide'; M.name(S['title'], S['name']['end'], S['name']['end_width']); camera(*S['cams']['wide'])
