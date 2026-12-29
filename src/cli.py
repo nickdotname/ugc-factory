@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from collections import Counter
 from dataclasses import dataclass, replace
@@ -3740,9 +3741,28 @@ def _retired_clips(config: CampaignConfig) -> dict[str, dict[str, str]]:
                         break
                 if why:
                     break
+        if not why:
+            why = _no_singing(entry, config.slug)
         if why:
             out.setdefault(str(creative), {})[str(clip)] = why
     return out
+
+
+def _no_singing(entry: Mapping[str, Any], campaign: str) -> str | None:
+    """Why a studio clip counts as an instrumental (studio/sung.py; Dylan, 2026-12-29: none on any page), or None."""
+    path = Path(__file__).resolve().parent.parent / "studio" / "sung.py"
+    global _SUNG
+    if _SUNG is None:
+        spec = importlib.util.spec_from_file_location("cq_sung", path)
+        if spec is None or spec.loader is None or not path.exists():
+            return None
+        _SUNG = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_SUNG)
+    why = _SUNG.why_not(entry.get("song"), entry.get("window"), campaign)
+    return str(why) if why else None
+
+
+_SUNG: Any = None
 
 
 def _without_retired(

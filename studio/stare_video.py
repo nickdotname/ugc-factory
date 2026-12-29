@@ -28,8 +28,7 @@ digits; this page's own winner sat on a calm continuous sound and its losers put
   line     ONE calm instruction (LINES, turning with CQ_TURN like hue's question), shown for the first 5 s, then
            gone: the stare itself has nothing to read but the countdown, 150 px digits under the picture.
   payoff   the switch lands on a bar line; a short true line (PAYOFF) appears with it.
-  sound    always the song WITHOUT its vocal (Drums + Bass + Other stems), the drums held low while you stare and
-           let in at the switch, so the payoff is the first full hit. No stems: not rendered (exit 3).
+  sound    the song itself, vocal and all, untouched (2026-12-29, Dylan; before that the vocal was taken out).
 Knobs (studio/knobs.py): kind, scene, spin (spiral in or out), length.
 """
 import os, random, subprocess, sys
@@ -240,24 +239,13 @@ class Video:
         return np.asarray(im)
 
     def sound(self, out):
-        """The stretch without its vocal: Bass + Other, the drums at a quarter while you stare and whole from the switch
-        (a 60 ms ramp into the bar line). Levelled by ONE gain for the whole clip (measured, to about -15 LUFS, into a
-        limiter): a loudness filter that rides the level would lift the quiet stare and flatten the hit it is kept
-        quiet for. False when the song has no stems here."""
-        import voice
-        st = voice.stems_of(self.song_dir)
-        if not st: return False
-        d = self.n / FPS; sw = self.switch / FPS; ss = max(0.0, self.t0 - self.stems_start)
-        raw = out[:-4] + '.raw.wav'; cmd = ['ffmpeg', '-loglevel', 'error', '-y']
-        for nme in ('Drums', 'Bass', 'Other'): cmd += ['-ss', '%.3f' % ss, '-t', '%.3f' % d, '-i', st[nme]]
-        env = "volume='0.25+0.75*clip((t-%.3f)/0.06,0,1)':eval=frame" % (sw - 0.06)
-        cmd += ['-filter_complex', '[0:a]%s[d];[d][1:a][2:a]amix=inputs=3:normalize=0[a]' % env, '-map', '[a]', '-ar', '48000', raw]
-        if subprocess.run(cmd).returncode or not os.path.exists(raw): return False
-        gain = max(-12.0, min(12.0, -15.0 - voice.loudness(raw)))
-        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af',
-                            'volume=%.2fdB,alimiter=limit=0.84:level=disabled,afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.6' % (gain, max(0, d - 0.6)),
-                            '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', out])
-        os.remove(raw)
+        """The song itself over the stretch, vocal and all, at its own level (Dylan, 2026-12-29: no page posts just an
+        instrumental). Until then this style took the vocal out and held the drums low until the switch."""
+        m = next((os.path.join(self.song_dir, 'master' + e) for e in ('.wav', '.flac', '.ogg') if os.path.exists(os.path.join(self.song_dir, 'master' + e))), None)
+        if not m: return False
+        d = self.n / FPS
+        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '%.3f' % self.t0, '-t', '%.3f' % d, '-i', m, '-af',
+                            'afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.6' % max(0, d - 0.6), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', out])
         return r.returncode == 0 and os.path.exists(out)
 
     def frame(self, i):
@@ -275,9 +263,6 @@ class Video:
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); print('sheet', out, K.record()['knobs'], self.n, 'frames', 'switch', self.switch, 'window', (self.t0, self.t1), repr(self.line), repr(self.payoff)); return
-        import voice
-        if not voice.stems_of(self.song_dir):       # before any frame is drawn: this style never goes out with a vocal
-            print('not rendered: no stems for an instrumental (%s)' % self.slug); sys.exit(3)
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
@@ -287,13 +272,13 @@ class Video:
             if i % 60 == 0: print(i, '/', self.n, flush=True)
         p.stdin.close(); p.wait()
         aud = out[:-4] + '.m4a'
-        if not self.sound(aud): os.remove(tmp); sys.exit('instrumental mix failed')
+        if not self.sound(aud): os.remove(tmp); sys.exit('no sound')
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         import json
         rec = K.record(); rec['pictures'] = 'drawn in code (studio/stare/scenes.py)'
-        rec['knobs']['audio'] = 'instrumental'; rec['menu']['audio'] = ['instrumental']      # always: nightly.py leaves this style's sound alone (OWN_SOUND)
+        rec['knobs']['audio'] = 'song'; rec['menu']['audio'] = ['song']      # 2026-12-29; the older ones (instrumental) are retired in nightly.yaml
         rec['plan'] = dict(t0=round(self.t0, 3), t1=round(self.t1, 3), switch=round(self.switch / FPS, 2))
         rec['lines'] = dict(line=self.line, payoff=self.payoff)
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])

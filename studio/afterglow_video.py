@@ -12,8 +12,8 @@ film is black and white (@eye.trick.lab, style `afterglow`, the 3D successor of 
 Places (the subject): lagoon (the sun is only in the colours you stare at: there is none in the film), carousel (starts turning), reef, twin
 (left and right are one film in the mirror; you see a day and a sunset). An afterimage stays put on the eye, so the places are built with
 colours that keep their positions while they move; the inducer aims at the colours of the first seconds, not of one frame.
-The dot is at DOT in every frame. One switch, one soft fade back at the end: nothing flickers. Always the song without its vocal, the drums
-held low until the drop (stare's mix). Knobs: place, line. Exits 3 without Blender (bpy) or without stems. Tests: tests/test_afterglow.py."""
+The dot is at DOT in every frame. One switch, one soft fade back at the end: nothing flickers. The song itself, vocal and all
+(2026-12-29). Knobs: place, line. Exits 3 without Blender (bpy). Tests: tests/test_afterglow.py."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, d) for d in ('spheres', 'realkit', 'stare')]
 from drop import *
@@ -50,7 +50,6 @@ class Video(Drop):
     def lead(self, spb): return max(8, 4 * round(11 / spb / 4))
 
     def plan(self, r):
-        if not voice.stems_of(self.song_dir): print('not rendered: no stems for an instrumental (%s)' % self.slug); sys.exit(3)
         self.place = K.pick('place', list(PLACES), r); self.P = PLACES[self.place]; self.line = LINES[K.pick('line', [0, 1, 2], r)]; bar = self.beatf(self.leadn + 4) - self.beatf(self.leadn); s = json.load(open(os.path.join(self.song_dir, 'song.json')))
         bars = max(3, int(self.AFTER * FPS / bar)); at = lambda b: int(round(self.beatf(self.leadn + b))); self.n = at(4 * bars); self.t1 = self.t0 + self.n / FPS; self.step = 2 if self.beatf(2) > .8 * FPS else 4
         self.say, self.end = (at(4), at(8)) if bar > 1.9 * FPS else (at(6), at(12)); self.tags = [at(b) for b in ((10, 11, 12, 13) if bar > 1.9 * FPS else (14, 15, 16, 17))]
@@ -131,12 +130,12 @@ class Video(Drop):
         o['at %.1f s' % (j / FPS)] = A.check(m, A.seen(I, A.grey(m), T, j / FPS), c); return o
 
     def record(self):
-        rec = super().record(); rec['plan']['model'] = self.model(); rec['knobs']['audio'] = 'instrumental'; rec['menu']['audio'] = ['instrumental']; rec['lines'] = dict(line=self.line, say=SAY[self.place], end=END[self.place]); return rec
+        rec = super().record(); rec['plan']['model'] = self.model(); rec['knobs']['audio'] = 'song'; rec['menu']['audio'] = ['song']; rec['lines'] = dict(line=self.line, say=SAY[self.place], end=END[self.place]); return rec
 
     def render(self, out):
         import stare_video
         def clip(slug, t0, t1, to):
-            if not stare_video.Video.sound(self, to): sys.exit('instrumental mix failed')
+            if not stare_video.Video.sound(self, to): sys.exit('no sound')
         audio.audio_clip = clip; super().render(out); print('model', self.model())
         if '--view' in sys.argv: Image.fromarray(A.out(A.seen(self.pics[1], A.grey(self.true(0)), self.land / FPS))).resize((360, 640), Image.LANCZOS).save(sys.argv[sys.argv.index('--view') + 1])      # the model's guess at what is seen, for the sheet only
 
