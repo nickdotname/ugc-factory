@@ -1,7 +1,7 @@
 {"song": "wont-be-the-same-again", "at": 73.69, "to": 85.673, "drop": 6.65, "frames": 559, "credit": "won't be the same again / close quarters",
  "say": {"ask": 0.10, "eff": 2.45, "yes": 3.15, "grade": 4.35, "grab": 5.95},
  "voice": [{"f": "ask_bf_isabella_95.wav", "a": 0.22, "b": 2.1, "at": 0.10, "who": "goose"}, {"f": "eff_am_liam_100.wav", "a": 0.18, "b": 0.66, "at": 2.45, "who": "red", "up": 1.2}, {"f": "yes_bf_isabella_80.wav", "a": 0.21, "b": 1.16, "at": 3.15, "who": "goose"}, {"f": "grade_bf_isabella_95.wav", "a": 0.23, "b": 1.82, "at": 4.35, "who": "goose"}],
- "caps": [{"words": [["What", 0.0], ["is", 0.28], ["the", 0.42]], "to": 0.52}, {"words": [["capital", 0.54], ["of", 1.0]], "to": 1.30}, {"words": [["France?", 1.32]], "to": 2.35}, {"words": [["F.", 2.45]], "to": 3.05, "big": 1.5}, {"words": [["Correct.", 3.15]], "to": 4.2}, {"words": [["That", 4.35], ["is", 4.58], ["also", 4.72]], "to": 5.08}, {"words": [["your", 5.10], ["grade.", 5.32]], "to": 6.1}],
+ "caps": [{"words": [["What", 0.0], ["is", 0.28], ["the", 0.42], ["\ncapital", 0.54], ["of", 1.0], ["France?", 1.32]], "to": 2.35}, {"words": [["F.", 2.45]], "to": 3.05, "big": 1.5}, {"words": [["Correct.", 3.15]], "to": 4.2}, {"words": [["That", 4.35], ["is", 4.58], ["also", 4.72]], "to": 5.08}, {"words": [["your", 5.10], ["grade.", 5.32]], "to": 6.1}],
  "beats": [73.923, 74.351, 74.780, 75.209, 75.637, 76.066, 76.494, 76.923, 77.351, 77.780, 78.209, 78.637, 79.066, 79.494, 79.923, 80.351, 80.780, 81.209, 81.637, 82.066, 82.494, 82.923, 83.351, 83.780, 84.209, 84.637, 85.066, 85.494, 85.923],
  "gates": [
   {"on": 73.81, "off": 74.60, "rows": [[["ARC", 73.81], ["DE", 73.99]], [["TRIOMPHE?", 74.29]]], "look": "stone"},

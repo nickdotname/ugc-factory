@@ -41,11 +41,15 @@ def captions():
         t = i / 30; im = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(im); any_ = False
         for c in J['caps']:
             if c['words'][0][1] - .02 <= t < c['to']:
-                a = min(1, (t - c['words'][0][1] + .06) / .12); s = (.80 + .20 * a + .06 * math.sin(math.pi * a)) * c.get('big', 1); f = ImageFont.truetype(F, int(112 * s)); w = [f.getlength(x) for x, _ in c['words']]; sp = f.getlength(' '); hot = max([q for q, (_, u) in enumerate(c['words']) if u - .02 <= t] or [0])
-                for step in (0, 1):
-                    x = 540 - (sum(w) + sp * (len(w) - 1)) / 2
-                    for q, ((word, _), ww) in enumerate(zip(c['words'], w)):
-                        d.text((x, 1400 + (6 if not step else 0)), word, font=f, anchor='lm', fill=(25, 12, 30) if not step else ((255, 214, 40) if q == hot else (255, 255, 255)), **({'stroke_width': int(15 * s), 'stroke_fill': (25, 12, 30)} if not step else {})); x += ww + sp
+                a = 1 if c['words'][0][1] <= 0 else min(1, (t - c['words'][0][1] + .06) / .12); s = (.80 + .20 * a + .06 * math.sin(math.pi * a)) * c.get('big', 1); f = ImageFont.truetype(F, int(112 * s)); sp = f.getlength(' '); hot = max([q for q, (_, u) in enumerate(c['words']) if u - .02 <= t] or [0]); rows = [[]]
+                for q, (word, _) in enumerate(c['words']):                      # a word that starts with a line break opens a new row
+                    if word[0] == '\n': rows.append([])
+                    rows[-1].append((q, word.strip()))
+                for r, row in enumerate(rows):
+                    y = 1400 + (r - (len(rows) - 1) / 2) * 118 * s; w = [f.getlength(x) for _, x in row]
+                    for step in (0, 1):
+                        x = 540 - (sum(w) + sp * (len(w) - 1)) / 2
+                        for (q, word), ww in zip(row, w): d.text((x, y + (6 if not step else 0)), word, font=f, anchor='lm', fill=(25, 12, 30) if not step else ((255, 214, 40) if q == hot else (255, 255, 255)), **({'stroke_width': int(15 * s), 'stroke_fill': (25, 12, 30)} if not step else {})); x += ww + sp
                 any_ = True
         if t >= D + .3: d.text((540, 1530), J['credit'], font=fc, anchor='mm', fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(25, 14, 40, 235)); any_ = True
         return np.asarray(im) if any_ else None
