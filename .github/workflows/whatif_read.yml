@@ -4,7 +4,7 @@
 name: whatif read
 on:
   push:
-    branches: [whatif-read]
+    branches: [whatif-read, swarm-nyc]
     paths: [studio/whatif/tell/want.txt]
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
     if: needs.plan.outputs.run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
     env: {JOB: "${{ matrix.job }}"}
     steps:
       - uses: actions/checkout@v4
@@ -52,4 +52,4 @@ jobs:
           gh run download "${RUN:-$GITHUB_RUN_ID}" -D "$RUNNER_TEMP/v"; mkdir -p studio/whatif/tell/out
           for d in "$RUNNER_TEMP"/v/*/; do n=$(basename "$d"); s=${n%-*}; for w in "$d"*.wav; do ffmpeg -v error -y -i "$w" -c:a flac "studio/whatif/tell/out/$s.$(basename "$w" .wav).flac"; done; for j in "$d"*.json; do cp "$j" "studio/whatif/tell/out/$s.$(basename "$j")"; done; done
           git config user.name ugc-factory; git config user.email "ugc-factory@users.noreply.github.com"
-          git add -f studio/whatif/tell/out && git commit -q -m "whatif, read [skip ci]" && git push -q origin HEAD:whatif-read
+          git add -f studio/whatif/tell/out && git commit -q -m "whatif, read [skip ci]" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"

@@ -1,0 +1,66 @@
+[
+{
+"id": "a",
+"say": [
+"Okay, so, I met this guy.",
+"He said he has his own place.",
+"This is his mom.",
+"So it's the basement.",
+"But it has its own door.",
+"His mom uses it."
+]
+},
+{
+"id": "a2",
+"say": [
+"So it's the basement.",
+"But, it has its own door.",
+"His mom uses it."
+]
+},
+{
+"id": "b",
+"say": [
+"Then he drives me to get coffee.",
+"It's across the street.",
+"He double parked."
+]
+},
+{
+"id": "b2",
+"say": [
+"And there's a chair outside, saving his spot.",
+"He doesn't own the spot.",
+"He owns the chair."
+]
+},
+{
+"id": "c",
+"say": [
+"So we put on a movie.",
+"And a plate comes down the stairs.",
+"Then, another plate."
+]
+},
+{
+"id": "d",
+"say": [
+"So now it's Sunday.",
+"It's one in the afternoon.",
+"And I'm at dinner."
+]
+},
+{
+"id": "e",
+"say": [
+"He never texted me back.",
+"His mom did."
+]
+},
+{
+"id": "z",
+"say": [
+"His mom's actually really nice."
+]
+}
+]
