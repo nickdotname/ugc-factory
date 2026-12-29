@@ -81,7 +81,7 @@ def spray(r, n=90, R_=.42):
 
 GROUND = lambda x, y: .10 * np.sin(x * .23 + 1) * np.sin(y * .19) + .035 * np.sin(x * .9 + y * .5) + .02 * np.sin(y * 1.7 - x * .6)
 def flat(x, y, R0=3.2): k = np.clip((np.hypot(x, y) - R0) / 3., 0, 1); return GROUND(x, y) * k
-def build(sc, sun_el=8., sun_az=62., near=(-14, 14, -7, 26), dens=1., seed=3, clear=1.0):
+def build(sc, sun_el=8., sun_az=62., near=(-14, 14, -7, 26), dens=1., seed=3, clear=1.0, wet=None):
     """sun_az: degrees from +y towards -x. The animal stands at the origin, the camera looks along +y or thereabouts."""
     r = np.random.default_rng(seed)
     # earth
@@ -98,8 +98,8 @@ def build(sc, sun_el=8., sun_az=62., near=(-14, 14, -7, 26), dens=1., seed=3, cl
     pr = [mesh('tuft%d' % i, *tuft(r, 46, h, .055, DRY[i % 3]), [gmats]) for i, h in enumerate((.42, .55, .34, .62, .48, .28))]; sh = [mesh('short%d' % i, *tuft(r, 40, .13, .09, DRY[(i + 1) % 3], .0), [gmats]) for i in range(3)]
     def field_(x0, x1, y0, y1, n, lo, hi, thin=0.):
         x, y = r.uniform(x0, x1, n), r.uniform(y0, y1, n); g = np.sin(x * .55 + 2) * np.sin(y * .47 + 1) + .6 * np.sin(x * 1.3 - y * .9); rr = np.hypot(x * .80, y * 1.15) + .35 * np.sin(np.arctan2(y, x) * 3 + 1) + .18 * np.sin(np.arctan2(y, x) * 7); k = (r.random(n) < np.clip((rr - 1.75 * clear) / 1.7, 0.02, 1) * np.clip(.62 + .35 * g, .12, 1)); return x[k], y[k], r.uniform(lo, hi, k.sum()) * np.clip(.6 + .22 * (rr[k] - 1.6), .55, 1.) 
-    P = [field_(near[0], near[1], near[2], near[3], int(30000 * dens), .7, 1.25), field_(-34, 34, 22, 75, int(17000 * dens), 1.0, 1.7)]; x, y, s = (np.concatenate(q) for q in zip(*P)); n = len(x); scatter('grass', pr, np.c_[x, y, flat(x, y) - .01], r.uniform(0, 6.28, n), s, r.integers(0, len(pr), n), .30)
-    n = int(12000 * dens); x, y = r.uniform(-6, 6, n), r.uniform(-6, 10, n); k = r.random(n) < np.clip((np.hypot(x * .8, y * 1.1) - .9) / 2.4, .05, .8); x, y = x[k], y[k]; n = len(x); scatter('shortgrass', sh, np.c_[x, y, flat(x, y)], r.uniform(0, 6.28, n), r.uniform(.5, 1.2, n), r.integers(0, 3, n), .15)
+    P = [field_(near[0], near[1], near[2], near[3], int(30000 * dens), .7, 1.25), field_(-34, 34, 22, 75, int(17000 * dens), 1.0, 1.7)]; x, y, s = (np.concatenate(q) for q in zip(*P)); dry = np.ones(len(x), bool) if wet is None else ((x - wet[0]) / 1.55) ** 2 + ((y - wet[1]) / 2.5) ** 2 + .25 * np.sin(x * 5) * np.sin(y * 4) > 1; x, y, s = x[dry], y[dry], s[dry]; n = len(x); scatter('grass', pr, np.c_[x, y, flat(x, y) - .01], r.uniform(0, 6.28, n), s, r.integers(0, len(pr), n), .30)
+    n = int(12000 * dens); x, y = r.uniform(-6, 6, n), r.uniform(-6, 10, n); k = r.random(n) < np.clip((np.hypot(x * .8, y * 1.1) - .9) / 2.4, .05, .8); k = k if wet is None else k & (((x - wet[0]) / 1.5) ** 2 + ((y - wet[1]) / 2.35) ** 2 > 1); x, y = x[k], y[k]; n = len(x); scatter('shortgrass', sh, np.c_[x, y, flat(x, y)], r.uniform(0, 6.28, n), r.uniform(.5, 1.2, n), r.integers(0, 3, n), .15)
     # trees: two worth looking at, many far away
     bk = fog(mat('bark', rough=.95, bump=.8, bscale=18)); lm = fog(leafmat('leaves', .45)); sp = [mesh('spray%d' % i, *spray(r), [lm]) for i in range(4)]; T_ = [acacia(s) for s in (4, 9, 21)]; TB = [mesh('trunk%d' % i, *t[0], [bk]) for i, t in enumerate(T_)]; LP, LR, LS = [], [], []
     spots = [(-7.5, 17., 1.05, 0), (9.5, 24., 1.25, 1), (3.5, 46., 1.2, 2), (-19., 38., 1.3, 1), (20., 60., 1.3, 0)] + [(r.uniform(-110, 110), r.uniform(75, 330), r.uniform(.9, 1.6), int(r.integers(0, 3))) for _ in range(46)]

@@ -1,6 +1,6 @@
 """What is under the hide, as a medical film would show it: bones, muscles with fibres, a heart with its own vessels, lungs, a brain, and arteries and veins that branch."""
 from giraffe_real import *
-BONE, MUS, TEN, ART, VEN = C('E9DDBE'), C('8E1C1A'), C('E8DCCB'), C('B3121A'), C('2E3F96')
+BONE, MUS, TEN, ART, VEN = C('E9DDBE'), C('8E1C1A'), C('C9A08C'), C('B3121A'), C('2E3F96')
 FAT = C('E8C98A')
 
 
@@ -19,12 +19,13 @@ def muscles(side='far'):
         L += [(e(-.95, 2.30, .06), e(.10, 2.55, .07), .050, .07, .5, o)]
     # far: the other side and all four legs; near: the trunk and the neck on this side
     leg = lambda m: (m[1][2] < 1.72 and m[0][2] < 1.80)
-    return [m for m in L if (leg(m) or m[5][1] > 0) == (side == 'far')]
+    fore = lambda m: m[5][1] < 0 and m[1][0] > .25 and m[1][2] < 2.0 and (leg(m) or m[0][0] < .60)      # what lies over the heart, on this side
+    return [m for m in L if ('fore' if fore(m) else 'far' if leg(m) or m[5][1] > 0 else 'near') == side]
 def make_muscles(side='far'):
     V_, F_, A_, T_, n = [], [], [], [], 0
     for a, b, r, w, be, fl in muscles(side):
         nu, nv = 26, 28; a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b - a); d = (b - a) / L; f = fl - d * (fl @ d); f /= np.linalg.norm(f); s = np.cross(d, f); t = np.linspace(0, 1, nu); pr = np.clip(np.sin(np.pi * t ** (math.log(.5) / math.log(be))), 0, 1) ** .72 * .93 + .07; an = np.linspace(0, 2 * np.pi, nv, endpoint=False); ro = 1 + .035 * np.sin(an * 5 + a[2] * 9); X = a + d * (t[:, None, None] * L) + (np.cos(an) * ro)[None, :, None] * f * (r * pr)[:, None, None] + (np.sin(an) * ro)[None, :, None] * s * (w * pr)[:, None, None] + f * (.012 * np.sin(np.pi * t))[:, None, None]
-        V_.append(X.reshape(-1, 3)); F_ += [(n + i * nv + j, n + i * nv + (j + 1) % nv, n + (i + 1) * nv + (j + 1) % nv, n + (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv)] + [tuple(n + j for j in range(nv))[::-1], tuple(n + (nu - 1) * nv + j for j in range(nv))]; A_.append(np.tile(an, nu)); T_.append(np.repeat(np.clip(np.maximum(.16 - t, t - .84) / .10, 0, 1), nv)); n += nu * nv
+        V_.append(X.reshape(-1, 3)); F_ += [(n + i * nv + j, n + i * nv + (j + 1) % nv, n + (i + 1) * nv + (j + 1) % nv, n + (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv)] + [tuple(n + j for j in range(nv))[::-1], tuple(n + (nu - 1) * nv + j for j in range(nv))]; A_.append(np.tile(an, nu)); T_.append(np.repeat(np.clip(np.maximum(.09 - t, t - .91) / .09, 0, 1), nv)); n += nu * nv
     return np.concatenate(V_), F_, np.concatenate(A_), np.concatenate(T_)
 
 
@@ -47,14 +48,14 @@ class Innards(Body, Rig):
         # bones
         for i in range(7):
             u = (i + .5) / 7; c = neck_c(np.array(u)); L = np.linalg.norm(d) / 7; t = neck_c(np.array(min(1, u + .05))) - neck_c(np.array(u - .05)); fk = frame((0, 0, 0), t, (-1, 0, 0)); g = np.interp(u, [0, 1], [1.15, .82]); P = [(chain([(-L * .40, 0, 0), (0, 0, 0), (L * .40, 0, 0)], [.040 * g, .029 * g, .038 * g]), BONE, 0), (ell((L * .42, 0, 0), (.035, .036 * g, .036 * g)), BONE, .02), (ell((-L * .42, 0, .0), (.030, .044 * g, .044 * g)), BONE, .02), (chain([(-L * .30, 0, .02), (0, 0, .050 * g), (L * .30, 0, .02)], [.012, .013, .012]), BONE, .015)] + [(chain([(-L * .36, y * .040 * g, .015), (0, y * .046 * g, -.004), (L * .36, y * .042 * g, .020)], [.018, .010, .017]), BONE, .014) for y in (-1, 1)] + [(cap((-L * .28, y * .03, -.02), (-L * .10, y * .062 * g, -.040), .012, .008), BONE, .012) for y in (-1, 1)]; v, f, c_ = sculpt(P, (-.16, -.09, -.08), (.16, .09, .10), .0065); s.add('neck', ap(T(c) @ fk, v), f, np.array(BONE) * (1 + .10 * np.sin(v[:, :1] * 60 + i)), 0)
-        B_ = []; sp = curve([V(.62, 0, 2.36), V(.40, 0, 2.38), V(.0, 0, 2.33), V(-.45, 0, 2.23), V(-.95, 0, 2.17)], 22)
+        B_, FO_ = [], []; sp = curve([V(.62, 0, 2.36), V(.40, 0, 2.38), V(.0, 0, 2.33), V(-.45, 0, 2.23), V(-.95, 0, 2.17)], 22)
         for i, p in enumerate(sp): h = np.interp(i, [0, 4, 9, 21], [.10, .27, .13, .07]); v, f, c_ = sculpt([(ell((0, 0, 0), (.034, .036, .036)), BONE, 0), (cap((-.01, 0, .02), (-.05, 0, h), .013, .010), BONE, .015), (cap((0, 0, 0), (0, .07, .01), .012, .008), BONE, .012), (cap((0, 0, 0), (0, -.07, .01), .012, .008), BONE, .012)], (-.10, -.09, -.05), (.05, .09, .31), .0085); B_.append((v + p, f, c_))
         for i in range(13):
             for y in (-1, 1): p = sp[2 + i]; a = np.linspace(.12, 2.55 if i < 8 else 2.0, 26); ry, rz = np.interp(i, [0, 5, 12], [.20, .285, .24]), np.interp(i, [0, 4, 12], [.40, .43, .27]); q = np.c_[p[0] - .10 * a / 2.5 - .03, y * ry * np.sin(a) ** .8, p[2] - rz + rz * np.cos(a)]; B_.append(tube(q, np.interp(np.linspace(0, 1, 26), [0, .5, 1], [.014, .0125, .009]), 10, BONE))
         for y in (-1, 1):
-            f_, h_ = LEG['f%d' % y], LEG['h%d' % y]; Q = V(0, y * .0, 0); v, f, c_ = sculpt([(lens((.18, y * .13, 2.62), f_[0] + V(.05, 0, .0), .018, .12, .5, V(0, y, 0)), BONE, 0), (cap((.20, y * .145, 2.55), f_[0] + V(.05, 0, .03), .014, .018), BONE, .012), (chain([f_[0], (f_[0] + f_[1]) / 2, f_[1]], [.050, .032, .046]), BONE, .02), (cap(f_[1] + V(-.03, 0, .04), f_[1] + V(-.05, 0, .13), .025, .02), BONE, .02), (chain([f_[1], (f_[1] + f_[2]) / 2, f_[2] + V(0, 0, .05)], [.042, .029, .036]), BONE, .015), (ell(f_[2], (.042, .044, .050)), BONE, .012), (chain([f_[2] + V(0, 0, -.05), (f_[2] + f_[3]) / 2, f_[3]], [.034, .024, .034]), BONE, .012), (cap(f_[3] + V(.005, 0, -.03), f_[4] + V(.02, 0, .05), .026, .032), BONE, .01)], (.0, min(y * .02, y * .34), .0), (.62, max(y * .02, y * .34), 2.75), .0105); B_.append((v, f, c_))
+            f_, h_ = LEG['f%d' % y], LEG['h%d' % y]; Q = V(0, y * .0, 0); v, f, c_ = sculpt([(lens((.18, y * .13, 2.62), f_[0] + V(.05, 0, .0), .018, .12, .5, V(0, y, 0)), BONE, 0), (cap((.20, y * .145, 2.55), f_[0] + V(.05, 0, .03), .014, .018), BONE, .012), (chain([f_[0], (f_[0] + f_[1]) / 2, f_[1]], [.050, .032, .046]), BONE, .02), (cap(f_[1] + V(-.03, 0, .04), f_[1] + V(-.05, 0, .13), .025, .02), BONE, .02), (chain([f_[1], (f_[1] + f_[2]) / 2, f_[2] + V(0, 0, .05)], [.042, .029, .036]), BONE, .015), (ell(f_[2], (.042, .044, .050)), BONE, .012), (chain([f_[2] + V(0, 0, -.05), (f_[2] + f_[3]) / 2, f_[3]], [.034, .024, .034]), BONE, .012), (cap(f_[3] + V(.005, 0, -.03), f_[4] + V(.02, 0, .05), .026, .032), BONE, .01)], (.0, min(y * .02, y * .34), .0), (.62, max(y * .02, y * .34), 2.75), .0105); (B_ if y > 0 else FO_).append((v, f, c_))
             v, f, c_ = sculpt([(chain([h_[0], (h_[0] + h_[1]) / 2, h_[1]], [.055, .034, .050]), BONE, 0), (lens((-1.05, y * .07, 2.24), (-.72, y * .13, 2.06), .025, .08, .5, V(0, y, 0)), BONE, .02), (ell(h_[1] + V(.03, 0, -.01), (.03, .03, .04)), BONE, .01), (chain([h_[1], (h_[1] + h_[2]) / 2, h_[2] + V(0, 0, .04)], [.046, .029, .034]), BONE, .015), (cap(h_[2], h_[2] + V(-.045, 0, .10), .026, .018), BONE, .012), (ell(h_[2], (.040, .040, .046)), BONE, .012), (chain([h_[2] + V(0, 0, -.04), (h_[2] + h_[3]) / 2, h_[3]], [.034, .024, .034]), BONE, .012), (cap(h_[3] + V(.005, 0, -.03), h_[4] + V(.02, 0, .05), .026, .032), BONE, .01)], (-1.16, min(y * .02, y * .34), .0), (-.5, max(y * .02, y * .34), 2.35), .0105); B_.append((v, f, c_))
-        s.add('bones', *merge(B_), 0)
+        s.add('bones', *merge(B_), 0); s.add('bonesf', *merge(FO_), 0)
         HP, at, M = head_parts(); k = lambda f: (lambda P: f(P) + .017); sk = [(k(f), BONE, b) for f, _, b in HP if b is not None][:-1] + [(ell(at(.185, y * .10, .050), (.042, .040, .040), M), BONE, None) for y in (-1, 1)] + [(ell(at(.52, y * .035, .012), (.06, .018, .014), M), BONE, None) for y in (-1, 1)] + [(chain([at(.12, .11, -.030), at(.35, .075, -.040), at(.60, .06, -.050)], [.007] * 3), BONE, None), (chain([at(.12, -.11, -.030), at(.35, -.075, -.040), at(.60, -.06, -.050)], [.007] * 3), BONE, None)]; v, f, _ = sculpt(sk, (1.30, -.18, 3.55), (2.20, .18, 4.30), .0075); s.add('skull', v, f, BONE, 3)
         # brain
         q0 = at(.045, 0, .062); fo = [(ell(q0, (.082, .058, .056), M), C('C98A86'), 0)]
@@ -71,7 +72,7 @@ class Innards(Body, Rig):
         # lungs behind it
         for y in (1,): v, f, c_ = sculpt([(ell((.05, y * .15, 2.05), (.40, .085, .26), R('y', -.18)), C('D98F88'), 0), (ell((.36, y * .14, 1.98), (.16, .07, .20)), C('D98F88'), .03), (ell((-.25, y * .14, 2.06), (.18, .07, .20)), C('D0837C'), .03)], (-.55, -.02, 1.70), (.60, .30, 2.40), .011); n_ = normals(v, f); v = v + n_ * (.0035 * np.sin(v[:, 0] * 140) * np.sin(v[:, 2] * 150))[:, None]; s.add('lung', v, f, c_ * (1 + .12 * np.sin(v[:, :1] * 55) * np.sin(v[:, 2:3] * 61)), 1)
         # muscles
-        for side, tag in (('far', 'muscle'), ('near', 'musclen')): v, f, an, te = make_muscles(side); st = .5 + .5 * np.sin(an * 17 + np.sin(v[:, 2] * 30) * .8); c_ = np.array(MUS) * (.72 + .55 * st)[:, None]; c_ = c_ * (1 - te[:, None]) + np.array(TEN) * te[:, None]; s.add(tag, v, f, c_, 2)
+        for side, tag in (('far', 'muscle'), ('near', 'musclen'), ('fore', 'musclef')): v, f, an, te = make_muscles(side); st = .5 + .5 * np.sin(an * 17 + np.sin(v[:, 2] * 30) * .8); c_ = np.array(MUS) * (.72 + .55 * st)[:, None]; c_ = c_ * (1 - te[:, None]) + np.array(TEN) * te[:, None]; s.add(tag, v, f, c_, 2)
         # the big vessels, then thousands of small ones under the hide
         o = V(.90, 0, -.44); h1 = hp(-.0, 0, .30); s.CA = curve([hp(.0, 0, .28), V(.50, -.02, 2.22)] + [neck_c(np.array(u)) + o * w + V(0, -.040, 0) for u, w in ((.12, .175), (.35, .105), (.6, .085), (.85, .075), (.985, .055))] + [at(.0, -.03, .0), at(.02, -.025, .035)], 160); s.add('art', *tube(s.CA, .0165, 14, C('C4191E')), 1); s.JU = curve([at(.02, -.05, .02), at(-.03, -.05, -.05)] + [neck_c(np.array(u)) + o * w + V(0, -.062, 0) for u, w in ((.95, .080), (.75, .105), (.5, .128), (.25, .165), (.08, .22))] + [V(.52, -.05, 2.12), hp(-.06, -.02, .24)], 160); s.add('vein', *tube(s.JU, .0225, 16, C('33459A')), 1)
         for key_ in s.KEYS:
@@ -130,7 +131,7 @@ class Innards(Body, Rig):
                         for o_ in (0, .5): th *= 1 + .38 * g('pulse') * np.exp(-((u - (wa + o_) % 1.) / .06) ** 2)
                     if tag == 'vein' and g('pool'): th *= 1 + g('pool') * np.exp(-((u - .42) / .26) ** 2)
                     vis = np.clip((kk * 1.08 - u) / .05, 0, 1) if tag != 'legs' or kk < 1 else np.ones(m); M = c + (M - c) * (th * np.maximum(vis, .002))[:, None, None]; Q = M.reshape(-1, 3)
-                elif tag.startswith('muscle') or tag.startswith('net') or tag == 'bones': pass
+                elif tag.startswith('muscle') or tag.startswith('net') or tag.startswith('bones'): pass
                 elif kk < 1: c = Q.mean(0); Q = c + (Q - c) * kk
                 O[x:y] = ap(H, Q) if tag in ('brain', 'skull', 'nethead') else s.warp(p, Q, w)
         s.hold(O, p); return O
