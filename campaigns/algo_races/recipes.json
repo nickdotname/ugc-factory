@@ -7280,6 +7280,102 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_vacuum_678782.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "vacuum",
+   "seed": 678782,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "t0": 77.14,
+    "land": 14.57,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 430,
+    "at_the_line": {
+     "nearest": 0.992,
+     "greedy": 0.997,
+     "bounce": 0.785,
+     "rows": 1.0
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "hall",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq91F1y2jAQAODhBoX2ArVJ2metgEwekcRPHoNkmjyz4PJumXAAqT2BnRtwhB6vu3YImc6QyUvxyDseydLo88rb+dTtnGufpXbOOOcWstMDCUICKJkKABgoa9AZpY1eLcBqiRNrpdRTx0NDi0bZgSoWQvWFkhoUAMUr7tSSo5SCZnmnKNqJUzQ0Kywvq7wVPJcW5KVcp9tLkoTvr73OO7v9eDvjgtY19f4HrjdrVOyqdh710XUbwsa+upw+uYKzjUuTC13mkV2Rem/WL6559JnFo6teX8AFTp1c+NC48sZlJnXjCiW7ym2IyxXOCnZdKXQaHXlOrmKJcmgDNi6TkQvnsXXhA7uKGbLrpryEa6DfuHT8TS7vd41rmpOrKrLYuOp9iI+h2sZ/Xd8su4arasMuep9cfpO3Lp8XdOriU+OaF+y6DRdwGaMNuQbS0qEa+dYVn0py4ZJdhzKP0cFoddiyiyK5+F9rXaZxZVaPsHXFYknbrstXl7d38cV1F6rM0gqXcVG+7ESz6yay64F0JWqoytb1k123oXX92bOL6gma864dvrriPvrHN64cD/t48NklXWZenlxTPLo4X3gXjvmKhVXsavK1Itf3FbuG6yr37PLvuQ6t63/kq5c6lxFL36edbpImfAlIBT2mQkAi+kppENQpUuiPg9RKiaTPNbAt6TQGaQJJyvUQIPkiUI7lqKSPIPVYDBZwbeuw/1Uh0CwQ8bHePT9Tna+lUNe2yRe+cSXdD2/+L5rShgw=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_vacuum_59307.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "vacuum",
+   "seed": 59307,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 55.62,
+    "land": 14.63,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 339,
+    "at_the_line": {
+     "edges": 1.0,
+     "greedy": 0.994,
+     "rows": 0.986,
+     "spiral": 0.579
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "flour",
+    "palette": "arcade",
+    "winner": "edges",
+    "lineup": "edges+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNrF0c1u2kAQAGDxBk3KC2BI1LPt0kPTC2ujSkE9JDZErXOq7bQI9VSvEYGcwHYi6BFMi3IMsZueUUy4gsHJAxDgDZp36NouP02VKKpUIs2MtNLOaD5N4MlK4K54SlIsS7Msu00GgmwKynRShPIeoJNq3nTODKNhOt8NNatNrhzHrLv1VJYPnJ8dxzy+GRbqWgn/HGVkSYSQFYWknDMtQ6sfmW30LSuPO+2RWR/9cLv0g/H4wjKOJ+MLNFC+uazZOWNyZVj6YWBlFcPCKLEQFrhn24fHXy526iolVKvsu/Tia2rm6mt08c3MpavS3AXvdSm7+qjhugbfkEu4LkueS299WIbLvxfluex9WMvX7X3Jdw2+yq4rC1xX2zC+PMhlp+WZq5+HrquhKDtTl6N2dx7BVeUUz8VcdpCLGXU81yvluqE2PzlTFxBYlo/TyAXTulVXpy5hWNF7b2+5xv3y3GWdCctxsXOX1OOEKgc9FxhWBuc5xi4suDJCd/e3S3JdlOfSzjVR/8MFF1xKs2AsuLRWfskuduqSeu8E5OpXLDuNXG0buTb4Fue5OHXRJd3hsuYuqZlXPBfTTfDI1eUe615zV2/megm7CdjMiGirBRfB07dcwC4gl9CvuK7ihopcJxz0XMB3tTL/x7UaTgqeayvsu9ATUCRGkL5LiuPv1/HYM+aoeGrsAT4q8CRW2nRdMAWqUZwiCSkORIbGwxgeJvAIAQiMeiGpKZ4Boe01sLUOapsno48lPIiDCAbWcPA8xhChWDAEIkQsgsXC5L+5fgGrWyeQ",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -7728,9 +7824,12 @@
     "rows"
    ],
    "lineup": [
+    "bounce+edges+greedy+nearest",
     "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
     "bounce+edges+nearest+rows",
     "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
    ],
