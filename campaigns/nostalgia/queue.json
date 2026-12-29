@@ -146,16 +146,16 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-48271e21-29cc-4a97-b6fa-b345111e68cf",
           "last_error": null,
           "scheduled_for": "2027-01-02T18:02:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
