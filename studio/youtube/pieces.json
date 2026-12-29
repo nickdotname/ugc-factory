@@ -1,82 +1,94 @@
 [
  {
-  "name": "v3-2a",
-  "text": "[curious] To see what they disagreed about, you only need ONE idea. If you push electricity back and forth through a speaker 110 times a second, you get a low note. DOUBLE it, and you get the same note, one octave up."
+  "name": "v3-6a",
+  "text": "But a note is more than how high it is. A flute and a trumpet can play the same one, and you'd never mix them up. That's because most notes are really a STACK, with the main one at the bottom and quieter ones on top, going twice as fast, three times, four times."
  },
  {
-  "name": "v3-2b",
-  "text": "[storytelling] Now say you want it to play a TUNE. In the fifties, you'd set a knob for each note, record them one at a time, [amused] then cut up the tape with a RAZOR blade and stick them together in order."
+  "name": "v3-6b",
+  "text": "On Moog's machine, you'd usually start with the FULL stack, where every layer's a bit quieter than the last. Then a filter shaves off the top, like you're CARVING a statue out of a block."
  },
  {
-  "name": "v3-2c",
-  "text": "[amused] It works, but it takes FOREVER. [intrigued] So around 1960, a few engineers start writing about a way for electricity to turn the knob FOR you. You run a second wire into the machine, and you never HEAR what's on it. All it does is say how high the note should be."
+  "name": "v3-6c",
+  "text": "[intrigued] By the early seventies, Buchla has an instrument that goes the OTHER way. You start with just the bottom layer, which is the plainest wave there is, and you push it up against a ceiling. But it doesn't STOP there. It FOLDS back down over itself, and every fold adds more layers."
  },
  {
-  "name": "v3-2d",
-  "text": "Every time you add one volt, the note goes up an octave. So zero, one, two, three volts gets you 110... 220... 440... 880."
+  "name": "v3-6d",
+  "text": "[playful] So here's the same note, made BOTH ways. See if you can tell which one's folded."
  },
  {
-  "name": "v3-2e",
-  "text": "[intrigued] And that means whatever you hook up to that wire... gets to play the tune. So what do you put on the OTHER end?"
+  "name": "v3-6e",
+  "text": "[bright] It was the SECOND one. It sounds a little hollow, because this kind of fold only gives you every OTHER layer."
  },
  {
-  "name": "v3-3a",
-  "text": "[storytelling] It's late 1963, and Bob Moog is at a conference for music teachers in Rochester, New York. He's a physics student who builds THEREMINS, which you play by waving your hands near two antennas, without touching ANYTHING."
+  "name": "v3-6f",
+  "text": "[amused] People call these East Coast and West Coast now, but don't take that too seriously. Moog's machine had the plain wave too, and Buchla's had filters back in the sixties."
  },
  {
-  "name": "v3-3b",
-  "text": "[amused] Business is... slow. [brighter] Then a music professor named Herb Deutsch walks in, and they get talking about a little electronic studio that a musician could OWN. By the next summer, they're building one."
+  "name": "v3-7a",
+  "text": "The other big thing is how a sound STARTS and STOPS. When Deutsch first tries Moog's keyboard, every note just switches on... and then switches off."
  },
  {
-  "name": "v3-3c",
-  "text": "In San Francisco, two composers, Morton Subotnick and Ramon Sender, are SICK of cutting tape. They've dreamed up a machine that turns LIGHT into sound, using a spinning wheel full of holes, and they need somebody to build it."
+  "name": "v3-7b",
+  "text": "[animated] He tells Moog that a trumpet starts with a BITE, and a piano note fades away. [amused] So he goes to a hardware store and buys a DOORBELL button for 35 cents, and now when you press it, the note can rise and fall."
  },
  {
-  "name": "v3-3d",
-  "text": "[amused] That's Don Buchla. He builds them the wheel, and the next day he comes back with a DIFFERENT box and says the wheel isn't the right way to go. So he gets five hundred dollars out of a grant, and starts on a machine of his OWN."
+  "name": "v3-7c",
+  "text": "[intrigued] Around 1970, Buchla's got a STRANGER way to do it. He puts a tiny light inside a sealed box, next to a part that reacts to light. The light blinks, and the sound opens up, but that part's a bit SLOW, so it takes a moment to close again."
  },
  {
-  "name": "v3-3e",
-  "text": "[hushed] So they're about twenty-four hundred miles apart, and they've both landed... on the SAME wire."
+  "name": "v3-7d",
+  "text": "And that's a lot like what a real DRUM does. When you hit it, it's loud and bright, and then it gets quieter and duller TOGETHER. So here's a note that only gets quieter, and then one that does BOTH."
  },
  {
-  "name": "v3-4a",
-  "text": "Moog asks around about what to put on the end of it. Vladimir Ussachevsky, who runs the big electronic music studio at Columbia, tells him to SKIP the keyboard. [amused] Deutsch says to put it ON, because having a piano didn't stop Schoenberg from writing some of the STRANGEST music of the century."
+  "name": "v3-8a",
+  "text": "[storytelling] So both of these work. In October 1964, Moog takes his to an audio engineers' convention in New York, on a little table with his wife's BEDSPREAD over it. He isn't planning on selling anything, [amused] and people start placing ORDERS."
  },
  {
-  "name": "v3-4b",
-  "text": "So Moog takes one out of an electronic organ. Every key adds a TWELFTH of a volt, and twelve of them gets you ONE volt, which is your octave."
+  "name": "v3-8b",
+  "text": "And the keyboard turns out to be great for PICTURES. Moog said the keys were always there when somebody came to take one, and if you're playing them, people understand that you're making music."
  },
  {
-  "name": "v3-4c",
-  "text": "[firm] Buchla WON'T do it. [animated] He says a keyboard was invented to throw hammers at strings, and he doesn't see a reason to borrow it. He also calls it DICTATORIAL, because once you're looking at black and white keys, they've already picked your notes FOR you."
+  "name": "v3-8c",
+  "text": "[excited] Then in 1968, Wendy Carlos puts out an album of Bach on a Moog. It only plays ONE note at a time, so the whole thing gets built up line by line, for about a THOUSAND hours, and it sells more than a million copies."
  },
  {
-  "name": "v3-4d",
-  "text": "So his has metal plates that you touch, and YOU decide what each one does. It can be a normal note, or one that sits in BETWEEN the keys of a piano, or it can change something else, like how LOUD a sound is."
+  "name": "v3-8d",
+  "text": "Two years later, Moog's company builds the keyboard right INTO the case, and you can get one at a regular music store."
  },
  {
-  "name": "v3-4e",
-  "text": "[amused] To be fair, he later said it was a MYTH that he hated keyboards. He'd studied one himself, and he figured other people already had that covered."
+  "name": "v3-8e",
+  "text": "And in 1983, a bunch of companies agree on ONE language for all their machines. It's called MIDI, and when you play a note, what it sends is basically \"key number 60 just went down.\" That's STILL what's going on inside your laptop."
  },
  {
-  "name": "v3-5a",
-  "text": "[intrigued] Then he does something ELSE with that wire, which is take the person OFF the end of it. He builds a row of up to sixteen knobs, each one with its own voltage, and a light runs along the row. Every time it lands on a knob, you hear that note."
+  "name": "v3-9a",
+  "text": "[curious] So when do these two finally MEET? It'd be a great story if it was that convention in 1964, but I looked, and I couldn't find anything that puts Buchla there. [amused] He said he first heard about Moog around 1968, and then, with a laugh, that they IGNORED each other for about ten years. After that, they got to be good friends."
  },
  {
-  "name": "v3-5b",
-  "text": "[excited] He was trying to save himself sixteen cuts in the tape. But when it gets to the end, it goes BACK to the beginning, and if you speed it up... you get THIS."
+  "name": "v3-9b",
+  "text": "But here's one time we KNOW they were in the same place. It's 1991, at Stanford, and a crowd of people who invented electronic instruments is lining up for a photo. Moog's in the back row, and so is Buchla."
  },
  {
-  "name": "v3-5c",
-  "text": "That's a SEQUENCER, and a lot of dance music still runs on one."
+  "name": "v3-9c",
+  "text": "[awed] And in the front is a guy who's 95 years old. His name is Leon THEREMIN, and he invented the thing that Moog was selling at that teachers' conference."
  },
  {
-  "name": "v3-5d",
-  "text": "[playful] He's also got a box that picks its voltages at RANDOM. He called it a source... of UNCERTAINTY."
+  "name": "v3-9d",
+  "text": "[soft] So way back in 1920, before any of this, somebody had already decided what to put on the other end, and he picked... NOTHING. You move your hand, and it sings."
  },
  {
-  "name": "v3-5e",
-  "text": "[sly] Columbia bought three of his machines, and the way Buchla tells it, the professor in charge put TAPE over that part so the students couldn't get at it. That was USSACHEVSKY, the same guy who told Moog to skip the keyboard. So he didn't want the piano picking the notes, and he didn't want the DICE picking them either."
+  "name": "v3-10a",
+  "text": "[warm] There's one more part, and it's my favorite. In 2003, the two of them put something out TOGETHER. Buchla designed it, and Moog's company sold it. It's a thin bar that watches your fingers with infrared light, and turns whatever you play into electronic sound."
+ },
+ {
+  "name": "v3-10b",
+  "text": "[amused] And it only works... on a PIANO."
+ },
+ {
+  "name": "v3-10c",
+  "text": "[thoughtful] So did the right one win? I think the keys won because everybody already knew what to DO with them, and that's a pretty good reason. But the machine never NEEDED them."
+ },
+ {
+  "name": "v3-10d",
+  "text": "[warm] So the next time you see a synth, put your hand over the keys and look at what's LEFT. You've got a box that can make almost any sound you can think of, and a wire with nothing on the end of it. What would YOU put there?"
  }
 ]
