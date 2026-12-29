@@ -10022,6 +10022,51 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s04_sandart_795498.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "sandart",
+   "seed": 795498,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "palette": "desert",
+    "pitch": 72.0,
+    "drag": 78,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.044,
+    "done": 8.774,
+    "line": "",
+    "s_per_frame": 0.298,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "desert",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "end",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrVk82O0zAQx4NE1SsRSNwRYu/lY5tyo950s1c7u5tetw5JesUOAY44rgTXOuEJ4j5C9xHgpZhxWz4uaAERCWsUOePx5P/L3/a8G49BvHrTtoLhfJia4ApjlnoD1sxFB5HwhpHVu+76o/3yobt+260quS8LqAmELkSTQJkwiZA8/lTptmraqsaeA/bqeIrxlGD/20TnZbkgXg/jd7g+77heSxMtME6vzKmMQ8YPEZ8QW9S2UPgE/cNURVSNqZnxA5eUPXDd8v27IxJyMn3g+z7KGKMMdYxcTmENRgCXLtR2abbLbrM0upLriK4DF2PwC8tsjq5JzuxcbeF1aTaOywBX0DuX80tnUnP8ln8/bXOpzurmZerfI/QILBjJcEofTnVOQa15brqE6lyvz4yFTC5UUOuMbnKxnpjmkkKf3RJmCHJZaDiBhgeujOveuUBGWwiUcYF+qYnqnEL1BPRQO6/VTnyuocY6HBVoXMrdLuSKVaSajLWQOWEAIkNGHzFOyH/AlUkRCX3BmoyLseTnL+SMLY4W/NmIx0QFCmpsxmGXN+SIDJnzfv3C+/WYhPG3+9Vc8veBqg9cqNBxlXtTvvu1X3Ln0Cb4N4w7h/tdN+Dyd+POv/Kr/NGv5Ce//oTrl36Vf8f1FcgmXxw=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
