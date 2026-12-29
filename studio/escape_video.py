@@ -3,10 +3,10 @@
 
     python studio/escape_video.py SONG_DIR SEED OUT.mp4 [--frames a,b,c]
 
-While the song is quiet the ball is locked in: it bounces round the core on every half beat, the rings are dark and the number stands still. The gap
-in the rings keeps just missing it. On the drop it finds the gap, everything lights up, and the number runs: a ring breaks for every ring it counts,
-two or three a frame, faster on the drums. Before the next part of the song it is locked in once more; the last ring breaks on the last downbeat.
-The chords in the core are real reflections: in a circle they are all the same length, so at a steady speed every wall is one half beat away.
+While the ball is locked in the core the song is locked in too: it comes through the wall, without its bass and its top, the rings are dark and the
+number stands still. When the ball finds the gap the record opens up, everything lights, and the number runs, a ring for every ring it counts. Then a
+ring with its gap somewhere else closes round it. Nothing is timed to the beat (Dylan: "shouldn't be to the beat and it needs the filtering, that's
+the whole point"): the ball bounces, the rings turn, it gets out when it meets the gap. One throw is picked so that an escape falls on the drop.
 From Dylan's reference (a page of one ball and many rings); the picture, the music and the ending are ours. Knobs: ink, turn."""
 import ctypes, json, math, os, random, subprocess, sys, tempfile
 import numpy as np, cv2
@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 import knobs as K
 W, H, FPS = 1080, 1920, 30
 CX, CY, R, P = 540, 930, 232., 10.                 # the core, and how far apart the rings are (10 px: still rings after a 720p encode)
+PER, LONG = 2, 46.                                  # rings a frame while it is out; about how long the film is, in seconds
 NV = int((math.hypot(CX, H - CY) - R) / P) + 3
 INKS = {'ember': ['#ffe2a6', '#ffb84d', '#ff8a3c', '#f2495c', '#a23a9a', '#4b3aa8'], 'reef': ['#d6ffe0', '#7fe9b8', '#38d0c4', '#2a93e0', '#4a5be0', '#5b2fa5'], 'orchid': ['#ffd9ea', '#ff9cc6', '#f56fb4', '#b45cf0', '#5f62f0', '#2f8fd8']}
 # where each song lets go, in seconds of the record: the biggest step up after a quiet stretch
@@ -31,69 +32,76 @@ def lib():
 
 class Film:
     def __init__(s, song_dir, seed):
-        r = random.Random(seed * 104729 + 11); s.r = r; s.slug = os.path.basename(song_dir.rstrip('/')); s.song = json.load(open(os.path.join(song_dir, 'song.json'))); bt = np.array(s.song['beat_times']); s.src = os.path.join(song_dir, 'master.ogg')
+        r = random.Random(seed * 104729 + 11); s.r = r; s.slug = os.path.basename(song_dir.rstrip('/')); s.song = json.load(open(os.path.join(song_dir, 'song.json'))); s.src = os.path.join(song_dir, 'master.ogg')
         if s.slug not in DROP: print('skip: no drop picked for', s.slug); sys.exit(3)
-        s.ink = K.pick('ink', list(INKS), r); s.pal = np.array([hexc(c) for c in INKS[s.ink]], 'f4'); s.pal2 = np.array([hexc(c) for c in INKS[{'reef': 'ember', 'ember': 'orchid', 'orchid': 'reef'}[s.ink]]], 'f4'); turn = {'left': -1, 'right': 1}[K.pick('turn', ['left', 'right'], r)]
-        d = int(np.argmin(abs(bt - DROP[s.slug]))); beat = float(np.median(np.diff(bt))); pre = min(d, 4 * max(2, round(6.4 / beat / 4)) if d >= 12 else d); post = 4 * round(23.5 / beat / 4); post = min(post, len(bt) - d - 2)
-        s.t0 = float(bt[d - pre]); T = lambda k: float(bt[min(len(bt) - 1, d + k)]) - s.t0; s.beat = beat; s.D = T(0); s.end = T(post); s.dur = s.end + .95; s.n = int(s.dur * FPS)
-        lv = lambda a, b: float(np.sqrt((yy_[int(a * 12000):int(b * 12000)] ** 2).mean() + 1e-9)); yy_ = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(s.t0), '-t', str(s.dur + .2), '-i', s.src, '-ac', '1', '-ar', '12000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')
-        mid = min(range(4 * round(post * .36 / 4), 4 * round(post * .68 / 4) + 1, 4), key=lambda q: lv(T(q - 4), T(q)) / lv(T(q), T(q + 4))); s.lock = T(mid - 4); s.D2 = T(mid)       # one bar locked in, where the song itself thins out most
-        tease = T(-pre + 4); s.free = [(tease, tease + beat * .98), (s.D, s.lock), (s.D2, s.end)]
-        y = yy_; h = 12000 // FPS
-        lo = cv2.GaussianBlur(y[None], (0, 0), 14)[0]; e = lambda q: np.sqrt((q[:len(q) // h * h].reshape(-1, h) ** 2).mean(1) + 1e-9)
-        k = e(lo); k = np.pad(k, (0, max(0, s.n + 3 - len(k)))); on = np.maximum(0, k - np.concatenate([[k[0]] * 2, k[:-2]])); on = on / (np.percentile(on, 97) + 1e-6); s.kick = np.zeros(s.n + 2); v = 0
-        for i in range(s.n + 2): v = max(v * .80, min(1, on[i])); s.kick[i] = v
-        # rings a frame: whole numbers, so that the pattern of the rings itself never crawls; only the gap runs through it
-        w = np.array([(0 if not any(a <= i / FPS < b for a, b in s.free) else 1 if i / FPS < s.D else 3 if s.kick[i] > .45 else 2) for i in range(s.n + 1)]); s.total = int(w.sum()) // 100 * 100; ex = int(w.sum()) - s.total      # a round number: a few of the fast frames go one slower
-        q = np.argsort(np.where(w == 3, s.kick[:s.n + 1], 9)); w[q[:ex]] -= w[q[:ex]] == 3; s.total = int(w.sum()); s.first = np.concatenate([[0], np.cumsum(w)])[:s.n + 1]; s.path(turn)
+        s.ink = K.pick('ink', list(INKS), r); q = {'reef': 'ember', 'ember': 'orchid', 'orchid': 'reef'}[s.ink]; s.pal, s.pal2 = (np.array([hexc(c) for c in INKS[k]], 'f4') for k in (s.ink, q))
+        turn = {'left': -1, 'right': 1}[K.pick('turn', ['left', 'right'], r)]; bt = np.array(s.song['beat_times']); drop = float(bt[np.argmin(abs(bt - DROP[s.slug]))]); s.D = min(drop, r.uniform(6.2, 7.4)); s.t0 = drop - s.D; full = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', s.src], capture_output=True, text=True).stdout) - s.t0 - 2; s.run(min(LONG, full), turn)
 
-    def path(s, turn):
-        """The gap of every ring, and the ball's way: chords while it is locked in, along the gap while it is free."""
-        N = s.total + NV + 5; r = np.random.default_rng(s.r.randrange(1 << 30)); sl = np.zeros(N); k = 0; sg = turn
-        while k < N: m = int(r.integers(150, 330)); sl[k:k + m] = sg * r.uniform(.013, .024); k += m; sg = -sg if r.random() < .55 else sg
-        base = np.cumsum(cv2.GaussianBlur(sl[None], (0, 0), 26)[0]); jag = r.normal(0, .10, N) + .16 * np.sign(r.normal(0, 1, N)) * (r.random(N) < .16); wide = .82 + .22 * np.sin(np.arange(N) / 61. + 1.3) + .16 * np.sin(np.arange(N) / 23.)
-        s.gap = base + jag * .5; s.half = np.clip(wide + r.normal(0, .07, N), .5, 1.25); s.base = base; s.spin = np.zeros(s.n + 2); s.hits = []; s.pos = np.zeros((s.n + 2, 2)); s.sub = {}
-        step = math.pi - 2 * math.radians(24); hb = s.beat / 2; s.br = R - 15; s.locks = []; pin = 0.
-        for a, b in [(0, s.free[0][0]), (s.free[0][1], s.free[1][0]), (s.free[1][1], s.free[2][0])]:
-            i0 = int(math.ceil(a * FPS - 1e-6)); f = s.first[i0]; m = max(1, round((b - a) / hb)); q0 = s.base[f] + pin; ts = np.linspace(a, b, m + 1); sg_ = s.r.choice([1, -1]); hit = q0 + sg_ * step * np.arange(m + 1)
-            g = s.guide(q0 if a else None, hit, s.half[f]) - s.base[f]; s.locks.append((a, b, list(zip(hit, ts)))); s.hits += [(ts[j], hit[j]) for j in range(1 if a else 0, m)]
-            for i in range(i0, s.n + 2): s.spin[i] = np.interp(min(i / FPS, b), ts, g) if m < 3 else s.ease(ts, g, min(i / FPS, b))
-            pin = s.spin[s.n + 1]
+    # ---- what happens -------------------------------------------------------------------------------------------------------
+    def bounce(s, ang, gap0, half, lo, hi):
+        """Locked in: a ball that bounces round the core, rings that turn steadily; out as soon as it meets the gap. Thrown again until it gets out in time."""
+        for _ in range(60000):
+            v = s.r.uniform(1350, 1650); w = s.r.choice([-1, 1]) * s.r.uniform(.35, 1.5); p = np.array([math.cos(ang), math.sin(ang)]) * s.br if ang is not None else np.array([s.r.uniform(-120, 120), s.r.uniform(-120, 120)]); q = (ang + math.pi if ang is not None else s.r.uniform(0, 6.283)) + s.r.uniform(-.95, .95); d = np.array([math.cos(q), math.sin(q)]); t = 0.; way = [(0., p[0], p[1])]
+            while t < hi:
+                b = p @ d; c = p @ p - s.br ** 2; h = -b + math.sqrt(max(0, b * b - c)); p = p + d * h; p = p * s.br / np.hypot(*p); d = d / np.hypot(*d); t += h / v; way.append((t, p[0], p[1])); a = math.atan2(p[1], p[0]); g = gap0 + w * t
+                if abs(wrap(a - g)) < half - .10:
+                    if lo <= t <= hi and len(way) > 3: return t, w, way
+                    break
+                if abs(wrap(a - g)) < half + .05: break                                       # half in, half out: not a hit, not an escape
+                n = p / s.br; d = d - 2 * (d @ n) * n; e = s.r.gauss(0, .10); d = np.array([d[0] * math.cos(e) - d[1] * math.sin(e), d[0] * math.sin(e) + d[1] * math.cos(e)])
+                if d @ n > -.25: d = d - (d @ n + .25) * n; d /= np.hypot(*d)
+        print('skip: it never got out in time'); sys.exit(3)
 
-    @staticmethod
-    def ease(ts, g, t):
-        """A smooth line through the gap's places at the hits, never past them (monotone cubic)."""
-        d = np.diff(g) / np.diff(ts); m = np.concatenate([[d[0]], np.where(d[:-1] * d[1:] > 0, 2 * d[:-1] * d[1:] / (d[:-1] + d[1:] + 1e-12), 0), [d[-1]]]); j = min(len(ts) - 2, max(0, int(np.searchsorted(ts, t, 'right')) - 1)); h = ts[j + 1] - ts[j]; u = (t - ts[j]) / h
-        return float((1 + 2 * u) * (1 - u) ** 2 * g[j] + u * (1 - u) ** 2 * h * m[j] + u * u * (3 - 2 * u) * g[j + 1] + u * u * (u - 1) * h * m[j + 1])
+    def run(s, long, turn):
+        """Trapped, out, trapped, out: nothing here waits for a beat, except that one of the escapes is the one the song drops on."""
+        r = s.r; s.br = R - 22; rg = np.random.default_rng(r.randrange(1 << 30)); N = 6000; sl = np.zeros(N); k = 0; sg = turn
+        while k < N: m = int(rg.integers(110, 300)); sl[k:k + m] = sg * rg.uniform(.010, .026); k += m; sg = -sg if rg.random() < .6 else sg
+        base = np.cumsum(cv2.GaussianBlur(sl[None], (0, 0), 24)[0]); s.half = np.clip(.88 + .22 * np.sin(np.arange(N) / 61. + 1.3) + .16 * np.sin(np.arange(N) / 23.) + rg.normal(0, .07, N), .55, 1.3)
+        t, c, spin = 0., 0, 0.; ang = None; s.locks, s.free, s.hits, spins = [], [], [], []; mid = None
+        while True:
+            lead = s.D - t if not s.free or (len(s.free) == 1 and t < s.D) else None; s.half[c:c + 60] *= 1 - .42 * np.exp(-np.arange(60) / 16.); half = float(s.half[c:c + 3].min())
+            lo, hi = (1.2, 2.2) if not s.free else (lead - .10, lead + .02) if lead else (1.5, 3.8); dt, w, way = s.bounce(ang, base[c] + spin, half, lo, hi); f0 = int(math.ceil(t * FPS)); t1 = t + dt
+            s.locks.append((t, t1, way)); s.hits += [(t + q, math.atan2(y, x)) for q, x, y in way[1:-1]]; spins.append((t, t1, spin, w)); spin += w * dt; ang = math.atan2(way[-1][2], way[-1][1]); f1 = int(math.ceil(t1 * FPS))
+            base[c:] += wrap(ang - (base[c] + spin)) * np.exp(-np.arange(N - c) / 30.)                  # from where it got out the way winds on, and comes back to the middle of the gap
+            left = long - t1; e = .75 if not s.free[:1] and not s.free else r.uniform(4.6, 5.8) if len(s.free) == 1 else r.uniform(2.2, 5.2)
+            if len(s.free) >= 3 and left < 9: e = left; last = True
+            else: last = False
+            nf = int(round(e * FPS));
+            if last: tot = c + PER * nf; nf += ((-tot) % 100) // PER                                       # the number it starts from is a round one
+            s.free.append((t1, t1 + nf / FPS)); c += PER * nf; t = f1 / FPS + nf / FPS; s.free[-1] = (t1, t)
+            if last: break
+            base[c:] += r.choice([-1, 1]) * r.uniform(1.75, 2.6) - (0); ang = None; q = base[c - 1] + spin; ang = float(q)      # the next ring's gap is somewhere else: shut in again
+        s.total = c; s.end = t; s.dur = t + .95; s.n = int(s.dur * FPS); s.base = base; jag = rg.normal(0, .055, N) + .09 * np.sign(rg.normal(0, 1, N)) * (rg.random(N) < .16); s.gap = base + jag; s.D2 = s.free[min(len(s.free) - 1, len(s.free) // 2 + 1)][0]
+        s.first = np.zeros(s.n + 2, int); c = 0
+        for i in range(s.n + 2): s.first[i] = min(c, s.total); c += PER if s.out(i / FPS) else 0
+        s.first[int(round(s.end * FPS)):] = s.total; s.spin = np.zeros(s.n + 2)
+        s.spins = spins; s.spin = np.array([s.turned(i / FPS) for i in range(s.n + 2)]); s.edge = [0]; 
+        for a, b in s.free: s.edge.append(s.edge[-1] + PER * int(round(b * FPS) - math.ceil(a * FPS - 1e-6)))
 
-    @staticmethod
-    def guide(start, hit, half):
-        """Where the gap is at every hit: never where the ball lands, often only just beside it, and there at the last one. Least turning wins."""
-        n = 180; G = np.arange(n) * 2 * math.pi / n; m = len(hit) - 1; mv = np.arange(-40, 41); cost = np.full((m + 1, n), 1e9); back = np.zeros((m + 1, n), int); off = lambda j: np.abs((hit[j] - G + math.pi) % (2 * math.pi) - math.pi)
-        z = int(round((start or 0) % (2 * math.pi) / (2 * math.pi) * n)) % n; cost[0] = np.where(off(0) > half + .14, 0, 1e9) if start is None else np.where(np.arange(n) == z, 0, 1e9)
-        for j in range(1, m + 1):
-            c = np.stack([np.roll(cost[j - 1], k) + (k * 2 * math.pi / n) ** 2 for k in mv]); q = c.argmin(0); cost[j] = c.min(0); back[j] = mv[q]; o = off(j)
-            if j < m: cost[j] += np.where(o < half + .14, 1e6, 0) - .10 * (o < half + .34)
-            else: cost[j] += np.where(o < .04, 0, 1e9)
-        k = int(cost[m].argmin())
-        if cost[m][k] > 1e5: print('skip: no way round the walls'); sys.exit(3)
-        w = [0] * (m + 1); x = k
-        for j in range(m, 0, -1): w[j] = back[j][x]; x = (x - back[j][x]) % n
-        g = np.zeros(m + 1); g[0] = start if start is not None else hit[0] + ((G[x] - hit[0] + math.pi) % (2 * math.pi) - math.pi); g[1:] = g[0] + np.cumsum(w[1:]) * 2 * math.pi / n; return g
+    def turned(s, t):
+        a, b, z, w = [q for q in s.spins if q[0] <= t + 1e-9][-1]; return z + w * (min(t, b) - a)
+
+    def out(s, t): return any(a <= t + 1e-6 < b for a, b in s.free)
 
     def ball(s, t):
-        for a, b, pts in s.locks:
+        for j, (a, b, way) in enumerate(s.locks):
             if a <= t < b:
-                j = min(len(pts) - 2, int((t - a) / (b - a) * (len(pts) - 1))); (q0, t0), (q1, t1) = pts[j], pts[j + 1]; u = (t - t0) / (t1 - t0); p = np.array([math.cos(q0) * (1 - u) + math.cos(q1) * u, math.sin(q0) * (1 - u) + math.sin(q1) * u]) * s.br
-                if j == 0 and a > 0: p = p + np.array([math.cos(q0), math.sin(q0)]) * 74 * (1 - u) ** 2
+                T = [q[0] for q in way]; p = np.array([np.interp(t - a, T, [q[k] for q in way]) for k in (1, 2)]); u = min(1, (t - a) / .16)
+                if j: p = p + np.array([way[0][1], way[0][2]]) / s.br * 74 * (1 - u) ** 2
                 return p
-        return s.orbit(t)
-
-    def orbit(s, t):
-        x = min(max(t * FPS, 0), s.n); i = int(x); u = x - i; f = s.first[i] * (1 - u) + s.first[min(s.n, i + 1)] * u; q = np.interp(f, np.arange(len(s.base)), s.base) + s.spin[min(i, s.n)]
-        a = max([a for a, b in s.free if a <= t + 1e-6] or [0]); rr = s.br + (74 + 10 * math.sin(t * 5)) * sm((t - a) / .22)
+        k = max(0, sum(a <= t + 1e-6 for a, b in s.free) - 1); a, b = s.free[k]; c0, c1 = s.edge[k], s.edge[k + 1]; f = min(c1 - 1, c0 + max(0, t - a) * FPS * PER); q = np.interp(f, np.arange(c0, c1), s.base[c0:c1]) + s.turned(t)
+        a = max([a for a, b in s.free if a <= t + 1e-6] or [0]); rr = s.br + (74 + 12 * math.sin(t * 4.3)) * sm((t - a) / .20)
         if t > s.end: rr += (t - s.end) ** 1.1 * 1500
         return np.array([math.cos(q), math.sin(q)]) * rr
+
+    # ---- what is heard ------------------------------------------------------------------------------------------------------
+    def sound(s, wav):
+        """Locked in, the song comes through the wall: no bass, no top (the numbers are measured on the reference). Out: the record itself, untouched."""
+        from scipy.signal import butter, sosfilt
+        sr = 44100; pad = .5; a0 = max(0, s.t0 - pad); y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a0), '-t', str(s.dur + s.t0 - a0 + .2), '-i', s.src, '-ac', '2', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4').reshape(-1, 2); k = int((s.t0 - a0) * sr); n = int(s.n / FPS * sr)
+        z = sosfilt(butter(4, 1250, 'low', fs=sr, output='sos'), sosfilt(butter(4, 285, 'high', fs=sr, output='sos'), y, axis=0), axis=0) * .85; y, z = y[k:k + n], z[k:k + n]; t = np.arange(len(y)) / sr; m = np.zeros(len(y))
+        for a, b in s.free: b = b if b < s.end - .01 else 1e9; m = np.maximum(m, np.clip((t - a) / .018, 0, 1) * (1 - np.clip((t - b) / .05, 0, 1)))
+        m = m[:, None]; o = y * m + z * (1 - m); o *= np.clip((t[-1] - t) / .5, 0, 1)[:, None]; from scipy.io import wavfile; wavfile.write(wav, sr, o.astype('f4'))              # floats: the master's own peaks stay as they are
 
     def setup(s):
         yy, xx = np.mgrid[0:H, 0:W].astype('f4'); s.rad = np.hypot(xx - CX, yy - CY).astype('f4'); s.ang = np.arctan2(yy - CY, xx - CX).astype('f4'); s.L = lib(); s.buf = np.zeros((H, W, 3), 'f4'); s.font = {}; s.num = {}; s.sp = np.random.default_rng(5)
@@ -108,9 +116,9 @@ class Film:
         return s.num[v]
 
     def frame(s, i):
-        t = i / FPS; f = int(s.first[min(i, s.n)]); k = s.kick[i]; free = t >= s.D and any(a <= t < b for a, b in s.free); gone = t >= s.end
-        up = lambda a, b: sm((t - a) / .10) * (1 - sm((t - b) / .32)); L = .50 * max(up(s.D, s.lock), up(s.D2, s.end + .3)) + .16 * up(*s.free[0]); lit = L * (1 + .10 * k); glow = L * (.9 + .35 * k)
-        last = max([(q, a) for q, a in s.hits if q <= t + 1e-6] or [(-9, 0)]); hit = math.exp(-(t - last[0]) / .085) * (0 if any(a <= t < b for a, b in s.free) else 1)
+        t = i / FPS; f = int(s.first[min(i, s.n)]); gone = t >= s.end
+        up = lambda a, b: sm((t - a) / .10) * (1 - sm((t - b) / .32)); L = .50 * max([up(a, b) * (.45 if j == 0 else 1) for j, (a, b) in enumerate(s.free)]); lit = L; glow = L
+        last = max([(q, a) for q, a in s.hits if q <= t + 1e-6] or [(-9, 0)]); hit = math.exp(-(t - last[0]) / .085) * (0 if s.out(t) else 1)
         g = (s.gap[f:f + NV] + s.spin[i]).astype('f4'); h = s.half[f:f + NV].astype('f4'); p = lambda a: a.ctypes.data_as(ctypes.c_void_p); F = ctypes.c_float
         pal = np.ascontiguousarray(s.pal if t < s.D2 else s.pal2)
         s.L.rings(p(s.buf), p(s.rad), p(s.ang), W, H, F(R), F(P), f, s.total, p(np.ascontiguousarray(g)), p(np.ascontiguousarray(h)), p(pal), len(pal), F(.33), F(lit), F(glow), F(last[1]), F(hit), F(0)); a = s.buf * s.vig
@@ -131,14 +139,14 @@ class Film:
 
 
 def main():
-    song, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]; F = Film(song, seed); F.setup(); print('window %.2f + %.2f, drop %.2f, locked %.2f, again %.2f, end %.2f, rings %d, ink %s' % (F.t0, F.dur, F.D, F.lock, F.D2, F.end, F.total, F.ink))
+    song, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]; F = Film(song, seed); F.setup(); print('window %.2f + %.2f, drop %.2f, rings %d, ink %s, out: %s' % (F.t0, F.dur, F.D, F.total, F.ink, ' '.join('%.2f-%.2f' % x for x in F.free)))
     if '--frames' in sys.argv:
         fs = [int(float(x) * FPS) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; im = [cv2.resize(F.frame(i), (432, 768), interpolation=cv2.INTER_AREA) for i in fs]; n = 5; im += [np.zeros_like(im[0])] * (-len(im) % n); Image.fromarray(np.vstack([np.hstack(im[k:k + n]) for k in range(0, len(im), n)])).save(out); return
-    tmp = out[:-4] + '.part.mp4'; p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-ss', '%.4f' % F.t0, '-t', '%.4f' % (F.n / FPS), '-i', F.src, '-map', '0:v', '-map', '1:a', '-af', 'afade=t=out:st=%.2f:d=0.5' % (F.n / FPS - .5), '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-maxrate', '24M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
+    wav = out[:-4] + '.wav'; F.sound(wav); tmp = out[:-4] + '.part.mp4'; p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-maxrate', '24M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
     for i in range(F.n): p.stdin.write(F.frame(i).tobytes())
     p.stdin.close()
     if p.wait(): sys.exit(1)
-    os.replace(tmp, out); json.dump(dict(K.record(), plan=dict(t0=round(F.t0, 3), t1=round(F.t0 + F.n / FPS, 3), drop=round(F.t0 + F.D, 3), rings=F.total)), open(out[:-4] + '.json', 'w'))
+    os.replace(tmp, out); os.remove(wav); json.dump(dict(K.record(), plan=dict(t0=round(F.t0, 3), t1=round(F.t0 + F.n / FPS, 3), drop=round(F.t0 + F.D, 3), rings=F.total)), open(out[:-4] + '.json', 'w'))
 
 
 if __name__ == '__main__': main()
