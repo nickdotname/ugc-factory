@@ -8140,6 +8140,61 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "talk",
+   "file": "talk_s07_follow_720395.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "follow",
+   "seed": 720395,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "who ate the disco ball",
+    "t0": 141.024,
+    "t1": 164.63,
+    "answer": 4,
+    "moves": [
+     5.902,
+     6.885,
+     7.869,
+     8.852,
+     9.836,
+     10.82,
+     11.311,
+     11.803,
+     12.295,
+     12.787,
+     13.279,
+     13.77,
+     15.738
+    ],
+    "question": [
+     15.738,
+     19.672
+    ]
+   },
+   "knobs": {
+    "thing": "disco",
+    "cast": "hippo",
+    "room": "coral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrN1L1vm0AYBvD/tlOa0TiyjbdwgA1bcscRWE1jk5VrarxVECntVkPUORyuuoOnPodxPrZWaqNKyAJeA/fT877XTEnr0tYljW5UU1I7tDuIdDRp04VtCJsKCyWanRj5yXn2/iI71fDIPoz2oXpQTvEb7dIPuw1tHAOl2l+JB7sO+9Ldz434wvD+Bh+ybJqcSRcvNBrn+uODfbm0pK7JKRH36x/f+SLVKlzqRNwNF+thpQ9wWY2Hn09wf/B4qi63E22rzt91x6DqT14dzWtXe3Q1ulp8yakY0WxqqBU6NFcoohY/9+AqbyhOUMpvor3vtS7LY6N1WB1GdUjrwESpXLE99/G3LOhcuB8qPlw1t9o5lwEpYkDMIiT52pTcwsrzlEhuywnfBoNqxLdzM4m1/NPw2TXRHvW/6Up0cghF5eXzPq8ZPzC7Ess30Z73pZqjROuY5SkCYiJlycrLfK9yjfLWqq883CwCTY45XI1Lis4lHbLYGOKebLu8pO3JGd86/z6vzqXyOvahMoZ9H+6WHJd9H865ys7n0ulcG6qOlCCvcmlCXSMvuCZevvay2EtufQXhXM68bEVgURDHyJdnL/pw2BnfxuXVwdG18vZX10XnylPWIjuHJchrtoRRfAXTx7fE+uBSPYaBKjFoM54FQ+WamIXPyxXp5wvj1s3as+tP83KfXXJyWY5oAtfkXOqG2jfG5xm2Duwbh/naoAOf5ovhWQxR66jSTo0eQwmNtz+4YqOZq/+UiHWu8hIpbW27cUiSog8Zei8PiJyZ/XzZHNgkxXx5hUNEPCy4CcUWrjFc2jf9f3bN3sj1sg8dAzu8sI3FXPVhPb7Ix9jqBzCCg8Xf3Rxd4dF13Cofnlwxaz0GlwieXS1cOoliUlseOBH6cGxK9+BCyRAxkRZGEhytGrGto0VXWmGx33f9Ao7FbNs=",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
