@@ -5082,6 +5082,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s02_afterglow_289741.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "afterglow",
+   "seed": 289741,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 27.823,
+    "land": 10.9,
+    "stare": 10.9,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 14.7,
+    "model": {
+     "at 0 s": {
+      "chroma": 18.0,
+      "right": 0.955,
+      "off": 2.7
+     },
+     "at 1.6 s": {
+      "chroma": 12.3,
+      "right": 0.868,
+      "off": 3.7
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "reef",
+    "line": "2",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqt0s9P2mAYB/C/YZfpYbpkh8kS0WTLFBPAy1TcGjht043oQbPp1uhhKhOacYBJxcZlij9q2QHYltl6Gb+q9AQFtBZvWwyQXRfljDo87X3bgsyMhINPnrx8H5rC+8n7ngw/Prno0VPj6G+pT02jZybnHra2h7kE+9SZcSU75Dl+ti5MeAS7p9QNejlm3aYWQQhQbpZ6n7HFWGrxc6Fzx5zKoIEDRIzuDwXM7A73ckT7U+QmAgV9IKcLCNqwiIRFIxzlzunCog6sIe5hJK8LUb1pbPDbgmvXzEUYTZIw8FY8vNAVprp47z0R+bqLPUkT/TzRkUK+7KFzjOFkCx3nvRqe0KQGivaBoySh4YvDPVUNXUpD1xR0oXNZ4DI5s0POo0drYBUmnSX9cqkduuh3nlK7n7GyzLRoo1nqQ6Cg2kaSkouL5Ix+Myswkksc8hfaoEJQQ1deD0al87oApwvm1EGmP5rXBYneFDpI2lzp53R4S8Vjfbx7DLhCwEXcFVsjwMVihgTRkURW0+jMluHkEzqe8KoSmEpyHfKYKlE0PahqyKn0WfebqnZmhx1/tKvHJocw6Si1AdcSDV0g+ClrlJoSX2+ylN1/3rKt5TNm/4E2Fsnp/UhUYJ6OtP4QOaOiENQhURvKVblyaj+nhivTFcmrg+Ag0H7SNpdG6BBwoX0J91hoQRWk7iSIW2JreBfrgS7sdhJZSZmBq1h2tcguEOp3ObKmKlfzUunmR3qWpSdA8FGvZFd0we47b5BcPtnlQ6J7kmuf0/sKzbAFdRC62pQRdK7JxzX5Ck0+6Gr6TtxPmg3rtpkUdDUm0M64eyxINAJXnLgm3pBdmjh2ndcC17TkGoh7G+NYQ8pQtBsOQYhnahdXo2imHKTiYtLHJkmXi9ygSVAbyvcwSE/J2oXPV62g3DS5joMRd1lAgBmHYyXg5bLMkhmRq7yYOfiVEaRQt6vC+adiZVelNuFfyLrKKOd6XS4LdK1Z5P1fds2TSgPUWzjW6ZL3Kwdlq0xNHRxjFyLlvEjy0iqf2tW4cLzaBfpKXLIF7pO6ODLwsxcHJN/DDdoy80K5geUjq/8egneh7pILxy+55Pxf118nyA7S",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_43.mp4"
   }
  ],
  "odds": {
