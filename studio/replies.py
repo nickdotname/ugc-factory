@@ -274,6 +274,10 @@ def pick_reply(comment, about, caption, key, said=(), puzzle=False):
 _asks = re.compile(r"\?|^\W*(?:how|why|what|when|where|who|which|is|are|does|do|did|can|could|wait is)\b|\b(?:makes? no sense|fake|not (?:real|possible)|impossible|don'?t (?:get|understand))\b", re.I)
 
 
+# Pages where a comment of one word asks for something a DM tool sends (2026-12-29, Dylan, the prompt page): our bot stays out of it.
+KEYWORDS = {'him_ig': re.compile(r'^\W*(?:pizza|prompts?|build)\W*(?:pls|please|plz)?\W*$', re.I)}
+
+
 def fine_to_promise(comment, key):
     """Before we say yes to a stranger: a request that is hateful, sexual, about a tragedy, a real person or somebody's death gets no answer at all."""
     if _names.search(str(comment or '')): return False
@@ -568,6 +572,7 @@ def run(dry=False, now=None):
                     if budget <= 0: held = True; continue
                     text = reply_for(account, titles.get(mid), cid); kind = 'song'
                 else:
+                    if account in KEYWORDS and KEYWORDS[account].match(str(c.get('text') or '')): s['done'][cid] = now.isoformat(); continue
                     if not key or not asked(cid) or _rude.search(str(c.get('text') or '').lower()):
                         s['done'][cid] = now.isoformat(); continue             # not ours to answer: never looked at again
                     if now - when(c['timestamp']) < AI_MIN_AGE: held = True; continue

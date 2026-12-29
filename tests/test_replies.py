@@ -409,3 +409,8 @@ def test_the_model_picks_a_line_and_never_writes_one(monkeypatch):
     monkeypatch.setattr(R, "ask_model", lambda p, key: seen.append(p) or "0")
     R.ai_reply("tests8_ig", "c", "its the one at the top", "Talk", "1", "k", about="a puzzle", song=False)
     assert "ur right" not in seen[0] and "so true" not in seen[0]                                            # a puzzle: nothing that says right or wrong
+
+
+def test_the_dm_word_is_left_to_the_dm_tool():
+    k = R.KEYWORDS["him_ig"]
+    assert all(k.match(w) for w in ("PIZZA", "pizza!", "Prompts pls")) and not any(k.match(w) for w in ("pizza place looks real", "i want pizza now"))

@@ -26,6 +26,7 @@ Everything about the Close Quarters engine (accounts, renderers, the nightly stu
   unprocessed footage there; every such render must pass the face check (`studio/facecheck.py`, else it is dropped);
   no captions or on-screen text presenting it as "us" beyond the normal song credit.
 - **No engagement bait** (no "comment X", "tag a friend", like-asks). First comments credit the song only.
+  One exception (Dylan, 2026-12-29): the prompt page (was @grip.tape.thoughts) may say "comment WORD" when a DM really sends what was promised.
 - **No copyrighted film/TV edits, no ripped YouTube, no game footage we didn't record.** Footage is public
   domain (pre-1931 films, NASA, Prelinger, CC0 Commons) or our own (Rocket League clips, Nick's NYC clips).
 - **Collab invites are off; no band carousels on niche accounts.**
