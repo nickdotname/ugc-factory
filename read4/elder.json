@@ -1,0 +1,477 @@
+[
+{
+"f": "elder-a0",
+"text": "Number one.",
+"dur": 0.92,
+"heard": "Number 1",
+"raw": [
+[
+"Number",
+0.0,
+0.32
+],
+[
+"1",
+0.32,
+0.64
+]
+],
+"words": [
+[
+"Number",
+0.0,
+0.32
+],
+[
+"one.",
+0.32,
+0.64
+]
+],
+"pitch": [
+62,
+111,
+117
+]
+},
+{
+"f": "elder-a1",
+"text": "Number one.",
+"dur": 1.0,
+"heard": "Number one",
+"raw": [
+[
+"Number",
+0.0,
+0.42
+],
+[
+"one",
+0.42,
+0.72
+]
+],
+"words": [
+[
+"Number",
+0.0,
+0.42
+],
+[
+"one.",
+0.42,
+0.72
+]
+],
+"pitch": [
+60,
+103,
+145
+]
+},
+{
+"f": "elder-a2",
+"text": "Number one.",
+"dur": 0.72,
+"heard": "Number 1.",
+"raw": [
+[
+"Number",
+0.0,
+0.24
+],
+[
+"1.",
+0.24,
+0.54
+]
+],
+"words": [
+[
+"Number",
+0.0,
+0.24
+],
+[
+"one.",
+0.24,
+0.54
+]
+],
+"pitch": [
+60,
+94,
+126
+]
+},
+{
+"f": "elder-a3",
+"text": "Number one.",
+"dur": 0.92,
+"heard": "1.",
+"raw": [
+[
+"1.",
+0.0,
+0.56
+]
+],
+"words": [
+[
+"Number",
+0.0,
+0.04
+],
+[
+"one.",
+0.02,
+0.56
+]
+],
+"pitch": [
+398,
+398,
+398
+]
+},
+{
+"f": "elder-a4",
+"text": "Number one.",
+"dur": 1.08,
+"heard": "Number one",
+"raw": [
+[
+"Number",
+0.0,
+0.42
+],
+[
+"one",
+0.42,
+0.72
+]
+],
+"words": [
+[
+"Number",
+0.0,
+0.42
+],
+[
+"one.",
+0.42,
+0.72
+]
+],
+"pitch": [
+79,
+109,
+398
+]
+},
+{
+"f": "elder-a5",
+"text": "Number one.",
+"dur": 0.96,
+"heard": "Number One",
+"raw": [
+[
+"Number",
+0.0,
+0.42
+],
+[
+"One",
+0.42,
+0.74
+]
+],
+"words": [
+[
+"Number",
+0.0,
+0.42
+],
+[
+"one.",
+0.42,
+0.74
+]
+],
+"pitch": [
+65,
+108,
+117
+]
+},
+{
+"f": "elder-b0",
+"text": "Look here, please.",
+"dur": 1.24,
+"heard": "Look here, please.",
+"raw": [
+[
+"Look",
+0.0,
+0.36
+],
+[
+"here,",
+0.36,
+0.56
+],
+[
+"please.",
+0.68,
+0.78
+]
+],
+"words": [
+[
+"Look",
+0.0,
+0.36
+],
+[
+"here,",
+0.36,
+0.56
+],
+[
+"please.",
+0.68,
+0.78
+]
+],
+"pitch": [
+0,
+0,
+0
+]
+},
+{
+"f": "elder-b1",
+"text": "Look here, please.",
+"dur": 1.28,
+"heard": "Look here, please.",
+"raw": [
+[
+"Look",
+0.0,
+0.4
+],
+[
+"here,",
+0.4,
+0.62
+],
+[
+"please.",
+0.72,
+0.86
+]
+],
+"words": [
+[
+"Look",
+0.0,
+0.4
+],
+[
+"here,",
+0.4,
+0.62
+],
+[
+"please.",
+0.72,
+0.86
+]
+],
+"pitch": [
+60,
+95,
+143
+]
+},
+{
+"f": "elder-b2",
+"text": "Look here, please.",
+"dur": 1.28,
+"heard": "Look here, please.",
+"raw": [
+[
+"Look",
+0.0,
+0.36
+],
+[
+"here,",
+0.36,
+0.6
+],
+[
+"please.",
+0.74,
+0.82
+]
+],
+"words": [
+[
+"Look",
+0.0,
+0.36
+],
+[
+"here,",
+0.36,
+0.6
+],
+[
+"please.",
+0.74,
+0.82
+]
+],
+"pitch": [
+398,
+398,
+398
+]
+},
+{
+"f": "elder-b3",
+"text": "Look here, please.",
+"dur": 1.28,
+"heard": "Look here, please.",
+"raw": [
+[
+"Look",
+0.0,
+0.36
+],
+[
+"here,",
+0.36,
+0.6
+],
+[
+"please.",
+0.72,
+0.88
+]
+],
+"words": [
+[
+"Look",
+0.0,
+0.36
+],
+[
+"here,",
+0.36,
+0.6
+],
+[
+"please.",
+0.72,
+0.88
+]
+],
+"pitch": [
+398,
+398,
+398
+]
+},
+{
+"f": "elder-b4",
+"text": "Look here, please.",
+"dur": 1.24,
+"heard": "Look here, please.",
+"raw": [
+[
+"Look",
+0.0,
+0.4
+],
+[
+"here,",
+0.4,
+0.64
+],
+[
+"please.",
+0.84,
+0.88
+]
+],
+"words": [
+[
+"Look",
+0.0,
+0.4
+],
+[
+"here,",
+0.4,
+0.64
+],
+[
+"please.",
+0.84,
+0.88
+]
+],
+"pitch": [
+92,
+123,
+130
+]
+},
+{
+"f": "elder-b5",
+"text": "Look here, please.",
+"dur": 1.08,
+"heard": "Look here, please.",
+"raw": [
+[
+"Look",
+0.0,
+0.24
+],
+[
+"here,",
+0.24,
+0.44
+],
+[
+"please.",
+0.64,
+0.68
+]
+],
+"words": [
+[
+"Look",
+0.0,
+0.24
+],
+[
+"here,",
+0.24,
+0.44
+],
+[
+"please.",
+0.64,
+0.68
+]
+],
+"pitch": [
+0,
+0,
+0
+]
+}
+]
