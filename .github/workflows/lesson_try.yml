@@ -1,0 +1,63 @@
+# The lesson, a lyric film for @close__quarters (studio/lesson). Runs only on pushes to lesson-try; the commit message says what:
+# "voice", "stills 0,45,75 50 16" (frames, scale %, samples), "film 75 10 [0-150] [folder]". Results: branch lesson-out. Nothing is posted.
+name: lesson-try
+on:
+  push:
+    branches: [lesson-try]
+permissions:
+  contents: write
+concurrency: {group: lesson-try-one, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'E'
+          import json, os, re
+          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('voice', 'stills', 'film') else 'none'; jobs = []; nums = [x for x in w[1:] if re.fullmatch(r'\d+', x)]
+          if what == 'stills': f = w[1].split(','); assert all(x.isdigit() for x in f); k = min(3, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]; nums = [x for x in w[2:] if x.isdigit()]
+          if what == 'film':
+              n = json.load(open('studio/lesson/film.json'))['frames']; r = [x for x in w if re.fullmatch(r'\d+-\d+', x)]; a, b = map(int, r[0].split('-')) if r else (0, n); K = max(1, round((b - a) / 36)); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % (x, y) for x, y in zip(e, e[1:])]
+          nums += ['50', '16'][len(nums):]
+          print('what=' + what); print('jobs=' + json.dumps(jobs)); print('scale=' + nums[0]); print('spp=' + nums[1])
+          E
+  voice:
+    needs: plan
+    if: needs.plan.outputs.what == 'voice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh espeak-ng ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q kokoro soundfile
+          python -u studio/lesson/lines.py out
+      - env: {T: "${{ github.token }}"}
+        run: bash studio/lesson/publish.sh voice
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/; pip install -q numpy scipy opencv-python-headless pillow scikit-image
+          python3 studio/lesson/film.py --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} --out out | grep -E "@@|Error|error|File|line"
+          ls -la out
+      - env: {T: "${{ github.token }}"}
+        run: bash studio/lesson/publish.sh ${{ needs.plan.outputs.what }}
