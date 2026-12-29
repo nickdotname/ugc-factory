@@ -11,10 +11,11 @@
   "id": "igo-1d671c6d-4e6a-406b-8009-f6059d087e53",
   "scheduled_for": "2026-12-31T17:52:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-29/3a93a966-5676-41d1-84d0-f68adb51452d.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29: the page stops being a notes page (Dylan); not sent"
 }

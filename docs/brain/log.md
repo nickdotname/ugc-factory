@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-29: **@dining.hall.philosopher stops being a notes page** (61 posts, median 138 views, 255 followers): Dylan makes it a show/film edits page. He sends the footage, Claude cuts the edits, he posts by hand with the song added in the app. Nightly off, campaign paused, two queued cards cancelled; the footage rule in CLAUDE.md has that one exception. [[accounts]]
 - 2026-12-29: @grip.tape.thoughts is **@prompt.by.prompt** now (renamed on Instagram; same id and token): AI builds one prompt at a time, posted by hand; handles changed. [[accounts]]
 - 2026-12-29: six queued posts had the same first line as another post days apart on the same page: new lines; the ASCII crossing with a second song moved to 01-07.
 - 2026-12-29: the eardrum film on @how.does.that (Wed 8pm) swapped for the same film drawn at 1080; the old booking cancelled.
