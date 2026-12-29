@@ -36,7 +36,8 @@ def mesh(name, V, F, m, smooth=True):
     return o
 _US = {}
 def _sphere(seg):
-    if seg not in _US: from afterhours import geo; b = geo.ball((0, 0, 0), 1., seg); _US[seg] = (b.V, b.F)
+    if seg not in _US:
+        import bmesh; b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=6 if seg > 100 else 5 if seg > 40 else 4 if seg > 24 else 3, radius=1.); b.verts.ensure_lookup_table(); _US[seg] = (np.array([v.co[:] for v in b.verts]), np.array([[v.index for v in f.verts] for f in b.faces])); b.free()
     return _US[seg]
 def ball(c, rad, m, seg=64): V, F = _sphere(seg); o = mesh('ball', V, F, m); o.location = c; o.scale = np.broadcast_to(rad, 3); return o
 def balls(P, m, seg=20):
@@ -79,7 +80,7 @@ def camera(z=1.05, d=9.6, fov=31., el=.36, fstop=5.6, focus=None):
     c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(c); sc.camera = c; at = np.array([0, 0, z]); e = at + d * np.array([np.sin(AZ) * np.cos(el), -np.cos(AZ) * np.cos(el), np.sin(el)]); c.location = e; c.rotation_euler = (mathutils.Vector(at) - mathutils.Vector(e)).to_track_quat('-Z', 'Y').to_euler(); c.data.sensor_fit = 'VERTICAL'; c.data.angle = np.radians(fov); c.data.dof.use_dof = True; c.data.dof.focus_distance = focus or d - 1.; c.data.dof.aperture_fstop = fstop
 def knife(z=2.25, tilt=-.10):
     os.environ.setdefault('PYOPENGL_PLATFORM', 'egl'); from inside import draw
-    K, F = draw.knife_mesh(); o = mesh('knife', K[:, :3], F, [mat('steel', '#dfe3ea', .16, Metallic=1., Anisotropic=.6, bump=(60., .02, 2)), mat('handle', '#241712', .28, **{'Coat Weight': .7}), mat('brass', '#e3b25a', .2, Metallic=1.)]); k = K[F].mean(1); o.data.polygons.foreach_set('material_index', np.where(k[:, 9] > .5, np.where(k[:, 8] < .4, 2, 0), 1).astype('i4')); o.location = (0, -.15, z); o.rotation_euler = (tilt, 0, 0); p = np.array([0, 0, z + .5]); q = p + 6.5 * np.array([-.58, .74, -.33]); lamp(tuple(q + [0, 0, 1.5]), tuple(p), 105, 3.4, (1., .98, .96), 1.5); return o          # a white card where the blade looks, so that steel is steel
+    K, F = draw.knife_mesh(); o = mesh('knife', K[:, :3], F, [mat('steel', '#dfe3ea', .16, Metallic=1.), mat('handle', '#241712', .28, **{'Coat Weight': .7}), mat('brass', '#e3b25a', .2, Metallic=1.)]); k = K[F].mean(1); o.data.polygons.foreach_set('material_index', np.where(k[:, 9] > .5, np.where(k[:, 8] < .4, 2, 0), 1).astype('i4')); o.location = (0, -.15, z); o.rotation_euler = (tilt, 0, 0); p = np.array([0, 0, z + .5]); q = p + 6.5 * np.array([-.58, .74, -.33]); lamp(tuple(q + [0, 0, 1.5]), tuple(p), 105, 3.4, (1., .98, .96), 1.5); return o          # a white card where the blade looks, so that steel is steel
 
 
 # ---- the things ----------------------------------------------------------------------------------------------------
@@ -115,14 +116,19 @@ def candy2():                                                   # 4 cuts: one bu
 
 
 def ice0():
-    stage('#ff7f9f', '#fffaf0'); cream = lambda c, m2, n: mat(n, c, .40, **{'Subsurface Weight': .30, 'Subsurface Radius': (.30, .16, .10), 'Subsurface Scale': .5, 'Coat Weight': .25, 'Coat Roughness': .25}, mottle=(m2, 3.2), bump=[(7., .9, 9), (30., .7, 8), (90., .35, 4)])
+    from scipy.ndimage import gaussian_filter as gf, map_coordinates
+    stage('#ff5f86', '#fffaf0'); st = .0165; g = np.random.default_rng(14); lo, hi = np.array([-1.65, -1.65, -1.06]), np.array([1.65, 1.65, 1.40]); shp = tuple(np.ceil((hi - lo) / st).astype(int) + 1)
+    def field(sx, sy, sz): a = gf(g.normal(size=shp).astype('f4'), (sx / st, sy / st, sz / st), mode='wrap'); return a / a.std()
+    big, drag, tear, fine = field(.24, .24, .20), field(.20, .20, .032), field(.062, .062, .036), field(.026, .026, .022)
     def f(p):
-        k = np.linalg.norm(p * np.float32([1, 1, 1.06]), axis=-1); a = np.arctan2(p[..., 1], p[..., 0]); z = p[..., 2]; d = k - 1.12; drag = .030 * np.sin(z * 26 + 3 * nz(p, 1.6)) * np.clip(1 - (z + .1) ** 2, 0, 1); d = d + drag + .040 * nz(p, 3.1) + .022 * nz(p, 8., 2.) + .012 * nz(p, 19., 1.); rr = np.hypot(p[..., 0], p[..., 1]); skirt = np.hypot(rr - 1.10 - .06 * nz(p, 2.6, 4.), (z + .74 + .05 * np.sin(a * 7 + 2 * np.sin(a * 3)))) - (.20 + .07 * nz(p, 4.4, 1.)); h = np.clip(.5 + .5 * (skirt - d) / .12, 0, 1); d = skirt + (d - skirt) * h - .12 * h * (1 - h); return np.maximum(d, -(z + .98))
-    o = carve('scoop', f, (-1.6, -1.6, -1.1), (1.6, 1.6, 1.35), .024, cream('#ff7f9e', '#ffb9c8', 'berry')); o.location = (0, 0, 1.0); b = mat('fruit', '#c1122f', .25, **{'Subsurface Weight': .4, 'Subsurface Radius': (.2, .03, .03), 'Coat Weight': .8}, bump=(20., .3, 4))
-    for i in range(34):
-        d = unit(rng.normal(size=3) + [-.3, -.5, .3])
-        if d[2] > -.45: q = ball(np.array([0, 0, 1.0]) + d * [1.10, 1.10, 1.04], rng.uniform(.03, .10) * np.array([1, 1.3, .7]), b, 16); q.rotation_euler = rng.uniform(-3, 3, 3)
-    lamps(.95); camera(2.05, d=11.2); knife(2.75)
+        k = np.linalg.norm(p * np.float32([1, 1, 1.05]), axis=-1); z = p[..., 2]; rr = np.hypot(p[..., 0], p[..., 1]); side = np.clip(1.25 - np.abs(z) * 1.1, 0, 1); ball_ = k - 1.10 + .028 * big - side * .026 * np.abs(drag) - .017 * np.minimum(np.abs(tear), 1.6) * np.sign(tear) - .0075 * fine
+        lump = np.hypot(np.maximum(np.abs(rr - 1.05) - .13, 0), (z + .84) * 1.0) - (.17 + .060 * big + .028 * tear + .010 * fine); h = np.clip(.5 + .5 * (lump - ball_) / .07, 0, 1); d = lump + (ball_ - lump) * h - .07 * h * (1 - h); return np.maximum(d, -(z + .985))          # a scoop: dragged ridges round the side, torn small, a ragged foot where it was pressed
+    m = mat('berry', '#ff86a2', .36, **{'Subsurface Weight': .22, 'Subsurface Radius': (.22, .10, .07), 'Subsurface Scale': .35, 'Coat Weight': .35, 'Coat Roughness': .22}, mottle=('#ffb4c4', 2.4), bump=[(120., .30, 5)]); ax = [lo[i] + st * np.arange(shp[i]) for i in range(3)]; from skimage.measure import marching_cubes; p = np.stack(np.meshgrid(*[a.astype('f4') for a in ax], indexing='ij'), -1); V, F, _, _ = marching_cubes(f(p), 0., spacing=(st,) * 3); o = mesh('scoop', V + lo, F, m); o.location = (0, 0, .985); red = mat('fruit', '#b3001f', .12, **{'Subsurface Weight': .35, 'Subsurface Radius': (.15, .02, .02), 'Subsurface Scale': .3, 'Coat Weight': 1., 'Coat Roughness': .04}, bump=(9., .5, 4)); syr = mat('juice', '#d0103a', .06, **{'Coat Weight': 1., 'Subsurface Weight': .3, 'Subsurface Radius': (.2, .03, .03)})
+    for i in range(46):                                        # pieces of strawberry, half sunk in
+        d = unit(g.normal(size=3) + [-.35, -.55, .35])
+        if d[2] < -.5: continue
+        q = g.uniform(.05, .15); N = unit(g.normal(size=(9, 3))).astype('f4'); D = g.uniform(.55, 1., 9).astype('f4'); fr = lambda p: (lambda e: .10 * np.log(np.exp(np.clip(e / .10, -50, 50)).sum(-1)))(p @ N.T - D); b = carve('bit', lambda p: np.maximum(fr(p), np.linalg.norm(p, axis=-1) - 1.15), (-1.25,) * 3, (1.25,) * 3, .09, red if i % 4 else syr); b.scale = (q, q * g.uniform(.7, 1.3), q * .8); b.location = np.array([0, 0, .985]) + d * [1.09, 1.09, 1.04]; b.rotation_euler = g.uniform(-3, 3, 3)
+    lamps(.9); camera(2.05, d=11.2); knife(2.75)
 
 
 def cream_cube(holes, H, col='#fff0d8', step=.02, soft=.05):
@@ -135,16 +141,16 @@ def cream_cube(holes, H, col='#fff0d8', step=.02, soft=.05):
 
 
 def ice1():                                                     # 10 cuts: the crystals, cut flat with the cream they sit in
-    stage('#2f7bff', '#eef6ff'); H = 1.2; g = np.random.default_rng(3); ice = mat('ice', '#eefaff', .08, **{'Transmission Weight': .45, 'IOR': 1.31, 'Coat Weight': .9, 'Coat Roughness': .03, 'Subsurface Weight': .5, 'Subsurface Radius': (.2, .4, .6), 'Subsurface Scale': .5}, bump=(5., .12, 3)); P = pack(24, .24, .60, 1.2, .93); cr = []
+    stage('#2f7bff', '#eef6ff'); H = 1.2; g = np.random.default_rng(3); ice = mat('ice', '#c4ecff', .05, **{'IOR': 1.31, 'Coat Weight': .9, 'Coat Roughness': .03, 'Subsurface Weight': .5, 'Subsurface Radius': (.2, .4, .6), 'Subsurface Scale': .5}, bump=(5., .12, 3)); P = pack(24, .24, .60, 1.2, .93); cr = []
     for a, q in P: cr.append((np.float32(a), q, unit(g.normal(size=(12, 3))).astype('f4'), (g.uniform(.80, 1., 12) * q).astype('f4')))
-    def one(p, c): a, q, N, D = c; d = (p - a) @ N.T - D; k = .035; return k * np.log(np.exp(np.clip(d / k, -50, 50)).sum(-1))
+    def one(p, c): a, q, N, D = c; d = (p - a) @ N.T - D; k = .035; return np.maximum(k * np.log(np.exp(np.clip(d / k, -50, 50)).sum(-1)), np.linalg.norm(p - a, axis=-1) - 1.12 * q)
     def cream(p):
         d = rbox(p, (H, H, H), .09)
-        for c in cr: d = smax(d, -(one(p, c) - .018), .03)
+        for c in cr: d = smax(d, -(one(p, c) - .004), .015)
         return d
     m = mat('cream', '#ffe9c4', .30, **{'Subsurface Weight': .35, 'Subsurface Radius': (.35, .22, .14), 'Subsurface Scale': .3, 'Coat Weight': .5, 'Coat Roughness': .12}, bump=(16., .10, 5)); o = carve('cream', cream, (-1.26,) * 3, (1.26,) * 3, .02, m); o.location = (0, 0, H)
     for i, c in enumerate(cr):
-        a, q = c[0], c[1]; lo, hi = np.maximum(a - q * 1.1, -H - .06), np.minimum(a + q * 1.1, H + .06); o = carve('ice%d' % i, lambda p: smax(one(p, c), rbox(p, (H + .025,) * 3, .09), .03), lo, hi, .024, ice); o.location = (0, 0, H)
+        a, q = c[0], c[1]; lo, hi = np.maximum(a - q * 1.2, -H - .07), np.minimum(a + q * 1.2, H + .07); o = carve('ice%d' % i, lambda p: smax(one(p, c), rbox(p, (H + .025,) * 3, .09), .03), lo, hi, .024, ice); o.location = (0, 0, H)
     lamps(1.1); camera(2.2, d=12.8); knife(3.0)
 
 
@@ -203,7 +209,7 @@ def phone0():
     t.links.new(wv.outputs[0], q_.inputs[0]); t.links.new(q_.outputs[0], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = .85; P_ = [o, plate(-.1135, 1.885, .875, glass, .24), plate(-.1150, 1.835, .825, scr, .20)]; hole = ball((0, -.117, 1.66), (.045, .004, .045), mat('hole', '#020203', .05), 24); P_.append(hole)
     for z, l in ((.75, .22), (.25, .22), (.95, .10)): P_.append(box(((.955 if l > .15 else -.955), 0, z), (.018, .035, l), alu, .015))
     for x in P_: x.parent = q
-    q.rotation_euler = (-.16, 0, -.30); q.location = (0, .10, 1.62); q.scale = (.83,) * 3; lamps(.8); camera(2.62, d=12.3); knife(3.55)
+    q.rotation_euler = (-.16, 0, -.30); q.location = (0, .10, 1.62); q.scale = (.83,) * 3; lamps(.8); camera(2.78, d=12.4); knife(3.52)
 
 
 def phone1():                                                   # 4 cuts: the chip
