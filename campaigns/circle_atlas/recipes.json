@@ -2962,6 +2962,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s02-s03_reveal_177028.mp4",
+   "song": "suspended",
+   "section": "s02-s03",
+   "style": "reveal",
+   "seed": 177028,
+   "window": [
+    28.88,
+    73.09
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Croatia",
+    "palette": "chalk",
+    "finish": "fade",
+    "length": "mid",
+    "opener": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNrFlDFu3DAQRc8g3YAzXHtbDYmF23BYrGtZ6ZJG8FbpbMR1ggW8R9gr2L2bPYCbXCFHsO/gIUWKUuCFkSIbgRI4JCX+pz/DqlK1gthUVVV1BSmUfg3GGJSbJFQAgLGBUsMySCtVDeANewofkREbp2wTZ5HLU8Y1G83xxbgvjNtJnwDyBxV0ln0Tl1UyTKHlqYngo+Krj7n4GFc94ZJ9rW2DDIDPxiESJrUgvL7JiyW0A2PcF52ZcdEJuY77lX5vcEH8QjQ2SCV5WlFFUSSSQYejL5pRc9GmuaMk/k8uf0ouKlwieEwbya5oGTZKxr0hMSX5gmyNm4PQxC/uDBUu+QP/nQtipkW/EJ0NxREVape4zMAVMKdcsxApYWYuO+G6/nSy+pr7lblMyLohLVXgpRgMasfjJdcXwDyc1hcW8cK1cf+GS/raW+vHnN/J9SOXg+Z7z4lr0d6vb3YXN17C8/7ucrtZ9d9X7eDI3nNBO+v3XPySwtzxzK+uOQUXCJe/yoceBa6fqRxg0R66djDFr/pfX59fvj0FVcvt45fn/Xr7sL4NytG9XveQfYHl9vdVwYRFf2hd4dK8eZ/LhPY3XG8bgfJp",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.68,
+    "bass": 0.34,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "series": 56,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
