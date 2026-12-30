@@ -44,10 +44,11 @@
   "tinycode": 1
  },
  "2026-12-29": {
-  "direct": 1,
+  "direct": 2,
   "him": 4,
   "illusions": 1,
   "other": 3,
+  "petri": 5,
   "races": 1
  },
  "last": {
@@ -81,7 +82,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-29T08:04:55.284Z"
+   "at": "2026-12-29T18:53:33.526Z"
   },
   "earth": {
    "app": "browser",
@@ -121,7 +122,7 @@
   },
   "petri": {
    "app": "instagram",
-   "at": "2026-12-28T16:19:24.599Z"
+   "at": "2026-12-29T20:29:16.935Z"
   },
   "physics": {
    "app": "browser",
@@ -154,12 +155,12 @@
   "ascii": 5,
   "cinema": 2,
   "college": 1,
-  "direct": 20,
+  "direct": 21,
   "him": 4,
   "illusions": 2,
   "lowpoly": 1,
   "other": 34,
-  "petri": 13,
+  "petri": 18,
   "races": 9,
   "rocket": 3,
   "tinycode": 6,
