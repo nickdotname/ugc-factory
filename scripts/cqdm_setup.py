@@ -24,6 +24,9 @@ NEEDS = {'instagram_basic', 'instagram_manage_comments', 'instagram_manage_messa
 class No(Exception): pass
 
 
+CQ_ID = '17841467020770402'                     # @close__quarters
+
+
 def ask(method: str, url: str, key: str, body: bytes | None = None, kind: str = 'application/json') -> dict:
     req = urllib.request.Request(url, data=body, method=method, headers={'Authorization': 'Bearer ' + key, 'Content-Type': kind, 'User-Agent': 'cq-setup'})
     try:
@@ -120,6 +123,13 @@ def check() -> int:
         mine = [f for x in fb('GET', uid + '/subscribed_apps', page_key()).get('data', []) for f in x.get('subscribed_fields') or []]
         print('meta: the page %s' % ('sends ' + ','.join(mine) if mine else 'is not subscribed yet'))
     except No as no: print('meta: %s' % no); bad += 1
+    if os.environ.get('CQ_TOKEN', '').strip():                                   # the page that checks who follows (rules.json `via`)
+        try:
+            k = os.environ['CQ_TOKEN'].strip(); d = fb('GET', 'debug_token', app_key(), input_token=k)['data']; lack = NEEDS - set(d.get('scopes') or [])
+            print('second page: token valid %s, our app %s, %s' % (d.get('is_valid'), d.get('app_id') == APP_ID, 'missing ' + ' '.join(sorted(lack)) if lack else 'has what a DM needs'))
+            mine = [f for x in fb('GET', CQ_ID + '/subscribed_apps', k).get('data', []) for f in x.get('subscribed_fields') or []]; print('second page: %s' % ('sends ' + ','.join(mine) if mine else 'is not subscribed yet'))
+            fb('GET', CQ_ID + '/conversations', k, platform='instagram', limit='1', fields='id'); print('second page: its chats can be read')
+        except No as no: print('second page: %s' % no); bad += 1
     return 1 if bad else 0
 
 

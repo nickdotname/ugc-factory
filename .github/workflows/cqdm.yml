@@ -12,7 +12,7 @@ on:
         options: [check, deploy, off]
         default: check
   push:
-    branches: [swarm-dm]          # tries: tests and check, never a deploy
+    branches: [swarm-dm, cq-follow-check]          # tries: tests and check, never a deploy
     paths: ["cqdm/**", "scripts/cqdm_setup.py", "tests/*cqdm*", ".github/workflows/cqdm.yml"]
 
 permissions:
@@ -35,4 +35,5 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           IG_TOKEN: ${{ secrets.IG_TOKEN_5 }}
+          CQ_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 scripts/cqdm_setup.py "$JOB"
