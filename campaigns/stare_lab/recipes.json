@@ -5740,6 +5740,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_48.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_stillswim_176931.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "stillswim",
+   "seed": 176931,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.33,
+    "land": 11.3,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lagoon",
+    "shoal": "one",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNrt1M9OwjAcB/DXpA9gpNw328HVtmPx3HVGvQH7zchtRjauJsJeANAXgEfYxf72Ry4SPKh4MPll+a5tmn7ya9oTk97hojLkMqxySAVmXgXitoOOppfa/lKmiIOBuJpylg6ZssscPR52U8VUwB+FJpzJflf7OIuLHd3ljLm6zsSR7Vd2DpbonH2pet/lUqZ1hdQzq8QYja6na7OKjbmKXkaaeMbcRHFkZ6PG5Rkuft+FEE9OeOv6AH7i8uO9qw+7AmCErsU8KRexuc3XqSZ9gId8lkBZQG2hAZzChSf39v2qOoh13GVPDmN0beZZuQa4y3fPmgxgNs0X1vWa/Lv+lGu7bFzr9h5um3t4P0uisjipS4b1u2GrsjTS+vB7l0BOr3XZlXSQlUVmXTZv5nm5AZjafuG47dcyg/Ito6Jx+bjhKVxNy464qFKty77zKvWZtEGE4yHDHPARjrMwqN55/5xWFsoumCt/wvUOoT1i0w==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
