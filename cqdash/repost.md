@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-28, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-29, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | algorithm.races | Subway Maintenance | 102012 |  |  | - | vacuum bedroom · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4) |
-| 2 | rotation.illusions | Evil Close Quarters | 55820 | 7 | 4 | - | spinodd duck · day · scatter | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-26/3433f11c-5ceb-4ad1-a84a-4440b5e67f46.mp4) |
-| 3 | algorithm.races | Full Ride | 51869 |  |  | - | plow square · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4) |
-| 4 | digital.petri.dish | Evil Close Quarters | 17377 | 1 | 4 | - | satisfy groove · scoop · mint · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-28/f61e1d63-d85f-432e-9a3a-f7c0bd2eb36c.mp4) |
-| 5 | psychedelic.station | Myth of Sisyphus | 1615 | 13 | 6 | - | tripintro seconds · Family dinner / the roast is staring · sky | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-26/7c3a6b26-26da-44c9-92a7-0d84e11ad32c.mp4) |
-| 6 | algorithm.races | Suspended | 13871 |  |  | - | mower garden · nearest | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/70075b10-e99c-4547-afc0-3aa2b47734ff.mp4) |
-| 7 | psychedelic.station | Talk | 1341 | 11 | 5 | - | tripintro breathing · Fun +1000 / reality: loading... · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-25/b7846a8d-1694-4096-a37b-99cc1befacd4.mp4) |
-| 8 | psychedelic.station | Silver and Gold | 1342 | 10 | 4 | - | spirit swap · moon · desert · silver · emma | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-26/c903a294-9895-4090-810f-9bc5f6105755.mp4) |
+| 1 | digital.petri.dish | Fixation | 59175 | 0 | 4 | - | satisfy groove · scoop · lagoon · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-29/ca053cbb-8b3a-46ef-ba3f-1e2f7da11412.mp4) |
+| 2 | rotation.illusions | Prologue: Before | 23458 | 1 | 5 | - | illusion walker | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-27/3917f22a-f0e8-48e9-ba0a-64a3be6a2b25.mp4) |
+| 3 | digital.petri.dish | Silver and Gold | 10388 | 0 | 3 | - | satisfy groove · scoop · sand · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-27/16c5faca-3cb8-417a-a6ee-866135045b66.mp4) |
+| 4 | eye.trick.lab | Passage (Waiting) | 6136 | 1 | 5 | - | stillswim | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-28/453e4002-a60d-4ac4-8d0f-1aa47324a638.mp4) |
+| 5 | algorithm.races | Epilogue: Dismissal | 6603 |  |  | - | vacuum living · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/ec5e730c-d1e6-4615-a66b-f90b8f71f182.mp4) |
+| 6 | ascii.terminal.dreams | Myth of Sisyphus | 575 | 1 | 6 | - | cover_ascii coaster | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/e4778ecd-d5fd-4e6e-9bcd-0df013502ec3.mp4) |
+| 7 | algorithm.races | Full Ride | 3507 |  |  | - | vacuum kids · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/89985d67-75ac-46a1-8813-c79f21493cc7.mp4) |
+| 8 | 8bit.tests | Prologue: Before | 3457 |  |  | - | kickgame plug · robots · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4) |
