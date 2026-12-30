@@ -5144,6 +5144,89 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_jump_238341.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "jump",
+   "seed": 238341,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 150.5917,
+    "t1": 170.1047,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "chicken, market, levels: one button. 10x higher every time"
+   },
+   "knobs": {
+    "hero": "chicken",
+    "light": "morning",
+    "start": "market",
+    "beyond": "levels",
+    "line": "one button.\n10x higher every time",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNp9VG9sEmcYb2f2vQjU7MMSdf0D/VSlwlU02ey13LkvqxYodF+q7R20dYkFueOqWYYtdxydxmJ7B9QmApXe0WTBAhVwWVZdrdZ22WpMVmv3QbMPm/DFLfvm9h5UZVuyN7+8/H7P83ue59435BVG4pvn8eeXDI9GzMznxJ+X7b+MkyvjQj4098e1h4/DPjEkiOGsOENuTmcT4WyQoXHMlZhfFTnaayYYlwuz0USf0XjmyWrchZUWbnIV8vwoYCCAA8O5cwYT1qeVcjYvT9CMCyOkFMGQY2CXOOYiCAL8kCSD9RkJE8bQdNDnutuBGTuIUlOCAe36T5I7QzAeAGKwivUmBdb6VuEtnha2K1B8uvVwNQ/W2tpWcf0FQKG0A7z6/t8ofLNDEu64z8b7cFq0j/E9OXAtCVGQLickYCgn+rxbc96gm8NQobj9IjuNz80Uij8JxdUcQTIuG4Zf2CpuF6SztcEtMLz5WeFhytjeZYS72oFcSxtbQLyM9gr+H1D8LT8nWK6GoJgfuZWmdLFpMu23r/iZHKWbpWxxloyz+OwIEgtTK2E8RpljAx1RPx4LH09RUNpvTo18vBK2pROWAGuIUVBmPrgYHsjkfDEWdPz0yTyZSSBOO7QQRlP+7sw8mw6jURGKhs2phHU5fDwm6FOULupHbySsKRGN5pGA/XA6hMTyaJQ6fPG71mhi4JZonWXNMVYfzaH3/votIx65tz2/nD+yPIAuDiDRta9eFVdnQ4cCFgBdzD+0KZoD0LNLFZhprcTza5bH0/blacuja0ACA7JxCdr4Evrxwp5vh2r/F7rkDukH5P5tvCzXrdrkUMOiVeJLQ78+Hnnjb8izxJXBEpd28KczXBmqvWNJdQ7VLvrFlLUhOSillgYzt+drk28HCQuDb+eurhte86rmd6qad8ma5dXNu6r27gK8SuIlebBO02Vq7zN9cKIOxEFQ9qFc9pFC1lxpk+/wlnaZxCVZfUCem+2olkokZ/WhluFPyjbJKXvTv7Jc06I5pq07i8iHtbs767VOW8eoTRlFUscs2uhAfcTacN367nWLMj7dkOxRJgeVSavyujX8w2AtOK8U6VFmvy7xnQgcgDROA+xE4IBW04dqvOYuBwSPohqHDp7sztm9mNeOXTVonChMnzbWGeBJS5tTZ0pb+qcQ4w1r/yzUdg5xTEEOrtXBtzrGoAir+geYPQHKPRtSe8jG3u7GCR8iznUMu1VL8doD4Er376/ar/Cw6t8foKf66/eByN7qmvf1KT8l3jefaFcswAoP1Xq6v/viuH4jr95YkHucin2tqpc/H42M62tku2tk1ROXjwJ580o14DXvSamXjxTS948i8Fi3y3QS7tO1gQNOWo2T5i4n2jaGYJyb4NzYlMXIQQ66BC902lv+eHXEp5qoBKveIe7XO6v2UOovypJp9Jxv6rRK5GZQNTGqiIw39VpUEa9ywq8exg5FWeiURTpvb4/a2d1+N2Q4oau/c1y9kWk4qGu8I6rO4rWRmSOgsLenaSMryWdreo9D3ntGv5FtBPuzB6pOo8Iz0rQkqHA7J/i4oNvL2GiGcIGXCoC3SU8WYeODvmCQ4RkSpGjGzfMEXOIuAlRRnAOigY3BaZ+PD47nJE56cVxyPhVAlZfAaZKkg1RccHOCewo0CUqzAGgGd5Fu0L8E0JOkBZYX2DmQApKz04KPF8A7j3LSxLIN1IJuoIrlRWCmOB/JlWU5xYDOZaeb+xscSBbi",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_jump_945789.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "jump",
+   "seed": 945789,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "t0": 45.4496,
+    "t1": 67.1166,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "pig, beach, levels: jump 8 breaks the game",
+    "trial": true
+   },
+   "knobs": {
+    "hero": "pig",
+    "light": "dusk",
+    "start": "beach",
+    "beyond": "levels",
+    "line": "jump 8 breaks the game",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNp1Vf9vE2UYx/gPqAT42RDG0Bh0c22XmGDWo70ihsh6115DNMT71nZfEtZ737tbmRHXu2u7Qex2u65zGEe3tqgsQDe6CiyTijJM+MFkMrZflQ3wJxaBbBjfu26DYEw+efP5PM/nee55n6Z554cH5zOaIWv3T5ZWh9RSp2pAYBxPz/fmjaCqsgLhYlQJ5liv4WMUsln1MSrxKWGnDZ4VDgCVFxTcawSBwjNGCBg8/VOQMzRO4UVVgwoPxXRclbR0Oi6m4XxUu92l3u1Vl7uM+S5juSs/1/rO9ba8KaMIzZU3m0utxt02JXdkIOdzCo3C/EGwHDVuWFg+jkqMe2bhf5F7IQIAGcGJsRDMyZrR7WI4b8RD037W0ERDjufjIhoScVUChiQambihQXTNAZ5TJBHEfKqsqpKkaHCU2s8EoSHC/KCoymQ3zyFuQJ4BJICkIcG0BDHaBURSQDYJqoJL4AiBMktUEQoco4TEnGZyFRL5sFqS0YfYigeieD4hmt1QE5Ed6NRKCTFnSYFnc6Y0uQEJJchdSq7LefR7beL0D2tXy/evlu+dLiCsXbm5eOXmwndnZ78q3DtZfnCuvDBcmB06e//r0sLp0kJv/k4ivTh+8+mtX9duLT69tfjg6tTa9MLC8BTCneRA4YA+FdZLH+gFStcav0i/lzM9l9NzrelBtmPwk7/WpsvLvcztU4M35I7V78HSZ+qjdvCoDc4don9pMVb2Kavjzcsfpx+3lZfanEtdZx+3Nz1qn0XBlb0oNbWyr25t3FjZ2/S4vbw6LjzcO/v3oSYrVX5yqm77+fBzaLGwIS922qsodm5krfiMSWpmXih8XoZzI+HdVQM6J0KuM9F1eb7FXumxb6Ts13rwa1GzVVEK5qfQsh0Xo7srPcH0WJLLJv2xomuQupRP8GMyqYfw0ZDnkkz9PMRmZWpSdp2R8WzSNyp7Jof4yU4ym+SKSWnispbN4Nktb7/8v6hr2Hm4of5ww87mhhdSW4/adh61bT2666X3t26pa9m+PnNoVwo3b309KHxuRrZZt7BdCFUvS/3WU92JhajJN5dTlO3fPFuLu19yf4kWSxU/Cm//MVxzwcT6AmdanjWZeV5ucKsn1ueo77DXRxxEn62e9tTHlXSzHYtRKIjp/oI/gv4DrO53RjzOGIa968B0yhmxs5MhdjREjoWJrN0pOJpjCLh1OkYye0aGPL9nLDJYm4rXFqNNfcHaVMLkqaSt8obthFyb0najbJ9sS0m1x6TalOrq62xMqTWpxJ5Uck9WcnUHXRPfNl7bv+2VHfaJy61jpXOJP2se3ql9/a2DfyzhhHaOKwROdNiGnkyLFV/mybQy8tqru3ixNMzlhwv/fOjsdqwjhrP9jk2JmRE/UYVCYetx3BvDCXS1GE4PUIyOe3WPt98RGQgIuZCQ83zajTtjFJHzE3qAHTWrvHqAHO2BEwGv2RzH9LBvLICNeqz+lLffg+kBLObBFJ8XoCozzvQ7GJZkIOcF9gqG9ml+1IRCEZsTohI982za2OaEJrzdHuCmgYtm3RHgjkAfbUo3DX0MJBnWDSAHIK+gk3XR0C0Ad51pcyO/oProYzto6BeQE53qEXKAY4BfQCkjKMxJLPDRkKSBH6gUMjPAJ7DoyUBOv4A4IGnW4ubDgaTPaoK6odcEAactJ13BTTPkEQdWE9Ns2qw5kawOjIAmrAK6I+j8F9jmI8k=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
