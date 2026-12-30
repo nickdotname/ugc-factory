@@ -11,10 +11,11 @@
   "id": "igo-fcdf9332-1f8d-4587-b7af-1bf324cd0861",
   "scheduled_for": "2026-12-30T12:12:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-26/958762e5-7d9b-4947-9bfd-a65d43afe522.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in recess-rewind"
 }

@@ -11,10 +11,11 @@
   "id": "igo-fddbe6ab-9625-4118-b316-785466fae619",
   "scheduled_for": "2026-12-31T12:33:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-28/3f9c7fef-94e8-49d0-a6b0-a20a75c73138.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in passage-waiting"
 }

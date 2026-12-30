@@ -11,10 +11,11 @@
   "id": "igo-a80496e7-eb9b-4449-b439-83ccde956a41",
   "scheduled_for": "2026-12-30T16:32:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "MANUAL",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-29/dc954e4c-6fcb-4118-b7d0-54e473cc66c4.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in fixation 12-42 s"
 }

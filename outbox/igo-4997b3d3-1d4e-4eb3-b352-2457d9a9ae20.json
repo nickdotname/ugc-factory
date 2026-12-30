@@ -11,10 +11,11 @@
   "id": "igo-4997b3d3-1d4e-4eb3-b352-2457d9a9ae20",
   "scheduled_for": "2026-12-31T21:06:20-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-28/c5536f6c-33a8-47e6-be99-b2e47d172a35.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in subway-maintenance 23-36 s"
 }

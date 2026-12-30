@@ -11,10 +11,11 @@
   "id": "igo-3f474e3e-0bdb-469a-8e66-3d2fb87aed17",
   "scheduled_for": "2026-12-29T20:35:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-28/ae06f42e-a797-4a7f-af22-a065e61361f4.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in prologue 27-58 s"
 }

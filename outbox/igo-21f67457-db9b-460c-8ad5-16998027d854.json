@@ -11,10 +11,11 @@
   "id": "igo-21f67457-db9b-460c-8ad5-16998027d854",
   "scheduled_for": "2026-12-30T12:50:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-28/e856b37d-b311-41ea-96c9-2334a8c3e2a5.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in epilogue-dismissal"
 }

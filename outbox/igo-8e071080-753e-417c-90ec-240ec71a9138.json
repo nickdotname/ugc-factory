@@ -11,10 +11,11 @@
   "id": "igo-8e071080-753e-417c-90ec-240ec71a9138",
   "scheduled_for": "2026-12-30T19:31:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-29/84b73ff1-848b-48c1-b688-da46090c72de.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in epilogue-dismissal"
 }
