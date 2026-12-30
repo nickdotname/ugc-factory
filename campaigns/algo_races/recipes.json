@@ -558,6 +558,40 @@
     "any",
     "window"
    ]
+  },
+  "harvest": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "barley",
+    "canola",
+    "corn",
+    "lavender",
+    "sunflower",
+    "wheat"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ]
   }
  },
  "nightly": [
@@ -8057,6 +8091,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_harvest_143966.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "harvest",
+   "seed": 143966,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.98,
+    "land": 14.53,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "left",
+    "steps": 407,
+    "at_the_line": {
+     "spiral": 0.719,
+     "greedy": 0.993,
+     "rows": 0.997,
+     "edges": 1.0
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "corn",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq91M9yojAcB/DZnd370j8PYAPlLCCpVwKy9mgCqEclWK8StPeKtA9Q4Qlc+wj7dvsLauvOTnd6sZmQYUIy5MM3QfnyQ3mvfjODMIDCmal8R+SqaanEdYiKnAe7h9GM31AfjVoaKVjaD2PZ0l7QSrEqEi/FmrA0x0OOnGUSCzmp3bPRKMYEWksnAZrha5q7Mxv1WurIx6uJn2N93dLH9/7Sv44jc+SbjvK1cQXlDK6G8p/Vfrz+67Kky0Jk78IEWg1cHXCNS1/cUcptYati4j2EdpZ4ToAczyKWRbnnpq3a1WZFJGAujFz4dNN5wJprqanfLsto6eurneveF+AC8pvr7IQu5jFmHVxtFrnp3KtdndoVxfxmWQYyrxBnHFwaBZcnXQTySrDIahfDZN3Nt/1400ntayrzql2QF8c7V7wIxcIjJ3chQ7pc161dBZvBl38cZNLVze8gr0H+spCubSDzimxRuwBFYIp03bCyL/I2206zg4ttfuaRTS11Jl3D54m/OrhEFcbJsetE+1B13FcXplWYQl6wzp3rMYl/DbKDa5l014Wfv7q4x15dos2qwd5VgaubFx3a0kU1rIphXnRLjumkzquKeBnST8jr2FWEaXbkerk/cg1W89u8GpbBR1y36yqhvJ2X0rXeDsAFIgGubT/7HBf82d5cwTirV/jm6q92rnLvWs9rF3ffdcl9CCPDvasE17DkNt0O89/TrJyexNW4MHlQF2oq5w3jvMmRsXtF89Ih+owhxaj7yYXhoiuAm6hhXPZMZMh71YCnXG0yyzBNBJ3OpUFUY1yfL+425lrP1clm+ljNmXHhuBqZ3xbl0xMnBtMcZrPaxf46X8pHF/8HMAyGUA==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -8187,6 +8269,12 @@
    }
   },
   "windows": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
+   }
+  },
+  "harvest": {
    "floor": {
     "plain": 2.0,
     "name": 1.0
@@ -8714,6 +8802,40 @@
    "winner": [
     "any",
     "window"
+   ]
+  },
+  "harvest": {
+   "floor": [
+    "plain",
+    "name"
+   ],
+   "room": [
+    "barley",
+    "canola",
+    "corn",
+    "lavender",
+    "sunflower",
+    "wheat"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
    ]
   }
  },
