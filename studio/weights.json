@@ -7804,7 +7804,7 @@
     "knob:kind": {
      "meme": [
       27,
-      10.61,
+      10.62,
       0.547
      ],
      "fact": [
@@ -9968,7 +9968,7 @@
      ],
      "how this song stacks up, from the vocal": [
       4,
-      2.35,
+      2.36,
       0.52
      ],
      "lyrics on screen. sound on": [
@@ -10075,7 +10075,7 @@
      ],
      "none": [
       15,
-      6.71,
+      6.72,
       0.483
      ],
      "share": [
@@ -25676,7 +25676,7 @@
     "knob:font": {
      "inter": [
       26,
-      13.42,
+      13.43,
       0.427
      ],
      "poppins": [
@@ -31504,7 +31504,7 @@
      ],
      "suspended": [
       10,
-      6.78,
+      6.79,
       0.505
      ],
      "epilogue_dismissal": [
@@ -32559,7 +32559,7 @@
      ],
      "full": [
       63,
-      44.26,
+      44.27,
       0.414
      ]
     },
@@ -35951,7 +35951,7 @@
     "section": {
      "epilogue_dismissal/s07": [
       2,
-      1.06,
+      1.07,
       0.543
      ],
      "suspended/s02": [
@@ -36918,7 +36918,7 @@
     "knob:credit": {
      "none": [
       28,
-      20.38,
+      20.39,
       0.501
      ],
      "persistent": [
@@ -63329,7 +63329,7 @@
      "notta_problem": [
       1,
       0.73,
-      0.863
+      0.862
      ],
      "fixation": [
       3,
@@ -63376,7 +63376,7 @@
      "notta_problem/s05-s06": [
       1,
       0.73,
-      0.863
+      0.862
      ],
      "fixation/s02": [
       1,
@@ -63401,7 +63401,7 @@
      "evil_close_quarters/s01": [
       1,
       0.76,
-      0.488
+      0.487
      ],
      "fixation/s01": [
       1,
@@ -63480,7 +63480,7 @@
      "the idea first. the symbols after": [
       1,
       0.73,
-      0.863
+      0.862
      ],
      "the picture is the explanation": [
       1,
@@ -63505,7 +63505,7 @@
      "each odd number is one more L-shaped border on a square of dots": [
       1,
       0.76,
-      0.488
+      0.487
      ],
      "square it, add c, repeat. that is the whole picture": [
       1,
@@ -63741,7 +63741,7 @@
      "9": [
       1,
       0.76,
-      0.488
+      0.487
      ]
     },
     "knob:sky": {
@@ -63815,7 +63815,7 @@
      "fourier": [
       1,
       0.73,
-      0.863
+      0.862
      ],
      "integral": [
       1,
@@ -63840,7 +63840,7 @@
      "odds": [
       1,
       0.76,
-      0.488
+      0.487
      ],
      "mandel": [
       1,
@@ -82419,7 +82419,7 @@
      "stillswim": [
       1,
       0.89,
-      0.402
+      0.403
      ]
     },
     "opening line": {
@@ -82929,7 +82929,7 @@
      "every fish is drawn once and never moved. only the light on its edges changes": [
       1,
       0.89,
-      0.402
+      0.403
      ]
     },
     "knob:audio": {
@@ -83046,7 +83046,7 @@
     "knob:kind": {
      "colour": [
       41,
-      24.54,
+      24.55,
       0.451
      ],
      "chaser": [
@@ -83177,7 +83177,7 @@
      "dusk": [
       1,
       0.89,
-      0.402
+      0.403
      ]
     },
     "knob:place": {
@@ -83332,7 +83332,7 @@
      "one": [
       1,
       0.89,
-      0.402
+      0.403
      ]
     },
     "knob:spin": {
