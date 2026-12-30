@@ -8,7 +8,8 @@ import { Desk, badRules, goesOn, matchRule, promptsPage, readEvents, signed, ver
 
 const file = JSON.parse(readFileSync(new URL('../cqdm/rules.json', import.meta.url)));
 const PAGE = file.ig_id, SECRET = 'not-a-real-secret', T0 = Date.parse('2027-01-05T12:00:00Z');
-const { follow: _, ...own } = file.rules[0];                  // the check on our own page; the real rule asks for Close Quarters (its own test below)
+const plain = file.rules.find((r) => r.id === 'pizza'), over = file.rules.find((r) => r.via), CQ = over.via.ig_id;
+const { follow: _, ...own } = plain;                  // the check on our own page; the real rule asks for Close Quarters (its own test below)
 const live = { ...file, mode: 'on', rules: [own] }, rule = own;
 
 function store() {
@@ -21,14 +22,16 @@ function store() {
 /** A desk and a pretend Graph. `follows` is what Meta says about the person; `refuse(path, body)` may return an error. */
 function desk(o = {}) {
   const sent = [], g = { follows: false, refuse: () => null, reads: {}, ...o }, s = store();
-  const d = new Desk({ storage: s }, { IG_TOKEN: 'tok', META_APP_SECRET: SECRET, BASE: 'https://prompts.example' });
+  const d = new Desk({ storage: s }, { IG_TOKEN: 'tok', CQ_TOKEN: o.cq, META_APP_SECRET: SECRET, BASE: 'https://prompts.example' });
   g.now = T0; d.now = () => g.now;
   globalThis.fetch = async (url, init = {}) => {
     const u = String(url), ok = (b) => new Response(JSON.stringify(b)), no = (e) => new Response(JSON.stringify({ error: e }), { status: 400 });
     if (u.endsWith('rules.json')) return ok(g.file || live);
-    assert.equal(init.headers.authorization, 'Bearer tok'); assert.ok(!u.includes('tok='));
     const path = u.replace('https://graph.facebook.com/v25.0/', ''), body = init.body && JSON.parse(init.body);
+    assert.equal(init.headers.authorization, path.startsWith(CQ) || /^Q\d/.test(path) ? 'Bearer cqtok' : 'Bearer tok'); assert.ok(!u.includes('tok='));
     const e = g.refuse(path, body); if (e) return no(e);
+    if (path === `${CQ}/messages`) { sent.push({ ...body, by: 'cq' }); return ok({ recipient_id: body.recipient.id, message_id: 'q' + sent.length }); }
+    if (path.endsWith('?fields=username')) return ok({ username: g.name || 'somebody' });
     if (path === `${PAGE}/messages`) { sent.push(body); return ok({ recipient_id: body.recipient.id || 'P1', message_id: 'm' + sent.length }); }
     if (path.includes('is_user_follow_business')) return g.follows === 'ask' ? no({ code: 230 }) : ok({ is_user_follow_business: g.follows, id: 'P1' });
     for (const [k, v] of Object.entries(g.reads)) if (path.startsWith(k)) return ok(v);
@@ -95,7 +98,7 @@ test('own comments, other pages, other words, old comments and mode off send not
 });
 
 test('test mode answers only the testers', async () => {
-  const x = desk({ file: { ...file, mode: 'test', testers: ['me'] } });
+  const x = desk({ file: { ...file, mode: 'test', testers: ['me'], rules: [plain] } });
   await x.hit(comment('pizza')); assert.equal(x.sent.length, 0);
   const c = comment('pizza', 'c2'); c.entry[0].changes[0].value.from.username = 'Me'; await x.hit(c); assert.equal(x.sent.length, 1);
 });
@@ -117,7 +120,7 @@ test('not a follower: asked, tapped again too early, followed, link', async () =
 });
 
 test('follow: Close Quarters is asked for once, with a button to it, then the link comes; the prompt page is not checked', async () => {
-  const real = file.rules[0], x = desk({ file: { ...file, mode: 'on' } });
+  const real = plain, x = desk({ file: { ...file, mode: 'on', rules: [plain] } });
   assert.equal(real.follow, 'close__quarters');
   x.g.refuse = (path) => { assert.ok(!path.includes('is_user_follow_business')); return null; };
   await x.hit(comment('pizza')); x.g.now = T0 + 6e3; await x.hit(tap('SEND:pizza', T0 + 5e3));
@@ -126,6 +129,39 @@ test('follow: Close Quarters is asked for once, with a button to it, then the li
   await x.hit(tap('SEND:pizza', T0 + 5e3)); assert.equal(x.sent.length, 2);
   x.g.now = T0 + 11e3; await x.hit(tap('CHECK:pizza', T0 + 10e3)); assert.equal(text(x.sent[2]), real.done); assert.equal(x.sent.length, 3);
   assert.match(badRules({ ...file, rules: [{ ...real, follow: 'not a name' }] }), /follow/);
+});
+
+const road = Date.parse('2027-01-01T01:00:00Z'), inCQ = (b) => { b.entry[0].id = CQ; return b; };
+const both = (o = {}) => { const x = desk({ cq: 'cqtok', file: { ...file, mode: 'on' }, ...o }); x.g.reads = { 'v1?fields=timestamp': { timestamp: new Date(road).toISOString() }, 'v0?fields=timestamp': { timestamp: '2026-12-31T01:00:00+0000' }, [`${CQ}/conversations`]: { data: [] }, [`${PAGE}/conversations`]: { data: [] }, [`${PAGE}/media`]: { data: [] }, ...o.reads }; return x; };
+
+test('via: our DM opens a chat with Close Quarters, which checks the follow and sends the link', async () => {
+  const x = both(); await x.hit(comment('pizza'));
+  assert.equal(button(x.sent[0]).url, 'https://ig.me/m/close__quarters?ref=pizza-cq'); assert.ok(!x.sent[0].by);
+  await x.hit(inCQ(typed('PIZZA', T0 + 5e3, 'Q1'))); const b = x.sent[1].message.attachment.payload.buttons;
+  assert.equal(x.sent[1].by, 'cq'); assert.equal(text(x.sent[1]), over.not_yet); assert.equal(b[0].url, 'https://www.instagram.com/close__quarters/'); assert.equal(b[1].payload, 'CHECK:pizza-cq');
+  x.g.now = T0 + 11e3; await x.hit(inCQ(tap('CHECK:pizza-cq', T0 + 10e3, 'Q1'))); assert.equal(text(x.sent[2]), over.not_yet);
+  x.g.follows = true; x.g.now = T0 + 21e3; await x.hit(inCQ(tap('CHECK:pizza-cq', T0 + 20e3, 'Q1'))); assert.equal(text(x.sent[3]), over.done); assert.equal(x.sent[3].by, 'cq');
+  const y = both({ follows: true }); await y.hit(inCQ(typed('pizza', T0, 'Q1'))); assert.equal(text(y.sent[0]), over.done);
+});
+
+test('via: the band\'s own chats are left alone, and only testers are answered in test mode', async () => {
+  const x = both({ follows: true });
+  for (const [k, t] of ['yo when is the next show', 'ok', 'done', 'we got pizza after the set last night', 'love the album'].entries()) await x.hit(inCQ(typed(t, T0 + k * 1e3, 'Q1')));
+  assert.equal(x.sent.length, 0); assert.ok(![...x.s.m.keys()].some((k) => k.startsWith('p:')));
+  const y = both({ follows: true, file: { ...file, mode: 'test', testers: ['me'] } }); await y.hit(inCQ(typed('pizza', T0, 'Q1'))); assert.equal(y.sent.length, 0); y.g.name = 'Me'; await y.hit(inCQ(typed('pizza', T0 + 1e3, 'Q1'))); assert.equal(y.sent.length, 1);
+});
+
+test('via: only on its own post, and never while Close Quarters cannot answer', async () => {
+  const x = both(), c = comment('pizza'); c.entry[0].changes[0].value.media.id = 'v0'; await x.hit(c); assert.equal(text(x.sent[0]), plain.first);
+  const y = both({ cq: undefined }); await y.hit(comment('pizza')); assert.equal(text(y.sent[0]), plain.first);
+  const z = both({ refuse: (p) => (p.startsWith(CQ + '/conversations') ? { code: 200 } : null) }); await z.hit(comment('pizza')); assert.equal(text(z.sent[0]), plain.first);
+});
+
+test('via: without webhooks the look every minute reads that page too, only while somebody was sent over', async () => {
+  const x = both({ follows: true }), at = (t) => new Date(t).toISOString();
+  x.g.reads[`${CQ}/conversations`] = { data: [{ id: 't', updated_time: at(T0 + 9e3), messages: { data: [{ id: 'z', created_time: at(T0 + 9e3), from: { id: 'Q1' }, message: 'pizza' }] } }] };
+  x.g.now = T0 + 60e3; await x.d.poll(); assert.equal(x.sent.length, 0);
+  await x.hit(comment('pizza')); x.g.now = T0 + 120e3; await x.d.poll(); await x.d.poll(); assert.equal(x.sent.length, 2); assert.equal(text(x.sent[1]), over.done);
 });
 
 test('typing instead of tapping works, a stranger and a chat are left alone, our own echo too', async () => {

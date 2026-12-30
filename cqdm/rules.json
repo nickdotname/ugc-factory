@@ -1,12 +1,39 @@
 {
  "mode": "test",
- "testers": ["dylancantor23"],
+ "testers": [
+  "dylancantor23"
+ ],
  "account": "him_ig",
  "ig_id": "17841410524775171",
  "rules": [
   {
+   "id": "pizza-cq",
+   "words": [
+    "pizza"
+   ],
+   "posts": [],
+   "posted": [
+    "2027-01-01T00:30:00Z",
+    "2027-01-01T12:00:00Z"
+   ],
+   "since": "2027-01-01T00:30:00Z",
+   "via": {
+    "handle": "close__quarters",
+    "ig_id": "17841467020770402"
+   },
+   "first": "hey 🍕 your 6 prompts are ready. @close__quarters is sending them. tap below and text them PIZZA",
+   "first_button": "text them PIZZA",
+   "not_yet": "almost. follow us first, then tap below. the song in the video is ours",
+   "not_yet_button": "i'm following",
+   "done": "here you go. all 6, in order. song's on the page too",
+   "done_button": "open the prompts",
+   "link": "/pizza"
+  },
+  {
    "id": "pizza",
-   "words": ["pizza"],
+   "words": [
+    "pizza"
+   ],
    "posts": [],
    "since": "2026-12-29T00:00:00Z",
    "first": "hey 🍕 your 6 prompts are ready",

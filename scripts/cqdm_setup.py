@@ -138,7 +138,7 @@ def check() -> int:
 def deploy() -> int:
     acc, zone = home(); there, tag = tag_of(acc); script = '/accounts/%s/workers/scripts/%s' % (acc, WORKER)
     dev = 'https://%s.%s.workers.dev' % (WORKER, cf('GET', '/accounts/%s/workers/subdomain' % acc)['subdomain'])
-    secrets = {'META_APP_SECRET': os.environ['META_APP_SECRET'].strip(), 'IG_TOKEN': page_key()}; code = (ROOT / 'cqdm' / 'worker.js').read_text()
+    secrets = {'META_APP_SECRET': os.environ['META_APP_SECRET'].strip(), 'IG_TOKEN': page_key(), **({'CQ_TOKEN': os.environ['CQ_TOKEN'].strip()} if os.environ.get('CQ_TOKEN', '').strip() else {})}; code = (ROOT / 'cqdm' / 'worker.js').read_text()
     if there and tag not in (None, TAG): raise No('%s is at an unknown step: nothing touched' % WORKER)
     body, kind = upload(code, 'https://' + HOST, secrets, tag != TAG); cf('PUT', script, body, kind); print('worker: up')
     cf('POST', script + '/subdomain', {'enabled': True, 'previews_enabled': False})
@@ -156,6 +156,9 @@ def deploy() -> int:
         fb('POST', APP_ID + '/subscriptions', app_key(), object='instagram', callback_url=base + '/webhook', fields=FIELDS, include_values='true', verify_token=verify_token(secrets['META_APP_SECRET']))
         fb('POST', rules()['ig_id'] + '/subscribed_apps', page_key(), subscribed_fields=FIELDS); print('meta: webhooks on for this page (%s)' % FIELDS)
     except No as no: print('meta: webhooks not set (%s). The look every minute does the work' % no); bad = 1
+    if secrets.get('CQ_TOKEN'):                                 # `via`: @close__quarters' messages too. Without them, or without its leave, the worker keeps to the simple version
+        try: fb('POST', CQ_ID + '/subscribed_apps', secrets['CQ_TOKEN'], subscribed_fields='messages,messaging_postbacks'); print('meta: messages on for the second page')
+        except No as no: print('meta: the second page is not on yet (%s)' % no)
     cf('PUT', script + '/schedules', [{'cron': '* * * * *'}]); print('worker: looks every minute')
     print('mode: %s' % rules()['mode'])
     return bad
