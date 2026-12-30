@@ -1,10 +1,4 @@
 {
- "2026-12-23": {
-  "ascii": 1,
-  "college": 1,
-  "direct": 1,
-  "tinycode": 3
- },
  "2026-12-24": {
   "8bit": 1,
   "ascii": 2,
@@ -51,6 +45,9 @@
   "petri": 5,
   "races": 1
  },
+ "2026-12-30": {
+  "direct": 2
+ },
  "last": {
   "8bit": {
    "app": "browser",
@@ -82,7 +79,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-29T18:53:33.526Z"
+   "at": "2026-12-30T03:31:12.678Z"
   },
   "earth": {
    "app": "browser",
@@ -152,10 +149,9 @@
  "out": {},
  "week": {
   "8bit": 1,
-  "ascii": 5,
+  "ascii": 4,
   "cinema": 2,
-  "college": 1,
-  "direct": 21,
+  "direct": 22,
   "him": 4,
   "illusions": 2,
   "lowpoly": 1,
@@ -163,7 +159,7 @@
   "petri": 18,
   "races": 9,
   "rocket": 3,
-  "tinycode": 6,
+  "tinycode": 3,
   "toon": 2
  }
 }
