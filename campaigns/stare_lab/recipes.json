@@ -5702,6 +5702,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s08-s09_stare_268860.mp4",
+   "song": "prologue",
+   "section": "s08-s09",
+   "style": "stare",
+   "seed": 268860,
+   "window": [
+    168.4,
+    209.24
+   ],
+   "plan": {
+    "t0": 168.4,
+    "t1": 228.833,
+    "switch": 51.43,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "fruit",
+    "length": "long",
+    "credit": "tag",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrr6EAHM4FgBhIbym3bod0ERRptM2qmnPSZstMGRM6obD8ZMzVTsSFCu+NkZPuMmuVal9auLJgreWf5jIqO2Qf2cT9dzf1gbdeOjsql+zPdCtLZCjJd91cu65L+uM4iuc0icZ30t66KKbM9t8z2OjIHSFZAbO9a1UEPQJq/ZpLpr9lY/NVeDgRp6SBywP21ihx/zYnCGl+D11+7h42/VpLlL6/BH18No/7CUW50zqSmv4CmdYKKdoxyHsaGcDsRPKDUqlWrgLYDBVetAIUzSHR6OSTAd+8CSoJEQFLduyGOBDGAulbOhNgIkkI1EAWQ5S8A9u6Krw==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.67,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_48.mp4"
   }
  ],
  "odds": {
@@ -5977,10 +6015,10 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "stare": 10,
-   "stillswim": null,
+   "stillswim": 7,
    "afterglow": null,
    "hue": null,
    "measure": 7
