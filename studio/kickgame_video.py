@@ -18,7 +18,7 @@ canvas blown up 4x with a light bloom, like studio/mathviz/tests8.py):
     the device is in, the full mix cuts in for those frames and rings out briefly. So the reward is audible.
   * Levels: LEVEL 1 a kick every bar, LEVEL 2 every beat, LEVEL 3 every kick, off-beat ones too, with traps: on the
     snares the device stops just short (a few pixels), so a pause there shows a miss. A level counter is on screen.
-  * The last downbeat plugs it in for good: YOU SAVED THE PARTY, held ~1.5 s, then the last 9 frames fade into frame 0
+  * The last downbeat plugs it in for good: DID YOU GET IT? (never a win, it would be too easy), held ~1.5 s, then the last 9 frames fade into frame 0
     (which is the challenge, LEVEL 1 PAUSE ON THE KICK), so it loops.
 
 12-25 s. Fast songs (a beat under 0.42 s) count in half time, every move still on the song's kicks. Exits 3 (no video)
@@ -456,8 +456,8 @@ class Video:
         c *= self.vig
         # the words: level, title, sub
         if won:
-            title(c, 'YOU SAVED', XC, 58, 3, WHITE, GOLD); title(c, 'THE PARTY', XC, 82, 3, WHITE, GOLD)
-            title(c, 'ALL %d KICKS. LEVEL 3 CLEARED' % self.total, XC, 108, 1, (220, 226, 255))
+            title(c, 'DID YOU', XC, 58, 3, WHITE, (200, 200, 230)); title(c, 'GET IT?', XC, 82, 3, (255, 236, 150), GOLD)   # in for good is no catch (Dylan, 2026-12-30: too easy)
+            title(c, 'IT PLUGGED IN %d TIMES BEFORE THIS' % (self.total - 1), XC, 108, 1, (220, 226, 255))
         elif on:
             title(c, 'YOU SAVED', XC, 58, 3, WHITE, MINT); title(c, 'THE PARTY', XC, 82, 3, WHITE, MINT)
             title(c, 'PAUSED ON THE KICK', XC, 108, 1, (220, 255, 230))
@@ -467,7 +467,7 @@ class Video:
             title(c, 'THE', x0, 82, 3, WHITE, (200, 200, 230), align='l'); title(c, 'KICK', x0 + 4 * 18, 82, 3, (255, 236, 150), GOLD, align='l')
             title(c, SUB[self.device], XC, 108, 1, (220, 226, 255))
         fresh = not won and (t - self.level_at[lv - 1]) < 0.8 and int(t * 8) % 2 == 0
-        title(c, ('LEVEL %d/3  %s' % (lv, LEVEL_NAME[lv])) if not won else 'LEVEL 3/3  CLEARED', XC, 119, 1,
+        title(c, ('LEVEL %d/3  %s' % (lv, LEVEL_NAME[lv])) if not won else 'THE WHOLE SONG', XC, 119, 1,
               WHITE if fresh else GOLD, plate=(20, 14, 34))
         return np.clip(c, 0, 255)
 
