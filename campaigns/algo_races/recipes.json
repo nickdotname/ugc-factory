@@ -7910,6 +7910,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_poolbot_520109.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "poolbot",
+   "seed": 520109,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "t0": 70.16,
+    "land": 14.6,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 438,
+    "at_the_line": {
+     "rows": 1.0,
+     "greedy": 0.999,
+     "spiral": 0.697,
+     "bounce": 0.602
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "slide",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNq91MtS2lAYwPHhDarTF6gNfYDkJOxJTk7cAidgsBuBpALdAAa8bYpcRLup5aK2my4KaHcd7UTY1dI6Ju4cxcHu+xY9IbRMnWmn06nOfHN2mTm//L/EdW/C9buZZCCWYQDjOcZ1XxB9PBRxLMIDFtfUhVBsrTRf1GJ5GOBFth0UAjLbDnl5N0gnmnUOpJVGE9A0RWOKFiheBgxTCJY4rlBfLHMgo+WwCCLIE9CFCKLtp5DUYsk53aIYH0JHiPcjtTuT4l0TU5MPHg5nyvWH2/793HRhpBMX5hZs13K7U58vxhsGcSGuU3kZkGF7aS1Hbqj8cKFntov1Oi5AXCF17JKlUy04dimtFhcohg3DdokWEkrKwf5Myn/bLpTWgrZLFonrSXfzcuyaqVu2i20vbWXd7FHiA3Flwm1TekFzc5ilBZjOobxcCJXjzfpPV7x1XakTV8ZxJYyWBzfCJ2NXotcN3YnL7hWVubGrpBAXziYvrEpVXTo0icujfyUuSe8m+6a0hbkUZhnsyTuu7ZGLqw9d5kYzoMPiYop3U4Vlw0DRRrLvuMxhr7twialhr2jQ6fX8slOK76/0zaHL3KiqyxfW7vusVDtLfulIRWvkIm8jrxIXl7Zdyi+uwW4TZ3FxPsVz6h4RId16+o24AkrN7pU8J65b/75QyumliQuy7eoPGpX91atBqGD3et3bWbm4fnW8LlWtxImpHFizV51hLw2lZXTDJQ5d7WviWq/tkV5I7ziuJHGBcrhHemWT59ZduEZ7qDl7OHL1B6Fqjrg2ezvLny3bVSOlrpVD+xy58trNPRy6EgZxxdbrp6QXKpoJw5CIq2+7Ep+6xDV7/k558//3cHKKuFQYxYIPuCjiyobWIC+Qnxtw9lDTY5qsA5h7/NFYPS5zEU2cg9Nvz5J9S9rSHkVVyo896Sx6JlM+SHkBTQlQjDAsv81FGWYK8FgW/QKIlcU0RUN3MCN7ISVnsjQAXrjNRigvFMXIv7m+A/HE5gY=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -8490,6 +8538,7 @@
    "lineup": [
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   },
