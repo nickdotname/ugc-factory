@@ -27,6 +27,9 @@ use one word twice. The word must be nearly the whole comment (3 words at most),
 page that writes, so this is asked once and taken on their word. Without `follow` the worker really checks the prompt page, as before.
 
 ## Close Quarters sends the link (`via`, 2026-12-30)
+**Not used** (Dylan, 2026-12-30: "we did it fine for clubs"): the page that got the comment sends everything and asks once to follow @close__quarters. No key or switch is needed on
+@close__quarters. Strangers are answered on Standard Access: Clubs has done it since 09-19.
+
 Meta lets only the page that was commented on write first. So with `via` our DM is a button that opens a chat with @close__quarters; they text it the word, and
 **that page really sees whether they follow it**: follower → link, anybody else → "follow us first" with a button to try again. `posted: [from, to]` keeps a rule to posts
 published in that time, so one word can work differently on two videos (the first try: Thursday's road video against Wednesday's pizza one).
