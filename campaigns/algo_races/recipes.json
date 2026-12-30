@@ -537,7 +537,10 @@
     "bounce+edges+rows+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "edges+nearest+rows+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "boarding": {
@@ -8006,6 +8009,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_windows_409266.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "windows",
+   "seed": 409266,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "t0": 99.48,
+    "land": 14.47,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "right",
+    "steps": 491,
+    "at_the_line": {
+     "rows": 0.998,
+     "nearest": 0.987,
+     "bounce": 0.824,
+     "greedy": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "dawn",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1EGO0zAUBmD1BrScAGe4QOxq9mOnc4DaSWdLsJ2wZWqn7KnT6b4NF2DSG3ACzsV7TlGrgYHZUCLnVxQ9W+/Tkzx6NR49t15TpXIFzzsK31JQITIhM8oztXBu4V3j1oVTS+Gt7ryBbE1uFs5X3lSQQUihlVAyU++F4Ezd6uVM68IscyW0CFYHo2MW6tZAvbPaV2uZ684Z40znXbjPRuMJIQTfN5PRH7p9+frVNUcX49Po2hh0NeiqzD6gKzh0OWgdXKYYXCK66ODKbXTVLLoOexMqfdhFVxPgBG8rcOE50SUv4WKijK45utb1Fl132+jy0eXaXXQt0QU6dMnBlT3naht3+BpdoKo82AaXAle4iEuia1pmrJyqu010NZDg6lp0hbrZr3NTWB1dkOBSg6ucUi7ApfNa2ZOrf7TnLlM1IZxc4XPx711scLF5dDUP0YU65fKuQ9d+gy51dPnfuRy6XK1NzQyMQ/d90/ceXYV1OK/q8i4eXVflT9dqa9qHM5ftvkTXogGRPnPxo4upWYWu5dHVP6Kriy4Jt9D/c8mnrk9PXGF3nNdfXcLa7vE0L1lU4VKuccJEppRU0NKYJGlKxE0ySROSJqnI9PU9p1c0YYQmAm47TilNaEpSSlOoodgL7KJD/Q2mYxx+SFM780F8pPS6lLO8+7Y6fC9IknBGxWLl9rUsUz7l5K1q0TU7c5Hxi5v/AZzLq2Y=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -8641,18 +8692,12 @@
    ],
    "winner": [
     "edges",
-    "greedy",
-    "rows"
+    "greedy"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "boarding": {
