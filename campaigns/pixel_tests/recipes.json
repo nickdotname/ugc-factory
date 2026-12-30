@@ -8912,6 +8912,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "suspended",
+   "file": "suspended_s05_follow_704730.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "follow",
+   "seed": 704730,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "caption": "who ate the hot chilli",
+    "t0": 93.894,
+    "t1": 130.817,
+    "answer": 8,
+    "moves": [
+     9.231,
+     10.769,
+     12.308,
+     13.846,
+     15.385,
+     16.923,
+     17.692,
+     18.462,
+     19.231,
+     20.0,
+     20.769,
+     21.538,
+     24.615
+    ],
+    "question": [
+     24.615,
+     30.769
+    ]
+   },
+   "knobs": {
+    "thing": "chilli",
+    "cast": "toad",
+    "room": "butter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNrNlM9u00AQxh+PC2rPaZz4AlL9Z9cXQEjQ5JQC6ZXQKrnGLjTnHasx12xI3HOlJn2C2LxAbUt8s04bIYQ4UAmkVbS7M57Mb7+ZKexZGegymBW2KuxZJuNMEq9Alc2zyzenlyenl/13ha2XrXBp8VrYCp9UwXW1/RC/1zkvXRpT6fSmjUFWm6ROfLpoIbgqbZ0f9t4/ebGyzbGlh86n183Q/LUa+t/yk/Nhm/dFWw2d3ocWTGMcMyu8efpxsz++2x8X7XAjo40M78zxd6v4masEUYe5CpPh+gRonxeBMskz2sImTl7oWwNyK+CJX125cS50GmyRbzmmhmkkde5G2Pdhsig397nP8ROPcpfKJiWI36a10BeByswLpHBo6oxN46JJuL94G6Yes2TgEtHqEbk82nFJILBeSS2K0KyXS7VeyZGuxL0JvIgvaKuX4ZocMUgfG5/yw8goQpBv7dOka/Q6oAx0bsR6QbsjvpwIZila4UpGK+d8ae8oNnuPpJcR5eqhDiEKHl9s6zARO64JfFxaA4ELm32SDjsj/kjQlUdXgoaIb1Hq67IRpxabcBz6RkdTh0BLPGbc1uHj6vUL19ddf+nvHj30F7Kt/HlacwHZoVzqEbgO5vAZdVGZsXl/yp0IpMzVZnVQeNO6v1qUupSKHdewo/6KK9A8NLpUR1t54DpbCvQvYWKsHuaGx7OCufjlIY2uPMK304Bbr6z7y7QeuEongqBIHpUGn3uTGkkqD9nUN3plHAcFyWU5kapoEBIYob8OojW4pFo3IoyODbh85tr8E67uf8bFcz7e1qGkaf8Yc/5LB1w680ODNsh4Hh4j+RvO8Bimha0rf4A4jCxjmDJwSWQ4i/fwCM9KqWhflW1mvzcp3Q4L6znqStvYIOxswZ01gGkucfMKpjlqz+rd7IUxcJov72ouEf6R6wd/C34a",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
