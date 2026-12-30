@@ -3597,6 +3597,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_notes_her_938604.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "notes_her",
+   "seed": 938604,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "caption": "he said nothing",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h178",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNr7w3/gteymVe7Loot32Mw/8Idv4y3tJV1h272bT/zm3/BKdtJOy6lVpTu8+xf85Jt4Q6d5RcS0rNIVP/gbXsgVXbcpWR7RVllf8Jwncat28FLLkGWRbd/5C7ZKO22xcl5ik7otHsgO3KLjvNnKeIlP6Hf+xCNaRputjRfbulyNT/wmH/TF3vmLvcuTWLev+hC2yRM/1yP5ziC2v8sXP9crOR6f/E0++5s8BrKzPZbMF/nor/I4zhQovmSl94d40U9xqpdzzLfM9G45zwrkPoo139zlNeWEz59Rf436a9Rfo/4a9dew9hcAUddHhg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3686,7 +3725,6 @@
    "line": [
     "h174",
     "h175",
-    "h176",
     "h178",
     "h179",
     "h180",
@@ -3870,7 +3908,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "notes_her": null,
    "punch_her": null,
