@@ -11,8 +11,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(
 import kit
 from kit import text, outline, sheet, put, shade, mix, dark, light, INK, PAPER, LW, LH, W, H, FPS
 # tracks of the session, the beat the video starts on and how many beats each level lasts. The three hits a person can really play
-SONGS = dict(talk=dict(kick='19', snare='18', hat='16', start=80, levels=(8, 16, 16)))
-PALS = [dict(bg=(255, 196, 84), dot=(250, 180, 60), lane=(46, 34, 66), foot=(232, 66, 74), slv=(64, 118, 220)), dict(bg=(112, 206, 214), dot=(92, 190, 200), lane=(40, 36, 74), foot=(255, 138, 60), slv=(214, 72, 120))]
+SONGS = dict(talk=dict(kick='19', snare='18', hat='16', start=80, levels=(8, 16, 16)),
+             # no drum tracks in the session: the hits as they are in the drum stem, from beat 108 (72.12 s), an old straight groove
+             **{'subway-maintenance': dict(start=108, levels=(4, 4, 8), hits=dict(kick=[0, 2, 4, 6, 6.75, 8, 10, 12, 14, 16, 18], snare=[1, 3, 5, 6.25, 7, 9, 10.25, 11, 13, 13.75, 14.25, 15, 17, 19], hat=[8.5, 9, 9.5, 10, 11, 11.5, 12.5, 13, 13.5, 15, 15.5, 16.5, 17]))})
+PALS = [dict(bg=(176, 156, 246), dot=(160, 138, 234), lane=(46, 34, 66), foot=(232, 66, 74), slv=(64, 118, 220)), dict(bg=(112, 206, 214), dot=(92, 190, 200), lane=(40, 36, 74), foot=(255, 138, 60), slv=(214, 72, 120))]
 X = dict(snare=68, kick=165, hat=262); C = dict(snare=(255, 110, 150), kick=(255, 214, 80), hat=(120, 230, 170)); NAME = dict(snare='LEFT HAND', kick='FOOT', hat='RIGHT HAND'); PADY = 352; TOP = 178; SKIN = (206, 142, 100)
 LV = [('LEVEL 1', 'JUST YOUR FOOT'), ('LEVEL 2', '+ LEFT HAND'), ('LEVEL 3', '+ RIGHT HAND')]
 
@@ -36,10 +38,13 @@ def shoe(col):
 class Video:
     def __init__(s, d, seed):
         s.d = d; s.slug = os.path.basename(d.rstrip('/')); c = SONGS[s.slug]; s.p = PALS[seed % len(PALS)]
-        with open(os.path.join(d, 'project_hits.json')) as f: j = json.load(f)
-        with open(os.path.join(d, 'song.json')) as f: s.title = json.load(f).get('title', s.slug)
-        T = {t['name'].split('-')[0]: t.get('notes') for t in j['tracks'] if t.get('notes')}; s.B = 60 / j['tempo'] * j['scale']; s.beats = sum(c['levels']); s.t0 = j['offset_sec'] + c['start'] * s.B; s.n = int(round(s.beats * s.B * FPS)); s.at = np.cumsum((0,) + c['levels'])
-        s.on = dict(kick=0, snare=s.at[1], hat=s.at[2]); s.hits = {k: sorted({round(n[0] - c['start'], 3) for n in T[c[k]] if 0 <= n[0] - c['start'] < s.beats + 4}) for k in ('kick', 'snare', 'hat')}
+        with open(os.path.join(d, 'song.json')) as f: g = json.load(f)
+        s.title = g.get('title', s.slug); s.beats = sum(c['levels']); s.at = np.cumsum((0,) + c['levels']); s.on = dict(kick=0, snare=s.at[1], hat=s.at[2])
+        if 'hits' in c: s.B = 60 / g['tempo']; s.t0 = g['beat_times'][c['start']]; s.hits = c['hits']
+        else:
+            with open(os.path.join(d, 'project_hits.json')) as f: j = json.load(f)
+            T = {t['name'].split('-')[0]: t.get('notes') for t in j['tracks'] if t.get('notes')}; s.B = 60 / j['tempo'] * j['scale']; s.t0 = j['offset_sec'] + c['start'] * s.B; s.hits = {k: sorted({round(n[0] - c['start'], 3) for n in T[c[k]] if 0 <= n[0] - c['start'] < s.beats + 4}) for k in ('kick', 'snare', 'hat')}
+        s.n = int(round(s.beats * s.B * FPS))
         s.limb = dict(snare=hand(s.p['slv'], False), hat=hand(s.p['slv'], True), kick=shoe(s.p['foot'])); s.bg = Image.new('RGB', (LW, LH), s.p['bg']); g = ImageDraw.Draw(s.bg)
         for y in range(0, LH, 18):
             for x in range((y // 18 % 2) * 9, LW, 18): g.rectangle((x, y, x + 3, y + 3), fill=s.p['dot'])
@@ -62,7 +67,7 @@ class Video:
             for q in s.hits[k]:
                 u = q - b
                 if 0 < u < 3.2 and q >= s.on[k]: y = PADY - u * (PADY - TOP) / 3.2; d.rounded_rectangle((x - 23, y - 8, x + 23, y + 8), 5, fill=INK); d.rounded_rectangle((x - 21, y - 6, x + 21, y + 6), 4, fill=C[k]); d.rectangle((x - 16, y - 4, x + 10, y - 3), fill=light(C[k], .6))
-            if not live: w = 'LEVEL %d' % (2 if k == 'snare' else 3); text(im, w, x, TOP + 26, 1, mix(s.p['lane'], PAPER, .75))
+            if not live and not soon: w = 'LEVEL %d' % (2 if k == 'snare' else 3); text(im, w, x, TOP + 26, 1, mix(s.p['lane'], PAPER, .75))
             s.pad(d, k, h, live)
             if h > .08: r = int(42 + 20 * (1 - h)); d.ellipse((x - r, PADY - r, x + r, PADY + r), outline=C[k], width=max(1, int(5 * h)))
         for k in ('kick', 'snare', 'hat'):
