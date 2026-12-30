@@ -17,7 +17,11 @@ W, H, FPS = 1080, 1920, 30
 CX, CY, R, P = 540, 930, 232., 10.                 # the core, and how far apart the rings are (10 px: still rings after a 720p encode)
 PER, LONG = 2, 46.                                  # rings a frame while it is out; about how long the film is, in seconds
 NV = int((math.hypot(CX, H - CY) - R) / P) + 3
-INKS = {'ember': ['#ffe2a6', '#ffb84d', '#ff8a3c', '#f2495c', '#a23a9a', '#4b3aa8'], 'reef': ['#d6ffe0', '#7fe9b8', '#38d0c4', '#2a93e0', '#4a5be0', '#5b2fa5'], 'orchid': ['#ffd9ea', '#ff9cc6', '#f56fb4', '#b45cf0', '#5f62f0', '#2f8fd8']}
+INKS = {'ember': ['#ffe2a6', '#ffb84d', '#ff8a3c', '#f2495c', '#a23a9a', '#4b3aa8'], 'reef': ['#d6ffe0', '#7fe9b8', '#38d0c4', '#2a93e0', '#4a5be0', '#5b2fa5'], 'orchid': ['#ffd9ea', '#ff9cc6', '#f56fb4', '#b45cf0', '#5f62f0', '#2f8fd8'],
+        # 2026-12-30, three a day now: five more so a week does not look like one video
+        'lime': ['#fbffd0', '#d9f25a', '#8fdc3c', '#35b56a', '#1c8f8f', '#1f5fa8'], 'gold': ['#fff6d8', '#ffdf8a', '#e8b04a', '#b87a2e', '#7d4a2a', '#4a2c30'], 'ice': ['#ffffff', '#d6ecff', '#9ccbff', '#6aa0f5', '#5570d8', '#4a48a8'],
+        'cherry': ['#fff0d6', '#ffc27a', '#ff6b5a', '#e8324a', '#a81f5a', '#5a1c6e'], 'candy': ['#fff3c4', '#ffb3a0', '#ff7fb0', '#7fd0f0', '#58a8f5', '#7a6af0']}
+NEXT = {'reef': 'ember', 'ember': 'orchid', 'orchid': 'reef', 'lime': 'cherry', 'gold': 'ice', 'ice': 'candy', 'cherry': 'lime', 'candy': 'gold'}      # the colours after the drop
 # where each song lets go, in seconds of the record: the biggest step up after a quiet stretch
 DROP = {'talk': 14.8, 'suspended': 10.6, 'hair-of-the-dog': 9.3, 'prologue': 34.9, 'myth-of-sisyphus': 41.1, 'wont-be-the-same-again': 27.1, 'subway-maintenance': 16.1, 'silver-and-gold': 27.9}
 hexc = lambda s: tuple(int(s[i:i + 2], 16) / 255 for i in (1, 3, 5)); sm = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, x)))
@@ -34,7 +38,7 @@ class Film:
     def __init__(s, song_dir, seed):
         s.slug = os.path.basename(song_dir.rstrip('/')); r = random.Random('escape:%s:%d' % (s.slug, seed)); s.r = r; s.song = json.load(open(os.path.join(song_dir, 'song.json'))); s.src = os.path.join(song_dir, 'master.ogg')
         if s.slug not in DROP: print('skip: no drop picked for', s.slug); sys.exit(3)
-        s.ink = K.pick('ink', list(INKS), r); q = {'reef': 'ember', 'ember': 'orchid', 'orchid': 'reef'}[s.ink]; s.pal, s.pal2 = (np.array([hexc(c) for c in INKS[k]], 'f4') for k in (s.ink, q))
+        s.ink = K.pick('ink', list(INKS), r); q = NEXT[s.ink]; s.pal, s.pal2 = (np.array([hexc(c) for c in INKS[k]], 'f4') for k in (s.ink, q))
         turn = {'left': -1, 'right': 1}[K.pick('turn', ['left', 'right'], r)]; bt = np.array(s.song['beat_times']); drop = float(bt[np.argmin(abs(bt - DROP[s.slug]))]); s.D = min(drop, r.uniform(6.2, 7.4)); s.t0 = drop - s.D; full = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', s.src], capture_output=True, text=True).stdout) - s.t0 - 2; s.run(min(LONG, full), turn)
 
     # ---- what happens -------------------------------------------------------------------------------------------------------

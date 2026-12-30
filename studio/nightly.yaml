@@ -866,7 +866,7 @@ targets:
     # (the same-subject hold counted the page's other styles; fixed per style in src/cli.py the same day). Marble, smoke
     # and strings retired the same day (never over 233); two of their three slots come here: rings 4, circle 1.
     # 2026-12-21 review: circle 187 median (n=13, 2 over 600) leaves too; its slot goes back to the pour (fluid, below).
-    mix: {scene: {rings: 1}}
+    mix: {scene: {rings: 2}}   # 2026-12-30: rings only, a ball getting out ring by ring; circle rests
     per_night: 2   # 2026-12-21: 5 -> 4 (rings only). 3 -> 5 the same morning (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
@@ -894,7 +894,7 @@ targets:
     # 2026-12-27 (first two seconds, n=34 since 12-10): town skipped 46-62%, 4 of 4 over 800 views; snow 58%, 2 of 4; the dark worlds
     # 71% (n=4), 0 of 4. Town leads, desert (no numbers yet) and snow keep a share.
     dice: {opener: {punch: 3, none: 1, count: 1}, world: {town: 3, snow: 1, desert: 1}}
-    per_night: 4   # 2026-12-19 Dylan: every page posts its best. stopit 1,183 median (n=13) against 218 for the bouncing balls (n=14). Was 4.               ; 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/cra
+    per_night: 1   # 2026-12-30 (Dylan): its slots to the escapes. Was 4.  # 2026-12-19 Dylan: every page posts its best. stopit 1,183 median (n=13) against 218 for the bouncing balls (n=14). Was 4.               ; 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/cra
     join: 30
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
     style: marble
@@ -924,7 +924,7 @@ targets:
   - campaign: physics_sims     # studio/escape_video.py (2026-12-28, after a page Dylan sent): one ball, some 1,800 rings; the song is muffled while it is locked in
     style: escape              # and opens up when it gets out. Live 2026-12-28: Dylan saw the sample ("Yeah this is all great"), one a day, another song each time
     experiment: true
-    per_night: 1
+    per_night: 3               # 2026-12-30 (Dylan: "physics bounce needs to be more the escape videos, those are the best music conscious"). Was 1
     join: 48                   # it takes its own stretch round the song's drop (DROP in the renderer: eight songs have one)
     songs: {evil_close_quarters: 0.001, fixation: 0.001, full_ride: 0.001, notta_problem: 0.001}      # these have no drop picked (the renderer skips them)
   - campaign: physics_sims     # studio/burst_video.py (2026-12-23): twice the balls every time into one tank of glass, until it bursts on the drop
