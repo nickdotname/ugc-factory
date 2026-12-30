@@ -11345,6 +11345,132 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_spinodd_60525.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "spinodd",
+   "seed": 60525,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "t0": 69.158,
+    "t1": 76.024,
+    "turns": 3,
+    "toys": 128,
+    "line": "Over 110 boats.\nOne turns the wrong way.",
+    "answer": [
+     602,
+     1071
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "boat",
+    "water": "day",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNplVUtu3DAUO1hO0MwF7BtYzgWsabcN5s06liutaymQs2uRbGaXBNn0UCUpp0BSQAg8+pKP5Mu0VFfSWOKYtykkV6pfqg+pC+nq9XLzdvn69ufb6+XqheP69+XAj23MacDmJbmc+pKwf5hTn/EzujX5JZ1C5PcSfYgeMz/PvHM2t0Y3JzzkF8PMFIynVp71c3LBcKH7wZlpPvsVp8yV2GVs48C3W63D67MNeKLEYYkdrprPE8As1mMmpH7FzjSAGhFu4yN2buNT9RnU7PDO60a8Ds8coHb1fAELAPBFRPLmgb9EYsPHbKOWsMeTaR0CMOhn4P6BUFFArRbriPAEtMds020k+FU7tZ8DMxngdTDEaUZJDWXvlnb/iUTKfrnLuBD1IWXAMGjEV8iOFROwD7yeMR4O0gvscMnx0SCE47vxHacNC5/rgmZ0T08trFv0KGto4I7vXg9hFX8HViOx7DxlGgmi6Ko03ZkklljyyTRTZUhDLgHeMF1ooIAlCM0y0nvxmNOx1ClUF+hDRznqZ14vIiVejoLyFdaz7PhNeKSaAcb4RBa7tSBBiV8gVo6mRwGDOt6pmJyJ4k6E/j7ylAZv4J1wGtUZWBORWmVLEYe1PHfGJpMFKd7sVFD/zXAnPlSHfo4f8rXz2jCQL8YkMAjjY/MAr+qCgK2sWwNPW7K8yd+dKQHzJYkh931sNtMkImOU+3bP19AyODODwIbVriVa/oRSHb0tBYsyxXzVnt/coyQibpXU1k3CKV9cjR/1egC161/qG9BLKsjSGgspdM1R67/o4W9tGwbiFzDJJO/REj2CMzNlqjBYRHp43eM5hBY0xrNfTnoUNqPZGLGWLyqVhh0MO4zyhYzTTsoXGmOl7UMdc/2cr5fdh2yJypeXn1EcNiJ01Kfo3+m4Vi61R/QigO9bcO4rwbDIap5ohu/5QigcFFyiQoTiWDsFmv6OdZhucdAa0+l7y1f18tsptEaqbZAYEVMBx2wI17E1qKx354Rm8h+vTT6kcE7ESSTjYGz5aokDnkHtXV2Cnqc/93zxadOjffMVeUliNhx5G9gWU7/dnaZ/OmwsTWXypaXPXGWTjGyYgW5UV1d+5/QXZSu4xA==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_spinodd_695201.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "spinodd",
+   "seed": 695201,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 65.352,
+    "t1": 72.218,
+    "turns": 2,
+    "toys": 128,
+    "line": "They all turn the same way.\nOne does not.",
+    "answer": [
+     740,
+     603
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "flamingo",
+    "water": "day",
+    "field": "wave",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "teal mid",
+   "print": "eNrVU9tRwzAQLIwOcAekAZhQgAUUoEcDFuJfDsk3kjP6Iw/oituT5CSE8MgfMx6PdNrT3d5q7eDU4J7fnaZFdCrM6S+CE95drNNkm+63abJOF6vUrLGgr1klG53N+Ih0wtNC9lhbBDVtLYJPkjG0Bh4RLXIK4QkWXEfBJXJbDwxupiMgjYyGADYagGdcgmvJoEXQMuZaphvcTcSWwPTvUF1brkIX6mGuuLSIpc/miFfDpC5fE3rmgTC1ucg0K1PpK+Xc4ZA50uXgK2NFchsqjFvNszKW1yL/ObHlxmSv67Wm7VHF7ramlIu6I8rjEQ9KZ6UqL9Jruk0P2zRlXpOi1wK8YuGVx8tC1KvC2Fs9ZV52j4IYTBUUPVCTlFK/co+go5EX2uaZLJngDAOhIEkJoXsCk7gLAGamCxTEiPK09XsZvtrT63aT7jeFFynVbNIVs1Nxp46ocnxqPqtmyzvU5VpWRNQsyWMXCOrWo8mcQqRa8AIS8w+05XdLdHhLa7DrjfRQtkXWvPOsFziWsT++ubv8kM7211D9FQ795Qvl+v6zv9gyXrdsluovI4fCS3ojMi/MijufcfzIXwJE3PW3/rKjv16+9lcmdbn6wV9qz1/dkb/Un/wVT/grnvSXZH+pX/jrUK8Df6kwemrnL3Gev8IZ/tIH/gJ3Q2/+3/rL7PnLfOmvD5AzIxU=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_spinodd_592790.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "spinodd",
+   "seed": 592790,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "t0": 33.936,
+    "t1": 39.87,
+    "turns": 2,
+    "toys": 128,
+    "line": "They all turn the same way.\nOne does not.",
+    "answer": [
+     744,
+     843
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "duck",
+    "water": "peach",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNrdU0tOwzAQPWE4QewT4ByhS5ZhwzTtAlZxJCqxw71DuIGdCxD7BN0xHzuk6oIisQCkkTW2Z8bvzfh5Y5NyqTkmY4MeghqCGcItBGXndj8/HsLLc3zaz2132nRzu5tp7byyaFNFud70k3ZBodlsVMqxDXwCvA6hRqcfZYu3RuJhwlJUEK96rwQGrBLJxuqzOAdvJ7yld8HXuaDngl4BBQsAiddMKhsUXoeZeO2YVF5zVuMIbUkvSLZevTJNIbXiK0g092Q5obUXJxqIGdv6lrYJ/QrT7VhO/OrWl4dK4h1xNC7pY2pcAUOkRj0gr8i8cF7v9zypTZ6XFOR5kRNli2W51Ulg5w8gvS1t56ejcRRMFIDGd8Pcqe0ENUlWDV5lFkFIKTrhBgKT2krxUHNMJQWlG8Avukl6TvPaTmbwNC97xqvdnWhkXZ4XI0d4y7hj4zIX5UZ2SuswjPw3/LHc9kRg6IuOepljH6qzX7f43DcuSN/ARv54qwA4z1rmCF70pVf6Ut/Sl13pC77Ul//r+jK/Ul/qQl/tdfpimVzoC35YX9XDP9MXvVVdpa8Pm7dB4g==",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
