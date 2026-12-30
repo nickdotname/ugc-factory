@@ -164,6 +164,20 @@ test('via: without webhooks the look every minute reads that page too, only whil
   await x.hit(comment('pizza')); x.g.now = T0 + 120e3; await x.d.poll(); await x.d.poll(); assert.equal(x.sent.length, 2); assert.equal(text(x.sent[1]), over.done);
 });
 
+test('another page: its own key, words and switch, and the first page is not touched', async () => {
+  const more = [{ ...file.more[0], mode: 'on', key: 'CQ_TOKEN', ig_id: CQ }], x = both({ file: { ...file, mode: 'on', more } }), at = (id, w) => { const c = comment(w, id); c.entry[0].id = CQ; return c; };
+  await x.hit(at('k1', 'donut')); assert.equal(text(x.sent[0]), more[0].rules[0].first); assert.equal(x.sent[0].by, 'cq');
+  await x.hit(at('k2', 'pizza')); await x.hit(comment('donut', 'k3')); assert.equal(x.sent.length, 1);
+  x.g.now = T0 + 6e3; await x.hit(inCQ(tap('SEND:donut', T0 + 5e3))); assert.equal(text(x.sent[1]), more[0].rules[0].not_yet); assert.equal(x.sent[1].by, 'cq');
+  const y = both({ file: { ...file, mode: 'on', more: [{ ...more[0], mode: 'off' }] } }); await y.hit(at('k4', 'donut')); assert.equal(y.sent.length, 0);
+  assert.match(badRules({ ...file, more: [{ ...more[0], key: 'x' }] }), /key/);
+});
+
+test('the code page shows the whole file, escaped', () => {
+  const p = JSON.parse(readFileSync(new URL('../cqdm/pages/donut.json', import.meta.url))), code = readFileSync(new URL('../cqdm/code/' + p.code.file, import.meta.url), 'utf8'), h = promptsPage(p, code);
+  assert.ok(h.includes('def donut(theta, phi):') && !h.includes('0 <= c < cols') && h.includes('0 &lt;= c &lt; cols')); assert.ok(h.includes('closequarters.vip/?ref=ascii')); readFileSync(new URL('../cqdm/pages/' + p.song.file, import.meta.url));
+});
+
 test('typing instead of tapping works, a stranger and a chat are left alone, our own echo too', async () => {
   const x = desk({ follows: true });
   await x.hit(typed("i'm following", T0 + 1e3, 'P9')); await x.hit(comment('pizza')); await x.hit(typed('what song is this', T0 + 2e3)); await x.hit(typed('done', T0 + 3e3, 'P1', { is_echo: true }));

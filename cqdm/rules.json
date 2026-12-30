@@ -45,5 +45,32 @@
    "done_button": "open the prompts",
    "link": "/pizza"
   }
+ ],
+ "more": [
+  {
+   "account": "ascii_ig",
+   "key": "ASCII_DM_TOKEN",
+   "ig_id": "17841452655545194",
+   "mode": "off",
+   "rules": [
+    {
+     "id": "donut",
+     "words": [
+      "donut",
+      "doughnut"
+     ],
+     "posts": [],
+     "since": "2026-12-30T19:00:00Z",
+     "first": "hey 🍩 the donut code is ready",
+     "first_button": "send it",
+     "follow": "close__quarters",
+     "not_yet": "one last thing: make sure you're following @close__quarters. the song in the video is theirs. then tap below",
+     "not_yet_button": "i'm following",
+     "done": "here you go. one file, nothing to install. change the words and it's yours",
+     "done_button": "open the code",
+     "link": "/donut"
+    }
+   ]
+  }
  ]
 }

@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-30: **the ASCII page can send its code by DM** ([[comment-to-dm]], `more`): donut.py and its page are ready, off until the PIZZA test works and the page has its key.
 - 2026-12-30: **@close__quarters can send the prompts and check the follow** (`via` in `cqdm/rules.json`, [[comment-to-dm]]): built for Thursday's road video; waits for a token permission and a switch in the Instagram app, until then the simple version answers.
 - 2026-12-30 (midday): **ASCII from the lyrics in real 3D** (`lyric3d_video.py`, with `donut_code.py` and `cube_code.py`, the files its panel shows): Silver and Gold as a donut, Fixation as a scrambled cube; by hand, not in the nightly. `dropgame` has five songs and four devices, `drumtest` has Subway Maintenance. Hand-booked on @8bit.tests one a day through Jan 5.
 - 2026-12-30: **aux videos (kickgame) end on DID YOU GET IT?** (Dylan: when the full song is on it is too easy to count). Four new renderers added, **not in the nightly yet, waiting for his yes**: `hear_video.py` (tiny.code: functions you can hear, then the song), `drumtest_video.py` (8bit: play the real drum part), `dropgame_video.py` (8bit: vocals alone, quick plug-ins, then the whole song), `lyricpic_video.py` + `sisyphus_code.py` (ascii.terminal: a picture made of the lyrics, with its code).

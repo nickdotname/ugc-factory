@@ -1,0 +1,14 @@
+{
+ "title": "a donut made of lyrics",
+ "intro": "The same donut as the video, made small enough to run in a terminal. Python only, nothing to install. Change WORDS and it's yours.",
+ "song": {
+  "title": "Silver and Gold",
+  "file": "silver-and-gold.m4a"
+ },
+ "ref": "ascii",
+ "code": {
+  "name": "donut.py",
+  "file": "donut.py",
+  "run": "python3 donut.py"
+ }
+}

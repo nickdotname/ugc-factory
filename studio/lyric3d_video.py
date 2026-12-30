@@ -163,7 +163,11 @@ class Film:
         gl = cv2.resize(cv2.GaussianBlur(cv2.resize(np.clip(out - 60, 0, 255), (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H)); im = Image.fromarray(np.clip(out + gl * .38, 0, 255).astype(np.uint8)); s.panel(im, t, w); return np.array(im)
 
     def panel(s, im, t, word):
-        d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 27); d.rectangle((0, PY, W, H), fill=(15, 19, 29)); d.line((0, PY, W, PY), fill=(52, 60, 82), width=2); fit = lambda n: 24 + n * 16.25; T = s.t0 + t
+        d = ImageDraw.Draw(im); ask = os.environ.get('CQ_ASK')                  # "comment DONUT for the code", over the last 5.5 s: only on a video whose word a DM really answers (cqdm/)
+        if ask and t > s.n / FPS - 5.5:
+            k = float(ease((t - s.n / FPS + 5.5) / .35)); a, w, b = re.match(r'(.*?)([A-Z]{3,})(.*)', ask).groups(); f = ImageFont.truetype(FONT, 38); x = 510 - f.getlength(ask) / 2; y = PY - 48 + 14 * (1 - k)
+            for part, c in ((a, (240, 246, 255)), (w, (255, 196, 60)), (b, (240, 246, 255))): d.text((x, y), part, font=f, fill=tuple(int(BG[i] + (c[i] - BG[i]) * k) for i in range(3)), anchor='lm', stroke_width=4, stroke_fill=(7, 9, 16)); x += f.getlength(part)
+        f = ImageFont.truetype(FONT, 27); d.rectangle((0, PY, W, H), fill=(15, 19, 29)); d.line((0, PY, W, PY), fill=(52, 60, 82), width=2); fit = lambda n: 24 + n * 16.25; T = s.t0 + t
         d.text((24, PY + 30), s.title + ' · Close Quarters', font=ImageFont.truetype(FONT, 25), fill=(178, 186, 208), anchor='lm'); d.text((24, PY + 72), '>>> sing(', font=f, fill=(150, 160, 185), anchor='lm'); d.text((fit(9), PY + 72), '"%s"' % word, font=f, fill=(255, 176, 74), anchor='lm'); d.text((fit(11 + len(word)), PY + 72), ')', font=f, fill=(150, 160, 185), anchor='lm')
         A = lambda n: next(k for k, l in enumerate(s.code) if l.startswith('def ' + n)); st = [(0, 'donut'), (65.9, 'shine'), (68.1, 'metal'), (71.8, 'friends')] if s.kind == 'donut' else [(0, 'spin'), (98.9, 'twist'), (101.4, 'click'), (103.5, 'stuck'), (105.1, 'twist')]; k = max(i for i, (a, _) in enumerate(st) if T >= a); a = st[k][0] or s.t0; l0 = A(st[k][1]); prev = A(st[k - 1][1]) if k else l0; top = prev + (l0 - prev) * float(ease((T - a) / .3)); end = next((i for i in range(l0 + 1, len(s.code)) if not s.code[i].strip()), len(s.code)); body = [i for i in range(l0, end) if not s.code[i].strip().startswith('#')]; hot = body[int((T - a) * 5) % len(body)]
         for i, line in enumerate(s.code):

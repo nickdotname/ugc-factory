@@ -36,6 +36,12 @@ published in that time, so one word can work differently on two videos (the firs
 - It is the band's own inbox: only the bare word, or somebody already in the flow, gets an answer. Nothing else is stored or answered.
 - Counts: `dm sent, via`, `second page: tap by`, `second page: not following`, `second page: delivered`, against `dm sent` and `delivered`.
 
+## More pages, and code instead of prompts (2026-12-30, Dylan: "do this for ascii and tiny code too")
+`more` in `cqdm/rules.json`: one entry a page (`account`, `ig_id`, `key` = the secret's name, `mode`, `rules`). @ascii.terminal.dreams has `donut` → `/donut`, a page showing
+`cqdm/code/donut.py`, a small file that runs alone in a terminal. **`mode: off` until its key is there**: connect.closequarters.vip/connect?u=ascii.terminal.dreams (saved as
+`ASCII_DM_TOKEN`), message access on in the Instagram app, `cqdm` → `deploy`, then `mode: test`, then `on`. A video may only say "comment DONUT" (`CQ_ASK` for lyric3d_video.py) when that is done.
+Only the best pieces ask, about two a week a page.
+
 ## Switches
 - `mode`: `test` answers only `testers` (it ships like this), `on` everybody, `off` nobody.
 - Whole thing off: `cqdm` workflow, `off`.

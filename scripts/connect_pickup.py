@@ -24,7 +24,7 @@ def mask(v: str) -> None:
     if os.environ.get('GITHUB_ACTIONS'): print('::add-mask::' + v, flush=True)
 
 
-DM_ONLY = {'17841467020770402': 'CQ_DM_TOKEN'}         # @close__quarters: a key for the DM worker alone; what it posts with (IG_TOKEN, shared) is never touched
+DM_ONLY = {'17841467020770402': 'CQ_DM_TOKEN', '17841452655545194': 'ASCII_DM_TOKEN', '17841456251449087': 'TINY_DM_TOKEN'}         # @close__quarters, @ascii.terminal.dreams, @tiny.code.loops: a key for the DM worker alone; what it posts with (IG_TOKEN, shared) is never touched
 
 
 def secret_for(ig_id: str, username: str) -> str | None:
@@ -76,7 +76,7 @@ def main() -> int:
         youtube = p.get('kind') == 'youtube'
         name = None if youtube else secret_for(str(p['ig_id']), p['username'])
         if youtube: save_youtube(p)
-        elif name and re.fullmatch(r'IG_TOKEN_\d+|CQ_DM_TOKEN', name):
+        elif name and re.fullmatch(r'IG_TOKEN_\d+|(?:CQ|ASCII|TINY)_DM_TOKEN', name):
             set_secret(name, p['token'])
             print('@%s -> %s saved (%s host)' % (p['username'], name, p.get('host')))
         elif name == 'IG_TOKEN':
