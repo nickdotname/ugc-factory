@@ -53,7 +53,7 @@
    "account": "races_ig",
    "key": "RACES_DM_TOKEN",
    "ig_id": "17841454673847359",
-   "mode": "test",
+   "mode": "on",
    "rules": [
     {
      "id": "clean-up",
