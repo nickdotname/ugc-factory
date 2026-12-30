@@ -93,16 +93,16 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: hardly any singing in subway-maintenance 23-31 s",
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -199,16 +199,16 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: nobody sings in recess-rewind",
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -252,16 +252,16 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: nobody sings in epilogue-dismissal",
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -305,16 +305,16 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: nobody sings in epilogue-dismissal",
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -358,16 +358,16 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: nobody sings in passage-waiting",
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -411,16 +411,16 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-30T15:02:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
