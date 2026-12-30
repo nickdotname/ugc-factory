@@ -123,6 +123,8 @@ def check() -> int:
         mine = [f for x in fb('GET', uid + '/subscribed_apps', page_key()).get('data', []) for f in x.get('subscribed_fields') or []]
         print('meta: the page %s' % ('sends ' + ','.join(mine) if mine else 'is not subscribed yet'))
     except No as no: print('meta: %s' % no); bad += 1
+    try: fb('GET', CQ_ID, page_key(), fields='id'); fb('GET', CQ_ID + '/conversations', page_key(), platform='instagram', limit='1', fields='id'); print('second page: the first key opens its chats too')
+    except No as no: print('second page, with the first key: %s' % no)
     if os.environ.get('CQ_TOKEN', '').strip():                                   # the page that checks who follows (rules.json `via`)
         try:
             k = os.environ['CQ_TOKEN'].strip(); d = fb('GET', 'debug_token', app_key(), input_token=k)['data']; lack = NEEDS - set(d.get('scopes') or [])
