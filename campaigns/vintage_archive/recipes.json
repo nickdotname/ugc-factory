@@ -3541,6 +3541,100 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_spots_582471.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "spots",
+   "seed": 582471,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "t0": 100.603,
+    "t1": 122.825,
+    "place": "queue",
+    "spots": [
+     0.0,
+     0.267,
+     0.6,
+     0.833
+    ],
+    "sound": {
+     "lufs": -14.0,
+     "peak": -1.6,
+     "true_level_db": [
+      -24.9,
+      -21.9,
+      -20.1,
+      -18.8,
+      -20.4,
+      -18.4,
+      -4.7,
+      -3.4,
+      -3.2,
+      -1.4,
+      -1.9,
+      -1.0,
+      0.4,
+      1.4,
+      -1.3,
+      -2.5,
+      -2.6,
+      -2.2,
+      -1.4,
+      -0.8,
+      -1.0,
+      -5.3,
+      -17.6
+     ],
+     "heard_level_db": [
+      -8.5,
+      -7.4,
+      -6.8,
+      -6.4,
+      -6.9,
+      -6.2,
+      -1.6,
+      -1.2,
+      -1.1,
+      -0.5,
+      -0.7,
+      -0.3,
+      0.1,
+      0.5,
+      -0.4,
+      -0.8,
+      -0.9,
+      -0.7,
+      -0.5,
+      -0.3,
+      -0.3,
+      -1.8,
+      -6.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "queue",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNp1VMtvE0cYH78Cvc2s7aRVVckzaztUBSk760egIGUfiZO+FNtrKyT0gOPZBMil8QsoFxo7Ng/1QCFx2mMhCemJAxIkF0qlAhIXWiFVvVc98E/0mw2peunq0+p7zXzf73uMk7YcoJRlp0wrIfnWhT3g7ThvnutvXN/Z+2lvo9+14qadtuy049qWrfISOKvcjlutea4nhTtRtTllYc4YtbONbrmaSpHbx22TotRoo1kuG+/ymkrvxqvXvt7RbVoZpHyIjltcZ0x8vv3m5rpt2+5Cq3e9/+bbF2/admnCsTOieWb9zyvrpXHHnhClnNg+v7pVFnpG2OOOe7q5PiOVegI8S/2m1TCImBBWxtHTVt91dJW3ll7aOgdGDXM9br38VQCvM82d6fVu7O7t3t/odiFnqQQfhTKFKkT+GeOMAsNVhrUom08zTaG6amkDZOWE3U4TlfGUjjc/cW6fXDXADUwhX2WI5SNImjgaC/nyEd+In5cdR8y4q4uiFsFqwtFTlvi48ceXnS3bhMxTaefR0tqLC51q2gGxNNXYmm1slS01KSDh/mJ1dbIqTKZnm3qary82RIobUTqf5IUkrySYdkivjVq1LK9l9fYE2zrf2765u31z5/H3vfaovTkr1qaqW6ermzPWnVkBNz+aa2zNNe+V2L25xvOl1WcXxJ0S0yLUBIwJbkSwFsBamJgJXQt7vAI8KyaYqXhilBUSvJBgIwHkZEvdi2J1RsApI2TNJxhRKPbjmB/hIK1EYpoP4QCO+RAcNEDpQyiAsP+tMoYQeAIDmphnLcZpPc2LCbM6bNaTwPBqttjI8GLSbM72+zd2dn+QDasecdYmnWrWaWSL9SPF+qhTP+4AzE7WqmdYO2t1clZnymnn9MIwWzlhPYQe5Xglzsw4MSIkH4U/pX4Pzj4pyBOlEsjJiW7LbS64moJjIbuY0YtpvRCn4GbG2XxGh4IUoiTmJ+AMFxphAp7GQMwI4PwAXY7GzBAuhOhIiJrvafkgBmj/R85kq3Vuo3Vpo9drQRHgHlDSCIMQsjh+bMq0WYGhWAAV4lJfGObSFGJSTPIVLqsn9XG6PGxJUxDyIVoA/nCKmCrRBslXYVzNiu6iaM6IPAQKwtoRPmQaSH4YsCjku/fzGAQvMRrCd4MxdCBqh0eIj6rESxtq5cOKj1ZztkYOsAzY9ZxNDnC5c/cfb3i4ui4O6p3TLj0wmUdKaxWvJn6ZnjTBPATQSBCb0NkZszak5aGqIdoe5S8uieUkm0/qtz5qPCzpokSgnsYH6tNTqpm0pgd9gPf1mYVn19zOogvJ0HfsH4+zq8PKWYKIHwMuY5B8E4a4GBJ4+3kQYIBjngbcKEQPeNPoh0mQ9W9/2nx+uVFLE5hbqAxshAaog1hMtrqXN4D6vWY+QAx4LPxEznAA5aPYgNwi+GwAjw1QIyz5SlSeAkRQcOijEY3JPib02knRmbDyCho7bHcv63+fd1YyvrHDvqtxcmvUvXVCefCh75e58uaV8p2lhQcn/U+Ojv/+mfp0SnlwTHl11P/zKfU3j16dUp4cc15/4fzl0evPnemo718aw+i/H6AbC7zdtQqVTC2ODBiSEHFycg4B1/2uK4sQIfsNghmeDqDpEBoLkv36jATR8hCdPsQL4ONd5fUOFQjS9o/AtPiRNeqKcqm5ILoX3QK8VyluqXLvChEE74wJTw2UfZAbIe+1GaSwhuAmdypM6ikpGjBakHMItnL/0UBnB7yxQTIERByRoTEO4n8ALjN9qQ==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
