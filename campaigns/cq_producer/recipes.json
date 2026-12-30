@@ -25542,6 +25542,144 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_breakdown_919101.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 919101,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "Silver and Gold, the voice over each part.",
+    "window": [
+     77.52,
+     99.33
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + DRUMS",
+      0.0,
+      6.5
+     ],
+     [
+      "VOCALS + BASS",
+      6.5,
+      13.07
+     ],
+     [
+      "FULL MIX",
+      13.07,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "G0": 3.3,
+     "G1": -2.0
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ice",
+    "look": "bedroom",
+    "order": "drums-bass-vocals",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrd1FEOgyAMAFC4AS0XkNYLCFxA7Q28/11W1Dk+9jEykpmRpmmIGp61GlMtC0AEupDAGWKRLcuWkgg4ax0YZ4+wAx4FBIQB7Zk9TFh2iHlhmLwWNCFR0qwXlJ3gUXMpsI7ryXuUk4hImsF0WT1dY+XiVhf4nNYSeoz+rjHL+nI5sJ+74uK/6VdgjqlEGG7miqcrqivu/Qr/4eKXi+7mkly5wDW4dDAvFyfh1vnSm3S+9OWU+Xr+TH7u4ny5qJvL3rBfaW77Dt+7Wlr2ANhMcao=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_breakdown_970584.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 970584,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus, taken down to one part.",
+    "window": [
+     56.16,
+     73.8
+    ],
+    "parts": [
+     "VOCALS",
+     "DRUMS"
+    ],
+    "hits": "stems",
+    "mode": "strip",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      3.53
+     ],
+     [
+      "NO VOCALS",
+      3.53,
+      7.07
+     ],
+     [
+      "DRUMS",
+      7.07,
+      10.6
+     ],
+     [
+      "FULL MIX",
+      10.6,
+      17.6
+     ]
+    ],
+    "lift_db": {
+     "G1": -0.8,
+     "G2": 2.7
+    },
+    "trial": true
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "coral",
+    "look": "rooftop",
+    "order": "drums-bass-vocals",
+    "mode": "strip",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1MGOmzAQBmDSJwhUvRfzBGGcB2iZCQ+Ax6TbI8Go54TQe8K2D7DSbt62Y5NE26p7aNVmLcPJkvXx/0wUPV+zOI3Pax6pTINGAHlhnGTqQ5YszpsOpd6u6bBeHms6lsiEm1o3ta7WuqECM6iWuiI6FqbkDSLZlrfEFZgig4LQOjK60FCA1oaQOb6uNInfR9EbBYjwUUX/Zv2Fq6RjbRwHV+ldOzIMWGlxYW/2d6fRaLRMDbnWPD0AeldLTAIyGI4hpyp5NVf+3FVfXGvv6oJrV+uNuFaGNTakmxWNZv/5NDK5r9+6Y+1aPj0Am5qHwfUcXEStta4TV+qvTpJUKe/K5V7I8//jgp9cXqT890yTKS9sUMqkMbialZxUcjbkJZ9aFlBwVSpOlFokkytfxHEG8bvgKrLpximv+XwW+S2uBCCDXL2yy9LVpX9x3X3vry7GpyPk6eTC4FIXV3xD1+/+r9BG6R7upIHnbazvIYUehrykhyuaeiiuqYdjJ3mJC01th6Hrceoh99LDwfcwDj1UvofztwCFxgK8MbpgbzA3ZAZuvSjMwykvQdXaTC6ZG+Tn4Wj6T0Mvc6Fztpf/ix69y7JzrpUpifLQhtm6q0vK8IJrdiNXyGt5KM+uqjy7NhdXQ3Tf3q+HkdENe7v/IrjHUfu89s5rJS8ibi3X+8vcUC/n9WeR/QDMzAud",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
