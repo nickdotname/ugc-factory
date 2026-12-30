@@ -9913,6 +9913,180 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s04_track_401711.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "track",
+   "seed": 401711,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "one day of a satellite that maps the Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0",
+     "k": 1,
+     "t": 14
+    },
+    "lon0": -116.67,
+    "lap_frames": 16.36,
+    "seconds": 10.17
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "landsat",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrFlEFu2zAQRU/bRXKAuvYFSNvdl1RUZFtKKrpMNZTcZWsP7XVjUM4JpCMYnSElxWnaAFkEAgiDlAxpnt786U5t97/V+Gbvmj39+vFicxg2DmyB/X5n4KbEr+F4pL2xKTQ1nh86tTD2xmCB+K3r7pVeGZsbs4bzqfW/ZmqlzFLEZ/qtknPlN/2rXYWuHt/btKeme6HUV63nXA/dIyCCsxD3fqdsAZiXgUtDuvM1EjVxSeIqkIq0zCUDF30Q5nLfA5dWT7gO03NhZduhpOwjEAvfIilrQyX5vWOuOSGjrxB/sC+50MyVB18/38u5NImOXG4rxdU0XGd+/iOXLWzvaysz6sPURi5FUuhYM9fsim5RW1rm+i3UStuMGjX4uiNfWmv5D1+nxtUON+0UvjKsIPrifOWcIz4etUk4YpBC8CXMivehD6nyT2ZNf+7zJT4InYx9KMUlFyneNJNwQYFDH0r4jJgHrntlUvBVCBHnS5NWxrzlfIlr/gJkkLnu3olrnemexZVSLv7imsKXC1zDPDTrzNUB82hM8oUwKVORi6YfFxl8UYtmiWKVnK+ZWio1v5yH4km+Bl8xknbzRly+PYTVc5WYQyzD70gKkIh+zgdfkOLoi4+3/ZyHgorMujjnl2qcG768zFcbuNqBy0JuX8X1BziMm3w=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_track_844073.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "track",
+   "seed": 844073,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "caption": "both space stations, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 2,
+     "t": 15
+    },
+    "lon0": 11.95,
+    "lap_frames": 17.19,
+    "seconds": 11.07
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "stations",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlEF22jAQhh89gsYnqEZ7MJbYxrzEYmk5iyq7YLrJDkwOQIELtLlBT9p/ZJuyaBZZ9IX3ZqFBep75+EaaTGnyTqil1c0Q6i79OOPLLjVetyt6ljW3jroV/1pppDODLT6uEJNppkqXYevHgrcZtlRw2W6hGiffrzOkKhiqU7lgJOqhULGpivVYrmRV8uTu3VY/FP/gmmbXXNwNXBQWvHMAkXTmaL0ApjlGnKdgvgTZMgdwWVqntIs9CD0jtbr/CKqUI1de3IMrfBLXceBSwWINEcWWpPn2yfxcQVPyZbjzBOreVwk0T23yFdCtobUbfTEq0qf7ar3ex55LP1q9xuClVLh81j2Z34krSOfmFPnAk/mDgARHbXXhuswhBYuK6ga4qLtwVUWHsfQMX3lV7GWdHT3O6wBBuFNefOUWzQvXpufCWrh0Pcwh3YKvq/uVuKI9VXJT8sq+Rvf2wj1X63gfebcYuErLEJ18kfiyOKBHX9RUN8I1XPnHh2If7fkbC5ezWJ9e3Ju8G7rxGEK8IfYgXLr1eDz1xve+dGIRy8mXvvb1/S+XWhYS/4fraz6fLwu91GrkopELvtC/PcfE5fFX23PPxehct8CMvGUgo3kZ164aLpT4GhzJHKJWPVQvMAP1pROW+AjXH5SBCdg=",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_track_288682.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "track",
+   "seed": 288682,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 28 Dec 2026, 14:53 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.1\u00b0",
+     "n2": "39.1\u00b0",
+     "k": 1,
+     "t": 1
+    },
+    "lon0": 120.93,
+    "lap_frames": 319.08,
+    "seconds": 13.0
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "michibiki",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrV1G2OgyAQBmDmBs5wAWQ8AAj7v/T+h9oZPxATSbtp0naJMXxI5Mm8aky/kdc2680M6xTURYzZlgnC0h+ZS4ZgwckjTFHmCZyVAThCnScIspdglFVelgw4AJ/5RrpLh7pl7RugNKcUcXvZgDDAfoaX2zMut7vumQ7X2t9cC2RzmdGeXMIsjBcuZHGFf+byZTpc4bpe4uIP1quXw1kOfOQQwymHGOwDl0GfcrrBR1zUuu7Zx+pirPWSAgU6u2zNoWzEjktz+A2uwk29mGcdri7su7aIXn1fSevV5hC/wUX1fyiu6FuXPvmEi8UV3+EacW/DpWtqXRjbHPpuDv2Pv86hEReH/SAj6eX+cPZfXi1QdA==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "suspended",
+   "file": "suspended_s05_track_773124.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "track",
+   "seed": 773124,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "caption": "the sun at noon UTC, every day of a year",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": 80.6,
+    "lap_frames": 323.08,
+    "seconds": 12.93
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrN1F1uwjAMB/DT8sAOMCQuAKIHWPrxDk6rvdceHAB3nKDhBGvPMDsEFjR1rA+rJllVGyLVv/pP+nPXD5Vr3Xsoeex00XVSpw4S4OpIBXJZU2awQMxrLmrOIU2ASpBHkjIrmyNVSLms4GJu5MqlbAbazswytZm1mYENmE2qO/UnpFd9e/NGfLg1o+/tf2h1VN25lBNc54uLY5fc3Fy+c3Whd7G4VAqL+cq7SO7xZbYWV27RissEVxW5CJt/4ZIVjFwQu3i8yzXkThO4HuWwAPqew9TnsKQ4h0R3OcTBHPIk81KXR11dlwFdXNo2+BzW4vKP6mIw0i2WVleK4+pJXWj95u1zulGXDMvK1wgu+SbBxYQ8mev0NS+KXdkunBsFiguS4Gpq7Rl9CKni9dLYDHSzDDq4YMDleKJzY5RrN+TCe1c25HKNnof7Nu7kj1ztgT/2rNfDuBxSHuew/lUOXSvzaq4uORtlPfq7Pa5PYYRVDA==",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -10336,7 +10510,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": 2,
    "track": null,
