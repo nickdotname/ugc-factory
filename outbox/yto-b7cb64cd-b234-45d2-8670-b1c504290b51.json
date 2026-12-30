@@ -1,5 +1,5 @@
 {
-  "attempts": 0,
+  "attempts": 1,
   "caption": "One crumb is still a dirty floor\n\nSong: Prologue: Before by Close Quarters, from the album EDUCATION\nhttps://listen.closequarters.vip\n\n#algorithms #computerscience #robotvacuum",
   "channel_id": "UC4A1zSZprqGQZ4dYbMn3Gww",
   "created_at": "2026-12-28T23:56:53.999560+00:00",
@@ -7,7 +7,9 @@
   "id": "yto-b7cb64cd-b234-45d2-8670-b1c504290b51",
   "notify_subscribers": false,
   "scheduled_for": "2026-12-30T00:00:00+00:00",
-  "status": "queued",
+  "status": "publishing",
   "title": "One crumb is still a dirty floor",
+  "upload_size": 1502016,
+  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnF9fhz04K5MvwcGOkaogNIhLxZvf9n3TU3MwuoDFdALtvCO0YpD8Csb2g6ghHcMS1DfGo2A0Kfofk7nxDc8mAkPEcSP38Hvd_BxAon-7A",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/12fa06e3-3bb1-40dd-855a-881d41f6fb93.mp4"
 }
