@@ -4138,7 +4138,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-95ed8041-557a-41ae-8347-4e2b2e9a54a0": {
       "post_id": "igo-95ed8041-557a-41ae-8347-4e2b2e9a54a0",
@@ -4207,7 +4207,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-3e55060d-2726-42ed-9af0-ca841c439f0c": {
       "post_id": "igo-3e55060d-2726-42ed-9af0-ca841c439f0c",
@@ -4276,7 +4276,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-4686f58e-3477-442d-a39e-ba183789b2ca": {
       "post_id": "igo-4686f58e-3477-442d-a39e-ba183789b2ca",
@@ -4345,7 +4345,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-d23b6f59-f043-43e7-9d14-792ebb49ac9d": {
       "post_id": "igo-d23b6f59-f043-43e7-9d14-792ebb49ac9d",
@@ -4414,7 +4414,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-1d9a8a39-0be9-4a1a-a16f-3013dee76ae6": {
       "post_id": "igo-1d9a8a39-0be9-4a1a-a16f-3013dee76ae6",
@@ -4483,7 +4483,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-1935b149-3e4d-459d-a078-2b113c61aa64": {
       "post_id": "igo-1935b149-3e4d-459d-a078-2b113c61aa64",
@@ -4493,13 +4493,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 124.0,
+          "value": 125.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 108.0,
+          "value": 109.0,
           "unit": "count"
         },
         {
@@ -4529,19 +4529,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.9590000000000005,
+          "value": 4.92,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8.927583333333335,
+          "value": 8.938666666666666,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 54.6,
+          "value": 55.0,
           "unit": "count"
         },
         {
@@ -4552,7 +4552,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-c8df8821-54fb-4da0-bd13-ae8d1b363888": {
       "post_id": "igo-c8df8821-54fb-4da0-bd13-ae8d1b363888",
@@ -4568,7 +4568,7 @@
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1029.0,
+          "value": 1030.0,
           "unit": "count"
         },
         {
@@ -4621,7 +4621,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-6f6e4e0c-2fdc-47d5-a429-427f90e14ce3": {
       "post_id": "igo-6f6e4e0c-2fdc-47d5-a429-427f90e14ce3",
@@ -4631,13 +4631,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1253.0,
+          "value": 1254.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1038.0,
+          "value": 1039.0,
           "unit": "count"
         },
         {
@@ -4667,19 +4667,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.156,
+          "value": 6.154,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 106.09393333333334,
+          "value": 106.16598333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 42.4,
+          "value": 42.3,
           "unit": "count"
         },
         {
@@ -4690,7 +4690,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-2a0db19b-a8fd-414f-95d5-86a7caf12590": {
       "post_id": "igo-2a0db19b-a8fd-414f-95d5-86a7caf12590",
@@ -4700,13 +4700,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 123.0,
+          "value": 126.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 107.0,
+          "value": 108.0,
           "unit": "count"
         },
         {
@@ -4736,19 +4736,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.903,
+          "value": 3.989,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 6.896166666666667,
+          "value": 7.115366666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 64.2,
+          "value": 63.6,
           "unit": "count"
         },
         {
@@ -4759,7 +4759,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-03317ba5-7658-4ef3-be18-9059b620a0ee": {
       "post_id": "igo-03317ba5-7658-4ef3-be18-9059b620a0ee",
@@ -4828,7 +4828,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-6bf066d9-8f75-452f-af82-fb17118b8777": {
       "post_id": "igo-6bf066d9-8f75-452f-af82-fb17118b8777",
@@ -4897,7 +4897,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-b75fced8-ecf6-49e7-b95c-171ad7cb514d": {
       "post_id": "igo-b75fced8-ecf6-49e7-b95c-171ad7cb514d",
@@ -4907,7 +4907,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 145.0,
+          "value": 146.0,
           "unit": "count"
         },
         {
@@ -4955,7 +4955,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 46.3,
+          "value": 45.9,
           "unit": "count"
         },
         {
@@ -4966,7 +4966,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-bebfe85c-4098-4bb9-961d-b23e9727ee12": {
       "post_id": "igo-bebfe85c-4098-4bb9-961d-b23e9727ee12",
@@ -5035,7 +5035,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-4f195c2d-5ed3-4aab-acc6-60ecf5149ff7": {
       "post_id": "igo-4f195c2d-5ed3-4aab-acc6-60ecf5149ff7",
@@ -5104,7 +5104,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-475d0db1-b730-4604-aa0a-e8e793bba117": {
       "post_id": "igo-475d0db1-b730-4604-aa0a-e8e793bba117",
@@ -5114,13 +5114,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 144.0,
+          "value": 152.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 124.0,
+          "value": 128.0,
           "unit": "count"
         },
         {
@@ -5150,19 +5150,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.4830000000000005,
+          "value": 7.587,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 15.466183333333333,
+          "value": 16.18605,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 57.3,
+          "value": 57.8,
           "unit": "count"
         },
         {
@@ -5173,7 +5173,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-c4d1df62-d607-4ffc-8e65-9ba54a9cffcd": {
       "post_id": "igo-c4d1df62-d607-4ffc-8e65-9ba54a9cffcd",
@@ -5183,19 +5183,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1071.0,
+          "value": 1218.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 869.0,
+          "value": 1001.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 8.0,
+          "value": 9.0,
           "unit": "count"
         },
         {
@@ -5219,19 +5219,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.368,
+          "value": 6.36,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 92.76490000000001,
+          "value": 107.16806666666668,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 45.8,
+          "value": 46.1,
           "unit": "count"
         },
         {
@@ -5242,7 +5242,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     },
     "igo-474a303f-8552-4129-b063-04a4c396deee": {
       "post_id": "igo-474a303f-8552-4129-b063-04a4c396deee",
@@ -5252,13 +5252,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 266.0,
+          "value": 275.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 199.0,
+          "value": 207.0,
           "unit": "count"
         },
         {
@@ -5288,19 +5288,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.216,
+          "value": 5.202,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 16.952916666666667,
+          "value": 17.51451666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 47.4,
+          "value": 47.5,
           "unit": "count"
         },
         {
@@ -5311,7 +5311,7 @@
         }
       ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-30T12:35:18.931935Z"
+      "fetched_at": "2026-12-30T15:35:55.029641Z"
     }
   }
 }
