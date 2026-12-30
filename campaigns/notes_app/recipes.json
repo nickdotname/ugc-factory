@@ -2971,6 +2971,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_notes_131056.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "notes",
+   "seed": 131056,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "so relaxed",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n181",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNrtzz1uwkAQhuEyFZsynd1R4htkKreZBuotoLcE9JZg7doIEC2Qn9qBI3ABJE6A0sRQ5ce7O16QMOYWaLvv0WiKV2gUhK8GNifYlVvjhODKM4iK4wLWJ9hUe6jhRqGwp2BIsDTeSmFfQUVvady+DmIKpsTfzcunxJjCGQUfBV8fHzuKR5pHxN/Mc5pjR16/BoWbGta6UXsLw9Iv7ufYLk/kzI+s/sd9ieVpdGDzfViyKWGQOcmBPfyE9X9s68YoY8k2fPoNfAndbyfJasJ22S7bZbts1113XQDuXOjO",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -3025,7 +3064,6 @@
     "n184",
     "n185",
     "n186",
-    "n187",
     "n188",
     "n189",
     "n190",
@@ -3085,7 +3123,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "notes": null
   },
