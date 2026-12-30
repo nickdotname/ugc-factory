@@ -10454,6 +10454,51 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "suspended",
+   "file": "suspended_s05_sandart_285467.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "sandart",
+   "seed": 285467,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 64.0,
+    "drag": 57,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.343,
+    "done": 12.503,
+    "line": "",
+    "s_per_frame": 0.782,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "none",
+    "opener": "none",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrNlFFu2zAMhlOgRfs4Y+hJfISpO0HtCxSWL5CGdF+XgJT7WsCicoDK6QGK3m6k7QZ9HDAsGcEHWqRsfvxlrVZ/bFcVcMJdZfE1jM/x4zmOBLqe9+njLY2HNL44oNS97p/e991rwt5qzHvOgamfatST0NrVja8rX6k9lKubTe5DTiEP3t5/6WIvtHXLpy+K1b+zv+biPowHMU+BfpVezdgar1zXyoVZy2jhoo6V/cRcxW3V1FNbTaWxHO3FIafO5p5CFAxsrc6uXGGpstT6LmQL1HXX2bguiuJ7ef/Tux9lURSqF4pkShInvTjJgbtR8tZRb+3bSmIMksVSQVMs3LN8pnjndCUkVi7dpVwSrSYM7cylM4FT6aUzhN39fA4nLomDcQ36kLjT2a8dPU1cmhJC5qitCmPkAbmqa9/4x0qF1p/qyBVmLg0GCvKVa/u/cgWTYEkpZD+pYyngRzcckbdOD7NvqkZx9WB/My5APLNel27jAcC30G4eSsC2BSCPgB46nkVB1QKZOlRRIgUOAMbFLDhzqV5MPBDz532oe0/LtdyHpgWFr3rhrJc1bykWOiPXb4CFo4A=",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
