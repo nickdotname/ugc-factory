@@ -11,6 +11,6 @@ For each one you want: download the video (the link), post it from @close__quart
 | 3 | rotation.illusions | Prologue: Before | 25549 | 1 | 6 | - | illusion walker | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-27/3917f22a-f0e8-48e9-ba0a-64a3be6a2b25.mp4) |
 | 4 | eye.trick.lab | Passage (Waiting) | 8697 | 1 | 6 | - | stillswim | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-28/453e4002-a60d-4ac4-8d0f-1aa47324a638.mp4) |
 | 5 | psychedelic.station | Epilogue: Dismissal | 864 | 8 | 10 | - | spirit lastsecond · tv · room · rose · echo | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-26/eddff5ae-9a3b-4320-893c-438725b775cd.mp4) |
-| 6 | sonic.dancer | Hair of the Dog | 659 | 5 | 6 | - | surround circle · sleepless · elf | [mp4](https://factory.nickbenak.com/v/render-vintage_archive-2026-12-26/84434cb7-c548-4456-8d0e-3cb02dc68f9b.mp4) |
+| 6 | sonic.dancer | Hair of the Dog | 1316 | 6 | 11 | - | surround circle · sleepless · elf | [mp4](https://factory.nickbenak.com/v/render-vintage_archive-2026-12-26/84434cb7-c548-4456-8d0e-3cb02dc68f9b.mp4) |
 | 7 | algorithm.races | Epilogue: Dismissal | 6651 |  |  | - | vacuum living · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/ec5e730c-d1e6-4615-a66b-f90b8f71f182.mp4) |
 | 8 | psychedelic.station | Prologue: Before | 1274 | 1 | 7 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-28/17c44bc3-7c75-4f3e-ad33-5f1c0e616b53.mp4) |
