@@ -7603,6 +7603,102 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s03_vacuum_440706.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "vacuum",
+   "seed": 440706,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 69.4,
+    "land": 12.97,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "left",
+    "steps": 348,
+    "at_the_line": {
+     "bounce": 0.761,
+     "nearest": 0.994,
+     "rows": 1.0,
+     "greedy": 0.972
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "bedroom",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "print": "eNq91M1uEzEQB3DlDUjgBXD6wXm9ySJxY5wEruy4SQo3PElIzusNPaN10zNq0jdYXgA17R2EeCnG3lShgiJUqbGsPXhty7/1zr/2qF67qz+OldYdrXUa1540sT9WEMddfkpojxffNHZp8X0sW8qaLvY0qS6ipJ7Bdlr0EVuAsQTfFYDkBom9/krYxuvLXCZG01QfadJTbaTVSrXAHiF2IE38WuoRdQCVrNUbIhINIcRTUfvHaf+//82lj4IrydlFr513JboIrqXxLtsn7xq6310quPB5cCUUXJhn7MJlFlwD8q6hDS5TkneV49FuXHjjolfzP12rrO9dg5F3vXWONi6leBt1y7VeQILuxpV/knbolllw9XiCKaeFd01oOVK7u6/0Dpf9oNl17EzXu8qc2BVo3sVfY+u6WlHPu6hyOfKuM8cumlj+k9nFqJ25qvvSt1xz76JB5co/g2XRKLhmjlFcI9V9scy71i7rbV3LebZ1nbji2C0/uq1relru1KW2rh8LHnB2Urlcgey6tPdynXnX6sK71pXrpHgQV6OpObD4TG+atYbgLAyh5isl2kelgVqqk3VACpAxcUpAR/HLfeD6goPUtCFqCtiLiHPGrxH0ovx55XimRhUdmi/z0zJHiHhbUbw7X8/OKQaux+gZXc5YlPrMiUQ9uMRDuRoh0rhVrlQq4GMoo2RTRE3J6adkC2QU7UVw8BIO35vW1oX+7BsXj3OticplUYo9ceMyjGL/xgW8FsQ9Xb8ALA2Zmg==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_vacuum_708206.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "vacuum",
+   "seed": 708206,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.56,
+    "land": 13.7,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 405,
+    "at_the_line": {
+     "bounce": 0.779,
+     "rows": 0.997,
+     "spiral": 0.514,
+     "edges": 1.0
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "pets",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq91E9P2zAUAHD1G4ztEyxFYtfVbdmZvPQP47TatCmc1jgphRv4pWnvDrtvdblPIv0GeN+Ab7XntoNKE4xpA8lRXiTHej8/+5VebZUeGm+qIEQghOhUXewDAIsCBlUmWyrvKRmi7ikIgOJECYqTgeBtLIZ5HGIxVqLDgDEhINrlMgDZlNiVsq2wKaEGuicTyXVXIhe8peZxKnqqSLEmeN4zRSLnfV0kvLT12vM897z1So9k+/TxkAvuXGrDJW/G6Fyt3GY5npm1C0AKrpobrn2dd9euFGUxXLsW6XI3Vq7QFCdoRy/k4gBrVxvJgn19M8kh4MVQJRjbDNOBwP78j65ipOnzzrW4WLkul1XWztXXV9kLugKIGk6H4dJ1pG+nRnalHeWJ/uU6Mhsun/+Viw5eltcOuc1oEbRTbVP53C7B1y5Jrr5efMGVKybXqRlTvabm6vzetcjwKa6bU+NcbXSuI7N0ycVk5lyTl3UF4ETZhms0/91lJ+YxV4Oaw70rbmvnOnb/ksuuXM9VLxZH5DoUnxjFdFOoE0YBpepTT6M7RbeMMhQNbkJMpLge6fwziFCbIdKJmp9o4bvm6ebXO1RlvhthM8J9bU9nGPh56yKlPTn79kNK0VYmxvj42o5mdA7NUJlQ3U5ndnxx7/K8rf/uonWpY1fZXpXerLJd8d+di5of1XxW9vh2hfo5r/vwvszqHaj5UPflh3NgFb/sVcoVn+Yz5u0M7Mev+coFe4uD72kjWrnYzkAyJg+Wrs5y/k70L66fCc7CjQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -8053,16 +8149,12 @@
    ],
    "winner": [
     "edges",
-    "greedy",
-    "rows"
+    "greedy"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
     "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
     "bounce+edges+nearest+rows",
     "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
    ],
@@ -8246,7 +8338,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": 2,
    "race2": null,
@@ -8261,6 +8353,7 @@
    "league": null,
    "mower": null,
    "plow": null,
+   "boarding": null,
    "poolbot": null,
    "sweeper": null,
    "windows": null,
@@ -8280,13 +8373,13 @@
    "league": 0,
    "mower": null,
    "plow": null,
+   "boarding": 2,
    "poolbot": 6,
    "sweeper": 6,
    "windows": 6,
    "harvest": 6
   },
   "extra": [
-   "fight",
    "harvest",
    "mower",
    "plow",
