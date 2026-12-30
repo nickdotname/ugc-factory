@@ -8,10 +8,10 @@
    "what": "groove · scoop · sand · rings",
    "posted": "2026-12-30T02:02:02.581006Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-27/16c5faca-3cb8-417a-a6ee-866135045b66.mp4",
-   "score": 1158.3,
-   "views": 104634,
-   "shares": 1,
-   "saves": 26
+   "score": 1349.4,
+   "views": 116543,
+   "shares": 9,
+   "saves": 28
   },
   {
    "handle": "digital.petri.dish",
@@ -20,8 +20,8 @@
    "what": "groove · scoop · lagoon · petals",
    "posted": "2026-12-29T17:27:20.948879Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-29/ca053cbb-8b3a-46ef-ba3f-1e2f7da11412.mp4",
-   "score": 642.3,
-   "views": 62626,
+   "score": 649.0,
+   "views": 63297,
    "shares": 0,
    "saves": 4
   },
@@ -38,6 +38,18 @@
    "saves": 7
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Epilogue: Dismissal",
+   "style": "spirit",
+   "what": "lastsecond · tv · room · rose · echo",
+   "posted": "2026-12-30T00:01:52.533392Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-26/eddff5ae-9a3b-4320-893c-438725b775cd.mp4",
+   "score": 178.0,
+   "views": 1400,
+   "shares": 14,
+   "saves": 13
+  },
+  {
    "handle": "eye.trick.lab",
    "song": "Passage (Waiting)",
    "style": "stillswim",
@@ -48,18 +60,6 @@
    "views": 8697,
    "shares": 1,
    "saves": 6
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
-   "style": "spirit",
-   "what": "lastsecond · tv · room · rose · echo",
-   "posted": "2026-12-30T00:01:52.533392Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-26/eddff5ae-9a3b-4320-893c-438725b775cd.mp4",
-   "score": 112.6,
-   "views": 864,
-   "shares": 8,
-   "saves": 10
   },
   {
    "handle": "sonic.dancer",
@@ -90,8 +90,8 @@
    "what": null,
    "posted": "2026-12-30T02:12:02.837372Z",
    "video": "https://factory.nickbenak.com/v/render-tries-2026-12-28/17c44bc3-7c75-4f3e-ad33-5f1c0e616b53.mp4",
-   "score": 48.7,
-   "views": 1274,
+   "score": 48.9,
+   "views": 1289,
    "shares": 1,
    "saves": 7
   }
