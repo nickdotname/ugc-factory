@@ -5065,6 +5065,85 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_arcade3d_219006.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "arcade3d",
+   "seed": 219006,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "t0": 77.5169,
+    "t1": 94.9264,
+    "route": [
+     "pause"
+    ],
+    "stunts": [],
+    "what": "pause (sandstone): pov: you went to eat dinner",
+    "trial": true
+   },
+   "knobs": {
+    "world": "pause",
+    "look": "b",
+    "hook": "2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_arcade3d_934893.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "arcade3d",
+   "seed": 934893,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "t0": 128.1203,
+    "t1": 141.7694,
+    "route": [
+     "farm"
+    ],
+    "stunts": [],
+    "what": "farm (radish): one of them won't grow"
+   },
+   "knobs": {
+    "world": "farm",
+    "look": "b",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpVlX1ME2ccx6NAC2QaX+jLFTCVWWjr1DtAEcXYq0Qny2bvSgWNzvWNGYFscNequLhRDso7s7SlgJIMpG9skpEhbXUzi8EclP+2OQv9HwfUvxcT2H5XcMmSb548zz33PPf7PN/n9zvdAdwsI8uz8Gg1c7PUZlfYBhQ2j9IRAClsg+dbA5dd/grHgHI0eHAsWDEWqRgLKhy0CG8VEm1IQzvS7CnATBm4U4Q5xQQjwhhohRgjJGgxTolwRoTTCOFCCKMYZwQYJcbboAOviXAjgrsUBie3BPqkS5F8DcGdCBmp9dEijIIpib5VqDfL1XQ+RglRYzoO29ICTAubCAlYyK3lPo1DSNxQIKWT+8dHFhOPthR/AO3Sm2eL632vEiOxRPe34ZPe8A3X/IXf4lemfJmOtY/6Ixeezx+cjijvBXKn1socfoXDI3EEgE7pNMm0NSXG4AdTAxmOeJ2GFpKfi/WtAk3kxkxNCWriYfBFi0h7s8pYKYNg1EA6cJ6EQzBm7VdDqEKytQSCx7QCLFznjV4yQLQgikPmlDw6nEG4hxxOMn7qnYx8TnRyChgDF02Ruy85ipG5eJfXWjGe6F1M3H84d+qnyHVLtNYb6fKHyr5ZzR4frH8cLZv2n3rMivXhatqT82P80PM3E801kn6PwmHNHl09PDt3QOVX2OZFnwUOT8UQyixhgspmXeZoLPdLKhO3ngUfcSabeCHGTTyOSwuhZmoYzlm1lkPDKB5mFOLhWnfkOrjPIRjfcdEIvmkQs+k4rOKhFB/jJESpzefIFnJxMVGYShzNI4v3SIu3q3UpaPl2QpalyktBi/cS5uO0vdpiLdGY92Dv8wi7jPSVNlrFetle4hVf485t9mboLXvwA2JN+Y57f+U0uwXkTJE0LxWtFBMvJHr76dfaVOmZVGmrRPWQT2yEcCMPNSIqQ6aG3LHoPfL6n77lxfJdVKqU3jf69si95X2alzyU3OlYqvcun25YzlE506TUTvyPXMcLCepMV6lTpIY0KZkmVadKoa/moy3pKpqPwrZaHuoEKD4KQ22a9JI7cOM/DQSaQC5TpUx765a/syM81G4BLnMx2tEUetIVMuerLaXGM+l0tJtdsJNaQaH3KBquZ+O9r+J2kslxBT5lEyNwh1mLXLV2N7Y2srjxbDV+2+DOtcXrZqNfzSxepox8fHrfd9F8w4BYxfANNfno+HujOhEJl6cyC9emq8AmiMZ9DKNF6LiEUAsNng8NkF8kT0pmkE+6xpZOEC4J4UQgv4xWhQGycvPGuuS4i0tPrp+YXNmYXEk8isUfsNG+xQ1uGFsfia31sOuTsXi3P3LHH+2ZsR5ZWYd3euYSP7A6AZ647/VfW9n4eS5iUtUox+wFROR4Y5vyoT17/Ek+YUJslULCIzdAhbGXtnmqjNZzJvNxQ1BOVcrU5nPAQpokoxZFo1tEUiKiJh9jENKLqGgeZhIadAgxX+dm81F1GmZG+pkMolWEmwQwpb8oTzqehlIIQWfhXGKm7i8Ep8Q4uVdamALaRabtByuDTT5OnX5oh5r8wY5Qlyc80ekL3oZ+uP08469o8Z8IDXWGhgfDMNU1GB72BCY6wxNDWxruAivZp8Ohp8MseApWxnvY8FU23s1Ge9i1Xnb5atH0JywcVKIv9vaubrxqN/tFLNEbW59s+1W+W59tgRNLfB8yHczTC7aFv15N+FsitW7v2W2k0vfmlyV7AWXONzAFRk/Z7EI1BVkAsssJqNjtcr0bym864RIb2hVcDR+UNwQVDR6o5JtcTRxIE+B0hIaHQpE7vqA9MNSe5DrR4i8NNQ1yXFv6P9cEcMG1HHIv3Oe4FnqAK/TnlRmgW+C4Zn4/WTR6yJdIcv1dr3tctXv8QpJrpJzjEhdxXD5Tv5Lj8l5bTYQYuIfjZ7cROWHgapeRNce0jbIzwY9nFy7ZdCK9FSHaFM3tEodd3uCCkituaAVSEfxZVJwQTVup7V+q/+Bd",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
