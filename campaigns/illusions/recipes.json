@@ -11265,6 +11265,86 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_hollow_919364.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "hollow",
+   "seed": 919364,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "t0": 51.348,
+    "t1": 68.715,
+    "turns": 4,
+    "turn_s": 4.342,
+    "s_per_frame": 2.73,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "porcelain",
+    "way": "left",
+    "ask": "which",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlLFy2kAQhp8B/AYIHoBIUQ855Vw7PkRaIJLTBgGyWjmxgBIXUWzTmExs2V0qI9PGnuGcMmm4vEBiP0NW3AlJmRRO4TCzxWpOt7f/ffdvrlzMV4uFajFfKebKkJQKW8uoRLlcM0nXlOGzWpJePEcdXWur0hbkKtr1w89YiT5VuWczSo0Rlt+oUhOfHTP2fYBcLDVV4gT3jNmTzejPFvbHjF470VJDVbo2pZSMsAK7oKDzIRAFo/qKtcwb0dFyU42iIbpadZjLNL8BAUm+srHM/00XSc6th2c+4rrauHcesmub60LeIb1dBBMddCnWpj9jd4uwf8KXhvTrYvqxDrpgl3E0p5d9rktp4yAIiLuqr3ONj6FLe2XWgBG/tBYmHR1ZGOpzXtMsr9qK1xh4OYLX0Pt1m+X1RfCSgdcV1dw18Errgq40yGNdD+fVn7H7RegLXoMsLzpfBy/ZSL9DFVmJv5TuTm8v5tU16c0+cZe8WnpwMe916pxXbeCHp552IHh5g8A7eCn81dHfv91BMa9tQ1fchJfcxOvR1cZo31ZiXgCC3XiC116d/mCXI8x5kWNG59NoIyy9c8KruX864LxM359+sgUvq05iRrz+4+kiHRNCvMNt8Q5X8zA4yfiLxP7yx3fsm/CXMfR+zpiZ8dfrZB6m/bX7//z1hy6U0gXXO035y077qw/+osEE/20eHq78BUTMozCZh1biL0Q0RIhcyeeflArPnspVCToslKWH6/oNDGoJvw==",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_hollow_225258.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "hollow",
+   "seed": 225258,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.311,
+    "t1": 20.211,
+    "turns": 5,
+    "turn_s": 3.38,
+    "s_per_frame": 2.69,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "gold",
+    "way": "right",
+    "ask": "which",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "pink dark",
+   "print": "eNqtlEFu2kAUhpUjYF8g9piEdufYGEjSxdiGkJBsbENaUlSpY1RVStVFnSyqrlrIqkuDegEjXyARvkHNCSpyhOQQfTNjHEraKFUrefHgvRn/n//33rqwJgkFSS5Iwto6xKKgIvpI8pqEBHOj43c6JvyEPxXkGLZvswJFwCUvORi4Ov2JiyjtXc5eBJimRLI7uf04jD2ZllWs2fsf85eRo/DU6OZdFNsyPzU9imbHFuYXVqykNXD0xf1FzVSYEqhUkKkjU8tU5QqpYAECgYtfeX7hQg9xuUtc7s5g2sq4zKeDtBel3QFUqkUt7Q7n3WHa1mjZbnh9Gs5PQ6jMQHrRtI6ABZfIrOvPnhPOZdYC+DLmgsv8v1y5Xyz2GvV+p+5ajKuo+w3bresZ1/YgaXqYvRo/CWa9y7SNmEI5PhjefJoEughlX3aj+avvszc21lnqKLo5HRFdpFybVrpghEoHLtyz8BIXXuFCv+W6E7/KJWYg60JBXZxSZRp7jTZweRZvNh2g4MnapoyGTULbhsVOzZ82CajCtF3R+CSMG1SYU0avt8+Sk3Bs36WmLMVOefE+YciCCRfuByTvwzLKvINX65lfXFWuEARLGWPhHleW4mUPc3G/+BC520GyHzjMFFwjydFlskdNgWZLutSvMRgBtj67on69PfvMU8yvIUvBQM3BL2CkXKKzE06bHr2QGiQ6hmYyW2mf/5lrKV7Y95j5Muh8qdl8CdSvxXyZhnVmZG2DN9zz6odzw6Xdpcj9EhlWSV+R8SaMpHNRCy4MB4YF1PoVEh8Tn/dhEeyzwNC8AWic+6WI+F/nC3iFFS5VXqN+ddp+p839UouI92H23urSPjS0tHeVwj7UqJ7x4eT26yhuUFPMmj/vXX07mTi0RcWLQ7oPr/tsb1Ss+DBKmy6cYvvQjZf3Yc64xHXPr+Uh+ot9mHNJ97icKgnKKNsbJUJbiH/5oha3wnEbQUdBdtwKk67NjYDVPW2FozpLrZxSBFILggWLV7dtW9fUAsiWFLS1xUwBkY/26yd1/24k",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
