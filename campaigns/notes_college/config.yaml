@@ -73,7 +73,7 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: true                 # 2026-12-29: OFF, Dylan: the page becomes an edits page, posted by hand. Was false: live 2026-11-25; new account: 2 a day for its first week
+  paused: false                # 2026-12-29: off for two hours (edits page); Dylan: edits later, alongside the notes. live 2026-11-25; new account: 2 a day for its first week
   dry_run: false
 
 video:

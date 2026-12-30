@@ -78,7 +78,7 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 - @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and Paused target since 2026-12-19: `lyricworld` (lyrics built into the blox town; also paused on close__quarters) until Dylan has seen the sample.
   marketing music: streaming pay, mixes, gear, labels, the algorithm) for musicians, producers and fans; tags
   #producerlife #musicproducer #indieartist #musicindustry #whatif
-- @dining.hall.philosopher: **becoming an edits page, posted by hand (2026-12-29); campaign paused.** Was: notes_college (notes_college; + punch_college, paused target 2026-12-21), IG_TOKEN_10
+- @dining.hall.philosopher: notes_college, and show/film edits alongside later, posted by hand (Dylan, 2026-12-29) (notes_college; + punch_college, paused target 2026-12-21), IG_TOKEN_10
 New accounts post 2 a day for their first week. situationship.notes is **paused** since 2026-11-27 (its bank overlapped
 crying.in.trader.joes and carried the recommendation-guideline risk; the clean lines moved to the other banks).
 

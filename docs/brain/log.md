@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-29 (evening): @dining.hall.philosopher keeps its notes; edits are for later, alongside the notes on any notes page (Dylan). Campaign and nightly back on, its cards scheduled again. [[accounts]]
 - 2026-12-29: **a song keeps its vocal unless somebody talks over it** (Dylan: "we shouldn't be forcing songs to be instrumental if they're not and no other audio is going on"). eye.trick.lab's stare and afterglow play the song as it is now; every older video with `audio: instrumental` is retired. For two hours that evening Epilogue, Passage, Recess and low-singing stretches were out too: a misreading, put back the same night. Those three songs belong in the rotation. [[songs]]
 - 2026-12-29: **@dining.hall.philosopher stops being a notes page** (61 posts, median 138 views, 255 followers): Dylan makes it a show/film edits page. He sends the footage, Claude cuts the edits, he posts by hand with the song added in the app. Nightly off, campaign paused, two queued cards cancelled; the footage rule in CLAUDE.md has that one exception. [[accounts]]
 - 2026-12-29: @grip.tape.thoughts is **@prompt.by.prompt** now (renamed on Instagram; same id and token): AI builds one prompt at a time, posted by hand; handles changed. [[accounts]]
