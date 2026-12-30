@@ -43,7 +43,8 @@
     "vocals",
     "vocals",
     "vocals",
-    "instrumental"
+    "instrumental",
+    "song"
    ],
    "endcard": [
     "on",
@@ -5204,6 +5205,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_44.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s03-s05_stare_345163.mp4",
+   "song": "prologue",
+   "section": "s03-s05",
+   "style": "stare",
+   "seed": 345163,
+   "window": [
+    69.4,
+    126.27
+   ],
+   "plan": {
+    "t0": 69.4,
+    "t1": 128.467,
+    "switch": 50.07
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "aurora",
+    "length": "long",
+    "credit": "tag",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNrr6EAHM4FgBhIbwm0rU2FyUGF2dBF2UGErK093XdoX+/V31NbVke2VHTumFbdFhk2LydjWWZGeVMDJsMBTfaq7YkFGWpkpc4CbeGumwwRxtrL01KTdc06f2XN6ZlpLeXpZmlpSuWfbqu6dqyray8tS0txSysPAZAXY7q5VHXQApPrLnHr+ai8HgrR0EDnqL3r4S2LUX6P+GrL+6pxJTX8BTYMbiFLOpxkDgYmLi7OxsVlaeVkaMDx37wRJAZ2xajnI0vJKkEagFMhhnTNBjPJyF9fQ0AiQ20AOK0vbvecMEMycDnZqGkjlqtW7V60A6YIDqL/ggCx/AQAo3jVO",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.69,
+    "bass": 0.64,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_45.mp4"
   }
  ],
  "odds": {
@@ -5331,7 +5369,7 @@
     "tag"
    ],
    "audio": [
-    "instrumental"
+    "song"
    ],
    "endcard": [
     "on",
