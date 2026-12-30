@@ -22,6 +22,10 @@ Add a block to `rules` in `cqdm/rules.json`: `id`, `words`, the texts, the butto
 use one word twice. The word must be nearly the whole comment (3 words at most), so "that pizza place looks real" gets nothing. Add the word to
 `KEYWORDS` in `studio/replies.py` too, or our reply bot answers it as well.
 
+## Which page they are asked to follow
+`follow: close__quarters` (2026-12-29, Dylan): the last step before the link asks for Close Quarters, with a button to the profile. Meta only tells us who follows the
+page that writes, so this is asked once and taken on their word. Without `follow` the worker really checks the prompt page, as before.
+
 ## Switches
 - `mode`: `test` answers only `testers` (it ships like this), `on` everybody, `off` nobody.
 - Whole thing off: `cqdm` workflow, `off`.
