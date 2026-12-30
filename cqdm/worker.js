@@ -61,7 +61,7 @@ export function matchRule(text, media, rules, at = Date.now(), posted) {
   if (!w.length || w.length > 3) return null;
   return rules.find((r) => !(r.posts?.length && !media.some((m) => r.posts.includes(String(m)))) && at >= Date.parse(r.since)
     && !(r.posted && !(posted >= Date.parse(r.posted[0]) && posted < Date.parse(r.posted[1])))
-    && r.words.some((k) => w.includes(words(k)[0]))) || null;
+    && r.words.some((k) => ` ${w.join(' ')} `.includes(` ${words(k).join(' ')} `))) || null;
 }
 
 /** Everything in a webhook body that concerns our page: comments, taps, typed messages. */
@@ -109,13 +109,14 @@ export function badRules(f) {
   for (const r of f.rules) {
     if (!/^[a-z0-9-]{1,40}$/.test(r.id || '') || ids.has(r.id)) return `id ${r.id}`;
     ids.add(r.id);
-    if (!r.words?.length || r.words.some((k) => words(k).length !== 1)) return `${r.id}: each word must be one word`;
-    for (const k of r.words) { const key = words(k)[0]; if (!r.posts?.length && !r.posted && seen.has(key)) return `${r.id}: ${k} is taken`; if (!r.posts?.length && !r.posted) seen.add(key); }
+    if (!r.words?.length || r.words.some((k) => !words(k).length || words(k).length > 2)) return `${r.id}: a word is one word, or two`;
+    for (const k of r.words) { const key = words(k).join(' '); if (!r.posts?.length && !r.posted && seen.has(key)) return `${r.id}: ${k} is taken`; if (!r.posts?.length && !r.posted) seen.add(key); }
     if (!Date.parse(r.since)) return `${r.id}: since`;                     // without it an old comment could get a DM
-    for (const k of ['first', 'not_yet', 'done']) if (!r[k] || r[k].length > 640) return `${r.id}: ${k}`;
-    for (const k of ['first_button', 'not_yet_button', 'done_button']) if (!r[k] || r[k].length > 20) return `${r.id}: ${k} (20 characters at most)`;
+    for (const k of r.direct ? ['first'] : ['first', 'not_yet', 'done']) if (!r[k] || r[k].length > 640) return `${r.id}: ${k}`;
+    for (const k of r.direct ? ['first_button'] : ['first_button', 'not_yet_button', 'done_button']) if (!r[k] || r[k].length > 20) return `${r.id}: ${k} (20 characters at most)`;
     if (r.follow !== undefined && !/^[a-z0-9._]{1,19}$/.test(r.follow)) return `${r.id}: follow`;
     if (r.posted !== undefined && !(r.posted.length === 2 && Date.parse(r.posted[0]) < Date.parse(r.posted[1]))) return `${r.id}: posted`;
+    if (r.direct && (r.follow || r.via)) return `${r.id}: direct asks for nothing`;
     if (r.via !== undefined && (!/^[a-z0-9._]{1,19}$/.test(r.via.handle || '') || !/^\d+$/.test(r.via.ig_id || '') || r.follow)) return `${r.id}: via`;
     if (!/^(\/[a-z0-9-]+|https:\/\/\S+)$/.test(r.link || '')) return `${r.id}: link`;
   }
@@ -264,12 +265,13 @@ export class Desk {
         try { sent = await this.send(f, to, this.opening(rule)); }
         catch (x) {                                                                                 // no button in a private reply? then words
           if (x.code !== 100) throw x;
-          sent = await this.send(f, to, { text: rule.via ? `${rule.first} https://ig.me/m/${rule.via.handle}` : `${rule.first}. reply "${rule.first_button}" and they're yours` }); await this.count('sent without a button');
+          sent = await this.send(f, to, { text: rule.direct ? `${rule.first} ${this.address(rule)}` : rule.via ? `${rule.first} https://ig.me/m/${rule.via.handle}` : `${rule.first}. reply "${rule.first_button}" and they're yours` }); await this.count('sent without a button');
         }
       } catch (x) {
         await this.put(key, { tries: (had?.tries || 0) + 1, later: x.later || x.code === 190 }, KEEP_COMMENT);
         await this.count('dm refused ' + x.label); return 'refused';
       }
+      if (rule.direct) { await this.count('dm sent'); await this.count('delivered'); await this.count('dm by ' + via); return 'sent'; }      // the link was in it: nothing to wait for, nobody kept
       if (sent.recipient_id) await this.put(await this.who(sent.recipient_id), { rule: rule.id, at: 0, n: [] }, KEEP_PERSON);
       await this.put('waiting' + this.tag(f), this.now(), WINDOW); if (rule.via) { await this.put('waiting2', this.now(), WINDOW); await this.count('dm sent, via'); }
       await this.count('dm sent'); await this.count('dm by ' + via); await this.count('dm seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
@@ -277,7 +279,10 @@ export class Desk {
     } finally { this.busy.delete(key); }
   }
 
-  opening(rule) { return card(rule.first, rule.via ? linkButton(rule.first_button, `https://ig.me/m/${rule.via.handle}?ref=${rule.id}`) : tapButton(rule.first_button, 'SEND:' + rule.id)); }
+  address(rule) { return rule.link.startsWith('/') ? this.env.BASE + rule.link : rule.link; }
+
+  /** `direct` (an app, 2026-12-30): the link itself, no follow asked. */
+  opening(rule) { return card(rule.first, rule.direct ? linkButton(rule.first_button, this.address(rule)) : rule.via ? linkButton(rule.first_button, `https://ig.me/m/${rule.via.handle}?ref=${rule.id}`) : tapButton(rule.first_button, 'SEND:' + rule.id)); }
 
   /** A tap on one of our buttons, or somebody we wrote to typing instead. */
   async answer(f, e, via, pg = { ig_id: f.ig_id, key: f.key }) {
@@ -288,6 +293,7 @@ export class Desk {
     this.busy.add(key);
     try {
       const p = await this.get(key), now = this.now();
+      if (!id && f.rules.every((r) => r.direct)) return 'not ours';
       const mine = pg.second ? f.rules.filter((r) => r.via?.ig_id === pg.ig_id) : f.rules, word = pg.second && !id ? matchRule(e.text, [], mine.map(({ posted, posts, since, ...r }) => ({ ...r, since: '2020-01-01' }))) : null;
       const rule = mine.find((r) => r.id === (id || word?.id || p?.rule));
       if (!rule || (!id && !word && (!p || !goesOn(e.text, rule)))) return 'not ours';          // on the band's page this is everybody's normal chat: left alone, nothing kept

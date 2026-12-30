@@ -125,6 +125,13 @@ def check() -> int:
     except No as no: print('meta: %s' % no); bad += 1
     try: fb('GET', CQ_ID, page_key(), fields='id'); fb('GET', CQ_ID + '/conversations', page_key(), platform='instagram', limit='1', fields='id'); print('second page: the first key opens its chats too')
     except No as no: print('second page, with the first key: %s' % no)
+    for m in rules().get('more', []):
+        if not os.environ.get(m['key'], '').strip(): print('%s: no key yet' % m['account']); continue
+        try:
+            k = os.environ[m['key']].strip(); d = fb('GET', 'debug_token', app_key(), input_token=k)['data']; lack = NEEDS - set(d.get('scopes') or [])
+            print('%s: token valid %s, our app %s, %s' % (m['account'], d.get('is_valid'), d.get('app_id') == APP_ID, 'missing ' + ' '.join(sorted(lack)) if lack else 'has what a DM needs'))
+            fb('GET', m['ig_id'] + '/conversations', k, platform='instagram', limit='1', fields='id'); print('%s: its chats can be read' % m['account'])
+        except No as no: print('%s: %s' % (m['account'], no))
     if os.environ.get('CQ_TOKEN', '').strip():                                   # the page that checks who follows (rules.json `via`)
         try:
             k = os.environ['CQ_TOKEN'].strip(); d = fb('GET', 'debug_token', app_key(), input_token=k)['data']; lack = NEEDS - set(d.get('scopes') or [])

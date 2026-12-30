@@ -38,4 +38,5 @@ jobs:
           CQ_TOKEN: ${{ secrets.CQ_DM_TOKEN || secrets.IG_TOKEN }}
           ASCII_DM_TOKEN: ${{ secrets.ASCII_DM_TOKEN }}
           TINY_DM_TOKEN: ${{ secrets.TINY_DM_TOKEN }}
+          RACES_DM_TOKEN: ${{ secrets.IG_TOKEN_2 }}      # @algorithm.races: the key it posts with
         run: python3 scripts/cqdm_setup.py "$JOB"
