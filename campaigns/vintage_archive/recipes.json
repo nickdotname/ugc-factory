@@ -3398,6 +3398,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s03_places_174979.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "places",
+   "seed": 174979,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 69.823,
+    "t1": 100.368,
+    "places": [
+     "phone",
+     "car",
+     "wall",
+     "club",
+     "buds",
+     "water",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "phone first",
+    "ask": "where would you stay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlF1MIlcYhtOk3heE4ZqRAS6aJnJkBlPRwIxAtwqBGYRmq9SZMxTadGuEmRaSbVZ3hSz2Yv2pmJg2XTGu3V7S2rW3xWzW2y6aLNf7ky29VJt0TfrNaFvdxtZOnpy8Z76fc96Z5Nsf4PfPIyL/9nFJR9mP4MOU8ifCwQA+vCzff1c5iGAdZS81s5fKg34CmcPV37+sHoIOQyivh5SDMH7cjw+GlPuXhKdjoPnHYbw7JO+BDvNN2PbjZ5+Vn12Rm16+OQw5ytNReXeYf6hvdfiHfWzjNK/7z8Pos53CZIA1ShmjNoPPZPRTcXhG4vEYZfRRpBDgsAYZpcgYjUSma5JBop2MUaTI3Blb/IFnSJEiefr7MFyS3+YCEEJpASeCeERAeghJDMoxSKLJqI2M2UlRBzQ3yMUHOWilHd2F2B6AY3tIX6cR9SC/DbE25O8ydHdeEHtMtvMyLcmaiIFQGR1a1HRWXc6Wqpmcqr3H5ZBSDuXLxwmV8nIQlz05PT/7TWVRPQlhNaQsJz/d+ra6AdvCbHUjr24U1z+oa6GAICfeh57LjCQfJ+vdZFpQk0o5qXXT7hPEKpDEKh2TKSGdwHIA4GUqJlD+CxGViZdRLFFFF2kPrr6jVLN4iYnKFglMVHtzVY84YxlXGX+c9o8kWpnQuOqQblAsptiPNm+UHKLq6ebo7kG6lQ2JELpuYiUTK3Og9aqgP84II45xhZAqsxs/fj5zxyPNwFkMLoXySyFNY4JXmBPyhC9OC0pQ++rY7hPMF+QfvuDOlnGwdsaXJ5r+y1evVLLA5XVfod17HlF1nvi68uH1JadYOvH15F6vWNJ98SY2TYMvvUrzxacd4llfMTir/Fa++rcv7Tee8iUo/8/X0cDPp/jpBRBpvIhoou2t7/St7Qyt7Xjr7f5GO9xoj223xxq/hCGheZTabad2j1JNyActdFnZN7aPUo12pNnirdi71Eo1j0uWLpefX92EwnZ4+9fRzedX17U+4Tps26PrLV23vHVo2x7+bufthUfe2k6fxtabC1ugYdV50Fd71HcS+k86riX/BWZtJbS2wnyd7JjKEvNFT63iXC0Sc5p2rlactVnnaoG4lbHcLtJ5ZJ+sWG5liLli4Yv0A+WT7HxRCy1U7n5VvTtfcdzOdEwVLLWbh4M3LVB1LUnMFRwrZWauQMwlzZNZZrGSrBXMcO5Ewj6dsU9nmfmMeSLRMZlhFjToqcSrE8EzvBc4D8NLj1EfJ0ZNWjsNmIkriTiPNO0zkzkHyrlhRIF2sW40TSHW7fKZrHyXi+918cjF26wxAqYdV7dzEo1iZius+JILB5DktvoITk0I+WBcDgo+EylAiOYkhuN7SJeZxQyXD3LYzXYbDDAOeTfiYSjCptPF9SCARaTB8MprF+MPLVxs2w==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
@@ -3592,7 +3634,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "years": null,
    "feel": 4,
@@ -3609,7 +3651,7 @@
    "places": 3,
    "crowd": 4,
    "surround": 3,
-   "spots": 2
+   "spots": null
   },
   "extra": [
    "crowd",
@@ -3617,6 +3659,8 @@
    "spots",
    "surround"
   ],
-  "winners": []
+  "winners": [
+   "spots"
+  ]
  }
 }
