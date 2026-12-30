@@ -4798,6 +4798,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_toys_569845.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "toys",
+   "seed": 569845,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "t0": 13.322899999999999,
+    "land": 12.6,
+    "touch": [
+     [
+      4,
+      7.4
+     ],
+     [
+      15,
+      4.9
+     ],
+     [
+      12,
+      4.6
+     ],
+     [
+      0,
+      6.1
+     ]
+    ],
+    "moved": -3,
+    "off": 8,
+    "presses": [
+     -0.5,
+     2.83,
+     6.27,
+     9.27,
+     16.13,
+     16.18,
+     16.76
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "toy": "water",
+    "colour": "sun",
+    "line": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "print": "eNqd1M9z0mgYB/C/RP8C6X1Z7XHH0o4XV4HEPfFD2qCXEixJ9SQUEvTgAEsL5VBLmrSMM4slb7Zw6m4p4cfettVQel6XFv8CHZ/3TQK2zui6Mzk8ySQz+cz3+z6j0w/vT89GveGgYfReDT++ejcqvRk8Pu6GW4PiQffebmfudf3Hl91lo6i003l9OYF4Ue8p7aLSKWo6n0CNYj/9q57eVlIBRPN6I6eF4ygZQLMBaWdND0cR7Vddfsk1r1USiGElOohc/nIhhWbuwq1K+6UfvJq4mE1Rmy6vlIxkxZjKeaWFoFRYlWNe9eTW/tnV3/pX8NWBeWp/OFU1HLePblTNeejY+Pv6bWPqYHjjdR+uay/0ay9H4PrrM1fpn9Hz48Hjpu2qdeZ2sYs3irLlYni9J7efKUZ6q0VHbZesM6zpQkwC0SxxCS1w5e9Yrh349lEOnoxdPKsWWOLyZWM3M063kvdlwMWHwKUWOJn7DtefxFW97KqA69+PpTfnT44HD5rde4eWi97dm93sim/XZQP+H7tEvQsoiM9yGcTVZuLYVQEXO3ZpDMlrlrgK4I3aeS1hV96v0hHJ6dUEfzYVith51biQtH2zLAiaQFzD/+qq9h1VA7s2LrueH58/OTp/cHCCXc2O6XJtdnhwtSEU09WAGapIXBXTlScuDlwaHlj4eeyCdFJWDxG4mBiLXb6ySFxcQGVIXoIvs+rOUvRWcjEjxGr8vAo9FIQ8FBK7rliuvu0aOnxfus6mq3Dbd7zQHRvvTz+Mxq7SRVe62aFrdXp327VZ5/X1cQ/BpRjPlPb6JRdLXPBCHAkwgyulhVm0EMxilwcVopPzJS6pM25JuKPyEXAhDnr4U9lJyXlwLZUX7m+BSwRXSDqZnrg6019x/XE2vW+6WrbrFLve9krvsOvh0fkv4Gr2RLXOqHWqBq6GqNt5abaLnC8WVQpQSB1otOXSrB4S1zJr7w0vdi08yk1c3hzeG9ilcf6sEMw5PVJyMQsuISTteMprMUWY/z8uyGt0Ia/PXHPNQWHiwnkBxHQJ2JVWjKLpsvLSrR4mzB7iRVdIaeHx+QqZeSE6gCgfccE+jKh0gOQVfCq7406PCi4uVAZOfaa2xinCxbz633BVx3mNvuzhQ7OHzUGRuGjLtcdpldih5dpZEVLtSvJwNY5dq+zvaXmPW1kxXXRCCz/Nu4gL740IyYu4KBaFV1qU33ZFD+nglpP0kApIrp8lly8jhMqcG9qr8vclyvNdrkkPPwEfXgOS",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "menu": {
@@ -5069,6 +5133,20 @@
     "hunt",
     "home"
    ]
+  },
+  "toys": {
+   "toy": [
+    "water",
+    "bands",
+    "marble"
+   ],
+   "colour": [
+    "sun"
+   ],
+   "line": [
+    "left",
+    "never"
+   ]
   }
  },
  "offers": {
@@ -5334,6 +5412,20 @@
     "hunt",
     "home"
    ]
+  },
+  "toys": {
+   "toy": [
+    "water",
+    "bands",
+    "marble"
+   ],
+   "colour": [
+    "sun"
+   ],
+   "line": [
+    "left",
+    "never"
+   ]
   }
  },
  "odds": {
@@ -5358,8 +5450,9 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
+   "toys": null,
    "sides": 2,
    "defrag": null,
    "liminal": null,
@@ -5371,6 +5464,7 @@
    "dream": 3
   },
   "subjects": {
+   "toys": 3,
    "sides": 2,
    "defrag": 0,
    "liminal": 5,
