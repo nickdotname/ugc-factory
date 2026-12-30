@@ -539,6 +539,22 @@
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
    ]
+  },
+  "boarding": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "seats": [
+    "navy",
+    "teal",
+    "wine"
+   ],
+   "winner": [
+    "any",
+    "window"
+   ]
   }
  },
  "nightly": [
@@ -7844,6 +7860,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_boarding_326622.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "boarding",
+   "seed": 326622,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "t0": 35.57,
+    "land": 13.57,
+    "winner": "window",
+    "people": 326622027,
+    "seconds": {
+     "window": 27.0,
+     "any": 27.65,
+     "mixed": 29.08,
+     "back": 29.93
+    },
+    "standing": {
+     "window": 0,
+     "any": 3,
+     "mixed": 1,
+     "back": 2
+    },
+    "sped": 1.92,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "candy",
+    "seats": "wine",
+    "winner": "window",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "print": "eNrF1FGOmzAQBmDlBgt7gca0Byjjqs9dbJL32Kbviwepzxt7L9DkaL1W/zHJwlZqH1qla42QYcD48xg2d9VmFdW2rraqxvFdtamVmduD2tw3W0VVQ0o16mMdOXBiNBw823GY4teMGINFpORz8qfk5RSpIT/uJeUkZXLS52Sj1087eeppPyEVA66bM+Joogw7cWn5GCqlFJFE28is7v4m/ujSVdP+4uK1a5heXJjhKUl/xORxfT+5EIrLnhNh8mMwVzKe8jFgKay4QF65UoSrualLiUvq1X5Zu6aLaxLXoV9ciX1kKyjEjkdv3WATl6JIKc3jjt2QHVLimqsstFiGvbiO/89FL66puMLiitwXVwCquFAUTJ5xjB5kk6I5s8lsfDCooEe9PheXtywuIa9dfPN9qOGqFxcv9bp8RCU4OG+w8ourx7TZ9VKv2ZWRiga3uT6MQ4qA97PL5es+fO26ab1odrXreq1cWPnFxT7PriCT94Hx+VxdhTy7QgBqvOxDDOhlQVKAK5+mXMZ//j679D+6YKm3Cjrp3xMZq+E6UHGRvKK4cI06Tdo4WEZ00df0Cb+1QJo6ajpqHWYrKZL23qAinaRIUr11riFDuLn9gH+I7/CajjpDHtjR+IPGqTH2/ONbVctGVEX3Vi6/dnkb3W9c9pUr3sD1E0ijfoA=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -8489,6 +8555,22 @@
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
+   ]
+  },
+  "boarding": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "seats": [
+    "navy",
+    "teal",
+    "wine"
+   ],
+   "winner": [
+    "any",
+    "window"
    ]
   }
  },
