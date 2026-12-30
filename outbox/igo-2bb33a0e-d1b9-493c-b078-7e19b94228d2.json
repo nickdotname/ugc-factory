@@ -11,10 +11,11 @@
   "id": "igo-2bb33a0e-d1b9-493c-b078-7e19b94228d2",
   "scheduled_for": "2026-12-30T16:17:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-26/b551c74a-e4f4-4c6d-9bbf-12511e1a25d8.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; the vocal was taken out of this one"
 }
