@@ -1923,8 +1923,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3a2c0435-b8d1-4bd8-9c6f-8598709faf9a",
+      "post_ids": {
+        "vintage_ig": "igo-3a2c0435-b8d1-4bd8-9c6f-8598709faf9a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
