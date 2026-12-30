@@ -11,6 +11,6 @@ For each one you want: download the video (the link), post it from @close__quart
 | 3 | rotation.illusions | Prologue: Before | 24325 | 1 | 6 | - | illusion walker | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-27/3917f22a-f0e8-48e9-ba0a-64a3be6a2b25.mp4) |
 | 4 | eye.trick.lab | Passage (Waiting) | 6706 | 1 | 6 | - | stillswim | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-28/453e4002-a60d-4ac4-8d0f-1aa47324a638.mp4) |
 | 5 | algorithm.races | Epilogue: Dismissal | 6618 |  |  | - | vacuum living · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/ec5e730c-d1e6-4615-a66b-f90b8f71f182.mp4) |
-| 6 | 8bit.tests | Prologue: Before | 3840 |  |  | - | kickgame plug · robots · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4) |
-| 7 | ascii.terminal.dreams | Myth of Sisyphus | 617 | 1 | 6 | - | cover_ascii coaster | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/e4778ecd-d5fd-4e6e-9bcd-0df013502ec3.mp4) |
-| 8 | algorithm.races | Full Ride | 3557 |  |  | - | vacuum kids · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/89985d67-75ac-46a1-8813-c79f21493cc7.mp4) |
+| 6 | psychedelic.station | Prologue: Before | 1237 | 1 | 7 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-28/17c44bc3-7c75-4f3e-ad33-5f1c0e616b53.mp4) |
+| 7 | 8bit.tests | Prologue: Before | 3840 |  |  | - | kickgame plug · robots · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4) |
+| 8 | ascii.terminal.dreams | Myth of Sisyphus | 617 | 1 | 6 | - | cover_ascii coaster | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/e4778ecd-d5fd-4e6e-9bcd-0df013502ec3.mp4) |

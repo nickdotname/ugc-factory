@@ -60,6 +60,18 @@
    "views": 6618
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Prologue: Before",
+   "style": null,
+   "what": null,
+   "posted": "2026-12-30T02:12:02.837372Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-28/17c44bc3-7c75-4f3e-ad33-5f1c0e616b53.mp4",
+   "score": 48.4,
+   "views": 1237,
+   "shares": 1,
+   "saves": 7
+  },
+  {
    "handle": "8bit.tests",
    "song": "Prologue: Before",
    "style": "kickgame",
@@ -80,16 +92,6 @@
    "views": 617,
    "shares": 1,
    "saves": 6
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Full Ride",
-   "style": "vacuum",
-   "what": "kids · greedy",
-   "posted": "2026-12-29T20:48:32.040842Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/89985d67-75ac-46a1-8813-c79f21493cc7.mp4",
-   "score": 35.6,
-   "views": 3557
   }
  ]
 }
