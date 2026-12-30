@@ -23094,6 +23094,85 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_bandworlds_779548.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "bandworlds",
+   "seed": 779548,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     73.73,
+     85.73
+    ],
+    "materials": [
+     "glass",
+     "paper",
+     "clay",
+     "real",
+     "neon",
+     "thread",
+     "wood",
+     "oil"
+    ],
+    "shots": [
+     "arc_b",
+     "pla_a",
+     "pla_b",
+     "pla_c",
+     "bas_b",
+     "pla_d",
+     "pla_e",
+     "pla_e"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "film",
+    "opens": "glass",
+    "pal": "0",
+    "walk": "push",
+    "drop": "middle",
+    "words": "sung",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     73.73,
+     85.73
+    ]
+   ],
+   "clip": "hook_52.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23543,7 +23622,8 @@
   },
   "bandworlds": {
    "take": {
-    "dance": 1.0
+    "dance": 1.0,
+    "film": 1.0
    },
    "words": {
     "none": 0.0,
@@ -23870,7 +23950,8 @@
   },
   "bandworlds": {
    "take": [
-    "dance"
+    "dance",
+    "film"
    ],
    "opens": [
     "oil",
