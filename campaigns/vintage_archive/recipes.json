@@ -3477,6 +3477,70 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_surround_326384.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "surround",
+   "seed": 326384,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 44.307,
+    "t1": 69.492,
+    "speakers": 20,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "walk",
+      2.963,
+      3
+     ],
+     [
+      "walk2",
+      8.889,
+      7
+     ],
+     [
+      "two",
+      13.333,
+      2
+     ],
+     [
+      "orbit",
+      14.815,
+      20
+     ]
+    ]
+   },
+   "knobs": {
+    "game": "circle",
+    "look": "roadtrip",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
