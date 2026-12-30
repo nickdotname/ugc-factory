@@ -1,112 +1,6 @@
 {
-  "generated_at": "2026-12-29T12:51:28.194812Z",
+  "generated_at": "2026-12-30T09:33:27.216081Z",
   "items": [
-    {
-      "id": "96ced54d-3188-42e7-bc47-c310a2791484",
-      "scheduled_for": "2026-12-28T18:15:00-05:00",
-      "rendered_at": "2026-12-28T09:36:11.500179Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-28/96ced54d-3188-42e7-bc47-c310a2791484.mp4",
-      "caption": "it went all the way round the block without him\n🎧 Passage (Waiting) – @close__quarters #newyorkcity #nyclife #animation #pigeons",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.352,
-        "anchor_y": 0.472,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e6e04eb3-58ec-42aa-8f94-971dafb7a8ef",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:45:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "78bf9902-3603-47a9-a99c-25ee8dbce5f0",
-      "scheduled_for": "2026-12-29T12:45:00-05:00",
-      "rendered_at": "2026-12-28T11:32:55.132523Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-28/78bf9902-3603-47a9-a99c-25ee8dbce5f0.mp4",
-      "caption": "somebody is always having a bath up there\n🎧 Notta Problem – @close__quarters #newyorkcity #nyclife #animation #pigeons",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.387,
-        "anchor_y": 0.307,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-951f901d-b699-4d3d-a24d-7564e15df153",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T12:45:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "ebb7e77f-0691-44e7-9c19-ee876608df5d",
       "scheduled_for": "2026-12-29T18:15:00-05:00",
@@ -161,26 +55,26 @@
       "last_error": null
     },
     {
-      "id": "fb8fd813-b80c-453f-93c5-154463f8892d",
+      "id": "3b40b917-dd6b-452e-8e37-854fb244cfdc",
       "scheduled_for": "2026-12-30T12:45:00-05:00",
-      "rendered_at": "2026-12-29T09:45:54.042399Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-29/fb8fd813-b80c-453f-93c5-154463f8892d.mp4",
-      "caption": "the pigeon has done this before\n🎧 Passage (Waiting) – @close__quarters #nyc #onlyinnewyork #3dart #newyork",
+      "rendered_at": "2026-12-30T09:33:27.216081Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-30/3b40b917-dd6b-452e-8e37-854fb244cfdc.mp4",
+      "caption": "he will tell people lunch was fine\n🎧 Passage (Waiting) – @close__quarters #nyc #newyork #animation #3danimation",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.644,
-        "anchor_y": 0.487,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.711,
+        "anchor_y": 0.425,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -192,23 +86,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-68e5982b-70c3-40eb-836e-7786ceaf9aab",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T12:45:00-05:00"
-        }
-      ],
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -365,6 +249,49 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "df40a950-856f-4e84-a4f4-f5bedc741553",
+      "scheduled_for": "2027-01-01T12:45:00-05:00",
+      "rendered_at": "2026-12-30T09:33:27.216081Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-30/df40a950-856f-4e84-a4f4-f5bedc741553.mp4",
+      "caption": "it went all the way round the block without him\n🎧 Notta Problem – @close__quarters #newyorkcity #nyclife #animation #pigeons",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.521,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
