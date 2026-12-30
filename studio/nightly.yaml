@@ -1778,7 +1778,7 @@ targets:
     retire: {kind: [chaser, spiral], audio: [instrumental]}   # audio 2026-12-29: the vocal is back, the old ones are not booked. 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405. 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38)
     # 2026-12-22: the song decides. The colour stare under Prologue or Epilogue passed 800 on 13 of 16, under every other song on 4 of
     # 16 (Fisher p = 0.004; in December at the short hold 11 of 12 against 0 of 4). They are the album's two calm tracks.
-    songs: {prologue: 8}   # 2026-12-29: Epilogue has no vocal, out.  2026-12-27: 18 of 27 past 800 under these two, 5 of 23 under every other song. Was 3
+    songs: {prologue: 8, epilogue_dismissal: 8}   #  2026-12-27: 18 of 27 past 800 under these two, 5 of 23 under every other song. Was 3
     per_night: 1               # 2026-12-24: one slot to `afterglow`. Was 2:               # 2026-12-21 Muse builder: since 12-15 the colour stare did 1,462-1,642 on 5 of 8 posts (median ~1,464) against hue's 149-243 on 6 of its last 7 (median 162): a hue slot comes here. Was 1: at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
   - campaign: stare_lab        # studio/stillswim_video.py (2026-12-26): fish that seem to swim for ever, and not one outline moves (the perpetual motion illusion)
@@ -1794,7 +1794,7 @@ targets:
     trial: true
     experiment: true
     retire: {audio: [instrumental]}      # 2026-12-29
-    songs: {prologue: 3}      # the two calm tracks carried 13 of stare's 16 good posts (see stare above)
+    songs: {prologue: 3, epilogue_dismissal: 3}      # the two calm tracks carried 13 of stare's 16 good posts (see stare above)
     per_night: 2               # 2026-12-28 Muse builder: 1 -> 2, measure's slot (reef 1,596 at 12 s watch, the page's longest; 1-2 a night render fine). Blender Cycles on the runner
     join: 30
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt

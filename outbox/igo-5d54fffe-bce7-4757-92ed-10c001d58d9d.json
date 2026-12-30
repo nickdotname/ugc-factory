@@ -11,11 +11,10 @@
   "id": "igo-5d54fffe-bce7-4757-92ed-10c001d58d9d",
   "scheduled_for": "2027-01-01T12:29:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-29/7fdaa813-cf46-42ec-909a-5a61acef8b8a.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in recess-rewind"
+  "video_volume": null
 }

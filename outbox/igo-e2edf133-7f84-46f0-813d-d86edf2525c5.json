@@ -9,13 +9,12 @@
   "created_at": "2026-12-26T01:19:58.621157+00:00",
   "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
   "id": "igo-e2edf133-7f84-46f0-813d-d86edf2525c5",
-  "scheduled_for": "2026-12-29T22:10:40-05:00",
+  "scheduled_for": "2026-12-30T11:10:40-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/ad6e1e80-5a25-44f9-8504-0a00e0d34eae.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in myth-of-sisyphus 182-196 s"
+  "video_volume": null
 }

@@ -11,11 +11,10 @@
   "id": "igo-826081c7-bd28-4117-9116-e6df904abef4",
   "scheduled_for": "2026-12-31T14:35:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-29/e405e06e-d88f-4b23-b978-83429e44bfee.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in myth-of-sisyphus 181-224 s"
+  "video_volume": null
 }

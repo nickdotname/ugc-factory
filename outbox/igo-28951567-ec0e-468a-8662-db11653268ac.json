@@ -9,13 +9,12 @@
   "created_at": "2026-12-29T13:04:45.760756+00:00",
   "first_comment": "\ud83c\udfa7 Suspended \u2013 @close__quarters (EDUCATION, out now)",
   "id": "igo-28951567-ec0e-468a-8662-db11653268ac",
-  "scheduled_for": "2026-12-30T15:02:00-05:00",
+  "scheduled_for": "2026-12-30T16:02:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-29/4722ea53-5473-46fa-836b-d98663acbef2.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in suspended 108-121 s"
+  "video_volume": null
 }
