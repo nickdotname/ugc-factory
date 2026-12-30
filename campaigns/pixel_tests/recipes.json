@@ -8536,6 +8536,382 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "suspended",
+   "file": "suspended_s02_missed_41598.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "missed",
+   "seed": 41598,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "caption": "dont lose the cheese",
+    "t0": 29.278,
+    "t1": 61.586,
+    "starts_at": 2,
+    "answer": 3,
+    "count": 4,
+    "swaps": [
+     [
+      3.077,
+      {
+       "3": 2,
+       "2": 3
+      },
+      1
+     ],
+     [
+      3.846,
+      {
+       "4": 1,
+       "1": 4
+      },
+      1
+     ],
+     [
+      4.615,
+      {
+       "3": 4,
+       "4": 3
+      },
+      1
+     ],
+     [
+      5.385,
+      {
+       "1": 2,
+       "2": 1
+      },
+      1
+     ],
+     [
+      6.154,
+      {
+       "3": 4,
+       "4": 3
+      },
+      1
+     ],
+     [
+      6.538,
+      {
+       "1": 3,
+       "3": 1
+      },
+      2
+     ],
+     [
+      6.923,
+      {
+       "3": 4,
+       "4": 3
+      },
+      2
+     ],
+     [
+      7.308,
+      {
+       "4": 1,
+       "1": 4
+      },
+      2
+     ],
+     [
+      7.692,
+      {
+       "1": 3,
+       "3": 1
+      },
+      2
+     ],
+     [
+      8.077,
+      {
+       "3": 4,
+       "4": 3
+      },
+      2
+     ],
+     [
+      8.462,
+      {
+       "1": 4,
+       "4": 1
+      },
+      2
+     ],
+     [
+      8.846,
+      {
+       "4": 2,
+       "2": 4
+      },
+      2
+     ],
+     [
+      9.231,
+      {
+       "3": 1,
+       "1": 3
+      },
+      2
+     ],
+     [
+      9.615,
+      {
+       "1": 4,
+       "4": 1
+      },
+      2
+     ],
+     [
+      10.0,
+      {
+       "4": 3,
+       "3": 4
+      },
+      2
+     ],
+     [
+      10.385,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      10.769,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      11.154,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      11.538,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      11.923,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.308,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.692,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.077,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.462,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.846,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.231,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      14.615,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      15.0,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      15.385,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      15.769,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.154,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.538,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.923,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.308,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.692,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ]
+    ],
+    "question": [
+     17.692,
+     21.538
+    ],
+    "replay": [
+     21.538,
+     27.692
+    ],
+    "seen": [
+     7.692,
+     17.5
+    ],
+    "no_drums": null
+   },
+   "knobs": {
+    "act": "sofa",
+    "change": "meadow-snow",
+    "holder": "turtles",
+    "treat": "cheese",
+    "count": "4",
+    "miss": "stage",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNp11EtPG1cUB/DPQJRPwKNfADB0WeEnXRGYB05XYHvG46yCxx572LTxXM+M6abBhpmJVzEYP4jURcC1sZEqhZexWbRplATsRRSRqghWCeCA2ntnQJNKrXR0dDWb0U//c07g02bArAP+vMYfb6IO38fFSLYafaVxWY3/UJWy8cQrMewLh6lCutNa/bOdvmynP5+lO+3m/tva9d/PPp/VOu2AVK/BB6zLeiCWdH13Wnv9Jl0+dE0kaTybzpb4eIlnl0l70I0tufG1gBf2mHsi6R4HsDPwIykwHFsmWSYMH0LQYTXLKdAOQOMCh8c4X0weBX5qLUomF31Z2ffcbcsEsMx9bCmAPzdRH9O9wHT5fyNN17I8KEJXOLolhvEQ5SGgS1uXqFRE3m0SedNVfM+brosKOW+6nJ7wF64U4TNdDKUgF0Qh13KxJBiiCAc7+F9XZNFwyci1ooFbF77E82910abj56+6vrnbZUeuwPtEz1Rf91if7lollkgs6OihddcLn9dqxUYGkWtNwh/ZbTPOAVl3XVbtOY16Oqm7TuWXflvGTawA8QF0lcOAx5O0nJC25sgtHkgvIgRYWEiIJZkS+aZc0hhv0jUNZElNPAWNy+AwBUpulvSCEsMGXSwgoIiNw+6CrjhNgpysimo+4kIujS/v5RuFlO4iS43DVuuq5X432TV2F6GQ65n9J8ude32wkOulH5ux9HsJ3bVBsdZ+j9Vwzb1PDATt/dMW5JKaXGZy8PHkoIJcTEq2Z+AfJpErk3SEmJTIUSnkon2iVFdWGCAilyBr1VI+vh6oqjsaMw6Ku2ouE9IqR61LVvGBYT+r0GCYDsGYBJc3pnfBJUiSouYVwyXfXyzU6xsbFeRaWNOK7dZJ6+gKuW5EN4VEPVM6bayvf8qCsQQ2A0Ox90zbfeODAxhmuAYeOY2yoa6jbl0UQt0UscTZk0zhdZFaQy4HG5H2QoCaQ3mJBbV+kOW4wl9N6Gp8qDQ+5BsXef0B/LRZwrfzwVHBKGF0MZdT82U1p6qQVy8qhb16pVj+JV/VfjxrnLRbV3pdnxnL5fx16GYOj2v8xye9D5Fr9lyD+8VlCCtL3KGboTDF/yFjrK3/3pBxN6K/+5HLmMNOg9DnMCLmi3sbyhqPXLk43K/qrsgtI1e5Qm7N0TtERHdJ6wlxPeJRyw3oorGYH4txtCKlz1oXHu/QhPdrT4qYYEdZc7ksIzf7RQBFRi5jvzQ+twtdxhwS61U4h9envd9/kdcI2a1PYPc9C+yWxxYYlhVF5rjjYaxB+4jX5vXarVNDxFPnwA/OnocO5AL8l3nR8ygpLEliyUmfEId5KeUwymsxTOh55YvkiwS5QyhqvbnASdtpbVsJre63pRW1AANYEfNllnVMpNwswFGHvw0OQdeIB/ZRAPNSbuewMKcac7gL51A73Id5nbSNOQz8+84/ON9E9/B488Gng9nzJv+qGN3Wotu12Yu2vM6JIrcgclKpne4cPdnZkHeK2hv4blcKZXgPVzuNyl47KlZu72E9IgjmnccECk/d3kOBxoMMnvLjKSaUZHwxt3XebY0FJmIB27zbqec1pPdhz3/cQ0K/h6GYcTfgnRe9y1GfeQ/hnf8HuiOLlg==",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -8866,7 +9242,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": null,
    "missed": null,
@@ -8881,7 +9257,7 @@
   "subjects": {
    "sides": 2,
    "missed": null,
-   "follow": 2,
+   "follow": null,
    "timing": null,
    "tests8": null,
    "oddscene": 4,
@@ -8899,6 +9275,7 @@
    "timing"
   ],
   "winners": [
+   "follow",
    "kickgame",
    "missed",
    "oddone",
