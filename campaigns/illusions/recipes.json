@@ -11471,6 +11471,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_finespin_245435.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "finespin",
+   "seed": 245435,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 82.82,
+    "land": 11.27,
+    "points": 45997,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bun",
+    "tint": "amber",
+    "line": "which way\nis it turning?",
+    "way": "-1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrFVU1vwjAMbUuZtlu9zytJK85gQ89Auo8jWlNpu6/8g/Un8LsXBokNmtCkDZFTLDt2Xt6zE0XHFtxWRATZtxGD1prGELykeA/3Fgfe6Bs7NcHl9tXIGzG0C+X3mS3rBnemGVo7rdsZn7LjLDrNOo5L1oWHD539jMuUVuDK2rnPkKjN5UlvrWZiTIF2tAujXKM6B64EaMCR7rUh3OLCHvBlA64edq+BL+jePo130dC2zy0nLBAH0Vn4Qq2kDo3QYVXa4GofBa4EAkGbU1fr1dIbKXUvnSht6Cy44j2+UPK1r8NK8pUoqcNmWgcxN64NyzrkpBxPh0vnDhbpUAu1FrWk/OHOMJEpOhX9pr9cWOhKkyPmCD5MXyudnQyXIyjgcgThng41iLmRGr5GSqYQ/TVBlmgMlciQ9Q3D7KHrr2YWpIL8Gv+uwxtiHSZ6C9ObCg/mRsRzoxI6bJ9st+S5sVpwf63e13zqsusq4k+kMPAHvr4Am0tThQ==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
   }
  ],
  "odds": {
