@@ -5668,6 +5668,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_measure_569784.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "measure",
+   "seed": 569784,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "hering",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrtlGtqwzAMgM/g3CDSdoBavkCIkhPYLf2/GnaB7ArpUXrLWbLTN7TdxkihQhgJSbY+CWwMVHVRY6psgJxiu24TY+RGEwAQCXICEJIIWgS1PLNvKQt3PgTP6joOw+du+AiuVWc9jtsxBTXEcfUVPbs2V3EILFVWXSo2gD6XjfrQrTR8YpujkDGPcNEVLrqLazMjLnPJ9UZUuPAxrp/ti/5lX7qmaV+nYim106anreSQ0560E0HuoyCnEJLrw3IpjKDj8F3QEOYq0QmkXAgyz71Uv+OqJi54F64ypbPL9cV9vlUtLqr+XSiNQKaweHHd4OI+YUXXHHPR8/4bd3DhzP/5b0GgK4Y=",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
