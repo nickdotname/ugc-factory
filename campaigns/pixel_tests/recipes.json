@@ -8967,6 +8967,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "suspended",
+   "file": "suspended_s03_timing_272726.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "timing",
+   "seed": 272726,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "caption": "who stops playing",
+    "source": "stems",
+    "hits": [],
+    "final": 876,
+    "traps": [],
+    "levels": [
+     3.077,
+     12.308,
+     21.538
+    ],
+    "half_time": true,
+    "trial": true
+   },
+   "knobs": {
+    "test": "band",
+    "palette": "night",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNq9lE1uwjAQhUN6gcQ+wdgp+/iHPYnDugIXWFfQVmo37YJdF2zaI3CgHqEX6jiBEJqYItQijaKnZBT703szQdALokbFWCRm9PamFxC2ssqObu2QBBCCUrlRNueQhhGEkSDASISaUVFoEO6Z5RRksrAK9MDeUUjp6m368ULs/RxSEidaGo0NQtAYCKgRS4k0CnXM+NOnivvF+xg1fpqxjI51DngK50IqYZTEo12na2b4vtRMULyG02WhrkTwH1yTkuu1yTXbcRUguY8L+mbLJad4YceV/spV9tdc4OFyaCGiOa6oB1pP8gR/jlwR51n5Nwd1yJW2/VL6wK+Hx4ZfNddU1FycP38pGBSncVFWnn5xvxL0a7Hza7MmZu/XIdcQuUzll+Nq+/Ujh6zi2uK4TuFga5ydiP/Er44cqn0OW1ze+QJt9vPV6dfZXGf51ZVD33x5csiSg73h8+uyeyPt9KuerzXO19yfQ9XIYc1V4IUzLU/gInDi3nB0Lod2tMxzuTQSri2U2cPLxxUUVnpVlme+Gntj4+Vq5RD3Rtbc80e46PG98Q38Mwpw",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
