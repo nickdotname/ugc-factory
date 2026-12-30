@@ -1,94 +1,302 @@
 [
  {
-  "name": "v3-6a",
-  "text": "But a note is more than how high it is. A flute and a trumpet can play the same one, and you'd never mix them up. That's because most notes are really a STACK, with the main one at the bottom and quieter ones on top, going twice as fast, three times, four times."
+  "name": "sa-1a",
+  "text": "[hushed, storytelling] It's the summer of 1934, up in the Catskill Mountains, and one room of this rented house is PACKED with actors."
  },
  {
-  "name": "v3-6b",
-  "text": "On Moog's machine, you'd usually start with the FULL stack, where every layer's a bit quieter than the last. Then a filter shaves off the top, like you're CARVING a statue out of a block."
+  "name": "sa-1b",
+  "text": "[warm, matter-of-fact] They're the Group Theatre, and this spring, a play they put on won the Pulitzer Prize."
  },
  {
-  "name": "v3-6c",
-  "text": "[intrigued] By the early seventies, Buchla has an instrument that goes the OTHER way. You start with just the bottom layer, which is the plainest wave there is, and you push it up against a ceiling. But it doesn't STOP there. It FOLDS back down over itself, and every fold adds more layers."
+  "name": "sa-1c",
+  "text": "[low, careful] The man who directed it is sitting up front. He's Lee Strasberg, and he taught EVERY actor in this room how to act."
  },
  {
-  "name": "v3-6d",
-  "text": "[playful] So here's the same note, made BOTH ways. See if you can tell which one's folded."
+  "name": "sa-1d",
+  "text": "[intrigued] Then Stella Adler walks in. She grew up on the Yiddish stage, she's played more than a hundred parts, and she has just spent five weeks in Paris with the Russian whose ideas this whole company is built on."
  },
  {
-  "name": "v3-6e",
-  "text": "[bright] It was the SECOND one. It sounds a little hollow, because this kind of fold only gives you every OTHER layer."
+  "name": "sa-1e",
+  "text": "[reverent] His name is Konstantin Stanislavski. She's brought back pages of notes, and a chart she copied out of how his system fits together."
  },
  {
-  "name": "v3-6f",
-  "text": "[amused] People call these East Coast and West Coast now, but don't take that too seriously. Moog's machine had the plain wave too, and Buchla's had filters back in the sixties."
+  "name": "sa-1f",
+  "text": "[sly, leaning in] The exercise Strasberg built his whole teaching around is on that chart. It's one SMALL box."
  },
  {
-  "name": "v3-7a",
-  "text": "The other big thing is how a sound STARTS and STOPS. When Deutsch first tries Moog's keyboard, every note just switches on... and then switches off."
+  "name": "sa-1g",
+  "text": "[tense, quiet] And what she's about to tell this room, in front of the man who trained them, is that they've been doing it... wrong."
  },
  {
-  "name": "v3-7b",
-  "text": "[animated] He tells Moog that a trumpet starts with a BITE, and a piano note fades away. [amused] So he goes to a hardware store and buys a DOORBELL button for 35 cents, and now when you press it, the note can rise and fall."
+  "name": "sa-1h",
+  "text": "[steady, serious] His answer comes the next day, and it splits American acting into two camps that are STILL arguing."
  },
  {
-  "name": "v3-7c",
-  "text": "[intrigued] Around 1970, Buchla's got a STRANGER way to do it. He puts a tiny light inside a sealed box, next to a part that reacts to light. The light blinks, and the sound opens up, but that part's a bit SLOW, so it takes a moment to close again."
+  "name": "sa-1i",
+  "text": "[playful, quick] To see how they got here, we need a Russian who got sick of his own acting, a summer in Connecticut where actors were drilled on their own memories, and three lines of a scene that we'll hear acted five different ways across a hundred years."
  },
  {
-  "name": "v3-7d",
-  "text": "And that's a lot like what a real DRUM does. When you hit it, it's loud and bright, and then it gets quieter and duller TOGETHER. So here's a note that only gets quieter, and then one that does BOTH."
+  "name": "sa-2a",
+  "text": "[storytelling] Before any of this, picture a theater in the 1880s. It's ENORMOUS, it's lit by gas, and the cheapest seats are a very long way from the stage."
  },
  {
-  "name": "v3-8a",
-  "text": "[storytelling] So both of these work. In October 1964, Moog takes his to an audio engineers' convention in New York, on a little table with his wife's BEDSPREAD over it. He isn't planning on selling anything, [amused] and people start placing ORDERS."
+  "name": "sa-2b",
+  "text": "[amused] So feelings come with poses, big enough to read from the top row."
  },
  {
-  "name": "v3-8b",
-  "text": "And the keyboard turns out to be great for PICTURES. Moog said the keys were always there when somebody came to take one, and if you're playing them, people understand that you're making music."
+  "name": "sa-2c",
+  "text": "[curious] In 1871, a teacher named Steele MacKaye brings a French system of expression to New York and Boston. It sorts the whole body into laws and charts, and by the 1890s it's taught EVERYWHERE."
  },
  {
-  "name": "v3-8c",
-  "text": "[excited] Then in 1968, Wendy Carlos puts out an album of Bach on a Moog. It only plays ONE note at a time, so the whole thing gets built up line by line, for about a THOUSAND hours, and it sells more than a million copies."
+  "name": "sa-2d",
+  "text": "[wry] The trouble is, the feeling behind it gets lost along the way, and what's left is people striking poses out of a book."
  },
  {
-  "name": "v3-8d",
-  "text": "Two years later, Moog's company builds the keyboard right INTO the case, and you can get one at a regular music store."
+  "name": "sa-2e",
+  "text": "[playful] So here's our scene, played the grand way. Watch the arms."
  },
  {
-  "name": "v3-8e",
-  "text": "And in 1983, a bunch of companies agree on ONE language for all their machines. It's called MIDI, and when you play a note, what it sends is basically \"key number 60 just went down.\" That's STILL what's going on inside your laptop."
+  "name": "sa-run1",
+  "text": "[booming, theatrical] You KEPT the letter! [grand, sweeping] You kept ALL of them! [thundering] So why didn't you ever write BACK?"
  },
  {
-  "name": "v3-9a",
-  "text": "[curious] So when do these two finally MEET? It'd be a great story if it was that convention in 1964, but I looked, and I couldn't find anything that puts Buchla there. [amused] He said he first heard about Moog around 1968, and then, with a laugh, that they IGNORED each other for about ten years. After that, they got to be good friends."
+  "name": "sa-2f",
+  "text": "[warm] Not everyone played it that way. Stella's father, Jacob Adler, was known on the Yiddish stage for playing Shakespeare more naturally than audiences expected."
  },
  {
-  "name": "v3-9b",
-  "text": "But here's one time we KNOW they were in the same place. It's 1991, at Stanford, and a crowd of people who invented electronic instruments is lining up for a photo. Moog's in the back row, and so is Buchla."
+  "name": "sa-2g",
+  "text": "[ominous, quiet] But in Moscow, a rich young man is about to decide that all of it is fake... starting with himself."
  },
  {
-  "name": "v3-9c",
-  "text": "[awed] And in the front is a guy who's 95 years old. His name is Leon THEREMIN, and he invented the thing that Moog was selling at that teachers' conference."
+  "name": "sa-3a",
+  "text": "[amused] Konstantin Alekseyev grows up rich, and his family has not one but TWO private theaters."
  },
  {
-  "name": "v3-9d",
-  "text": "[soft] So way back in 1920, before any of this, somebody had already decided what to put on the other end, and he picked... NOTHING. You move your hand, and it sings."
+  "name": "sa-3b",
+  "text": "[conspiratorial] In 1884 he starts acting under a stage name, Stanislavski, so his parents won't find out how much he's doing it."
  },
  {
-  "name": "v3-10a",
-  "text": "[warm] There's one more part, and it's my favorite. In 2003, the two of them put something out TOGETHER. Buchla designed it, and Moog's company sold it. It's a thin bar that watches your fingers with infrared light, and turns whatever you play into electronic sound."
+  "name": "sa-3c",
+  "text": "[impressed] In 1897 he sits down with the writer Vladimir Nemirovich-Danchenko, and they talk for EIGHTEEN hours. The next year they open the Moscow Art Theatre."
  },
  {
-  "name": "v3-10b",
-  "text": "[amused] And it only works... on a PIANO."
+  "name": "sa-3d",
+  "text": "[quiet, troubled] By 1906 he's famous, and one night, playing his favorite part, Doctor Stockmann in An Enemy of the People, he notices he's running on habit. The feeling underneath is gone."
  },
  {
-  "name": "v3-10c",
-  "text": "[thoughtful] So did the right one win? I think the keys won because everybody already knew what to DO with them, and that's a pretty good reason. But the machine never NEEDED them."
+  "name": "sa-3e",
+  "text": "[thoughtful] So that summer, on holiday in Finland, he goes through years of his own notes and starts building a system, a way to make it REAL every night."
  },
  {
-  "name": "v3-10d",
-  "text": "[warm] So the next time you see a synth, put your hand over the keys and look at what's LEFT. You've got a box that can make almost any sound you can think of, and a wire with nothing on the end of it. What would YOU put there?"
+  "name": "sa-3f",
+  "text": "[soft, inviting] Here's our scene the way his company would come to play it. No pose, a real person across a real table. Listen for the pause."
+ },
+ {
+  "name": "sa-run2",
+  "text": "[quiet, sincere] You kept the letter. [gently] You kept all of them. [long pause] [hurt, soft] So why didn't you ever write back?"
+ },
+ {
+  "name": "sa-3g",
+  "text": "[brightening] And in 1923, he brings it to America."
+ },
+ {
+  "name": "sa-4a",
+  "text": "[storytelling] On January 4th, 1923, the Moscow Art Theatre lands in New York, and they stay until May of the next year."
+ },
+ {
+  "name": "sa-4b",
+  "text": "[amused] They play in Russian, but that doesn't seem to matter."
+ },
+ {
+  "name": "sa-4c",
+  "text": "[fond] In the audience is a shipping clerk from a wig company named Lee Strasberg. What gets him is that EVERY actor on that stage, even in the smallest part, seems completely committed."
+ },
+ {
+  "name": "sa-4d",
+  "text": "[softly] Stella Adler sees them too."
+ },
+ {
+  "name": "sa-4e",
+  "text": "[clear] Two of the company's actors, Richard Boleslavsky and Maria Ouspenskaya, stay behind and open a school called the American Laboratory Theatre. Strasberg signs up."
+ },
+ {
+  "name": "sa-4f",
+  "text": "[warm, knowing] Adler arrives in 1925, and so does Harold Clurman, who meets them both there, and who'll end up marrying her."
+ },
+ {
+  "name": "sa-4g",
+  "text": "[building excitement] Clurman and Strasberg spend years complaining about Broadway, until in 1931 they start their own company with Cheryl Crawford. They call it the Group Theatre."
+ },
+ {
+  "name": "sa-5a",
+  "text": "[relaxed, summery] That summer, twenty eight actors go off to Brookfield Center, Connecticut, and rehearse in a barn."
+ },
+ {
+  "name": "sa-5b",
+  "text": "[intrigued] And Strasberg teaches them the exercise he'll build EVERYTHING on. He calls it affective memory, and here's how it goes."
+ },
+ {
+  "name": "sa-5c",
+  "text": "[calm, slow] First, you sit in a chair and let go of every muscle, your face, your neck, your shoulders. Strasberg says that until those muscles let go, the emotion can't."
+ },
+ {
+  "name": "sa-5d",
+  "text": "[gentle] Then you pick a moment from your own life, a real one, when you felt something strong."
+ },
+ {
+  "name": "sa-5e",
+  "text": "[hushed, vivid] You rebuild that moment with your senses. What could you see? What did the room smell like? What was in your hands?"
+ },
+ {
+  "name": "sa-5f",
+  "text": "[careful] You NEVER try to feel the feeling. You only rebuild what was around it, and if it works, the feeling shows up by itself."
+ },
+ {
+  "name": "sa-5g",
+  "text": "[matter-of-fact] Then you carry it into the scene. As Strasberg put it later, emotional response is conditioned response."
+ },
+ {
+  "name": "sa-5h",
+  "text": "[curious, quiet] Here's our scene played that way. Listen to how long it takes him to start."
+ },
+ {
+  "name": "sa-run3",
+  "text": "[shaky breath] [barely audible, choked up] You kept the letter. [long pause] [whispers, private] You kept all of them. [voice breaking] So why didn't you ever... write back?"
+ },
+ {
+  "name": "sa-5i",
+  "text": "[upbeat] That September, their first play opens on Broadway and runs for ninety one performances. [darker] But not everyone in the barn is happy."
+ },
+ {
+  "name": "sa-6a",
+  "text": "[fond] Stella Adler was on stage at four, as one of the little princes in Richard the Third, in her father's company. By the 1920s she's a Yiddish theater star with more than a hundred parts behind her."
+ },
+ {
+  "name": "sa-6b",
+  "text": "[sympathetic] In the Group, she's the lead one season and in a bit part the next, and the work keeps sending her back into her own past."
+ },
+ {
+  "name": "sa-6c",
+  "text": "[frank] For her, it pulls the wrong way. She builds a part by researching the character's world, down to the clothes. Thinking about her own life onstage, she said later, \"was just schizophrenic.\""
+ },
+ {
+  "name": "sa-6d",
+  "text": "[storytelling] Strasberg directs her in Success Story in 1932. Then in March 1934 he directs her in Gentlewoman, [wincing] and it closes after TWELVE performances."
+ },
+ {
+  "name": "sa-6e",
+  "text": "[brisk] So that spring, she and Clurman leave for Europe."
+ },
+ {
+  "name": "sa-7a",
+  "text": "[wide-eyed] They start in Moscow and see everything, the Art Theatre, Meyerhold's company, and a King Lear in Yiddish starring Solomon Mikhoels."
+ },
+ {
+  "name": "sa-7b",
+  "text": "[ironic] Strasberg is in Moscow that spring too, a gift from a playwright whose hit he directed. He heads home in late June."
+ },
+ {
+  "name": "sa-7c",
+  "text": "[excited, building] And then in Paris, by her account, Clurman turns to her and says, Stella... Stanislavski is HERE."
+ },
+ {
+  "name": "sa-7d",
+  "text": "[softer, respectful] They meet him on July 3rd. He's seventy one, and six years earlier he had a heart attack in the middle of a performance and never acted again."
+ },
+ {
+  "name": "sa-7e",
+  "text": "[delighted, wry] The first thing she says to him, in her own telling, is \"I loved the theatre until you came along, and now I HATE it.\""
+ },
+ {
+  "name": "sa-7f",
+  "text": "[calm, kindly] He tells her that if the system doesn't help her, forget it. But maybe she isn't using it right."
+ },
+ {
+  "name": "sa-7g",
+  "text": "[impressed] Then he works with her every afternoon for five weeks, on her part from Gentlewoman, the flop."
+ },
+ {
+  "name": "sa-7h",
+  "text": "[it clicks] What she writes down is that he uses emotion memory only as a LAST resort. The real work is the play's circumstances, what your character is doing, and your imagination."
+ },
+ {
+  "name": "sa-7i",
+  "text": "[inviting] Here's our scene her way. He doesn't remember anything. He imagines the letters, the drawer they've been kept in, and the person he's talking to."
+ },
+ {
+  "name": "sa-run4",
+  "text": "[pointed, confronting] You KEPT the letter. [pressing harder] You kept ALL of them. [demanding an answer] So why didn't you ever write back?"
+ },
+ {
+  "name": "sa-8a",
+  "text": "[tense, storytelling] Which brings us back to that room in the Catskills. Adler goes through what she learned in front of the whole company, and Robert Lewis is the one taking notes."
+ },
+ {
+  "name": "sa-8b",
+  "text": "[grave] The next day, according to Lewis, Strasberg calls a meeting of his own. He tells them he isn't teaching Stanislavski's system. He's teaching his OWN Method."
+ },
+ {
+  "name": "sa-8c",
+  "text": "[careful, even] Another account has him saying that either she misunderstood, or the old man \"had gone back on himself.\" Nobody recorded it, so we can't know his exact words."
+ },
+ {
+  "name": "sa-8d",
+  "text": "[quiet, pointed] And nobody walks out. Strasberg directs their next play that fall. What breaks is his HOLD on the room."
+ },
+ {
+  "name": "sa-8e",
+  "text": "[brisk, then somber] Adler plays her last part with the Group in 1935. In March 1937, after the actors put their complaints about the directors in writing, Strasberg resigns, and Crawford goes with him. By 1941 the Group Theatre is gone."
+ },
+ {
+  "name": "sa-9a",
+  "text": "[storytelling] So each of them builds a school. In the early 1940s, Adler is teaching at the New School's Dramatic Workshop, and one of her students is a young man from Nebraska named Marlon Brando. In 1949 she opens her own studio."
+ },
+ {
+  "name": "sa-9b",
+  "text": "[clear] In 1947, Kazan, Crawford and Lewis, all Group veterans, open the Actors Studio. Brando is one of its first members. Strasberg takes it over in 1951, and it becomes the home of the Method."
+ },
+ {
+  "name": "sa-9c",
+  "text": "[softly] In 1955, Marilyn Monroe starts studying with Strasberg, and when she dies, she leaves him most of her estate."
+ },
+ {
+  "name": "sa-9d",
+  "text": "[sly, amused] So whose student is Brando? For years, plenty of people tie him to the Method. In his memoir, Brando says Strasberg \"never taught me ANYTHING,\" and gives the credit to Adler, and later to Kazan."
+ },
+ {
+  "name": "sa-9e",
+  "text": "[delighted] Then, in his seventies, at the suggestion of his old student Al Pacino, Strasberg plays the gangster Hyman Roth in The Godfather Part Two, and gets nominated for an Oscar."
+ },
+ {
+  "name": "sa-10a",
+  "text": "[somber] Strasberg dies on February 17th, 1982. That day, Adler reportedly tells her class it'll take the theater a long time to recover from what he did to actors. One version says decades, another says a hundred years. Nobody recorded it, so treat it as a story."
+ },
+ {
+  "name": "sa-10b",
+  "text": "[thoughtful] So who was right? Stanislavski never stopped changing his mind. Strasberg caught him in 1923, and Adler caught him in 1934."
+ },
+ {
+  "name": "sa-10c",
+  "text": "[even, fair] Strasberg was right that your own life can be fuel, and wrong to call his exercise the heart of the system. Adler was right that Stanislavski had moved on, but he never threw emotion memory out. He kept it, as a last resort."
+ },
+ {
+  "name": "sa-10d",
+  "text": "[warm, wry] Both schools are still teaching, and at NYU's drama school, they're BOTH on the list of studios where new acting students get placed."
+ },
+ {
+  "name": "sa-10e",
+  "text": "[soft, close] So here's our scene the way you'd hear it now. Listen for a little of both."
+ },
+ {
+  "name": "sa-run5",
+  "text": "[plain, close, natural] You kept the letter. [quiet, half a laugh] You kept all of them. [simple, hurt] So why didn't you ever write back?"
+ },
+ {
+  "name": "sa-10f",
+  "text": "[reflective, slow] In that room in 1934, it looked like a fight about one exercise. It was really a fight about where feeling comes from... your past, or your imagination."
+ },
+ {
+  "name": "sa-10g",
+  "text": "[intimate, smiling] So the next time a performance wrecks you, ask yourself which one that actor was using."
  }
 ]
