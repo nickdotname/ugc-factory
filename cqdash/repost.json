@@ -56,8 +56,8 @@
    "what": "living · rows",
    "posted": "2026-12-29T17:29:13.816804Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/ec5e730c-d1e6-4615-a66b-f90b8f71f182.mp4",
-   "score": 66.2,
-   "views": 6618
+   "score": 66.3,
+   "views": 6635
   },
   {
    "handle": "psychedelic.station",
@@ -72,26 +72,26 @@
    "saves": 7
   },
   {
-   "handle": "8bit.tests",
-   "song": "Prologue: Before",
-   "style": "kickgame",
-   "what": "plug · robots · rush",
-   "posted": "2026-12-30T00:36:01.552537Z",
-   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4",
-   "score": 38.4,
-   "views": 3840
+   "handle": "algorithm.races",
+   "song": "Talk",
+   "style": "sweeper",
+   "what": "market · greedy",
+   "posted": "2026-12-30T03:23:19.154778Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/4a506536-dd22-48ef-bad3-4bdc565e0ae2.mp4",
+   "score": 40.2,
+   "views": 4016
   },
   {
    "handle": "ascii.terminal.dreams",
-   "song": "Myth of Sisyphus",
+   "song": "Notta Problem",
    "style": "cover_ascii",
-   "what": "coaster",
-   "posted": "2026-12-29T22:17:41.702796Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/e4778ecd-d5fd-4e6e-9bcd-0df013502ec3.mp4",
-   "score": 38.2,
-   "views": 617,
-   "shares": 1,
-   "saves": 6
+   "what": "merrygoround",
+   "posted": "2026-12-30T02:42:34.654781Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/9b118de6-bacf-4bce-a99e-5178c4b34803.mp4",
+   "score": 38.7,
+   "views": 668,
+   "shares": 2,
+   "saves": 4
   }
  ]
 }
