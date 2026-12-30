@@ -23055,6 +23055,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_gags_646449.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "gags",
+   "seed": 646449,
+   "window": [
+    54.567,
+    74.5
+   ],
+   "plan": {
+    "t0": 54.567,
+    "t1": 74.5,
+    "opener": {
+     "name": "glass",
+     "secs": 2.5,
+     "switch": 57.067
+    },
+    "trial": true
+   },
+   "knobs": {
+    "opener": "glass",
+    "verse": "glass",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23340,7 +23379,8 @@
    "verse": [
     "hair",
     "bakery",
-    "vase"
+    "vase",
+    "glass"
    ],
    "opener": [
     "none",
@@ -23799,7 +23839,7 @@
   },
   "gags": {
    "verse": [
-    "vase"
+    "glass"
    ],
    "opener": [
     "none",
@@ -23862,7 +23902,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "band": null,
    "lofi": 4,
@@ -23872,7 +23912,7 @@
    "gags": null,
    "rhymes": null,
    "bandworlds": null,
-   "breakdown": null,
+   "breakdown": 3,
    "lyricmat": null
   },
   "subjects": {
