@@ -7727,8 +7727,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-cd0d51e4-5f23-4670-8683-0dd4d29831ad",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-cd0d51e4-5f23-4670-8683-0dd4d29831ad"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
