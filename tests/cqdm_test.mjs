@@ -8,7 +8,8 @@ import { Desk, badRules, goesOn, matchRule, promptsPage, readEvents, signed, ver
 
 const file = JSON.parse(readFileSync(new URL('../cqdm/rules.json', import.meta.url)));
 const PAGE = file.ig_id, SECRET = 'not-a-real-secret', T0 = Date.parse('2027-01-05T12:00:00Z');
-const live = { ...file, mode: 'on' }, rule = file.rules[0];
+const { follow: _, ...own } = file.rules[0];                  // the check on our own page; the real rule asks for Close Quarters (its own test below)
+const live = { ...file, mode: 'on', rules: [own] }, rule = own;
 
 function store() {
   const m = new Map();
@@ -113,6 +114,18 @@ test('not a follower: asked, tapped again too early, followed, link', async () =
   await x.hit(tap('SEND:pizza', T0 + 5e3)); assert.equal(x.sent.length, 2);                                 // Meta sends it twice
   x.g.now = T0 + 11e3; await x.hit(tap('CHECK:pizza', T0 + 10e3)); assert.equal(text(x.sent[2]), rule.not_yet);
   x.g.follows = true; x.g.now = T0 + 21e3; await x.hit(tap('CHECK:pizza', T0 + 20e3)); assert.equal(text(x.sent[3]), rule.done); assert.equal(x.sent.length, 4);
+});
+
+test('follow: Close Quarters is asked for once, with a button to it, then the link comes; the prompt page is not checked', async () => {
+  const real = file.rules[0], x = desk({ file: { ...file, mode: 'on' } });
+  assert.equal(real.follow, 'close__quarters');
+  x.g.refuse = (path) => { assert.ok(!path.includes('is_user_follow_business')); return null; };
+  await x.hit(comment('pizza')); x.g.now = T0 + 6e3; await x.hit(tap('SEND:pizza', T0 + 5e3));
+  const b = x.sent[1].message.attachment.payload.buttons;
+  assert.equal(text(x.sent[1]), real.not_yet); assert.equal(b[0].url, 'https://www.instagram.com/close__quarters/'); assert.equal(b[1].payload, 'CHECK:pizza');
+  await x.hit(tap('SEND:pizza', T0 + 5e3)); assert.equal(x.sent.length, 2);
+  x.g.now = T0 + 11e3; await x.hit(tap('CHECK:pizza', T0 + 10e3)); assert.equal(text(x.sent[2]), real.done); assert.equal(x.sent.length, 3);
+  assert.match(badRules({ ...file, rules: [{ ...real, follow: 'not a name' }] }), /follow/);
 });
 
 test('typing instead of tapping works, a stranger and a chat are left alone, our own echo too', async () => {

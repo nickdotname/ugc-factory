@@ -1,7 +1,7 @@
 // Close Quarters comment-to-DM, for one Instagram page (rules.json says which). Cloudflare Worker "cq-dm".
 //
 // Somebody comments a word -> one private reply with a button -> they tap it -> if they follow the page they get the link,
-// if not they are asked to follow and tap again. Words, texts and links: cqdm/rules.json, read from main (a merge is enough,
+// if not they are asked to follow and tap again (or, with `follow`, asked once to follow another page of ours). Words, texts and links: cqdm/rules.json, read from main (a merge is enough,
 // no deploy). The page the link opens is served here too: cqdm/pages/<name>.json.
 //
 // Ported from the idea and the comment half of github.com/diwenne/openreply (MIT, Copyright its authors): signature check on
@@ -109,6 +109,7 @@ export function badRules(f) {
     if (!Date.parse(r.since)) return `${r.id}: since`;                     // without it an old comment could get a DM
     for (const k of ['first', 'not_yet', 'done']) if (!r[k] || r[k].length > 640) return `${r.id}: ${k}`;
     for (const k of ['first_button', 'not_yet_button', 'done_button']) if (!r[k] || r[k].length > 20) return `${r.id}: ${k} (20 characters at most)`;
+    if (r.follow !== undefined && !/^[a-z0-9._]{1,19}$/.test(r.follow)) return `${r.id}: follow`;
     if (!/^(\/[a-z0-9-]+|https:\/\/\S+)$/.test(r.link || '')) return `${r.id}: link`;
   }
   return '';
@@ -116,7 +117,7 @@ export function badRules(f) {
 
 const tapButton = (title, payload) => ({ type: 'postback', title, payload });
 const linkButton = (title, url) => ({ type: 'web_url', title, url });
-const card = (text, button) => ({ attachment: { type: 'template', payload: { template_type: 'button', text, buttons: [button] } } });
+const card = (text, ...buttons) => ({ attachment: { type: 'template', payload: { template_type: 'button', text, buttons } } });
 
 // ---------------------------------------------------------------- Meta
 
@@ -250,7 +251,7 @@ export class Desk {
       if (now - e.at > WINDOW - 5 * MIN) return 'too late';
       const n = (p?.n || []).filter((t) => now - t < HOUR);
       if (n.length >= PER_PERSON_HOUR) return 'enough';
-      const next = { rule: rule.id, at: Math.max(e.at, now), n: [...n, now], asked: p?.asked };
+      const next = { rule: rule.id, at: Math.max(e.at, now), n: [...n, now], asked: p?.asked, told: p?.rule === rule.id && p?.told };
       await this.put(key, next, KEEP_PERSON);                                   // claimed before anything is sent
       await this.put('waiting', now, WINDOW);
       try { return await this.reply(f, e, rule, key, next, via); }
@@ -263,8 +264,18 @@ export class Desk {
   }
 
   async reply(f, e, rule, key, next, via) {
-    const to = { id: e.from }, follows = await this.follows(e.from);
+    const to = { id: e.from };
     await this.count('tap by ' + via);
+    // `follow`: another page of ours to follow (2026-12-29, Dylan: Close Quarters, not the prompt page). Meta only says who follows
+    // the page that writes, so this one is asked for once and then taken on their word: the next tap gets the link.
+    if (rule.follow) {
+      if (!next.told) {
+        await this.send(f, to, card(rule.not_yet, linkButton('@' + rule.follow, `https://www.instagram.com/${rule.follow}/`), tapButton(rule.not_yet_button, 'CHECK:' + rule.id)));
+        await this.put(key, { ...next, told: true }, KEEP_PERSON); await this.count('asked to follow'); return 'asked to follow';
+      }
+      return this.hand(f, e, rule, to);
+    }
+    const follows = await this.follows(e.from);
     if (follows === 'ask' && !next.asked) {                                     // Meta wants a typed word before it says who follows
       await this.send(f, to, { text: 'one more thing. type "done" here and i\'ll send them' });
       await this.put(key, { ...next, asked: true }, KEEP_PERSON); await this.count('asked to type'); return 'asked';
@@ -274,6 +285,10 @@ export class Desk {
       await this.count('not following'); return 'not following';
     }
     if (follows !== true) await this.count('follow unknown, sent anyway');      // never keep a follower out because Meta did not answer
+    return this.hand(f, e, rule, to);
+  }
+
+  async hand(f, e, rule, to) {
     const url = rule.link.startsWith('/') ? this.env.BASE + rule.link : rule.link;
     await this.send(f, to, card(rule.done, linkButton(rule.done_button, url)));
     await this.count('delivered'); await this.count('tap seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
