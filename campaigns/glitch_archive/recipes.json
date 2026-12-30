@@ -5000,6 +5000,125 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s04_bytes_531317.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "bytes",
+   "seed": 531317,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "t0": 88.91,
+    "t1": 102.0,
+    "photo": "scream",
+    "title": "The Scream",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 398764,
+    "edits": [
+     [
+      199255,
+      119,
+      165
+     ],
+     [
+      290904,
+      169,
+      73
+     ],
+     [
+      164033,
+      34,
+      109
+     ],
+     [
+      246915,
+      56,
+      129
+     ],
+     [
+      124763,
+      15,
+      61
+     ],
+     [
+      207287,
+      93,
+      171
+     ],
+     [
+      94501,
+      114,
+      21
+     ],
+     [
+      178308,
+      34,
+      221
+     ],
+     [
+      263500,
+      168,
+      249
+     ],
+     [
+      59179,
+      25,
+      61
+     ],
+     [
+      152959,
+      220,
+      144
+     ],
+     [
+      41471,
+      169,
+      51
+     ],
+     [
+      107365,
+      77,
+      52
+     ],
+     [
+      192221,
+      79,
+      181
+     ],
+     [
+      27300,
+      90,
+      188
+     ],
+     [
+      46100,
+      12,
+      205
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "scream",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqtlG9MG2Ucx1+OAb6fBpIJTh3JTOm1FLpB6Hr9S1S0d/27xSXcc2xQg4H2yp8t1dFrK0QaR2mLbGlCR/8ok4QakBblBbAOWl45afnny63qjC/V/kGfa42ASPSFT765fH/Pc8/d87nf/X5WmdGlAS6N0a81BrSEX05MyQl/CzGnJQiELeQgyEuIkE/MSRW0BKMlQrqeGOMTRik21oDRYgwT4SIVoKDw4lDaNEab2khiIlQEo3aSIuHASdLUZ08sxhcT8Z8W44mN3b14NDod3/16J7GY2Nt4lohG4tPRRGHpu3jAI3eGJDZ7vwfO2E0UqQRQps5gdCIU+WTc/qHHM+QZH/JEJkKfeuzjMBwOjg+HIhML0EeGQuPDQavM6D7K5f+Li8NwsY9yGQtc7ouDaxcHi1yoUgHqFIAjRDlslINSUoNNYiBRDOFguMRqoijI1k4ae/vce4s7G4md/a9+3Nh49nNiPXp3bffz7b3p9b0HO5EhV6jDFel3RQYC8SGXSW2gVAQpNYQ6AyZxG+AqcK4C1BuCcotHQ1MSgnmL1GDl00GVAXpKZnDLLCEtDSdtMotNZrDKwH/Kl5hQihiJuYZ2nuX5y87zUAJnSTNd0jp6mgU1eIrVU8KyaHnhYV74heaxUyzLafSHJh+j1ya3mqYyjvS+I/27YytXMHlHKg+99xFjvKmcd62ovDe2PeBeGHAtdLrXvAu5m9ZABzwdCFyhMt5QxvFl1uzPdPkzjkCmK5T1zmehNweYJe9C1jGf6QpmzPMZV5FLa/TLD7jmClwUikAuIUeIXQpsm1w3SFcf6dIo/QPXYxcMydcNycbuZMV7j8otq3rV6s3Wh2XX5sqvxUpZPigG8+xgCTtV+fHWcx+kKt+PVd7+3vw0b36yb07luuA1mS8oZ44x5h1fusmSfoPRb2+Obta8db9G4DwtcF54+0nN5cFXa3teqe05c9ZXwV6uEKyWNfvKWL6y5i9Ka1cqW1dLWWEYVghWKgSPK1vDZbUr5c3hI1w64fIlBOqbRuHjRsSCVim4iJCLtDWBXzTAKoWFQ5ikdLCFvtWXfNCfvNebvEWl3rUlP7qeHDFt6smHejImrwt31oXlyOiZF2+fb0jevbF5D6Su0smrpvRMPLe0np+JZ5YiuZl4dila0GdZ6Gfsv470Ph3pg0p7rasdolEN6pQho3rxtxpOjxrp5lV386ru6F6e1XOXW9h3+OzJlmof/1z4CneFXz0pr57UnZvV1S3rhT4+Z1aHTP4tX1NyDGruz/+wiskXD5vXMfVlqWfqa4zf5m9g+gYtJYywvnBcpAZW9aG+oT7cN5Q4YGZRaFUUgDMqYMNxUkWaAIqJMUoNgBK2HQrejosxEkoF4BLKESIcFONhcAlGxYFJCaZBYSiGMnvxQoiLULgXwJPUF84gQo1iFEiwY1wMmv+fuOijXGNS7IBLdQIXfsBF/t9c2CEuQnKYC4NcfjmEAu4il+bkfNUfzxfkQiEXrga2I/miYHic61/zBb85dcCFHOciTs4X84WlwIrjzHNgKMH+AOBRADQ=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -5224,7 +5343,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": null,
    "glitch": null,
