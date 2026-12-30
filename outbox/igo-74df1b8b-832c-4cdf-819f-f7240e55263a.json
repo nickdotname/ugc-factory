@@ -11,11 +11,10 @@
   "id": "igo-74df1b8b-832c-4cdf-819f-f7240e55263a",
   "scheduled_for": "2027-01-06T19:04:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-26/d5c67896-4cea-4e7e-ad7a-4105faa9d735.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in passage-waiting"
+  "video_volume": null
 }

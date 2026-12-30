@@ -10,18 +10,18 @@ Back to [[README]]. EDUCATION by Close Quarters, 15 tracks. Each prepared song i
 | 1 | Prologue: Before | prologue | all |
 | 2 | Hair of the Dog | hair-of-the-dog | all |
 | 3 | Myth of Sisyphus | myth-of-sisyphus | all |
-| 4 | Recess (Rewind) | recess-rewind | **out since 2026-12-29** (no vocal) |
+| 4 | Recess (Rewind) | recess-rewind | picture accounts only (instrumental) |
 | 5 | Fixation | fixation | all |
 | 6 | Subway Maintenance | subway-maintenance | all |
 | 7 | Talk | talk | all |
 | 8 | Full Ride | full-ride | all |
-| 9 | Passage (Waiting) | passage-waiting | **out since 2026-12-29** (no vocal) |
+| 9 | Passage (Waiting) | passage-waiting | picture accounts only (instrumental) |
 | 10 | Suspended | suspended | all |
 | 11 | Evil Close Quarters | evil-close-quarters | all |
 | 12 | Notta Problem | notta-problem | all |
 | 13 | Won't Be the Same Again | wont-be-the-same-again | all |
 | 14 | Silver and Gold | silver-and-gold | all |
-| 15 | Epilogue: Dismissal | epilogue-dismissal | **out since 2026-12-29** (no vocal) |
+| 15 | Epilogue: Dismissal | epilogue-dismissal | picture accounts only (instrumental) |
 
 (4, 9, 15 arrive with PR #92.) Physics needs `project_hits.json` from the Ableton project, so only songs with one
 appear there.

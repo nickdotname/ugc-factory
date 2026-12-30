@@ -9,13 +9,12 @@
   "created_at": "2026-12-26T01:25:11.268646+00:00",
   "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
   "id": "igo-76e6b51a-b5b6-4527-8cfc-282c84d71526",
-  "scheduled_for": "2026-12-30T14:27:00-05:00",
+  "scheduled_for": "2026-12-30T15:27:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-23/919ad6b7-6f07-4867-9d5a-b5202a08358a.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in epilogue-dismissal"
+  "video_volume": null
 }

@@ -42,16 +42,16 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "cancelled",
+          "status": "pending",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": "not booked: nobody sings in epilogue-dismissal",
+          "last_error": null,
           "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "cancelled",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

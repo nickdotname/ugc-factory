@@ -11,11 +11,10 @@
   "id": "igo-e11ee251-5738-4a55-9101-2f56813933cb",
   "scheduled_for": "2026-12-31T12:12:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-28/106766ce-b263-4c65-b029-84130f82abe3.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in suspended 108-159 s"
+  "video_volume": null
 }

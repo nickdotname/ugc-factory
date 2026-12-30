@@ -11,11 +11,10 @@
   "id": "igo-dab3cee2-1cbc-423e-ad89-ae2cafd84ba0",
   "scheduled_for": "2026-12-31T12:24:00-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-25/ac1f4d71-79e0-4cc7-b1cd-4d5e1c833983.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in epilogue-dismissal"
+  "video_volume": null
 }

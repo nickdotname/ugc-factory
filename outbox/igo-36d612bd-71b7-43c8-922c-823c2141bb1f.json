@@ -11,11 +11,10 @@
   "id": "igo-36d612bd-71b7-43c8-922c-823c2141bb1f",
   "scheduled_for": "2027-01-02T18:30:40-05:00",
   "share_to_feed": true,
-  "status": "cancelled",
+  "status": "queued",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/e9147150-affd-4acd-af9c-17f3037b9e8e.mp4",
-  "video_volume": null,
-  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in recess-rewind"
+  "video_volume": null
 }
