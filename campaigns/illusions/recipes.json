@@ -11089,6 +11089,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_illusion_862534.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 862534,
+   "window": [
+    154.55,
+    164.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "ice",
+    "phase": "secs",
+    "credit": "tag",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrNk01uwjAQRu1A9xmfgHxzAZLxAQqyWfdHvkK7Zdfr16njOAJEUqkFZmXrzUjfczJKXSuwhBCwyXdNVF/qWzluzXjjrWJx7iUhTxAWP0HWD8jJDrpWt6/FXv7cy897+Uf3+kGApKPsJY6YNFUJADIj4oJiEaGT2RiU6q9eoIJzLnqFV5pv1mTA6ejeLbZqiLGy3HGMP6C3XnlM2A91/LheMV9T/kNVK7bh85g/sRF7+Jgg/5URWixJezevdZC29NhnhcYMMZ4CgWlDF5FMtvJ2XprE9l5oSuZl+8VX9svcfb9++QjI+8WdlPAVo4leGZ146f/y+gZr2jkl",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.82,
+    "bass": 0.47,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_illusion_682353.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 682353,
+   "window": [
+    38.31,
+    45.19
+   ],
+   "plan": {
+    "question": "arriving / or leaving? | one walk, / two ways to see it",
+    "flipto": "away",
+    "seconds": 16.03,
+    "flip_at": 4.77,
+    "second_flip_at": null,
+    "closer_at": 12.8,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ember",
+    "flipto": "away",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrFlFEOwyAIhq26d0wvMEz2vrY7ArvBvP9V1vShBTNIt8aO+KABDR8/4pxpkcqLtqPHBOsesIPPtzpI7IRx0J7HZXFLzNXQKq4gubzKxbPCyxdce1zHbXoQPct0X1mYDl6IIrmWxVQGLXJuAFkQd4r9ygUiw4BqZFClrJHP40KDi9d97NWGmsNyEhpl+LteFpdItbc+StZdYzPGfCtElK9bR/E+NOYGR0txUMGqF3hBfEPlai6PYpirc17MDTD+l5H8Ma43AywWbA==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.16,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
@@ -11664,7 +11738,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": null,
    "illusion": null,
@@ -11675,7 +11749,7 @@
    "lift": null,
    "hollow": null,
    "spinodd": null,
-   "freeze": null,
+   "freeze": 3,
    "finespin": null,
    "shadowplay": 4,
    "mirrorshape": 4,
@@ -11691,7 +11765,7 @@
    "lift": null,
    "hollow": null,
    "spinodd": null,
-   "freeze": null,
+   "freeze": 3,
    "finespin": 7,
    "shadowplay": null,
    "mirrorshape": null,
@@ -11705,13 +11779,11 @@
    "lift",
    "mirrorshape",
    "shadowplay",
-   "spinodd",
-   "turbine"
+   "spinodd"
   ],
   "winners": [
    "angle",
    "depth",
-   "freeze",
    "hollow",
    "illusion",
    "lift",
