@@ -11,10 +11,11 @@
   "id": "igo-c51ccbb6-b4ea-4f3c-b91e-8e1204cce007",
   "scheduled_for": "2026-12-31T18:31:40-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-29/cc9a67af-f3da-4b6f-b2a2-7cccd23d4072.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; hardly any singing in fixation 12-18 s"
 }

@@ -11,10 +11,11 @@
   "id": "igo-49f95ccd-8d06-4b30-87f7-a5f31bbfd07f",
   "scheduled_for": "2026-12-29T23:20:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/7bccb9ef-f298-4c84-914c-c5a4693e15dc.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in epilogue-dismissal"
 }

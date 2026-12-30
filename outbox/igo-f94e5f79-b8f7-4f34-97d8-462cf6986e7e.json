@@ -11,10 +11,11 @@
   "id": "igo-f94e5f79-b8f7-4f34-97d8-462cf6986e7e",
   "scheduled_for": "2026-12-30T15:41:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-29/72bbca33-698e-4bc9-98c0-fd5e6fe26c58.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in passage-waiting"
 }

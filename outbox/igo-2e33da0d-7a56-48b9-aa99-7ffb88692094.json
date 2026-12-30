@@ -11,10 +11,11 @@
   "id": "igo-2e33da0d-7a56-48b9-aa99-7ffb88692094",
   "scheduled_for": "2026-12-31T14:46:40-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-29/1182cf34-86e5-4164-83c8-17116870abb6.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in epilogue-dismissal"
 }

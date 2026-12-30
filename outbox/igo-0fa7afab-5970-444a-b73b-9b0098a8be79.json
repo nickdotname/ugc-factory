@@ -11,10 +11,11 @@
   "id": "igo-0fa7afab-5970-444a-b73b-9b0098a8be79",
   "scheduled_for": "2027-01-02T14:46:40-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/9becb5c6-2590-4942-a27a-c37fdab7426e.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "2026-12-29, Dylan: no instrumentals; nobody sings in recess-rewind"
 }
