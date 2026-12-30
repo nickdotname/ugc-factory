@@ -4545,6 +4545,105 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_slice_469224.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "slice",
+   "seed": 469224,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "rats",
+     "stickball",
+     "awning",
+     "couch",
+     "train",
+     "tank",
+     "laundry",
+     "hydrant",
+     "cab"
+    ],
+    "block": "fordham",
+    "t0": 78.007,
+    "t1": 96.754
+   },
+   "knobs": {
+    "block": "fordham",
+    "time": "snow",
+    "item": "bagel",
+    "first": "rats",
+    "hook": "phone",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNotlc9z00YUx/8LZtpjgP4BGGi5YgdDOcayPcClM2hXSeihU6xdhVMp1u4q7S1Y2jW99JBYu76S2Namp5YfjsSxhQRzbctA/4a+dfBoPE/SSnqf977ftxfON1rXGiQVZEDxo5W1i7W1r4ScKDFScUAywQmhWhu174XIC6mQuSnfqLuXW57HaKaoVDxueG2MGMWJLl/TtO153TDczOyJlTsXGwgNbqZ7N5TQBt2bzLfzI8loKtTkyeznxX8fSg7fHURoy9qTKgwpjinePixOKvMMw3UcB+aoMi+S07i9bcsT69ZA3MfmyMpd2u672Nsy+oDiPm73sNfrXD13lhABH6LA8Hhl7XKDC6OmSuyicJ3LRBZHtpjrVtNnAWEPyuptKfur4QbyuqT47V35gnt3Zh1E+JaxxwWP28VuyDZmxQslhpYLzhO9+NdVicoxHymR85xFBJJUpnhjJrdjHkd4QKuP78w8yxlxK8dV+Y/SB6KzJxzX3HCp+UjQgeOiTMg9lzAgQE1oGn3iCqG2AkG85Kpfalw9V4NlJIUieP7qSuuGkcA1EoxytnXKZdTTFoJ+BUTbBVQM3QKukEVq8aHKZQZcLOLkp9K+FMT3/aZPKRfw9Z2a3wnjG/eLl4aKDMEvuJ+tj+me6Dz2kF8n+tD85bga9QujTW2OxxCTH2thkhXHh2ofetTuhYmaHZrXQ2Ds+RHVxswP+W7QjtudQSTzsXoeOa5eIEZDOR0iF3cIEzxzh0PjCmSmZ0ZPh3KkeFLowi65rD4gQsGtoihMnnnQL/+2zSVLN7JwPesiVsyl5CwnDU4yzqEvcrCZPbpOzEsDalYpYdSXU6NyRaKYphSqJ3IDKuJKBYyYZ0LlRk0EURY62xFKLWvrHnmKIRm6zBCCa+vSVew05522zBKSRi5+jFcDTkHVDFbSUyh3ABe8bXbKZeANwGCPTrkKd1EX5Rspn1T2pOQJcBUyRdBKO887GNKGlrFs2+pBGLbrd7/y466vCyOBveNngmWJaX2tpYizSGqleYrjzXQKj1DGCWUb+WgrZMtTFFmpoGJjMx/bP/H2Cw52syev7LHlKbt7BY0SVZ5U4Ka18xdkLmLq9W9p/OhC/QsM110XdrHXWgEdgsWcDvurfqO29iWSuatVvJECrhS8mBl14GcYkS3WayIgpVvIb/th12ObtjxOu5iRKAQDltWC3W31mve5yLQpiz/O7kdRLnh5bOVU5lzhSI7We87OaU+oQ3PMGKasmzmlHR9OQc2YkmjslCbDAaHNx4GajuU+RUmAwTtiKPcDmBvtEHQYiF28NNcnf3k9NzQ++eviytXzq4S7LqOwUb9UAxPJfCgGCGEMxpfK2JfKxxhAoCkze6R3EU2Qd2ugjbXzIkuyDmbFzPI9AdLSezLjCuzshP3Lu8V7IycJks6z1XKAkME6/DuFjMjgeoiI4HsRzRIUsNGVPrwEhMQf7Gn9MGzCcAgw/350c2d6xscwN2Aon6vXLq+RtmMJr3w3+vyH0RnfsUTfpJ+5U89zXLVarVE/22pS6Bd5WFurnV25WBOuX2q1S0IEU1GZuZW/1vzVRmO1IZ8sytf82lq90Wq0bojF24r3RZMNg4znT0ADOirowfZImwqmFs97z7+NJ/dmi79hH4n6TTa5MyiPKnAETky3RxYf37nhMKDm9/j6g2rx3rqZv13J2biECTlJwC/2bQXTcvFeAzIZ2vLtKziVy40J5jzchXzcJpUYs3QNCSmKg/8BdoKltg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_slice_2168.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "slice",
+   "seed": 2168,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "dutch",
+     "hydrant",
+     "stickball",
+     "rats",
+     "train",
+     "tank",
+     "laundry",
+     "cab",
+     "inflatable"
+    ],
+    "block": "astoria",
+    "t0": 139.925,
+    "t1": 159.978,
+    "trial": true
+   },
+   "knobs": {
+    "block": "astoria",
+    "time": "golden",
+    "item": "bagel",
+    "first": "dutch",
+    "hook": "noticed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNotlE9v3MYZxr9CI6RAgJ66sZUCPXV3JTmOkaBacleS7UO1M9w/sh3A4szsruMUiMkZSpYDpBBnZmU1vRQcrqLkFpNcKeeQlJMc69W6vTaRNvkAcdxPkAIZ2gHm8Aw5Q/B53+f92fXa+nyZ96noYU6ga5XvXabpfREPuCI03JPJfnK2ozKGaQvUFkH6fvpsX9l1SDDgHf7zZ2nUR7glwwOp/jo5k4i2mSgOw/COil1Dhs1gbXPCkNhi1VZ48FA9WqUcY9Dl4kZ+fpQIQSi10NXk/KtcMUj13cFoepzngVVogrNPktOEaUExRj0vOQh/1RjSLUmxhYoFYcdTFCKrWBCay9W5379quJbB9WG7ulwt8TbYvYTiLeq2hRyKdI8G11RKa3bd0A95B012AnoNgSt5vIX8q+4EQ2vVPxnLqA2CDbe5CNR7+enI9VdQigy3O5p982XKHLkdgrohH2SnQzfdGYsPSujGeDYdJw8TxfDtt8NnX8+ePs5DQfDdLBqMnv8wO09kMpTBRv79f77/3w+zkGPUHU+Pxs9nJ9PjJIBmcpg//Xo2fZwnDICOTA5G321Lymxqmr+Zm2tewqJHeQ/TTe2x5HdFui20BURwOBSZ7te+ypwqaAD/Kp/ofv09cq8g+xJSA/rjPybfuVZr1XdXaXBD/f9QGQaIbvpPWji8HydOafmPTnRzV3Qk6wsBKs4VJ2izECPIUOn1WtjzhF+UuHbZiz0mlVeUe8AiRlg4xE4dYaJ6CAtP6NID0yIQMw8AUwTEAAhiwoQHCWFcN50U3XWq+pgOE28j3sa8Q1Wfaq0IjO+I7L7SORSDMNcZOCx8xQTyDaUdpX3kLNV87eudVOtdreugteYr/QVi6K1ropght62PVfx6DfdkEjG3hZw6AKuMPTyKt4XbwLuLtuRsmopMMm6BljccfTZjo6HYyRPhsYcnsydDpojcz/Wfex/Pnv/76dOTkzwgOp3Txyd5PpbhFnYtcv8oCYdSetqaick4GQqtBdP/E/Wprrx2xLs8u6PSPo31kw7N97PpYeEr3ebpQCjt90HkrvH4vSjeQLYeQ1z219wzAfGaH+j6dJB/PbbrhXi5FCnrNAYrgBLorIrNBaN5qRmsosCqxby0OV92V3RVkb0imovlzQuVplmxTUhdXXKD6WHpCNRmLjSNOkYtdLprxNwARtUwTfdmUlmRtYXK5nzFXgLZ3yr4xS1gVkAVvl4nm0u1zWpJN0v1XW4ZjlmpvYmiAU/7rqsDI2m4xdK7UdSCvGU4S8C/pn4aucFVZC/BoE0nDzQ3fNL16YCGfRl6LMO26jPVI8iTRl+cHuexwEgPJzBPj8cFUjR0bNPojqjO2MCFsAgYRRa9dX7OmkC/0kasJlhah0Zxy7BA/LuP4t9ahm1Wmgt2244u34aOWWsuVLSxl2YKXS22zYWX+s8XSsvzBmU6nC1kV9cvlnhfqqEnPEJ7VG2H+dE425Mxh3YDTnbi80+zs8PQfwuBN+30Vvrs4/QZh3jVf9TVLQZnH6YIIr9RvvdG+d4fwKSH7Y7tNIyoY/vXlVOvOCswsAy/Ac546d5869Hauq6P2hbrb1iJqKVtIDYSQTXHCPVY5AnJLXvRoITQvkxCBttzAcG40B6yTWtjmh+E2UhqHhqdpDGQyd5Il1Hz8E+vvFK+WCkg0MPCnlu+UKrNg/SO5rzOBtYEQl1RzBcqacjXFmrBu0/O9tzgtb/cvlgGK/bPX0R87fO8y/7Vp+n7WbZFTw7ptwypnbFihN5K/3uXxw+S85jomUYNTm7ufns9egFz2YLuk53gVBXjHv7TbWxo1iVa48GIyWHyotEa4wXnj8fT2IOa54Pw5VY4RZviPb0d5SHTsNE81FuNRIoLzv8Ck8IcSw==",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -4894,12 +4993,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "nycroute": null,
    "nycdata": 4,
    "held": null,
-   "slice": null,
+   "slice": 5,
    "postcard": 10
   },
   "subjects": {
