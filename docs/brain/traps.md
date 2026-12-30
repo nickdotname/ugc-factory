@@ -132,6 +132,8 @@ are IG_TOKEN..IG_TOKEN_16, all passed by every workflow, so a new account never 
 Also: a YAML plain scalar may not contain ": " — `run: grep -q "style: lowpoly" ...` made studio.yml unreadable and
 every studio run failed with zero jobs until it became a block scalar.
 
+- **No Instagram password needed for a page linked to a Facebook Page** (2026-12-30): the connect link opens Facebook's own dialog; logged into Dylan's Facebook, portfolio
+  "Close Quarters" → the account is in the list under Other Portfolios. That token belongs to the portfolio, so `/me` names nobody: `whoIs` asks for the account the link was made for.
 - The connect link only fills IG_TOKEN_2 and up. IG_TOKEN is one Facebook token shared by 17 pages; the pickup refuses to overwrite it, and tokens.yml keeps it fresh instead.
 - **Tokens without anyone pasting:** `scripts/page_tokens.py` (in tokens.yml, weekly and twice a month) reads
   `me/accounts` with IG_TOKEN and stores never-expiring Page tokens as `IG_PAGE_TOKENS` (JSON, IG id -> token).

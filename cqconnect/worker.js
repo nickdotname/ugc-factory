@@ -67,7 +67,7 @@ async function longLived(token, env) {
   return token;
 }
 
-async function whoIs(token) {
+export async function whoIs(token, expected = '', env = {}) {
   // The Instagram professional account behind the token: try the Instagram host, then the Facebook host.
   const a = await getJSON(`https://graph.instagram.com/v21.0/me?fields=user_id,username&access_token=${encodeURIComponent(token)}`);
   if (a.ok && a.body.username) return { ig_id: String(a.body.user_id || a.body.id), username: a.body.username, host: 'instagram' };
@@ -76,6 +76,21 @@ async function whoIs(token) {
   const c = await getJSON(`${GRAPH}/me/accounts?fields=instagram_business_account{id,username}&access_token=${encodeURIComponent(token)}`);
   const iba = c.ok && (c.body.data || []).map((p) => p.instagram_business_account).filter(Boolean);
   if (iba && iba.length === 1) return { ig_id: String(iba[0].id), username: iba[0].username, host: 'facebook-page' };
+  // Allowed for a business portfolio (a page linked to a Facebook Page, 2026-12-30): the token belongs to the portfolio, not to the
+  // account, so /me names nobody. Ask for the account the link was made for: the accounts the token lists, then our own list.
+  if (!expected) return null;
+  const ids = new Set((iba || []).map((x) => String(x.id)));
+  const d = await getJSON(`${GRAPH}/debug_token?input_token=${encodeURIComponent(token)}&access_token=${encodeURIComponent(APP_ID + '|' + env.META_APP_SECRET)}`);
+  for (const g of (d.ok && d.body.data?.granular_scopes) || []) if (g.scope.startsWith('instagram')) for (const id of g.target_ids || []) ids.add(String(id));
+  const list = await (await fetch(REPO_RAW + 'accounts.yaml', { cf: { cacheTtl: 60 } })).text();
+  for (const block of list.split(/\n  - name:/)) {
+    if ((/\n    handle:\s*"?([\w.]+)/.exec(block) || [])[1]?.toLowerCase() !== expected.toLowerCase()) continue;
+    const id = (/\n    channel_id:\s*"?(\d+)/.exec(block) || [])[1]; if (id) ids.add(id);
+  }
+  for (const id of [...ids].slice(0, 25)) {
+    const e = await getJSON(`${GRAPH}/${id}?fields=id,username&access_token=${encodeURIComponent(token)}`);
+    if (e.ok && e.body.username?.toLowerCase() === expected.toLowerCase()) return { ig_id: String(e.body.id), username: e.body.username, host: 'facebook-business' };
+  }
   return null;
 }
 
@@ -146,7 +161,7 @@ async function ytCallback(url, env) {
 
 async function keep(token, expected, env) {
   const t = await longLived(token, env);
-  const who = await whoIs(t);
+  const who = await whoIs(t, expected, env);
   if (!who) return page('Could not read the account', '<p>Meta gave a token, but it does not say which Instagram account it is for. Nothing was kept.</p>', 400);
   if (expected && who.username.toLowerCase() !== expected.toLowerCase()) {
     return page('Wrong account', `<p>This link was for <b>@${esc(expected)}</b>, but you allowed <b>@${esc(who.username)}</b>. Nothing was kept. `
