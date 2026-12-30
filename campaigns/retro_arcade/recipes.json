@@ -5025,6 +5025,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_remade_280598.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "remade",
+   "seed": 280598,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 70.53647647058823,
+    "land": 14.57,
+    "eaten": 59,
+    "end": 1.3,
+    "mid": 4.5,
+    "wake": 0.65,
+    "awake": 3,
+    "tries": 4548,
+    "places": 110,
+    "lamps": 237
+   },
+   "knobs": {
+    "game": "moth",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqllL1y00AQx+038B2BmltJDpTek2SH0pdMQjI0nGagt9zSIBf02CVdkoKhZTLDCySvkDcAHgEegv+uLNthKJLBsyPv7Up3+9uP6w36vR0xxjhrDGTQH1hLCTkiJgudE1oLWdcqXp6O/nIlm+Xa1T3dRm9dsFh7Z8O1y8DbCrNBVOvlUw0SoZk+pDd4mBhLRpUBIK2cjv97cWUcsey46rKiDVfmY8clW6VbLgOj23JN039wtSCDwf9xPdrhMuYBXOkdrpCQcKW+HodlGaC7lC6OIxc+jiTm5TGMeF93eF7XBUNmTCBdFjzNArLqnOk9DkFPFXnapydV8J4oCSNB5mGoi1ApfhezKF3trfQfqZ576BZHduGJf4/i0MdhiJmcPhWdYalzyfCs9LOCxZtiyfJOKYyU+lkZoMCFomCr6bByKdcsZSIBFwocR/qVfKini8VJtyCwTTZF8I2X37ZrJbnq4s5IOz2N/bENdXbZee1H2LxHIZXYBC2T+Kfy5FmO+IO4UmblbSTPzPvzWMprIeUpWShCnXqtoAxszDxAdGEVs4savaFNGPF+0WEKjZckJFKj3V/LlbDfsCSypE0qpEDrehGN7JaRExwDu9lDmwnj68xFEa0OEoA2kNoJ79V7Et5U0JqMg+oKgq6jkHuZI6JZri3qBMpoKdtuARRhNy2lR6M6aW/Tjl7qsUlgcpjTwgccjTbQRBDrGPqERnrluTUyo6i5Dzkj7T6B4quyQhWq8lDsZVic1Bcn9SpIMFGXq7d1yKQtl2erH59ur2qO49BMqut3t7+/XWKfelItTxc/v9xczz1ujI9YvqhvPyyil7ulGfuL08XikNGlPPSzfZk+uXPSJOZyBOKX/veCg6fROxqD5kgzf7cPZYH3WQrlWxcMrQiXim+5DsFVt1yFcr1cgCtqKzaTevWmCmjCcfh6tvquXLgZmoPq/NXNr8+XYejBeK5cV3PMl3IdgGuO1sLcNWOGd3Ek9wmgWq6ICcW0wjuJKDSmsoHlWVweMXpHK65c9r5cfwAzhC5R",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "offers": {
@@ -5392,7 +5432,7 @@
   },
   "remade": {
    "game": [
-    "wayin"
+    "moth"
    ],
    "level": [
     "far",
@@ -5487,12 +5527,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "remade": null,
    "arcade3d": null,
    "boss": 5,
-   "jump": 4,
+   "jump": null,
    "claw": null,
    "carts": null,
    "insides": null,
@@ -5505,7 +5545,7 @@
    "remade": 1,
    "arcade3d": 5,
    "boss": 5,
-   "jump": 4,
+   "jump": null,
    "claw": 2,
    "carts": 0,
    "insides": 1,
@@ -5519,6 +5559,8 @@
    "jump",
    "remade"
   ],
-  "winners": []
+  "winners": [
+   "jump"
+  ]
  }
 }
