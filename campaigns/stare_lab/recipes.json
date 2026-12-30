@@ -189,7 +189,8 @@
     "2"
    ],
    "audio": [
-    "instrumental"
+    "instrumental",
+    "song"
    ]
   },
   "stillswim": {
@@ -5353,6 +5354,106 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s03_afterglow_439828.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "afterglow",
+   "seed": 439828,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "t0": 52.3553,
+    "land": 10.77,
+    "stare": 10.8,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 9.7,
+    "model": {
+     "at 0 s": {
+      "chroma": 18.9,
+      "right": 0.98,
+      "off": 4.3
+     },
+     "at 1.6 s": {
+      "chroma": 12.5,
+      "right": 0.978,
+      "off": 5.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "twin",
+    "line": "0",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed bright",
+   "print": "eNqd0stvG0UcB/A/AglUxaEHkArKJr0gkahDIjgFydgHlHLAMQJEkHCkqi2NsR2poo/gdA9IPFpvY8nCj9be5OLdlMQ7vsR2K3lndqXE4UCMeyEXzCFS4xacpg2/346dkLYSoiNr9P3NzuuzazV8k7n16bOclC2ycS0XybDBJbIIJWfklhHOyldpBEpLr5NMLlhwV4rwCHL9LV2+aJGaRRppczzdHFzGXLOawynmScsXbXfZJndTxqd8/txnPrroK9s75OrJZih0yXav22QrePtn/y1TwWm/sNaf74394a9eZu5tc2HEW2n7FpuK75oxeaXc2vNuPvIvK3p8qBwf9m4+9q7vzmIeKs88OPXB/fNX5nR6QqdvJEZb347+ncN8QjcCNxjRps9wqcSlakyRM+zNJaJDaTEpbQRuyjM0AqWloWuqQMpFUuJ1KV3v1+QzlrRmSY2UOZ5qvraMec1qDoArJV+wScmW7ibN9/kcuIxFd8ne6f/x5E44BOSaLe2By5PZcFy3zdYuugqXGNmuzg/419vjlR3F9405GS5vguuxx3GV4iNg9K4/nI2/XoLf5/dPjbbApdE+jb6aeLeVQFcflsaHGSZp0584rl/he6XZsTuYSxbcnPVlAhcsLMElpXNTBl4eXP3pjX4tcuBKNo8tdV1JNpzsuLaS5jvCpZOOKxT63iZrjusGuGJEs6UKuDxjbX/1S0bugcvjuGLumerkF6WWcM1qaDk+8vsjb+1h9JBLdlyvJIa2E6N/ZanUdbnykx9z1wp3CdeLdzCvWvXePOtJB762sLTydVcqd86AcSjrvSl4GjltYdlIouulJcyrVvPlJBtIRk7b0ort2vrJfBtdblWHst37A7q+s8mq7dqb2He5Kub27vBY+6PqWSbdqy4c9da6Lp/jaoErqsWPrDiuEXRBPrICrsHW+bCcpz15+kLX1eOUlEZFkyktcs6oyJxzBdocVeepItocDsIEiDCoijaPE2BQZAhPtoKy34vl+BOBc2qonUNl2qjTYAR7OB82o8tReKpmo8p1FYOKPdzh3+3QhqJ1MzxVYkjBJc9y4QTRrqu4wFT/0wVhv3/C1Vm1gAfhbXMKXpiiC0bAJS7wP1xAKPKDIF5XkePn6LrguMZvXLggCAvu1nXBfFEecmWjwXAng/ppF87JOS5GxR1EFjSRn8/VgXQtYv/OC3Quhls5bx45sagS5/B/EJoDF2RYVcAgTun02ehEoPO9gl9Fn/4fHri673b/Ps92zUwEQwq6CkpwauL5XP8AYxpXSw==",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s01_afterglow_525286.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "afterglow",
+   "seed": 525286,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 7.7399,
+    "land": 10.77,
+    "stare": 10.8,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 4.8,
+    "model": {
+     "at 0 s": {
+      "chroma": 23.4,
+      "right": 0.962,
+      "off": 2.3
+     },
+     "at 1.6 s": {
+      "chroma": 15.3,
+      "right": 0.938,
+      "off": 3.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "carousel",
+    "line": "0",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrN0s9P2lAcAPB/RP0HhN0NJZ4NLs0Oy+JIZrKDhjW6ww6FoNu1WcXdHEUwoSWAOF0oAltblkwnhvqcB6mSdmgyYFk4mGyQ7ODEvffKD80087Ttm2+++b6Uft/3E7pDpHZQZqXAskrFpWAMHlUiottT+mhU8kYlKirNRAx7yiAi6ihK1ONkfbCuw0a3C+wTwAbj6mykTrzxpgCxCdh5oW6PUOuKY3PS8UGhViMFxufZDo7kQ56Sr/CCrJ6RLysfY2dk9Zxsnj521dZGv4QYMNVskZmvPlf1nb80d7BHbtVyTi3nOFS820r+aNx/GHqkKffzr/xH49UWHILrT1zhHFy3Tsgdi4gzIwUSqjcjBaPQpduhS0QuynQJhlU0CEHFadhFdLSKi7MiAlp53covPgTsXEydFepE1isAC3Q95eu3BCoCXbSjqFBLQsHtc28Hh7Cr9Ay7vu9Fz8gmdo0V12zQtTuNXD+Qi4GuY1Jr5kaLOduBQuUV7QSRPQchVymUPUIEOASJTi+5tNbvrgzema9bRf020pmEK5OdMpvLLkuW4oFlo+1yCoptc8K2D118gb7CtdB2jY9VTdcDuFsauirIpR2TxQZyDWqKc6vtckHXIXI1z4cvuprYVTFdfUmcaeSi0lIwbfQnjX7oSsKvS7cm8fHqZKdgFY2BsD4QZu8AdiamQktflgqDvveAnQ7XB3gnr9g2JjuueXc+OKQtdV0L33qukcprSy3ElDuuzz0XsZ8brLVdUejSsOuEbGBXo4Veh39To+0aLraGGTNYuQzDkMufAMdxiRUZqAmwW4aV60Rimev1OLhAohucn0msogmyAuS3nDkEZTdWZFnq9MvtCfDm7rTu/G6PngZQb+5Iuxnmee8R6q+Pf+O6cHvPFWf+kgsAuMmfXXFmwsVd5+pZOr256k1ccOZ/5MqV5Sx99x59Exfa/IILXRHofJOBBLcwQXs40wV/SdP0zV2/ABqPTm4=",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -5602,7 +5703,7 @@
     "2"
    ],
    "audio": [
-    "instrumental"
+    "song"
    ]
   },
   "stillswim": {
