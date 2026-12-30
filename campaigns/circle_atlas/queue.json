@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:33:24.432509Z",
+  "generated_at": "2026-12-30T12:01:26.245857Z",
   "items": [
     {
       "id": "33bd113a-823c-4591-afe1-edfea2b43a87",
@@ -214,6 +214,49 @@
         "kw": "brackets"
       },
       "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a6f68359-9875-4bfe-bd1d-9c32550f1c5c",
+      "scheduled_for": "2026-12-31T20:12:00-05:00",
+      "rendered_at": "2026-12-30T12:01:26.245857Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-30/a6f68359-9875-4bfe-bd1d-9c32550f1c5c.mp4",
+      "caption": "every circle keeps one steady speed the whole way\ntogether they draw a person\n🎧 Evil Close Quarters – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.607,
+        "anchor_y": 0.687,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 3500,
       "posts": [],
       "captions": {},
       "titles": {},
