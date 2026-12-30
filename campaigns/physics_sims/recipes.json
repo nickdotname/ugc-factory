@@ -11471,6 +11471,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_48.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_smash_774149.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "smash",
+   "seed": 774149,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "t0": 67.12,
+    "land": 13.23,
+    "floors": 29,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lime",
+    "hits": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNqVlF1uEzEQx+0lB9iZDS3iaW0njYCX2t6VeM02BYm3pinvQMMB+hCu0AvwwgVAnACpJ+BWzIy9adN8VETO6L8ef8zPHg/oEvY0pcsov2BY534QWxgAsPRHQ58kLHq2UOIz7yo/q7xFg4VpY9e8+dXGy8Z6mkWdVx1bnoUmt35NcrFQyhZ1nKyira1S3CPD8tb7G42qTKh47KFhT3AJCPQRRg6PuZzEEMlLaGAchtnrP+chUD9icFV3dekddghyGlWeldachczFaJNvtmYh+8oZPsW1t6kNrVTmcjVr0HJi9BONkBsfFAn08gns0qYFtuKq8fkNW5BZaH58zrNGOG1f/WxtN9q6L61K++KW9tWkdd6OdiftqmkjzcnnOmCt9oA8zdXfF+uaY9a9gDUmx0A52dpAForQui/vP/x9F6/b0DE7+iaQJWqaXkv2pnWYK6b8ES44pvtac0E6Cr15EQe4Dt2e0onL1n063DfLWV9nUdRMQ4gkOMl9HE4DCQ2mcWfN27s2njXeUDZR5/kFW5lFzwjFSi772F5EPLU6Zf3R1/QaVMbC7Xt41BCCvK+Ah7NyzXW6m+sekPLLBq4TxGVDtOFkHpysz6/45Le8OeYCYz9+sv0sKRvERVcBsfINcdGZCJcSLtVzwW4usBkE7KPL3Bz3MHrOhr5uqK26wTlHJCSYjUrE0EvpYO2sWTovOSahv/xuUR5+YQya2xu2UkVLyd2+HkpPrhsUySCwJT3wi3G3HHeLkSevKdKs0jy+CbVH/x9XQktcD4pIKcGnz1Qqs8smV8X47CpMGHo5bh/INfBnQ78Ysg2lCkfz5WS+HE+va3kqBaw6rhv52RyvzI7auBH8Px6ylUc=",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
