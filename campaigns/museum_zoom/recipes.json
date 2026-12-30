@@ -4553,6 +4553,90 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_madeof_947488.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "madeof",
+   "seed": 947488,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 146.80088426279605,
+    "land": 11.47,
+    "work": "monalisa",
+    "grains": 360636,
+    "shares": {
+     "near-black": 38.1,
+     "pale green": 18.3,
+     "dark green": 13.0,
+     "brown": 23.7,
+     "gold": 6.9
+    },
+    "lift": 0.2
+   },
+   "knobs": {
+    "work": "monalisa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp1VMFy2zYQ/YVSlmc6vRGiMrkWIBU3RwEk7eZIQIrSW0VQrXuMBSZOjh3SX2AyP5CxPsH5urwFKSWtW80OZ6Elgfew+54QUgkZC/+byTjRdWWNlGLGVSxNZt0KSyEiqRY377Jtnd8YJamUb+9jWac6xTKRxfOtnBepL5UJbwTTiS/FQrJJcCZMqlHiC75lAZtTblIpYy7nkjZMNM6yaVkZrRbWvW6q1425bEwOAGXv9GEv+72sNedTziPOZ5ydMTYJOQsEC/BkZ1xGFEDOZ0wQqYEXJ150nFZ+iVzl7s5ZKkV09Lv8ps5KJYiyWhRdVg5oEfaXt3bgGEu50DbTQ4nNuI65TSVKggc2B3itY9pNvrDV2lWrEv+4tSXwjhKtCDY/QzA+CyUL8RR4TkJ2znUihwCFU67ndD9IygU9C7B7ygsAjrzS3LWVVUde/ft975eKSmWX22rglcj9y79PvMzVvts0Y2lhu035gBnwJXe5bzeuopwaVK0tGoRSu7N9bb+0tv1jbwde1BTihV5U4mfwYgOv+Xe8nh15JeC1pOT/eaVKx6d+Xbbtzo39WujDbdO7kVf1W/d43Tkzgn/8+PlQ24EXlT509VB6YZE/1kdeb5qH68Zp6b/S1YqCeFUanx8aC4IVZDDXCLxAo8sCI0IlqHFsysW8wDVigEG5AJf5P3lRLGkaY7miwZMDLyCs1iW1jPGYGtQi7qymPv4KtPeH9w0NWKKB9vBX11tCZV51Xz7cP143g1JQerjuHnblUCJet63LCCd2oKrVDhyvwLHFXZms8BytzWgmgQ2iRitN7nCWftm7TQdx0ZQWDHvqjADISITTpfAjqmchC36o4iXuPzznfBL0f9IF4nMjucJBt22/NyujRaT9ob3zg2cGDI5YCGq3rjwG7y0kJRqnVKlYfXLWXLXOSAhTvTq0Vh7uHLC1pSCjeKY1dkvJl4BHRZA/3TyO4D9uNQvon3PcalhGYfjT271/R0dL5T3hu6bQHBZjs5ZFNOoLOWntv+dQnuYwhR+C41Ff9fqbb5isdIvCJKO+yostth3mkA6FXYzSU9CyjOToonCVSJBvxEplJXp00tcnzGFr6x3pC8AG0xNwthk5xqiv6RF/vHyir1P+L32NPl9Z7/MEXuHcdkXS8Poq62y7gwdKQSLKy/ukqI9+WDz//anP+5IoGAumYuDFE/J57n0eTYeSAcMooZLCmrLyfVcXzm1a96azV62+aKySiEpz8EWQxCJA5SHcchJ88/kpHzpY+M5+Bef78vU=",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_madeof_715931.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "madeof",
+   "seed": 715931,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 30.4587,
+    "land": 11.47,
+    "work": "starry",
+    "grains": 359916,
+    "shares": {
+     "near-black": 27.4,
+     "deep blue": 25.8,
+     "mid blue": 28.7,
+     "pale grey": 14.0,
+     "yellow": 4.1
+    },
+    "lift": 2.1
+   },
+   "knobs": {
+    "work": "starry",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lM1u2zgUhZ8hPwVmlqbsAIPZkbKbZGmSSmYbk3Q6W4tUkm1jynG2iek+QGH1DexHaJ9uzpXsNIMORiAIXlCi7sdz7xFCKiFz0T6ZzEcxOG+1FYLnubSFj9ZbiS2tZoX+XOjZ1SJ4XU7dvHIvU7deBRvsrKhe79xrVSEqtb5tXKyxFrnNx0wZl0+0KrXg7PiYCS4ykYvhxA6lGkpfGKOk0gb/8toHa9TIx9sUPiV7nezVPDqz9qZ5lM1cRsP5Ked9zjPOThg/PuLsSDCa2QmX/f0QGRME1XFx4gKLNqoNsVZXcR08bfWlMoUuC/y5mnA1DNZXAJnGqHLpSlXNq+lqUc+kypFYcI/OzR22GGNIL1UhGJnzni/KeItUSzEw6qMPU1xj6aWIU99Es4sGC5MjE85PMBjPejKjWbAeZvaBm6HsBvLHXI66cCwH0owoLBEC7RcurfZhx5UOXPV9ap7Suq7rG64+1k1a1AkBcdWLmp5YE9d5qhcp3MV1HXFC87D5jq/wbomtebqlsZp60SeBwtQHZ6zkqfJN7X8kn+7mViFn0YrSETExZuBixy3X4B3XWUvxxvWGSVzif/TSuOoD1/o+bZepuV8lcF1uds+b78vN7ukVXLR+3uyWmwZcl7Sm8GlFXMs2XG62j1JdrPB584B5TgWgDcSCZMQVyl3yGAD0WiJJMVBm5GXGFWfiJnOP0o577BRlhupVxJW1jHtMLg+8B66fAhHXsAzaUJhxf4XbixjRefHHCmnvhyEVdi0IklcXqct81ya/fd4cwmQvVm/IOy9xLdtlF67UyOD8UBi0j1fSXnU1Sf1li5LkW8R4G/11RCaiLySl12mXW+vM0LATVCZUQeVLIxgf8MmgU3MMKQ8XuEoz3t4nFRvOxH1uH1IH0rRb24c286cVtszIhKKklsfvzoylm6cZzvAtenORopHrYLM/dyi/H+toLhucbyHEGX0CRfjAKo7eQfuj3nruxbLfoh0fgYJ9cGLcW0fPfv8axz2VjynbvPWEwfh9f032Go0n/fd6Edevdfiv/oIfIpG2Di0e72wI1F8jGEEV5sEFr3KYRoBvuHkIqMMiKN2+6S1dpuQyV/RI1I8x7fXS8X1F/UXeu++vbzXVYV2hvwihMz3SKOtx1tv31+mhv/J9fx1YDlz/0V+dzweqhNbnyeicT/j1BOfnejbUM7LEujTaTJ1vff7LV7zsPuspfP7lrnpFmi6/hs8vACtAdNPLW5/XpYKaRz99XkI10/l83vaa9YFmo85X8dMm/t3Yv5I9T15xrwTNkgMZaLhkyNqDW7I9Mvn8KeRrlW2t/h9g9Rvn",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -5506,7 +5590,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "madeof": null,
    "spot": null,
