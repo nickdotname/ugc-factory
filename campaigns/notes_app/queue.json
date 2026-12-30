@@ -1,55 +1,45 @@
 {
-  "generated_at": "2026-12-29T12:50:17.645862Z",
+  "generated_at": "2026-12-30T09:33:13.095006Z",
   "items": [
     {
-      "id": "26bb3f25-7ea7-4f72-9212-4c1713b90977",
-      "scheduled_for": "2026-12-29T18:11:00-05:00",
-      "rendered_at": "2026-12-29T09:37:04.515188Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-29/26bb3f25-7ea7-4f72-9212-4c1713b90977.mp4",
-      "caption": "just a little\n🎧 Myth of Sisyphus – @close__quarters #relatable #overthinking #mood",
+      "id": "ea365db8-f805-49f0-bc6b-9436c8ab4bf8",
+      "scheduled_for": "2026-12-30T18:11:00-05:00",
+      "rendered_at": "2026-12-30T09:33:13.095006Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-30/ea365db8-f805-49f0-bc6b-9436c8ab4bf8.mp4",
+      "caption": "its 11am\n🎧 Prologue: Before – @close__quarters #notesapp #relatable #overthinking",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.65,
-        "anchor_y": 0.493,
+        "anchor_x": 0.728,
+        "anchor_y": 0.638,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "notes_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-45d1fb02-d6fe-40cf-8acb-b5797f704d40",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T18:11:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
