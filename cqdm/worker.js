@@ -56,10 +56,11 @@ const words = (s) => String(s || '').replace(/@[\p{L}\p{N}_.]+/gu, ' ').normaliz
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter(Boolean);
 
 /** The rule a comment asks for. The word has to be (nearly) the whole comment: "PIZZA!! pls", not "that pizza place looks real". */
-export function matchRule(text, media, rules, at = Date.now()) {
+export function matchRule(text, media, rules, at = Date.now(), posted) {
   const w = words(text);
   if (!w.length || w.length > 3) return null;
   return rules.find((r) => !(r.posts?.length && !media.some((m) => r.posts.includes(String(m)))) && at >= Date.parse(r.since)
+    && !(r.posted && !(posted >= Date.parse(r.posted[0]) && posted < Date.parse(r.posted[1])))
     && r.words.some((k) => w.includes(words(k)[0]))) || null;
 }
 
@@ -105,11 +106,13 @@ export function badRules(f) {
     if (!/^[a-z0-9-]{1,40}$/.test(r.id || '') || ids.has(r.id)) return `id ${r.id}`;
     ids.add(r.id);
     if (!r.words?.length || r.words.some((k) => words(k).length !== 1)) return `${r.id}: each word must be one word`;
-    for (const k of r.words) { const key = words(k)[0]; if (!r.posts?.length && seen.has(key)) return `${r.id}: ${k} is taken`; if (!r.posts?.length) seen.add(key); }
+    for (const k of r.words) { const key = words(k)[0]; if (!r.posts?.length && !r.posted && seen.has(key)) return `${r.id}: ${k} is taken`; if (!r.posts?.length && !r.posted) seen.add(key); }
     if (!Date.parse(r.since)) return `${r.id}: since`;                     // without it an old comment could get a DM
     for (const k of ['first', 'not_yet', 'done']) if (!r[k] || r[k].length > 640) return `${r.id}: ${k}`;
     for (const k of ['first_button', 'not_yet_button', 'done_button']) if (!r[k] || r[k].length > 20) return `${r.id}: ${k} (20 characters at most)`;
     if (r.follow !== undefined && !/^[a-z0-9._]{1,19}$/.test(r.follow)) return `${r.id}: follow`;
+    if (r.posted !== undefined && !(r.posted.length === 2 && Date.parse(r.posted[0]) < Date.parse(r.posted[1]))) return `${r.id}: posted`;
+    if (r.via !== undefined && (!/^[a-z0-9._]{1,19}$/.test(r.via.handle || '') || !/^\d+$/.test(r.via.ig_id || '') || r.follow)) return `${r.id}: via`;
     if (!/^(\/[a-z0-9-]+|https:\/\/\S+)$/.test(r.link || '')) return `${r.id}: link`;
   }
   return '';
@@ -127,11 +130,11 @@ class Refused extends Error {
   get label() { return this.sub ? `${this.code}/${this.sub}` : String(this.code); }
 }
 
-async function graph(env, path, body) {
+async function graph(env, path, body, token = env.IG_TOKEN) {
   let r, d = {};
   try {
     r = await fetch(`${GRAPH}/${path}`, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body), signal: AbortSignal.timeout(15000),
-      headers: { authorization: `Bearer ${env.IG_TOKEN}`, 'content-type': 'application/json' } });
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
   } catch (_) { throw new Refused(599, { code: 599 }); }
   try { d = await r.json(); } catch (_) { /* not json */ }
   if (!r.ok || d.error) throw new Refused(r.status, d.error);
@@ -196,6 +199,35 @@ export class Desk {
         else await this.answer(f, e, via);
       } catch (x) { await this.count('error ' + (x.label || x.name)); }
     }
+    for (const pg of this.seconds(f)) for (const e of readEvents(body, pg.ig_id)) {
+      if (e.kind === 'comment') continue;
+      await this.put('seen:message2', this.now(), 30 * DAY);
+      try { await this.answer(f, e, via, pg); } catch (x) { await this.count('error ' + (x.label || x.name)); }
+    }
+  }
+
+  // ---- `via`: another page of ours sends the link (2026-12-30, Dylan: "have close quarters dm them"). Meta lets only the page that was commented on
+  // write first, so our DM opens a chat with the other page; they text it the word, and that page can really see whether they follow it.
+  seconds(f) { const m = new Map(); for (const r of f.rules) if (r.via) m.set(r.via.ig_id, { ...r.via, second: true }); return [...m.values()]; }
+  token(pg) { return pg?.second ? this.env.CQ_TOKEN : this.env.IG_TOKEN; }
+
+  /** Can the other page read and answer its chats right now? If not, a `via` rule is passed over and the next one with the word answers. */
+  async ready(via) {
+    if (!this.env.CQ_TOKEN) return false;
+    const had = await this.get('ready:' + via.ig_id);
+    if (had !== undefined) return had;
+    let ok = true;
+    try { await graph(this.env, `${via.ig_id}/conversations?platform=instagram&fields=id&limit=1`, null, this.env.CQ_TOKEN); } catch (x) { ok = false; await this.count('second page not ready ' + x.label); }
+    await this.put('ready:' + via.ig_id, ok, ok ? HOUR : 5 * MIN); return ok;
+  }
+
+  async rulesFor(f, e) {
+    const plain = f.rules.map(({ posted, ...r }) => r);
+    if (!f.rules.some((r) => r.posted || r.via) || !matchRule(e.text, e.media, plain, e.at)) return { rules: f.rules };
+    let at; const id = e.media[0];
+    if (id) { at = await this.get('m:' + id); if (!at) try { at = Date.parse((await graph(this.env, `${id}?fields=timestamp`)).timestamp); if (at) await this.put('m:' + id, at, KEEP_COMMENT); } catch (x) { await this.count('post time unknown ' + x.label); } }
+    const rules = []; for (const r of f.rules) if (!r.via || await this.ready(r.via)) rules.push(r);
+    return { rules, at };
   }
 
   /** One comment: at most one private reply, ever. */
@@ -203,7 +235,7 @@ export class Desk {
     if (f.mode === 'off' || e.from === f.ig_id) return 'ours or off';
     const now = this.now();
     if (now - e.at > COMMENT_AGE) return 'old';
-    const rule = matchRule(e.text, e.media, f.rules, e.at);
+    const known = await this.rulesFor(f, e), rule = matchRule(e.text, e.media, known.rules, e.at, known.at);
     if (!rule) return 'no word';
     if (f.mode === 'test' && !f.testers.includes(String(e.username || '').toLowerCase())) { if (!e.username) await this.count('no username'); return 'not a tester'; }
     const key = 'c:' + e.id;
@@ -220,41 +252,48 @@ export class Desk {
       const to = { comment_id: e.id };
       let sent;
       try {
-        try { sent = await this.send(f, to, card(rule.first, tapButton(rule.first_button, 'SEND:' + rule.id))); }
+        try { sent = await this.send(f, to, this.opening(rule)); }
         catch (x) {                                                                                 // no button in a private reply? then words
           if (x.code !== 100) throw x;
-          sent = await this.send(f, to, { text: `${rule.first}. reply "${rule.first_button}" and they're yours` }); await this.count('sent without a button');
+          sent = await this.send(f, to, { text: rule.via ? `${rule.first} https://ig.me/m/${rule.via.handle}` : `${rule.first}. reply "${rule.first_button}" and they're yours` }); await this.count('sent without a button');
         }
       } catch (x) {
         await this.put(key, { tries: (had?.tries || 0) + 1, later: x.later || x.code === 190 }, KEEP_COMMENT);
         await this.count('dm refused ' + x.label); return 'refused';
       }
       if (sent.recipient_id) await this.put(await this.who(sent.recipient_id), { rule: rule.id, at: 0, n: [] }, KEEP_PERSON);
-      await this.put('waiting', this.now(), WINDOW);
+      await this.put('waiting', this.now(), WINDOW); if (rule.via) { await this.put('waiting2', this.now(), WINDOW); await this.count('dm sent, via'); }
       await this.count('dm sent'); await this.count('dm by ' + via); await this.count('dm seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
       return 'sent';
     } finally { this.busy.delete(key); }
   }
 
+  opening(rule) { return card(rule.first, rule.via ? linkButton(rule.first_button, `https://ig.me/m/${rule.via.handle}?ref=${rule.id}`) : tapButton(rule.first_button, 'SEND:' + rule.id)); }
+
   /** A tap on one of our buttons, or somebody we wrote to typing instead. */
-  async answer(f, e, via) {
+  async answer(f, e, via, pg = { ig_id: f.ig_id }) {
     if (f.mode === 'off') return 'off';
     const [, id] = /^(?:SEND|CHECK):([a-z0-9-]+)$/.exec(e.payload) || [];
-    const key = await this.who(e.from);
+    const key = await this.who((pg.second ? '2 ' : '') + e.from);
     if (this.busy.has(key)) return 'again';
     this.busy.add(key);
     try {
       const p = await this.get(key), now = this.now();
-      const rule = f.rules.find((r) => r.id === (id || p?.rule));
-      if (!rule || (!id && (!p || !goesOn(e.text, rule)))) return 'not ours';
+      const mine = pg.second ? f.rules.filter((r) => r.via?.ig_id === pg.ig_id) : f.rules, word = pg.second && !id ? matchRule(e.text, [], mine.map(({ posted, posts, since, ...r }) => ({ ...r, since: '2020-01-01' }))) : null;
+      const rule = mine.find((r) => r.id === (id || word?.id || p?.rule));
+      if (!rule || (!id && !word && (!p || !goesOn(e.text, rule)))) return 'not ours';          // on the band's page this is everybody's normal chat: left alone, nothing kept
+      if (pg.second && f.mode === 'test') {
+        const who = await graph(this.env, `${e.from}?fields=username`, null, this.token(pg)).catch(() => ({}));
+        if (!f.testers.includes(String(who.username || '').toLowerCase())) return 'not a tester';
+      }
       if (p && e.at <= p.at) return 'again';                                    // redelivered, or already answered by the other way in
       if (now - e.at > WINDOW - 5 * MIN) return 'too late';
       const n = (p?.n || []).filter((t) => now - t < HOUR);
       if (n.length >= PER_PERSON_HOUR) return 'enough';
       const next = { rule: rule.id, at: Math.max(e.at, now), n: [...n, now], asked: p?.asked, told: p?.rule === rule.id && p?.told };
       await this.put(key, next, KEEP_PERSON);                                   // claimed before anything is sent
-      await this.put('waiting', now, WINDOW);
-      try { return await this.reply(f, e, rule, key, next, via); }
+      await this.put(pg.second ? 'waiting2' : 'waiting', now, WINDOW);
+      try { return await this.reply(f, e, rule, key, next, via, pg); }
       catch (x) {
         await this.count('answer refused ' + x.label);
         if (x.later) await this.put(key, { ...next, at: p?.at || 0 }, KEEP_PERSON);      // the poll tries again
@@ -263,50 +302,51 @@ export class Desk {
     } finally { this.busy.delete(key); }
   }
 
-  async reply(f, e, rule, key, next, via) {
+  async reply(f, e, rule, key, next, via, pg) {
     const to = { id: e.from };
-    await this.count('tap by ' + via);
+    await this.count((pg.second ? 'second page: tap by ' : 'tap by ') + via);
+    if (rule.via && !pg.second) { await this.send(pg, to, this.opening(rule)); return 'pointed on'; }       // they answered here: the way over, once more
     // `follow`: another page of ours to follow (2026-12-29, Dylan: Close Quarters, not the prompt page). Meta only says who follows
     // the page that writes, so this one is asked for once and then taken on their word: the next tap gets the link.
     if (rule.follow) {
       if (!next.told) {
-        await this.send(f, to, card(rule.not_yet, linkButton('@' + rule.follow, `https://www.instagram.com/${rule.follow}/`), tapButton(rule.not_yet_button, 'CHECK:' + rule.id)));
+        await this.send(pg, to, card(rule.not_yet, linkButton('@' + rule.follow, `https://www.instagram.com/${rule.follow}/`), tapButton(rule.not_yet_button, 'CHECK:' + rule.id)));
         await this.put(key, { ...next, told: true }, KEEP_PERSON); await this.count('asked to follow'); return 'asked to follow';
       }
-      return this.hand(f, e, rule, to);
+      return this.hand(f, e, rule, to, pg);
     }
-    const follows = await this.follows(e.from);
+    const follows = await this.follows(e.from, pg);
     if (follows === 'ask' && !next.asked) {                                     // Meta wants a typed word before it says who follows
-      await this.send(f, to, { text: 'one more thing. type "done" here and i\'ll send them' });
+      await this.send(pg, to, { text: 'one more thing. type "done" here and i\'ll send them' });
       await this.put(key, { ...next, asked: true }, KEEP_PERSON); await this.count('asked to type'); return 'asked';
     }
     if (follows === false) {
-      await this.send(f, to, card(rule.not_yet, tapButton(rule.not_yet_button, 'CHECK:' + rule.id)));
-      await this.count('not following'); return 'not following';
+      await this.send(pg, to, card(rule.not_yet, ...(pg.second ? [linkButton('@' + pg.handle, `https://www.instagram.com/${pg.handle}/`)] : []), tapButton(rule.not_yet_button, 'CHECK:' + rule.id)));
+      await this.count(pg.second ? 'second page: not following' : 'not following'); return 'not following';
     }
     if (follows !== true) await this.count('follow unknown, sent anyway');      // never keep a follower out because Meta did not answer
-    return this.hand(f, e, rule, to);
+    return this.hand(f, e, rule, to, pg);
   }
 
-  async hand(f, e, rule, to) {
+  async hand(f, e, rule, to, pg) {
     const url = rule.link.startsWith('/') ? this.env.BASE + rule.link : rule.link;
-    await this.send(f, to, card(rule.done, linkButton(rule.done_button, url)));
-    await this.count('delivered'); await this.count('tap seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
+    await this.send(pg, to, card(rule.done, linkButton(rule.done_button, url)));
+    await this.count(pg.second ? 'second page: delivered' : 'delivered'); await this.count('tap seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
     return 'delivered';
   }
 
   /** true, false, 'ask' (Meta: they have to write first) or undefined (no answer). */
-  async follows(id) {
+  async follows(id, pg) {
     for (let k = 0; k < 2; k++) {
-      try { const d = await graph(this.env, `${id}?fields=is_user_follow_business`); return typeof d.is_user_follow_business === 'boolean' ? d.is_user_follow_business : undefined; }
+      try { const d = await graph(this.env, `${id}?fields=is_user_follow_business`, null, this.token(pg)); return typeof d.is_user_follow_business === 'boolean' ? d.is_user_follow_business : undefined; }
       catch (x) { if (x.code === 230) return 'ask'; if (!x.later) { await this.count('follow refused ' + x.label); return undefined; } }
     }
     return undefined;
   }
 
-  async send(f, recipient, message) {
-    try { return await graph(this.env, `${f.ig_id}/messages`, { recipient, message }); }
-    catch (x) { if (x.code === 190) await this.put('token dead', 1, 10 * MIN); throw x; }
+  async send(pg, recipient, message) {
+    try { return await graph(this.env, `${pg.ig_id}/messages`, { recipient, message }, this.token(pg)); }
+    catch (x) { if (x.code === 190 && !pg.second) await this.put('token dead', 1, 10 * MIN); throw x; }
   }
 
   // ---- the look every minute, for what no webhook brought
@@ -321,6 +361,7 @@ export class Desk {
       if (await slow(kind)) continue;
       try { await this[what](f, now); } catch (x) { await this.count(`${what} not read ` + (x.label || x.name)); }
     }
+    if (await this.get('waiting2') && !(await slow('message2'))) for (const pg of this.seconds(f)) if (await this.ready(pg)) try { await this.chats(f, now, pg); } catch (x) { await this.count('second page: chats not read ' + (x.label || x.name)); }
   }
 
   async comments(f, now) {
@@ -339,14 +380,14 @@ export class Desk {
   }
 
   /** Taps and typed answers read from the page's conversations. Only while a DM is waiting for an answer, so usually this asks nothing. */
-  async chats(f, now) {
-    if (!(await this.get('waiting'))) return;
-    const d = await graph(this.env, `${f.ig_id}/conversations?platform=instagram&fields=updated_time,messages.limit(3){id,created_time,from,message}&limit=25`);
+  async chats(f, now, pg = { ig_id: f.ig_id }) {
+    if (!pg.second && !(await this.get('waiting'))) return;
+    const d = await graph(this.env, `${pg.ig_id}/conversations?platform=instagram&fields=updated_time,messages.limit(3){id,created_time,from,message}&limit=25`, null, this.token(pg));
     for (const c of d.data || []) {
       if (now - Date.parse(c.updated_time) > HOUR) continue;
       const m = (c.messages?.data || [])[0];                                    // newest first: when ours is the newest, nobody is waiting
-      if (!m?.from?.id || String(m.from.id) === f.ig_id) continue;
-      await this.answer(f, { from: String(m.from.id), payload: '', text: m.message || '', id: m.id, at: Date.parse(m.created_time) }, 'poll');
+      if (!m?.from?.id || String(m.from.id) === pg.ig_id) continue;
+      await this.answer(f, { from: String(m.from.id), payload: '', text: m.message || '', id: m.id, at: Date.parse(m.created_time) }, 'poll', pg);
     }
   }
 
@@ -354,7 +395,7 @@ export class Desk {
   async status() {
     const f = await this.rules(), days = {}, iso = async (k) => { const t = await this.get(k); return t ? new Date(t).toISOString() : null; };
     for (const [k, v] of await this.s.list({ prefix: 'n:' })) days[k.slice(2)] = v.v;
-    return { mode: f.mode, rules: f.rules.map((r) => r.id), comment_webhook: await iso('seen:comment'), message_webhook: await iso('seen:message'), last_look: await iso('polled'), token_refused: !!(await this.get('token dead')), days };
+    return { mode: f.mode, rules: f.rules.map((r) => r.id), comment_webhook: await iso('seen:comment'), message_webhook: await iso('seen:message'), last_look: await iso('polled'), second_page_ready: await Promise.all(this.seconds(f).map((p) => this.ready(p))), token_refused: !!(await this.get('token dead')), days };
   }
 }
 

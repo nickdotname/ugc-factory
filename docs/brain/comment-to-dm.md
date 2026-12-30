@@ -26,6 +26,16 @@ use one word twice. The word must be nearly the whole comment (3 words at most),
 `follow: close__quarters` (2026-12-29, Dylan): the last step before the link asks for Close Quarters, with a button to the profile. Meta only tells us who follows the
 page that writes, so this is asked once and taken on their word. Without `follow` the worker really checks the prompt page, as before.
 
+## Close Quarters sends the link (`via`, 2026-12-30)
+Meta lets only the page that was commented on write first. So with `via` our DM is a button that opens a chat with @close__quarters; they text it the word, and
+**that page really sees whether they follow it**: follower → link, anybody else → "follow us first" with a button to try again. `posted: [from, to]` keeps a rule to posts
+published in that time, so one word can work differently on two videos (the first try: Thursday's road video against Wednesday's pizza one).
+- Needs, both only Dylan can do: `instagram_manage_messages` on the token in the `IG_TOKEN` secret, then `cqdm` → `deploy`; and in the Instagram app of @close__quarters message
+  access for connected tools switched on (Meta says "disabled access to Instagram Direct Messaging Outside of Instagram App" until then).
+- Until both are there `second_page_ready` on `/status` is false and the rule is passed over: the next rule with the word (the simple version) answers.
+- It is the band's own inbox: only the bare word, or somebody already in the flow, gets an answer. Nothing else is stored or answered.
+- Counts: `dm sent, via`, `second page: tap by`, `second page: not following`, `second page: delivered`, against `dm sent` and `delivered`.
+
 ## Switches
 - `mode`: `test` answers only `testers` (it ships like this), `on` everybody, `off` nobody.
 - Whole thing off: `cqdm` workflow, `off`.

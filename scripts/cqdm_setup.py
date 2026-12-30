@@ -24,6 +24,9 @@ NEEDS = {'instagram_basic', 'instagram_manage_comments', 'instagram_manage_messa
 class No(Exception): pass
 
 
+CQ_ID = '17841467020770402'                     # @close__quarters
+
+
 def ask(method: str, url: str, key: str, body: bytes | None = None, kind: str = 'application/json') -> dict:
     req = urllib.request.Request(url, data=body, method=method, headers={'Authorization': 'Bearer ' + key, 'Content-Type': kind, 'User-Agent': 'cq-setup'})
     try:
@@ -120,13 +123,22 @@ def check() -> int:
         mine = [f for x in fb('GET', uid + '/subscribed_apps', page_key()).get('data', []) for f in x.get('subscribed_fields') or []]
         print('meta: the page %s' % ('sends ' + ','.join(mine) if mine else 'is not subscribed yet'))
     except No as no: print('meta: %s' % no); bad += 1
+    try: fb('GET', CQ_ID, page_key(), fields='id'); fb('GET', CQ_ID + '/conversations', page_key(), platform='instagram', limit='1', fields='id'); print('second page: the first key opens its chats too')
+    except No as no: print('second page, with the first key: %s' % no)
+    if os.environ.get('CQ_TOKEN', '').strip():                                   # the page that checks who follows (rules.json `via`)
+        try:
+            k = os.environ['CQ_TOKEN'].strip(); d = fb('GET', 'debug_token', app_key(), input_token=k)['data']; lack = NEEDS - set(d.get('scopes') or [])
+            print('second page: token valid %s, our app %s, %s' % (d.get('is_valid'), d.get('app_id') == APP_ID, 'missing ' + ' '.join(sorted(lack)) if lack else 'has what a DM needs'))
+            mine = [f for x in fb('GET', CQ_ID + '/subscribed_apps', k).get('data', []) for f in x.get('subscribed_fields') or []]; print('second page: %s' % ('sends ' + ','.join(mine) if mine else 'is not subscribed yet'))
+            fb('GET', CQ_ID + '/conversations', k, platform='instagram', limit='1', fields='id'); print('second page: its chats can be read')
+        except No as no: print('second page: %s' % no); bad += 1
     return 1 if bad else 0
 
 
 def deploy() -> int:
     acc, zone = home(); there, tag = tag_of(acc); script = '/accounts/%s/workers/scripts/%s' % (acc, WORKER)
     dev = 'https://%s.%s.workers.dev' % (WORKER, cf('GET', '/accounts/%s/workers/subdomain' % acc)['subdomain'])
-    secrets = {'META_APP_SECRET': os.environ['META_APP_SECRET'].strip(), 'IG_TOKEN': page_key()}; code = (ROOT / 'cqdm' / 'worker.js').read_text()
+    secrets = {'META_APP_SECRET': os.environ['META_APP_SECRET'].strip(), 'IG_TOKEN': page_key(), **({'CQ_TOKEN': os.environ['CQ_TOKEN'].strip()} if os.environ.get('CQ_TOKEN', '').strip() else {})}; code = (ROOT / 'cqdm' / 'worker.js').read_text()
     if there and tag not in (None, TAG): raise No('%s is at an unknown step: nothing touched' % WORKER)
     body, kind = upload(code, 'https://' + HOST, secrets, tag != TAG); cf('PUT', script, body, kind); print('worker: up')
     cf('POST', script + '/subdomain', {'enabled': True, 'previews_enabled': False})
@@ -144,6 +156,9 @@ def deploy() -> int:
         fb('POST', APP_ID + '/subscriptions', app_key(), object='instagram', callback_url=base + '/webhook', fields=FIELDS, include_values='true', verify_token=verify_token(secrets['META_APP_SECRET']))
         fb('POST', rules()['ig_id'] + '/subscribed_apps', page_key(), subscribed_fields=FIELDS); print('meta: webhooks on for this page (%s)' % FIELDS)
     except No as no: print('meta: webhooks not set (%s). The look every minute does the work' % no); bad = 1
+    if secrets.get('CQ_TOKEN'):                                 # `via`: @close__quarters' messages too. Without them, or without its leave, the worker keeps to the simple version
+        try: fb('POST', CQ_ID + '/subscribed_apps', secrets['CQ_TOKEN'], subscribed_fields='messages,messaging_postbacks'); print('meta: messages on for the second page')
+        except No as no: print('meta: the second page is not on yet (%s)' % no)
     cf('PUT', script + '/schedules', [{'cron': '* * * * *'}]); print('worker: looks every minute')
     print('mode: %s' % rules()['mode'])
     return bad
