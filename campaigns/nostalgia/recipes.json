@@ -4862,6 +4862,47 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_corner_318584.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "corner",
+   "seed": 318584,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "t0": 64.8253,
+    "t1": 80.6623,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "bl",
+    "land": 13.2373,
+    "what": "don't blink"
+   },
+   "knobs": {
+    "room": "bedroom",
+    "corner": "bl",
+    "line": "don't blink",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "print": "eNp11F1P21YYwPEEsfv6wKTtjpyT0HX0Bh87kJVJxI4daJm0xnGC2DSteeWlSKXBIWhDKoOQQLnjdQWuxtqkpbtqWQOX63iJ2TWT4CNM+wx7jhOSMKnRUeT4iRL/8j+xEFUFWBGVRNxkdL50bxVeqinFF1V+78FHrrBiJJEeJkOpP26n4KTO3u/OeiJrRCF6SDHCekqkEsE8wZ0E8SK9z9luNNnammw3OKyJnHVsh4VcbATnHdTehnCgOrJVRrIDE54SKvCYwJd/jmMuSecHjW5Dc/Exxae5KPHHComQMYxX72yoE4O50QVzrzjnSZztZ8SljYMfC+Zy6Wy7bG4VDpZLQspvrS7mGsueDqwKc359TvRFxeOv8Lk4qC+MED1JvmlwRZhr/cqlVFywvOCCi0dXLjtztTVhbwt7iaxRW8Vib3SxkQw/jAXjEXN5cMpNNck/2Z1mLtUXcMnEHywkwkYGr9zL6LN+cF3sFR/fSlzuZ1yLudL4gblcMF+b5l7h4GnxyuVn1cZWTwd24Vj9SRQC4n6P48gZUhJJAr3A1QEuVY+46QNwRdeoQq9cLFa111UUtuq9bA29WnqJzeplv9YLY0LhIUjQS455cMytQa846yVNqtBLJmFwJY1hx9rdjdCEfwp6bW1OfKb/9TbTupg/mCmb2+/O9kxzG1y1Xn4Fnmd2/+6BXn3KrJPedx4P4GNlJLQ+zXqNVXqp+mO3YLmyVLzmkmouVHfJrJfN4Wb7EDtJfYSQVHfZOBeVMMDgcyjbhxR6aSLV+HCwOw69wCW5ZGfI6jXFzfdP6RNqenSh9Cw38Ynv7M1wcz5fmilfbBdMcL1ivZRYSLH+YspkWBn/5aRnhR0/aiFftx7d5t5e9aLfpt53WPsQesE+7NaYK3itF/p/LzuSG3px4IIRsltkcMEIdaLKyHJRylPLJU96eMOtxflw7Ca45HnVJ7tkIR4sJJMLCS77hZF4IKaHFopL6SfMNd28kS+Nly+2Nsydsvls8+BpQWd/fL8w36eDa2b33OqlP2kF1/mX9KjSK54UHs6975ir9vqAq9rLW7k5tNgcCMkCZ9XBvU2cw0m89ioZRpJgq/cCF3KAjPVCWKGpWzjqplE+HO2KB9opuKSPqTPuKyTD2QQ3f1ePR0TotbmYAJf5ZqR5ffoEXK9y5R2z/HMOeunxkB619iHrtXLUMUcDbuV75vqz3ivU2KviMphLrblQJ7Z6OakXNfSquKoXT7wQC1VHksA5COqtuSjhBQL3jk6MFdnw0LQahF7BrrjWXukVFOK+YjKTS3NGfzoRERLgWkrMfqoc7k5/tJ5/N16+fLlwuGMebuZYL3hocOtRYUP6LBcJiD7LddToelhxqTVX9roL113cB10SoOou7EC1kazwMUGWKXYGOOyXf+3jnvdrWSkc64pFb8pBVU61B/l2vTQy9XwIrd6ZDD0aSo+uby7l5weK/5ovw8svTr67+Of16eVv8Fwq/fDiPx218II=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "menu": {
