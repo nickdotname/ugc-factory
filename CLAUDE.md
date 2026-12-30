@@ -26,8 +26,8 @@ Everything about the Close Quarters engine (accounts, renderers, the nightly stu
   unprocessed footage there; every such render must pass the face check (`studio/facecheck.py`, else it is dropped);
   no captions or on-screen text presenting it as "us" beyond the normal song credit.
 - **No engagement bait** (no "comment X", "tag a friend", like-asks). First comments credit the song only.
-  Exception (Dylan, 2026-12-30): the vacuum, mower and plow posts of @algorithm.races say "comment CLEAN UP" in caption and first
-  comment, because a DM really sends the game (`ask` in `cqdm/rules.json`, only while that rule is on).
+  Exception (Dylan, 2026-12-30): the vacuum, mower and plow posts of @algorithm.races say "comment CLEAN UP" in the caption and in a
+  second comment under the song credit, because a DM really sends the game (`ask` in `cqdm/rules.json`, only while that rule is on).
   One exception (Dylan, 2026-12-29): the prompt page (was @grip.tape.thoughts) may say "comment WORD" when a DM really sends what was promised.
 - **No copyrighted film/TV edits, no ripped YouTube, no game footage we didn't record.** Footage is public
   domain (pre-1931 films, NASA, Prelinger, CC0 Commons) or our own (Rocket League clips, Nick's NYC clips).

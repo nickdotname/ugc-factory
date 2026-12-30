@@ -28,3 +28,19 @@ def test_only_these_videos_on_this_page_and_only_while_it_works(tmp_path):
 def test_the_hook_stays_first_and_the_song_stays():
     out = with_offer(CAP, "LINE").split("\n")
     assert out[0] == "same mower, same grass" and "LINE" in out and out[-1].startswith("\N{HEADPHONE}")
+
+
+
+def test_two_comments_go_out_the_song_then_the_game(tmp_path, monkeypatch):
+    from src.publishers import instagram
+    from tests.fakes import FakeResponse, FakeSession
+    from tests.test_publisher_instagram import happy, make, request
+
+    monkeypatch.setattr(instagram, "offer_for", lambda *a: ("line", "the game"))
+    session = happy(FakeSession())
+    session.route("POST", "/media-9/comments", FakeResponse(200, {"id": "c"}))
+    publisher, _ = make(tmp_path, session)
+    publisher.create_post(request(first_comment="the song"))
+    publisher.publish_due()
+    said = [c.kwargs["data"]["message"] for c in session.calls if c.url.endswith("/media-9/comments")]
+    assert said == ["the song", "the game"]

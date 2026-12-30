@@ -692,11 +692,12 @@ class InstagramPublisher(Publisher):
         # The comment shares the caption's five hashtags (held posts made before the cap moved here included).
         _, comment = cap_post(strip_asks(str(item.get("caption") or "")), strip_asks(item.get("first_comment")) or None)
         offer = offer_for(item.get("channel_id"), str(item.get("caption") or ""), str(item.get("id") or ""))
-        if offer:
-            comment = offer[1]
-        if comment and item.get("media_id"):
+        # The song first, then the game (Dylan, 2026-12-30: both, as two comments).
+        for message in (comment, offer[1] if offer else None):
+            if not message or not item.get("media_id"):
+                continue
             try:
-                self._call("POST", f"{item['media_id']}/comments", {"message": comment})
+                self._call("POST", f"{item['media_id']}/comments", {"message": message})
             except PublishError as exc:
                 # The post is out; a missing comment is not worth failing it.
                 self._log.warning(
