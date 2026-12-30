@@ -10499,6 +10499,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_wash_858230.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "wash",
+   "seed": 858230,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 25.8,
+    "land": 14.7,
+    "rows": 10,
+    "row_s": 1.52,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "fans",
+    "colours": "terracotta",
+    "line": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNrNk0Fu2kAUhu9Q5QJxcLO3HZS1x4m7bicBJVlVnuACq6o2Epiu2jFqIEtPFkm2M0ewuQHTE0A4QU7RN7YBIxV1UylIT0//vHkzT5/+GRnxLGJyyF+ehPxFRZvy6yTtMNF50GomslQ4FrpwDFSDsB3IOoKch50XoaKEU+iagS17rVXzyaoNtk5QcapocFY95pFmgLDypXaovTtEdYIMJYwjTe0Wuba+GQTCVqmxvtblFFnlumPZIEmhMhRQDFzSa5LYhwjiayq6STYKA9cjriejZDoR4RnacOWwGy6rwnX6tTqR6Du5nAoXdm+d/8zFdnINeTZmRf/0ni+f+HScyBA/TLi8T+VEXYVPvVH756gd9HwvxDBlyy+irFxx6XZ4UOHSV20lV/jGXKp/wwX65TldPvPfj4nq/J7K/EjaZTAO1z/hOr69EfJH6ReuX2RtWvHLLLnO/+IXOahwHX/eEy45EUuYAkWIO1imswFMpOyKpv141qfiS7z6yAa5JMTe5jIrfr3/iCp+xerxr1++bepvzzXr8mzASq42Be9EywvOPebHcYvAd2YtkjQIdQlrEtogaxZ4h+GWX2iv/NrFFfu9kqsZAFHSJNwn7EbMo3Te5a9RNuskMdQ/BFBcwD3fCrPwYiwWkdgvrqsNV++Sthr/4FI4HfYa5VyQ+2w+zAAK4g9NlPRL",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
