@@ -166,7 +166,7 @@ class Film:
             if a <= t < b: T(510, y, w, 62 if y < 1000 else 56, (255, 240, 120) if y > 1000 else (255, 255, 250))
         if t >= DROP:
             for c in s.words():
-                nx = min([w[0][1] for w in s.W if w[0][1] > c[0][1]] + [c[-1][1] + 1.]); e = min(nx, c[-1][1] + 1.)
+                nx = min([w[0][1] for w in s.W if w[0][1] > c[0][1]] + [c[-1][1] + 1.]); e = min(nx - .02, c[-1][1] + 1.)
                 if c[0][1] - .02 <= t < e: w = ' '.join(a for a, b in c if b <= t + .03); full = ' '.join(a for a, _ in c); T(510, 400, w, min(76, int(900 / (len(full) * .602))), (255, 236, 90))
         return np.array(p)
 

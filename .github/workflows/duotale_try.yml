@@ -1,11 +1,12 @@
 # Draws the pictures of a little story (studio/duotale). Runs only on pushes to duotale-try; the first line of the commit message says which: "draw mall 0-733".
-# Two machines. The pictures are artifacts; nothing is posted.
+# Two machines draw; "film mall RUN" puts an earlier run's pictures together and leaves the film on the branch duotale-out. Nothing is posted.
 name: duotale-try
 on:
   push:
     branches: [duotale-try]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 concurrency: {group: duotale-try, cancel-in-progress: false}
 jobs:
   draw:
@@ -29,3 +30,19 @@ jobs:
           for p in glob.glob('out/*.png'): cv2.imwrite(p[:-4]+'.jpg', cv2.imread(p), [1, 96]); os.remove(p)"
       - uses: actions/upload-artifact@v4
         with: {name: "draw-${{ matrix.half }}", path: out, retention-days: 2, if-no-files-found: error}
+  film:
+    if: startsWith(github.event.head_commit.message, 'film ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {M: "${{ github.event.head_commit.message }}", GH_TOKEN: "${{ github.token }}"}
+        run: |
+          set -eo pipefail; bash scripts/apt_install.sh ffmpeg; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy scikit-image pillow soundfile
+          read -r F R < <(python3 -c "
+          import os,re; w=os.environ['M'].split('\n')[0].split(); assert re.fullmatch('[a-z]+',w[1]) and re.fullmatch('[0-9]+',w[2]); print(w[1],w[2])")
+          gh run download "$R" -R "$GITHUB_REPOSITORY" -D dl; mkdir fr; mv dl/*/*.jpg fr/; ls fr | wc -l
+          python3 studio/duotale/shoot.py "$F" --film fr "/tmp/$F.mp4"; ls -la "/tmp/$F.mp4"
+          cd /tmp; mkdir o; cd o; git init -q; git checkout -q -b duotale-out; cp "../$F.mp4" .; git add -A; git -c user.name=ugc-factory -c user.email=ugc-factory@users.noreply.github.com commit -qm "$F"; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" duotale-out

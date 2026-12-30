@@ -85,7 +85,7 @@ class Film:
     def runner(s, who, t, x, y, z=0, ph=0, **a):
         w = 2 * PI * 2.33 * t + ph; k = np.sin(w); return who.pose(at=(x, y, z + .05 * abs(np.cos(w))), **{**dict(walk=w, stride=1.25, lean=.55, bob=.02, hands=((.30, -.30 * k - .12, 1.02 + .10 * k), (-.30, .30 * k - .12, 1.02 - .10 * k)), grip=('hold', 'hold'), face=dict(lid=.7, smile=1, jaw=.45 + .3 * np.sin(6 * t + ph), brow=.5, sad=.2)), **a})
     def run(s, t, u):
-        q = t - B[1]; y = 26 - 8.2 * q; px = lambda y: .8 * np.sin(.25 * y); o = [s.land, s.runner(s.r, t, px(y) - .55, y), s.runner(s.b, t, px(y + .5) + .55, y + .5, ph=1.3)] + [coin((px(v), v, 1.0), t) for v in np.arange(6, y - .8, 1.6)]; return o, ((px(y - 3.2) + .3 * np.sin(2 * t), y - 3.3, .75 + .25 * u), (px(y), y, 1.25), 50), s.SUN, (SKYT, .72)
+        q = t - B[1]; y = 26 - 8.2 * q; px = lambda y: .8 * np.sin(.25 * y); o = [s.land, s.runner(s.r, t, px(y) - .55, y), s.runner(s.b, t, px(y + .5) + .55, y + .5, ph=1.3)] + [coin((px(v) + sg * 1.15, v, .95), 0 * t + .3, .8) for v in np.arange(6, y + 9, 2.4) for sg in (-1, 1) if v > y - 1.3]; return o, ((px(y - 3.2) + .3 * np.sin(2 * t), y - 3.3, .75 + .25 * u), (px(y), y, 1.25), 50), s.SUN, (SKYT, .72)
     def hop(s, t, u):
         X = np.array([0, 4.6, 8.8, 13.4]); Z = np.array([0, .7, 1.5, 2.3]); g = lambda v: (float(np.interp(v, range(4), X)), float(np.interp(v, range(4), Z) + 1.5 * np.sin(PI * (v % 1)) * (v < 3))); o = [s.isl]; w = u * 2.75
         for who, d, y in ((s.r, 0, -.35), (s.b, -.38, .35)): v = max(0, w + d); x, z = g(v); air = np.sin(PI * (v % 1)); o.append(who.pose(at=(x, y, z), yaw=PI / 2, lean=.3, hands=((.40, -.25, 1.25 + .5 * air), (-.40, -.05, 1.25 + .4 * air)), grip=('open', 'open'), legs=((.11, -.42 * air, .07 + .22 * air), (-.11, .40 * air, .07 + .10 * air)), face=dict(lid=.7, smile=1, jaw=.6 * air, brow=.5)))
@@ -149,7 +149,7 @@ class Film:
                     n = int((t - a) * 30) + 1; d.rounded_rectangle((90, 1200, 930, 1400), 26, fill=(16, 20, 44), outline=(236, 240, 250), width=7); d.rounded_rectangle((120, 1160, 262, 1236), 18, fill=c, outline=(236, 240, 250), width=6); d.text((191, 1198), p, font=f(44, False), fill=(255, 255, 255), anchor='mm'); d.text((134, 1318), w[:n], font=f(60, False), fill=(255, 255, 255), anchor='lm')
         else:
             for c in s.words():
-                nx = min([w[0][1] for w in s.W if w[0][1] > c[0][1]] + [c[-1][1] + 1.0]); e = min(nx, c[-1][1] + 1.0)
+                nx = min([w[0][1] for w in s.W if w[0][1] > c[0][1]] + [c[-1][1] + 1.0]); e = min(nx - .02, c[-1][1] + 1.0)
                 if c[0][1] - .02 <= t < e:
                     shown = [w for w, b in c if b <= t + .03]; q = t - c[len(shown) - 1][1] if shown else 0; tx = ' '.join(shown); px = min(118, int(118 * 860 / max(1, f(118).getlength(' '.join(w for w, _ in c))))); big(345, tx, px, (255, 240, 120), (255, 120, 20), 1 + .14 * np.exp(-q * 16))
         big(1478, "Won't Be the Same Again · Close Quarters", 30, (255, 255, 255), (220, 230, 245), 1, 5)
