@@ -11163,6 +11163,108 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_lift_477089.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "lift",
+   "seed": 477089,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "rose",
+    "floor": "checker",
+    "way": "left",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNpjYMANmI2NlJQUhY2AFJpMkKsKArm7loQj0LKqdASqrtjejUA7ujuAqANM7oBxIejkbBi3p3N5V/rJVeU7ZpVv75m5rHaVs7FSiLOSs6mLoYqLswEDA6MgEDAAEdmANv7ageqvFTMrkP21He6v2R3LqzsGr7/aUfwFdOoOIuNrdseQji90f7VXIPtrai71/SUopAQHggJE+6syfRqSv2Z0AR2M11+zscXXrHQaxhejoDHYU8aGghTEVwdJ/lrRUUFMOhQccH91dU5Hzl9d5UTF1+D3F6H46sBdbiyrId9fACCs3tk=",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_lift_946158.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "lift",
+   "seed": 946158,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "mint",
+    "floor": "checker",
+    "way": "left",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrV1NFtwjAQANCgLoDpBKRdoHEGqEomoDBL1QkQ6QSpGQDb4T92wj/EbgaosgI71GlLfEBTQcQHnE7yxV9+urs4TnPcYM91+7eeOZwOgjFba5t5uQBZlJuPclP85KdOJY1zbTJTOpbKprD1rPqUdU3mMkuoqUmq33jpP+HxEPvB6M4f+Y/Vu6oXdJ320dZVAFesDA24kpcGVwpdy7XccT0PzuhCPbcOhNq7sv1+SeiKQuASwCVUSC7Xlf3h2u8XB/16j+hV9Mu68v/3azuHYkLmrHa9kl9XcMb96iD8jcIPqPV+HeGi0DUNlXUJGfKrcXEK9iuJCDv8b7DDOQyC8YW5FGfWRahsnMPtTeVaMeOtXdjDJtz7E1xft1u3yw==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "talk",
+   "file": "talk_s07_lift_681680.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "lift",
+   "seed": 681680,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "grid",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrV09ENgjAUBdAaF7A6gZ1AqRvQWRzBGBdAcABeywK+bgAuZwtKCYnGFj7qzUsLHyQ9uYWQz1nyhLHtJjEbWdBhzmXuBlR+d6PfQS3toroBuGBTfZ/6UdX9a/chVigOqRCpXc3s7LnsCVYkPFNdyrlkVga42ofZXXTN+lAa4NKDvjIoAvoC/XKJeFx66JJHWUzpa06XuXu8RfE9DbiHI5dZvV0SnEv8gQtv/n1F6UJ5+q0vHP1fsbuKq3Mp8O6L23i5njQ4U9k=",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
