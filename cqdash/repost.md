@@ -7,7 +7,7 @@ For each one you want: download the video (the link), post it from @close__quart
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
 | 1 | algorithm.races | Subway Maintenance | 101980 |  |  | - | vacuum bedroom · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4) |
-| 2 | rotation.illusions | Evil Close Quarters | 52854 | 3 | 4 | - | spinodd duck · day · scatter | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-26/3433f11c-5ceb-4ad1-a84a-4440b5e67f46.mp4) |
+| 2 | rotation.illusions | Evil Close Quarters | 54282 | 6 | 4 | - | spinodd duck · day · scatter | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-26/3433f11c-5ceb-4ad1-a84a-4440b5e67f46.mp4) |
 | 3 | algorithm.races | Full Ride | 49725 |  |  | - | plow square · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4) |
 | 4 | digital.petri.dish | Evil Close Quarters | 17223 | 1 | 4 | - | satisfy groove · scoop · mint · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-28/f61e1d63-d85f-432e-9a3a-f7c0bd2eb36c.mp4) |
 | 5 | psychedelic.station | Myth of Sisyphus | 1588 | 13 | 6 | - | tripintro seconds · Family dinner / the roast is staring · sky | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-26/7c3a6b26-26da-44c9-92a7-0d84e11ad32c.mp4) |
