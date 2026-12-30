@@ -9048,6 +9048,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "full_ride",
+   "file": "full-ride_s03_playtest_702965.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "playtest",
+   "seed": 702965,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "one thing changes every blackout",
+    "answer": "mug, record, guitar, lamp",
+    "trial": true
+   },
+   "knobs": {
+    "test": "blackout",
+    "colour": "plum",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNorKXcvQUJp5eGpaUAUlpruXlLmngJEae4pIKmIkIqK0u72HUCy3b20USU0NbzNIxXITi2PMA5xC8kqn15R3toR1tZZOX1GJtTA6unIhqdUpx3PaV8xp3R5ZFhpmfv2qBXXI2bdiJu21dO1JCflmFfqtJzk6z4pS6NKd0S3lrqHnshuBTJ2xLRvCw8uNQ/eFtO+I7r0RnfoFm+XLd6hN7qByqafyGkHoh3VbUCVUPXRbTuyWxlQAKOSkZCSkTIIGTACuYICjIKKgkCSYaiBkkEcX9ujyY8vgv5KHSh/hY/6ixx/ldLeX8tCMxH+8k5Nn0UXf6WHU+CvzFF/UddfAJcrvFo=",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -9367,9 +9402,9 @@
     "blackout"
    ],
    "colour": [
-    "mustard",
-    "coral",
-    "mint"
+    "teal",
+    "plum",
+    "olive"
    ],
    "credit": [
     "persistent",
