@@ -408,6 +408,16 @@
     "left",
     "right"
    ]
+  },
+  "crush": {
+   "who": [
+    "octopus"
+   ],
+   "palette": [
+    "candy",
+    "ember",
+    "neon"
+   ]
   }
  },
  "nightly": [
@@ -11329,6 +11339,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_38.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_crush_480199.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "crush",
+   "seed": 480199,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 34.1162,
+    "land": 19.4,
+    "who": "octopus",
+    "blows": 15,
+    "gravity": 1000,
+    "split": 2.75,
+    "tally": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     5,
+     9,
+     14,
+     26,
+     58,
+     121,
+     210,
+     396,
+     798,
+     1024
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "who": "octopus",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNq9lc9PE0EUx2eQxHjb94oGb7szLRpPZX+YeCu7s6AxJsTuUpRLQ1uglBBIqpHIUWoED15oY+KVGm+e0KNX/wOM/4D6V/hmty1t/BGNxMlm8+bHvnnf+bw3y9gPjcNwT+aHZlByg6emtEMUUuZB276gcQCUBU6DwTxnBg9mEKVr+0g2Qykc11FeMZmKIs8pQO3R2oP9RnVtsbYFbDyM6vVOpxRVQ+1+wlNxqCKXGcluBk8e9k/tj3SBtOWprgIk+4LWZWkhxTJnoHXp9ZOLNIKkK8gyA9svOMtkta6mW2zs+sod6Gp35vq6XBUvqMg7S11jYrinCr/idarL8WUKxSFdudk0DH4xRKnirTQkHi07ztyiyGtbXC/RUdR26gmveqorJl5PS1GU6Mq4Z89rVNdKeZik+KkuzQtGeFXLNCKJEZicX96hr1CkvPj7t8TLlSmvjeejvIbzcEEVz1IXQTn1wGF1W/yGF6WT5hVIih9kNuVl28gQrdws8apWMpSQLCNrFUW8fB/BhGCux2tvv0FV9n/qSwgpzH5nXC1U1UDWSH35oVdZdee1Lq+MmCsKC70yR9slrK1t5JaLMqT1/No+N5BnVMILPn7AYV5B5P2f+rIQrIGHc1Zlyk5NYwxmLtH1BjRpjEP38e7rz7tHVaDxvfp662Sz9Wn98C74V0utN5vtr5uHL2M/F+zdu092+8vSk1A1b8THBxudbxvHz6KmC92llXevdroHK8exZV6IuncenjSiw1uRRTFMBke3m92bwXQSiUEhIcDf6Crq9ZxqCk19EQKANSHsAa/zYvmK3XNIGGzoH1rvNuCD86RkMyDpch2ECZSZmqsBuiuyaOoC5MmbYYbTdgbSV/oHYUIyBTita1PkgSfOrTyH7FTiEzjQgdLKdDvWDwPS8kj36jWUhsG+A8W7tjc=",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -11932,6 +11997,16 @@
    "turn": [
     "left",
     "right"
+   ]
+  },
+  "crush": {
+   "who": [
+    "octopus"
+   ],
+   "palette": [
+    "candy",
+    "ember",
+    "neon"
    ]
   }
  },
