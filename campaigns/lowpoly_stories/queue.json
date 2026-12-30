@@ -1,135 +1,115 @@
 {
-  "generated_at": "2026-12-29T12:51:21.105725Z",
+  "generated_at": "2026-12-30T09:33:25.409790Z",
   "items": [
     {
-      "id": "4559b594-5bf2-410a-b0ee-2590fa945dfb",
-      "scheduled_for": "2026-12-28T16:09:00-05:00",
-      "rendered_at": "2026-12-28T09:35:49.168535Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-28/4559b594-5bf2-410a-b0ee-2590fa945dfb.mp4",
-      "caption": "in this town rock paper scissors is the law and the loser has to do it\n🎧 Talk – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
+      "id": "24210658-a2ed-441e-929d-81a54ccc376d",
+      "scheduled_for": "2026-12-30T12:29:00-05:00",
+      "rendered_at": "2026-12-30T09:33:25.409790Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-30/24210658-a2ed-441e-929d-81a54ccc376d.mp4",
+      "caption": "you can still see the dog from the hill\n🎧 Evil Close Quarters – @close__quarters #whatif #physics #storytime #3danimation #shortstory\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.385,
-        "anchor_y": 0.446,
+        "anchor_x": 0.411,
+        "anchor_y": 0.452,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-caa429d8-0cec-45c2-8242-6bc690a7fe15",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T12:29:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ce95e08f-8dc2-4784-b9d1-bbaaa4589134",
-      "scheduled_for": "2026-12-29T12:29:00-05:00",
-      "rendered_at": "2026-12-29T09:45:11.719677Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-29/ce95e08f-8dc2-4784-b9d1-bbaaa4589134.mp4",
-      "caption": "somebody already pulled it\n[in this town] [story time] [short story] [3d animation]\n🎧 Passage (Waiting) – @close__quarters #inthistown #whatif #animation #storytelling #shortfilm\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.666,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "passage_waiting",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-05244d60-fb5d-4875-a213-67c500e65bc1",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T19:49:00-05:00"
-        }
-      ],
+      "cover_at_ms": 18500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "7fdaa813-cf46-42ec-909a-5a61acef8b8a",
-      "scheduled_for": "2026-12-29T16:09:00-05:00",
-      "rendered_at": "2026-12-29T09:45:11.719677Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-29/7fdaa813-cf46-42ec-909a-5a61acef8b8a.mp4",
-      "caption": "he had forty words left and used three to ask if i was okay\nin this town · story time · short story · 3d animation\n🎧 Recess (Rewind) – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
+      "id": "f1cd479a-53da-4b86-9591-42d105ef35a9",
+      "scheduled_for": "2026-12-30T16:09:00-05:00",
+      "rendered_at": "2026-12-30T09:33:25.409790Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-30/f1cd479a-53da-4b86-9591-42d105ef35a9.mp4",
+      "caption": "in this town, sound moves at walking speed\nwhat if · animated story · narrated story · story with a twist\n🎧 Prologue: Before – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.36,
-        "anchor_y": 0.683,
+        "anchor_x": 0.66,
+        "anchor_y": 0.387,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 14500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7a1bdae7-51a7-4077-8c4d-9bca3f6ff78b",
+      "scheduled_for": "2026-12-30T19:49:00-05:00",
+      "rendered_at": "2026-12-30T09:33:25.409790Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-30/7a1bdae7-51a7-4077-8c4d-9bca3f6ff78b.mp4",
+      "caption": "day five. sixteen cents\nwhat if · animated story · narrated story · story with a twist\n🎧 Recess (Rewind) – @close__quarters #whatif #physics #storytime #3danimation #shortstory\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.632,
+        "anchor_y": 0.515,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -147,21 +127,11 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "cover_at_ms": 13500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5d54fffe-bce7-4757-92ed-10c001d58d9d",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:29:00-05:00"
-        }
-      ],
+      "cover_at_ms": 15000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
