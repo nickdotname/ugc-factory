@@ -11394,6 +11394,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03-s04_escape_447343.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03-s04",
+   "style": "escape",
+   "seed": 447343,
+   "window": [
+    86.36,
+    131.05
+   ],
+   "plan": {
+    "t0": 20.651,
+    "t1": 68.017,
+    "drop": 27.209,
+    "rings": 1700
+   },
+   "knobs": {
+    "ink": "ember",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqtlM9P40YUx8dQltLT2EbqFU/s/LjhsR0a9rIxKGi3l2InG6S9tFjJhj216ywV5dIKs/l1aSVMKZw3duDYU5L/oH9V38zkB6rUVv1hPVnvzZtM3me+7xkr0tbcsCJpqmxy0xTJnPtz0yg38Jmzqe1tzlbcTXNPp3u66Qpfw0jCLIQ9KiFGrekT2AwpS5Nl1YKU9hGkTIwQ7IQXnCaj+bMqUwUvIvbXi2CFVzLfKsrWZAlLcI6EZYbA3rJkWmrZ5mappq16DjnOkmODeLZ6XCRhjrZzNISVHRrlvbjgx3kvytGo4CW7UfoiSkoe85/G00E6HcQQDsG/oGiVQjjcDcetDtH3a0ed8ZsQUo2yDM8IUqXg/TaCCzh9labPg1jntUu4A36e+gJLwu6n9K1BZhhQ/FrGI8sLgILL2gJZBRZTk9DfPWUiL29tnYaGuTiDsZQiItIbnKt7KlLDp1eMCyGW/SQcH3VAr9oh5ql49APjYpVtBOnnyc27avfsfcMw4wKE15Pz6/QF47osBNe74XUpuMzTt3CNeZdZDhgzcO1Bjgbs8jPAdegQzyCHtmpSziWMquhfPdrjYN2lGGlbiBg+VDgsRY1n0EtkehdDbRPQK9tc6CW4hF4zrvOE6bXgev7/cP1VH+7M+zD3p334c8mf9WH/xtKQtmb+Ua9Wx3Jq1jaa6fU9kmX87VdY6NVlXGljCz3mkj9ecrW30JJL16APBReMBuZ9yLn4NPI+1HgfYoXrJanUNxj2M5Z1q1m3asAKWlGCphO+dIJG0f0SeQeOZ2e8HSdsFvETeybWEzs8VmSuF9fO8fctkan6xDuopFf7lr1vfdYdj+rtV/3RT4CFRnf9D1EmuXu4uax1Bw/JL3W0XknubscPt+BHgWoW6vF3rfisHr0u+s1i2KpErQr8rx9k3UbWrzl+LeuCZj6r0+Vvcqgrrs4oPF0p64uho7DyhRjPFUBjXHxUvcqMi81poX7Fz2fBmp3eng17lQue6g7uJ9M+hPxXMlrNTKa9+BsJrWhML+C6b7U9GfPxYly9etLvdd7NuKKT+pLrdRHC/8hFXENk2Qo4VcPlxvY3iku9+OFXJy8F18VJZdg/SxjXAfMH/cn0/rfpLYTxeW/yqwXzZdlW+83ROO3C91D04YdBf/QjAr0IiLtRF3qJb5PgOv2aX+yaHjadve1/OPP4kS9lfgel3oqU",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
