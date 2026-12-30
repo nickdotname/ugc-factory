@@ -7796,6 +7796,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_plow_778684.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "plow",
+   "seed": 778684,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 121.78,
+    "land": 14.17,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "right",
+    "steps": 416,
+    "at_the_line": {
+     "greedy": 1.0,
+     "rows": 0.997,
+     "bounce": 0.791,
+     "spiral": 0.493
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "fuel",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrF009v0zAUAHD1IyyfgCa9cSI2H2CLPSS4rX3WOHBApU65olEHuG6JKzYu26S1Ay4chtKVG39Eyw1tYyR3EHUvHLdlX4ADTtYt0zRgQqhI1pMs2c/v52cXLhmFX42iBTVGgcFtq1CCui9c320EdX6fNbuJ2o+bzw/VQdJ62VYHw962p6P62m4+S4Y/YrGkooGSqyCEdOcYVDFysFyMo0Hc3oz7g9hrtZMkUXt9HaMtr9UdRl9kqNPu9aAulUrCt16sDtV3Wigapm0ZtmVeMQu/qfbi47SriEpTGBOqXe4Cwzei3m5HPMlcG3Lk2o8/7zRHrscR3AFEM9f8H11uq6vEg1b7QxJte3RWqkEshBd/i7zlcblE7gLXTV0vSOr6SMVipF36tuUq50LSyshFKxdwbcbCk14gZCC0S64yLjx9xJhcDnackq7wyEUY7+2GUNUu1Vo5dnGuRScuqBByAReri8zlBoHQNyMWMtenDlTH6kLTjNeAANRqTE/DrmrMpa7eGxe4e8aFj11wdy13rdDwVe4i03zk8jmZPXZtef/PBWkj1vtHrrVlkvYLRi4nc528Q6hx/enk0xPX8H3YOeMSjdwVvmZs3C5+jutRXy7jo3eoYef0K3XR3NUdioenXA3w/NwlUperN/5z14SFQaMqQMt4wsSlKULLpIIsfQrORJQ6CNmGRa7Pv7t2D6OrjEwaLHNhB5mmaZQAygQ7BE2mtRGNs83g1s5gaSeYsflNH13eGDT9NV7Ri5FtNsrpLtNCOq1ODTOmWTT+zvUTgNcgpQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -8336,10 +8384,14 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+nearest+rows",
-    "bounce+edges+rows+spiral",
-    "bounce+nearest+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ],
    "floor": [
     "plain",
