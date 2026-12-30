@@ -28,7 +28,7 @@
    "account": "ascii_ig",
    "key": "ASCII_DM_TOKEN",
    "ig_id": "17841452655545194",
-   "mode": "off",
+   "mode": "on",
    "rules": [
     {
      "id": "donut",
