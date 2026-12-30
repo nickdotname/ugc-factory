@@ -44,6 +44,7 @@ import requests
 
 # The hashtag cap lives in src/captions.py (render applies it too); re-exported here for older imports.
 from src.captions import MAX_HASHTAGS, cap_hashtags, cap_post, strip_asks  # noqa: F401
+from src.offers import offer_for, with_offer
 from src.errors import (
     AuthError,
     InvalidPostError,
@@ -496,6 +497,9 @@ class InstagramPublisher(Publisher):
         # exempts as clearly stylized (Dylan, 2026-12-25), so the line comes out and no label goes on. ``ai_voice`` is
         # for a film that looks real and has an AI voice: that one is labelled.
         text, _ = split_ai_label(item.get("caption") or "")
+        offer = offer_for(item.get("channel_id"), text, str(item.get("id") or ""))
+        if offer:
+            text = with_offer(text, offer[0])
         voiced = bool(item.get("ai_voice"))
         params: dict[str, Any] = {
             "media_type": "REELS",
@@ -687,6 +691,9 @@ class InstagramPublisher(Publisher):
 
         # The comment shares the caption's five hashtags (held posts made before the cap moved here included).
         _, comment = cap_post(strip_asks(str(item.get("caption") or "")), strip_asks(item.get("first_comment")) or None)
+        offer = offer_for(item.get("channel_id"), str(item.get("caption") or ""), str(item.get("id") or ""))
+        if offer:
+            comment = offer[1]
         if comment and item.get("media_id"):
             try:
                 self._call("POST", f"{item['media_id']}/comments", {"message": comment})

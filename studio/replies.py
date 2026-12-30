@@ -276,6 +276,7 @@ _asks = re.compile(r"\?|^\W*(?:how|why|what|when|where|who|which|is|are|does|do|
 
 # Pages where a comment of one word asks for something a DM tool sends (2026-12-29, Dylan, the prompt page): our bot stays out of it.
 KEYWORDS = {'him_ig': re.compile(r'^\W*(?:pizza|prompts?|build)\W*(?:pls|please|plz)?\W*$', re.I),
+            'races_ig': re.compile(r'^\W*clean\W*up\W*(?:pls|please|plz)?\W*$', re.I),
             'ascii_ig': re.compile(r'^\W*(?:donut|doughnut)\W*(?:pls|please|plz)?\W*$', re.I)}
 
 

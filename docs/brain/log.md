@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-30: @algorithm.races offers the game Clean Up - Vacuum Simulator on its vacuum, mower and plow posts; commenting CLEAN UP brings the App Store link by DM (Dylan). `direct` and `ask` in `cqdm/rules.json`, `src/offers.py`.
 - 2026-12-30: the @close__quarters hand-off (`via`) is taken off again before it ran: the prompt page does it alone, like Clubs.
 - 2026-12-30: **the ASCII page can send its code by DM** ([[comment-to-dm]], `more`): donut.py and its page are ready, off until the PIZZA test works and the page has its key.
 - 2026-12-30: **@close__quarters can send the prompts and check the follow** (`via` in `cqdm/rules.json`, [[comment-to-dm]]): built for Thursday's road video; waits for a token permission and a switch in the Instagram app, until then the simple version answers.

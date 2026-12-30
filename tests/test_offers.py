@@ -1,0 +1,30 @@
+import json
+
+from src.offers import RULES, offer_for, with_offer
+
+RACES = "17841454673847359"
+CAP = "same mower, same grass\n\N{HEADPHONE} Talk \u2013 @close__quarters #algorithms #lawnmower"
+
+
+def on(tmp_path, mode):
+    data = json.loads(RULES.read_text())
+    for page in data["more"]:
+        page["mode"] = mode
+    path = tmp_path / "rules.json"
+    path.write_text(json.dumps(data))
+    return path
+
+
+def test_only_these_videos_on_this_page_and_only_while_it_works(tmp_path):
+    rules = on(tmp_path, "on")
+    line, comment = offer_for(RACES, CAP, "a", rules)
+    assert "Clean Up - Vacuum Simulator" in line and "CLEAN UP" in line and "CLEAN UP" in comment
+    assert offer_for(RACES, "pool\n#algorithms #poolrobot", "a", rules) is None
+    assert offer_for("1", CAP, "a", rules) is None
+    assert offer_for(RACES, CAP, "a", on(tmp_path, "test")) is None
+    assert offer_for(RACES, CAP, "a", tmp_path / "gone.json") is None
+
+
+def test_the_hook_stays_first_and_the_song_stays():
+    out = with_offer(CAP, "LINE").split("\n")
+    assert out[0] == "same mower, same grass" and "LINE" in out and out[-1].startswith("\N{HEADPHONE}")

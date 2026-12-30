@@ -235,3 +235,14 @@ test('the page: six prompts, copy buttons, the song, the album, nothing unescape
 test('Cloudflare starts a worker only when every export is a function or the handler', () => {
   for (const [k, v] of Object.entries(all)) assert.ok(typeof v === 'function' || k === 'default', k);
 });
+
+test('an app: two words, the link at once, nothing asked', async () => {
+  const races = { ...shipped.more.find((m) => m.account === 'races_ig'), key: 'CQ_TOKEN', ig_id: CQ, mode: 'on' }, x = both({ file: { ...file, mode: 'on', more: [races] } });
+  const at = (id, w) => { const c = comment(w, id); c.entry[0].id = CQ; c.entry[0].time = Date.parse('2026-12-31T12:00:00Z'); return c; }; x.g.now = Date.parse('2026-12-31T12:00:01Z');
+  for (const [i, w] of ['CLEAN UP!!', 'cleanup', 'clean up please'].entries()) await x.hit(at('u' + i, w));
+  assert.equal(x.sent.length, 3);
+  for (const s of x.sent) assert.match(JSON.stringify(s), /apps\.apple\.com\/us\/app\/clean-up-vacuum-simulator\/id6852200092/);
+  assert.equal(x.sent[0].by, 'cq'); assert.ok(!JSON.stringify(x.sent).includes('close__quarters'));
+  for (const [i, w] of ['so clean', 'up', 'that robot needs to clean up'].entries()) await x.hit(at('v' + i, w));
+  assert.equal(x.sent.length, 3);
+});

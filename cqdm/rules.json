@@ -48,6 +48,43 @@
      "link": "/donut"
     }
    ]
+  },
+  {
+   "account": "races_ig",
+   "key": "RACES_DM_TOKEN",
+   "ig_id": "17841454673847359",
+   "mode": "test",
+   "rules": [
+    {
+     "id": "clean-up",
+     "words": [
+      "clean up",
+      "cleanup"
+     ],
+     "posts": [],
+     "since": "2026-12-30T21:00:00Z",
+     "direct": true,
+     "first": "here it is: Clean Up - Vacuum Simulator. free on iPhone. vacuum the rooms, mow the lawns, plow the snow",
+     "first_button": "get the game",
+     "link": "https://apps.apple.com/us/app/clean-up-vacuum-simulator/id6852200092",
+     "ask": {
+      "tags": [
+       "#robotvacuum",
+       "#lawnmower",
+       "#snowplow"
+      ],
+      "caption": [
+       "we made this a game: Clean Up - Vacuum Simulator, free on iPhone. comment CLEAN UP and we'll send it to you",
+       "think you'd do better? play it: Clean Up - Vacuum Simulator, free on iPhone. comment CLEAN UP and we'll send it",
+       "you can drive one yourself in Clean Up - Vacuum Simulator, free on iPhone. comment CLEAN UP for the link"
+      ],
+      "comment": [
+       "comment CLEAN UP and we'll dm you the game. it's called Clean Up - Vacuum Simulator, free on iPhone",
+       "want to drive? comment CLEAN UP and we'll dm you Clean Up - Vacuum Simulator. free on iPhone"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
