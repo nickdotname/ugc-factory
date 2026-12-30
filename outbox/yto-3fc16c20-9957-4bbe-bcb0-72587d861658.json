@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-3fc16c20-9957-4bbe-bcb0-72587d861658",
   "notify_subscribers": false,
+  "published_at": "2026-12-30T17:30:58.189957+00:00",
   "scheduled_for": "2026-12-30T17:30:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "The route matters more than the engine",
   "upload_size": 3086614,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnHbi_lCHepBIkDpEqbj0Qn9a3bArLzFobyFPEOVVLeQ1qPFRLLlskSfPXeXdMSmXJ6gPJksv0vcAdHNUDMuROjb2-RmA_rX3Rf824aaIA",
+  "video_id": "taJ5F_g12YM",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4"
 }
