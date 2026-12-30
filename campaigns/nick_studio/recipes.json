@@ -4330,6 +4330,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_skit_370797.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "skit",
+   "seed": 370797,
+   "window": [
+    17.678,
+    27.35
+   ],
+   "plan": {
+    "t0": 17.678,
+    "t1": 27.35,
+    "hit": 23.261,
+    "moment": "hair-of-the-dog.2",
+    "line": "Mile left and you wouldn't admit it, so just take a minute",
+    "explicit": true,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "hair-of-the-dog.2",
+    "script": "hair-of-the-dog.2#1",
+    "room": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "print": "eNqNlFtQE1cYgLd1lIS94EPtBYTSh1a8gE6ndUDBBzvlIqD0QsFaLxQ0EHGGmYaLiE5iLqA2dJUQiFjccIt46Sy0xg1xOkfH1uyGasYpLdmApuNDZ7Kr+NK3pOnZTbi0Yzud+efM/5/5z8l+me8/qJbHtH6c9MgrzFmcZDEp/KieK+527bFOHB7m4P6fc7ORR5ORe24RMJiOSWxwoDC0DOzHSf9CwLO4xaTW+gnKL1/F3FZoCCokl/6tX1rZKg8s5WaPZ9vwajKWs5jF4SqTL+m6saO2+sHryPiqRvgZmO6Sj0CCBEItN8Gy6LgVlg9eqrlc5cH0DFv6xS9ZBrXaU0+G1jX6KQwBaHvAPBEhgJgEwgQdTpISKV8o0+54S77jSr715o2JxJ1oeO5hRIq5yPWZvJnZwE83Zx4+nYtyu2A/EFc4Cs00T0jHRZzOHjwTlq8SCNqp2LT567HYtQI2wh1tDKTJbQTN5hqMWSDWKeIDd3foYjmMy0W97jyax6kwOv4auKh81r/7zICAjq+l+5XPLiqCbW99BdzvnFaAfmWwbYX9GLfhxpWTV5XBzoS7en7vYCTGIn+PsMgFlnANylxTS7h+mCmVucSHc9God7/ULywfXXON4uQ/RMDt2QNmcZ7rOuTqG4iB8PglrtXEbYtzeYo1xkxqnqtruvBDcZ7Lv17Dp9IC5MLGWj+/tu5xnzcLcGkgh4aMMMwFx8fOH2hTBmHemQDUttzhStIscY3VZrA96L97iJ1k4x4OcbCcfTQTvj8Zvuf2UiymfY6HmfZ5D0nP+JvGuF0kW7E7vbAs7iHe6+BaTPMesp8esaobQgudzuzuDVrZw0PdTGn1+Koa2UNm97FqH45QyyQPU3QOKhGhE97rLWMxHYtdgOIhOfXOz6hQsoYHOAKw9sCJAORC/8bl/19cpMylXcrF7jnHxrnOOXzLrHh8vtimok2VC1znrfwil//o3pG6A6F451nGuXlE5nIWH+puLzUOvWuU9nWMY6/ldipCv2iCR1IMJnsKQicilk0sqmMzDiMUipQXjeRqQ+tMLgDnS9k0Y3ZB5yOSPD4hySfGLEoCEckEXxinbTn60RyLLdcO9yfWGDsKGlvquiY2grDCWNvU3FtgHC0eXpiIf0Rgo7T+itvDmF1UDrlgiRrYLMDjdn69Afo2nUlBS5lXLXUdw1MEAnCtQIDKhv6CNr0PTfdvBPCU4ncrn4nYXx4RE+6kkJ1F/bSh8n1vCTfZN1jRYRJXqFRH2CffB9wHm1T7QPknNZMnAk/cQ035NaJMtEAHJyUio0lPB2YfzemybenqzRuD+7ZCQ2+Ovlmlse2UPtiW36JSGTt2PYdofkhvwfXHVFK6igCn9gMRNcABcaQBPtkYJqif00g4Ppe2Drryxm8RCI1TAnpWGTS3lFQF0SoBciGdGVepqUzEtGVQfIFRPD4tKI2HWi2TF7grH7dW9IOO/MbLnRBkokLT7H6lpqmoGzJ6m2vK94H/8HDJOx9Y3R2IRmfD96WI/sGVXHs6O+vmrk7c9E5u0cKzUv/iOy8nxACfKRkrlTvaVqo+iO/Xf4PQSFxdvKfHWZCe3BD7UX9tsabjACt5WO3E2kemtzOx+Vp7dPtvqSv1bzik+Tr1NnzzgxhSnc6ieuZWijRfZ1M+yiVDarUDvvN04kHhuOsvWhWEzg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4549,13 +4588,15 @@
     "myth-of-sisyphus.1",
     "fixation.2",
     "fixation.3",
-    "full-ride.3"
+    "full-ride.3",
+    "hair-of-the-dog.2"
    ],
    "script": [
     "notta-problem.1#1",
     "myth-of-sisyphus.1#1",
     "fixation.3#1",
-    "full-ride.3#1"
+    "full-ride.3#1",
+    "hair-of-the-dog.2#1"
    ],
    "room": [
     "mint",
@@ -4670,10 +4711,10 @@
   },
   "skit": {
    "moment": [
-    "full-ride.3"
+    "hair-of-the-dog.2"
    ],
    "script": [
-    "full-ride.3#1"
+    "hair-of-the-dog.2#1"
    ],
    "room": [
     "mint",
@@ -4684,7 +4725,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": null,
    "skit": null,
@@ -4692,7 +4733,7 @@
   },
   "subjects": {
    "sides": 2,
-   "skit": 2,
+   "skit": 1,
    "type": 3
   },
   "extra": [],
