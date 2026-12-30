@@ -6937,6 +6937,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_math3d_827143.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "math3d",
+   "seed": 827143,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.064,
+    "t1": 15.724
+   },
+   "knobs": {
+    "topic": "hopf",
+    "look": "plum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrNlM9v2jAUxwV/AbbTe22H3R3b6bmJA9uxCTRTt1sCo7AbCaCeB1TbdaOw3jtt+weY9s/NdjIu+3GYJlHpK+s9+df7vPfsFmi0/qwwilQv6l0Ym8vIuP2In9tZ4gT9dhxAbUMv6u+uHtadLISAqGez76Px7GElY0aoKG6ev189TbM+h5j0/WxwpoqMJgxACMI2P+cEu0QfAqpLIfhdJNCq8b/0N65fxMjhahB7gLnGpTS7VImOOWZ2yjEIrRNarQywGWM9QshDHirhcfrYuOI2Ybi2MwZaCGoXoCS1XJYF6CKxA8sBUMMaLhpGIhRH52oy5ZzWIDSZn01TyWxR/OJ6m5Z5R5juooPJaj0vZWF3Sb9YplHe4VVZlZ/kktfXIc65qG1IuRJhQI/ABRELmtUyQNrJ3H8zqMKgYjT58qpc2V1uMpysPw4XA2wyAF1ZzNJBWWeGCJn0GHhEXBCeUoRxDYhFe7qIchsh9hy1eLm7/RTp2kGHJOl4//XdsjT4GMliOx5upOHSbUrdQFFmXxyioVJcKzhuHzZbpPkzt4hFT6ZzpSpM6oSL19u7b90Li8y71/v7m+UMYo3syvx2PNNcmgUBQt24Rz1lD4EAQ8L0dwptBrQMC8BH+DfAYaWLsm5+GXg28048frHbfO7GxmXCH+3v334oXVNlRHqLq9VGBlW/IegJGtRcOnLNZY0GJrDWv3L9ACUJ01k=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -7320,7 +7353,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "math3d": 2,
    "math": 19,
