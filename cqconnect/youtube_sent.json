@@ -69,6 +69,20 @@
    "title": "Every robot covers one tile a step. count the wasted ones",
    "at": "2026-12-31T00:00:00+00:00",
    "views": 101699.0
+  },
+  {
+   "id": "igo-8539a966-d00a-4128-9e4d-6bf6e793f94e",
+   "style": "mower",
+   "title": "Same mower, same grass, a different idea of mowing",
+   "at": "2026-12-31T17:30:00+00:00",
+   "views": 28403.0
+  },
+  {
+   "id": "igo-bd69fa39-1355-4ea6-996a-9eacc1cae5ae",
+   "style": "league",
+   "title": "Nobody picks the winner. the floor does",
+   "at": "2027-01-01T00:00:00+00:00",
+   "views": 9529.0
   }
  ]
 }
