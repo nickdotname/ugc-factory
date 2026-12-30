@@ -10075,7 +10075,7 @@
      ],
      "none": [
       15,
-      6.72,
+      6.71,
       0.483
      ],
      "share": [
@@ -31504,7 +31504,7 @@
      ],
      "suspended": [
       10,
-      6.79,
+      6.78,
       0.505
      ],
      "epilogue_dismissal": [
@@ -32559,7 +32559,7 @@
      ],
      "full": [
       63,
-      44.27,
+      44.26,
       0.414
      ]
     },
@@ -35951,7 +35951,7 @@
     "section": {
      "epilogue_dismissal/s07": [
       2,
-      1.07,
+      1.06,
       0.543
      ],
      "suspended/s02": [
@@ -46999,7 +46999,7 @@
      "epilogue_dismissal/s05": [
       1,
       0.76,
-      0.837
+      0.838
      ],
      "recess_rewind/s03": [
       1,
@@ -63406,7 +63406,7 @@
      "fixation/s01": [
       1,
       0.78,
-      0.688
+      0.687
      ],
      "full_ride/s04": [
       1,
@@ -63510,7 +63510,7 @@
      "square it, add c, repeat. that is the whole picture": [
       1,
       0.78,
-      0.688
+      0.687
      ],
      "a B\u00e9zier curve, built the way de Casteljau built it": [
       1,
@@ -63755,7 +63755,7 @@
      "seahorse": [
       1,
       0.78,
-      0.688
+      0.687
      ]
     },
     "knob:subject": {
@@ -63845,7 +63845,7 @@
      "mandel": [
       1,
       0.78,
-      0.688
+      0.687
      ],
      "bezier": [
       1,
