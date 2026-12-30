@@ -3171,6 +3171,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "full_ride",
+   "file": "full-ride_s03_notes_college_644927.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 644927,
+   "window": [
+    51.55,
+    59.19
+   ],
+   "plan": {
+    "caption": "40 dollars",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c215",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqbzbGxRvWwTdAx2YLrvJUbesQO+Tgf1Um8zltwvUf8UIwxkH1cBihVBmQf0Uk8JlN4QqbxRAxQTSCQfVym8aTMYqCapZwBUyUTV+gsOq2dOJUzYCln4DTJok7tg8ckA5ZxBiyTTJyhMXkfUD1PwTLOxOXam/ZaPzwh03CcB2jaoj3Wj/fLTAQZKzPptPblfdafTslMPCkz8RRI2eP9OotOgdCmPdYgqdM6m4BoN0jZ4/Vg9mntw0Bl660gUodAyqw+r5896q9Rf436a9Rfo/4a1v4CAE8vRw4=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.69,
+    "bass": 0.71,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -3278,7 +3317,6 @@
     "c229",
     "c231",
     "c232",
-    "c234",
     "c235",
     "c236",
     "c237",
@@ -3415,7 +3453,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "notes_college": null,
    "punch_college": null,
