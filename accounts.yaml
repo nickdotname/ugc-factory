@@ -126,6 +126,7 @@ accounts:
   - name: psychedelic_station_ig
     handle: "psychedelic.station"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -139,6 +140,7 @@ accounts:
   - name: nostalgia_ig
     handle: "nostalgia.hub.vhs"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -156,6 +158,7 @@ accounts:
   - name: math_ig
     handle: "math.explainers"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -174,6 +177,7 @@ accounts:
   - name: glitch_ig
     handle: "glitch.archive.exe"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -249,6 +253,7 @@ accounts:
   - name: retro_ig
     handle: "retro.vibes.arcade"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -269,6 +274,7 @@ accounts:
   - name: rocket_ig
     handle: "anime.vs.science"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -287,6 +293,7 @@ accounts:
   - name: vintage_ig
     handle: "sonic.dancer"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -305,6 +312,7 @@ accounts:
   - name: nyc_ig
     handle: "nyc.daily.aesthetic"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -343,6 +351,7 @@ accounts:
   - name: cinema_ig
     handle: "ascii.cinema.tty"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -397,6 +406,7 @@ accounts:
   - name: races_ig
     handle: "algorithm.races"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -412,6 +422,7 @@ accounts:
   - name: tests8_ig
     handle: "8bit.tests"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -427,6 +438,7 @@ accounts:
   - name: notes_ig
     handle: "moth.ate.my.notes"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -442,6 +454,7 @@ accounts:
   - name: her_ig
     handle: "crying.in.trader.joes"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -457,6 +470,7 @@ accounts:
   - name: him_ig
     handle: "prompt.by.prompt"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -471,6 +485,7 @@ accounts:
   - name: toon_ig
     handle: "how.does.that"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -483,6 +498,7 @@ accounts:
   - name: zoom_ig
     handle: "zoom.into.art"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -538,6 +554,7 @@ accounts:
   - name: eyetrick_ig
     handle: "eye.trick.lab"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook
@@ -552,6 +569,7 @@ accounts:
   - name: fourier_ig
     handle: "fourier.reveal"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
+    trial_mix: true            # 2026-12-29 Dylan: "a mix for both public and trial": trials and normal reels take turns
     network: instagram
     provider: instagram
     login: facebook

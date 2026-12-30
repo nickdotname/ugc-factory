@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-29 (evening): **trials and normal reels take turns on every niche page** (Dylan: "we shouldn't just keep some formats in trial"): `trial_mix` on for all of them in accounts.yaml, not only eight. A trial is never followed by a trial, so every format lands on the profile about half the time. @dylancantor23 and @close__quarters stay trial only. Instagram still refuses trials on some pages (races, psychedelic, eye.trick, retro and others): theirs all go out as normal reels. [[learning]]
 - 2026-12-29 (evening): the prompt page's DM asks people to follow **@close__quarters** as the last step, not the prompt page (Dylan). Asked, not checked: Meta only says who follows the page that writes. [[comment-to-dm]]
 - 2026-12-29 (evening): @dining.hall.philosopher keeps its notes; edits are for later, alongside the notes on any notes page (Dylan). Campaign and nightly back on, its cards scheduled again. [[accounts]]
 - 2026-12-29: **a song keeps its vocal unless somebody talks over it** (Dylan: "we shouldn't be forcing songs to be instrumental if they're not and no other audio is going on"). eye.trick.lab's stare and afterglow play the song as it is now; every older video with `audio: instrumental` is retired. For two hours that evening Epilogue, Passage, Recess and low-singing stretches were out too: a misreading, put back the same night. Those three songs belong in the rotation. [[songs]]
