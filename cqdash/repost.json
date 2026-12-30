@@ -60,6 +60,16 @@
    "views": 6618
   },
   {
+   "handle": "8bit.tests",
+   "song": "Prologue: Before",
+   "style": "kickgame",
+   "what": "plug · robots · rush",
+   "posted": "2026-12-30T00:36:01.552537Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4",
+   "score": 38.4,
+   "views": 3840
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Myth of Sisyphus",
    "style": "cover_ascii",
@@ -80,16 +90,6 @@
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/89985d67-75ac-46a1-8813-c79f21493cc7.mp4",
    "score": 35.6,
    "views": 3557
-  },
-  {
-   "handle": "8bit.tests",
-   "song": "Prologue: Before",
-   "style": "kickgame",
-   "what": "plug · robots · rush",
-   "posted": "2026-12-30T00:36:01.552537Z",
-   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4",
-   "score": 34.6,
-   "views": 3457
   }
  ]
 }
