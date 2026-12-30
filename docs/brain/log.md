@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-30: connect page: tokens allowed for a business portfolio are matched to the account of the link (@ascii.terminal.dreams, @tiny.code.loops); no Instagram password.
 - 2026-12-30: PIZZA (@prompt.by.prompt) and CLEAN UP (@algorithm.races) DMs are on for everybody; new words ship on by default (Dylan).
 - 2026-12-30: @algorithm.races offers the game Clean Up - Vacuum Simulator on its vacuum, mower and plow posts; commenting CLEAN UP brings the App Store link by DM (Dylan). `direct` and `ask` in `cqdm/rules.json`, `src/offers.py`.
 - 2026-12-30: the @close__quarters hand-off (`via`) is taken off again before it ran: the prompt page does it alone, like Clubs.
