@@ -11164,6 +11164,171 @@
    },
    "lyrics_proven": false,
    "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_stopit_417289.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "stopit",
+   "seed": 417289,
+   "window": [
+    102.67,
+    110.67
+   ],
+   "plan": {
+    "things": [
+     "cactus"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cactus",
+    "sky": "noon",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "town",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrV089u0zAcB/CXKW8wtgdo/txRnLZcaexkR9Q4zs5tkiZ36tTpmWXNuG6ibQ4IsXFYLhulA24g2vIUuBlQdwJt0sSk/eRYtnL5ffTzt35yGM0mex8GjenAPUn4OZq/2p0OrGlipkcRPeYr9F+ytyajaRinwzRl9FCJJ+FpniyLaJmzi93Rl/FwlkfzPFqOFTZ+PSqyZRHOGGxZjm2wTwWb6xBDua8RI0jmXQMirNXtHW9HZRDWMDTIC1upNrdlAGoOxQBo2vZWE/DSV5tcbRoyuKE0STzXN1yZ6IreH4V/XKeZ6GKXguvzGXeNShelBrK1/f4Zd0WLKjRx0MHWQZF8s9oK6j1Nie1yl0wAIvZBz4eEwWato8DYpY4BIAAO8QOv7E03xK43Lo22eNt/LLgarb+5NufVFVxvnrjm2lV5FKxd51qc/XK570Jk+T22mlf0Va1gv9sxkx9Fssy3nqvIorpHkjmBz9SKjbsecbjLNPivLqGOXboQQVhw6UAqJ+Xcy7zC42zt+hhIe9nvdzgJvBodlq5Fnl3Giheu3uGCNx4EbRNiknx3ITKwGig+QjiGCGK12e8F3LXq3/Qp3HBdFfz3vHz5Rtf1fIV3z1frbvkC/yVf0f3kS3+A+fKEfJm3ztdVk3wv8yVJksE/+eHnS3Dxuu66Rb5+AkRuanM=",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.52,
+    "bass": 0.57,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_stopit_641219.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 641219,
+   "window": [
+    103.41,
+    109.34
+   ],
+   "plan": {
+    "things": [
+     "sofa",
+     "toilet"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "sofa",
+    "sky": "golden",
+    "ask": "stop",
+    "duo": "elf",
+    "world": "snow",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNq1lE9v2zYchj9Fv8GcfYOiQ29dF6A91pbcpb0siEm53m2RSGe3rZFIZaeitiS619oW6XNjicq1WeToHifbdxkpybX2r/+ACj8ILyBdHr6/h9b0xHozGZ6/Gp5PrOkJTRaT/ExcZ+x8MoxnE3qqhuGZSAQjkWCJ4HPOMnmRsYtssl7EacZWqZSFygnPgmGUD8Z88Wd2c5Z4bfPp6GIvKG4KmceuYeQ/TuOj4HLtjR8c9J5OZ9BLBjL4/mC8a/DnRvcQ3T4AuxCx1+jWI6NVzg4grTa68yvR8wu49Qh8ve+o2dkHO/vqB1AGPa0OMG1oOhA4EDrQ2nDRiuvi71z+P7iWmos4KVVcC80lY/vuKDzKxHrRa6MlbCdPNNfwRee7Pdd9eJz0o+wtbT125pb+FB7NL69sd889vjtK+kF8JGfQWD5ur0TKZhR5lIk0DQjyMCYYehh5pHzXA130LiMXQUcHD6mMFQt0MfINnd0G11v/K3PLdfuHDqR1X779U2sXMFxyje3uPQNZTHNdTe7fM6zAwSeF4krmDDzLECTFH6qvIk1p6DrYD+WqkL/bh7sAWSR/Fqq+vG5n3HXIb6P4ZxlYPfuBzbngM6K5OH/HhRtcuAQBTslFUJPrdfe9XKovxdHoC0eNvk5p3Vc8535GY91XrJdWBaY2jacLnp/JNSJMZpfF5U0RsXh0R23aOFsV2dUhGn4bDkZ5X3E5QdcZfeMmT47jExn0D1C/I4WMAkw0l0w8UoE0uXQp/9NXmTdcVW5wfZxf5R76lV8brtIvniiujNR+aS4eaL/yvfHWr8E4HkbZxq/lIFU4lV+rEAuRRiFVvbE5xZTzmGouQhUX8bm32UOICZ/WXKYNzB4wAXoP12f4pblWtV9VX6lX+iUyRSquw9qvXIqEbP1aux/26xjoxwFVX2bPBD3ThJ/o1zKip1suos6s5Cr9mrJ+yfVG+8VpUPVV+VX3da79qvfwuvJL9yXWUcMvZ+vX9Uf49S8us8n1JfziW7/qe770S98b/CxNKr/0vTH3ww/6Ffli69dLuNNDvPLrU/r6T7/+AgXHwug=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.59,
+    "bass": 0.86,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_39.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_stopit_544975.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "stopit",
+   "seed": 544975,
+   "window": [
+    175.27,
+    182.04
+   ],
+   "plan": {
+    "things": [
+     "chair"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "chair",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "desert",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrN1Mtu2kAUBuCnqfoCLfSyK2ZwyK6ZATfb4JiuwaQWy8bGNllWYIYuI/kyLMt13F0bkcAL9G06YxI8aRyRVq0ay5LPkb359M/v/HlbHp/JX9rKpGtMuvX5aPgjfn/RrU+6buATZ+p2fOOkpwwi7ITYCbDnYXtohIRcxmRFZx4xfBcvYnI5Wq1pvOSfOMEQz0kUUTyPBiF7xvSK0AWNNtdnSqOQznSrattGs/fyqJ/TfQDVCrJe1PxXjX4JIbYqNb0EzRyCRf6qv9+Yvm5YzyXEVvlIzx+YT9/CIl/1HESgUHsisRWCAnxWkHJv8udtZXymfNu6YsJc33911beuwW3XgLlw4iKpKxziWWfjwokrwqmLxuv1itKF2S9ZtmHZ9WZnz1y+q1kVxGmH5gxAlDDVCh82rhZbEdxA1L1TtQhRUbpeb2bIB36z+a4rycvVem7q0j5qTuqyZSzkZWe5yDYvfCcv7qKU5XWSuDyNu4KyuXX5ggveuI5FV1lwARiAB7n+NK/Rb7hYXuOmJreuXWXLK+s8EQCtQ31ZycirI7oAfEhej65f4JH0y83I6//0S9p1Do3j1odb/TKEflUdIS8n27XzHE6bab/krH5VVbFf6v39mov92v90v+vrX8hr53/jH/frJwkedd4=",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.71,
+    "bass": 0.61,
+    "other": 0.34
+   },
+   "lyrics_proven": true,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_stopit_869628.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "stopit",
+   "seed": 869628,
+   "window": [
+    88.75,
+    94.68
+   ],
+   "plan": {
+    "things": [
+     "snowman"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "snowman",
+    "sky": "golden",
+    "ask": "stop",
+    "duo": "santa",
+    "world": "town",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrdk8Fy0zAQhl+KvoEDL4DkznCtJfdM61XK3V6FI9NiOTkTSzZnaic9N6ndByBPwzZOUkND20s48I9GI89Knv3m319dT/TtZLgos8VEV2Vxd1P8/F6sbtyyzOw0G/0oaOmptqkbWTfKnUkNjvHTbN7et6syt5m+Rjuet828cvQCUaeubNu7LDiOeIhGG7qIMRMcqCQVNjVeHTOhUH2N4MLAhbOXwsTiQT7MihpjwUg8wM+z9nZ9ZoxK9Cu2lTdgnuexvt57/bNac+llj2u1j+tb1HFlJtU4FmHWcVmb4RXoSbvhyiMRmpa0VNa5mINCaAi6dkl4IkHJU+IyDIL4rVAxwDAVgYz8E6R754wYIEzSDoUH7HWKBj2uD1+ecGXaFluuOShtdlx4qY3bcSX+0NhiwzUN0RWzdstlM1fbmvxqZrUrklPDJTRUXWiuAgJRD34ZfubHvpKAkriEHEBgMNlwQZJGL3H9XsqPnud61i/7yEVzaKpiN4emMubRrxHj4NZc1VQfnUfU+dq+lH985wtAxKYyEMg3Z0IqDUMECKikVCICJkL6RBn3mudbU160bd8cUr5Gr8tXN4d/5Mv9d/nKD5Svrkna1355nQb/Ll/5gfK142L7uA6TL33AfCWbfD3xi/3dr71z+AudxXpT",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_38.mp4"
   }
  ],
  "odds": {
