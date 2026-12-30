@@ -36,4 +36,6 @@ jobs:
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           IG_TOKEN: ${{ secrets.IG_TOKEN_5 }}
           CQ_TOKEN: ${{ secrets.CQ_DM_TOKEN || secrets.IG_TOKEN }}
+          ASCII_DM_TOKEN: ${{ secrets.ASCII_DM_TOKEN }}
+          TINY_DM_TOKEN: ${{ secrets.TINY_DM_TOKEN }}
         run: python3 scripts/cqdm_setup.py "$JOB"

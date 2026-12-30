@@ -97,8 +97,12 @@ export function goesOn(text, rule) {
     || /\b(?:follow(?:ed|ing)?|done|send|sent|ready|ok|okay|yes|yep|yeah|prompts?)\b/.test(t);
 }
 
+/** Every page of ours that answers comments: the first one of the file, then `more`, each with its own rules, key and switch. */
+export function pagesOf(f) { const { more, ...first } = f; return [{ key: 'IG_TOKEN', ...first }, ...(more || []).map((m) => ({ testers: f.testers, ...m }))]; }
+
 /** What is wrong with a rules file, or ''. The tests run it on the real one; the worker keeps the last good copy when it fails. */
 export function badRules(f) {
+  for (const m of f?.more || []) { const bad = badRules({ testers: f.testers, ...m }); if (bad || !/^[A-Z_]+_TOKEN$/.test(m.key || '')) return `${m.account}: ${bad || 'key'}`; }
   if (!/^\d+$/.test(f?.ig_id || '') || !['off', 'test', 'on'].includes(f.mode) || !Array.isArray(f.rules)) return 'ig_id, mode or rules';
   if (f.mode === 'test' && !f.testers?.length) return 'test needs testers';
   const ids = new Set(), seen = new Set();
@@ -192,6 +196,10 @@ export class Desk {
   // ---- what comes in
   async events(body, via) {
     const f = await this.rules();
+    for (const g of pagesOf(f)) await this.eventsOf(g, body, via);
+  }
+
+  async eventsOf(f, body, via) {
     for (const e of readEvents(body, f.ig_id)) {
       await this.put('seen:' + (e.kind === 'comment' ? 'comment' : 'message'), this.now(), 30 * DAY);
       try {
@@ -209,7 +217,8 @@ export class Desk {
   // ---- `via`: another page of ours sends the link (2026-12-30, Dylan: "have close quarters dm them"). Meta lets only the page that was commented on
   // write first, so our DM opens a chat with the other page; they text it the word, and that page can really see whether they follow it.
   seconds(f) { const m = new Map(); for (const r of f.rules) if (r.via) m.set(r.via.ig_id, { ...r.via, second: true }); return [...m.values()]; }
-  token(pg) { return pg?.second ? this.env.CQ_TOKEN : this.env.IG_TOKEN; }
+  tag(pg) { return !pg?.key || pg.key === 'IG_TOKEN' ? '' : ':' + pg.key; }                      // the first page keeps the names it always had
+  token(pg) { return pg?.second ? this.env.CQ_TOKEN : this.env[pg?.key || 'IG_TOKEN']; }
 
   /** Can the other page read and answer its chats right now? If not, a `via` rule is passed over and the next one with the word answers. */
   async ready(via) {
@@ -225,7 +234,7 @@ export class Desk {
     const plain = f.rules.map(({ posted, ...r }) => r);
     if (!f.rules.some((r) => r.posted || r.via) || !matchRule(e.text, e.media, plain, e.at)) return { rules: f.rules };
     let at; const id = e.media[0];
-    if (id) { at = await this.get('m:' + id); if (!at) try { at = Date.parse((await graph(this.env, `${id}?fields=timestamp`)).timestamp); if (at) await this.put('m:' + id, at, KEEP_COMMENT); } catch (x) { await this.count('post time unknown ' + x.label); } }
+    if (id) { at = await this.get('m:' + id); if (!at) try { at = Date.parse((await graph(this.env, `${id}?fields=timestamp`, null, this.token(f))).timestamp); if (at) await this.put('m:' + id, at, KEEP_COMMENT); } catch (x) { await this.count('post time unknown ' + x.label); } }
     const rules = []; for (const r of f.rules) if (!r.via || await this.ready(r.via)) rules.push(r);
     return { rules, at };
   }
@@ -244,7 +253,7 @@ export class Desk {
     try {
       const had = await this.get(key);
       if (had && !(had.later && had.tries < TRIES)) return 'again';
-      if (await this.get('token dead')) { return 'token'; }
+      if (await this.get('token dead' + this.tag(f))) { return 'token'; }
       const sends = ((await this.get('sends')) || []).filter((t) => now - t < HOUR);
       if (sends.length >= HOURLY_CAP) { await this.count('over the cap'); return 'cap'; }          // unclaimed: the poll takes it later
       await this.put('sends', [...sends, now], HOUR);
@@ -262,7 +271,7 @@ export class Desk {
         await this.count('dm refused ' + x.label); return 'refused';
       }
       if (sent.recipient_id) await this.put(await this.who(sent.recipient_id), { rule: rule.id, at: 0, n: [] }, KEEP_PERSON);
-      await this.put('waiting', this.now(), WINDOW); if (rule.via) { await this.put('waiting2', this.now(), WINDOW); await this.count('dm sent, via'); }
+      await this.put('waiting' + this.tag(f), this.now(), WINDOW); if (rule.via) { await this.put('waiting2', this.now(), WINDOW); await this.count('dm sent, via'); }
       await this.count('dm sent'); await this.count('dm by ' + via); await this.count('dm seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
       return 'sent';
     } finally { this.busy.delete(key); }
@@ -271,7 +280,7 @@ export class Desk {
   opening(rule) { return card(rule.first, rule.via ? linkButton(rule.first_button, `https://ig.me/m/${rule.via.handle}?ref=${rule.id}`) : tapButton(rule.first_button, 'SEND:' + rule.id)); }
 
   /** A tap on one of our buttons, or somebody we wrote to typing instead. */
-  async answer(f, e, via, pg = { ig_id: f.ig_id }) {
+  async answer(f, e, via, pg = { ig_id: f.ig_id, key: f.key }) {
     if (f.mode === 'off') return 'off';
     const [, id] = /^(?:SEND|CHECK):([a-z0-9-]+)$/.exec(e.payload) || [];
     const key = await this.who((pg.second ? '2 ' : '') + e.from);
@@ -292,7 +301,7 @@ export class Desk {
       if (n.length >= PER_PERSON_HOUR) return 'enough';
       const next = { rule: rule.id, at: Math.max(e.at, now), n: [...n, now], asked: p?.asked, told: p?.rule === rule.id && p?.told };
       await this.put(key, next, KEEP_PERSON);                                   // claimed before anything is sent
-      await this.put(pg.second ? 'waiting2' : 'waiting', now, WINDOW);
+      await this.put(pg.second ? 'waiting2' : 'waiting' + this.tag(pg), now, WINDOW);
       try { return await this.reply(f, e, rule, key, next, via, pg); }
       catch (x) {
         await this.count('answer refused ' + x.label);
@@ -346,14 +355,18 @@ export class Desk {
 
   async send(pg, recipient, message) {
     try { return await graph(this.env, `${pg.ig_id}/messages`, { recipient, message }, this.token(pg)); }
-    catch (x) { if (x.code === 190 && !pg.second) await this.put('token dead', 1, 10 * MIN); throw x; }
+    catch (x) { if (x.code === 190 && !pg.second) await this.put('token dead' + this.tag(pg), 1, 10 * MIN); throw x; }
   }
 
   // ---- the look every minute, for what no webhook brought
   async poll() {
     await this.purge();
-    const f = await this.rules(), now = this.now();
-    if (f.mode === 'off' || !f.rules.length) return;
+    const f = await this.rules();
+    for (const g of pagesOf(f)) await this.pollOf(g, this.now());
+  }
+
+  async pollOf(f, now) {
+    if (f.mode === 'off' || !f.rules.length || !this.token(f)) return;
     // Once webhooks are seen to arrive, a look every 5 minutes is enough (it also finds comments edited into the word).
     const slow = async (kind) => now - ((await this.get('seen:' + kind)) || 0) < 7 * DAY && Math.floor(now / MIN) % 5 !== 0;
     await this.put('polled', now, 30 * DAY);
@@ -365,13 +378,13 @@ export class Desk {
   }
 
   async comments(f, now) {
-    const list = await graph(this.env, `${f.ig_id}/media?fields=id,timestamp,comments_count&limit=50`);
+    const list = await graph(this.env, `${f.ig_id}/media?fields=id,timestamp,comments_count&limit=50`, null, this.token(f));
     const ids = new Set((list.data || []).filter((m) => m.comments_count !== 0 && now - Date.parse(m.timestamp) < 60 * DAY).map((m) => String(m.id)).slice(0, 12));
     for (const r of f.rules) for (const id of (r.posts || []).slice(0, 5)) ids.add(String(id));
     for (const media of ids) {
       let next = `${media}/comments?fields=id,text,timestamp,username,from&limit=50`;
       for (let page = 0; next && page < 10; page++) {
-        const d = await graph(this.env, next), rows = d.data || [];
+        const d = await graph(this.env, next, null, this.token(f)), rows = d.data || [];
         for (const c of rows) await this.comment(f, { id: String(c.id), text: c.text || '', from: c.from?.id && String(c.from.id), username: c.username || c.from?.username, media: [media], at: Date.parse(c.timestamp) || 0 }, 'poll');
         const after = d.paging?.cursors?.after;
         next = d.paging?.next && after && `${media}/comments?fields=id,text,timestamp,username,from&limit=50&after=${encodeURIComponent(after)}`;
@@ -380,8 +393,8 @@ export class Desk {
   }
 
   /** Taps and typed answers read from the page's conversations. Only while a DM is waiting for an answer, so usually this asks nothing. */
-  async chats(f, now, pg = { ig_id: f.ig_id }) {
-    if (!pg.second && !(await this.get('waiting'))) return;
+  async chats(f, now, pg = { ig_id: f.ig_id, key: f.key }) {
+    if (!pg.second && !(await this.get('waiting' + this.tag(pg)))) return;
     const d = await graph(this.env, `${pg.ig_id}/conversations?platform=instagram&fields=updated_time,messages.limit(3){id,created_time,from,message}&limit=25`, null, this.token(pg));
     for (const c of d.data || []) {
       if (now - Date.parse(c.updated_time) > HOUR) continue;
@@ -395,7 +408,7 @@ export class Desk {
   async status() {
     const f = await this.rules(), days = {}, iso = async (k) => { const t = await this.get(k); return t ? new Date(t).toISOString() : null; };
     for (const [k, v] of await this.s.list({ prefix: 'n:' })) days[k.slice(2)] = v.v;
-    return { mode: f.mode, rules: f.rules.map((r) => r.id), comment_webhook: await iso('seen:comment'), message_webhook: await iso('seen:message'), last_look: await iso('polled'), second_page_ready: await Promise.all(this.seconds(f).map((p) => this.ready(p))), token_refused: !!(await this.get('token dead')), days };
+    return { mode: f.mode, more: (f.more || []).map((m) => `${m.account} ${m.mode}${this.env[m.key] ? '' : ', no key'}`), rules: f.rules.map((r) => r.id), comment_webhook: await iso('seen:comment'), message_webhook: await iso('seen:message'), last_look: await iso('polled'), second_page_ready: await Promise.all(this.seconds(f).map((p) => this.ready(p))), token_refused: !!(await this.get('token dead')), days };
   }
 }
 
@@ -403,8 +416,9 @@ export class Desk {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function promptsPage(p) {
-  const steps = p.prompts.map((x, i) => `<li><h2><span>${i + 1}</span>${esc(x.term)}</h2>${x.note ? `<p class="n">${esc(x.note)}</p>` : ''}
+export function promptsPage(p, code = '') {
+  const steps = p.code ? `<li><h2>${esc(p.code.name)}</h2><p class="n">save it as ${esc(p.code.name)}, then run: ${esc(p.code.run)}</p>
+<div class="q"><button type="button" data-c="code">copy the code</button><pre id="code" tabindex="0">${esc(code)}</pre></div></li>` : p.prompts.map((x, i) => `<li><h2><span>${i + 1}</span>${esc(x.term)}</h2>${x.note ? `<p class="n">${esc(x.note)}</p>` : ''}
 <div class="q"><p id="p${i}">${esc(x.prompt)}</p><button type="button" data-c="p${i}">copy</button></div></li>`).join('\n');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.intro)}"><meta name="robots" content="noindex">
@@ -422,6 +436,7 @@ h2 span{color:var(--hot);font-variant-numeric:tabular-nums}
 .n{color:var(--dim);margin:0 0 12px;font-size:15px}
 .q{background:#16161b;border-radius:10px;padding:16px;margin-top:12px}
 .q p{margin:0 0 14px;font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.q pre{margin:14px 0 0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;-webkit-overflow-scrolling:touch}
 button{font-family:inherit;font-size:16px;font-weight:600;line-height:1;color:var(--ink);background:none;border:1px solid #4a4a56;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 button.ok{border-color:var(--hot);color:var(--hot)}
@@ -435,7 +450,7 @@ button.ok{border-color:var(--hot);color:var(--hot)}
 <ol>${steps}</ol>
 </main>
 <div class="s"><div><button type="button" id="play" aria-label="play ${esc(p.song.title)}">play</button>
-<p>${esc(p.song.title)}<br><a href="https://www.closequarters.vip/?ref=him">EDUCATION by Close Quarters</a></p></div></div>
+<p>${esc(p.song.title)}<br><a href="https://www.closequarters.vip/?ref=${esc(p.ref || 'him')}">EDUCATION by Close Quarters</a></p></div></div>
 <audio id="a" preload="none" src="/song/${esc(p.song.file)}"></audio>
 <script>
 const a=document.getElementById('a'),b=document.getElementById('play');
@@ -443,7 +458,7 @@ b.onclick=()=>{a.paused?a.play().catch(()=>{b.textContent='play'}):a.pause()};
 a.onplay=()=>b.textContent='pause';a.onpause=a.onended=()=>b.textContent='play';
 document.addEventListener('click',async e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;const n=document.getElementById(c);let ok=true;
 try{await navigator.clipboard.writeText(n.textContent)}catch(_){const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
-e.target.textContent=ok?'copied':'press and hold to copy';e.target.classList.toggle('ok',ok);setTimeout(()=>{e.target.textContent='copy';e.target.classList.remove('ok')},1800)});
+const was=e.target.textContent;e.target.textContent=ok?'copied':'press and hold to copy';e.target.classList.toggle('ok',ok);setTimeout(()=>{e.target.textContent=/^copy/.test(was)?was:'copy';e.target.classList.remove('ok')},1800)});
 </script></body></html>`;
 }
 
@@ -483,7 +498,11 @@ export default {
     m = path.match(/^\/([a-z0-9-]{1,40})$/);
     if (m) {
       const r = await fetch(`${REPO_RAW}pages/${m[1]}.json`, { cf: { cacheTtl: 60 } });
-      if (r.ok) return new Response(promptsPage(await r.json()), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60', 'x-content-type-options': 'nosniff' } });
+      if (r.ok) {
+        const p = await r.json(); let code = '';
+        if (p.code) { const c = await fetch(`${REPO_RAW}code/${p.code.file}`, { cf: { cacheTtl: 60 } }); if (!c.ok) return new Response('try again in a minute', { status: 503 }); code = await c.text(); }
+        return new Response(promptsPage(p, code), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60', 'x-content-type-options': 'nosniff' } });
+      }
     }
     return new Response('not found', { status: 404 });
   },
