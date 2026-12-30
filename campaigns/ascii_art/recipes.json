@@ -9644,6 +9644,211 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s03_cover_ascii_790798.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 790798,
+   "window": [
+    69.69,
+    84.96
+   ],
+   "plan": {
+    "window": [
+     69.69,
+     84.96
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": false,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtlMFS2zAQhiXa3i3BA9gr21wbS4l7bGKp0CNOJqRHEjrQY50e6DXuG/DC3ZVsE1pSmCk7Ox7Zslb76d8VY08aZxEDbXRF7hItC2UXzi6W5kLzBMA4WxuZgKqc0jSlK+eul3auQVszt3buTGXhfYgm9iL3Yy7Ior23RPBIsIgzmWhVAEb3zoSEuJ+KOBQaElwY/gQYSdFPCQBch3Ho9bDRplzImNOuMeYjlHF6Sokp7dRHXM5EYXAju/iEXGqaCj0D7czG2bnFA4FY8pgiyZHyIeXx1OTNbb67OblAEpA+YTQuJY1FGCNXpaDnwuQxW4H5d1z4ZwBhglAg6aYEKEmHww9y8ajjYkdRzIG4/PejFDyXGBYeG0C96nQ4eeKaW7NO4UqKWIokg8152q5UM1H1ZdauyvaubG+zK5914EqIK4jCvV7GVKYoApoXBUTUJYzJa8QMaCjlIBAioyWSMBPxjF7PGnJRZM5OxomvusKOq01m56W6kjDLYF3q7Xm6Ja50fZZtV5P2brJ7zIUmlY/jT95zadirQ6C3IIqksexEQblA4SMsxEidjn/rxV8C84jex2TsbTaacs/lquus2Ja6OSlmedF4ruaM9EKuZjXZ3eTNTfonF3XKoBfWodXYSKPAFbqGD6KMelGoQx9a75H/v72BhLjy0QV2IlsYVX/Nq/aD/pXVm1MatJ/H7RezK1G1cfutvMc6vMu+BzWwVn0d7ouCXGlFdTD0FzZOECWmFnyCgpy9nAtexCXp2XOtl+k/uCbE9fOBC/WiHvSCdaIIr9fMkF7kLFwmfX8ddvbaenmud1UxJa7apbNFpjen+kc2q6kOVePrcB3q8DLv61Ds1eFwz/PXuefZb7wRp2E=",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.75,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_cover_ascii_162324.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 162324,
+   "window": [
+    112.21,
+    118.14
+   ],
+   "plan": {
+    "window": [
+     112.21,
+     118.14
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "print": "eNqllUtygzAMhnFOYLmPNZbbLLIqVmbSyTIcgR6BI+QIuUJ7hJ6zeuBApp0pEA8LaQRGH/8vU1ULVn4+nbwEEJCO/WXb0ZukuKevQ9fnYLfBA1FC4FVruoHK/9rLSR38NQshgq0qxJwQQ9SLU8ScQgwQeR/HGWrsvLMSRgSOrYQIXOV0EdfThGvXX14ba4y5Pg+njt/La4MruACC89yqdM5c9EIZDY0riEPDUsVEqUGoXWVcqMi1cRHyY1Grq/Xa9ec/uVbpxRuGGhSNuwXaEymZ7CKiCKLe7xgkqXzCBcKFRUpGZvlYL+dXcyU6nlmvGLBwdSPX48AVChf860NtXiwkPgRKJIu/vXJpeOUi4wLjMoGMS/WCWkW/R69ti/WoV9+MeuW5emkD3rjS0KH6sKWcUXyoJcLivRuzBUwcN8N8wer5muNDna8pl5/NVfQyLhE9DlxpFGVqtlD00sEcuACW+7BtTQI0H+aoDac9fb93HxMftjTTh27iQ3HXMF8kXHn0YUI9Bn3hCspYGcl1vlAwK9XuXr3G+bo5N5b50LgwFXcB62UzJWD8riwXNw/DECXUuJK/AwaL9UhRKSX9Ad9oeaI=",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.72,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_cover_ascii_614958.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 614958,
+   "window": [
+    168.55,
+    175.41
+   ],
+   "plan": {
+    "window": [
+     168.55,
+     175.41
+    ],
+    "piece": "whale",
+    "band": false,
+    "trial": false,
+    "title": "Whale",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "whale",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNqNlM1y2jAURu32BSzxAiCZB7Al0zX+AbaF2E22uNjdw2D2IdP0AfK+/e6VMSSTpPVoPLKxhI7Od+V5N9cXHRttjM6Mxb2syh3a6oh7uWlX5+fVU3d/7pb7dla3y0M3O6BTJdtqWlPHrnOMD9N8ui7QMZgr0qPIjOZ2FBsZaz+Q/kT5Y0kdwddEeIHnB74vlJxIgRYIT0gVabT+jdQq1jqiD/ClUErhpZBi7HsYpRQm4Xl8jJMT5free1wGV6zvCuZaHndleZc1SxCdux/A2TdJ3cz27WJfJXU1XZfTTWmzXKcG40HBHa1NrufMFQHKyMhxSeYSb7hondSET1xKx1ZnFtsiI7xU4AIUrTnwFXEp3gFwCe4L6vc/yU+4MuZiXw18NRW42uX5RFzkq4EvyFqArm6mdaVTsIArD9dFyHTaWJteuGIraYUae/2JL6XgiNHAZSzNGVu88Z2UMX3uBUSp1MAlX3FNeumY89X1lUxlmclyazINqGPbHB9+H5tmd3d6ePlz//L86+V59dgtoGx3Why6b8jklgSFWWE3RbItWXaebIoQsZybUWpD5DBiXxNNez5mZWznyiXJQr/bWG3Mshwp51BOXA5hVV/DdgneDRfb/NDXpb6aZqgv8vV0cr6STYkQzn6yr+/4X4MchuQLm2xsCms5ldWcZDmo3tf4TQ55b3tfisNGv0rHKGjBGEjBntMMcixYq+KBXF99VRKXcPl0j/9fX4cOjeqrBldDyuoSUsCFUuLjAo+F65MjtNQMUMzFUGPBXPINF4Ut4LChH3MIuayG+hI8cMBnX1I5EPbuMR037x0u5PB6HnJ9NQDrnK973B9x+uEwxAHSoiV1AcAEUGk53ZYoK+L6TlycQGo9F+/npb5ecSF6fdVQDjVxpTwK3yOHQ0H1XJewkVBxZbly/SuH1a7n2jgunBsXrn3PBRYYnOG0p1ZiPSEfI8xlBijmkjc5vHK589CJuNZXiiGMo4b6gi/szU3YPm5/AdKiEfc=",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_cover_ascii_950105.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 950105,
+   "window": [
+    34.89,
+    41.77
+   ],
+   "plan": {
+    "window": [
+     34.89,
+     41.77
+    ],
+    "piece": "donut",
+    "band": false,
+    "trial": false,
+    "title": "Donut",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "donut",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "print": "eNqtlDFMU0EYx++BLCLJ3bkYoknfHYmDmvDea11MiLQQdcHwANs4tgkpohMaWlhEqQkl6WBsYlKjixhjqy5STKgjEAPWscSFkba4i7h43929touERL7c8F3v2ny//v//Q+jQaiMmI6o1uyOV9zP1zbiJET6VLKZ47EriYDOCOnitlLR8KDa0WHlquH2l2lYyey+9vxrxEWPjVenPTu5XKRK9ilA7fTYbX0oGopaBDMJEmQRjA2HDIISYBEpsKbUdbjKqFiJUXITOR8RNAj00ajHmMDGi7Anl3BZLbg+vE3xkgKvWujixnkvubS0IBHwuvZHl7oXw1+djqMMvYC2M7DMPRnsRcG3G74/54TuGUfn4Ze97vvZJ/kg7XbobLy7cCvaKI0IoNRUIho2BiVhIcfn9As2GkYGLmpR4N5GgtCjxaTQmLtmcmRqZ2QwuH4ErFmIeV2Ill/g8B/Lhs+nlFHcvj6g79S3gUhUUXKvx2DAm4hMDbbwUXLmgOm6n2dn48vxpiSy5QC8EelEYCSTz9FJLcsG84sjQXI7TEEVKqU6lduJHODkKl0EardkdLj70Np0TKynusbPqakSIKNQBrkulaiGZmkxuv+kRXMVMoV5e3M6Ho73g6uyd8ez0oGtpLhABuMSOwoim9Jjisj0fioF5q9mAy2nlkgYWR5Rx+eccgaulcFuTEXVGlue8voNXZb6UYm5f4fe3mbVMujgHpOuZ0s9ybvfdeL8PuOZvh1PTAdcmwAUF7pP5kmaDBVxWj2PbvMnlgNmoT3LB8JxZDKyouKz/4vq3V+l2IRH0uKI3Cwc7L6ofJvshRMZapnBQzlfeDmL5Ck3dGHwc9rs+5HERrH1BmUkb+TJ7nFBISwY+BC5HhQiGZ1w7Vj8pVPkQbgt8xo6HS6nZ0o8OpXdfcz1xV7pWXpwa1uex64FHo16+pF7ym/AeQkywDBFw+UMDfoGmuWzQiOoQ8WaI4N8QPqRNvSx2vFwQwPMBSJmqroX9/LUG7I9cGN55VSef6HxJtYh6N7DgcvRT1uRyGu885AtcK7PWwkUlF9XvIZdZg6O/HdLkSA==",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.31,
+    "bass": 0.13,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "talk",
+   "file": "talk_s01_cover_ascii_505552.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 505552,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": {
+    "window": [
+     23.69,
+     31.56
+    ],
+    "piece": "narcissus",
+    "band": false,
+    "trial": false,
+    "title": "Narcissus",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "narcissus",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNq91E1ymzAUB3C4QSQuUOm5ByCSPG12jpH25svrghHeOk5M1u10xuvscoT2lH1COCYZZ+I2bTUsJMEw/Pi/pyAYjZASBjyO6CXQmAqpk0pBiteEcIDrqayNrKawAHL5Eeqpro3INI0jyJQorKyUXET4pMy0rpRKgTBKRAFJKVMpZvhyymWjVzseuzlhxI2LMLgICaH9goRuSXjMKfPzkFM+DMp4v3PW9ZqLHVzZM5eopuLgsluDaoKuawV5KTIDs4iwCF3mRsm5dB8vNbpUlpDYu+xpF+Vu54IE3sU4/li//FeuUV6wWspaCQxFuP2iVoNrrmW+hKzwLl1Jc6Mn3iUSmZd67Gpeusgpl7s7diHqDVfwpou/dEl0FXYtmhaLDRYR/bR/fFC6v+vqMDGQtOhydYiuVJstzn0dJmrkonJnmh095cKvHtch+eCNT3mxd+cFfOivIsF0MlNWztXdLaVtMS++iPjVz+6bc2HjoEuiPW8ht3zIS5lt+eTCvEx9zOt1Fz26EPHbruBsl+8v091q7xLoWu/tBvjVj+5r76omxLswr7wcXKnq84oGV/JHLvbX84qOeVWYl+ruSnTZ3dq52vtuA/Tz4/7hmJco7/XKucTMnYf77yXmpQ6uSTLur91/cQXn9Je9LZyraaFpRdnZjeuvPeaVOhfmJXTrzo28KL64N+B/0LWW/pznEub9ech8f1mdn3bhTjg+D9/n+gXB5eUz",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -9945,7 +10150,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": 2,
    "ascii": 2,
