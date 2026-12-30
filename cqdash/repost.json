@@ -66,10 +66,22 @@
    "what": null,
    "posted": "2026-12-30T02:12:02.837372Z",
    "video": "https://factory.nickbenak.com/v/render-tries-2026-12-28/17c44bc3-7c75-4f3e-ad33-5f1c0e616b53.mp4",
-   "score": 48.4,
-   "views": 1237,
+   "score": 48.5,
+   "views": 1252,
    "shares": 1,
    "saves": 7
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Epilogue: Dismissal",
+   "style": "spirit",
+   "what": "lastsecond · tv · room · rose · echo",
+   "posted": "2026-12-30T00:01:52.533392Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-26/eddff5ae-9a3b-4320-893c-438725b775cd.mp4",
+   "score": 40.6,
+   "views": 463,
+   "shares": 2,
+   "saves": 5
   },
   {
    "handle": "algorithm.races",
@@ -80,18 +92,6 @@
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/4a506536-dd22-48ef-bad3-4bdc565e0ae2.mp4",
    "score": 40.2,
    "views": 4016
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Notta Problem",
-   "style": "cover_ascii",
-   "what": "merrygoround",
-   "posted": "2026-12-30T02:42:34.654781Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-28/9b118de6-bacf-4bce-a99e-5178c4b34803.mp4",
-   "score": 38.7,
-   "views": 668,
-   "shares": 2,
-   "saves": 4
   }
  ]
 }
