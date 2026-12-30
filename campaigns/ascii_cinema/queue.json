@@ -1,4 +1,185 @@
 {
-  "generated_at": "2026-12-30T09:34:57.890655Z",
-  "items": []
+  "generated_at": "2026-12-30T11:34:25.128866Z",
+  "items": [
+    {
+      "id": "c79411ca-ef1f-4b7c-b58a-5b796e5750ee",
+      "scheduled_for": "2026-12-30T12:05:00-05:00",
+      "rendered_at": "2026-12-30T11:34:25.128866Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-30/c79411ca-ef1f-4b7c-b58a-5b796e5750ee.mp4",
+      "caption": "Poppy Field (Giverny), sorted by colour, in ASCII\nthen every mark goes home\n[ascii art] [creative coding] [generative art] [python art]\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.63,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "dea09275-5bc3-48df-b2b8-a4435f930d94",
+      "scheduled_for": "2026-12-30T14:50:00-05:00",
+      "rendered_at": "2026-12-30T11:34:25.128866Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-30/dea09275-5bc3-48df-b2b8-a4435f930d94.mp4",
+      "caption": "Stacks of Wheat (Sunset, Snow Effect) from its own palette, in ASCII\nnothing added, nothing taken away\nascii animation · code art · text art · creative coding\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.623,
+        "anchor_y": 0.417,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1e39f94b-4c66-4fbc-9eb7-82a0b319408d",
+      "scheduled_for": "2026-12-30T17:35:00-05:00",
+      "rendered_at": "2026-12-30T11:34:25.128866Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-30/1e39f94b-4c66-4fbc-9eb7-82a0b319408d.mp4",
+      "caption": "Van Gogh's Self-Portrait, sorted by colour, in ASCII\nthen every mark goes home\nascii animation · code art · text art · creative coding\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.57,
+        "anchor_y": 0.509,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Won't Be the Same Again by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "59ae176d-0348-4057-bf1e-4ae4c66d0310",
+      "scheduled_for": "2026-12-30T20:20:00-05:00",
+      "rendered_at": "2026-12-30T11:34:25.128866Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-30/59ae176d-0348-4057-bf1e-4ae4c66d0310.mp4",
+      "caption": "Renoir's Girl with a Watering Can, sorted by colour, in ASCII\nthen every mark goes home\n[ascii art] [creative coding] [generative art] [python art]\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.587,
+        "anchor_y": 0.685,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
