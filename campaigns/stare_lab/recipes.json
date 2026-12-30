@@ -5454,6 +5454,220 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s03_hue_966211.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "hue",
+   "seed": 966211,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "gv_grey",
+    "page": "light",
+    "flip": "false",
+    "stripe": "12",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue bright",
+   "print": "eNrtk7FOwzAQhh8v5gkqkQdgYUeKy4zrri3CZo0VYomxUluXTq0A4bCD4kywYT8Dd3WLEEORqkIkxK/Tn5x9Z+VTziFsk5mWWmszD8H7pvaVravKN84TpYmakJwmeZbkMh2W6Xm/eMlOFpQomQ54UnQ7k9POSB4POMTZbRcqSc4PlSSKwhakB3CCosUrPVpkl083GM/X6E34aX3hmv1Vroc2uN6siZrZ3UmcQ/cuNOi2chtHnI/YBxf/VS4kc25zsqstaJ2uAJExBMY16xsW1RNmqnUp7B0TF6t0zGKBEPgO6/DTYy2U4SP2gvewS18x81nzf64dZe8FfJJ7DOs5rL+bw+W2OUxavF8tccl9c70DnQEYxg==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_46.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_hue_849171.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "hue",
+   "seed": 849171,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "om_grey",
+    "page": "dark",
+    "flip": "true",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNrtlD9Lw0AUwD/DneKeS75AE/sB2vyrOClcTdy9LTco1CkZJYrujeAo6M0iSnBsQGjcCi5u10b8FL6rtIiKFBGs4o/H8fLeHeRHXg6hz7DqlLaZVUMIY03XTVs3zQWNYJn4kkN4krMqCouboLjzhvy04h0Zr8i4NUw6I7434n7vodUrg0fuj5INGYWDo02pWnDQG5yERRlUnD1xtu0bk3B2Gu9fBCOCkYa+izdetm38TS9nudn8lV4gQmqI1KlyWWL5hYsW3fySKS/LACNNNzRzBq94V3lFflEqr/vkp78XJhRYJy9PzmoOOA1VJ0S3FDpk6ZT9TAiRX2f5VZoe9sV5BhVVPxDZsci6af82gxBnKeTQgqJqddUWyKEFwOpMcdt07d/rizguZVt07IXVEE5iPISv5zD8+P+K5vTemNkrmDevZ+NB/+8=",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_hue_2217.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "hue",
+   "seed": 2217,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gv_grey",
+    "page": "light",
+    "flip": "false",
+    "stripe": "16",
+    "voice": "off",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "print": "eNrtk7FuwjAQhh8P6AsQpQ/QR2BIMjdK11TIYY1LczMIEledOpTGzgZZ4myM9jP0XBLohARShQL99ev0n3Un+RtO6yNSPGcAGS+UVqqWSvBKSBN6M8d47ow+MAR2GN2HgbX0xqXbp+ndc9qnT8axY9EUx6ZbZ7xxbQo2jbAdLtzhPBnEZuth5T2W7mT1dnCh/1g3w5VXQlwBl5Z1WxVC5cKgcXES1wsYrvXluSSqbnPFUU2rJCKhMfqt4PWnJgQDmTCWgR8Ahv0AiQAr//RZSgCVEPOKMxEQQtiy2WK/9f7Pdab4l/kLL/Tuvvbu+n11l+sb8IApgg==",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "suspended",
+   "file": "suspended_s02_hue_515274.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "hue",
+   "seed": 515274,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "ym_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "16",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrtlLtLxEAQxv/TpPM8i011e1bXKeujFmKhlaAjxMogrpztIbvapTG7ZZQc2TIbrZxNLogPPImPA/Fj+JjM7MD+SCbGfCRxBXAUimtMdWFkqmSqMdHWH1hv1QaDyl+z/lIW9ZPLniVxHtBy1C9HyyVJKrIzJSvZ3jC5oTZYx5b1hnf7OHjw4J1WOIUnAzoNaE7ixxN4jsj8tF5x3cq/ynWxEC7eaPwFEqWcF8po50KqmSNXIYvW53H15nHFv83lyJTSbZ4K1OyxBqwZDUNthKwVPwcxYWyLw2Fdx9gW4S7gXdzrnrhi03K+CdjCqcb5GYNj/kLjf66OAnD7BVGzXxiq9ne+w+yz+0UXs19dud7+N+67cuXfwfUEfV9WKg==",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "prologue",
+   "file": "prologue_s09_hue_5118.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "hue",
+   "seed": 5118,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "ym_grey",
+    "page": "light",
+    "flip": "false",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrtkzFPwzAQhX8qW9oulwkkFsbKwMBERBZmMMjZKojbsiLhwsZkd4xok3jEQxaenYCEEAgQVIB4ejrdRXdyPunO2tdVG5lzSE4MCjuvzEybayS1izccjRDvt/qOkjsaLuNeIQbFRbSgpKTE0QAusv1qbd3BtBlGhmEqdO5FSxotqHd7ExWH/UbkZZaX4rTJ8kbY79ULLj35m1xqfGWmK+eqlGw1Vl/EpdXMgM5Hz6VB1Ma3uOLnXPFP4TLQ/DHXCurKABgYLYN2pY/bKQzxIybPU3nG+HGKhO1wuP3ihbJtDlPYgfSA8ROJZnXJMP705z5O/7k+qe6+/EN1WMLO770v8YH7Chu4kvv6zVwPwg5W3Q==",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_47.mp4"
+  },
+  {
+   "date": "2026-12-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_hue_363418.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "hue",
+   "seed": 363418,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "rc_grey",
+    "page": "light",
+    "flip": "false",
+    "stripe": "16",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNrtk0FPgzAYhv/uIj+gLd5tIXoVmnoeWjg7R8mOI8ZuVw5SfoBx/Q1+H2zLdpgHkmVx8Unz5m0pCU9avP+VLw30zW06165su8ZCEsYTRqcFFKJo8kAyHge1CuviNZxMo8mdYLe1YgXN7mnGGUnUzbLgkvEnyh9V0MQkZU1IZ4LylAWNKqu8NLux8Gfn2OujMlfp9XkRr29rBio7XsQ5zI3zHaZduW32XvsxxmuWX9ILzZzrdr21wHbaC/aOXgzEekipjEyFKbXOjX6R0AGYwjquPAsRSTh3SHwlkuYNN9h3iY9g51yaQ/69xoKfqrVd+xP3MP8z/9e1eP0AdjArBg==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
