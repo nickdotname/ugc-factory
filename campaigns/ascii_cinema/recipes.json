@@ -5071,6 +5071,186 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_cover_300969.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "cover",
+   "seed": 300969,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "window": [
+     138.4,
+     152.15
+    ],
+    "piece": "sorted_watering_can",
+    "band": false,
+    "trial": false,
+    "title": "A Girl with a Watering Can",
+    "artist": "Auguste Renoir",
+    "year": "1876",
+    "source": "National Gallery of Art",
+    "licence": "CC0 (National Gallery of Art open access)",
+    "page": "https://www.nga.gov/collection/art-object-page.46681.html"
+   },
+   "knobs": {
+    "scene": "sorted_watering_can",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNp11M9z2kYUB3B06PTKKm2Ke4pWNpDcWPFDbk+AwMK38EMIcrKRQExPMchAbjWSMPRW88Mxt05sXHztTEj9z3V3JTAmqQePhd4e3sff99bn2/r5rlDKFLNpLSaVoklYNxxDsuSCHdYvY2rnY32ckyaHpzP16ujamKqCJeanAW0o9ZzLYl8U7NdvnYSVnR1ZMuyHk/ZPNSNq2F3pIsS1Akn9QFOGjUmCO3nJaT9K9Y8XUEAIcpCF+AEyAAAO/wLGz/hYThAExEPI4jLwAXwEkpof+PwMhDzkWIA/+CQApISfX5ESPshHIHmPP89dmWg+I6T5CNqPQCVrlqW2XLSDBT0Y17uKlStOxNOOemF26qYqWWLBCWqXIcPsUlcof574fdAtWzLfD6XOg7VuzpwY2IXaobxpjP4eGoueZop5czT/d/knxM1D3AYLBR6R3vEzR5vHrn1BwmweQcj5cImjLkCbxy5ykmU8l8By5L3romrwTVc0Al9wCMOVjFbOtI8k/YCrBWPthmKrRUcs1MPJtqFgl50oOPH2IFCedEuWmHZCtYb43qkotiz0xXw90ZqJ5qSi9XFJrs9GxHU3HzcSF/rDA3HxxMVSF26bhYgn/3nOcwnERSLz8iIBeaEIm1AArUHvKyDHAeOGvjOHa9c+dZUyBROlfwDY1SrHnaY+U2utQMTKHdg93VH1gXxmBUrjsmJXSgO5Pdg7meFZbZZsudXJnU0PzWlOm6qtTmJwT12L+diIey6EW+ef5cW6oTDUlRYQfk/n8KtQEBlF6mJZOr0bMvz/OXxySVomlt+4jqKt4buFmjr7PkI2SAxfG84gnLICxfHLdN9wLtV+f++tk0tbh5LRGzcPT7FrkitMVbsb7zy5gs/y8ly0J57sE80LuXMIubWLjiJtmCWhsN4muvv1ivHIZElZ+tX33FVUpEIGwRcotZ9CjZKpZGvn6cIBbCWylhqzbt6tKqn+XnJSEca5Xz4vp3ev85M9/TZUHMfqc9n69OZkVi3eHuflD/98OD5b5Jy7qrYwJsPE4MvoZjnqrea3zcTV+cPj4/KvdV482rjwEDJ+14Uksn7re4ODtOQNGw6LWbvo6LK+dckLazcvzXXxWy5n2/XbqpknrqowPv519bBYvMGu+m24+CnWoK7390+u1v2xs6i2iUu+/vLHzfJm15XecdFQ6H7hLEmccNvl3RuAZudmBLybcDOiwD35tSuDXTx2RbFLMevKlivjuq52XD9vXONnrmprRV2fm9Nd1+OOS0D03iBBrF1IoBcCvTcA/esuFPBuwvW9gbfSHUsye5v3fuY/G+mXaw==",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_cover_147142.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "cover",
+   "seed": 147142,
+   "window": [
+    87.95,
+    94.81
+   ],
+   "plan": {
+    "window": [
+     87.95,
+     94.81
+    ],
+    "piece": "sorted_van_gogh",
+    "band": false,
+    "trial": false,
+    "title": "Self-Portrait",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "source": "National Gallery of Art",
+    "licence": "CC0 (National Gallery of Art open access)",
+    "page": "https://www.nga.gov/collection/art-object-page.106382.html"
+   },
+   "knobs": {
+    "scene": "sorted_van_gogh",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNqdlc9z2lYQx1EG52wJJNrpJXoCGU9PFgGSTm62RNNeil0kxr1E2FgiuRhcC4mTwTZI+FLsGtfEF+qmweSUZupf9B9oJ39U9z1B7DrTHrrDMPueNMx+9vvdJRC4HQ/D366lKnJ0UY3pcnjNdba99LYtVrSksTtyB/ED79GBLTZSg88uaxUvveNmtg1huT6qdmcadmbbThWS3nfnZtZOb9iZihpaMt7kdsTKmlhRo9lorPRKkXKxpVx0cSG5iCAYHlE0BP5GPEPzDDVNBRjaf8bTJBgkSchP6WmKQQKaw29CHoBnCNE8vg9MUzQDj/AR8sAdrqwsi7rMy2FdDj5TxeJP+WpTKxhhXYlZ7qOu61VbZsXgvDNnw823jhzLSmbNl0dH6V3XsVrmao7b8UoFOw95tanoWuTQSm9WM5ZlFAxWz0eLVaVoKUU3so+gQgEKhtJ4KBvqpCn8gQqBSwBkqBCOKITmHyYSApIQz8MRuACKJh2g6QkXTbhQArgI4x2uUFZe4PQFWgbA4DMltvx62O66vBbUleBqseceHZcOxS2NXdeUzZZtdl2jxZbzU7tWptr0zK5XMNmtkrhTtc2mXWyxwNXJqJZlm0dPO9Ac7Z7mzRw48R+PI3VEOo8oHnNhGeYmFTK8FE3MJxBRjZ6Aj/WiJ3pNuBKMLxDhItQf6xX9B9c3hKt2OOZaWR0+vxiVGux6Briiy5ejl1deWQuua1NbycHXl6NulS0DshlcnR/aQwBhdZX7QQmtGODSeEcLZ7V7qje1XoocuDdcNOHCbhsXDz6UhERCIlzEh0ggkMRvtN8BXxSiF6b2ubB20Agi+u2gkmFdVcWKzKuxgsqWzXTtbNh7fTxnQs7uWKO9y/ftU65TinSc1Is/359c9BoO13EifeXqybu/0s3IvhPptLndlev89fJv7Zm6GX9rhrft2dPeF28dseKEqr1IZ2/29+Hsz4iRBGEO+41wISRBzmDv3eLyB+wm980mobFGYy6iHeFi+ImZ73IpOTxfwJWD5qdqg2HvVw9zaez3mGtUO+XqJqAlX1z9cXJx3DDZegm4zp68u041OYxZY3eXzr68/qrvicDVz4c37NmD3uO+LZZLIaPHddqfvhrG/fm65UPsLhIUoArgQ0kSxmBYLyKEzwUdgCPhYhhiXWoyX2gsZeB/ctWB63J0cv6vXBngcj5wxQlX7D+4sF7ERQ/8+ZoHwSQyX3hV4qm5MRteKdO+Xgy+fzDZGxgTfuGjvUHhfUi4ZLzndU18Phi2P3AV39QuRs4+V88DGubaO/fAn3Xzfic5+Pz0KrXJNQDZYTeB6+xp3+bKxkxfC20Y8AfxuG/GdDNkePfrtU9+Ofa5bvaGP19EFOwuQVpIJNB40WOz+d6j8T5EE42ID3l0szfoyf104G9CmJMI",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.84,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "talk",
+   "file": "talk_s04_cover_500713.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "cover",
+   "seed": 500713,
+   "window": [
+    77.99,
+    93.73
+   ],
+   "plan": {
+    "window": [
+     77.99,
+     91.76
+    ],
+    "piece": "sorted_haystacks",
+    "band": false,
+    "trial": false,
+    "title": "Stacks of Wheat (Sunset, Snow Effect)",
+    "artist": "Claude Monet",
+    "year": "1890\u201391",
+    "source": "The Art Institute of Chicago",
+    "licence": "CC0 (Art Institute of Chicago)",
+    "page": "https://www.artic.edu/artworks/81545"
+   },
+   "knobs": {
+    "scene": "sorted_haystacks",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNp1lM1T20YYh+1D4coqGR96wrKJm96QICSc2sbOJD1BiiTICYL1Yd8aR58cCdLa3DKJ9XVq2mBJ7rGQWP7n+u5KuJQhmvWMdvcdz/vo+e1WKjee79pyZ0+QBUERZVno9o4t0Taw5WHNNTcmjz+qieOlth9qr398bYk9M7HdUBufoYvWmeg7btAbh9rO90fW3iuFvNvjM3ZcO9v4/EIPeu7QNsJjbXe7PmjtWbb3nuU4trparTAsPFWEUB1+qLoCK3We57kGyzJ1lkEVRCrI3gqqrFRZtsHWGQQDKhFiSRWDVskWFDbWWbIO439cHVkUBKEjiILyaEfGiqmohqm5WHUlbfLcNQPbCzR3qL79dYCNHnnH6tjgJy0PQNxAGmPtbf+NqfeNQBuPrCQdTSRv8/LAHTppPvKSE+uPbdbrB3nsf2pwXIO0x1Iu6J2jHdYR4WrybZ4r0Cq0gnKRhhFwrZOyasnFM3UCVXBRaphWbnF1xba82d579lKp7cieZhiirEq6JXst21dVmTBKrmV50cAwJAPDluhjbbKlyt6+i8WxCX67hn6gA68zTBLHv9A2Pz93sZ3lIzNxrCtHnJzjGeFib3CRBrlGwVWlXHyDbhBfCJCpoFIKT6aUhfoCfdUSGT4DqhbSb/tq67Wf5OVDZYlwub6oq5L7YuC1HHOi6hYR5GMbp1g3pTMLhhpMerqmyuAUS57vGO+2dINw+fE0TRz3r632+GDP7GWFr8sT9eoc57e5qoUUiOIq8cU1nz7lOX7BVWRv4QsqV6+56hC8MqIwg+Si1Tty2C24lq65Qs0/GIwfApcNX9vF5JgEAXCNPB8Eae4oAq7f1H0Zazq2rYljnLZ2H+zr3jN9FBOuPx/8vNFcF3ulr8sT6eoOX0RDIQUVXFwbzth/XOwNLiplZZFDkt4yh0U47z5fN331gGvy6vjiIfWVnATpeTAbBgnhSmeaEY7SPKZcG11lX/FPrC/gq7XbvP+yc18/n15z3Su4Cl/S3b4YKoWeeshhgyej5GLIOg1YIYVdSEHljbE4X4hWoltcSx1ZEQw4WctHSu3QwHD12Un/NHly6v0wCtI4ncVZHqXpMMyifCbqUZzNoXm7a7WPxZ6SxMOvkfdh62iteSyuGfE8S6Pgn0e7neYvqjPPI/iH4VVsf42jfBp+Iq3Dp6axKriupRAuGkK2uDdKX0Xw0PVpKnO4zjCFZbgrFuu3uQRFBa5DZfl3s3boQeSyYeK8S7Y/BE+iMI/BTp5nWRpm2XSeq0b293wOzY+6dmcg9RVoGLg+Pn6z1hyIay5wzYBri3BpwJWFWRx9Aa5pNp+nhItnCRdH741SCnkgh8BF0Mg9D/ObAUNMg0opY/mt8S92Gtlf",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.69
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_cover_769235.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "cover",
+   "seed": 769235,
+   "window": [
+    213.49,
+    225.34
+   ],
+   "plan": {
+    "window": [
+     213.49,
+     225.34
+    ],
+    "piece": "sorted_poppies",
+    "band": false,
+    "trial": false,
+    "title": "Poppy Field (Giverny)",
+    "artist": "Claude Monet",
+    "year": "1890\u201391",
+    "source": "The Art Institute of Chicago",
+    "licence": "CC0 (Art Institute of Chicago)",
+    "page": "https://www.artic.edu/artworks/4783"
+   },
+   "knobs": {
+    "scene": "sorted_poppies",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNqN1M1z2kYUAHA0yR/gVXDbY7SKW+cYKanF2QEL35qED9FLcf2B7FsHCwnfXAskfKptCSRO/gCMdKtNcMI/17e7iMSTHrKjYbx6i+f9eG9fKvXVelrYze4Ut3ffVIvL1Wxbt8uFnn7TUS7cNdcY73oVf7Z531dvrO6+p70NKvf9zF1nJTB6H07yXpy5669e5bvaiSo7m3f9zL+ddLDTW/9LOYlf3vWVS7Wbr78Risp1qF1br7ewjDF6jjiEEC/AB6If3BKX4gUZlihhLGAeDvBYElk0tcRhLPICTzZwEkIYQjz8HwjBTnyFyXt4vl5cNr1VWKnm0tRl1OwSda2eWWuO4ezYGnXlr82ubqsfiCt/30nXjPZ2HVxgUS+1VulwY92p3MfaNFhx6u332+DKTyNr1GgoJ3vvG/mbvnXbNd9hkrmAOR6SFzhIUMIkYQEyRJAtyRC2AHkmybIkkbggQPJYxK/IMfILIDgp8+QrHHPBFzHZph6vbLqaW67mnlJXrm3kDnvatUtc7Uaj3gBXZdKvXJuwU+vgiisfwydFCBnggpD1T26v2Nj4M6hM4uZtkFXr5nZDuYi1h2jstsAVlPymP3ZN33kHRYCKCYi6EHUh6gKp/EJelyUC5xFNXpxDWPKSOLfARsBfQsASeI4V/VvXH3PXD3+ba7arXpk/gst2a7ap+ZB8BK4NwynbLkD0UfTkt8Ke3S77xFi6zG1kzdphAH9bQ/OtWu+V27oX6+Pe2LKJS/OCvaFbtqFemHYac9F0RUZM8QiDi5SIdR/JFxbrPR5TPlrUC7MmJC7SzNCT3P/Xa+E6tlbPO8pV7SfqsgaBNozVQQyutXakeuAKm1Pi0i5czY+0QedX4jJ0OwSX6e0R16YfuONxp/vFVQOX57A+fOSCjuLZ/ZJEaf013DFM60WqQH1oXpTFJUJo8R4egZaVhr7DdTl36Tfx5iReY65WdDCN9yfhEXN5HX0Q6oNT5iobXctrlOy569NR91Pze1y0FZ/TuSESEyahpF5sbiQQLnGRu5ZslxCZQhwbKY/mRmG5WvyZoHaXq4XVYzdzEWaunJfngdIKm4PZ75OZMpzt3zhqe3Y0nR1M4tOHKL1l7Ht9ZdDXh/2Ny2K52NPsruY5Nc/Mavb4YPT59OHz6W3U6Tp5L9ofxdY01EcuzENRFiHhZ/P7xSdFQdCHIpkVzIKS16wPBVrWpC7kmRuhRsmbb+fhMkGxJ/vLsaucB5kzc/XMVVpBcxBRF9QLXNHRxxmrV7q6o3mhMgihD8FVKrTLtq/ZTglceXtc8QEFz9hqgSvUh6E5cnWfuegkpy7Ifgl+9mTOvyBzXqIlS4Y5QOZznrYljxb3KwnBQXneoqn/ABIJy7M=",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -5401,7 +5581,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "sides": null,
    "cinema": null,
@@ -5415,7 +5595,8 @@
    "stunt": 5
   },
   "extra": [
-   "cover"
+   "cover",
+   "stunt"
   ],
   "winners": [
    "cover"
