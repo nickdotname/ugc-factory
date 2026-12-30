@@ -30,7 +30,7 @@ page that writes, so this is asked once and taken on their word. Without `follow
 Meta lets only the page that was commented on write first. So with `via` our DM is a button that opens a chat with @close__quarters; they text it the word, and
 **that page really sees whether they follow it**: follower → link, anybody else → "follow us first" with a button to try again. `posted: [from, to]` keeps a rule to posts
 published in that time, so one word can work differently on two videos (the first try: Thursday's road video against Wednesday's pizza one).
-- Needs, both only Dylan can do: `instagram_manage_messages` on the token in the `IG_TOKEN` secret, then `cqdm` → `deploy`; and in the Instagram app of @close__quarters message
+- Needs, both only Dylan can do: a key that may read DMs: instagram.com logged in as @close__quarters, open connect.closequarters.vip/connect?u=close__quarters, Allow; `connect` saves it as `CQ_DM_TOKEN` (for this worker only, the posting key `IG_TOKEN` is not touched), then `cqdm` → `deploy`; and in the Instagram app of @close__quarters message
   access for connected tools switched on (Meta says "disabled access to Instagram Direct Messaging Outside of Instagram App" until then).
 - Until both are there `second_page_ready` on `/status` is false and the rule is passed over: the next rule with the word (the simple version) answers.
 - It is the band's own inbox: only the bare word, or somebody already in the flow, gets an answer. Nothing else is stored or answered.

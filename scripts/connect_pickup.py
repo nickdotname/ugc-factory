@@ -24,8 +24,12 @@ def mask(v: str) -> None:
     if os.environ.get('GITHUB_ACTIONS'): print('::add-mask::' + v, flush=True)
 
 
+DM_ONLY = {'17841467020770402': 'CQ_DM_TOKEN'}         # @close__quarters: a key for the DM worker alone; what it posts with (IG_TOKEN, shared) is never touched
+
+
 def secret_for(ig_id: str, username: str) -> str | None:
     import yaml
+    if ig_id in DM_ONLY: return DM_ONLY[ig_id]
     for a in (yaml.safe_load((ROOT / 'accounts.yaml').read_text()) or {}).get('accounts', []):
         if str(a.get('channel_id')) == ig_id and a.get('provider') == 'instagram': return a.get('api_key_secret')
     slots = json.loads((ROOT / 'cqconnect' / 'slots.json').read_text())
@@ -72,7 +76,7 @@ def main() -> int:
         youtube = p.get('kind') == 'youtube'
         name = None if youtube else secret_for(str(p['ig_id']), p['username'])
         if youtube: save_youtube(p)
-        elif name and re.fullmatch(r'IG_TOKEN_\d+', name):
+        elif name and re.fullmatch(r'IG_TOKEN_\d+|CQ_DM_TOKEN', name):
             set_secret(name, p['token'])
             print('@%s -> %s saved (%s host)' % (p['username'], name, p.get('host')))
         elif name == 'IG_TOKEN':
