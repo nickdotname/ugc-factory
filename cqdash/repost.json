@@ -50,6 +50,18 @@
    "saves": 6
   },
   {
+   "handle": "sonic.dancer",
+   "song": "Hair of the Dog",
+   "style": "surround",
+   "what": "circle · sleepless · elf",
+   "posted": "2026-12-30T01:03:11.787242Z",
+   "video": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-26/84434cb7-c548-4456-8d0e-3cb02dc68f9b.mp4",
+   "score": 70.6,
+   "views": 659,
+   "shares": 5,
+   "saves": 6
+  },
+  {
    "handle": "algorithm.races",
    "song": "Epilogue: Dismissal",
    "style": "vacuum",
@@ -82,16 +94,6 @@
    "views": 613,
    "shares": 2,
    "saves": 6
-  },
-  {
-   "handle": "8bit.tests",
-   "song": "Prologue: Before",
-   "style": "kickgame",
-   "what": "plug · robots · rush",
-   "posted": "2026-12-30T00:36:01.552537Z",
-   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-25/efc6d3de-0ede-418b-b05c-6153b774b60e.mp4",
-   "score": 41.1,
-   "views": 4111
   }
  ]
 }
