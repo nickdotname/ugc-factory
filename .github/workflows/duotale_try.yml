@@ -1,0 +1,31 @@
+# Draws the pictures of a little story (studio/duotale). Runs only on pushes to duotale-try; the first line of the commit message says which: "draw mall 0-733".
+# Two machines. The pictures are artifacts; nothing is posted.
+name: duotale-try
+on:
+  push:
+    branches: [duotale-try]
+permissions:
+  contents: read
+concurrency: {group: duotale-try, cancel-in-progress: false}
+jobs:
+  draw:
+    if: startsWith(github.event.head_commit.message, 'draw ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {half: [0, 1]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {M: "${{ github.event.head_commit.message }}", HALF: "${{ matrix.half }}"}
+        run: |
+          set -o pipefail; bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy scikit-image pillow "bpy>=4.2,<5"
+          read -r F R < <(python3 -c "
+          import os,re; w=os.environ['M'].split('\n')[0].split(); assert re.fullmatch('[a-z]+',w[1]); a,b=map(int,w[2].split('-')); h=int(os.environ['HALF']); m=(a+b)//2; print(w[1], '%d-%d'%((a,m) if h==0 else (m,b)))")
+          python3 studio/duotale/shoot.py "$F" --frames "$R" out 2>&1 | grep -E "@@|rror|Trace|File"
+          python3 -c "
+          import glob,cv2,os
+          for p in glob.glob('out/*.png'): cv2.imwrite(p[:-4]+'.jpg', cv2.imread(p), [1, 96]); os.remove(p)"
+      - uses: actions/upload-artifact@v4
+        with: {name: "draw-${{ matrix.half }}", path: out, retention-days: 2, if-no-files-found: error}
