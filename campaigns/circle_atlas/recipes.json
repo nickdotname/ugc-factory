@@ -3110,6 +3110,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "prologue",
+   "file": "prologue_s03-s04_reveal_42774.mp4",
+   "song": "prologue",
+   "section": "s03-s04",
+   "style": "reveal",
+   "seed": 42774,
+   "window": [
+    69.4,
+    104.49
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "country": "Minnesota",
+    "palette": "blueprint",
+    "ask": "when",
+    "finish": "fade",
+    "length": "short",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNk71SwkAQx4c8gck9geFIr8kdrZKLsUwcAin5EAKdQAUVAjZ2FvAG8pzufYIoFg44Mlvscru5/d1/17qpWIk26bc8qyWcBxotm9Eyj54phOXHnCy5oZZKQzoTtamo8kRVjKQvQjyiljpVRyoZMrv3+MkDU7e3q3gRq6sTD0+aZK6OoIRbS/dpOlShdPDuH/BPwWV14h1XSnmr+8hHuJCoInMqM/E4BjNcwT/g4qJA2ImRbh4en4gqB5pvUzyXmVwdmaxeo02DubfjmuTqangc4BJfOAcXOcaVemgc73FVIYQpElxUasT7l6IYrvQbLqxFkVzoT7iO6pVSh1+0pxe/Ws2h3C+khw0ZZVMKrTp6YlE3P1hSMaKKi8/h6KRciV7kH7m+zqHZL7S/X0IUS3OBXshkiiOJD0YWMVkNjV7kfHqltNi+FptZ8018vD8rtrPifSi5yCrXXDjoFY2XARnfOQm2HZeFPoNfzS3ZtouzrA6+X76yIWS+z64vXdsuXVSs3rS5mUZ6vxrrYWM9NVzIDMC5uKZHuAYHXNFEcCGfhYzVWfbAuXyS9XtZFIbBreAKQlbTXH3NlUguCGefuX6v1wfBqGH5",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.64,
+    "bass": 0.66,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
@@ -3297,7 +3335,9 @@
    ],
    "credit": [
     "persistent",
-    "both"
+    "end",
+    "both",
+    "none"
    ],
    "audio": [
     "vocals",
@@ -3602,7 +3642,9 @@
    },
    "credit": {
     "persistent": 2.0,
-    "both": 2.0
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    },
    "length": {
     "long": 2.0,
