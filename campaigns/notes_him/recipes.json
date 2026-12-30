@@ -3981,7 +3981,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "allowed": {
    "notes_him": null,
    "punch_him": null,
@@ -3996,9 +3996,7 @@
    "unsent_him": 5,
    "edit_him": 4
   },
-  "extra": [
-   "notes_him"
-  ],
+  "extra": [],
   "winners": []
  }
 }
