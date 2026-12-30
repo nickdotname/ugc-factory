@@ -9083,6 +9083,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_oddone_205425.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "oddone",
+   "seed": 205425,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "F6, D8, D2",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "spin",
+    "palette": "forest",
+    "level": "three",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq1lEFy2zAMRRc6gpwTSNnHIpx1JILqPiK0b2p5coKeoAfPBwjKyXjTcZuMJgPrE9R/AMjmKTSfnj6uj6/pcVn7l9Ac+fnX9uNNnn+yqkd+mPJhtHjgPjLZg5UlIGaO3ATef9IuRZPoKmkW1z/LSgunDEn4JeCdLZNrFkPN2LAdqRupnQhBcwzwY88Xitvnbq7PDv+Wq5TCEJDFtknJMkCmLNcNK1c/Uq9c3P0D13ze1jeZC9cQT2Fph+hcE5+i/neuWdwhqUPJomaK+WSed0lc0vXJWYr5TYzTJE6csXbZJdsf/ZpCF/BdDe7mulzW3+/rpXCd+Dzzn+S9O0zYDaXjA2o4BZoUoRsYyN0QlNeQPbAKwAaC1mrSPrmElH70AcA+JQsvqSROXCV7Ay5sMvrX7+ZKZ0G/kveLgroijYPPYXrVb6XI58h5llJ5njknybUpqDknKcNGc8Yal5DCVwlZ6NG2WL+SbFnSmmuWoLGSNas7kg4/nu/gQg1ZFG3yG2DL8FIPkUbm2eYQDmFYkU3C2cn16AFwl2ySgaPSadHAdpSGskopF2RtHK4OOLEB+A4u+srFqXKpDd7K+eIbrsX7pcjR+uVdFmuT3xuaNV9OS5G0SEXS4QQXJvk/9au106yFMi6qXGXYcK6zXQLusI4N1tgc+lXJNodilS9BuUZqv6yDlnXBjusGwL1Q4v2iMIQu4gyq4da42huQDw/8fIQ=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-30",
+   "creative": "suspended",
+   "file": "suspended_s06_oddone_746906.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 746906,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "one of them keeps its mouth shut",
+    "answer": "F4"
+   },
+   "knobs": {
+    "kind": "choir",
+    "palette": "arcade",
+    "level": "one",
+    "slip": "shut",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "print": "eNrF1E+OmzAYBXCFExCmFyBush9sZzTLxBhnO7GNmTV/QrcDJheYkGv3s8mokdpuKpFK3rBA8k/vPYfLRfjrRMn+KUYkTlCyi0KEEkwYQ6lEYbxYruATrRIUx4vwG8ZHyghmjK6eA61OteK9yPJPEq65PZTUyEEV+C1g2lyJHl/7+oOGKBVVTQ/8utXoLSjTosxkJyrepeGa6TO1W2KKav8cdLr+NFS0dX5h4YY3J2VVYRtz3AUr/X2fsBVnWD65O8eBP/eK388/u84NXOFwc53hvq0a1Tu4UtteiQWX/diGSIMrK/j1pZ5cnZGd8a6NzK90fOHggst3ergUXLT25morcF3qYnIdE4b0f3T9eIgrms+Vfrl4j8M1dS7XnPdk51zWuSrvcj3MDBm9S4Ir964S/mL5CD2kk6vkzpWdam3x5KqUsJOL+x6mGMtobpdWTa3yi8h0D3mRAfZ1gn0Zv692INpCXh3sS2dK3+UlSiG7TN3nlQs17asXNCt8Xmvq92VueSnIC0NeCbvltZzRNf+7If/2bszoSlXT1Lo/ZNq56GBkVrgXDFykNiOxw2tV+X1BXlSQ0btkKty+cuV6uJF6IFNeUw/7AxdTDyEv10PYl3elPi+FExZ9uaJH5dU9Nq8/uH4CMz57gw==",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
