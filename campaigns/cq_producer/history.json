@@ -5539,6 +5539,111 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-30T09:33:47.489259Z",
+      "item_id": "c0500c6c-0e27-4bb0-bfb5-eb0769930e38",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what a finished project looks like from above. this one is Prologue: Before\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "what a finished project looks like from above. this one is Prologue: Before\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.419,
+        "anchor_y": 0.74,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-30T09:33:47.489259Z",
+      "item_id": "1f2037f1-46dc-4bc2-bad5-d4c3cf8c37bc",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the same voice from Silver and Gold over just the drums, then just the bass\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "the same voice from Silver and Gold over just the drums, then just the bass\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.405,
+        "anchor_y": 0.593,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-30T09:33:47.489259Z",
+      "item_id": "c5576bbd-d67a-40c1-b0e4-17d25450becf",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "how much of Myth of Sisyphus you can remove before it stops being the song\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "how much of Myth of Sisyphus you can remove before it stops being the song\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.568,
+        "anchor_y": 0.538,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

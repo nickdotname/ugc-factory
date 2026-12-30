@@ -1,226 +1,6 @@
 {
-  "generated_at": "2026-12-29T12:50:04.891466Z",
+  "generated_at": "2026-12-30T09:33:47.489259Z",
   "items": [
-    {
-      "id": "417e137e-f6b0-41d7-85dc-e319a3f11efd",
-      "scheduled_for": "2026-12-26T19:50:00-05:00",
-      "rendered_at": "2026-12-26T09:33:46.473492Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-26/417e137e-f6b0-41d7-85dc-e319a3f11efd.mp4",
-      "caption": "what is actually making you move in Won't Be the Same Again. one part at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.574,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-37cdcfbf-b863-4e54-b53e-f87ddafa14f7",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "what is actually making you move in Won't Be the Same Again. one part at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a9559aa4-a820-49ce-99aa-dd3b8b72f690",
-      "scheduled_for": "2026-12-28T12:30:00-05:00",
-      "rendered_at": "2026-12-27T09:33:21.864657Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-27/a9559aa4-a820-49ce-99aa-dd3b8b72f690.mp4",
-      "caption": "you never get to hear a song this way: Won't Be the Same Again, one instrument at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.407,
-        "anchor_y": 0.328,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d1888ec6-99a3-4b12-8c9e-b73e85f5b476",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T19:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "you never get to hear a song this way: Won't Be the Same Again, one instrument at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "27aa018e-8efe-4666-ae3e-ffc62a714a16",
-      "scheduled_for": "2026-12-28T16:10:00-05:00",
-      "rendered_at": "2026-12-27T09:33:21.864657Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-27/27aa018e-8efe-4666-ae3e-ffc62a714a16.mp4",
-      "caption": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.521,
-        "anchor_y": 0.652,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Talk – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d3533793-4a7e-4c89-8ef1-3a189343e722",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "cebd12e6-ad1a-41af-980d-1b1311703322",
-      "scheduled_for": "2026-12-28T19:50:00-05:00",
-      "rendered_at": "2026-12-28T09:34:02.374506Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-28/cebd12e6-ad1a-41af-980d-1b1311703322.mp4",
-      "caption": "Won't Be the Same Again built back up from one part\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_21.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.397,
-        "anchor_y": 0.566,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5c94dbf1-2223-4474-acc0-33bee83fdd07",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T16:10:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Won't Be the Same Again built back up from one part\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "23405926-1689-4b1b-85be-7ec1df7c2ecd",
       "scheduled_for": "2026-12-29T12:30:00-05:00",
@@ -272,116 +52,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3e7673e6-8b11-4919-adbb-b794673b7943",
-      "scheduled_for": "2026-12-29T16:10:00-05:00",
-      "rendered_at": "2026-12-28T09:34:02.374506Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-28/3e7673e6-8b11-4919-adbb-b794673b7943.mp4",
-      "caption": "the street signs are the real track names in Prologue: Before. yes some of them are just called audio\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_18.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.346,
-        "anchor_y": 0.734,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d083dbe8-e5ca-4eaa-9d6b-e1aa678ed653",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T16:10:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the street signs are the real track names in Prologue: Before. yes some of them are just called audio\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "149fa7d0-6061-4464-bb22-4af76814e12d",
-      "scheduled_for": "2026-12-29T19:50:00-05:00",
-      "rendered_at": "2026-12-29T09:39:29.946564Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-29/149fa7d0-6061-4464-bb22-4af76814e12d.mp4",
-      "caption": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.35,
-        "anchor_y": 0.423,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Myth of Sisyphus – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bff70841-dae1-4fbc-8142-2329da8a525e",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T19:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "you have to wait for the rest of Myth of Sisyphus\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -442,22 +112,67 @@
       "last_error": null
     },
     {
-      "id": "6846d08b-a188-4f15-9919-252440c9a633",
+      "id": "c0500c6c-0e27-4bb0-bfb5-eb0769930e38",
       "scheduled_for": "2026-12-30T16:10:00-05:00",
-      "rendered_at": "2026-12-29T11:33:33.335750Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-29/6846d08b-a188-4f15-9919-252440c9a633.mp4",
-      "caption": "the street signs are the real track names in Hair of the Dog. yes some of them are just called audio\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "rendered_at": "2026-12-30T09:33:47.489259Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-30/c0500c6c-0e27-4bb0-bfb5-eb0769930e38.mp4",
+      "caption": "what a finished project looks like from above. this one is Prologue: Before\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_20.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.644,
-        "anchor_y": 0.27,
+        "anchor_x": 0.419,
+        "anchor_y": 0.74,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 13000,
+      "posts": [],
+      "captions": {
+        "instagram": "what a finished project looks like from above. this one is Prologue: Before\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1f2037f1-46dc-4bc2-bad5-d4c3cf8c37bc",
+      "scheduled_for": "2026-12-30T19:50:00-05:00",
+      "rendered_at": "2026-12-30T09:33:47.489259Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-30/1f2037f1-46dc-4bc2-bad5-d4c3cf8c37bc.mp4",
+      "caption": "the same voice from Silver and Gold over just the drums, then just the bass\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.405,
+        "anchor_y": 0.593,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -468,30 +183,65 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Hair of the Dog – @close__quarters. one of the 15 songs on EDUCATION",
+      "first_comment": "Silver and Gold – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5962739a-f245-45de-aa15-79c2de6c1bcc",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T12:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 13000,
+      "posts": [],
       "captions": {
-        "instagram": "the street signs are the real track names in Hair of the Dog. yes some of them are just called audio\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Hair of the Dog — Close Quarters · EDUCATION"
+        "instagram": "the same voice from Silver and Gold over just the drums, then just the bass\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c5576bbd-d67a-40c1-b0e4-17d25450becf",
+      "scheduled_for": "2026-12-31T12:30:00-05:00",
+      "rendered_at": "2026-12-30T09:33:47.489259Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-30/c5576bbd-d67a-40c1-b0e4-17d25450becf.mp4",
+      "caption": "how much of Myth of Sisyphus you can remove before it stops being the song\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.568,
+        "anchor_y": 0.538,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "how much of Myth of Sisyphus you can remove before it stops being the song\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
