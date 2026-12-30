@@ -51,7 +51,7 @@ Only the best pieces ask, about two a week a page.
 Turning the rule off stops the offer too. The page's key is the one it posts with (`IG_TOKEN_2`, given to the worker as `RACES_DM_TOKEN`).
 
 ## Switches
-- `mode`: `test` answers only `testers` (it ships like this), `on` everybody, `off` nobody.
+- `mode`: `on` everybody, `test` only `testers`, `off` nobody. **A new word ships `on`** once the page's key passes `check` (Dylan, 2026-12-30: "keep these on by default"; he says so when a test fails).
 - Whole thing off: `cqdm` workflow, `off`.
 - A reconnected page has a new token: run `deploy` again, the worker holds its own copy of `IG_TOKEN_5`.
 
