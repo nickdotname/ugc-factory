@@ -29,8 +29,8 @@ Everything about the Close Quarters engine (accounts, renderers, the nightly stu
   One exception (Dylan, 2026-12-29): the prompt page (was @grip.tape.thoughts) may say "comment WORD" when a DM really sends what was promised.
 - **No copyrighted film/TV edits, no ripped YouTube, no game footage we didn't record.** Footage is public
   domain (pre-1931 films, NASA, Prelinger, CC0 Commons) or our own (Rocket League clips, Nick's NYC clips).
-  One exception (Dylan, 2026-12-29): fan edits on @dining.hall.philosopher (being renamed), cut from footage Dylan sends,
-  posted by hand. Never downloaded by us, never on another page, never through the nightly or the publisher.
+  One exception (Dylan, 2026-12-29): fan edits on the notes pages, cut from footage Dylan sends,
+  posted by hand. Never downloaded by us, never through the nightly or the publisher.
 - **Collab invites are off; no band carousels on niche accounts.**
 - **@dylancantor23 and @close__quarters post trial reels only.** Never switch them to normal reels without Dylan saying so.
 - **Meta/Instagram account work:** never type passwords or payment details; leave verification codes and

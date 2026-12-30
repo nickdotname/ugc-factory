@@ -1638,7 +1638,7 @@ targets:
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    per_night: 0  # 2026-12-29: OFF, the page becomes an edits page.               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
+    per_night: 1                 # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [mint, sky, tangerine, lilac, paper], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
