@@ -17,7 +17,7 @@ CREDITS = {'eleven_v4': .55, 'eleven_v3': 1.0, 'eleven_multilingual_v2': 1.0, 'e
 # ---- the allowance (credits; the plan gives 40,000 a month, reset about the 22nd) ---------------------------------
 MONTH = 39000        # never past this on the account's own counter, whatever the plan's limit is
 NIGHT = 3200         # never past this in one UTC day, all pages together
-SHOW_DAY = 620       # kept back for every day left until the reset: the show comes first, the other pages spend what is over
+SHOW_DAY = 150       # kept back for every day left until the reset, for the show (Dylan, 2026-12-30: was 620, an episode every few days uses far less; it had stopped every other page)
 # What it costs (credits charged, 2026-12-22): an episode of the show ~510 in eleven_v4; a blox story ~135, a trip ~55, a mind
 # ~170 in turbo, and those three come from finite script banks that are paid for once: a repeat is free.
 

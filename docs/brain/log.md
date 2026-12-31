@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-30: voices: the show's reserve goes from 620 to 150 credits a day (`SHOW_DAY`, studio/cast.py): it had blocked every other page with 14,307 credits left (Dylan).
 - 2026-12-30: vacuum, mower and plow posts carry two comments: the song credit, then the game (Dylan).
 - 2026-12-30: DONUT (@ascii.terminal.dreams) DM is on.
 - 2026-12-30: connect page: tokens allowed for a business portfolio are matched to the account of the link (@ascii.terminal.dreams, @tiny.code.loops); no Instagram password.
