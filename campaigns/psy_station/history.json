@@ -8128,8 +8128,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-55e27b08-b2c1-45d0-a51f-36f25c482a84",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-55e27b08-b2c1-45d0-a51f-36f25c482a84"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
