@@ -1869,6 +1869,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_notes_date_937696.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "notes_date",
+   "seed": 937696,
+   "window": [
+    130.15,
+    137.03
+   ],
+   "plan": {
+    "caption": "happy saturday or whatever",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d218",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNr7WC/+sV7j03yrz+uBCMiW+NSvCWZbfawXh7M/rweJf4KyraDs/daf9wO5mptqNA71WG7qsTw83/rzajC7W+PwHE2ggsdrgGyLw3MsH++3/gLkrgYpe7ze5vF5ny/nrUEmnLd5fE7nK4hrA2R/Pqdz6X4slAtk35H7BuZ+PmcDZB98nwvkfrlnC2RvfM3//X7u1/u+j+/qHXzNv+F/7bf7uU+BUq/lN/zi/zjqr1F/jfpr1F+j/hrW/gIAA0ceDQ==",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.91,
+    "bass": 0.14,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1885,7 +1925,6 @@
     "d214",
     "d215",
     "d216",
-    "d217",
     "d218",
     "d221",
     "d222",
@@ -2079,7 +2118,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "notes_date": null,
    "punch_date": null,
