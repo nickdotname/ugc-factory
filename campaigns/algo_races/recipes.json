@@ -593,6 +593,21 @@
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
    ]
+  },
+  "socks": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "set": [
+    "brights",
+    "candy"
+   ],
+   "winner": [
+    "table",
+    "colour"
+   ]
   }
  },
  "nightly": [
@@ -8380,6 +8395,55 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_socks_800208.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "socks",
+   "seed": 800208,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 184.5,
+    "land": 15.37,
+    "winner": "table",
+    "pile": 800208027,
+    "units": {
+     "table": 48.3,
+     "colour": 49.6,
+     "twin": 59.8,
+     "hope": 999.0
+    },
+    "pairs": {
+     "table": 12,
+     "colour": 11,
+     "twin": 8,
+     "hope": 2
+    },
+    "trial": true
+   },
+   "knobs": {
+    "palette": "candy",
+    "set": "candy",
+    "winner": "table",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNq91E9P2mAcB/DwDga6+wLUZcdBizp3mVCQ6UXo05bpydI/FG+0hWJ2ESwWbhOt4M1A6XRXCHjXTPYSfDN7ntYRt3gwWbT5Hfqkl37y/T4/3yu/7+/xw/G77/5AAgBAgcRmwDcf5miCy5LYDh3OJPIyY1cZvmQuHZmYmBw1pZ4mpnvd3LmgFM2fDgu0bsepYDyuSiCbIGOqhGdI/l3JWi7xNMsbbFzkJitHkyXBGjStg5T2od/RB4LeIstVqsx975xaZcG6oa120h8IRiPRYDAUjIT8b/7926fPk11seebqVkaGlB509X2gFKuHpg7K3YJthgGuilSeIslSBbrA8iMuw2laxyltpT3ZsgVRNpwCdN1WrQkrGFcd4SCFXNHIs7qy8T+uL8jF58015GLsQxG6Po86qX1RkQtiVQfamdh28+KjCkUu1pLYDg6WHnE1Tk3k+ng83rA1gT1xZKrC3RXKY1bgG7LWR65g6IVcSoHpe662iUnMcE86QXm5rqLeuSyQwqXkuhQmq3B4qkbMXCrzwLUoNAaim5c9LaiaVKQayDX9eqExgjFc81worhdySZ4L9RC6WhLqodOFrtKWabQkQbv08qrTcZjXvWtZ8VzggUt1dNfVvyqeqAXdGrGwh9Pt7hXsoVPk2zHoijxzD2f3S81JdnPmol2XmO5f5L6JpW3daImC9kPqVxZUvA5w6IrVYgRyqZ5LaNy7xileHchWj4A9nKz3KUbWnD30aXd8RwNjIGt2zr1fL7Q3lJzUb0nlurc3iGGLHcK8et30OcyLhUdBPes4h24PSehKHojkvavmuSjXdbqIXJrNwr1xu35EsUVtIPMNbrox+gVI5PJ6+N8u9MxcgRBkkXAyQd/rcIkm8lk8tIrPRUJ16GqK+R2AZcDcWvLmjL02khhHhzfx+i573WJ5jubzIEB4Lhwuw7n3oSgWp7DVOJFMADKSiPALGWoep9QUpZDxhQyPfUqQKXiMUxH1bR5gCfSpRKC9EfTuV9D/ZMhvnRrKEg==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -9079,6 +9143,21 @@
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral"
+   ]
+  },
+  "socks": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "set": [
+    "brights",
+    "candy"
+   ],
+   "winner": [
+    "table",
+    "colour"
    ]
   }
  },
