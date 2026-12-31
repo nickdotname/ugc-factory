@@ -4949,6 +4949,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_corner_257640.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "corner",
+   "seed": 257640,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 86.3515,
+    "t1": 102.66550000000001,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "br",
+    "land": 13.7142,
+    "what": "nobody move"
+   },
+   "knobs": {
+    "room": "attic",
+    "corner": "br",
+    "line": "nobody move",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNp91M9P22YYB3BA7R0nHLobtsM6bRyI/dopvw71r0CpJhrbMbRQldjGYYJKIw5QtsMYScjoDpvWQIDQU4Cw0RtUDdVuK4OE89gWtuO0w/Y/7LFDWYKmWc/B1iNL70ff53n1MKNDqUxI9HEDiZO7efiM66Kgi8cfUmd9WjxqkapGjiT+6M0kLSkVk8SYlOmKrLQhTgqLcUuN+ziapKAoL06TIQ5r8BBUa1MDhlGMD2tuamh1CvOSodtY9b0Bxyjh31aDt0UWKN7nFk1wASXTRWQ65SQ9tNI/I7O8IQk6y9N9ZnEczkMs9mfZhb7ZT1Lne8XFzvHznTSzvHoyWSznXp1vliq5wuHTgqy2haCUNk4BV+y4Z5ETfIrOCDrzsgc/YiUjHKbB9SD2Q3tMVpGhsyjCgivjuCQxrl24KBKvuuDw1QM3N9a5yFqXB1zNbou458FIcBE8QooqKQrigkLmDrl9f3zVntiZiMusYARVOyyQQ2bB1Ow5IjGRk74eml1Olfd2HdfRHLOcPvkUXMXKi3J5o3D45aGsMk4pDA81koe8ZJM1pxkUYo7vUj8GNXM2ikyLfJB405MwTMacZtFYnUt86yIuXERTR9XiuDx+svEiFJK77blwtTb6UW1eXpmnaHgoAgrySvXTM0HZpKIzfZCXYIuCwip00NidicZnCUNbYxeC1vzK6++y0++ppwdzLeml4lSlkntVzpVP94qQlx5GusjIImOoojya/6X3GcyhOeaj7/mOqnlpYeTmtf+Bm1fEdXWGXJeoui53CAmc8uBk/bDVzaGXq7ZIgsCxWhe0ZJqgYAgRryCKD/CZbmq7y94Rozv9cTnA20HFZnk0ZBRgDi08OZQOT0uz86lvny59fEP4ez96Lb3069QJTCDMoZtXUdcYG+YwzBjjkvE4/7PrMh55ycGWn3qJo4BkWBYyYb+uuORkm6/G5fU7c1h11YcCx/Z7qqE4eRFerKPaIuvyAhciIXdnv24JWwP0wR1lS4hm+k09wCeCQiwgIE3ZtYaSM7htTZifM/H51O76+Gc36L/2J66tzh0/Llc2VsvPy+X1LORlBwVbYmSwhEXjYf5P12U/aqEHW856qbNA2I6Cy0KTsYP6vC5dsF8U5bnMi/NjNS7n8JiPgs9mcF228P9ykU65Ln6rm97u0reQlekEl5zoU+ybCrLApcVNzA5aagSZH6WyX6jgOs9PXF+ZO3lYqmwslZ+XymtLFy7RF5IclzL6zVnPIlyMxqDjOmrHD6pzaIbpkdibK3kxNS7C46CIelf94V1Xo/NOeBqcOSSr94bfbck0DigOuXkF+Hw3fTBgvBSjW5DXLR5ciZtC25xSsDQbXJqmRFAcXPPmwjtC6dmT65DXaKmyniptlg6zjssICobg40RGUR3XUbt7Hw62kFdckzWuyFuX+L+uVqzW1Uh6uY5qC1weaF1cm/Ab6ZUpnCDg6hAYnYf9SnYRq8PJ9NhwNurslxJU4kig3jVhv+xhwpbS7Ff3reVU+snS9Ptrv5cOo7lScapU2Sz99n3ldK/0eqP4D4alAo0=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "menu": {
