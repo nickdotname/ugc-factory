@@ -9849,6 +9849,252 @@
    },
    "lyrics_proven": false,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s07_cover_ascii_671697.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 671697,
+   "window": [
+    156.81,
+    163.36
+   ],
+   "plan": {
+    "window": [
+     156.81,
+     163.36
+    ],
+    "piece": "glass",
+    "band": false,
+    "trial": true,
+    "title": "Glass",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "glass",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqFlN+O20QUxuN9gszEvV+PHarekRmnCO5ie0LbO9aesbiE2M5yixJvJcQVrJot92wWwXVXCPEA2SdA5QlK+y58Zxwvu5AK68ia8fzx+c33nRkMDj4eGw7iYp5V+4gLa9an9hxRmtVcr0u7Lg1iZXVdomu0adalrqx239tvVqux+74+Na357kGgq1KvXHdtsbP+WggRiglneAJ6c7yHbDD0BjyQoRA8QOCbx4WYCEzwaJRxEWKElmAmVmGbrj30WDczYNR9z/O/XOYOl6mJy35PXJefJ5kp7arETH0mv/Rjs14SzgqjWunTbiG4eM9FiTGOtL2eS0VKisChdVy85/IYQGQIroHjQo8Bs+OioR7z7nMUYkmIUDEaWV1m9RI5F5XFu2ltvVxm2jbn1jRluzzbvHjetJhg6qa52rRXr6ht68acXmy2FwZrsbBZImy7jE2Z2aY5X1p0QUp6IQeSC/mAC+fs0A5xBZ0Kt1zU7bkgn2N0Q5S8FP/lYpMRIkzCYDKSiR+kUVZNReJLrZO5Lcom1xGMVJmwetLuNuvFY53PVfWk/vPnP24ui2qu8nFWP9ve/HRdm2Uexlkei0jRGR4fMdhLibOVInt1LMcwvLdnm5BkpIvjUjhjx9WJ4nbokscAiO9ykUu7IWdeh3mvqkaO60hALzTkCD/IcnCNmPJTY/O5ybNohpiGta13m3oxDZOpWnyUv/7lzc2P6WIskgeqfnr568utwTmoKZvwjitMItqWDjsgFwXclQkb3nIF/+KS8NQ9ruFhLmdF6rrS4x3jQS6mYtZxJVFaOK7YT4son1viSv3ZNK6/ancXLbhmH8jFw3zz7ZvXlzm40nFaPHqxe7mtHyf5hPMJd38OUa3xZ0ARilzEOd7I59idM3P1390hjkuGMo1Jsp7LiXLHbHtMLEOjR3Z3iLPBQa4PyTA9ly/TqYQtlQ+Zcq2LIkqISy8+brfP145LVJ/W737/690r4kqioPjkevfDdTGVJ1Q1XFKtcCYjHHVAFSyUivUXex929xi7LaJgz6WUvM/FvV6vf4qIuKjuvJ7L6fV+LldlHRdCnfhMjcB1ouO8iCXa0xBcV2dNHoezscgf5m9/273tuPzMPLuGDyucx/AIfiO9gtEA9eXKSo5ILzXjhOP8Qw13YRMaFARXpFJwCSpESh5b9EXUyb/HZHszd0O9J4nrb86nMQ8=",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.6,
+    "bass": 0.69,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_cover_ascii_805501.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 805501,
+   "window": [
+    152.95,
+    161.84
+   ],
+   "plan": {
+    "window": [
+     152.95,
+     161.84
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqllE1SwzAMhePCASLzs45l2LCrVYYZlklvAEfgCBlOAEfgvjzJdkgpMzSNFh27Vjz6/J7UNAsi3fZ9qwvyLA9vH/dbsi3v5OvpvSfKaXQlIkyIzrYbymkH4YgD+2CftM4hOVCOxgf93o7ZY8sILJGATObIW1271tlRRCJ1zo6EEzI94WgVVwo/XP1LWMalUf/Hhb5DqbnaIDvckCSibONKAEG1hSumiOKxbihz+YIcwRXpbK4Nk48TF7druFzRy0ThLAq47mQwzYpeaSZKlJhMvk65sOatgWQpNZNW6jUe+LByXe6X6wUfKpY+NRWu/THXTJRiNpMSjM647G1W6KVcUZ7Hz8fiw/hLr2u8tnL5E/XCrhSfq1UfKlf1oaTSU7WJIkxrPvTKMvlQ9eL5tedw2dwIN6//9ld7qg+NqzO9dvvBWiwZl5qtisJzUUxlzowTV1jJNSrXsQ8vBFzD8v7CNLC5541r0NGReJqHM720+MxYjrJ7DVnsknX9NY5/cmW94hKuJnPVCVDmoTUYuKooVa889IjqnMcPmWRY2KjUkfINgqB8QA==",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.72,
+    "bass": 0.65,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "fixation",
+   "file": "fixation_s01_cover_ascii_163639.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 163639,
+   "window": [
+    12.37,
+    28.34
+   ],
+   "plan": {
+    "window": [
+     12.37,
+     26.35
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtlYGR2yAQRaUOBGrA+usGBLiAE5ILsHIN5K7/GvJ3AY2dxHO+TDQajI0E+3jLuuseLkxOP3qHUwfADfrNeeCcPQJm/hbGc5YpRPZnyBzYT/kq+8Y7LWGUbfvY1o9t+3wfkdfbRW5Jlst6y4IsIQqCtpPDBC7XD3Y75ybvTq4b+s6JLAmz+Bl+8h1XD9rhIxyFRMzeTeVJr0HyGmwIjMdz2p5DX3MN+rZknYKRAF6UCxNn8JUrbpKNa1YuQqVdW3Ilci3kSkm5ogQolHJpnBVqcLrE7K1vXHmN+hbRfOf4CtxkQ0PvIQzSWHpFhrDxp8IlojtgQ//sK6iv+IqvPcntsn4Urgg84TqkKNemXEHU1yHFteBn3eGDi9vrDJkzMxfwEtfwjEv+modvlSs95OElMg/3lodFme35wcUFOdudrxSXqFyzr1II0qTEGjx3ABYShwqXAA35K1994xqVi4fj/nyJciGk9Zr2q/y43vm6Vq6fCtV8kSucA9v8my/lgiZb87Umy97GFYsyPqnnS7m8nS+Uy08VmVAq/fSNPByf1Q0cvhrX5/tDHhau6suKxh9c7l5K4drL+UJvKdqkOA0+NCnOGwg3RDGVMlT813397zwkFx65YjtHysVUlCVy8w8uja1wHVLK0bOc7GvdkO/VjVYPuTlWD1HqIX8h1zluyHpbPVzX3erhvo6ISYv8GVYPR43cfCGOmnL+sR4WKdVXzDUPVQMXRZXizVeVUusGSknRSab6F/ALRVjXNQ==",
+   "playing": {
+    "vocals": 0.16,
+    "drums": 0.07,
+    "bass": 0.04,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_cover_ascii_658563.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 658563,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "window": [
+     47.66,
+     61.41
+    ],
+    "piece": "nightmarket",
+    "band": false,
+    "trial": false,
+    "title": "Night Market",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nightmarket",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNpllEFy2zAMRaVOD2DQyj4EJWdN0Ha7LdlF15Fygtg3iK/Qc/cDkJ241mgydEhJeHgAuu7L1fd5S3FLOVAl2uDvEF+H+Iv6zXdpo1x+zpc9x0HOx7Yc5HSQearn43zaCweiQZbd3DhxihLxnlC5MEfdCpSZEv4/cgz0yhSJ2C+s9Aq0LqgLJIlxM44F/OR1Fanb9PZMChEx9R35mq9bBWu29Ves7hu9SeSnKiEuJeJTNSlXRWBbLqO8v8j7GGUb2+Rcddm9LqPg1s+CdwJKYcH3CMcyJZDFwHVk2do/LWAZBanTaBHApjcsVmCyaAOVsehrEt+4OIfeDnMqSezwc69bmZXLt9geeAbXHVbXExDygFQjpE9f2XzJ9MUXiCb5ONY21dNuXvbKBRBgtlII8Qf1pe6Qyy0Lx5wiT/J+4DoJGMW5qLfbuARHNfM9uFIp++Lha/CrPJMiJeSrFDyGpzwbyE9IK+8D14LCga/Eb6Kl4VzuC1zmSz/SdvAFIviqqM+zcw1yGoXTHr6iFl7ijJq0eEERldEzaj8ffV2lmK9WpBjNg5SCYyYFXHjPyqu3vUTr+aEOV19BF+aLnUv7S32dLgdB/JfjjDo0X3L+gXVrrPVZdnORpvFsI6TDV1JGTSl2eZR5tAQjCYrhoXab1VdagwTXHlyl3OrQUnMnxUGAuYJc9WVLIpr0wZc8Vd7KgkIMsY43X/HTl/ZXhbKPg7ivRQsvoj6XqWIyuCMZcht0BMnAGY88/cr6QRsPIYrOjXDnC7OHk9dh8/7yuUFu9iZlHRQrJsaSDRznSp6cZ3r0Ff/zNa6+0B1//5zQX/Kkg2I5tovNw8uhzlNrxbhe5pZ+ozHQQfDeUIbXNgEaJL7jcRuJ4tHiuvnK12ixO66yVi634GhebERrTtgtm0285cZ4xxUXQa5qNF/xrr8E8Vz7C/NhBhd8oQ7h97xvooXHc4raUpjnCCeFjNsn9DfKyfIavEwI5RDdV6dtQj4BlEvrMA5Fro3pxeZSdNekBJeiXF/rEIWwzsN/wCbQMQ==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_cover_ascii_475836.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 475836,
+   "window": [
+    114.39,
+    129.82
+   ],
+   "plan": {
+    "window": [
+     114.39,
+     129.82
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": false,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNp1lM+S2jAMxuPpC0Smvccy3e2x2Cy9FsjuHQb23naWPEFneYH2Efq8/STZIaVsJgOO/0k/6ZOaZvqQa/Hin3ieXeua1h33zIEa8sTykE4eHnvu6PjNY3/j2XXe3R2pk08Zd/5lJ7/ORwqe71/7tSzFTYwPw/B76LHqmVOMKRLBoiPSs7gN9/uQY84w5gN7uZ8Tht5MM2ccpEDyicPYFhj/uhQZ20iXbnDp/pZI97zsOc1z/9D3akom8YrzhcuRItw9X7gCuHjCdd4qFy84r4ZXcO0Zp7wFyri8uteKU8I1324z7AWYakgiYA7DeXwhGryAD06WcKojV5DjJQJvc/XLnJhP39V8zHIDy5uXWbm8cGEw5er+5QpihT+d80IuzJuYn4bXPzVflUu8Fedr5IUrw3qOst6oUKhymfM1X54tzoVLIgCL7orrXYLkRIetuKHG+LhTbYhOnPOeYKsjDREd4d6Mt581TR8ebVJff9iZREUwfD+AC8fBxQ/Pp5/Py7Vwjfki1aHnaP4bl6pDuWyfOD+KDeEyr1jVKv7gUzamujR9HKWYaOQSkGsu1miMXJK7Vrk+or5IVy9cY33lhdbXmnk1DL9OUm504WpMh+Y8Alu4NF9WX1Y4wZyHCKvz3rJMdolnFaEK+z8dwgSZDk20L1f50snC9SNqpReu/quGQkvsgArqJlyJMb+UfIFrWK5pmq+iw6Io1eEyo76ScQlz1Oqb9g31xOrLGLGUrAPc7BtOBBOMi5SLL1wzubzka5ZPk77Bq6u+Me2HZ9Uhod5L39j5G33DSr7ma6vVzdY3ghexBapcbMKr+RpLD1xRU9nc7BvufeauciHyhUvUbJmCt4cNl37oI8ZU+waWrvph/nLWfLmIfvg0cl3rMMLDRe2H6PM5Fa7ReUtKzNociGp9WSPVpJcH478xX6/w",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "talk",
+   "file": "talk_s04_cover_ascii_656361.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 656361,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": {
+    "window": [
+     77.99,
+     85.86
+    ],
+    "piece": "cube",
+    "band": false,
+    "trial": false,
+    "title": "Solve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "cube",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqFlM9yE0cQxneEXEBOO7MCfNzpGZlUTpkZySacvLtWkspJsgQ+5KIYW6I4pQIC55YKxCXOKSxMHgCsvEASXi7dvbvYFvmzNYeenZ3Z/s33dUfRxUdIfGIhtZJxFEkhQTkw2qkoFhrsdOvp/R+6IROxUYP17xZro9NXPakFdD8/+ObV1HacU7FKzFezlz+NnFcxHgV20pslGcV0oIFCcsy/wmNxyBQXpNIKB8aRBPBGaaCR4ldgfMCBsaDc8D3tFXSgBNzy4RypyikiRKtc4jKXAQ8V163B/OvFfLIDWsQbg2ky23u4OEwschUb/Rvpg82Nic+IK2xuj0T33n5ScnWmhxnUXGAO9y9zRcSFKXGqNPCl4v9SkhSHkitxiCkwd86c9xIXSF1NMW3aojGOon/TK0Uupbt5YYJHLingizfL3/5azo+1a8h2vvjs+eLbd/f3kUsN74xPrvb/aAxhoGKwO1v9WaNr8yTWQvq2eXSSo3apoAO9nf9q8Cou6kVCsEZlkqwXszhgZBIOM8cl0ksBPmWMB0qKCZ9vAz7cRvRfPsQ0QuLZh1L4O/P3f579+OI4ZMiVzdafvD467T3p4sfF5vbB9XFntOeRy5jZ1f4vje7kZ0tcnXCwlpl9W3EFKBzx/gMXaWTIh4TAKrDZlDY2R8bAtiSzKa1qH9IuxZikF87Ypf+vV7A7ox4wl/x0vsTn7JS4oHXj7tnrRy9Obub4se/nk+vjxbXxEOsLWq3O4OST74+vAOaPAvXWx2/XMllx+UKpy3qV7mdRSjdiDEzB5SZZoXKKLETiqjiql/g2BMeKpVzF8nhLtKRCGnm0a2590YVdFM3LraPl7++X715CEbxv9+49/XI42sjbPoAfdJppfiXOYWgCtM32bjN1TbCh47XnpbSQeEIrSGchsxTLcy5mUXU34JtXdPOVXlRfO+f1VYnCZlNVhyl9SKWnqQWJFR+KS3rFEnUxobClD+Xtyemb5fLtEWB9QZLderb34KCpsVgaUAiIc2QB7BuA/5fEIrm+QkvHrpmSdlQOjly04kPWq+4AkuqraoCO+6GiKedf6hXAlWar+2Fc9Q2hDEv5UT9c5cL6qriI8faUfHiB6+Fj5Arkw0LoeLfmajGXY66GDNYhsq64tE+UQz80PuIik1SNjrk6WFN5IJay7de9ggrqvL5E2UOqfojIda39Dcne1UA=",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -10150,7 +10396,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "sides": 2,
    "ascii": 2,
