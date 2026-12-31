@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:35:05.765967Z",
+  "generated_at": "2026-12-31T11:33:40.362014Z",
   "items": [
     {
       "id": "0c3b729b-8418-4601-a373-0bce39e6a061",
@@ -179,6 +179,96 @@
       "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2e7fcfca-c610-45b4-b96e-a11e8b576388",
+      "scheduled_for": "2027-01-01T16:32:00-05:00",
+      "rendered_at": "2026-12-31T11:33:40.362014Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-31/2e7fcfca-c610-45b4-b96e-a11e8b576388.mp4",
+      "caption": "the last loop lands exactly on the first one\ngeometric drawing · satisfying drawing · math art · gear drawing\n🎧 Recess (Rewind) – @close__quarters #satisfyingart #geometry #mathart #drawing #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.46,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8b891eea-8969-433f-abff-6e9abbb79db8",
+      "scheduled_for": "2027-01-01T20:12:00-05:00",
+      "rendered_at": "2026-12-31T11:33:40.362014Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-31/8b891eea-8969-433f-abff-6e9abbb79db8.mp4",
+      "caption": "1, 2, 4, 8, 16, 32, 64, 128, 256 circles. the error on screen is measured at every step\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.672,
+        "anchor_y": 0.287,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 20500,
       "posts": [],
       "captions": {},
       "titles": {},
