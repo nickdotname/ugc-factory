@@ -5983,6 +5983,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_50.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_stillswim_341779.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "stillswim",
+   "seed": 341779,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.14,
+    "land": 11.7,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "dusk",
+    "line": "none of these fish\nare moving",
+    "shoal": "meet",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNrN1M2O0zAQAOCnY0XvNNtyzjaenpuSMdeNnZ9rEzsp524S4AFSLXcS8QQ8DWPHWRXECglRQLJcJ+NI/jzTUf1b1XJFs1nYdTutacF1m6mKBn961G4NJ0RaxM1WtVjw4JRy0bwOKVoxCsmGBwplCxQqE3xT4kaj1KyESGgINdAsIFQRCLU2jxUrkAmFgTKhAm/LCIICPfu4T5jQbJ/QZtjT0GY27yV7bqj/1pVc01VlxtI618WgY4BqtjsNxoVegTxUi511FcDkA3jGhQV4RYQb+jGuQKzo8LCzrnh1JxiEcuEnxnVgJuRJE7qHmzgCL2bL5K+7wLh86zqAdZULP71wSaB8HeDGuuiExhVbly/X1vUqJpd4aVx6NbmW4sJ1v3ohr+JytferfDmXopufXGDzNblcvsglJpcGX02upcmXWFy6vO9c7F+5QleHt2VKrrWrQyQXPluH8//L1aFydVhMLntgug1yUZa9q9RhptqpDrMfXV02nnPV5eevOe0ZHt/3Pe+/fOyH3IYy2R6Pw5F2Dh+6vsF6/FQPmerSsU5FnfcjfcXHd/1Zg/2KqzobukxUeT3kdBv2K6iHx/ozn13wp138J64WXT/U1A/5iZoe9cOHdVy5Vmn7odlZzv0w0JTKaO6HWzp8CXel64dczv1wQ1mu8KnPUxf9Pdc3piWD0Q==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_stillswim_509644.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "stillswim",
+   "seed": 509644,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "t0": 181.34,
+    "land": 11.17,
+    "hz": 2.31,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lagoon",
+    "line": "not one fish here\nis moving",
+    "shoal": "pair",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "green mid",
+   "print": "eNrFlE9OwkAUh0/DEagnIHiC/tliSm2XtJ1StkAniFvSEdkKZWrXRIoXUNgLhL3xFM5Mp1AQiCGCyVu8N29C+uXjN4YXGAcLuZCVh0ivJ6MXkEYByGgNx4NAt3296be6eDEJlzEm50oV4edw8RriJ1+xadH7Nu/JhfZoyPtqHM1n0Udc69Cx/TLrzWftPtlCmRRAepM1W+XJ6q/KOJnLc+yyn3BpjmhKeVMSKRdwVI30eVXlLLcAbrhsKFgO700tXxFzN1qRjUJJzJVEtv2J8/dcNRi4rNcpHW8SX7jPfd1t+XrY8eXu+sL7fY1XW77oL/8Hl+eAja9yXS40Ul9AK9SlPNjvyy+ufVmOYGqC6Vwn5xWJjEULnt8XpajBNQ490TP5wn10MF+TEHf25cs+nq/pRXwd5YLEF9r4kgoNrbz21ZALh33BrK+clfqi7i7iCyId8qcj/e9RQPbxAfEVDwKjSbm6j+PlLF5OY7pyhziKyRizfJEtzRdI3QF0Pxrz0Z1GX6vo873NbvbeVtFixdJHZSXvoXI+Lq6MsWS5IH0PE65qki+N5cuB2XyRLfW15rLhlZWOqS+5mfFlQ87FQE7m+ga+D0m4",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
