@@ -6970,6 +6970,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_math3d_825280.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "math3d",
+   "seed": 825280,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 14.11,
+    "trial": true
+   },
+   "knobs": {
+    "topic": "mobius",
+    "look": "plum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrF1D9v2kAUAHCpHyE2exywmX0mQFY//yPKZB/EQKdyR5SwBQ5VClMoZmi7tCFEHTq0SuMP0EZJx6hDk73fp+9s0q1LVRHp6fROd896P935Nreebf49oqZH+y0aytz2PM7llNj5qkLotklkohFVc6rj72+TT4oGumarOM4fPrJpAYa6CarpDy5++Wakw9AgkSG+BWYo95CejrVmVJAlMrC8YGJEjwFylUR6FupqKcw3yyVzVajKwj+5rW7+s6tYosKHcEO6KjUQwfz+zfJO1dx63nNyP6Hoem9krk7ywzAjA6Y1tNCpke0xrGE1bw9H4B4wD3q5S5VVeazXpW1XxfKQHivy4PwBP+/M7yfSFQzsY3l8yc8JDAv8a1325nX4Z11z6tI1NGTzIR5N2RrWSKjmraKL8qd3mV48P0z4qXRBv03HDTqrze8U0z+ip+iqies2Xjm+2JH9uA1ArLtLejULr6J0qYQisyzz7Lzspo8uEmUuWqXcp6y6fhe0Z2l3sYQiuljSzsK9eaGQ+Gj2Dgk+u9pHHf8gAHtzqjZC9ruwH87KEEHm6nfoGdL03EXQJZ7ctSF2F7fosuT/lVzwpDEatyCxFThop06JeM65XtHcgL1OKOAUADuPJ1EcnZdDZqny4h0M+GUgZhXpcvDLMbrwn318MQrru4eYr1zKvHt1e3KWbEnX7UEz2RmJbWBE4bG4cSu2C7NSSQv4uLtgTgk8sPFl2PtCg96yHjGrhL3Rvcs0YMs6W72Hnptw9/E9zCH6ul1F5eIkTTtThq6i8jBuiXpP6MQmyjjup55ju9ZIukTSPWO0EvmhdD2/pI3RVb3HXCdzXacvRbr7ikDuai37zf/l+g0qE4cF",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -7067,6 +7101,7 @@
   "math3d": {
    "look": {
     "ink": 3.0,
+    "cream": 2.0,
     "plum": 2.0
    }
   },
@@ -7313,6 +7348,7 @@
    ],
    "look": [
     "ink",
+    "cream",
     "plum"
    ]
   },
@@ -7353,7 +7389,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "math3d": 2,
    "math": 19,
