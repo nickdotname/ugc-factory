@@ -2,6 +2,16 @@
  "day": "2026-12-30",
  "posts": [
   {
+   "handle": "algorithm.races",
+   "song": "Prologue: Before",
+   "style": "mower",
+   "what": "pool · edges",
+   "posted": "2026-12-30T22:42:00.156754Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/21531244-a158-4cd6-ae44-70c572a56182.mp4",
+   "score": 335.3,
+   "views": 33529
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Evil Close Quarters",
    "style": "spirit",
@@ -15,13 +25,23 @@
   },
   {
    "handle": "algorithm.races",
+   "song": "Prologue: Before",
+   "style": "vacuum",
+   "what": "office · greedy",
+   "posted": "2026-12-31T01:57:36.181416Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/dcc7b4d7-d737-4be8-95d9-b61f0f44cd69.mp4",
+   "score": 276.8,
+   "views": 27684
+  },
+  {
+   "handle": "algorithm.races",
    "song": "Evil Close Quarters",
    "style": "vacuum",
    "what": "workshop · rows",
    "posted": "2026-12-30T23:47:22.988835Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/fc21c084-2ee6-4421-9dee-3d98554e13f1.mp4",
-   "score": 214.2,
-   "views": 21424
+   "score": 243.0,
+   "views": 24303
   },
   {
    "handle": "psychedelic.station",
@@ -48,16 +68,6 @@
    "saves": 15
   },
   {
-   "handle": "algorithm.races",
-   "song": "Prologue: Before",
-   "style": "mower",
-   "what": "pool · edges",
-   "posted": "2026-12-30T22:42:00.156754Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/21531244-a158-4cd6-ae44-70c572a56182.mp4",
-   "score": 78.2,
-   "views": 7818
-  },
-  {
    "handle": "digital.petri.dish",
    "song": "Prologue: Before",
    "style": "satisfy",
@@ -68,16 +78,6 @@
    "views": 5386,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Prologue: Before",
-   "style": "vacuum",
-   "what": "office · greedy",
-   "posted": "2026-12-31T01:57:36.181416Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/dcc7b4d7-d737-4be8-95d9-b61f0f44cd69.mp4",
-   "score": 37.0,
-   "views": 3704
   },
   {
    "handle": "tiny.code.loops",
