@@ -6107,6 +6107,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_51.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s05_hue_120703.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "hue",
+   "seed": 120703,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gv_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "print": "eNrtk89qwkAQxh8voS+gld5TivcG03h1u5qbPST2mPXPetWirvRkoCGbPEF2H6CYfQZnE7XSQ6EFC5V+DMO3OzOwP5ZR6ivxhNEp4xlYWSiZizSX2hhj11q4tVnLDLERYhR17Q2+6k9u+ri2alur9u3L8ppQY+bU5s79xqmToBE69XnXjl2TvEGnOXrobDCMm2EAU4N4/RGZOrc+cfH8ErkKmfA1/6NcQuhcCCV15qnYZyXFNgWiYgsHaUw8a+lpLlJxYTvCjadJU3N51srVXENqkBZwdSLNdUdadQJcnjmModMc9VDFRYLmr/yXAMmDzzlofywBS0aFuswfMHQQHZdBKVsg1OP+M4eqH9BjFT36OoOfMt0AJUyrGxBMsVO9/nP9VO/wWFo6vVbH0Pu1PN0vfNb94pWyC+Ri6+RbXDurkyWw",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_52.mp4"
   }
  ],
  "odds": {
