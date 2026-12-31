@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-b9b4bea5-c368-4f62-a252-ddb9ce562629",
   "notify_subscribers": false,
+  "published_at": "2026-12-31T00:02:47.533461+00:00",
   "scheduled_for": "2026-12-31T00:00:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "Every robot covers one tile a step. count the wasted ones",
   "upload_size": 1912039,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnGbRV0-fECUm0XwlgAiV-jAksAKj733mBgR4rF_1Gm8GAZYNt_bUANH4cY4nKQUWZ7bjdNsRFyZ7fRo3ZnIygSR7oqhBV_6KTilZ7lpYIY",
+  "video_id": "a6vQHjyTOWQ",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4"
 }
