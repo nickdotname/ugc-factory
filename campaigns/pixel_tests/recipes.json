@@ -9773,6 +9773,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s08_playtest_51076.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "playtest",
+   "seed": 51076,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "caption": "who gets the drums?",
+    "answer": "drums 3, melody 2, voice 3"
+   },
+   "knobs": {
+    "test": "cables",
+    "colour": "coral",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNrN1E1OwkAUB/DTeARMdEljl2wo4MoVlA9b3OibxrawEaZEkIUJ4EJ3UExct3gBCh4A0AugN5ilb9pCkJBg1KjJC2k75XV+/T9gZcrK7Tf+6VeJ9nXqmuGpW4BWXu6d4PXOc4M4CgT1cl9rpcXThHgmHVSKnfEtaSlgG9BTgBnWzGz3DTovAnZ4M6xRk04LMPKbMN1iJWB6lS81KdO1UQFey/6SSQfHFjP5t2Yl6MXotEy7R1Xv3PKUloe3aZKXy4o3mcFh4no/ae9lhFQ2ns0KyVQ0mRKkiJDYjacjUWknKkWC/fNHbHLZBTl0GaHIUcnzVQc5p5KIVc3Vnh6g6ot6Cnm8w+2Bo2v2peaYBDtMTuigTmyk8SbE0YnboJyGzRt81W3SOSfDNK+1F0seuo4+5QpQoUsKUF9zQehK8Lw+uuD3XZhXXF7JK7MrrLjYyhy6xsc5zC1cRRxFGujQNW5r/QqfwzMU4SjWSUDjGyvBRJUnKt8hHuC253iKTXDG/JqqMj4Ir/PbijDxXVhDRR6qoasb469imysMa5HXzlpen3PRddcFH0XfRUd10lWg+9uuMKxlXl9ybcxL/NO8tvxvfCOvg8rf5vXzv6/cP8kroC1dWOh6B8XloHE=",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -10092,9 +10126,9 @@
     "blackout"
    ],
    "colour": [
-    "teal",
-    "plum",
-    "olive"
+    "mustard",
+    "coral",
+    "mint"
    ],
    "credit": [
     "persistent",
