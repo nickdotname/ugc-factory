@@ -9175,7 +9175,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-35ba8602-a735-4385-8ead-be8d3f5ac99c": {
       "post_id": "igo-35ba8602-a735-4385-8ead-be8d3f5ac99c",
@@ -9244,7 +9244,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-05ab9ca2-6f73-463b-8576-ae68ed53e6dd": {
       "post_id": "igo-05ab9ca2-6f73-463b-8576-ae68ed53e6dd",
@@ -9313,7 +9313,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-453be0b6-e670-4200-963f-d3948d5b64f7": {
       "post_id": "igo-453be0b6-e670-4200-963f-d3948d5b64f7",
@@ -9382,7 +9382,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-84e20958-4a0c-4744-82ac-fe0eeec35beb": {
       "post_id": "igo-84e20958-4a0c-4744-82ac-fe0eeec35beb",
@@ -9392,7 +9392,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 482.0,
+          "value": 483.0,
           "unit": "count"
         },
         {
@@ -9428,19 +9428,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.726,
+          "value": 8.711,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 60.79775,
+          "value": 60.834950000000006,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 72.5,
+          "value": 72.6,
           "unit": "count"
         },
         {
@@ -9451,7 +9451,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-86974d71-eb5b-4e1b-9179-99ee17196c99": {
       "post_id": "igo-86974d71-eb5b-4e1b-9179-99ee17196c99",
@@ -9520,7 +9520,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-6a5f19d6-d94a-4a90-85d9-59a04368c10f": {
       "post_id": "igo-6a5f19d6-d94a-4a90-85d9-59a04368c10f",
@@ -9589,7 +9589,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-83e2bc65-ea0a-4f4d-9833-4bb156414d7a": {
       "post_id": "igo-83e2bc65-ea0a-4f4d-9833-4bb156414d7a",
@@ -9658,7 +9658,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-264d2268-b7ac-4b46-9f60-a7488e7f0f2f": {
       "post_id": "igo-264d2268-b7ac-4b46-9f60-a7488e7f0f2f",
@@ -9727,7 +9727,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-fea54564-a853-4dbe-a222-9694b8127e6a": {
       "post_id": "igo-fea54564-a853-4dbe-a222-9694b8127e6a",
@@ -9796,7 +9796,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-2cc43299-a4d4-4fbb-946b-08cc6dd1ed8c": {
       "post_id": "igo-2cc43299-a4d4-4fbb-946b-08cc6dd1ed8c",
@@ -9865,7 +9865,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-4e0a44ed-922b-45d9-923d-c7a18895733a": {
       "post_id": "igo-4e0a44ed-922b-45d9-923d-c7a18895733a",
@@ -9934,7 +9934,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-642f73ca-5eb0-4136-ba43-667688708e17": {
       "post_id": "igo-642f73ca-5eb0-4136-ba43-667688708e17",
@@ -10003,7 +10003,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-cf3e2ce2-cbdd-4b7e-8ada-cd8378d8dd07": {
       "post_id": "igo-cf3e2ce2-cbdd-4b7e-8ada-cd8378d8dd07",
@@ -10072,7 +10072,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-c55f1a81-396b-4c2f-82a9-c29ce24c7e16": {
       "post_id": "igo-c55f1a81-396b-4c2f-82a9-c29ce24c7e16",
@@ -10141,7 +10141,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-b82b4afd-3771-4e43-a22f-72322f12ed00": {
       "post_id": "igo-b82b4afd-3771-4e43-a22f-72322f12ed00",
@@ -10210,7 +10210,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-977e0f04-5aca-44dd-8585-1d6e62fbe891": {
       "post_id": "igo-977e0f04-5aca-44dd-8585-1d6e62fbe891",
@@ -10279,7 +10279,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-154b3a7d-4f41-446b-b574-0b77c7c9ae96": {
       "post_id": "igo-154b3a7d-4f41-446b-b574-0b77c7c9ae96",
@@ -10348,7 +10348,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-f194afad-5d91-4c73-950e-aeb94583091d": {
       "post_id": "igo-f194afad-5d91-4c73-950e-aeb94583091d",
@@ -10417,7 +10417,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-7073fa1d-db06-4dde-9047-6eedf38e1c49": {
       "post_id": "igo-7073fa1d-db06-4dde-9047-6eedf38e1c49",
@@ -10486,7 +10486,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-9f3ffc9a-9c4b-4d3c-9da6-699941da565a": {
       "post_id": "igo-9f3ffc9a-9c4b-4d3c-9da6-699941da565a",
@@ -10555,7 +10555,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-18a1c3dc-31e5-4749-8fa9-e86d2b580501": {
       "post_id": "igo-18a1c3dc-31e5-4749-8fa9-e86d2b580501",
@@ -10624,7 +10624,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-5deae942-9dc5-4dde-9b4b-61d39cf25507": {
       "post_id": "igo-5deae942-9dc5-4dde-9b4b-61d39cf25507",
@@ -10693,7 +10693,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-ecd8d2b0-18e4-45f9-b616-8e3d5c6d3883": {
       "post_id": "igo-ecd8d2b0-18e4-45f9-b616-8e3d5c6d3883",
@@ -10762,7 +10762,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-4bde554d-7eeb-4dba-b369-884a7d38b93e": {
       "post_id": "igo-4bde554d-7eeb-4dba-b369-884a7d38b93e",
@@ -10831,7 +10831,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-1cfbbf0a-fe1c-4e72-8269-b4b2c08e83e9": {
       "post_id": "igo-1cfbbf0a-fe1c-4e72-8269-b4b2c08e83e9",
@@ -10900,7 +10900,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-051a7f75-55f0-4c53-9cbd-60f09619d841": {
       "post_id": "igo-051a7f75-55f0-4c53-9cbd-60f09619d841",
@@ -10969,7 +10969,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-93d30840-f60a-48f0-bc01-a651075ff9d0": {
       "post_id": "igo-93d30840-f60a-48f0-bc01-a651075ff9d0",
@@ -11038,7 +11038,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-e064e9a9-d62b-4763-ab51-9bf60e9ce797": {
       "post_id": "igo-e064e9a9-d62b-4763-ab51-9bf60e9ce797",
@@ -11107,7 +11107,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-45d7bbc6-6b0e-4e8e-b3c2-8ff83a62e943": {
       "post_id": "igo-45d7bbc6-6b0e-4e8e-b3c2-8ff83a62e943",
@@ -11176,7 +11176,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-5074832f-f0be-4e3f-8f3c-d4c77c121cd3": {
       "post_id": "igo-5074832f-f0be-4e3f-8f3c-d4c77c121cd3",
@@ -11245,7 +11245,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-3ff604e1-ca1b-40c3-b83d-7370efd602d7": {
       "post_id": "igo-3ff604e1-ca1b-40c3-b83d-7370efd602d7",
@@ -11314,7 +11314,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-e5923ee2-bb6c-4e90-836b-d9fd0246bd6a": {
       "post_id": "igo-e5923ee2-bb6c-4e90-836b-d9fd0246bd6a",
@@ -11383,7 +11383,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-f610acfb-75ed-499f-a475-2547163d291d": {
       "post_id": "igo-f610acfb-75ed-499f-a475-2547163d291d",
@@ -11452,7 +11452,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-fee3510a-d732-4c5f-bf97-c07af09b5a18": {
       "post_id": "igo-fee3510a-d732-4c5f-bf97-c07af09b5a18",
@@ -11521,7 +11521,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-0608aa0b-68ec-4d48-8c2e-a11a36e6fd4c": {
       "post_id": "igo-0608aa0b-68ec-4d48-8c2e-a11a36e6fd4c",
@@ -11590,7 +11590,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-21deb4d7-cf4a-4bfb-bf69-e01a6848ed8b": {
       "post_id": "igo-21deb4d7-cf4a-4bfb-bf69-e01a6848ed8b",
@@ -11659,7 +11659,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-6aadb65f-0a53-4a61-85c3-cb2ca62e7079": {
       "post_id": "igo-6aadb65f-0a53-4a61-85c3-cb2ca62e7079",
@@ -11728,7 +11728,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-a7afe941-43ec-48cd-a022-d3e4e739a6ff": {
       "post_id": "igo-a7afe941-43ec-48cd-a022-d3e4e739a6ff",
@@ -11738,13 +11738,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 149.0,
+          "value": 150.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 133.0,
+          "value": 134.0,
           "unit": "count"
         },
         {
@@ -11774,19 +11774,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 1.991,
+          "value": 1.982,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4.4478,
+          "value": 4.460833333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 90.3,
+          "value": 90.4,
           "unit": "count"
         },
         {
@@ -11797,7 +11797,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-054fc1e6-cdc0-4ebc-8a15-79a48fde237a": {
       "post_id": "igo-054fc1e6-cdc0-4ebc-8a15-79a48fde237a",
@@ -11866,7 +11866,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-1c6e9967-15a6-4337-9728-397a41b82734": {
       "post_id": "igo-1c6e9967-15a6-4337-9728-397a41b82734",
@@ -11935,7 +11935,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-25c32574-e576-4efd-93dc-6ef6054c432e": {
       "post_id": "igo-25c32574-e576-4efd-93dc-6ef6054c432e",
@@ -12004,7 +12004,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-1ed8700f-7348-4b63-ac4c-73f367e45d91": {
       "post_id": "igo-1ed8700f-7348-4b63-ac4c-73f367e45d91",
@@ -12073,7 +12073,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-77c5c5a2-e468-4250-a400-6c7957c7e12a": {
       "post_id": "igo-77c5c5a2-e468-4250-a400-6c7957c7e12a",
@@ -12142,7 +12142,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-957e428a-77b2-430a-a303-7d63d9ef6eaa": {
       "post_id": "igo-957e428a-77b2-430a-a303-7d63d9ef6eaa",
@@ -12211,7 +12211,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-270e5078-7c53-4846-aace-0d624e35d636": {
       "post_id": "igo-270e5078-7c53-4846-aace-0d624e35d636",
@@ -12257,13 +12257,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.031,
+          "value": 3.033,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 33.855450000000005,
+          "value": 33.872483333333335,
           "unit": "count"
         },
         {
@@ -12280,7 +12280,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-c0270efb-c43d-4af4-87d6-0971972741dd": {
       "post_id": "igo-c0270efb-c43d-4af4-87d6-0971972741dd",
@@ -12349,7 +12349,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-d5af2cb4-45c1-4a48-b195-02f3113a8476": {
       "post_id": "igo-d5af2cb4-45c1-4a48-b195-02f3113a8476",
@@ -12359,13 +12359,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 178.0,
+          "value": 181.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 163.0,
+          "value": 165.0,
           "unit": "count"
         },
         {
@@ -12395,19 +12395,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.579,
+          "value": 2.5580000000000003,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 6.964333333333333,
+          "value": 6.994416666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 84.5,
+          "value": 84.7,
           "unit": "count"
         },
         {
@@ -12418,7 +12418,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-28951567-ec0e-468a-8662-db11653268ac": {
       "post_id": "igo-28951567-ec0e-468a-8662-db11653268ac",
@@ -12428,7 +12428,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 175.0,
+          "value": 176.0,
           "unit": "count"
         },
         {
@@ -12476,7 +12476,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 81.5,
+          "value": 81.0,
           "unit": "count"
         },
         {
@@ -12487,7 +12487,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-20969f0d-e415-4762-8a76-91f3303efcad": {
       "post_id": "igo-20969f0d-e415-4762-8a76-91f3303efcad",
@@ -12497,19 +12497,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 384.0,
+          "value": 397.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 353.0,
+          "value": 361.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 9.0,
+          "value": 10.0,
           "unit": "count"
         },
         {
@@ -12521,7 +12521,7 @@
         {
           "type": "shares",
           "name": "Shares",
-          "value": 0.0,
+          "value": 1.0,
           "unit": "count"
         },
         {
@@ -12533,19 +12533,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.1,
+          "value": 3.21,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 18.084033333333334,
+          "value": 19.158516666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 74.3,
+          "value": 73.1,
           "unit": "count"
         },
         {
@@ -12556,7 +12556,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-f03919aa-130f-4ceb-9ebc-dab887f9b530": {
       "post_id": "igo-f03919aa-130f-4ceb-9ebc-dab887f9b530",
@@ -12566,13 +12566,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 205.0,
+          "value": 217.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 173.0,
+          "value": 181.0,
           "unit": "count"
         },
         {
@@ -12602,19 +12602,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.11,
+          "value": 25.5,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 9.279166666666667,
+          "value": 79.47536666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 71.5,
+          "value": 69.9,
           "unit": "count"
         },
         {
@@ -12625,7 +12625,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-bc4d0f7b-7c03-4172-b59e-cd90d465481a": {
       "post_id": "igo-bc4d0f7b-7c03-4172-b59e-cd90d465481a",
@@ -12694,7 +12694,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-bedcc988-011b-41b0-a93e-10e0ed04cea3": {
       "post_id": "igo-bedcc988-011b-41b0-a93e-10e0ed04cea3",
@@ -12704,19 +12704,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 717.0,
+          "value": 1228.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 582.0,
+          "value": 959.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 9.0,
+          "value": 19.0,
           "unit": "count"
         },
         {
@@ -12734,25 +12734,25 @@
         {
           "type": "saves",
           "name": "Saves",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         },
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.341,
+          "value": 6.023,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 51.19348333333333,
+          "value": 96.68235,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 51.8,
+          "value": 48.2,
           "unit": "count"
         },
         {
@@ -12763,7 +12763,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     },
     "igo-e66f8f06-2745-4e11-947d-813b3497d389": {
       "post_id": "igo-e66f8f06-2745-4e11-947d-813b3497d389",
@@ -12773,13 +12773,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 326.0,
+          "value": 340.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 290.0,
+          "value": 304.0,
           "unit": "count"
         },
         {
@@ -12809,19 +12809,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.927,
+          "value": 3.858,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 18.91551666666667,
+          "value": 19.4875,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 61.9,
+          "value": 62.4,
           "unit": "count"
         },
         {
@@ -12832,7 +12832,7 @@
         }
       ],
       "account": "ascii_ig",
-      "fetched_at": "2026-12-31T09:32:50.176066Z"
+      "fetched_at": "2026-12-31T12:34:26.049477Z"
     }
   }
 }
