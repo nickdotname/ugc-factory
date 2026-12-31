@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Suspended \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "every fish is drawn once and never moved. only the light on its edges changes\n\ud83c\udfa7 Suspended \u2013 @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+  "channel_id": "17841480852316614",
+  "cover_at_ms": 1000,
+  "created_at": "2026-12-31T09:17:25.820118+00:00",
+  "first_comment": "music: Suspended \u00b7 @close__quarters \u00b7 EDUCATION (2026)",
+  "id": "igo-54ff23d7-7ea8-415c-a078-0c831d89775a",
+  "scheduled_for": "2027-01-01T18:07:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-30/e4f1637d-ad6e-4d5f-b4cf-aeedb6f9b78e.mp4",
+  "video_volume": null
+}
