@@ -1,167 +1,6 @@
 {
-  "generated_at": "2026-12-30T12:01:26.245857Z",
+  "generated_at": "2026-12-31T09:35:05.765967Z",
   "items": [
-    {
-      "id": "33bd113a-823c-4591-afe1-edfea2b43a87",
-      "scheduled_for": "2026-12-30T12:52:00-05:00",
-      "rendered_at": "2026-12-30T09:35:17.114021Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-30/33bd113a-823c-4591-afe1-edfea2b43a87.mp4",
-      "caption": "nobody plans the petals. the teeth do\ngeometric drawing · satisfying drawing · math art · gear drawing\n🎧 Recess (Rewind) – @close__quarters #satisfyingart #geometry #mathart #drawing #oddlysatisfying",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.364,
-        "anchor_y": 0.675,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e30e0f8c-1477-4e84-bb4b-d17b5eae953d",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T20:12:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "94f450a9-5e89-49ad-89ea-1c0988355dc6",
-      "scheduled_for": "2026-12-30T16:32:00-05:00",
-      "rendered_at": "2026-12-30T09:35:17.114021Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-30/94f450a9-5e89-49ad-89ea-1c0988355dc6.mp4",
-      "caption": "this close it is only a line\n🎧 Fixation – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.262,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-35988284-6b3e-47c6-b5e4-5301e6d89fdb",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T16:32:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "65e443ec-e9e2-40d9-9623-8901e08065fa",
-      "scheduled_for": "2026-12-30T20:12:00-05:00",
-      "rendered_at": "2026-12-30T09:35:17.114021Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-30/65e443ec-e9e2-40d9-9623-8901e08065fa.mp4",
-      "caption": "seven hundred circles, each turning at its own speed\nthe last one is holding the pen\n🎧 Recess (Rewind) – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.27,
-        "anchor_y": 0.356,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-828e69e2-46e1-453e-99d2-b9b55f86018b",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "0c3b729b-8418-4601-a373-0bce39e6a061",
       "scheduled_for": "2026-12-31T12:52:00-05:00",
@@ -218,77 +57,22 @@
       "last_error": null
     },
     {
-      "id": "3d3955a1-721e-41b3-a66f-15137c749453",
+      "id": "8524c34e-3df9-4c68-be3a-18faacfe18d0",
       "scheduled_for": "2026-12-31T16:32:00-05:00",
-      "rendered_at": "2026-12-30T11:33:24.432509Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-30/3d3955a1-721e-41b3-a66f-15137c749453.mp4",
-      "caption": "guess it before the coastline closes\n[fourier series] [country outline] [math art] [epicycle drawing]\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries",
+      "rendered_at": "2026-12-31T09:35:05.765967Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-31/8524c34e-3df9-4c68-be3a-18faacfe18d0.mp4",
+      "caption": "same gear, a different hole, a different flower\n[geometric drawing] [satisfying drawing] [math art] [gear drawing]\n🎧 Passage (Waiting) – @close__quarters #satisfyingart #geometry #mathart #drawing #oddlysatisfying",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.601,
-        "anchor_y": 0.525,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-48c0be9b-e39d-43e0-80a7-faecd695c410",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T16:32:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a6f68359-9875-4bfe-bd1d-9c32550f1c5c",
-      "scheduled_for": "2026-12-31T20:12:00-05:00",
-      "rendered_at": "2026-12-30T12:01:26.245857Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-30/a6f68359-9875-4bfe-bd1d-9c32550f1c5c.mp4",
-      "caption": "every circle keeps one steady speed the whole way\ntogether they draw a person\n🎧 Evil Close Quarters – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.607,
-        "anchor_y": 0.687,
+        "anchor_x": 0.685,
+        "anchor_y": 0.593,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -299,28 +83,106 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fcc28a7d-f238-4eb7-b97a-8d31e7582435",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T20:12:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Passage (Waiting) – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 11000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "974506c1-7ac1-4358-8a0a-a974ee3f000e",
+      "scheduled_for": "2026-12-31T20:12:00-05:00",
+      "rendered_at": "2026-12-31T09:35:05.765967Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-31/974506c1-7ac1-4358-8a0a-a974ee3f000e.mp4",
+      "caption": "one line, never lifted on purpose\nhow far back did you need to be\n🎧 Recess (Rewind) – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.258,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6d4a9871-2924-4865-a1cd-23871589d1fe",
+      "scheduled_for": "2027-01-01T12:52:00-05:00",
+      "rendered_at": "2026-12-31T09:35:05.765967Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-31/6d4a9871-2924-4865-a1cd-23871589d1fe.mp4",
+      "caption": "riding the tip of the pen until you can see who it is\n🎧 Passage (Waiting) – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.405,
+        "anchor_y": 0.721,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
