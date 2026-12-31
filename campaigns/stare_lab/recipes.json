@@ -5946,6 +5946,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_49.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s01-s02_stare_909185.mp4",
+   "song": "prologue",
+   "section": "s01-s02",
+   "style": "stare",
+   "seed": 909185,
+   "window": [
+    7.52,
+    58.37
+   ],
+   "plan": {
+    "t0": 7.52,
+    "t1": 21.42,
+    "switch": 9.4
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "balloons",
+    "length": "short",
+    "credit": "both",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrr6EAHM4FgBozTCeKBGO1tFewNMNTWkTlhJueEStEpkZ4TOjLaVkpNXCk2RTNl2UqJto7qKTu9p8w0mwwkOyrbT+UsA6KdQDKzffrc2ut3a2+sXXGrd8WMjsotp3233Ik7+ifu6IvK9s6saSuzlq0Eke0wqzuoCkjzlyWmvybvtJ4M9tdkuL92Qf2Vew3or70zb/WuRPjrTdxWmL+WD35/ueH310ywv3yg/rqBLb66VnXQAdDFX9NoGV8D6C/a5q8ZSGbC0yExSbcTTHatAgIgY+YsUEJaBQcroKYBmbt3repoLweBCqgJ5ciggiYxM+ovuvkLKJaWTpp/Af4Amu4=",
+   "playing": {
+    "vocals": 0.08,
+    "drums": 0.05,
+    "bass": 0.28,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_50.mp4"
   }
  ],
  "odds": {
@@ -6221,7 +6258,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "stare": 10,
    "stillswim": 7,
