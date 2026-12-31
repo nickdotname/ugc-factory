@@ -5119,6 +5119,165 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_bytes_99804.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "bytes",
+   "seed": 99804,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.06,
+    "t1": 16.0,
+    "photo": "starry_night",
+    "title": "Starry Night Over the Rh\u00f4ne",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 625528,
+    "edits": [
+     [
+      301323,
+      120,
+      244
+     ],
+     [
+      439127,
+      235,
+      86
+     ],
+     [
+      236505,
+      14,
+      3
+     ],
+     [
+      354499,
+      237,
+      147
+     ],
+     [
+      190934,
+      245,
+      249
+     ],
+     [
+      310576,
+      182,
+      145
+     ],
+     [
+      133664,
+      129,
+      232
+     ],
+     [
+      268563,
+      120,
+      53
+     ],
+     [
+      400529,
+      139,
+      191
+     ],
+     [
+      87650,
+      147,
+      62
+     ],
+     [
+      206123,
+      114,
+      160
+     ],
+     [
+      67124,
+      204,
+      31
+     ],
+     [
+      171134,
+      133,
+      104
+     ],
+     [
+      277721,
+      170,
+      68
+     ],
+     [
+      36609,
+      56,
+      53
+     ],
+     [
+      53066,
+      245,
+      58
+     ],
+     [
+      85621,
+      17,
+      171
+     ],
+     [
+      266019,
+      249,
+      154
+     ],
+     [
+      351184,
+      211,
+      49
+     ],
+     [
+      116273,
+      165,
+      210
+     ],
+     [
+      220101,
+      162,
+      195
+     ],
+     [
+      176323,
+      126,
+      92
+     ],
+     [
+      237255,
+      64,
+      173
+     ],
+     [
+      295096,
+      189,
+      206
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "starry_night",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVVE1T21YUneQX1M50H1vwA6InWGRpyThN2g1Ywp2BVSzJ0LIDybJLd9gSNl2BZeHQVaktg83SkeSBHQMxHyvcaaD1Lh4SaLYMCdD75JiPTtOZao7P3Huf3/M98n3H60d+kvKTyOvzE6SfQDSBU4JACFJEEn78QExRQ0FmKIgYhmIYgmYoOggVapAiAhRFM5gHKSpAwREE2QEswV6f3+Mh/Pg4QRDiii4reUPLG2pe1UqGquJ4tgRc1nRNyS9qhqHl1KfzRkiSY2mnbGlpWRbTajy9mGnUbWfVadQ7sDHvXqfOTv0mbnixLgB5WxeBddE4haUbXcwdXUNdXQzHRblglOOmRACiEYUQIhEKUCjgQw8ekR6PxwuHkGz/oNz/nGMYIcxyQT44wAc54CmW4+OSrElyXJAwSxKcJbA8x0mzaglSUZBkUdISVsEszxrlgmkDFk1z0SwXynbBsNzUximwgev/oYsKwJ+GV4k+WYzramTBEE1FNzPGq4p9uO6cVF//Vf39ZKlxufHOxYerjY+X1e3DqnVYsY4q20dLB7kIPxMKz4TYXETIJaZy3wrFjFTMqi8z6lYy/TILrG4BV513GPbb9fqH9cZraHUVujWs/d2L1VJe00ogcOXFx9bRZevkcv/kovXHRevoYv92fOqmp256cnFH1yM/CMMz+cjv9eMKPMBeHyIQH4oKoUk5FJUj0dR40U4WnWStka3ZyVI9u73zYqsOyGzVIzNSZEoKPRcHJuX+yUD4y0H2oefeFxhel+95SMB9n+/+Q/8DDA9wb4DtpaO9dLiHjvax0kCY51geeEwujU1JwzxGLG5ldDPxq5nAv24ndTuhlyHOFi2Ik8UudCuhm+7gU3jeSAI9W7Ftw3bKtrPS2HGkKBNmgwzDhJ8ZVp6XRB4PRExOK1JJk3UlnVfkvJZ2Y1VXZNOI57W4lVx4NbKsJ9L4Ff+0dLy3dPwnoHLcqpxfVc+v1s7fr523XLyv4kqHO0HL5dPZWiFRW1FqBeV4P7McCy6Mi7nZWG0u1vwxc7aeOdvLtKtj7arS3sie7SXbleF2NfHm50R7PQEBXlrLYF2I6tx0rMsxGw7wyuHuzl1d3bc2LOlKyhrHzeeVVF5JG0pKjaXUsZSh6KqiG/H0p3RMN34QNr/nmtNyczr+25x4MMEdTIjtOfHNtNicZg8m+INRsTkBEJrf8M1RtjkabU7wze/C80+ZXx4z84/Dm6P88hN65gkz81V4+Wv4DkDYHO0EOG6OsLdSfnOE76TdOcQj9+l+IeaWb4CT4RuHEEUxrOsVDENf+8ZAxw/hLgITg9gYsR+iriWCH/qu/RB5YKp7At4emqIRA2YLRR984KEJgkYdn4Jd0AluByIaDAhaIcCy+4bAc/EScl0JxgtPGE3hDSRB4kaxVbl1qNzVBZvgKAa39C+6grd0Bf+/LvpGF/qHrsBndJE3unq7umAH+TlddEcXQZB/A5ztu6c=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -5343,7 +5502,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "sides": null,
    "glitch": null,
