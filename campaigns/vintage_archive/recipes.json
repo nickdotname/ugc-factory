@@ -3635,6 +3635,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_places_522484.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "places",
+   "seed": 522484,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "t0": 77.27,
+    "t1": 98.01,
+    "places": [
+     "car",
+     "buds",
+     "club",
+     "phone",
+     "water",
+     "wall",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "car first",
+    "ask": "where would you stay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlV1M21YUxzVp8DyHfDzjfJiHaVJiYhs1oUpsIOuIUXwdkmkjGfZ1liANtia2lEqd+BhJa54KVZIVbRofY+xhT3TV2GuDquV1TZDgGai6vA6QBtKuA9ugKxqzfrr6n3vOuVd/6erYFHCY/sGMBcx/CyzoEKN94nBUFBxYwIEDipUpTqbwiMMkuOwSbb9N2yWXSXDiEl36ZHZNoHHJicq+TcA9XvyRo3DByX4s5uL9uZjISk4ToEiZJrM0KVOmiBkXXLjUAmmumxP7OHRUBN1lJ9luBMt244EOk8eOBx0IMmjH3B3X5PTmrxd4eoIYqp4MGaLp36j5VmuDqzX/RrP3aZOvNhNbzUT1Nx7VbJ0mG81k4zS5dcJXkRbtnew7W6eJanOovgs6YW95N1k/aym9V3x59wlqbPJbzZEnL++uGefwG62wtNvSu/6NXVQcfly7sbDjX6n5DDZvLGwijVbfyi8+Y93xnaf+k4hivYxtVLONqjZDpxhYfl8tZ2CJiaRscpHJlnsQcsEmaUwwSgeHQ42fGEkj5C+cLHSy42MzJUIqMG6OcvdR++s9UoGQZ8ysbGZTXlTW6hpAjXKKkFSrrM+t/zw3+x0jz1qFFA0L7+ZKIaQj0ApUGmi0seasgSgtqi5BcQnQFRAt1+T3m+AqDofU44ni8UTheEI9HIJHSfUvoBF+oDz70NhvoW4nZ7eTubPwKFz+46vyEdI8CnOtlIr0Xi88HFSf3RIP0EPtBfs8bAwq2wm4z4N6L9jjlRefFw/GYd0P6mF4kFAPEkpjBDz3w8aIUg+L9TB47mOrF3k7eBWvcwSv7+voKl8/vM4Xf8EX/29fEPl6Ma5c8hU+99UY+X++2ibjr9A+mW4/12lmdTH0eJH5Jt02lbHN610rOrN8x/ogYzX0IrGgdy3rKCSWdC/kvKM6sYRSd/KlezuFe5n5VmpFf/R14RGqXMq0T+W7Vu8fcTqBDpmMW+fzoS8rzFKeeJC2TOfph3p8OY/22z6LuaYzxHyenk9bJmNtt9PUTJpeSLumYm9+OnCJj/qvovVwL0GBFHWmgZbWyhmtmM5qLqDQsBhSi6FckZYVStbuFysDMtIa0nTme/2hFsoaISKkVuL5zcVyBen8XLmS09bH1sZWNErU+kUllqpkChV0hdEIjXpKUlAqphTjWeNqpxAdgBoihi4Sok4j1UJGKdEZvBbYK58J62xxpkU6qsaiwGPogAWXCTLrxQMmzG3xsF5y2kmyXo/bjAG7B/R4AOkBaEhbSUBxGy4ODXX0r5C9JLzlgX2k3I1Sojos5vpFbZgLdBj/DdjPopRI4p0WElJsDu14yU4MI9GY9xrDnnRjWMfZ1CdZEsewN966Hn8CsDuWxA==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
@@ -3830,7 +3872,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "years": null,
    "feel": 4,
