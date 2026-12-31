@@ -6057,6 +6057,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s06_afterglow_864447.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "afterglow",
+   "seed": 864447,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.1866,
+    "land": 10.9,
+    "stare": 10.9,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 4.2,
+    "model": {
+     "at 0 s": {
+      "chroma": 19.0,
+      "right": 0.98,
+      "off": 4.3
+     },
+     "at 1.6 s": {
+      "chroma": 12.6,
+      "right": 0.978,
+      "off": 5.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "twin",
+    "line": "0",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNqd0t1v21QUAPA/AgmE8PYC0pjqlhckWu3SCp6KFJIH1PFAWgSIItFK0zbWkKTSxKYVd35AgrHFTaSIfGyJ25fYHW1885KPTYp9bWlNeaAhe6EvBIlKNAPSdZRzfBOv25D4OIqsc67v188nauSG5dPnzzJStcnWtXw0aw2vkVUomUVuGpGcfJVGobT1JsnmQ0VfrQSvIG++qssXbdKwSStjTmbaw+uYN+z2aNryZ+SLjq/qkLtp4wO2fO7DIF0NVp09cvVkOxy+4vg2HbITuvXt1E1TwWnfWZ2f35z4aap+yfLtmitjgVo3uNpWgteM2aVq5yCw/Yt/fVGPj1QTo4HtPwOb+4sJyEeqC7+devve+ctxnZ7Q6cvJ8c4X43/kMT+hGzPXLaLNn2FihYnfxxQ5a72yRnQobUvMGDM35AUahdLW0DVXJNUSqbCmmGkOavIZW9ywxVbanEy3X1zHfMNuD4ErLV9wSMUR76bMt1gcXMaqr+LsDX59ci8SBnLDEQ/A5c9uua5bZmcfXcVLFtmtLw9NbXYna3tK8HNzNlLdfuiqJMYC2w8Cm/cXE8cr8Pvo3qnxDrg0OqDRF5JvdJLoGsDSeCdridr8+9wF/cpYx25jXrHh5tZANnrBxhJcYiY/Z+DlwTWY2RrUooddx9b6rpQ12nftpMzXuUsnPVc4/JVDNlzXdXDFiOaINXD5J7pT9U+4y++6Yr6F+myk0u+XFgfLS2M/Pgg07kuPuGTX9XxyBFy/54DTcwmF2feYUGYCdz19G/M7dvNIAVwzn9lY2oWmkM6fM2BcKMOrNLyNnraxbKXMyVT7mTXM79jtoylrKBU97YhlR9j5xnwNXT5Vh7J75Aq6vkSXcDDtuYSaubs/OtF9t37WEn+trxz1N/qu4Md9l6TJx8uuawxdz5bhB67hzvmIXKDPFehTyZFddFHBLSmVeMiUlhgzVcwvq4wxBSJO1WWq8IhTGGQWljCo8ljGCTDIc0ggIPGetKh4T1hNeZRwH5zMxy0Kp8MzFHVzSYLN6LpEDVXNScqS6gXc4XAwN3A3L7EoT+CtEkMKLnHHudFz4QQeS4gF+D+6HomiOznfc/XIK3gQXjuvIIH+T5f3fTwUF/GDPBc/jrtaPzBuwd36LlxlPOFS1YcuU32Mxeo9V+90tzveh8VV/FA4cUsNRdRW8z/2q+/yWsbbh4fmkMK/PHJikpJgsD/XcEgv/1tXToLvzPPQp9KT/Xrsf3jYheOlvquJ/ULXwnQorKCrqITmpv99v3izePIXQDdWbQ==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_51.mp4"
   }
  ],
  "odds": {
