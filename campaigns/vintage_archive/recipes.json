@@ -3798,6 +3798,100 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_spots_18296.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "spots",
+   "seed": 18296,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 90.299,
+    "t1": 112.817,
+    "place": "flats",
+    "spots": [
+     0.0,
+     0.381,
+     0.614,
+     0.845
+    ],
+    "sound": {
+     "lufs": -14.0,
+     "peak": -1.6,
+     "true_level_db": [
+      -54.0,
+      -51.0,
+      -56.6,
+      -41.1,
+      -35.7,
+      -35.3,
+      -32.1,
+      -30.8,
+      -31.2,
+      -23.9,
+      -23.6,
+      -19.8,
+      -21.1,
+      -9.9,
+      -1.2,
+      -1.0,
+      -0.3,
+      -0.0,
+      0.4,
+      0.7,
+      -1.3,
+      -31.4,
+      -53.7
+     ],
+     "heard_level_db": [
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -8.1,
+      -8.0,
+      -6.7,
+      -7.2,
+      -3.4,
+      -0.4,
+      -0.4,
+      -0.1,
+      -0.0,
+      0.1,
+      0.2,
+      -0.4,
+      -10.0,
+      -10.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "flats",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNpVVM9z20QUluwkDTMcdiXbDdNhRruyTBk4ZHeVtAyXSivX6TGWnLbDcEhtySmc2sZyhmuTSC7X/LDNhUuHxMMdauAfoP8C/CcceCu3Cex8s/NWK63e977v7W9//j59M83PD/ppv/PNzxCPLkbDbJgknX4+nf0yms1mk5+Ggm3WdzeNbcfwbLxumN1W89lmEDdtz8Tsjrv/0Ozdj6RrMNvc3TQXrzHb9hx5py8FJiVE6zvGw+bzBvEqeLtCqNP04ZUKDTeE74rhYGeYHeQngRCU2gKXCLUpxpgYRNZ5tDXKz/OD7KC/T2UjmVxMR+MRLLlJeCPJz1Xcf05gSU0aNDswiKG+LQABggSuED/ILsfp5XQyyWK2wgd320e324cN1q0Qf5nsr7VPb3vdisVKyLuxfrLmvViGWCMlfPjRk7OGH5rIKiF/1fv1q7PIIbCFSoh/sH1aIUhTQ9dQe8VaLJCuduEoS1/EmlUuZjjQxABmFLHaRURHuHgNGxgbFJKHCkCgBi9moibb5mKBRSxk4Cokj8azi2w2m88uxkmbuq5sbvSGD4/zYaarrDCwL1t+maDF38pWtLLd0xEqtvgne5c//Pju/2UrrPo9HSNqcJvwkiGb9xAuQW2jgHEDEtMxyNRpxYNWNJCiqHmc7IBr4qL8sCrmUAgRXA3KbUi5AEygDDWIAgeY5BoVJt/DN0n6eDwbZ7PpJagmq7zX8BcIHQZCsDIwWcwEaLTLxFN6QeaEr23LGuve8HnNP/7y7K95evH0KJMkckLXlszkwoHzuaEqoNSCE4BR2k/TJJJQ61ocBTIOZORyaXPpCrkhoewS1CAYqGCTg0cFwUahy0Ig0A1EY4XxoJqh40eQrcMhW1nzr5Ovs/RxDowUr/PYNy1g+o4I+GEJdEL+kuWBc0pWd4mQZau7Atni/c8O3yT++ZZ37DJ+6+zv+eTZrfM33x2FNoHcDENTxG96fkFKQUfUJEqgnTiJArAxWR3ErV7clLHLeZ3LjaBzP4pcEQmqeg1c5UiYgCawk46EnlLVcGTEMFCGmJhUU74BS1z95irQgtZwchZPJpP8KNKWiHSEXyHAS9pAkLCqgHqGdQwPPWh/l/c2yevbzCurRoDuuLfKXlagZdQSTiNljZmI1bhvaLzO2Gp4erc3CCirstcNlu2ll6M8i2m7xp/cjGRTdClGK9SvWm3D8B1oIryNEV4LJUWohBlWTemDHBSTilroVQGWQxomGEygXrgicg3V41q0Bbw6wGt8FMESOvd6V9fgQ+s/nyySX2B9Vbzkalf9YgX3WnL9/S5Z5qFA62VkFXcFqdB7Hx7+MyBpHKlu2kWvP3/hffz27R9vA4bZp3dOnujHX8/np7zbqbcfNF98uz9/lSnvltXVy4reVk4GHxRjcSPBoDbvtAb50yzvDxIPU5N37g/2knQnkqDX6DSdXs5enSQ6xiB1yY7zQWqyha1t8cVxAPdPnYRVsLECNCYHZassBFQIxxrWEVuyFEpasJUlj9LxXjo+yHjVT7cG8+9n8+nxQGCxEXV8ocxSLjod7FfnKjCIqMtgI4iaqt0E/d+AOxDuESkEBzkNzav5XfBPjUNJ/wUJaGWY",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
