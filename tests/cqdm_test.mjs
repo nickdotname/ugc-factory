@@ -133,7 +133,7 @@ test('follow: Close Quarters is asked for once, with a button to it, then the li
 });
 
 const road = Date.parse('2027-01-01T01:00:00Z'), inCQ = (b) => { b.entry[0].id = CQ; return b; };
-const both = (o = {}) => { const x = desk({ cq: 'cqtok', file: { ...file, mode: 'on' }, ...o }); x.g.reads = { 'v1?fields=timestamp': { timestamp: new Date(road).toISOString() }, 'v0?fields=timestamp': { timestamp: '2026-12-31T01:00:00+0000' }, [`${CQ}/conversations`]: { data: [] }, [`${PAGE}/conversations`]: { data: [] }, [`${PAGE}/media`]: { data: [] }, ...o.reads }; return x; };
+const both = (o = {}) => { const x = desk({ cq: 'cqtok', file: { ...file, mode: 'on' }, ...o }); x.g.reads = { 'v1?fields=timestamp': { timestamp: new Date(road).toISOString() }, 'v0?fields=timestamp': { timestamp: '2026-12-20T01:00:00+0000' }, [`${CQ}/conversations`]: { data: [] }, [`${PAGE}/conversations`]: { data: [] }, [`${PAGE}/media`]: { data: [] }, ...o.reads }; return x; };
 
 test('via: our DM opens a chat with Close Quarters, which checks the follow and sends the link', async () => {
   const x = both(); await x.hit(comment('pizza'));
