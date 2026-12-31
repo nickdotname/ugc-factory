@@ -83,6 +83,20 @@
    "title": "Nobody picks the winner. the floor does",
    "at": "2027-01-01T00:00:00+00:00",
    "views": 9529.0
+  },
+  {
+   "id": "igo-814aa3c9-a394-480e-934a-fb05d3841476",
+   "style": "mower",
+   "title": "The stripes show you the plan",
+   "at": "2027-01-01T17:30:00+00:00",
+   "views": 17349.0
+  },
+  {
+   "id": "igo-87d9fa62-90c1-46a2-ae45-c056687781d4",
+   "style": "vacuum",
+   "title": "Same robot, same room, a different idea of cleaning",
+   "at": "2027-01-02T00:00:00+00:00",
+   "views": 6684.0
   }
  ]
 }
