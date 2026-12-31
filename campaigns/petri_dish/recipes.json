@@ -10977,6 +10977,81 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_rink_477199.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "rink",
+   "seed": 477199,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "t0": 162.4,
+    "land": 15.23,
+    "drive_px": 8613,
+    "px_s": 547,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "night",
+    "tracks": "loops",
+    "line": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq90z1v00AYB/D4G9BrESuc251UKS8zOB8ACfwBGHyeO9SPRybfeYYoPi8dEofWHiJB7AilElKVmB0a+DY853NaFxpEh1R6ZOlepHt+/t+17hmtdUUopSbdV4VDesDs94BFHhvGA+4lERb/DAY1+SjSxY5N8lTUwyQgbRP3wEjVyTtKn0WBmhf84yltE8AlXcektWPjPG7jA0cdvd15fWh1XnV0J1u7Lwk1tx6ub/VW9bdrAGzwL5d3zRWSfRNWLhib9PnKhUtt0j+qXWyMri5MhPoJn+zq6D9d2MOGXKTKiw19iq49gKFw+h+iiTAemd6la2ySJ5cuiXm5+ZULyU0Xy2uXq1w2LKSXSHHuaJf1tntXLrAHfp3Xng+5ZNjGD1+5Cu2SlSusXZPwypVIV7nC2pUrFxQR9AQksTvebt1nsgzYUPrnrLqHB28Omy5r8y6/cgmYh2wUyYsqr0J6udfnKVQu0MyJzktWrlPt4kXtwvfFihRQXaTKtWP7i5jlsfh+k8vcbF5OwyV0GzqvacpzwaeZzitSLinmlWvaD4II8rR24bZRKBbaleGbgmKmXWJ5zWU1XGT3Dl3Lpivji5B/m2mX+JWql3Kh88q+9DCUTLuipef08KtdMwwdypn7tXa56/La8D38P5cUS3x6ce3CUOZHUK5cP+OTIF65zvwy9cuzm1xWt5kXfXFb12+Z271j",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_rink_517251.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "rink",
+   "seed": 517251,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 82.82,
+    "land": 13.57,
+    "drive_px": 8613,
+    "px_s": 613,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "rose",
+    "tracks": "hearts",
+    "line": "2",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNrF1E1u00AUAODDNFeAG6QtCDYJdEVZENT0ACB7QZYljgTZRrHKAdocgNJ5UZclmRlnz/x4jepJ1kg45j3/JWyQuqCRRpY9b37eN2/k1uNG61Gj1cTnHrY3TWrVe6NzeHJ2etLJe/ofmJagpRid7b19BVwKPhVasPenHhfABRMC5ldev4edAnv0PPzoe0rSOz4nX7u4AgfAYTi373cFhijK+FW3/YxxWhw4MNyu82TAr8OLcVBs3To4au8321Vi/25l/vdxJVZgq12YrTaw7VIzf+PCEwg8XbnUzBt9ql2ArnBauhS6Dgd8CtjwoMj1FF3ji3BQbN05OOr8P1ePIIk15DpmmIB/LpwR5ILcJQsXlK6IXGpauu5m3la9yKWqeqnvVK/E5OvrysXCb5cP4RoNZRLJxEp0vTvGtPFTOEf1UkW9qCj+aCj+csna5Y96sO1KMMQZXmZyPWepk4NzVrnGnF0+nMvWLqHVRC/M2lG9MO0gZMbK0qXRImhk7cJDyF14AoKuaO6KDN1kDBWuJZ1banbqei0ojdisl7krkvRLsSZ3Safpgrnc9dvKjWsopabrmpjcpUXwhenI5C5IVwYXT13l4rtxrbdcd5FUmG1sS5fDXyXgAHRRSLAfN4ZcnwFDcBvg7SVXvEwNzdq4YrN718o4dK2W6EoWNqEMV9kvciEWC5RlGbkWRt0GSZylP8mVOpjc2GwtC5eLl1m2qlwWp6xrF8D8unS191++uKfrD4IDXnA=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
