@@ -1,0 +1,17 @@
+# Texts from our bot to Dylan's own phone while it is filmed (studio/phone/texts.py). Runs only on pushes to phone-texts; the commit message is the script's name and, if given, the moment it starts.
+name: phone-texts
+on:
+  push:
+    branches: [phone-texts]
+permissions: {contents: read}
+concurrency: phone-texts
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio/phone}
+      - env: {TEXTS_BOT_TOKEN: "${{ secrets.TEXTS_BOT_TOKEN }}", M: "${{ github.event.head_commit.message }}"}
+        run: |
+          set -- $(printf '%s' "$M" | head -1 | tr -cd 'a-z0-9. '); if [ "$1" = say ]; then shift; python3 -u studio/phone/texts.py "$@"; else echo "nothing to say"; fi
