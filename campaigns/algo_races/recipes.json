@@ -532,7 +532,8 @@
    "winner": [
     "edges",
     "greedy",
-    "rows"
+    "rows",
+    "nearest"
    ],
    "lineup": [
     "bounce+edges+greedy+nearest",
@@ -8544,6 +8545,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_windows_948775.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "windows",
+   "seed": 948775,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "t0": 75.82,
+    "land": 12.57,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 461,
+    "at_the_line": {
+     "bounce": 0.613,
+     "greedy": 0.999,
+     "spiral": 0.766,
+     "edges": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "storm",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1c2O0zAQAGD1DUj2CbAXxLUZF7h2Yxfu8bh3urbLeVM7d8Q674F4GZ6KcZo0QfxoLxQsa2RFsT2fJnZWz4rV7/oNIBqk9gForJWshVRaAoB+n9IxGh/TMaGWIYbeYvQhWax3tu8e0QyxZlKCpml5stTvXDAW9y44K6Xs+9CfMHah/4y4s6kLNCtHlHZPS+mQF9SromTn9rxc/SHbp/efXJQb33JejS50PvrIa+H85DooECr1o0s1DITAs4vazmYXjTWyjY4X1ycBr2eXbODKrvrsuhtcPkozu+IJTSSXJJdvMyLGwIFBxanMUAsOVGycXSBGV79wIVKEenTR+9jA9er1K5e5VyZ0eBDkciclyPUgzq56csHkgsHVDS4Xjv5BwCYXjraKwZFLXlwH8R+4/OyqpZtcMLjoVJJLLFw+dbNLDC6tXKtmFxoa/wMXeqqRaEYX2snVSli45NKVP0IFuM+ux+hbdXH5GKT8wUUf7nVcy/MVR5enehnncXCpAxVKkWhywaJeYnQ1iuLZRQozudwJFy6Xr8X7v+IquUCbWdiI4hbsrrEA5ZqVjKe37TdzoIuRMi84gxd13rcCtmbFTQXrgt3eyXVZ5GQKxoH+DazixcuGHtC1KPSOb0u+aQjr0sf0ZZNz55VWJn7dw7aAV617YwfX4nzRgk9O/jsaW2ul",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -9189,12 +9238,15 @@
    ],
    "winner": [
     "edges",
-    "greedy"
+    "greedy",
+    "nearest"
    ],
    "lineup": [
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral"
    ]
   },
   "boarding": {
