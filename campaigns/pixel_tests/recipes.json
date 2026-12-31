@@ -242,7 +242,10 @@
     "lemon",
     "night",
     "dusk",
-    "teal"
+    "teal",
+    "peach",
+    "mint",
+    "sky"
    ],
    "credit": [
     "persistent",
@@ -9736,6 +9739,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s03_oddscene_346926.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "oddscene",
+   "seed": 346926,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "caption": "one cat is watching you",
+    "answer": "B3"
+   },
+   "knobs": {
+    "scene": "cats",
+    "colour": "mint",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "green mid",
+   "print": "eNrd00FOAjEUgOHLMaD7vg64lba4p33tAexr5wAyJbJnjiAXMHoFOIydIQE0GkQWRJK3ado0+fLnLd42i8N5Dc5jNQvdcV3Vq3bS+vDNc7OpZiaSQWXUxFRUm2EwwIAVZkiuSqgZ9AE4BCRxm7jg9KB7JbkQPEcpAbkIWKMVKIANjJmQ1eC5BCgktlc0LkyfiZFWlpyb+r6Qw+ALsG41j8sU6nlaxtgoafYjJD+YxRFXU9XvW1fm7J61ruAx/zbxMdSyc7HsuqEYE+ZDkV3C4iy7lOZmpKHEGNCXKDlgKe3WpVsXKnKPe5ftXJ4zGGlEimHsB9lFT19dL2e4/tJL/diLrqAX+9yrd3Yvf+le3+3X9LRe912vu+lV7Zc90iteplez62X/4X6lrpc8u1fv9P36Ta8PIXBkew==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -10040,9 +10077,9 @@
     "sushi"
    ],
    "colour": [
-    "night",
-    "dusk",
-    "teal"
+    "peach",
+    "mint",
+    "sky"
    ],
    "credit": [
     "persistent",
