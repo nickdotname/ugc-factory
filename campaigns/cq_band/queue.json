@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:02:28.685004Z",
+  "generated_at": "2026-12-31T09:35:11.455063Z",
   "items": [
     {
       "id": "9e5b64c6-bb7b-40ae-a91c-725478b4768d",
@@ -57,23 +57,68 @@
       "last_error": null
     },
     {
-      "id": "2f2d87fa-7960-4ab6-82f8-e4bd2e5e4560",
-      "scheduled_for": "2026-12-30T12:50:00-05:00",
-      "rendered_at": "2026-12-30T09:35:38.055862Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-30/2f2d87fa-7960-4ab6-82f8-e4bd2e5e4560.mp4",
-      "caption": "a verse of Myth of Sisyphus in stained glass\n\nMyth of Sisyphus – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic",
+      "id": "1ed4d461-f579-4fd3-95da-f8e98e6a99df",
+      "scheduled_for": "2026-12-31T12:50:00-05:00",
+      "rendered_at": "2026-12-31T09:35:11.455063Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-31/1ed4d461-f579-4fd3-95da-f8e98e6a99df.mp4",
+      "caption": "wait for the living room\nFixation – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_31.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.338,
-        "anchor_y": 0.411,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.507,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Fixation, one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "wait for the living room\nFixation – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Fixation — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "94376b8e-0ad3-40c0-b0a5-d39e6521c299",
+      "scheduled_for": "2026-12-31T18:20:00-05:00",
+      "rendered_at": "2026-12-31T09:35:11.455063Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-31/94376b8e-0ad3-40c0-b0a5-d39e6521c299.mp4",
+      "caption": "every word is a sign. keep driving\n\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.352,
+        "anchor_y": 0.493,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -83,85 +128,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus, one of the 15 songs on EDUCATION",
+      "first_comment": "Prologue: Before is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-52126c4a-2977-47e4-86d0-9e7bb251e299",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7000,
+      "posts": [],
       "captions": {
-        "instagram": "a verse of Myth of Sisyphus in stained glass\n\nMyth of Sisyphus – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+        "instagram": "every word is a sign. keep driving\n\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "5449f150-7404-4f8c-9f6f-d36e89bfc1ae",
-      "scheduled_for": "2026-12-30T18:20:00-05:00",
-      "rendered_at": "2026-12-30T09:35:38.055862Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-30/5449f150-7404-4f8c-9f6f-d36e89bfc1ae.mp4",
-      "caption": "it's just us in a living room. then the bar line hits\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
-      "title": null,
-      "parts": {
-        "hook": "hook_52.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.572,
-        "anchor_y": 0.73,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Won't Be the Same Again is on EDUCATION, our album about college at NYU 🎧",
-      "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bd4dcfb8-dda3-4ae1-bc20-e1986cf63ce2",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T18:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "it's just us in a living room. then the bar line hits\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -6372,6 +6372,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "554085c74feb2ac28268ec2a8f4f289348d802c8070011f55bc15d3f610b710e",
+      "timestamp": "2026-12-31T09:35:11.455063Z",
+      "item_id": "1ed4d461-f579-4fd3-95da-f8e98e6a99df",
+      "hook": "hook_31.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "wait for the living room\nFixation – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "wait for the living room\nFixation – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Fixation — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.507,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-31T09:35:11.455063Z",
+      "item_id": "94376b8e-0ad3-40c0-b0a5-d39e6521c299",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every word is a sign. keep driving\n\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "every word is a sign. keep driving\n\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.352,
+        "anchor_y": 0.493,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
