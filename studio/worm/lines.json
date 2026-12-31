@@ -1,0 +1,22 @@
+{
+ "takes": 4,
+ "by": {
+  "elder": {
+   "a": "This is my son.",
+   "b": "There's a worm in his ear.",
+   "d": "What does it sing?",
+   "f": "Let me hear it.",
+   "g": "That's pretty good.",
+   "h": "What's it like in there?"
+  },
+  "blue": {
+   "c": "It sings.",
+   "e": "The same song. Since November.",
+   "j": "Dad. You have one too."
+  },
+  "narrator": {
+   "i": "Close quarters.",
+   "k": "It's close quarters in here."
+  }
+ }
+}
