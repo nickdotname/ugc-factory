@@ -616,6 +616,11 @@
 "followers": 258,
 "follows": 96,
 "media": 56
+},
+"2026-12-31": {
+"followers": 255,
+"follows": 95,
+"media": 56
 }
 },
 "date_ig": {
@@ -773,6 +778,11 @@
 "followers": 448,
 "follows": 123,
 "media": 14
+},
+"2026-12-31": {
+"followers": 439,
+"follows": 122,
+"media": 15
 }
 },
 "dylancantor23_ig": {
@@ -2151,6 +2161,11 @@
 "followers": 367,
 "follows": 301,
 "media": 69
+},
+"2026-12-31": {
+"followers": 364,
+"follows": 301,
+"media": 71
 }
 },
 "nickdotname_ig": {
@@ -4182,6 +4197,11 @@
 "followers": 23,
 "follows": 31,
 "media": 23
+},
+"2026-12-31": {
+"followers": 23,
+"follows": 31,
+"media": 24
 }
 },
 "vintage_ig": {
@@ -4496,8 +4516,13 @@
 "followers": 115,
 "follows": 65,
 "media": 90
+},
+"2026-12-31": {
+"followers": 116,
+"follows": 65,
+"media": 92
 }
 }
 },
-"updated": "2026-12-30T23:48:14.509048Z"
+"updated": "2026-12-31T01:38:25.220236Z"
 }
