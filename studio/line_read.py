@@ -3,9 +3,9 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, soundfile as sf, torch, librosa, narrator as N
 J = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); m, asr = N.models(); rec = []
-for who in J['voices']:
+for who in (J.get('by') or J['voices']):
     N.conds(m, who)
-    for b, text in J['lines'].items():
+    for b, text in (J['by'][who] if 'by' in J else J['lines']).items():
         for k in range(J.get('takes', 6)):
             torch.manual_seed(17 + 91 * k + ord(b[-1])); y = np.asarray(m.generate(text, exaggeration=(.7, .85, .6, .95, .75, .5)[k % 6], cfg_weight=(.4, .3, .35, .3, .45, .4)[k % 6], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
             h = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
