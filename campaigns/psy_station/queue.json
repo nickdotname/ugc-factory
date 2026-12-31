@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:01:09.594700Z",
+  "generated_at": "2026-12-31T09:39:33.051130Z",
   "items": [
     {
       "id": "6a744f33-1939-4c66-a77c-650f75543900",
@@ -57,79 +57,67 @@
       "last_error": null
     },
     {
-      "id": "e93a7a0f-ee3b-4eee-bb2f-497faea9b605",
-      "scheduled_for": "2026-12-30T12:23:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/e93a7a0f-ee3b-4eee-bb2f-497faea9b605.mp4",
-      "caption": "the lamp was a tree a minute ago\n🎧 Suspended – @close__quarters #trippy #dreamcore #animation #digitalart",
+      "id": "f0311574-0450-457a-abde-cc380910f205",
+      "scheduled_for": "2026-12-31T12:23:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/f0311574-0450-457a-abde-cc380910f205.mp4",
+      "caption": "every loop a little smaller than the last\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_23.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.289,
-        "anchor_y": 0.285,
+        "anchor_x": 0.736,
+        "anchor_y": 0.325,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b23798ea-dab8-43e8-b3df-a9506379f082",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:23:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "5be89820-dd75-43a5-9ddd-ab4e6f270e61",
-      "scheduled_for": "2026-12-30T13:29:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/5be89820-dd75-43a5-9ddd-ab4e6f270e61.mp4",
-      "caption": "every season is inside the last one's fruit\n[infinite zoom] [surreal animation] [seasons] [3d animation]\n🎧 Evil Close Quarters – @close__quarters #infinitezoom #surreal #3danimation #trippy",
+      "id": "159e5944-98ca-4e54-b2f6-804f55771a8c",
+      "scheduled_for": "2026-12-31T13:29:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/159e5944-98ca-4e54-b2f6-804f55771a8c.mp4",
+      "caption": "they had been up there for fifty years\n1970s kitchen · retro wallpaper · surreal animation · 3d animation\n🎧 Evil Close Quarters – @close__quarters #trippy #wallpaper #70s #animation",
       "title": null,
       "parts": {
-        "hook": "hook_20.mp4",
+        "hook": "hook_22.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.672,
-        "anchor_y": 0.562,
+        "anchor_x": 0.656,
+        "anchor_y": 0.275,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -145,53 +133,43 @@
       "variants": {},
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3a77fb45-0f49-454c-ada3-113498074770",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T15:41:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "e9de7853-4e34-4e25-bcdd-6fff6b7d29e1",
-      "scheduled_for": "2026-12-30T14:35:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/e9de7853-4e34-4e25-bcdd-6fff6b7d29e1.mp4",
-      "caption": "two oils and a projector lamp, worked out drop by drop\n[liquid light show] [oil and water] [fluid simulation] [1960s art]\n🎧 Prologue: Before – @close__quarters #liquidlightshow #psychedelicart #1960s #fluidart",
+      "id": "806d68d0-9c4f-4617-8a80-f42979c3be8a",
+      "scheduled_for": "2026-12-31T14:35:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/806d68d0-9c4f-4617-8a80-f42979c3be8a.mp4",
+      "caption": "seven camels and nobody dared to speak\n🎧 Prologue: Before – @close__quarters #dunes #simulation #surrealart #digitalart",
       "title": null,
       "parts": {
-        "hook": "hook_17.mp4",
+        "hook": "hook_19.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.595,
-        "anchor_y": 0.554,
+        "anchor_x": 0.458,
+        "anchor_y": 0.409,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "prologue",
       "overlay": null,
@@ -200,48 +178,38 @@
       "variants": {},
       "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a089bd39-6934-4377-80f4-ff5d6058fd7f",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T14:35:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "1a48e5d8-96c3-4c29-949c-7b696f1b46f3",
-      "scheduled_for": "2026-12-30T15:41:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/1a48e5d8-96c3-4c29-949c-7b696f1b46f3.mp4",
-      "caption": "what's behind you when nobody's looking?\n🎧 Suspended – @close__quarters #trippyvisuals #surreal #3danimation #existential\n\nvoice: ai narration",
+      "id": "bb60aaba-7496-42d8-b302-0a9bcf7adc0c",
+      "scheduled_for": "2026-12-31T15:41:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/bb60aaba-7496-42d8-b302-0a9bcf7adc0c.mp4",
+      "caption": "only the last word gets to the bottom of a deep hole\n🎧 Suspended – @close__quarters #trippyvisuals #psychedelic #animation #storytime\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.689,
-        "anchor_y": 0.474,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.377,
+        "anchor_y": 0.346,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -255,46 +223,171 @@
       "variants": {},
       "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 17500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cd0d51e4-5f23-4670-8683-0dd4d29831ad",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T15:41:00-05:00"
-        }
-      ],
+      "cover_at_ms": 34000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "0fc77c39-b6a3-44d6-8a5e-2acddd67086f",
-      "scheduled_for": "2026-12-30T16:47:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/0fc77c39-b6a3-44d6-8a5e-2acddd67086f.mp4",
-      "caption": "there's another me at dinner\n🎧 Passage (Waiting) – @close__quarters #psychedelicart #trippy #visuals #3danimation\n\nvoice: ai narration",
+      "id": "d2de142e-ed2c-460c-9408-a0a923663ae5",
+      "scheduled_for": "2026-12-31T16:47:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/d2de142e-ed2c-460c-9408-a0a923663ae5.mp4",
+      "caption": "my teacher hears me thinking\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #3danimation\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.642,
-        "anchor_y": 0.479,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.389,
+        "anchor_y": 0.338,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9e8dfeb7-438f-4489-a7c2-50ac6e3e5dc4",
+      "scheduled_for": "2026-12-31T17:53:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/9e8dfeb7-438f-4489-a7c2-50ac6e3e5dc4.mp4",
+      "caption": "tripping while saying grace\ntrippy animation · surreal comedy · 3d animation · psychedelic art\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #trippy #visuals #3danimation\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_21.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.574,
+        "anchor_y": 0.421,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e7811242-25e2-4b75-95d4-46c414759ae3",
+      "scheduled_for": "2026-12-31T18:59:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/e7811242-25e2-4b75-95d4-46c414759ae3.mp4",
+      "caption": "you barely touched it\n[trippy animation] [surreal comedy] [3d animation] [psychedelic art]\n🎧 Recess (Rewind) – @close__quarters #trippy #animation #psychedelicart\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.668,
+        "anchor_y": 0.307,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7935d827-a282-482c-aed6-72c661931f2a",
+      "scheduled_for": "2026-12-31T20:05:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/7935d827-a282-482c-aed6-72c661931f2a.mp4",
+      "caption": "everything just looked at me\n[funny animation] [trippy visuals] [absurd humor] [animated short]\n🎧 Passage (Waiting) – @close__quarters #trippyvisuals #psychedelic #animation #storytime\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.311,
+        "anchor_y": 0.591,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -308,101 +401,36 @@
       "variants": {},
       "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e82530bc-7948-4caa-9820-0a95978793be",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T16:47:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "4d7a0886-8466-4e00-a934-9c0cab51815e",
-      "scheduled_for": "2026-12-30T17:53:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/4d7a0886-8466-4e00-a934-9c0cab51815e.mp4",
-      "caption": "sit down. both of you\nfunny animation · trippy visuals · absurd humor · animated short\n🎧 Notta Problem – @close__quarters #trippy #animation #psychedelicart\n\nvoice: ai narration",
+      "id": "511ab662-06f2-415d-b687-a186fc8fa92c",
+      "scheduled_for": "2026-12-31T21:11:00-05:00",
+      "rendered_at": "2026-12-31T09:39:33.051130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-31/511ab662-06f2-415d-b687-a186fc8fa92c.mp4",
+      "caption": "that was eleven verses\ntrippy animation · surreal comedy · 3d animation · psychedelic art\n🎧 Suspended – @close__quarters #trippy #animation #psychedelicart\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_30.mp4",
+        "hook": "hook_11.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.628,
-        "anchor_y": 0.554,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8366b59c-3436-43dc-acd7-860ead44f7d4",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T18:59:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d5196326-69bd-42cf-b92a-5996cdb5dbcd",
-      "scheduled_for": "2026-12-30T18:59:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/d5196326-69bd-42cf-b92a-5996cdb5dbcd.mp4",
-      "caption": "tripping at family dinner\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #trippy #visuals #3danimation\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.325,
-        "anchor_y": 0.642,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.499,
+        "anchor_y": 0.321,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -411,116 +439,6 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2962337d-f17a-4a43-8654-d8c1a9e30e93",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T17:53:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e3b32a5e-21e6-45c6-ba98-d911b73465a9",
-      "scheduled_for": "2026-12-30T20:05:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/e3b32a5e-21e6-45c6-ba98-d911b73465a9.mp4",
-      "caption": "zero is looking at me\n[trippy animation] [surreal comedy] [3d animation] [psychedelic art]\n🎧 Prologue: Before – @close__quarters #trippyvisuals #psychedelic #animation #storytime\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.742,
-        "anchor_y": 0.75,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-af6ba042-0f19-4645-a2e7-0ee15a59d3c1",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T13:29:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b0cdf7e0-094e-4470-9441-f830437e7846",
-      "scheduled_for": "2026-12-30T21:11:00-05:00",
-      "rendered_at": "2026-12-30T09:36:12.430323Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/b0cdf7e0-094e-4470-9441-f830437e7846.mp4",
-      "caption": "grandma wants to switch places\n[trippy animation] [surreal comedy] [3d animation] [psychedelic art]\n🎧 Suspended – @close__quarters #psychedelicart #trippy #visuals #3danimation\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.332,
-        "anchor_y": 0.419,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
       "creative": "suspended",
       "overlay": null,
       "accounts": null,
@@ -528,23 +446,13 @@
       "variants": {},
       "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1c3e29f8-caeb-46fb-8323-2055b24a78b3",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T22:17:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
