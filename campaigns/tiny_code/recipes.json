@@ -6950,6 +6950,213 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_tinycode_101393.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "tinycode",
+   "seed": 101393,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "sort",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.55",
+    "layout": "wide",
+    "opener": "live",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNq9VIttxDAIBWcBoAvYZIFcPEL336l84lzuLlWbk1oLRdjGNo/3AiMxVgkzR4vZzb82db+u8WWkVsyqfxFsMLr9btDJGrL2rjYaWwbMqtKUty1pzPQQDBcHO667Ba4wm5Z9So7CcWWYPQSEp+k+IzrcTcxNhrHo3AOYQbAhhkuVo1SGK1a3DOMA00VgSGYtHobMoDRjSjhxNSuj0WRvaG6NGMfLpAHTVqQ0CVqDWT/lPoBIVbn1iHSOfOphVNoLLuPLj0BhndVBBprcvYrLRehphNhKnaelT7f+sXSpbarrtHz6iuOKhGuLbJPoltx5cYDH+knlgA8+4IsOjaUm8zrr6lgw+OKdIc5Bf6bDQetPOkQLYUqgJiLjYRVdxaMp8o6jyMbXPHANvnj7v4KtoUNJ8ui6FF2E8TuYgwMjHCHvFXgpBY8btlNwOBLBLuZxoZgTOoRvdAjnOnyHL7n3QyeoT0vyBTFd0wfvG5w8HnUIBx0i7YUipIP2znIq3jfWB74cCm18/Z8Oo89nS0wdDk3mNf407lda7cu9AIx7o8ak8en/gtHnx1Ys5wXv8fUFxu1H/Q==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s07_tinycode_156699.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 156699,
+   "window": [
+    149.87,
+    158.6
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "layout": "wide",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNqdlE2T2ygQhkH+OCPZmcoRgSZnCyTv1Rbg5OhYoLluJka5btXGrhz3lMnPzoucZHdvM6EoVzfgVj/95ayv9jrjYqWMs369KQij2Jky1UaQgtQzxgjNSg25X+zOc85JnnFaL3bf7o7njBAmyIqdl8frYsMJXW0KPuf9clNTQoXPNpTNGKeUctHUKuM5jFNeSKWkboQUgufTEqLOSVqU4oP/WZTmjOY5edmy1jtjKmUabSA3e3y6AGalTaPAC8bkuRQGMs8YvCW5kMDP2MRIM5Ge1XNuJsamFjQnHDLJV5WvfgSqWAkNgxK3XBSlapTS2mqtRZmoikIIJSBQlgNClGUxnScrubiRv4hLWwuuprHWQEyyFHYllIOqjdwIygq4gWvJBRhT7oTRylBG6uS8kNKseMEyUiK0hbadLhCNFGYBs65TBQepaI0BBdCKBCjsTy4J/wtkS0olb/5PkFiTzFheJPaksxdwmeDGT+M4XMcYfHRPlzgMT0OIXy4hxjj0odL+4P04jJBRY7Q0rYth+IpEcFRUFcNhPPSecpSPbFwcYzy8t5TLyvpxDN8u0dlraz0Mem/HEJs2Dt6GXiOWtkGIJgihp9yVReISPw7LG+Yvrvz5aLy/h9NhHOK5Vf2rC3AewBWun1sfA5x0LkKNY/pp97qygIr+4cntNd2IansNw4A4VDuRSe8OMY5hPEdEA4fjuX26IlBfIT9dXNdXsGXxxjd9L/W/XEUpZOIC2ERyQ71lrJTTEzlpz0/Zfl77e+VbdZqz/bw7N/Yw4nv947r2jQ/BuRC87fy9cQFV2jpvnVOHAfK61s12NLa1LiTkZrryTQihwV+97U9z1IA/XIOz8WPFupXxTrfOnFZll7jQ1VoBCoV440opYmmI/EoXzQv5G3VINzPSzRn2bkY2M3Za126r4PIR5+sODjln+ooDH4TWOOe1qVi7hVNAs9uh7ubK4VG6wgRiZo1o2Nb7vql3s/pjZQ6DsU33YU42WWmqUlf1fsY6lB6otKoLVmbgwlBB4vKSkp9caVaw3+SqdhU9Lkna6wLyhwX3r+vHBftrTd8v6viHH992j6/IccHDNqY+HLrHJfGvUb1fLqi6d/y4rMe36E+0qcHVadFfH6CcP79hf67Z33fdp3f9+c3mn0WxQ9yW3Nzx45yeMGIbjGFVZwxdVUqhZGovzBzUoUrjESr7H9c0nJ+3vgOpQPyr",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.64,
+    "bass": 0.6,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "talk",
+   "file": "talk_s01_tinycode_736458.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 736458,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "seeds",
+    "palette": "neon",
+    "glow": "1.5",
+    "trail": "0.0",
+    "layout": "wide",
+    "opener": "live",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "print": "eNqllI1x5CAMhRGiAMAuAAMFYEgB4P6LusePE+8kNzebY3bW4CfJ+pBAiO9Df85InOxOWqtTnrtM57ThY0/nzk4vqe2ynrdXU67RTwG/Bhkfgsc4jCAy9xA/DdLifwcJz8nTmhdqyrQylp4ap8hny1hwUjq6GtWWsMpPaXodyws5ZU6ZfuQqk0t3Ln/Y45hcZCzeA3Lg4OlhYt5nI3JmfVgzXewuHjvEVGTdbS1MsMmycgqca4b95nYddA375uB7dSlCuohevBBQ0aVGwJmXJGfpkysvLgGSzmVH9l3y3q7qTS7zCy4rnZezWfSGhnJtkz0NllmmKFNmCZtmk3JF+dRgH3UUxdQSlYbvLVVIYpPAjLJe3GO+BET88a0+R/IlgCuDy4hVrwdXtuYYu925jl9xGemOmytw3U3dWDshNm4bypDaxrCpW9p12bdUYR8NuGTnMvB9Si9eugdsu2lhBPwHF36PPrR3H1po/ehp/TaXPheXCNwrNNOwPcOCDG3nSgHJX0g+HVJHKgJluYoi+D6lyVUeXL14N1ffw/ktaX0pOYd8Di5AoSW9mcgvXGZyvV8v/eDCrVF654nBVSPay1WPDNGRLlKLyqUkdZG4HHBRFJY6yfTxJb16IaBKHwioxOJifY73vV7j3uhcgySAy/6dy7zPZSnZxXWovtfn4DKonbmUSQcysenDBGoByySp8DW4Lmb4QopLssKo20shJq2AiiaX3kzaHlxhcc0+xJ2v7/Pl7eN84Y/eYvoDdItmvA==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_tinycode_534302.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 534302,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "face",
+    "layout": "wide",
+    "opener": "live",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrd1M9PGkEUB/CZmqbXfUNSr+wOfwCyC/8Au6b0pobGeNMmIJ56aAJ684bQS3tossBN8VKPjUnd9WaMPwaPbWqy/gMa/4a+mVkQodoYmh462ZAZvuxjPrxhCXls0Ol6o1uihlo8r+6JqLFT1FHjiwhPg/I7tXjhX1yL8KikI5j21z/X4rseLA3cti0cSWJQAgzwMgF0BMzEBIz4k3IMVaMGkCcPWRKSuj6bXRPt/frsMsNVqiDC6La9v5VIEzLlobF3KdY/2Rg5S72rm6j3w5fRM7cjbvfOROUjl+Vetjo/xcbXMlEbg4SXnXckWblw8BnAbQJDR8bOWDqyVGaZgHdhJEMT+j/UKPMhCPL1hRXxlZlMLSmF2JWdk++kCgFaWrt1lgTKXJyLs2B1k8votbi6jg6/+ywto+Z51DkViypK5FofTsKNnTLehVtMLbzJvvUSaSDMsvOuk3fQJQezeMZGF2Dz0IVG7SKaLF0w5KJ/dBn0zmWMuSpjrm7s6pyLcOAqoEuExzpymkHU/hYublqyWs5vngRr26VhFxt38bh7eBYHLtZ3oYzd79dTXFTPwYSBy6sErd2qdvFX0tXoVrWrHcj/16raPLouRl1B37WFrsp2CR53MUW569e9czhZv/6Va+X3LinJcJz+z/0ae278RZfrFV3Xld8FDI08V6vV/fL74pDrYKJ+YfW8a8+o5/voOZy0X78A1nA2Hw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_tinycode_656430.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 656430,
+   "window": [
+    165.37,
+    173.94
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "pendulums",
+    "layout": "wide",
+    "opener": "live",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqVlEtz21QUxyU5UJb3SnISdr5XlkN30SNWCitLVmzDKpYfdbKKJScOYdH6kdghC4hjB5J0UxrHzHRTKON0gB3Qx3RFhhTosGSGYfgGfAmObOfBhpQzZ3FndK/u+d3//xyGZYqGNC/hEMswHDp6r7YTUUwBEZZZf+dhJxKzhBDlELrW/tRzdapQTDDDGCt/zd62AiHCIcxwubUXvxW+sLkQzyIsLe83//h27/dVGuMZUa711vov7/zy9x1riVV0Ob1suBvJw34C8ZIW1y1ISyIEY0qpyhPKw5rBLMY8JpAYIQZDDNYMYvxAmEUs8woBu0IBNjYh+edYBmpV3nDbKsbX3OW3KkdT8xlxGr3m7dU94BpcwAhS50atl9rOGkuUYXghpovpXGRnb+3HHIsF3Z2zdw/Kp/t0LtF9utV+vOAdzjoVwdtIpr2wYomKKiBBsjK6Zkkq/BIKlyRVHbBgFkioKlGVUuBF8FSw8HkxOkODKqFo9F9QiohDHD7frojElYk5rnQUeDakTRRLcqw0WSFjTjN/mDd9Lh4xLLaCZiZidVLtRzzV5SU7eW/P2C4bH1F7/X7zJKFXE/HbEhCbXtRpLHSeftD9Loowh6jQPkq6HYOoVPND10wBZML8uV4+2hmXv8YXXOxIhqug/OB8B8KutMwjDh2+7boUgWTgQ6iCcKHS9VbvRksdc8rZWjnX1uFihFhMRX13trI+5fVENZe8u2K0GpDCNMbhvL1z095ZzT++L2WN4z+3vG7K6SS9j3miy2Y24iwbtU8KiPo+9PVSBb/mgV4+FPwe86om+QkKwlX8v7lGYl1lRY6JBfmi4gMyAVKTFVMkKo8cwpAxxQrG6lPp0lSRApddy0NmPYpQ2CwFY1ZQW3+3tcuRuFzMyW5j4Yfn0Vs0196caSXs9mb+q1Uclr224Wxu9X/d6p6IbqOQ9mTTEf0GPvehjzPyoS8c9NSFD8+4Rtrh/8EVwJUZPibgYXMBlDmuPsmbJma0yWqcRzQQ0saLmghc7hx0TrS9Mo84mlnovly8W4+kMyxvG9s5QBNz36QeaPrGvv1ZUq/enDs6sGvRzpO1zjPgOoD+QmAzI9nupWrgQ+3S3Bj4ELjoQLIRlyaNfDjg8vXCg/4amvAqLvDekH46yIdE4oSJEkBmkNQkEp8oZkQFsjRZHXLZujOje+W0Gsn0ZosAVTK8nqAtp75sRCrlSKtZeKDbGwf5h6v2vUKufyDlEv2fF+v9VP148fhEhnloZvyRWPt8QbUGXJbfXwrgnOnlM17WC2LExV/iurrFQkE6/K7444Axx81u1CSvW6AXDpDMm63e9cpxNI3GnEbGsSVTDzt5U5XtR/5Qo5lkdVcgWqT+9drp82i1EblFtexq/nsw4YfNF/t4qtA/TTl1A/qr/5PhNd9Pu6KiwQmRSHocfAiiKAMcaTAYB6JgnteG/UUv9KLnXK/mw38AVQQ6QQ==",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.73,
+    "bass": 0.59,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_tinycode_395955.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "tinycode",
+   "seed": 395955,
+   "window": [
+    217.23,
+    223.16
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "lightning",
+    "layout": "wide",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNqllEtPGzEQx8fmC9i73nvsdPdMvE1Cb5BFZbnl1Qc3XmlLemkpSgVcqiK0SFyQEBJSTxUq0DuX9thLv1Zn7F0eUg+UWlHi2N71/Oc3/xke7Npl0IuHP38pmIon33LxqFX8OKTFp0uDvTh9szs5S4BHw5Ncd+Lvv8d6FuxoMVtm5sW4uGqBamWbke6oyeVbu8ykjexKmD7P148TEExnMdTj+a2W6XGQoawxCEJ8FgKTZqm1dWsDiSMIjKZfKRgAM8bQXEsQINxESga0VY3b878NO4jxWfm4jUKAK4u3M27X3KKNRI2JeqK7DFio59zWqqKtRkg3GiWncYvjMQxGz9Ei3YjfMnSLPgAGNbdYDjfnQT1NMX6UIyQjXU6KPya1E+sfkfJmfu8x2l/Aq7OdL8N3AFFO6qKZycU2yKnsfYhyBvt5tt60g0ROg4jz4vylboS2rzDy4cHuq08MDGYjxK3Tqza+yvRCeuFW2w6ausEpTtXCA2nPqWYBysewkRfpsnXTkCUvE1xzqXSxklc1v//AmsHL7Hpb1DD/EdQA6gnFxrhnoXEuecnCRERNui0E1EGgmE/uAekuL1kAE6SoioTxkmNZQn7xDi8MXmtfhLjFtPlvXnsJFnxxuYOukc2cvp8cFl+JVPYhAdUszpdwEcIEi3N+lA8+R5SHvsLDo5MZiyUaKGmVfT3urHAERPNeODmLBebcxli3w02F7vPVK+oIMRC69FfqeLk6NN5TjqmkP4SPlbKuJd+fFxkqIAlkKFV6rQuVoQK7GjlSirxmlJ4lUg5lqH1pCcKErImdYP6jZ3lpLiykWmV57zWfeW7u8nJ945rXLX+JB/HCt2QfxyhEzuxMjhhMJaNjInh6sYEBmGc5Ng3d3iiOHLL3nDgW21SE/RiFILXJkUtCXwkTD7daFImJsJJlc0H7/DjHpdigMCGNwBeqtt5fxrdB0oWAKuFSm1ILeq3qh+LfLMbsWuIxUb0Fke1S38s2lXcQJZxaIlC9TZNZqKgoQu4kuEVwLREt2fCYSsd5CT6Yqj1W12Id3vWX41VuYh+5YcQewusPxhmeLw==",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -7204,7 +7411,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "sides": 2,
    "bauhaus": 7,
