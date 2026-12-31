@@ -11651,6 +11651,86 @@
    },
    "lyrics_proven": true,
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_hollow_105415.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "hollow",
+   "seed": 105415,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 26.973,
+    "t1": 43.873,
+    "turns": 5,
+    "turn_s": 3.38,
+    "s_per_frame": 2.12,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "terracotta",
+    "way": "left",
+    "ask": "watch",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq1VFFO20AQlTiC2QNAsP8x2SB+nawTQvuTeO2QBH7AawQhrVRhV2qhf5iq4jvcwGlPYPUE9RHgCOEUnZk1aQoVqopq7cfsvvXMvJ03s7RSMey1ZXvNsCtLq2BUHxbaNT9qqqjWoRNH1KRf64hlh+wdlQeK4VawvirGaX7gw5bVxXQQz67T5oHLHGG+Tos334qzyELIzfbT2cd0s4sQC2Rxmk67vnZiDuLc1w7Rv+n5pU2h4T7Zv2UICRtkA4WllQqtuVEhtNwaD38Z62hz4BVGvFOlc068OF3gfCfOBzF3cGu2Vb6f5n1lQuiGyAdJcZLkHmTC+av4dhTfntPNugBe8AIZQlXWksWJLI4kw4Q5OCmOQ9PR/oXZECZwscvQy3Sus5pniAlT8sacy8JahB7xcmUUhFgvPG/4yMvz6d0Ea6p8oDiG5qzu5/uT4lgxiO6IYC+9+5BkXeLVUsWnr1AXkyB3mMwuoEYIQfmme2kRCfwLHLo+PJTmgtuX87IJWv8TLx95uXNeh794mdsyAglpXi2Z9RILtxyuTYbx+3eB1XGBSDqM86GytEQbfgbQAUJwk22HWRCVf9nCbYeB1iQJz6yX2sPQcBmfBeyFDO3HyT/hhVpF6El/zXmBDVnVQuTFSP9sV037VC+wpY867Ensmrobnab3X5KcmsgMouLt92J8U6P+CkbJ7DzO6UFY16d6ybK/AgWs5/3LPGk6L+qvZ3Roujg3ykezheXR3CBhMCGVlPTUVdZsnG3Js80GUq6LcMu73Jbhhlh2OW82LtvhZbOhdSha3qTnCUqSOS4Im2pHDh3XpDqWOtRc/lN/qQiX1uGGC8VCHVJcnBswD7UO2+rHeJIfkqJgOAzj++s06ei5cXUzvrk9Uhq6u0hn52kSUH+1ZL4XZ36pQ3MnzgKpuWCBFnX4DK9ndPhPvFBvuyQVnBuutZtMe+XcgJb5/DGmoYcjxRpd5cM46ZTQ1QggqeeG1UtIvbx02A9pEFWFFPBVbcNYrRobfE0nv1r5e14/AT4gjbM=",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_hollow_383129.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "hollow",
+   "seed": 383129,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 87.637,
+    "t1": 104.771,
+    "turns": 5,
+    "turn_s": 3.429,
+    "s_per_frame": 2.12,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "jade",
+    "way": "right",
+    "ask": "which",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNq1lM1ymzAQx58hHy9gxti9Rgy4vVo2uYNwckeyIdcYUXNObDfk1mnlZnJtDS/QGZ4lL9NdAU7ctJ12ks5omJVWu9ofK/07Rwcn7ejgtzM87gyPOrgCRj8QZ2LY7aBtktAZ8bEB06Fp+D0RL1fMhinYNF5X2VL6XQO2idPyfquihOC2PsvuHnJV+HbtKvJtBS4Po0icljfXTEfBlEFC32zzm7S2T44NzyRgw7amKj3agtviDx+nT+1m25Oo51zcYXxM6nOZoxZStVyri3V5AVV1oQaarVSmVHZNPdy2yT/jgJ2eacVplakqTizkMkW2ltm1aLhMmX2Sv+ciz7n2xj7Xz949LoO7QTIJ+MjA9R7lLuMObblW8VLoo4FLZusqXlLNRaJ0c7stkzEBrqtBkX95yJQIzdpV5dtCuLpfJrtZVbEkbb8gIXtdLtKuEAjpYjaCtsFPGy6wvR6duyPuUk9ftrBnyUCGNl42sOcDGUtdfI9cDuh6uokk9ivs06t3ULCaiWcujEoimUDULiGHhPrnwDQ0EX94bCCUrfGPDmCqK0T7pH449as53GP8Jy4B/Wq5uAMgEo5GLlPG2C+muazFSt1vy3SK/eJvK3hfmZIfbXTFaZF/28gJ0VzQrzKWtObiA6X/zI6L/j8uvy+SMwHJib4MHHWDtP1i0wlruLrMDaTLWH3Z7JGYMGGPLe+NxS3t8pmPXCQYiWguApc0/XLY3LF2/bpEe8dFXsL1Z90QLugG9KvWDQu5XPpLPYT3daP1EEpKz8r770WUWrp4mW2qD+/LEHWDzCbF7bbKv2rd6LHztFgsd7ohzqVC2WzeF3kt3fgrrlY3fFtOJ6TRDVPEqQwdPBquayQ361TfItOYTdQia5oCUomuGYVeeE1UUkehED0mrLmsl3D9AF8zmqU=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
