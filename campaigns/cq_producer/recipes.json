@@ -25680,6 +25680,215 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "full_ride",
+   "file": "full-ride_s03_breakdown_603962.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 603962,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "Full Ride in five rooms.",
+    "window": [
+     52.41,
+     69.22
+    ],
+    "parts": [],
+    "hits": "stems",
+    "mode": "room",
+    "sections": [
+     [
+      "PHONE SPEAKER",
+      0.0,
+      3.07
+     ],
+     [
+      "CLUB SYSTEM",
+      3.07,
+      6.1
+     ],
+     [
+      "IN THE CAR",
+      6.1,
+      9.17
+     ],
+     [
+      "THROUGH THE WALL",
+      9.17,
+      12.23
+     ],
+     [
+      "AS MIXED",
+      12.23,
+      16.8
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ember",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlGFyhCAMhcFewMQ9gAYOIIb2d1fdG/YsPV8TQNd12pl2uo7MGyYRRT54wZhNs0gBiRy0mpGfpynOo8tjNdj7m7UV2RpzYACH2yv1Nqfg4+eHT8+l6VAXYGmIAaHTQNUlwTJPkTEvkScWmae0PdeNN1zbX8tibIvQo5Wgu0BoIJSeRn/XVXsUXZMGh0FFGiCUVL7acwEhc+QR80pO5Sr6niulyjX4xCWYTeJqfsFln801y+QrF2x9stAVQ7ZWAKFNgfgVgDrQoFab8dtEOooGFIF0T5bNSWbWNO9b6Y2pgC5MCAf5MG7OS9apRJv6WiXLkyrC95zKCarBzFI1QpRkTVsZPV/UoNUTVx/2GuzOS2ZwI7vgDvLh8Vz+FK4ffGjXlUAymC292kyfOOaBBQ3IsVQTR5JYhqSUulxQTbkJF+3vw4pmuQ9Heijt87niA9fkKYP8k6v+A8oXMQBkCQ==",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_breakdown_439207.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "breakdown",
+   "seed": 439207,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus in five rooms.",
+    "window": [
+     42.05,
+     61.43
+    ],
+    "parts": [],
+    "hits": "stems",
+    "mode": "room",
+    "sections": [
+     [
+      "PHONE SPEAKER",
+      0.0,
+      3.53
+     ],
+     [
+      "IN THE CAR",
+      3.53,
+      7.03
+     ],
+     [
+      "CLUB SYSTEM",
+      7.03,
+      10.6
+     ],
+     [
+      "THROUGH THE WALL",
+      10.6,
+      14.1
+     ],
+     [
+      "AS MIXED",
+      14.1,
+      19.33
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "dusk",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNrFlF1uwzAIgE13AUMu4OAcYAlp97o02RH6smvtwgP/tGmnSp2UrRZCmCSGz0CcWy/AFsvyjuMoyyIi47KgB/B4edGDMw9lwyHF+USvkLfIH59fp+TXZY/iRPVcop5SFDJpk2A9p4hzO7bQE7lt1jVXNyrSmctfhVZBTUm1gWhuzKYD5Gy5Jqx6eDsNxkKKjz2x2qF8BelyIICGtjOLdu6FZ4nzwP/LVeqVQaxwAcBsy1DLCgkHAmrOxnVYjCsoV5O5IMAzuaKsuXBVLLC0E4gabUO9JhyxN4OP3T2hIapwEu1G2/b529s+1EuSTkRbwP8F19V8lUqt5uuC6YHnPb/nrZJGmqKrU4PpBqyyYefsHsiMdCc0dGjl+zFfSCyjzZdFrEV8DtdhxaVVeIBLnY9z+Q3na7nbhzUTbEs3Jm0dZZ44snTWYByHXrtZRG31m86N15Q/YZUbLsOaRY6MFy54Ple3T1xRuWRDrt+U7BuYYWSO",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "suspended",
+   "file": "suspended_s01_breakdown_774044.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 774044,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "Suspended, one part at a time.",
+    "window": [
+     113.89,
+     133.89
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "breakdown",
+    "sections": [
+     [
+      "FULL",
+      0.0,
+      1.53
+     ],
+     [
+      "DRUMS",
+      1.53,
+      7.7
+     ],
+     [
+      "BASS",
+      7.7,
+      13.83
+     ],
+     [
+      "FULL",
+      13.83,
+      20.0
+     ]
+    ],
+    "lift_db": {
+     "DRUMS": -0.2,
+     "BASS": 8.2
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "dusk",
+    "look": "stage",
+    "order": "drums-bass-vocals",
+    "mode": "breakdown",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlItthDAMhhPdAsTpAGAzwOXBADy6QNl/l9rx0abo2hPq0Vq/LCdIxh/YNqYyC5hSioQR+IR5KfaKV3nmGms22Q5sC64FDlznXWBR8R6nficYe+CAfSCIIhwJAkgcfBFIzs/8xlxSmlnZPMV+5DIVlyJsKpWX4m+BSu49FmSMPQcYACM5zs8Bc8mnAMnQ+To5c3WUipFr/pkLx69Q33GFu1yw4zIvAjXnZJ7LFR5zcc33uULNSEIn9ZNSaPuVIzcwfFzuuSxwE6YRtKzf0h3hUhW6/Z+qGCuu2BcQHatHXJccp55HbOOyf8xVzxeeytWcxVXvQ6f78Kr7sFc69eltSOtA6yBBEalfB1mPMeOUJeDRkxfx0LGn3T50PqW8MFfZG9v9+Vy28xuXZ2k3alsy1BEu1X4fImWGWuaMbd0qB1DeAUiKjlI=",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -26076,18 +26285,18 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "producer": null,
    "sides": 2,
-   "songcity": null,
+   "songcity": 3,
    "breakdown": null,
    "mv": null
   },
   "subjects": {
    "producer": 0,
    "sides": 2,
-   "songcity": null,
+   "songcity": 3,
    "breakdown": null,
    "mv": 0
   },
@@ -26096,8 +26305,7 @@
    "songcity"
   ],
   "winners": [
-   "breakdown",
-   "songcity"
+   "breakdown"
   ]
  }
 }
