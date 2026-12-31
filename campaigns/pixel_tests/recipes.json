@@ -9807,6 +9807,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_oddone_955332.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 955332,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "B5"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "rows",
+    "palette": "neon",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrtkdENwjAMRD8yQrIBHgDhiO/UXDtAixeg+++A4yBRBAPQqNZ9xHdxlCeHM4eNkijNoEVT4XDBtOp11ekBi0jwkkd2yDdkaweGHVBrXBC5+u5oLmx+veZ6RyafaoNtqvlWLRrvaq22B/2OWRaR5CiIwiepv4pDriofFN86uP6GCwfXvrhSX1zUKddmX+h0Xz+4nu3He3Y=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_oddone_878954.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "oddone",
+   "seed": 878954,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "caption": "everyone nods yes one says no",
+    "answer": "B3, D7, H5"
+   },
+   "knobs": {
+    "kind": "nod",
+    "palette": "arcade",
+    "level": "three",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq11Ety2zAMBuA7+AiOcoGKPEBMAnubD69dkXL3jpyL9MD9AcryI83GTWcwGo2pBz7+kFdv3WopZ31hGizK/3zFLzQQ4/ygqxvTbWi9Me3KPmhF2791uCsGrWJXnny1prBP3G87U2wIbKqNEUvWDIxyUZdwgqWCl9oVWT8wbgy65CMeQjjqA9kXihHH7Lbdy86+hA7VB+lqvdG6VXyuJ1woaZ7RPEqbf3S15u9c4ZOrLeHiBxfuctw2B719m6tQGmxqLme892t3dfkbV8z7hF0NvCJpKU3so7Shon1MomvNp4lEpC6PpbYbmlcaCUdz6CJcY64SE0lelWrJBtLZZfud/eGa6/UJ13Tm6RfX5mJzyuZ3urgiNdrLVuawTpTO2RSSvMa9r1zfKairDlCT0WEzdY9r0rtF83DJUsquuSr4lE7sJS+uleMxgykunNRc4TqIq83/xWWfcGFCkFec8+o2vlu7bnG5gIBaXoSX0jn7qws7bMWF7O5cR/xCi+v0lYvOE80ux8hOtm5xKe3/ueZRVNc4ER3l7erKfpQE1aV57bNpH1EVcrp1ZXXpElx0khHFtwlFnB/I5j4vN+dlZtfuW134W1hcVRT0oXNIl7wWV7nkpc2bxVU43c9hyBKun12cHufQXufwNq+d/TeXCWR6Z27mcMlLtpfGxZWv3xeAMof5+n09zGF+nMM4z+GX35e/m8O//x/+AbTWsCI=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
