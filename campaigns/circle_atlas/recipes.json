@@ -3293,6 +3293,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s05-s06_reveal_315585.mp4",
+   "song": "prologue",
+   "section": "s05-s06",
+   "style": "reveal",
+   "seed": 315585,
+   "window": [
+    104.64,
+    148.99
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Guatemala",
+    "palette": "paper",
+    "finish": "flood",
+    "length": "long",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrVlLFOwzAQht+wLGFl4zVgrAQDK32Eogr2mOQBsGsegP+cqRJDziOqBIo4J3WIS1GFVNQg3XDJf/b9n2yfWmiyYAsyWi2U5N6xd/KpTGGwBIUw5lFHiaQSklfcVKFSarjNJZhAdpM3jmWtj5LfI1HckKQdW0YJWGZpXYg9kta8RGuDehs6SNxJWuVtJUKZytVBuFzC5YfmXcI1lDjlara4ClOPhMvtOK/UPH7BVaIuj8HlfuSKyK35RKJEeg7/JSIXJJJ7OGIuH6Wve+gGXNWQa/u8Xu7HdQ8TruobV39e3ZO0O7mo5aL/xSVm9r2vP+UCBMFo6jZ8ms+uZrfXd5Fr/no5lYXdnF9fZKsTxLmBt7NsMxzs6Woi0lTakc1DPsk+yiDV5bnk65ueS78/4FBcn8B0w7M=",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.61,
+    "other": 0.23
+   },
+   "lyrics_proven": false,
+   "series": 58,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
@@ -3480,9 +3515,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
-    "none"
+    "both"
    ],
    "audio": [
     "vocals",
@@ -3787,9 +3820,7 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
-    "none": 1.0
+    "both": 2.0
    },
    "length": {
     "long": 2.0,
