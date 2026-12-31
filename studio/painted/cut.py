@@ -20,7 +20,17 @@ if EP == '4':
     G, B, W_, K, F_ = 'blue', 'suit', 'woman', 'kid', 'elder'
     PICK = {'c1': (W_ + '-c0', 0, 2), 'g1': (G + '-a3', 0, 6), 'c2': (B + '-a0', 0, 6), 'g2': (G + '-b3', 0, 7), 'c3': (W_ + '-a4', 0, 2), 'g3': (G + '-c2', 0, 3), 'c4': (K + '-a0', 0, 5), 'g4': (G + '-d3', 0, 4), 'c5': (W_ + '-b1', 0, 5), 'g6': (G + '-f0', 0, 4), 'c7': (F_ + '-a0', 0, 8), 'c8': (W_ + '-d0', 0, 3)}
     LINE_TUNE = {'c1': (-3.0, 1.06), 'c8': (-3.0, 1.06), 'c3': (0, 1.0), 'c5': (0, 1.0), 'c7': (-.6, 1.06), 'g1': (0, 1), 'g2': (0, 1), 'g3': (0, 1), 'g4': (0, 1), 'g6': (-.6, 1.06), 'c2': (0, 1), 'c4': (0, 1)}
-SONG = {'4': ('suspended', 16.19, 26.3), '3': ('myth-of-sisyphus', 40.26, 54.4), '1': ('prologue', 110.56, 126.1), '2': ('wont-be-the-same-again', 37.90, 51.7)}[EP]
+# episodes 5, 6, 7 share one reading. line: (reader, breath, first word, last word + 1); which take of the breath is chosen by rule: every word heard as written, then the one of middling length
+AUTO = {'5': {'g1': ('blue', '5a', 0, 6), 'g2': ('blue', '5a', 6, 10), 'g3': ('blue', '5b', 0, 5), 'g4': ('blue', '5b', 5, 9), 'r1': ('kid', '5c', 0, 4), 'r2': ('kid', '5c', 4, 7), 'r3': ('kid', '5d', 0, 3), 'r4': ('kid', '5d', 3, 9)},
+        '6': {'g1': ('blue', '6a', 0, 4), 'g2': ('blue', '6a', 4, 9), 'g3': ('blue', '6b', 0, 2), 'g4': ('blue', '6b', 2, 5), 'g5': ('blue', '6c', 3, 4), 's1': ('woman', '6d', 0, 1), 's2': ('woman', '6d', 1, 4), 's3': ('woman', '6e', 0, 5), 's4': ('woman', '6e', 5, 11)},
+        '7': {'g1': ('blue', '7a', 2, 5), 'g2': ('blue', '7b', 0, 1), 'g3': ('blue', '7b', 1, 8), 'p1': ('kid', '7c', 0, 8), 'p2': ('kid', '7c', 8, 11), 'q1': ('kid', '7d', 0, 6), 'q2': ('kid', '7d', 6, 10), 'q3': ('kid', '7e', 5, 7), 'w1': ('woman', '7f', 0, 5)}}
+def auto(T):
+    n = lambda s: re.sub("[^a-z ]", '', s.lower()).split(); P = {}
+    for i, (who, b, x, y) in AUTO[EP].items():
+        c = [r for f, r in T.items() if f.startswith('%s-%s' % (who, b)) and r['words']]; bad = lambda r: sum(p != q for p, q in zip(n(r['heard']), n(r['text']))) + 2 * abs(len(n(r['heard'])) - len(n(r['text']))); m = min(map(bad, c)); c = sorted([r for r in c if bad(r) == m], key=lambda r: r['dur']); P[i] = (c[len(c) // 2]['f'], x, y); print('take', i, P[i][0], 'of', len(c), 'heard:', c[len(c) // 2]['heard'], m)
+    return P
+if EP in AUTO: TUNE.update(blue=(0, 1.0), kid=(0, 1.0), woman=(0, 1.0)); LINE_TUNE = {'w1': (-1.0, 1.10)} if EP == '7' else {}
+SONG = {'5': ('passage-waiting', 39.81, 52.1), '6': ('suspended', 112.74, 124.4), '7': ('talk', 102.17, 114.6), '4': ('suspended', 16.19, 26.3), '3': ('myth-of-sisyphus', 40.26, 54.4), '1': ('prologue', 110.56, 126.1), '2': ('wont-be-the-same-again', 37.90, 51.7)}[EP]
 
 
 def env(y, sr, fps=30):
@@ -31,8 +41,8 @@ def shape(w):
 
 def main(d):
     from scipy.signal import resample_poly, butter, sosfilt
-    T = {}; [T.update({r['f']: r for r in json.load(open(os.path.join(d, f)))}) for f in sorted(os.listdir(d)) if f.endswith('.json')]; out = {}
-    for i, (f, a, b) in PICK.items():
+    T = {}; [T.update({r['f']: r for r in json.load(open(os.path.join(d, f)))}) for f in sorted(os.listdir(d)) if f.endswith('.json')]; out = {}; os.makedirs(OUT, exist_ok=True); PK = auto(T) if EP in AUTO else PICK
+    for i, (f, a, b) in PK.items():
         r = T[f]; y, sr = sf.read(os.path.join(d, f + '.flac'), dtype='float32'); W = r['words']; y0 = W[a][1]; y1 = W[b - 1][2]; e = env(y, sr, 100); on = lambda t: e[min(len(e) - 1, max(0, int(t * 100)))]
         lo = W[a - 1][2] - .02 if a else 0; hi = W[b][1] + .02 if b < len(W) else len(y) / sr
         if a: k = np.arange(int((W[a - 1][1] + .5 * (W[a - 1][2] - W[a - 1][1])) * 100), int((W[a][1] + .10) * 100) + 1); y0 = k[np.argmin(e[np.minimum(k, len(e) - 1)])] / 100 + .01                      # the quietest moment between the two words

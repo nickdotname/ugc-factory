@@ -26,6 +26,10 @@ FOUR = {'blue': {'a': "Finally. I've been here since nine.", 'b': "I just need t
         'kid': {'a': "Not at the same time."}}
 SET.update(woman=dict(ex=(.5, .65, .6, .75), cfg=(.4, .35, .45, .3), pace=3.2), hush=dict(ex=(.35, .5, .4, .55), cfg=(.45, .35, .4, .3), pace=2.5))
 TWO = {'guy_soft': _G, 'calm': _R, 'suit': _B, 'blue': _B}
+# episodes 5, 6, 7 (the man in the doorway, the thread, the guest) are read together: "ep5 read blue kid woman"
+SPOOKY = {'blue': {'5a': "There's a man in the doorway. What does he want?", '5b': "He was further away before. What's he waiting for?", '6a': "You've got a thread. Right there. In the air.", '6b': "It's loose. It keeps going.", '6c': "Is anybody there? Hello?", '7a': "Come on. No he didn't.", '7b': "You. You were telling me about the dog."},
+          'kid': {'5c': "Yeah. That's just him. He's only waiting.", '5d': "No. You were. I never looked in the hat.", '7c': "So the guy goes, that's not my dog. Swear to God.", '7d': "Hey. Who are you talking to? I just got here.", '7e': "I don't have a dog. What dog?"},
+          'woman': {'6d': "Where? Don't pull it.", '6e': "What did you just do? Okay. Stop. That one was me.", '7f': "Who are you talking to?"}}
 STOCK = ('elder', 'blue', 'suit', 'kid', 'deep', 'woman', 'hush')
 
 
@@ -35,11 +39,11 @@ def main(who, out, ep='1'):
     only = sys.argv[4:] or None
     todo = dict(GUY if who.startswith('guy') else CLERK)
     if who == 'elder': todo.update(LAUGH)
-    if ep != '1': todo = {'2': TWO, '3': THREE, '4': FOUR}[ep][who]
+    if ep != '1': todo = {'2': TWO, '3': THREE, '4': FOUR, '5': SPOOKY}[ep][who]
     for b, text in todo.items():
         N.conds(m, who)
         for k in range(5 if ep == '1' else 6):
-            torch.manual_seed(31 + 97 * k + ord(b[0])); y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
+            torch.manual_seed(31 + 97 * k + ord(b[-1])); y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
             h = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
             f = '%s-%s%d' % (who, b, k); sf.write(os.path.join(out, f + '.flac'), y, sr); r = dict(f=f, text=text, dur=round(len(y) / sr, 2), heard=' '.join(x[0] for x in h), raw=h, words=N.fit(text, h) if h else [], pitch=N.pitch(y, sr)); rec.append(r); print('@@', f, r['dur'], r['pitch'], r['heard'], flush=True)
     json.dump(rec, open(os.path.join(out, who + '.json'), 'w'), indent=0)

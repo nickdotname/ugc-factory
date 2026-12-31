@@ -2,6 +2,7 @@
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
 EP = os.environ.get('PAINTED_EP', '1'); READS = 'reads' if EP == '1' else 'reads' + EP
+P5, P6, P7 = (39.81, 52.0), (112.74, 124.28), (102.17, 114.47)      # where each song comes in and goes out
 if EP == '1':
     SONG, S_IN, S_BAR, S_END = 'prologue', 110.56, 110.73, 126.02          # the song comes in on "another wonder" and goes out on "echoes in the hallway"
     #        id   who      gap before, words
@@ -27,6 +28,21 @@ elif EP == '4':                                                # the DMV. The so
     LINES = [('c1', 'gran', .45, "Number one."), ('g1', 'man', .45, "Finally. I've been here since nine."), ('c2', 'barber', .40, "You've been here since the beginning."), ('g2', 'man', .55, "I just need to renew my license."), ('c3', 'mom', .45, "Which one?"), ('g3', 'man', 1.20, "Those aren't me."), ('c4', 'kid', .35, "Not at the same time."),
              ('g4', 'man', .75, "Can she hurry up?"), ('c5', 'mom', .35, "Be nice. You're her next."), ('g6', 'man', 1.75, "What about my dad?"), ('c7', 'dad', .85, "Not yet. You'll see how tired he was."), ('c8', 'gran', 1.60, "Look here, please.")]
     HUSH = .8
+elif EP == '5':                                                # the man in the doorway. "Passage (Waiting)": nobody sings
+    SONG, S_IN, S_BAR, S_END = 'passage-waiting', P5[0], P5[0], P5[1]
+    LINES = [('g1', 'man', 1.7, "There's a man in the doorway."), ('r1', 'mate', .60, "Yeah. That's just him."), ('g2', 'man', .55, "What does he want?"), ('r2', 'mate', .75, "He's only waiting."),
+             ('g3', 'man', 1.0, "He was further away before."), ('r3', 'mate', .55, "No. You were."), ('g4', 'man', 1.5, "What's he waiting for?"), ('r4', 'mate', .65, "I never looked in the hat.")]
+    HUSH = 2.6
+elif EP == '6':                                                # the thread
+    SONG, S_IN, S_BAR, S_END = 'suspended', P6[0], P6[0], P6[1]
+    LINES = [('g1', 'man', .9, "You've got a thread."), ('s1', 'sis', .45, "Where?"), ('g2', 'man', .40, "Right there. In the air."), ('s2', 'sis', .75, "Don't pull it."), ('g3', 'man', .50, "It's loose."),
+             ('s3', 'sis', 2.0, "What did you just do?"), ('g4', 'man', .55, "It keeps going."), ('s4', 'sis', 1.5, "Okay. Stop. That one was me."), ('g5', 'man', 2.6, "Hello?")]
+    HUSH = 1.7
+elif EP == '7':                                                # the guest. The same friend, twice
+    SONG, S_IN, S_BAR, S_END = 'talk', P7[0], P7[0], P7[1]
+    LINES = [('p1', 'pal', .55, "So the guy goes, that's not my dog."), ('g1', 'man', .30, "No he didn't."), ('p2', 'pal', .30, "Swear to God."), ('q1', 'pal2', 1.9, "Hey. Who are you talking to?"), ('g2', 'man', .75, "You."),
+             ('q2', 'pal2', .65, "I just got here."), ('g3', 'man', 1.6, "You were telling me about the dog."), ('q3', 'pal2', .65, "What dog?"), ('w1', 'voice', 3.4, "Who are you talking to?")]
+    HUSH = 1.5
 elif EP == 'dinner':                                                       # the dinner. The roast speaks to him alone; what he answers, they take for an answer to them
     SONG, S_IN, S_BAR, S_END = 'talk', 15.12, 15.12, 28.89      # one bar of breath in, then the drums; "I go to talk" at 23.75
     LINES = [('r1', 'roast', .45, "You look tired."), ('s1', 'son', .60, "I'm fine."), ('m1', 'mom', .35, "Nobody asked, honey."), ('m2', 'mom', .35, "Potatoes?"), ('r2', 'roast', .40, "Do you ever feel invisible?"), ('s2', 'son', .60, "Just a little."),

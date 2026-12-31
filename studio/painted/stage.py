@@ -25,9 +25,9 @@ class Stage:
 
     def set(s, V, F, C, E):
         b = s.b; n = len(V)
-        if s.mesh is None or len(s.mesh.vertices) != n or len(s.mesh.polygons) != len(F):
+        if s.mesh is None or len(s.mesh.vertices) != n or not np.array_equal(s.F, F):
             if s.mesh is not None: b.data.objects.remove(s.ob); b.data.meshes.remove(s.mesh)
-            me = s.mesh = b.data.meshes.new('all'); me.vertices.add(n); me.loops.add(3 * len(F)); me.polygons.add(len(F)); me.loops.foreach_set('vertex_index', np.asarray(F, np.int32).ravel()); me.polygons.foreach_set('loop_start', np.arange(0, 3 * len(F), 3, dtype=np.int32)); me.polygons.foreach_set('loop_total', np.full(len(F), 3, np.int32)); me.attributes.new('col', 'FLOAT_COLOR', 'POINT'); me.attributes.new('em', 'FLOAT', 'POINT'); s.ob = b.data.objects.new('all', me); s.sc.collection.objects.link(s.ob); me.materials.append(s.mat); me.vertices.foreach_set('co', np.asarray(V, 'f4').ravel()); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool))
+            s.F = np.array(F); me = s.mesh = b.data.meshes.new('all'); me.vertices.add(n); me.loops.add(3 * len(F)); me.polygons.add(len(F)); me.loops.foreach_set('vertex_index', np.asarray(F, np.int32).ravel()); me.polygons.foreach_set('loop_start', np.arange(0, 3 * len(F), 3, dtype=np.int32)); me.polygons.foreach_set('loop_total', np.full(len(F), 3, np.int32)); me.attributes.new('col', 'FLOAT_COLOR', 'POINT'); me.attributes.new('em', 'FLOAT', 'POINT'); s.ob = b.data.objects.new('all', me); s.sc.collection.objects.link(s.ob); me.materials.append(s.mat); me.vertices.foreach_set('co', np.asarray(V, 'f4').ravel()); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool))
         me = s.mesh; me.vertices.foreach_set('co', np.asarray(V, 'f4').ravel()); me.attributes['col'].data.foreach_set('color', np.concatenate([C, np.ones((n, 1))], 1).astype('f4').ravel()); me.attributes['em'].data.foreach_set('value', np.asarray(E, 'f4')); me.update()
 
     def shoot(s, cam, path):

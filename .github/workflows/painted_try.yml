@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env: {PAINTED_EP: "${{ needs.plan.outputs.ep }}"}
-    strategy: {fail-fast: false, max-parallel: 4, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
