@@ -3210,6 +3210,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "full_ride",
+   "file": "full-ride_s04_notes_college_226240.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 226240,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "caption": "productive",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c197",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqbzbGxRvWwTdAx2YLrvJUbesQO+Tgf1Um8zltwvUf8UIwxkH1cBihVBmQf0Uk8JlN4QqbxRAxQTSCQfVym8aTM4qNagVM5A5ZJJk6XmnRaJxHInsoZOE2yaab2xWMyBce5E6ZKN53WPrxPpnAZSCpxukTTbOuHJ2QajvMUnpBetMf68X6ZiSBjZSad1r68z/rTKZmJJ2UmntLetBcopbPoFAht2mMNkjqtswmIdoOUPV4PZgNNBipbbwWROgRSZvV5/exRf436a9Rfo/4a9dew9hcACspGDg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3303,7 +3342,6 @@
     "c212",
     "c213",
     "c214",
-    "c215",
     "c218",
     "c219",
     "c220",
@@ -3453,7 +3491,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "notes_college": null,
    "punch_college": null,
