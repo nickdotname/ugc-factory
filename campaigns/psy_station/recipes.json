@@ -13089,6 +13089,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_harmo_837066.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "harmo",
+   "seed": 837066,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "caption": "a harmonograph, three swings a beat",
+    "freqs": [
+     0.84823,
+     0.84823,
+     0.85382,
+     0.87061
+    ],
+    "phases": [
+     0.0,
+     2.809,
+     1.571,
+     1.238
+    ],
+    "damping": 0.004661,
+    "seconds": 14.93,
+    "trial": true
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "acid",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNpjYMANGAUFhZQEwQAioKDEiCTLqKCA4AkIMyNrNXRA4rCIoEgZIhnCLCwggOApKqKYL6DAQBOAxV9CCFkmwWQkxyuKuSBLpQQgeIJsroJIpqYEIfHYXBSRHB9sJIQr3AbMXxKpyFLbGxHRIChVrgjnMTJMK0LyF3vo0PLX8kIkf8nMQPbXsqHsrx1I8aUouwrZX8uHjb/kzqD4q2kI++vkRCR/yd9B9teOUX9R4C8Abhk2BQ==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
