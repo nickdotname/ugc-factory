@@ -15,6 +15,7 @@ class Stage:
 
     def light(s, name, kind, pos, energy, col, size=.6, at=None, angle=70):
         import mathutils
+        if name in s.lights and s.lights[name].data.type != kind: s.b.data.objects.remove(s.lights.pop(name))
         if name not in s.lights: o = s.b.data.objects.new(name, s.b.data.lights.new(name, kind)); s.sc.collection.objects.link(o); s.lights[name] = o
         o = s.lights[name]; d = o.data; o.location = pos; d.energy = float(energy); d.color = [float(x) for x in col]
         if kind == 'AREA': d.size = size
@@ -22,6 +23,10 @@ class Stage:
         if kind == 'SPOT': d.spot_size = np.radians(angle); d.spot_blend = .8
         if at is not None: o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (mathutils.Vector(at) - mathutils.Vector(pos)).to_track_quat('-Z', 'Y')
         o.hide_render = bool(energy <= 0)
+
+    def only(s, names):
+        for k, o in s.lights.items():
+            if k not in names: o.hide_render = True
 
     def set(s, V, F, C, E):
         b = s.b; n = len(V)
