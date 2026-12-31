@@ -4369,6 +4369,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_skit_994391.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "skit",
+   "seed": 994391,
+   "window": [
+    68.116,
+    78.61
+   ],
+   "plan": {
+    "t0": 68.116,
+    "t1": 78.61,
+    "hit": 74.344,
+    "moment": "subway-maintenance.1",
+    "line": "but I'm in love",
+    "explicit": false,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "subway-maintenance.1",
+    "script": "subway-maintenance.1#1",
+    "room": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqVVG1MW2UU7p9tLb3vW0wMP3CU6a8F+Uo0i8bx8ROTdtwuGpy22g8EdJsja2FLqNpsZaiDCtmAREd3IYWOxZg7tbSDiU1MW2gLaxwF2vJRNsti74D96Q/T1vr2tr23S8RocnJzznvOec/73HPOExPgsf0E4i6RxiVSO2tpE1vYSOwtxhcyXj8mmXpD5SjNBfM6/KVs7uvTzYzueL71wuc5F6Y2v9nJuFZe1puYLKgwi5kwZZt+pPOMYhnKIwL8KHmT97TvQ5kkBuQRvpn3cOSLXgkqt1pxLSA1z7/dEgGKGAyt3Z481jvY8ol6uVROCewJSMbpL6OnTQH5RGzxaK2eXpunb27ts91Uypu87038Mp1K7u5upv7a9FCzM2sL6zP3+ucxJESwhKDS6WQc6h7AUUpAZu5ZLjs5JyTSJipRoHKfvkS70jInHA9WpZUoIIKQWBH30+lksES+JeCEwZEo/CEBRv01nDBULVXo0f0h4fiq+OSvh4dtZ03IFSguJPkctzG0M0tQJf0ExrFjPTuzIYSFoqujWok8Hd1PgR/d0nGPdMpz1kkJHanUenIT4fKmEpYn4t017233jUmv1+OuJVE5Ch55AKYyr41D+R1edTCL8U5AO3xXOxClzSivPiAbtAmzuFx1loCMiGcqgoGASJ8+RxgBEa0cWq1Cf5h0C3URAecp5DyEeBwb/Q2m9TASUB+seMVH60vlhY9lY/EzHb9Xqv5sHP/jPU1s/zmMAI1LSs9hjTIG1RvJvUUkib2NpDqG1TswibNcicRPB2+/oGJzC5qbvmbv6X71K2ZEI/wOs1TJuFzH9Q527BXWEzmdr2q7NtKqpeeQ38z1oTk0HPWiOTxva27lhQ0HTVetjbitxnS32sgLv7tdrIrA0M70NNdnKPr+8nKVPA+I/H/iUk4dZ3E5y9iFinE7m27uh6vbfFrF7O+cSG9hssB5q5hd7eGmbyZq5QgX2jVeGOEyvnYvvV+niC5kHrIbes7hVtGlHtzIDX98RTboFwZ3Jm+lIc/ilgo89l94ozJT15uGFvcyvOE4nMcbQOGsY3PbvmRhRg7k84bS3NDCuJbLn+GN/H41jBmbriqdQny7REH3q6/oBsLVvnKsBT3+wNBFVx0elE24643crVPb4DLijVDXDNfXV2QcdJb+W7/+gQ+Tewt5fOgo62Bx8VVDH7C5DROtjO4/+BbbPkxjeyePD8v11/NxiZi/JOnp/HbofbpfQEL3y1D0nSQG5Rd0Wl7YeMiu7TyHr4DrF+WZfnVHwHz0o2y/AifwLG9kyPAZ3rDn8YYFne9srifvryUWZ0I/E2h/aQ7sRwue4wqSaiRzus4H+qnc+VJxtRUSWS4q0AS79FGYzbIKx+crM5SFIolVMc2iEPFG+yP40iPQTtOXOkMOJNBRcCwqVT6ufdFXUOisJaPYQAB7bgtwnNAUqrLPl/xEokjsCvWp+28ESGq5",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4589,14 +4628,17 @@
     "fixation.2",
     "fixation.3",
     "full-ride.3",
-    "hair-of-the-dog.2"
+    "hair-of-the-dog.2",
+    "subway-maintenance.1",
+    "subway-maintenance.2"
    ],
    "script": [
     "notta-problem.1#1",
     "myth-of-sisyphus.1#1",
     "fixation.3#1",
     "full-ride.3#1",
-    "hair-of-the-dog.2#1"
+    "hair-of-the-dog.2#1",
+    "subway-maintenance.1#1"
    ],
    "room": [
     "mint",
@@ -4711,10 +4753,11 @@
   },
   "skit": {
    "moment": [
-    "hair-of-the-dog.2"
+    "subway-maintenance.1",
+    "subway-maintenance.2"
    ],
    "script": [
-    "hair-of-the-dog.2#1"
+    "subway-maintenance.1#1"
    ],
    "room": [
     "mint",
@@ -4725,9 +4768,9 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
-   "sides": null,
+   "sides": 2,
    "skit": null,
    "type": 3
   },
