@@ -61,7 +61,7 @@ class Film(Four):
     def fly(s, t, k, at, R=None, sc=1.): return s.person('man', t, big=1.2, lid=1., brow=.8, sad=.9, jaw=.4 + .3 * k, smile=.1, walk=6 * t, hands=((.12, -.62, 1.62), (-.10, -.60, 1.55)), grip=('hold', 'hold')).at(rot('x', -.95) if R is None else R, at, sc)
     def off(s, t, u):
         """It takes him."""
-        k = s.kick(t); y = 9. * u ** 1.4; m = s.fly(t, k, (.10 * np.sin(5 * t), y - .4, .55 + .5 * u), rot('z', 3.1 + .3 * np.sin(4 * t)) @ rot('x', -.95 * sm(0, .25, u))); a = np.array([.1 * np.sin(5 * t), y + 1.0, 1.45 + .8 * u]); v = s.void.at(None, (0, 9, 0)); return [m, v, thread([a, a + [.3, 2, .1], a + [-.4, 5, .5], a + [.5, 9, .4]], r=.022, n=90, t=t, slack=.10), *s.knots(t)], ((.55, y - 3.7 - .4 * u, 2.05), (.05, y + 1.2, 1.35), 66, .12 * np.sin(2 * t)), s.dr((0, y, 1.4), k)
+        k = s.kick(t); y = 9. * u ** 1.4; m = s.fly(t, k, (.10 * np.sin(5 * t), y - .4, .55 + .5 * u), rot('z', 3.1 + .3 * np.sin(4 * t)) @ rot('x', -.95 * sm(0, .25, u))); a = np.array([.1 * np.sin(5 * t), y + 1.0, 1.45 + .8 * u]); v = s.void.at(None, (0, 4, -8), 1.5); return [m, v, thread([a, a + [.3, 2, .1], a + [-.4, 5, .5], a + [.5, 9, .4]], r=.022, n=90, t=t, slack=.10), *s.knots(t)], ((.55, y - 3.7 - .4 * u, 2.05), (.05, y + 1.2, 1.35), 66, .12 * np.sin(2 * t)), s.dr((0, y, 1.4), k)
     def knots(s, t): return s.keep('knots', lambda: [ball_of(YARN[i % 6], .34, (1.9 * np.sin(2.4 * i) * (1 + .1 * (i % 3)), 1.6 + 1.05 * i, 1.4 + 1.6 * np.cos(2.4 * i)), i, 14, .045) for i in range(13)])
     def tunnel(s, t, u):
         """Inside the yarn: the walls of the room, wound up round him."""
