@@ -4903,6 +4903,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_toys_145746.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "toys",
+   "seed": 145746,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 37.68711894576012,
+    "land": 13.4,
+    "bands": 9,
+    "last": "dino",
+    "lets": [
+     0.22,
+     1.37,
+     2.51,
+     3.66,
+     4.81,
+     5.95,
+     6.52,
+     7.1
+    ]
+   },
+   "knobs": {
+    "toy": "bands",
+    "set": "zoo",
+    "line": "plain",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNq91E1zmkAYB/Av116aHtvpIc0507ydkk4z1p6io07MzcQYya0JqHiMwIrXKMtyrvt2b2D5DN1dQVLz1ly6wzgL+wDPzz9AyiOye0XKV3hXbiNSHv1ab1l6V85xab/18RNWu6O4ee1ajdOuruxW8Va99W3T3PiJ9xxZCepWbevAWT9NeZqmgtEQdj33RKTZEIkBUxr2fAbgOKRhymUNYxQxObiQZ8hfeTxELH1hCFnJuCqjdkCNGTEc0nRw+VoTso084qosXfH2fkW65NKecuGLtrOoPFaus7Z0taQLNh1Qd2tfvprbp4zysXYBALxLgRKeNcNo0RonIlpMhJpP8L225ZIf82PBcwZHKX/ORbUrJzzpmq5VznMXKR1VPhSuged1Brlrp+NaNfO9csnLgoZb166UQxEtXTS+DPJuQiZ0NylLoraACBGk2w6SIWYxYvxRl3jGlQwDas/yyFbzws+4to+qWV5O3LwJBx7oZi6yY84a1+bGYskh3d7osGqWpCtQWTAKnF7h+h0eI5q75B8dpLlLQSbzhy5KDJeDu0lHuxhkKI7Ggv/tmsDEXtDcF123awe18k3henPfBfvaNZeu73hgmc5nlVd8MqWD0GosXeDOBmCUuRLUm58rFypc+FUu8YRLZC79lr3oerfi2ly6xhew38xdZTgG1gPXWe6CyjX8JxebzNGqq7viCpQLPHCRxM9dxmtcpUr1beGiYwjtwsWg5Syew5MZtWnu8pIJwAYY3yoXMaBAPWxpV8J9PI8ikbJAvl+MIL+PjYs5G+q8WIJCquNb5tW/8zuC6byo/59cP7zYbueuqd+ZdQ6Xeamb951FXlB9KYjMM8zzkl+VgAGVlxARTQn1ZzovTtWZmUvI5lkfZ3npa/ivcP0BgCEYDw==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "menu": {
@@ -5186,7 +5232,12 @@
    ],
    "line": [
     "left",
-    "never"
+    "never",
+    "last",
+    "plain"
+   ],
+   "set": [
+    "zoo"
    ]
   }
  },
@@ -5464,8 +5515,11 @@
     "sun"
    ],
    "line": [
-    "left",
-    "never"
+    "last",
+    "plain"
+   ],
+   "set": [
+    "zoo"
    ]
   }
  },
@@ -5491,7 +5545,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "toys": null,
    "sides": 2,
