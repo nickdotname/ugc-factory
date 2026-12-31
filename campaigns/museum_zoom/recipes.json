@@ -4637,6 +4637,90 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_madeof_330373.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "madeof",
+   "seed": 330373,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 80.8954,
+    "land": 12.33,
+    "work": "milkmaid",
+    "grains": 360612,
+    "shares": {
+     "near-black": 22.9,
+     "brown": 29.2,
+     "pale grey": 37.1,
+     "blue": 8.5,
+     "yellow": 2.3
+    },
+    "lift": 0.9
+   },
+   "knobs": {
+    "work": "milkmaid",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqFlMty2zYUhp/BTWY6WYqSWi+6Ap3amewKSpHbdBMButjTVQnq0mXDQ12yDcBMuy6QtvuSfQPpEeJX6MP0BynL9Izdas5wDnVIAt85P34pZSKrX09EPSknmVtllCjZi9RImYWzC2MSGfVVFjN6Xdz8uStXlIyJfy6Khf7nb+dIqYiJF+/t9598aSR4l0U9cfO7LwmUwjB4WZRrk4jos9bJyZPW24vUJEr1herzdBDrSSpHKpsbg7VmKpmQuS6Q09SoAakoJMlJ8EQwLBQ8ZawTsg4LngQsaIW3gX84oltd20wefzUXWJLEk1ZctHQF9iMFuLCcelnc/FE6kgkeGw+La3vz0dBIgSW9UOW7HUBQokks+nL/wZeiflysiJ/G+UzJN4G61Gai9CBVIxld6HyhzYwyJWgkHMUIGvtWsDY2X13bgd92O+BI2gH+HHaZeM4RvM673yB4BTVEjtKZzx/kkg0ud+S6MuX2jqvcWIAcuK7sbq33vx64yq3FtebCW+gMXRlweeSptkvt5ilyNCpf6fyWqzTKZSoDflRBdVjYZp4laPG2DzCyp5gIP3JhOmAZ1jM6Ij/Kpe5xre64dmDZ2APX1u62Fuo6cqGaJ3dcx1Kx1nRt3S2XW+oCXND/WLkV5ZnnAs7eqDxT0CHExjshP6VKUTUXK38OGNBqrq+FOAtrkGpkD3M5bHVNLktkT0LS5VqbqXFrjS2VmzqMSw4g2Hyx0cl1lW99tUhUlf+1++m3cuMRdscnZ+qQ+yfNvVLWLOlkqsvGW3aSmmlqp+/tFIoV9blzK42xJhODk0hjymakXkMhGDThGJJgGDc/NSRC9NMtdIEGLoybk7j0OYSHMCpC7qGQz7X4tsq31uL7MaeBf9FMiSYkXqXoRr4i3+qewAhwC4+AJuUlEl7mpF5gOY4q/0J4J+lx/lXhfvSNxQggtv0HzTqcsxNojz3T9KYV8TB49lYFLeFnEUZnx6HUOryb0bBzyHkj/18dFvNahxLHwS3t/pciJ5SFOhfmyvpDhOoZE+cCVc8iI6yrXinndYg7znE7SL3RjaQ/F895fC5qHVbdSPEFM4v31fmi6nwBJOzygw5rKcLxah12wkpsIcTJ/1OH6nGfz9fWQQOp93mCz3/X8PkvRbE093z+h08fH/H5dsPnW02f7z3s89TweXwBzamCYc/w+bDDw4bP84d8/l/o9ISn",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_madeof_928965.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "madeof",
+   "seed": 928965,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 56.1561,
+    "land": 12.37,
+    "work": "sunflowers",
+    "grains": 359916,
+    "shares": {
+     "pale yellow": 42.8,
+     "gold": 25.9,
+     "ochre": 24.3,
+     "green": 6.7,
+     "blue": 0.3
+    },
+    "lift": 9.8
+   },
+   "knobs": {
+    "work": "sunflowers",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lN9OG0cUxl+hi91GSq927EQCoUrMbgFzyYzxvxApMGNj6FXxjAvOTQ0eSyU3BTLDdQJe9wEibx4gEfsAjWTnDdpHaF+hUs+M1w5RSaXR6pw9Xu/57fnOF5AwJGFgT5ALwrDIlZR8lwY4CAnlDaUbQnJGCQ2ffphUL8bb72WdQympXsRL55Mi44TS7d+TjW68/NqWKP2n83r07fnfdSF2KX364WPt1/i7d9PSZPnVH09ejR8LeIqVD6PCyahwIoo0LFJeF6rO4V2sYszBUFQMLxu2rhQjahcLexAnyM8glMEog7wFH3keQh72PQQn4+MMwjmMcwhn/CCFCoNNxwUsnFNIHRctm6jdB6wgoGFJxs2TuKkEZ1DS1YvRUtc4LrOnbgvdeLEn6yys3ZjOzejh5VAKUWTD8sl4+TopXEIsG61e+VQXTnWRsZIyJSn3lAT8Ir066iUvqekx+Ae6fmiw6x86X/DE6g5cMfIghZubeez6hf59G7tjWbKIzNMvcE1Tx9Uf/jTjKquUy81L71+ONk6nXLZU6cYVPR2l5VpyXLu2NH4+SI602LJfQzV7UbOnYSiUs3JPghjqHLhMu/VxwIaKKSm4Zf+RzLjU2q7Orjguz8/ez0XsjO5w5e7jAoo5F3zVtpxzJR0dH6lZ8wNII5FyJZ3B7VHKFblSylVR4xeR43Jfo6lG+y8j7tRrJwhcjBfpb30BXFdK9NtClE9VuImz2OoK+WZtZ5Bd0SmX6/wRITk7lM+4Ps0L1OiHVR139O2xjo81vAuutx0bx4LRapT8EiVnUXxsIIPOIbb9S0FrLj6z/UsonUXQ/BjSNpRcDCwdraD0YpraEoxMlVq6LHS51YOFasBCMQE65FTt9WVDRpLLhuIVPdFMNY0oCSMoXWNBPmAEk+8JYDKYRZ4ECOEFr/XwZ/bNps6voCz2gD27Qh48w9kVifzRvqWIrBgYqzoiNxHQhuXtRMO+5Fuc1SAeJMca7gtGeiWm91p6S7BVRlcZPGs7LFJG6VVbwOIrQYzktGL6Lfz2SpFFow4xuA/+GmbvgyKhE5AWfFi3R95gbQdmEfhfwfr7D561Frz+4x0P/AF5Qc66QZDz8VxsUx2CUeTRTIR+WrI//oJvTHU49Y2S1HUx1SGt3kwOrif7N1ZsW8z64cZFtMo4peaHN7cbkF5asZV7fx5cJ7XreMvqkNdsnFRdiVK9fhItdvUjMtMh406Hb1MdcrtfBOE8OF6qQ6Ce+YbnO8cjeTDvVIeb9+rwv1xFLj/zeWkaUgrn89vvJ/sXyZM30yUaV8/nPh9uv0sKM58nqc//5Xw+vOvzZO7z/P98vhqZgxh8XjifBwUKgpg7NLA+iZ0BfvJ5dMfn86nP/wsUxSxa",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -5590,9 +5674,9 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
-   "madeof": null,
+   "madeof": 9,
    "spot": null,
    "zoom": 267,
    "artplay": 2
