@@ -9880,6 +9880,133 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_kickgame_209508.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "kickgame",
+   "seed": 209508,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     13,
+     65,
+     94,
+     131,
+     204,
+     212,
+     220,
+     242,
+     269,
+     288,
+     303,
+     349,
+     363
+    ],
+    "final": 382,
+    "traps": [
+     174,
+     187,
+     322,
+     337
+    ],
+    "levels": [
+     0.0,
+     2.097,
+     5.606
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "needle",
+    "crowd": "round",
+    "speed": "rush",
+    "palette": "crystal",
+    "duo": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrNlEtOwzAQhpOeIHYuUI/hAHgcpC6JE9MlonbU7p2UrluxYId6BTgC92TyEJRHeagI1RpZv51x/H/y2FESR7vBOGN80FHsm6aYobuiYcSkLmZgEElHLBaCtW1MS7q+W8JoElImOAPZC1BS5tJccDjjNBQolZJtApeAkr6CAuqxcK7MnCtcrWVl1aW362xz49FaEBwxA4U5ZYo4YS+tNxwP4hXh7fCXXC0CP4ALeqhdrvN3XGF13FxGf8713XmFVfV/XLrnYn0dip9x4fGf1w6X+CHXF3WIe7mqf75ff8u1vw6rbRZuvPmWK/nANUT0RuxyJX9Uhzl+/h5+fV6HcSVixNodR62ggFR0BpIuiqqBzKuzETkXWWFQIrkax51zLoB3a1PyTMm9MNMgVGp0AdNACCGXJ6V312kwcjapQdeLbQGTYFDT7zJ3q2ckSuO8K63zxFXqxppps3yym7ulX14CEPW5qa1b0z1NmUoFntYPczAnrNtU2YW/H2yTf/84p8ln8szetQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_kickgame_703702.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "kickgame",
+   "seed": 703702,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     25,
+     155,
+     220,
+     243,
+     334,
+     378,
+     402,
+     413,
+     447,
+     462,
+     485,
+     494
+    ],
+    "final": 505,
+    "traps": [
+     293,
+     362
+    ],
+    "levels": [
+     0.0,
+     3.219,
+     8.607
+    ],
+    "half_time": true
+   },
+   "knobs": {
+    "device": "fuse",
+    "crowd": "robots",
+    "speed": "rush",
+    "palette": "aurora",
+    "duo": "santa",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNql1E1vmzAYB3DIJ8BG7bnY5F6wmXZcgo3aW17AtLe2MaQ7b3npcdqm9Dptpx23fpt+qT0Gk6RVNq0bspDNq3/8H+M4rrPbXBZhFxHXcx3PcT2s6rmYMjly3QBjxqGfMoYCDI3AnhDomFOnGHNpOhEc9BGhYkxJ7KOAkgg6odlHzV2MxnDcXEZZGjLG4BQbED6r80LWdaarsnj9Xp+v1l/FfVaK2RJxouXaPCQmKHJgashupt806Hsw+25oLU9dzVRbF8L10riKEXY8hKhxCXCdGgsMzYs6F2F838UGrQv/2QVficTmYuOqCqX2XN/ExrjqzkWb18G0vUMu54DL23MNCHCa0w4KSFHXcirkCJmHscS4UuGeNK4As6F1gRSF2T+42Nal61zv5XVh8trs8rqzruglrv28BrhzIZh/Uc+lqUPsILzLK7Cutg5R48JcHXLRv3N1dXggr+WTvF5Uh3t5cZtXew9q11cxQrs65AydoHZ9iXGzytq8KP9fV/UbFzvgajPauqA9d3nYOenGiK+/UDfw3YCaYmNS3fByeV9e4V7cx1PF4ZvOJB6EeJg0U6U0CmFIhgnNhT+RZBCKC03z4vFHxm+1mHI9TOAufpPolOfnOhb15UfBznWeJoVIZLHhQ55Dqeuiqkq7vs4W4Lr7qVaqLGZLwslC3jLG4Z9FYvMVgRj47eLeNoLQbtiY91109cG4cET9054by/JdVi5W6or6UR+nKvukkklCrxuLdfXJOCSDrYunZ9rPFbjUWou0c2kFruqtdYlLnYsMXEWx4lOZT7iswKU612fjegDXRTWrqbCuXAjCmHUdT/MYkrSQPEkDHFvX0TAlz1wYXFBU/hvIq9eLeFGvqFR8DDUW8mUN8xSTBEJpIqOmhK77OIK8Xm3zYmea6uLxoZTWlZmUu7yYqLq8YJ5dXhMmqxpc9r9h8tqAa6NMHRLJNvPv8CiTFw/JUbXK4zavOEbzcmHzwoQc6/mEtHn9AtJVMOw=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
