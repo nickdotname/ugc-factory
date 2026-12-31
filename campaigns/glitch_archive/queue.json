@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:34:34.671806Z",
+  "generated_at": "2026-12-31T11:32:47.940308Z",
   "items": [
     {
       "id": "d75d555a-2bdb-409f-92c6-ddb240dff79e",
@@ -79,6 +79,49 @@
       "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "56c7d323-5363-4226-8df8-ff5bc41b5ee7",
+      "scheduled_for": "2027-01-01T12:38:00-05:00",
+      "rendered_at": "2026-12-31T11:32:47.940308Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-31/56c7d323-5363-4226-8df8-ff5bc41b5ee7.mp4",
+      "caption": "the wreckage puts itself back on the drop\n🎧 Won't Be the Same Again – @close__quarters #glitchart #datamoshing #satisfying #videoart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.485,
+        "anchor_y": 0.601,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 2000,
       "posts": [],
       "captions": {},
       "titles": {},
