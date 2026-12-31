@@ -9692,6 +9692,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_timing_498852.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "timing",
+   "seed": 498852,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "caption": "keep the beat",
+    "source": "stems",
+    "hits": [],
+    "final": 621,
+    "traps": [],
+    "levels": [
+     3.55,
+     7.146,
+     12.8
+    ],
+    "half_time": false,
+    "trial": true
+   },
+   "knobs": {
+    "test": "blackout",
+    "palette": "aurora",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNrdlc9v0zAUx+3+BbHzDyS2e19qu1zXLvauNG2y3dDa1OWGtKIGIXEYYrCd0KQdQOICF6SJ/QVDcJ40tDti8A8g9hewYSfdj04TCHGZeLKs5zi2X/x57xvgYRBA4JUN+RtbFEcKRxQFWC2ZdKDMQBXG0N6iGut4vMi7WqxqPM9qLUoaErdYLWK2x8oUfYk7zO9IMVAPHr6lLen8Vfly98g81rSvaSL5ndMfr95bB3eoXbX38aRYY7RDa6E9l5LI9ZgplWa9LMuH6dDE+UQP1wu1bJbWs/y+bMRS9EmPxw1eDzEKCbY9wSREyA3LZg3MGvJmhqSFSIOSOegGHkQBQu4SqsnqNsB0yh5QTXmQ93Q8kOWbkMfK+nxB8HkIICaRDcJeCKt2sDujAFw16AJDuIzPGrExELvIrrXBA/skAAgiACH4jc3y2twSOPJh6Dteo4lKxChPJ8bgtkyHmvdUnGue1C0j0mY8caRqrWt4bVzwalpeo3Ne905P3h1MebXZ3qHlJa7wgrO8hpOs4jV6os95xbO8wr/i5UESVbymdFBY8gJTfK6BK7zgjeRFN19TPIdhQGGAYcRYN5W5obctQUaSJkvs/dcdnXbTsiirrIS1oDbGqXNKXubRfrYi8Bmvnd1P2SVe+98PLurr8LiqL1zxal3L67r6Ev9SX7O8wFl9zcCa1tSN4/W/ftflPPRwsebjSPjz9mENc52ZoUjTOBHUyntX0FjzrqKdepWBft9mY6XzVvAlW36mVpifSPtHoAO997TwO005vrXz4WuxvSxcHjbj58effx7xftPlXlt++Xb84o2c6kajFKJK503WSy/pxlOXh3e3dZ6XeZj8WTd+AVEnA/E=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
