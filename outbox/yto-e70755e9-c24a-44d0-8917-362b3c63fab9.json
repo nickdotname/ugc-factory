@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-e70755e9-c24a-44d0-8917-362b3c63fab9",
   "notify_subscribers": false,
+  "published_at": "2026-12-31T17:32:09.258806+00:00",
   "scheduled_for": "2026-12-31T17:30:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "Same mower, same grass, a different idea of mowing",
   "upload_size": 3681912,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnHrCiQY4XGjNbw7BnKFaGjlhN6LaAhieGW-6wlXsOdlrEZnIQ8LLPSZ4R6ZleNGur4cl0qXDlR2dT--Z_lJd4eLmJ2WMi3_I5Y4I1Kq6wc",
+  "video_id": "7QbpCx_-GhA",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4"
 }
