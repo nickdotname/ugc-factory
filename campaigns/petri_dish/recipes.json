@@ -10895,6 +10895,51 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_sandart_319752.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "sandart",
+   "seed": 319752,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 64.0,
+    "drag": 56,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.301,
+    "done": 12.033,
+    "line": "",
+    "s_per_frame": 0.82,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "none",
+    "opener": "punch",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrN0k1v0zAYwPEibXAlQv0itGnhXL8Edoy9tePYpnbKMW385IxrOz2Hptwb+AT7ftgLEnBDQlrnU+Q8svzT34PBP69rLsDBjoXvV2U97w7z8zdaDq5xd8Mebnh3j7sVWpvN+nulflRgnYKjnzkk5zppXGKOn9jDPe82uMnJfjXOeFiYcZyOBy/LeqFPH7YnUobzr9A+F/sVGjzBenSp/3F9Zt1HP8abBTbLEefsNl7dxsv17K0/0CVF+75oye6CrmjIskm6m6RZzKIhbhbknJMG6H6LlAJhHVgLwih5rBPtEh/C37k0G9LkVAPVipZbrPyMCmO1v/+lXC+i6M2IkQzNRlEU+WuIA64pdHe+F3PUNbIRNakRMrmGijpqm7lWuTjR9itoqIlLrMmLStITtdrvZKilRtcFSNqi4KpF0k7NXmW9q6x26ql6GWnUDvXv0LscgSa4kPUKqVWNnXfJAioSfsngstOgEFVwMTLjOPaJU55yHFzbyrtI7wJB/3LBs3a1U9uAVtWvXgDUTpWWhfK9pmYLwWURioaIo5iNGeMoev08XFeIx3yJU3475rORdwkgdqL0XfG7FxB4Z41c+lcXXCK4jn+4+l5mUl6+V+Vdsu+lHnv5Heh7ge+lGvnlgq6fGN5Urg==",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
