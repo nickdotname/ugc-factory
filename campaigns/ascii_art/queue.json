@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:34:18.952105Z",
+  "generated_at": "2026-12-31T11:33:41.741161Z",
   "items": [
     {
       "id": "199049e6-7b66-4813-b81f-fc96d154a677",
@@ -1008,6 +1008,49 @@
       "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7b44948c-0cbc-4989-83a6-816a1ea2f6f4",
+      "scheduled_for": "2027-01-01T17:14:00-05:00",
+      "rendered_at": "2026-12-31T11:33:41.741161Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-31/7b44948c-0cbc-4989-83a6-816a1ea2f6f4.mp4",
+      "caption": "a ringed planet in ASCII, shaded from day to night in ten letters\nthe moon goes round once every two bars; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_24.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.728,
+        "anchor_y": 0.617,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
       "posts": [],
       "captions": {},
       "titles": {},
