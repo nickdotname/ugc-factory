@@ -7034,6 +7034,181 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-31T09:35:17.466892Z",
+      "item_id": "f89ce35c-9c3c-494f-9b4d-d821a7645400",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same code every frame. only t changes.\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.609,
+        "anchor_y": 0.626,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-31T09:35:17.466892Z",
+      "item_id": "182eb91d-20a1-4a71-bc9a-0953e8639ddc",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one loop, sixty thousand points\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.421,
+        "anchor_y": 0.438,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "6a2902bc00affd6f778b56897859c235544b7fa047de71f137712a1d6e6d8def",
+      "timestamp": "2026-12-31T09:35:17.466892Z",
+      "item_id": "68e02612-e5e7-4867-89bc-4a0ba5302f18",
+      "hook": "hook_22.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a picture you could fit in a tweet\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.297,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-31T09:35:17.466892Z",
+      "item_id": "f55f302f-0856-42b8-9b41-4dbae5aad4f7",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your laptop can already run this\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.256,
+        "anchor_y": 0.736,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-31T09:35:17.466892Z",
+      "item_id": "3b9e16d3-299e-47b9-a28a-5777a87cd143",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "made of trigonometry and a kick drum\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.393,
+        "anchor_y": 0.595,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
