@@ -7,9 +7,7 @@ import worker, * as all from '../cqdm/worker.js';
 import { Desk, badRules, goesOn, matchRule, promptsPage, readEvents, signed, verifyToken } from '../cqdm/worker.js';
 
 const shipped = JSON.parse(readFileSync(new URL('../cqdm/rules.json', import.meta.url)));
-// `via` (another page of ours sends the link) is built but not used (Dylan, 2026-12-30: like Clubs, one page does it all); its tests keep a rule of their own
-const VIA = {"id": "pizza-cq", "words": ["pizza"], "posts": [], "posted": ["2027-01-01T00:30:00Z", "2027-01-01T12:00:00Z"], "since": "2027-01-01T00:30:00Z", "via": {"handle": "close__quarters", "ig_id": "17841467020770402"}, "first": "hey 🍕 your 6 prompts are ready. @close__quarters is sending them. tap below and text them PIZZA", "first_button": "text them PIZZA", "not_yet": "almost. follow us first, then tap below. the song in the video is ours", "not_yet_button": "i'm following", "done": "here you go. all 6, in order. song's on the page too", "done_button": "open the prompts", "link": "/pizza"};
-const file = { ...shipped, rules: [VIA, ...shipped.rules] };
+const file = shipped;
 const PAGE = file.ig_id, SECRET = 'not-a-real-secret', T0 = Date.parse('2027-01-05T12:00:00Z');
 const plain = file.rules.find((r) => r.id === 'pizza'), over = file.rules.find((r) => r.via), CQ = over.via.ig_id;
 const { follow: _, ...own } = plain;                  // the check on our own page; the real rule asks for Close Quarters (its own test below)
