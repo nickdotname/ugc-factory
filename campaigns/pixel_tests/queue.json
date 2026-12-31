@@ -680,16 +680,16 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2027-01-01T18:39:40-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -835,7 +835,17 @@
       "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 20500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -878,7 +888,17 @@
       "first_comment": "song: Subway Maintenance by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 18000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -923,7 +943,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 12000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -966,7 +996,17 @@
       "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1009,7 +1049,17 @@
       "first_comment": "song: Epilogue: Dismissal by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1052,7 +1102,17 @@
       "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1095,7 +1155,17 @@
       "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1138,7 +1208,17 @@
       "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -1181,7 +1261,17 @@
       "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
