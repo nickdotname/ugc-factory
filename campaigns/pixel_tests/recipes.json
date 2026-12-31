@@ -9637,6 +9637,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_follow_296750.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "follow",
+   "seed": 296750,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "caption": "who ate the disco ball",
+    "t0": 93.45,
+    "t1": 125.45,
+    "answer": 11,
+    "moves": [
+     8.0,
+     9.333,
+     10.667,
+     12.0,
+     13.333,
+     14.667,
+     15.333,
+     16.0,
+     16.667,
+     17.333,
+     18.0,
+     18.667,
+     21.333
+    ],
+    "question": [
+     21.333,
+     26.667
+    ]
+   },
+   "knobs": {
+    "thing": "disco",
+    "cast": "toad",
+    "room": "butter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNrNlM1u00AUhV8QqTtE0sReUscee8lP02RVEEm3VatE7OJJSdZzrcTZZkqTrgvY5QVi8wLYkTh3kpYCQkIVRUhXI9t3/j6fc29hz8tAl8G8sFVhzzM/ynziCFSxezbZP5l0Tyad14WtF7UQkdTDC1thyTq4Wm8XYrz63Ebo0qTyZ/LouUw3KV+/ffPx6ICwf2nr/Omx8/gw5bNUWfvQdeSLamiOVl3v/Zd+1PH5ubBU1znsCDwP8JrVwk+PwtXO4OvOYGXJlS9XQq5sfv1dFD9ylSBqMVdhbph2Tyf7Zxdg5MvrBUMRX95jrksgCMzUMTBdAsIyUBiBmWNPk5o1qWxEua/7SFm8CacsA+LrfE+WNRpj/1qUWbw89fjoS6zd1Zml4mBQVGlqq54I04oE2qrOUAniIbiCLdetXswVbPVaO3RHSj3b13Fjq1e5Jy+blAZGLw8P+EJGIOq3ddqg8QGLFQuKPRq/BNEAOIjsiZyKEBdO6nIh5KL5MHr9xCXOmUsYLodiX699PXJYryXmuOcYWUrMdDWy5caH0NejmWEs6tQP5rkjU5ePzipRWifQ9QL24biplg1ZWMaHdSOW+CdcDWKuxja1DK6MJ+dbi3o8xr7KG3TtEDxZupTZ6loQXDf2jXzVCPP5i1E2ZUzVFyox9ZVWZVYdbozHPrxHfQWam0bb/DRLJS5ax+lChPAGNw0TF1aI3w7vzViLO/UV6ClEEZy6vqmvMSgcCcweUnX+OTcp1fcJtkSqw/UFUuyDFiFZIHSPCuHQPteXTC3V89VtfSX3qK+/xdX+z7i4z0dbH/o07bxCn3/XQivWmWf6fO0YFirdCJePcXk3+oXr/C7XqAWuIS4/aoOL56Q3XL0Dyp1hJlSvveGaf+dqUVE5yywatcE1TCw1arEb/5zrG0tlgTo=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
