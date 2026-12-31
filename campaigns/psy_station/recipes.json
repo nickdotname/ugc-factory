@@ -13019,6 +13019,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_medium_857187.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "medium",
+   "seed": 857187,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "t0": 127.26970740740741,
+    "land": 8.9,
+    "scene": "kitchen",
+    "lift": 8.2
+   },
+   "knobs": {
+    "scene": "kitchen",
+    "paper": "harvest",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "print": "eNqNlMFu20YQht+kT9C8QZwHCJQC7bGW8gCV5EvTkyVeavtikpcidIGYvDS2FFTkqbJISmIvkUju0uqtEblD3wvu8hGM/pSdQAZ6KDBYUJwVd775/1npFWojlZMKTaqNkA6rN4m0UxXlSh+FA8v//jQY+ArbFqOgexGenylkna108joqhJZXpiCP8FMMwmLoq6jA+3qZcj1QEXYWypNqybgt6o1EKBMrvp+QEZOWCBOBFCmb1XdCearm03l7PT9cIRaH06y7ynrrrDtt1t4aqS+rWnJCuKwJT8hIqMfgysMROGsmjkhtCuXkKpqBq4zW6nLEjk9mL0+D7kh6lZqMg+Nfw/OLhtFMKnNbbwoUVmlCeqJyEjEICu0z1y37zJU/cGWuqO8euKjeMOWBK5ENVFJohJQyivoO/VG1uOG9OBvE82ZdL3YIj1zd9T5dpqeZnmR63ISJMgiVNFAbLp0En1K2L/ppfZc3ZTjv805MKH4yZjq43oTH4zqqVDbGQ/huLLDHzCstRmekcVNpKcoWZix6jDsoGF8ukAIXebBBvsNMMpeXEd3fKdWoIwozhkA0HJGZkgOuSnZSvJdaUVPcVHuZIkq3mD/heqpaby/VZ+qWlbdpox2kR0s3smpb3IADc2n+LW1r/Qx6bdUkCLrW7OVP7J2lvH/q+cWHQ3BZ5GwhWWM5R5bL4j6CFo1RRS/lxrUY+ORUYOGDgBawxydpCjg8m7Aykvd3kobAFIW2VS7PXFYM19IpcLRoXaEh2HxPaTlJyqUol7zeqC9cc8Thap/riZS9nXCDR9imtx7LD35Ez3eeyZOOtfoqp0jUmRUORv4PZ+G5JbVKvbsI9QBcXIMcuTCxWZQ2U4sTbIYtSR9xe1R6ee2JGnoNgswr6j+rCpMbJdkk2M0XSQ2GFPlroVx0r9gVkCo3YS+2yngrj4pmxG4TtVHNuP2l5oc38y7iarc+4cr29eo9sSjH8A5/3va+5e0Z9XwyiqT13fog4YYvjCTUWXBsfWj7ZCfUj8PuWfhKkLsiG28KyM30MTcCNlyRkWe/n6EPZFzTcEuDt/wyDA5SYeTlMsVQZ5dBeUv0mtQtCSNoDGP45GLK0mIYs9ZvN88SGmJIr5QtykkMJ5SRgHWBw49nO6ibeXv6X1yrfa7FTlNa+sL+I2mdpK0LumQS5sT9ZvvcTpPO26A3xaURtE/BSBH5XYvps7lD/IjKhSVsP2yFuBCKfkr9mdCn7Pi6XPpqmZDNSfe5AQfS9oUsNwo4mVuAsV6y0pP4+83XJ/Grj6L3CzpGk/fsOeaR+OCaJunDcDWBZzT/wYf7xbdX+1yL9n6qWSGWMEZJy0o7hDIyW6iGlNGuvTDeCPf8cCo6AdDY+TjoBziL7ABjgp6w84APSblrTFDagaBvyBVco4Zukfp9VjZ2UtL8lH+DSwAjhhSOSJEVz6/ig/H62SjvfMzcOGz55QKn+OUDl82yS4Z6vnA1ZbfX/9OH/wJ/oOQO",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s09_medium_974955.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "medium",
+   "seed": 974955,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 191.4593,
+    "land": 8.73,
+    "scene": "dunes",
+    "lift": 2.9
+   },
+   "knobs": {
+    "scene": "dunes",
+    "sand": "apricot",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNql1MFu2kAQAND/yKdEVT4ACD9QzCW9Qcwh3GicSzgVw8lcosIJ55AoUqPWjoTFKcW7JOXMGsgH1MsfGKkzsyzYTVMqFY3QDLtG+3Z2ffDl5uCNOHy8qfjDijesfA0OWdAIgyseXIVBgwXB0/PthOLpOfixWKZi9bJMxXw1msjPD7I3WY0i2WYYtiNMX7b92PSk5YpS3S84sh3GlhebfnzqRiZMC6UVStPDOR16ygpjLFnSma07s4RGVb4pawwTLPHZjOX+Np3nvw/R5Q8b34I8Cz4xclECLqTR9x7XHbh8dN1tXQNRhsSLYM3nrsif+YUmukjxs+qw4lYBKyQXlBbtQw1cDBW4CR7mqoTJNQLq8t9dDe1S/QqoX/tckXbxrSuxXQYuG7uTtD2RP/ELdbVOiAjaVwx1OUbLtpXUlGTXyjEqsMRpcZZ88PY5zKXOYe6/zqELRzHjKsI59OamvyaX966+aVZ5AO3zjja9w18MR/eO2gdHlJYtsZVjOq5jaVJcYFupfOW6z+S5x2HGle3XX12L1TTVL9uV9vXO1XZnxy71K9SuS7proBgwKI88DRnM8mdbI8F3OVqsVG6GOseGppe0nC4zuz2ldaqYZmM0T8VEwuJ7HL5x8ZD0WGRxlcg2l60mP71WqNhiotqNLPoddrvlwOWKLbp3rbooOcxwJZRwp+wuN1xudLELONnHowhr7rB1n8Wqa1a47ogE76aLQxcwNMP9Mb0lfhZL9Xl55VKK/S6lANrWxbSLxR93rnVf8FKTm8rFRIVehuSKGx9YqaldAnaDGV1WUqMc3jDwoCiDS6x7yoUz4Q8TJJMLhvpMuVa/Wfa45tqFBwy6gzHiO1dPu84f0i72BxdGBK7jrnJFlRP+vq5dPKpeCnAZNAp/CO9Jw+EbFzZIGBsXXNXN7VNk0wXXLwqz2JU=",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
