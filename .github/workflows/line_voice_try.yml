@@ -1,4 +1,4 @@
-# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-out. Nothing is posted.
+# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-out2. Nothing is posted.
 name: line-voice-try
 on:
   push:
@@ -20,4 +20,4 @@ jobs:
           python -u studio/line_read.py studio/lines_try.json out
       - env: {T: "${{ github.token }}"}
         run: |
-          cd out; git init -q -b line-voice-out; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-out
+          cd out; git init -q -b line-voice-out2; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-out2
