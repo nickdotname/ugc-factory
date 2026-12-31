@@ -1,0 +1,43 @@
+# A short 3D line film (studio/linefilm: el.py), drawn in pieces on two machines. Pushes to line-film-try only: "film WIDTH SAMPLES FRAMES". Frames land on line-film-out. Nothing is posted.
+name: line-film-try
+on:
+  push:
+    branches: [line-film-try]
+permissions: {contents: read}
+concurrency: {group: line-film-try, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", args: "${{ steps.p.outputs.args }}"}
+    steps:
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os
+          w = os.environ['M'].split('\n')[0].split(); W, S, N = int(w[1]), int(w[2]), int(w[3]); a = int(w[4]) if len(w) > 4 else 0; k = max(1, min(8, (N - a) // 20)); c = [a + (N - a) * i // k for i in range(k + 1)]; print('jobs=' + json.dumps(['%d-%d' % (c[i], c[i + 1]) for i in range(k)])); print('args=%d %d' % (W, S))
+          P
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy "bpy>=4.2,<5"
+          python3 studio/linefilm/el.py ${{ matrix.f }} out ${{ needs.plan.outputs.args }} 2>&1 | grep -E "@@|rror|Trace|line"; rm -f out/_*
+      - uses: actions/upload-artifact@v4
+        with: {name: "f-${{ matrix.f }}", path: out, retention-days: 2, if-no-files-found: error}
+  out:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write, actions: read}
+    steps:
+      - env: {T: "${{ github.token }}", GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -D in; mkdir o; cp in/*/*.jpg o/; cd o; git init -q -b line-film-out; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm frames; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-film-out
