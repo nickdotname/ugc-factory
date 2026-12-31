@@ -13137,6 +13137,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "suspended",
+   "file": "suspended_s01-s04_spirit_128032.mp4",
+   "song": "suspended",
+   "section": "s01-s04",
+   "style": "spirit",
+   "seed": 128032,
+   "window": [
+    7.04,
+    94.21
+   ],
+   "plan": {
+    "t0": 7.04,
+    "t1": 65.56,
+    "script": "rabbit"
+   },
+   "knobs": {
+    "script": "rabbit",
+    "being": "jelly",
+    "place": "beach",
+    "spirit": "cyan",
+    "spiritvoice": "aoede",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red mid",
+   "print": "eNp1lGtsFFUUx6eVNyj7YAGVxM6dnUUBDZ25d7aggp3XFkjRztyZZcGadJ8trQrdXXbaKOHRXRgLipQtpY08pF0i/SKGRwuJwQACIgkIAVFjgm+MkfhVIPFOS/STyT+b37nn7t5zzt77F1mgEfnoOj8Q/YRpwprP4ZizDrTZcsGgtbli2g82PuHaNFsmG47Ormx42tUwzu1sfpJLz5QOtXxUSnIkbJ0tfvHB0J3VuhagtRmVsZnit+8eOmGCqI8WWZBeXLrVEouydJ3POff4sngHGj2d1xGfULEEQd1052c/mct/NY/aOIX6a6rrs6fcfz3mujKZ2jGZujrVRVZuP0rtH+/iBPdtwlOo0xOphjGgeg51ZQr18SRqzQQ3h+jq0db8gOP8cZYRR0LRz4CwjnWoIyZGWmYYiUeyoWADagiISFYS1opuy0hADSp9w5fbz/WuPPl97zElMmAH83ao+E6o0Bs5aK0+cTe00wwW7kaOWkKmt/5aIxu3an8dVNNhFEuhqKqmU2omrGZMFFXYqIkSlpq1lLipJO3GXaZZsJsGrPaS3T70pZq1m/oZWYaptsudnyexwXOQIZX0nbcTmBEhQwrTg3usQorjGc1US9utG28Uz0WUtMJmmtt+25v7/VWjPwy1sHpir31zfX6ApEyUiTSe35b7eiXuCMN0SCk2W6WWfLFGTqtKIpmySql1lp1fwWdCyXWp3DpSVbe1eYEUVw0jaQyePDXUyd/r2xLj0e43vvvz++Hriy9+s1vmW7b+vu/Sve3xr9fv2Z1Vht9a93M9f2TWyT8+/e7SYM+ZReDas9nhzp5he0u+Fvy4KHsniRNh3F1f+KVWuv6C9OEs6c6bFx7su/D329mzC7kbLx+6v+/Wg30X72/LVmKfiFkR+0WJ5WLsCLOizHJ64L+QSHey3AhrhvP5L4+G4ghoKiKgxx3OtxQ0he1OhZ31MDqu+LVV8YwS0BLszuXuI2OCoWvNUlbQWlxXJ1HTDrzu6xIkjDoWUvsfWTH26pKiwmoRvGEiJTesmtaXiJloYAm1oSw49sCqYg3cvBS3sow/KsAmfdcCqUOQZaxIslJ8Hvcv5Fp5xUWX/5/ctNdNe9yVXq7S6wZevs5D7h+vGrxGQj8RzfvJ1SV7QLWXN01JI+ChGUhDhDF0AHh40cNxXk50wF3JukXnWzTD0BXespe8tKBwXHkFOavC6+YYwDE0KKdpT9l8Lw0Ymi5zkQLmj6a8TknAS+oh20ClhzAghXGOLzxcHGFHHBM1A60poqCeDEQb2a5GoaspmDsQzPWoByP+ncuE7mIjMBpzvajL4DtCuVyeIfcs9gyOBUB+4VYJm3GDw4L7lRkSU8eWJw2MJJKKC9iDoaFIBuKjrISrA5KiG1Anr0NBumRIKpIUqAOsGzyU5RhGuiGyCsS8LCuQl/x8nIxfgrKij0yYdMFgQTZIO/SIgEeH/MP5g/IKhtFpD+EK4EyJ5pnqeED8V4lANOkoXwhEE06/m1Z73p+T20waJ/02s7cnlm2KCKT3/tXqD/NcDT7PwVXCwRjc+t6eW3ayYyk60ywAWclX4Vvtif569SwxoxquREyvqvqX1zCZ5K7n8r/VZztmKBkyVQmeX54tVlWTUXDEp2qzJVU3kIR5PwiBn5bxa6cDkhKr3KcfpXZMoDaM5XDQvX+S434bxlNkXGsfp3aM8JpxQA5Sa8aPMhWXJdHv0XxcIqDp5N+D5GQPz+gIcsQAHbfhJfL8ZASqyYNDMluX8Emy44cQynqqatMWROwR8uH84MpjfZFjg41FuKLnVOeJwaZSX+fQqUi/1XTobk1/W03P3aajxOjsF3+0UMaqvzkYyqSgnkKtitBqKvGwmjbV1rYZXTYinLXNbMrMDbYfs8IFu23AairZ2y5cDhd6iR9KMoOX/mkXZR06HigKct/QYd0pyXHyeM1hu1sWeeYf3lkegQ==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.7,
+    "bass": 0.37,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -13642,7 +13680,9 @@
     "daniel",
     "echo",
     "nicole",
-    "george"
+    "george",
+    "sky",
+    "aoede"
    ],
    "paper": [
     "teal",
@@ -13972,10 +14012,10 @@
    "place": {
     "room": 1.0,
     "forest": 1.0,
-    "desert": 3.0,
-    "rooftop": 5.0,
+    "desert": 0.5,
+    "rooftop": 1.0,
     "lake": 3.0,
-    "cave": 0.3,
+    "cave": 3.0,
     "beach": 4.0
    }
   },
@@ -14416,12 +14456,13 @@
     "valve"
    ],
    "spirit": [
-    "silver",
-    "gold"
+    "cyan",
+    "violet",
+    "rose"
    ],
    "spiritvoice": [
-    "nicole",
-    "emma"
+    "sky",
+    "aoede"
    ],
    "paper": [
     "teal",
