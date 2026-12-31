@@ -596,7 +596,8 @@
     "bounce+edges+rows+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "edges+nearest+rows+spiral",
+    "bounce+greedy+nearest+spiral"
    ]
   },
   "socks": {
@@ -8593,6 +8594,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_harvest_70745.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "harvest",
+   "seed": 70745,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "t0": 156.06,
+    "land": 13.57,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 501,
+    "at_the_line": {
+     "greedy": 1.0,
+     "bounce": 0.641,
+     "nearest": 0.998,
+     "spiral": 0.775
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "lavender",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq91b1u2zAQB3D04wFqNC9QG2l3UQ6yk5aSoJuPkt1ZR0tZG1KWsiak7MyBWKBzEedJ2rfq0XaRDG1RFEgEDhpE4H73J0+DF28Gf1qvmcwkPQhs8Go4hZhPRQwTJmIuU3ubAqbannAYY4uo02KNeDHmydx3S5mVzpV8ymAiOI+FBM4ZGydoUwFJcZ1yOcF2AWHXoqBd2axXOagT23RYxLjy9cWk6JbmSgxeDob7593gL9X++/qdS4gJn8ZUhjYzWTpjZkJJ3aK5Tfwa9XVSq5lvnKk6V5dCcpxwKcglyMjGKSyNkAmYXIqxXil/neJK9QaD69xvXc7AuGic10nhFk/vioJLBBfjsTpd9staldbolC9Qr/WdzXwb8jLZztV3XcN/uUCCoLyOcnJJmRbXSXCt1cZmW5fk+ZxcplzqyhmKcuU6Jc2q80/v0pK6vs9Lnfm7plcza+2M56hbfW+yrkV9kZgs37sa9ygvkJTXcY3kmiSmXpDrrjUbK92l9eSau+CaO1vZ4Gr64Gq67uLpXRk8uE6drxy56BySy52TC4Pr6sjM601wuS+rRy4hti7TlcHlGkeuzY2lvPzNY1dnq3AO9arvMLieI68MkOqDnavfuXQ9J5cPLkUuQ03+5O9X27xaL4ML5HZuAGdi78pNZemSbS4fXHjWB1fl+soqKTYhL9ysvXsK11uaZsFFV2NwwMilqLg4XBQz7z2VkaEtFaT4/Wv5o0eTg5bczXuqB3Olck3ZYgLUFhEzEQ3Ze1AZijHQRh5zV6FT4MqC4oJjY2cGU9QJUudoYCjJ64UxU/YsLjY65BjvXcij/uM3u3dJiCPDo+BqPfCIjRg73Lk4Gw5pDQ8YHH/mHwpDyFEERxyOpvTORhF9CWNBk4mPomgUSRpRcUT/E4iG/+f6Cf5erTw=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -9284,19 +9333,11 @@
     "neon"
    ],
    "winner": [
-    "edges",
     "greedy",
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+greedy+nearest+spiral"
    ]
   },
   "socks": {
