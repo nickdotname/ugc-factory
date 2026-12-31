@@ -8,8 +8,8 @@
    "what": "pool · edges",
    "posted": "2026-12-30T22:42:00.156754Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/21531244-a158-4cd6-ae44-70c572a56182.mp4",
-   "score": 3145.7,
-   "views": 314573
+   "score": 3184.2,
+   "views": 318418
   },
   {
    "handle": "algorithm.races",
@@ -18,8 +18,8 @@
    "what": "office · greedy",
    "posted": "2026-12-31T01:57:36.181416Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/dcc7b4d7-d737-4be8-95d9-b61f0f44cd69.mp4",
-   "score": 416.9,
-   "views": 41693
+   "score": 504.3,
+   "views": 50434
   },
   {
    "handle": "psychedelic.station",
@@ -40,8 +40,8 @@
    "what": "workshop · rows",
    "posted": "2026-12-30T23:47:22.988835Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-28/fc21c084-2ee6-4421-9dee-3d98554e13f1.mp4",
-   "score": 256.5,
-   "views": 25646
+   "score": 271.6,
+   "views": 27159
   },
   {
    "handle": "psychedelic.station",
@@ -80,16 +80,16 @@
    "saves": 0
   },
   {
-   "handle": "digital.petri.dish",
-   "song": "Prologue: Before",
-   "style": "satisfy",
-   "what": "groove · scoop · lagoon · star",
-   "posted": "2026-12-30T17:28:02.633719Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-30/ad00644d-1786-43d2-a0ae-c9f313c9c0fc.mp4",
-   "score": 54.1,
-   "views": 5408,
-   "shares": 0,
-   "saves": 0
+   "handle": "ascii.terminal.dreams",
+   "song": "Recess (Rewind)",
+   "style": "cover_ascii",
+   "what": "spill",
+   "posted": "2026-12-31T02:42:46.861103Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/d331338c-b3bf-42e6-b58b-c82415639a9d.mp4",
+   "score": 57.7,
+   "views": 1371,
+   "shares": 3,
+   "saves": 5
   }
  ]
 }
