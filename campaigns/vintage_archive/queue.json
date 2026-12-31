@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:35:28.801685Z",
+  "generated_at": "2026-12-31T11:33:13.088952Z",
   "items": [
     {
       "id": "ec42493c-e50f-44bd-9a6f-5540f15af90b",
@@ -440,6 +440,49 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4477d3b3-3567-4bf8-8ca1-a7a6514e2576",
+      "scheduled_for": "2027-01-02T12:40:00-05:00",
+      "rendered_at": "2026-12-31T11:33:13.088952Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-31/4477d3b3-3567-4bf8-8ca1-a7a6514e2576.mp4",
+      "caption": "close your eyes at the second one\n🎧 Myth of Sisyphus – @close__quarters #headphones #3daudio #surroundsound #musicproducer",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.321,
+        "anchor_y": 0.564,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 11500,
       "posts": [],
       "captions": {},
       "titles": {},
