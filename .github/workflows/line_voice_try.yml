@@ -1,10 +1,10 @@
-# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-out2. Nothing is posted.
+# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-bass. Nothing is posted.
 name: line-voice-try
 on:
   push:
     branches: [line-voice-try]
 permissions: {contents: write}
-concurrency: {group: line-voice-try, cancel-in-progress: false}
+concurrency: {group: line-voice-bass, cancel-in-progress: false}
 jobs:
   read:
     runs-on: ubuntu-latest
@@ -20,4 +20,4 @@ jobs:
           python -u studio/line_read.py studio/lines_try.json out
       - env: {T: "${{ github.token }}"}
         run: |
-          cd out; git init -q -b line-voice-out2; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-out2
+          cd out; git init -q -b line-voice-bass; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-bass
