@@ -7,7 +7,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 | page | state | pass this week | before | median views | skip | watch | followers | why |
 |---|---|---|---|---|---|---|---|---|
 | digital.petri.dish | **growing** | 98% | 86% | 2626 | 33% | 7.4 s | 569 |  |
-| 8bit.tests | **growing** | 91% | 56% | 1462 | – | – | 266 |  |
+| 8bit.tests | **growing** | 91% | 56% | 1472 | – | – | 266 |  |
 | algorithm.races | **growing** | 71% | 49% | 1675 | – | – | 201 |  |
 | tiny.code.loops | **growing** | 63% | 78% | 864 | 58% | 5.1 s | 357 |  |
 | earth.data.live | **growing** | 63% | 40% | 1356 | 40% | 8.8 s | 227 |  |
