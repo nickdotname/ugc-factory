@@ -3636,6 +3636,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_notes_her_525981.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 525981,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "its fine",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h180",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNr7w3/gteymVe7Loot32Mw/8Idv4y3tJV1h272bT/zm3/BKdtJOy6lVpTu8+xf85Jt4Q6d5RcS0rNIVP/gbXsgVXbcpWR7RVllfcI078ah28BLLkLbItu98CVtlgpZoOS+xDt0WX3BU2vGItvFha+MtPqHf+RO/6jpttjH+4udyNT7xm3zQF3vnL/YuT2LdvupD2CZP/FyP5DuD2P4uX/xcr+R4fPI3+exv8hjIzvZYMl/ko7/K4zhToPiSld4f4kU/xalezjHfMtO75TwrkPso1nxzl9eUEz5/Rv016q9Rf436a9Rfw9pfABSbSx4=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3725,7 +3765,6 @@
    "line": [
     "h174",
     "h175",
-    "h178",
     "h179",
     "h180",
     "h182",
@@ -3908,7 +3947,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "notes_her": null,
    "punch_her": null,
