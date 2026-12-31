@@ -5310,6 +5310,129 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s08_jump_562144.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "jump",
+   "seed": 562144,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 169.6412,
+    "t1": 192.4592,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "pig, market, gumballs: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "pig",
+    "light": "dusk",
+    "start": "market",
+    "beyond": "gumballs",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNp9k+9PE3ccx2X+A3MoD/bIuECZj/yBFHEal9r2WkwcDq4Ft5jJeddS90B7vR/Atmwtvbte1aQSendtXaYCd1AwINBrUcwUECrLHrnJVeZzKtkDnywhLPteD9AtjuSVT96fX9/7fL7fXJymFlKydlVeSikrEit0CSs3FQOFYxRezCaVhSgzT3Ge+aRnjmdoYsBLCL08l+EzAx6C8RBshGToeMKLSmw2IeYTSi6thIOt2YiQ5ZWcwgqMq/KO2W+GEQxGXM0h1N6EWgOwNYBau1vh/oA1gDUjLkxm0V4UtsBwPGyVaRKBrYCZBglxwfGIGPCgF1FrmLACV2bgzLnBvIwhpUNkiWTCtlI9rNsvgsBqKQUspQPETXXlmrxF8ZqqgSGTerx4XV27roKIIda+y7yBCjBQU9iBMC0k48a7PWjAZu11o3EKI7y0muDAfWQinBxhEXdz2I1aRXSAJnvDls8bpIttNksDh9stFgej5bgBjlqbxyx2OMsS+sxfS+OnarT7Q01NNZZTNSsPJAuEXUR0bTktLfRZdbGF9fDbWh2KqOmIbnUhzSfFhbQ4nwTDcEspMSuJSkLMpkTwmku61dFS4tablsiuXAOopauQ10qLPzfWL5EPezfEpX6tMx7/FtyPXGSCLBRiIVx0hAQoTNXHFTJImYNUrZ+qCwrOkHA0pHjxmTq/4ghl2e5cQi4qIbnWP3Aiv76osk4/aw4yx/xkHf7EgWNHQ0J9UP3khlzfwx65IhwPVvx8aRvME53uPt48uhkZ81WNXtq+ZaPxbXe2s/b/uh51bYjxDnByqcunt/fQ5ltdpll6vBHU+Ez3OqE5scPVXwcKHkfbx3kem2iHMqbH0UT8ToKaSJITnWe7OuTJTvck755IeNUde3eWHdi5Y+97O3S7U7dvcbjJ1ozDH31muOVlB8t3HSj/T807OFh+6OQb9xTjMsQHjUfKL/hqLlfuO7m77JCvFtxSRqRi7Xt+aqm412HrixTPzNi+b90z6rP30K6rtxeOuMcbz5kf+arGfJIqVIy1Vt2L6ouPbgLW3NLG1W26i+n8G4YLyw/+xeJQbmoop8enC6vTheVhbXlEF6vT+VfTU6+AHXm6+vCpNpLTRga1YUkbeTqbbJlNdaj3vbqQqmOR6p7YNyGu+hZXHQMwTtNvTl2wpljk4xusI1gSMQ7yt9fFKNOtuOkHoqLNaZ8VYQStnGnY/1Xr0QtoJcLw3PNo2+Wy/idVV7CqfVBK+iv1/ofO13982TtWfvDE6blnu8d+PD65dPfThv2vC/V/Pyxuw4t0biqde3HXcAvrYKOHhe1bAMsLL9Pa4vKvul6df8n/no5noro79aKdT1CiFxv8BaTSz6PxdPcc3TH8Z3F9cCox1Sc4YSq9qH+XFwVakGT62Zni+oPcRLskqdzZ41mQepXed9sBN+4pM6aao2vCgV3d542pCnmJzN7UNWbGMXM3adZ/QMbmJw3sfvBHgxTlYViKoVyhUhBnXTiwIAtSJAS6Sq6R0uMBILBakPUzUKnY5gcueQydJLdSONGCknoKR0G7DSEgkEJKGIcjhB0nDBdCZoC2bZxslBEbZfhm5F3ahv8DjSFphA==",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_jump_514810.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "jump",
+   "seed": 514810,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "t0": 93.4496,
+    "t1": 115.1166,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "chicken, farm, giant: jump 8 breaks the game"
+   },
+   "knobs": {
+    "hero": "chicken",
+    "light": "dusk",
+    "start": "farm",
+    "beyond": "giant",
+    "line": "jump 8 breaks the game",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNqNlGtMU3cYxl32ST+xGXXZNzCWUpe4tfbKiBtqT6sfzISWgpdk9NDTlk6i7Tn/04tbonL+bQ/OWKCnF9CE2ptMG6dQWjELN4G6bMn2QQouZsm2YHCfJNMFXPY/LSrbYrLklzfP8z5P39M2TVcv51Z8gGwGxf5wsY9LNklOvlNxcpskaPO2CiXdSkmPkp+nhBUXN1bEdohjNbzg2VR5VlT5UsdU4phqzcZElcMtlWvNTeKYqComEq9FOxvn2EYUBbadgu8x922N0+0MrHFkVY7ksYaJd+sTWrtX2cpp8eGaw7iwYVZhT6rwxEF8+CB+t9aY/NB49/8RtJhSNEi6vJyPhlDHWABlBRAQ0EszTh/0ghAE0OflgMlE6hkaIFJOwACCommUQieCpgAxdAS0EQSkAUXpKYuOoXjN2aX7zARF8C+ETrhbp+acRKeZjyDQM0BHGkwcHwGGaKMsJg5do0EI7OeaKc6C9qZJLSTNBEOXrjlBiNZ1WkxBC4E0gmxCbxhZXnNA32nQB1/Y1UwBsXQ9v3Qtz89LuYX+9DziUn6eTeejJfrSS6Op+fOpQhc/Ufr4Wq7gSRZO83bpwr2l64Wl/tTCl7OrmdmV0TSKFi4/+Ovh789/Sj/OLKx+c+/59w8QuZbO1BGueCmPnvh40D5dxzzqaps7D4ue3uIxavEL+LSDetoB7h/CZ2zc8h5mJdPw6Hjo2Yn84om9i59ffdZR/7SjgJbLu1CUW94jXs1wy7vqn3XkVzLkk12FPw7Vl6L8nxfEW2+0/xPbK33TLb/llt/kKW8EY69p/sdGxtdFkxbZwIv0pkcx7pEjxtoFE13yCY+LG9SM2zRTLsGNdiscYs0jroF2rMfp9w6zzb1T2JBgwi3PJlyGBGuIu9RpF0hatcN3wtMsEbdqhr7yZllz3G8YsmJXWGLIqo1HWrKjvuyG9998LWLp9sNSyWHp9gbpv6LNn8pK7Hjjo80bPnj5Eayyc03Vk12uuUH6Ir+RRb7z/+gRfG0tF6rHbFvHbK++B6THPWVrmY4YstdcP3iquymF+U4kfTXSG1HAzql9PezcIBsMatRBFwg2NxfYzrhW2sP6clb8nBXv1u7uidLZKOx17utG+0HP7Ld9I/n2RPmHugb6LtYx4oIplzeFpt874obrmfGs4zScQ3iYuZIYiNQMRFtu39byIiwM+IRX2MYepzDg53WAlU2KZGdcwoC3GqXdVmnMKTyDUqjudisDUBDw1wTYmitg/zlL062oYmL/lootO6pUSgnWJdFveTIv1EF3+DcLlRB8rBXGcxkibvAvXv/1Yd1AOOP/+e23hP3R58eePKwrnuZei5vLeUI5NN2hl8u5dl3hPFe0BWeOOGaO3g6HqOJnMf7frNmbD7aF+ri2jXjSQnmjo+mU7yr3Cadt40A0nKApiyOhMqI/BMJHBlsciVp7Qoknm/HEATJ7wIguJJSO4aN7p1TGbK19RGUP1jb8UieerDUm0HENfrZWMiCoT4hah2vtSeneyqqqoMoYF/HlrMqI9vzcWbatyDIKB9Q4oMIOFA4g5zWQI22HGJokNJPQQHrNDMCMAEWYg5KXJw4w3FFdz2vMTsgd1AGSaeIjoLaj5ixNwqZSudzH+IlqJhluUuMUhgO1EagdBLIyI0pNGG4qNdFZSm3kC7xunMRwvRonMBI0kWjJqHlbrjEYf0qPjmtKVl2+XH4c/jfGqywn",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "fixation",
+   "file": "fixation_s03_jump_933204.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "jump",
+   "seed": 933204,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "t0": 103.1158,
+    "t1": 125.1308,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "penguin, garden, gumballs: every jump is 10x higher"
+   },
+   "knobs": {
+    "hero": "penguin",
+    "light": "morning",
+    "start": "garden",
+    "beyond": "gumballs",
+    "line": "every jump is\n10x higher",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNqNkd1P22YUxuPyD5AYIe1qtEBLp14klJCkH1IJiUMgu+ggzgeVKroSEnvdBaVATHsDIRCHbWqTEHCmSsPOQj6gWrEpTSjTNgo06ag2qZoKCb2oNk0iYRfdzS6o9tpJP7ZV1axHR79znvfxeWV7yKkI1rFmaB/o6R/H2sOG9tVj7atH+zAtA2CttT+C2RYRptOgXj3VvHqynT2lHpezq8fU90+p/aqLURuLn1OzH1yc7dZcPHmnE+EilmBmYul4Y/OskcWN3Sgecbf5xxWXcYSNXV3KjPV5TYtDKIcblkI2DjeynVp2qJvFkDCmX7cirFW3iGsZQsvgLetD9o85LWtFwlZtGDOP3Gm94JAzOMqBY5i+d0wx0omwuJYF1aHwgRQAq4YGi6xadjNbeK2d/E6u8Ep7j/KFTCq1nMptFvZ28nubQFmh5l88+reyt3aLQGGLlMM97ZiKkbMUFo1T0RQVjceiMSpq0wenr3S0yzumnUGbPrq3U1i6pI5cyu49ie5lkoMD/dPj/T2g3SmM27qNzZoGjWbr08JD1qjt0GqE9kfO2ACgKO0b/B9hk1EM/BN31LJAKL6mhxQ00bI4pGOJ/ikMsG6SdEZIlAaMNdKYkglZGELJ8gykYDAdTeloQkkTjT7CxHmtazEVE2uhm4+GQ9aN5SAdb9sgW3qpVsbbtuG1MhkHl7j2JN5KhzofPCSZkJ5LjDFeHZ2YSMeJMKViSRVDGTbidn9UT5OKy/dPsqmhO2RbOK71OVUj1IdbKfMCcYJLeMOpzo1Qjw9cw2vYSuJcLuCzyH2WRjrUymQsjOrZzbdK+exz5c/XFPe9Zs575JtPKr8TdBuvfMXvVO116+v2B5Or6w33e/wtEZY4/FVxzledz6m7DoIW9ix//nBpL/5/VhclqjrwSlCVBCqCFFQYqoIlGlTTjUqk/ASSwpAMFgPrIMy7LwFMJE2wSFomHKgRyWrE0rJ6wFJYcqYMklVAJ+oPCq2In8Aj1TxD0jKRrEIkV4ulsLgJhuobjjfBPIP4mbLjwgPVwwvgjKxG0gTeCYtkfErIliQqAljBV3lNr7n2uqX2hqViuOVhIv1ac9s5oHtbubktAbaz8WQqnuTnK9uFFeCmC/M87K+k8yuZPKjz6f2V2PocySuBrc/HaOrqDFk3M1Y5M35k2FnH3K0b6avpdVjrm+Gz+rqZqRaxvJb8/bPhvoryqgOHamUNAxOerOHPdeRQfbVY+Krl75/+dc76OIocqpYsyKCZaaXPoxx2V3b1HO7qgsrFUPl7dc+fngbiWQzd+ILn5z/9w3rx7e47VFhOZhLJwq1Su7+ytf/O80XlHjyd+Gsz90h4Q/pe6LfEoofk22RuOuH2TI0NhnaAlfjlS/dyDOuenftjdz+Wii15xrh+/UQWWFky6nRMUbOex+d39+8lOYyKP/B8dPousPKJ6tsq2wU5lBVutUZUB93Vo+e3hdXb6dDA3Zs8O02BoghTgET9BM9hoQYcoNqDnsGgsyfgRAMkqD2TYO4xBezmyVLQHPYYXUSJ+aFZx7NH5+cnaMCB+B2WyCDImvwO1GVHXTZkVLBcdmDpStvtiIsP8u3ooNE1gPTxlvnKqi5gR0fNqBAxjXpsPNtLd54Elr1kBZw2nl9agb8B2JhGpA==",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
