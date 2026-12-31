@@ -10750,6 +10750,178 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s08_duel_356641.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "duel",
+   "seed": 356641,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "pair": "truck_stops",
+    "mode": "duel",
+    "reveal": 495,
+    "winner": "pilot",
+    "tally": [
+     14,
+     25
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "truck_stops",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrN1DFP20AUB/BP0o+QboxMFLYwMpWundylQ7KYoQMbW9UQJCN1QIhUeGi3WMlQoKWK4y5VbCfvLnvi9/wJcu67u2A5CBiqqqllWe+ss9/99D+bJFFOKid9SLS1GSJhCD0IhwMYAo9Vfr1wgtg9UTz4GRd5gfJkMS14JvYzFUEWhVkkCAF6A4jGit9AJIbd1AO4BJJ6JIagz0h3ExJR8H1UpnmlNSn9INBUF/r+3YR70/idtlZ28XRXc+s/d9HSJVdd2eCb2wxXXRMPsHT1ziZ96yJ2oQ928YXuq5aunEQEuB6XzUtZF2rU0vW1rl1EA544cY5Tr5PU25nOyITVez/2H3JRJa/cpLkWF5m8JFkXrbj2fpxyXtbVSvcvks2lC04/w9G70UFo92H25kvp0tdpuQ9RiDXtw1UX3nN5LRSBcW0l++dx7fVMZzT59fzj7FnpAuPqlotX0+r3Jdb5ffFeesC1cXtkXWJU24prb+PajnZhw7qudquu4/8oL0lFUSweyWvkNsZ+dyF58Zi6jdRtpW5zrv8V7dj5Du756EDYdnh5i37HrCSY94OZ/4mvPJj3ueiY89+66AlXwHkl3oXNK375InEOE2fb5NW8qbPrw9Wr0LQTxtWuuIK/5foNyobi0g==",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "fixation",
+   "file": "fixation_s02_duel_5659.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "duel",
+   "seed": 5659,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "pair": "wings",
+    "mode": "duel",
+    "reveal": 504,
+    "winner": "wingstop",
+    "tally": [
+     34,
+     16
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "wings",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrN1L1OwzAQB3AlJUiIJXeBDrDY5xIkpsYJ3fNBd5rATkN3xBPAQh+BV+EVeCvOSdMY0SIGRIlOVaPKZ//6t+344GwrjJWOzaMVvx7pRZjS68FD7gNgOdIUn98VSCRBo6RAEn8Cj1JX1VWcEgQR+KC04iKtQIADxA35O0WmP0hAUjxo4+xmyPoVzOP4v1TfuKhzAZEAV0i0XMuL50KuXPtJuUgybmFcvlbxTZIp1bkmxQsKvV48yn52FfEfthNX3LqwcXEWTuvy8+XJQ+NKjUvX05FxoXFlXpRzz+Ox6e8KGIjSdjnW4ok7/H1e2LlQmbx848KVq1yePi2A4Kh1zW/DWdK59sdlEOXbXGDvQ9qRKy7a84Wdy7FdjAp615Qyt3N549wby815WRCeFOFf5LV2vR8+vXmdK3m8DefsGvSu0nYNPu/DVUZ8o2gCuZvzRXHBp5svBFeSy/tQNS6oF+H1DeeFZsHDrJ6ezSfJrHHlw/R+GNXDlUvu9S6JggaCAmF+QlVd5tVZVjS796/z6l1gufySXZVxRU57b7BLzbq8ai5vgwu+ukZZ3ro4PbCP2w/qAw4Xr/M=",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_duel_729832.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "duel",
+   "seed": 729832,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "pair": "national_parks",
+    "mode": "most",
+    "reveal": 397,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 17.13,
+    "source": "National Park Service, 63 national parks (2026)"
+   },
+   "knobs": {
+    "pair": "national_parks",
+    "palette": "night",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrd1EEOgkAMAMD4A1riXVoeIBS4wy7iVeUHxifoV/yulCWAJphwMAGbHqC07E42sPFgM5W+sCTSht6iJMaWhUBzDV24ToqFm3oAsNM2ihkC4kgfATFFqBWdQgCkqG3zhnFNIFd0Ce/v7+LLVmflTBdHOOGiMJY1ulJjnQtbF7eu8jR2Gd32Gl2mHruQJMxxcBXrdNl7drl9uNK/cFW9y6+TwvQuZFudZXChyfIlu2i87qF+9C7YPo/XW+/K7GNwoTgX73XKJ/EDwiB2p2xzB3RfJenfdcGudNqlInXRL1wvyI+WLg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "suspended",
+   "file": "suspended_s01_duel_286033.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "duel",
+   "seed": 286033,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "pair": "pharmacy",
+    "mode": "duel",
+    "reveal": 529,
+    "winner": "walgreens",
+    "tally": [
+     25,
+     26
+    ],
+    "seconds": 21.0,
+    "source": "store locators via github.com/stiles/locations, 2024"
+   },
+   "knobs": {
+    "pair": "pharmacy",
+    "palette": "night",
+    "order": "sweep",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1M1OwkAQAOD0DTpTg/FmZ6oHvdifGI+WQuGKkEKPCsR4FKPxjGh8Ba6KD+HVJ3O2pbSgRExM6mbTZttkd76d2dV00NZ1w3UdDgL1lOHRDjmH0/fpM+hgVhBMopPLp2tEE2wZGWCCvFBDJofJJgDUAEYOs6O+wC5oFWTHTf6q+dFHJEaT0uXmLV0aiBxSs82Hqmn6H/WNXKRcgjBZwkhc8U2Uuz64yWeZaxut8VrXUvAAshuyUyW4KHGNmL66elZ14bLivZfGwrX31ojGuev8AFfylUGIy8oXccGFK65g2CUzc73G9Qc3czVrk+Oiy2gV8qXnLvdfuFbzFQwsE3LX4I5z12Mj8HMXdfCb84VyvtySXG7RlV4aSy6j4LpnX89d42rBFSEUXWn8gOXV4bILf3C1fucqJ19ShHIf4sLFctUj2oaKxIg7Q6/W92TLJZ4LLw5nV51btqUOtyic9eqTbnteh1zdZ24nwQOjb0lnX61FtajWD71+SKcJGUmgqpI3Dv4TmHPMGg==",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
