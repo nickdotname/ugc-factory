@@ -15,7 +15,7 @@ RULES = Path(__file__).resolve().parents[1] / "cqdm" / "rules.json"
 
 
 def offer_for(channel_id: Any, caption: str | None, post_id: str = "", rules: Path = RULES) -> tuple[str, str] | None:
-    """(line for the caption, first comment), or None. The same post always gets the same words."""
+    """(line for the caption, second comment), or None. The same post always gets the same words."""
     try:
         data = json.loads(rules.read_text(encoding="utf-8"))
         for page in [data, *data.get("more", [])]:
