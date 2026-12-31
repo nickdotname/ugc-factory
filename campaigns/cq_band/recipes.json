@@ -23173,6 +23173,45 @@
     ]
    ],
    "clip": "hook_52.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s06_gags_428767.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "gags",
+   "seed": 428767,
+   "window": [
+    148.87,
+    161.97
+   ],
+   "plan": {
+    "t0": 148.87,
+    "t1": 161.97,
+    "route": [
+     "neon"
+    ],
+    "stunts": [],
+    "what": "gags",
+    "trial": true
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNptlE1z00YYxxnyBSykcO5aa+56hYGTdyUlvFzwatchtAcSW0rS9lBsS4pDLy225JCeSCILpkcShdIrxPH03AHaL9DAd+lKTjqZtjP/8TyrtVbPb//P81SUucq5LilzggoBgqAu8WW3aQ98Z7DhdZcYuOO/fZJwHfT9dx0JMwdRAzGHNB3AksVdk+2vW91R9LTZaJvpdpJnvttzMHXQveT3nSToSEAzrBXoRX4Y+6oi+j+IwGTDNR83RKDZR6Mo3Q5XMQSqCG7l+bPk9Jjx1zUsh0Ez3Xnx1y/Jx0mvC0RBNwbfTvOdacpQRRWrWMKNQtX6XIUnr0OlPKQkEs/QdN2idotzIUlQxNBPNjMXIalYWgahTqsxDxrzCn9SBqX47nyV1BRyVVmdV8h8C0NEr/JAceeVxdZhyMiDVs9mKhLTr04+TV9kz3U2YPH68PTNyXSaDm5nUTYeLnnD/ijvJ4fbSbDWGnZgmkT5y2yShe5tH1ODi/BfJAJV4tfO0xPUQhyhiBURzKSe6dIXly9q9h8uHlcuWMklaKJgaTIxhPpc1XWQbuJWU191BGxqLbMdN9UZJgdfTk5fJzNw1a2l378edq5xUuKNwu14ONTpYFGxoB9HQ+pYxFDvi1prwY59dxUK5SULOlRJjVtZfFrlXpQIsy1FlBuGoMrlUpSxZ67YQJMrqqy7wfx92lzhh1z5d/KzOiz8mgMW84JQo2v+Y0lAkt3zWcdgPVYk78pIh0iXkVaw8EB1IXJlhUh1eq1BHa9nNrhfloGaweHdbs684hp1+90D6906jl3aWxGDJby37B2stw/uHQGTDm64ZNHeu016DUl9MNi9SXdv9vZRQaTaOjYtjcc8q3NHAE9Yk2dx4V25pfA61MTzOvx/Lo353uNalUXsO16HThgnuGX6w0htSGRtrdffzLPN4XABuLCh1Y5/muQ/FuWH+PKb8afpuM650Bx5mE1+zT4cMkG5DG6NP7zJ3+8cnb6yK4aVb40nz8aTnaMe0lt3x59++1jomADTGi7H6XqQbsQDVXINNecNuzVumbhwTYdFQTbKqtNkFcNCJT6ydFwKKP/hQmdcPAZ2ArDjh4n1qOgvP6Bhf5zEAefqfXn4fisdPzk8HRiA2pN+PP46zbdSQiQviLrUafss2lvgLYxtBpQrrsuHhog1XcO6ysXdXxF5PprNcAMC3ul8y2VrKR8UEBi0pmBJtWAdUwyhjnHxnoZVTO12m1HXsdrNgNG2imQVcSipioqy/KeJLjbamWb45UhRbHgQscGGv0ok3g5oib3q+29Du3DEgsTWiW0Qu9agOjI0YlqDtr7KjKe+wafosD/uesaqC4PtbDyKg45c0RlP3l3OPuzCNtH5+e2md/LyKO7ZMhKRYx/9/Hl6kgVtm38rWI//+PNzGnrcCKBB17ZdWhpxMdVydFQRrCLxDOp8q5gPpU3FkDyvwxa1Z3NeUCTBMcj9cv6UU7EYBaToaB5gP4r2TIVeVxlLN9KjZ2m2Hced2vQ4zqM4G4X51mv0MNvf9DExusvR5DnMX/j7vk0WaLqV0eXRYCNsMd61dLILxyP6dAF2HLl7JwE3vI4jPjLFR9dh+lhyXbGuS3VLrBuGoEmKVmRS+FnnyOeMmlxA8S0+LUvkvwHKQOUl",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23459,7 +23498,8 @@
     "hair",
     "bakery",
     "vase",
-    "glass"
+    "glass",
+    "neon"
    ],
    "opener": [
     "none",
@@ -23919,7 +23959,7 @@
   },
   "gags": {
    "verse": [
-    "glass"
+    "neon"
    ],
    "opener": [
     "none",
@@ -23983,7 +24023,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "band": null,
    "lofi": 4,
@@ -23992,7 +24032,7 @@
    "mv": null,
    "gags": null,
    "rhymes": null,
-   "bandworlds": null,
+   "bandworlds": 7,
    "breakdown": 3,
    "lyricmat": null
   },
