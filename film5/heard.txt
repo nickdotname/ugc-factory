@@ -1,0 +1,9 @@
+1.0-3.0  There's a man in the doorway.
+3.0-5.0  Yeah, that's just him.
+5.0-6.0  What does he want?
+6.0-8.0  He's only waiting.
+8.0-10.0  He was further away before.
+10.0-12.0  No, you were.
+13.0-14.0  What's he waiting for?
+14.0-16.0  I never looked in the hat.
+30.0-31.0  Thank you.
