@@ -5270,6 +5270,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s09_arcade3d_772467.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "arcade3d",
+   "seed": 772467,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 191.4593,
+    "t1": 208.9139,
+    "route": [
+     "snow"
+    ],
+    "stunts": [],
+    "what": "snow (noon): he can't spill the coffee",
+    "trial": true
+   },
+   "knobs": {
+    "world": "snow",
+    "look": "a",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNpNVEtMG1cUlbqIVGXTTRp1VzUoZFunSUy6aQpYdpYNwYxZY2wIUhYJ+AOV2oSfP9nkg+cDK6DYM8OiIQHbb6xKxTHgeaME/MWet0j4+7evCOkdG9JaV2/O/fi9+9695xozYt+W/+K7EU0yoishmt6NNG+OXNn0e3KiJ8HbEyy16b+SlVwJwbksUnHRsife+N15vWeMGg25NxSpTKQj1G7mxeMqqYDU6IA14D/F5J/QXQtdhV+likuYfno18KumqWV1Mjipa7aqalWtEFzAcrYnxESwn6glzISFCV8Sy0UIQwWMClEkqLiIUZadXJlFwyrWjBDGIwGisFxXNXCGLRnRfahwBzFfTvKC5BXhUBFKWMpjd05BeYFZ51GBSAeKWCZCHvNJguEiZYJz866uOUEgkBUpq1hWcUVLXq00bvR/IViFVW24omEa4hGukhJWK2rAFWHD0UhwkPbKKBnhl4N2jsC9cFmd8CBcqcFxqAhHFLF4dnRFO7Rhh9wAQLB264J2KVzU8O2UeHtnsS6iKSe5U3W8K/bvS/3ZmCUruNZ4dybWnVV8+4o3K7Hr2HeoSCUiJOadtnlWrEHapCR3DQaEeACrBDL3zAeMrpDHBzetgQsVZKtVB5mwolr7WFXTrQtQzd2hpCQXk6GpvkBBijZRE0m0RrsX6JF8MWtjIkitfqqdfKqe1MZhHyjwSU2TEpS+dopPquGZ6mdMSjTRGqHW6A3jS7f+FUetekGMS7ByfRmOinPsllu/5KMSvHOF73vDGVc506rP/oazv2KNcehGjhqfc5rn7KOiJaXFU7N3b8z6THFR/9ILkXdbXX0pDnYw/e01xT3GJV9jB9MqR6V8GvjbqwcL/HEVwryaXXOBZdq06mVes1R82ghhbySIMb6qe9PivR1tH8CQgyWjUI0d4g2XZnclMZuJDe8p5/4aOPd2wJiebt7yN78dOAdc2/LrNboNAOOaM6x9mQX16zoB9acujX3a+t7fDGpq2vT+yZX3T1o+zIC9ZWfR8mGmZddpeDTTkl7s34tZDqTeIUf/nujOKgKoaUenA3HbD4OeiDuHrGapey+2dP7W0vmflr68tUAFGEFlwnTYF1i79/z1j78AK6HfGj2sluttf4ahPeoqOcN1u9aiKlckOB9l1xG7FvKsjA920Z4FmlmRJl5M6i58Ty/wwE1vUub//Er3TQhtI3Y9ym8gs3XcM7HALwS9ISRnaWENPtDVdY6vh/iolgkuyXJmAh/y/EYEqCfLmEEqJHnphzudQx5112X7g+183NbWYTdPsYbn9s6nurY2s+GZvfNZ11iPTddkNjy2gbSP2toftHZquKsd5JHhat3V3lA18Bn/J6PX2y7WB6B+E17+29bv/PDm+tQ0rLpLnSaoV2MepkQoB5WaprZmWj5Me9OLZ6xcvA1M3It17yx278e8dTy8r/TvxlwJxbdNxEMiloKOsUF3WMHlKi7jjjadtTekvXkZoYT1oWGc8leBSrVjOTT3M81pzz41rJJjucc4CIUgxzBeqrQPRxNDWK2RjzBjo9buhIN6DaVBR2GPM8RuoPrYVPhtqTE3HM9tvY/N1x51XfiNurxkNjy09Y45rt1v+qK13THrvDHvsU152u83dXSrXHrRkhZcOcwdDULJ+FzU+wJxJbLch0BFebBDjcZommFQZLCXUcpkxXZn9OZYMDjBy9UIPzaqvzN6+WrHTQSphmkmyoceXOugZ2q4gHjotPz4UB/CRwipNWaFwdtBUh8dpLzdO5zkgyFtKn6sKNGkwq8j7gDLjUl4Ohu1kVgmn+VfQ6t4Tw==",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "offers": {
