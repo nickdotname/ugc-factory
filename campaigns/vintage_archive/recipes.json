@@ -3677,6 +3677,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_crowd_452496.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "crowd",
+   "seed": 452496,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "t0": 45.788,
+    "t1": 63.566,
+    "game": "wave",
+    "joke": "ring"
+   },
+   "knobs": {
+    "game": "wave",
+    "joke": "ring",
+    "palette": "absinthe",
+    "venue": "roofs",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
@@ -3749,10 +3786,9 @@
     "down"
    ],
    "joke": [
-    "switch",
+    "late",
     "nap",
-    "ring",
-    "late"
+    "ring"
    ],
    "palette": [
     "duo",
