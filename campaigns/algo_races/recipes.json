@@ -433,7 +433,8 @@
     "bounce+nearest+rows+spiral",
     "bounce+edges+nearest+rows",
     "bounce+edges+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "edges+nearest+rows+spiral",
+    "bounce+edges+nearest+spiral"
    ],
    "floor": [
     "plain",
@@ -8331,6 +8332,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_plow_879786.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "plow",
+   "seed": 879786,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 25.8,
+    "land": 14.7,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 477,
+    "at_the_line": {
+     "edges": 1.0,
+     "greedy": 0.993,
+     "bounce": 0.6,
+     "spiral": 0.501
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "streets",
+    "palette": "arcade",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNq91EFrE0EUB3DyEZJPYCdB8GhmqvfsrEjrSZ2FpLeazlY9NslsEzy1bja0OQnqLPQiaGSX3AoKuzcvorsnpa2R2bMems/gzCZkg7ZWBQOPZWB4M//fPpjcpULuvCoismHoxCD3UK5ENm3LtM1W16RNozdMxGnix2Onn/QGlhCJGIXiWy/64sLVMIqTIE5YX/AXEC8TyzbZri67nP0oimLXj8OvscVd8Z2rrlMhTlw+HLO+OlAe23vN42NLjAL3lRmeuLmlAigXC+UiuHp+1L+qeReApQpGWG89vgE1hFbD4IPvHIydvRBrOBZJPHF9wmjm2gthZeYyZJd0ycpcR2acuQR9dIbLZL1FuDS00Zy5PH0tnLpGQXCoB++nLtr2cM2jndSFVJdcKNdeSChlncwVjfzfuV4arLsIl8ymYTRxyfB6lbOOcrEWdXZ1+Y3eXeQyLnZZzzOX2dAXM69fXIFyNQ3a0M0WZVtyK6LbPHUFyoW1qQtj5SJk3sUHTubqBO4wdTlz89pBC3Wt+GzORVMXbZnSBVd85aq6tO2fMa+fXM+UK/pMlKvt8QPpEuhm5qJbi3NpqYve59Ilw09ddfXiTVzmxPXgj1zRMfMOdeXa5tZ+zF1PuY4oNa3/5MrPufIAlzSs30FlBOUtqKZcCOO71xugqD988ra6gyGEpAxQ6pIvJ1wmBQDVj6ggGQmAYndtAAAgt94EnUG39rS7DuC1urMOsAb5pg1KGq3aFOP8FftjA4LLdXYbgKXCv7l+ADUFK6Q=",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -8876,17 +8925,17 @@
    "winner": [
     "edges",
     "greedy",
-    "rows"
+    "nearest"
    ],
    "lineup": [
     "bounce+edges+greedy+nearest",
     "bounce+edges+greedy+rows",
     "bounce+edges+greedy+spiral",
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+nearest+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "edges+nearest+rows+spiral"
    ],
    "floor": [
     "plain",
