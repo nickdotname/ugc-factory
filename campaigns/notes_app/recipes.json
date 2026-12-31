@@ -3010,6 +3010,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_notes_777862.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "notes",
+   "seed": 777862,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "best week of my life",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "n186",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNrtj62OwkAURiWKQeJah4RHuKr6mkVXgJ8Eim4Cs6tLFtD8+kIfgRcg4QkIhoKCXaYzvWzC0H0LMu47OZ85QqHQuCDYPmBvtsKRhhf+gSjwO4fkAdtiDxT8o8iwm8FAw5wamww/lT/RfEU8ITfI4EvzSc6XubuWGOjQqDHxNVXaEnvmmfMFVeI7tiWYc1+7MbFmgV3VmBGLj753x9ZLOdMLq/34nkSjhmc2PYQGPyT0Uyc6s9I1rP1iS9WHKYt2YfXGPQmdkxOlZWG7bJftsl226627nnH27I4=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3059,7 +3099,6 @@
     "n176",
     "n179",
     "n180",
-    "n181",
     "n183",
     "n184",
     "n185",
@@ -3123,7 +3162,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "notes": null
   },
