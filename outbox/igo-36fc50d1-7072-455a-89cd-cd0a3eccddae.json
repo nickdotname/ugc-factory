@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Won't Be the Same Again \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the whole program is on screen. this is all of it.\n\ud83c\udfa7 Won't Be the Same Again \u2013 @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 3500,
+  "created_at": "2026-12-31T09:18:14.640490+00:00",
+  "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+  "id": "igo-36fc50d1-7072-455a-89cd-cd0a3eccddae",
+  "scheduled_for": "2027-01-01T21:43:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-30/0fcfa689-cdd6-4b77-8b80-6c2900a887c9.mp4",
+  "video_volume": null
+}
