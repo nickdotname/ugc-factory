@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:34:47.979063Z",
+  "generated_at": "2026-12-31T11:34:54.268173Z",
   "items": [
     {
       "id": "73ced91c-ab98-40b4-ac69-d62c78b331e3",
@@ -1857,6 +1857,96 @@
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "05112e83-cb6d-417e-a246-d35721181c3f",
+      "scheduled_for": "2027-01-01T22:06:40-05:00",
+      "rendered_at": "2026-12-31T11:34:54.268173Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-31/05112e83-cb6d-417e-a246-d35721181c3f.mp4",
+      "caption": "half of the time you are looking at the inside of a mask\nhollow face illusion · mask illusion · optical illusion · perception\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #hollowface #perception #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_32.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.626,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7759db09-b5eb-4b5f-90af-a29e7d4bdf5a",
+      "scheduled_for": "2027-01-02T12:20:00-05:00",
+      "rendered_at": "2026-12-31T11:34:54.268173Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-31/7759db09-b5eb-4b5f-90af-a29e7d4bdf5a.mp4",
+      "caption": "nothing here says which way it faces, so you decide\npoint light walker · biological motion · optical illusion · perception\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_34.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.638,
+        "anchor_y": 0.57,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
       "posts": [],
       "captions": {},
       "titles": {},
