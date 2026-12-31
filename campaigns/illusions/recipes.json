@@ -11582,6 +11582,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s05_lift_749009.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "lift",
+   "seed": 749009,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "night",
+    "floor": "checker",
+    "way": "right",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNpjYMANmI2NlJQUhY2AFJqMoKIQElIRckQg42BTBAoJdy0Bo7JUENkSgYSQuRlhcG5JhmuxW/jkcDcw2yS1UshQSNlRSMjIhFHIWMgAbLsgo6AAIwPZgIr+giCwy0NLQ/H5qwXJX6WZtPCXoJASHAgKUM1fbkCXQ/zVmp6WgvCXG4q/3F1Lhqy/WjLgfglrSwV5BHd8KaH4S3AI+Qs5vsKaaegvBkZBY7CnjA0FqZi/EP5qK0POX2Eo8eU25PxVloIcX+E48tcQiS+kch57OoT7C0c5T6q/AJS2G/w=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_lift_903688.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "lift",
+   "seed": 903688,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "grid",
+    "way": "right",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrVlEEOgjAQRUu8gNUTyA2EC7jAG3QuxVHUG5TuDUz3Lqg3wDNoSaFDYl00mMDPTxloF335MzAW1ibP0vSwzz4PlnCq7mmIu1fIpjXaWmpXWNcXX2vjCqfWrf3HRtlVnAsAAWcBUIiTvZe9wZbFaz6u766vjfJcqAgdOdZzwYxcfJeO4vwPXDSvR2m8XFJr5apvtA+l8lwG5eq48F6G5yvchzDffCU876HyI4+aL+O5mkqqn304ytbDLiIukYvkNcmoRRWRFyyRS/sIWvIqKyRck/8hDltxXG/99iFy",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
