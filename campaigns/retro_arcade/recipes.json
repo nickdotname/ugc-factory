@@ -5227,6 +5227,49 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s03_remade_393744.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "remade",
+   "seed": 393744,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 19.968400000000003,
+    "land": 14.4,
+    "blocks": 728,
+    "first": 1.46,
+    "second": 7.27,
+    "speed": 1.014,
+    "tries": 1087,
+    "give": 0.75,
+    "empty": 3.47,
+    "left": 0,
+    "balls": 360
+   },
+   "knobs": {
+    "game": "wayin",
+    "level": "far",
+    "look": "evening",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqlk89T20YUx+vpPwBOh+mhh/rHoRcO2DImV5MB0ytDXZjeKDS4hQNMg+OGzDQwWJIhh5rYWknOxRi0Kzm3Jt6V3XMs/wW1/Be4/iP6VhJRf8y003TmO5qnfdrV+7zv28gHM5G/KJqKzvAgOhsDJWJxL4hHYzF/JQorifVioV38ol1cX4fXjND+fIMrsxCPxtfvL1/dz4F4Kpk6+zh19lnuLMlTubmF7bmFo7lUDlL3YrmPPN2DA+OphCd++Kd3lXy4nPBj/vd4ZMZfn43MePp75f+s/8JVfm+uxLJ4XCntPipsfA+/2P0KUQ1RVaT1nWhs9kEqJWR2EvG4X0kA8t5cEW/vHZeLKyHXJ9j4MeRyTRz6NU/xVcjlEhRyzTN0GHK5uBFyzTPWCLkc7Q9cifSD3P/lmv4yBI0ZGlqEveKxa2FDRW6HuR0Hno6KmE6ojrk0ZMgKrSLgMpltdolpMdqk+IW29drM35jMRMCVvy6vtvZWCaZNZtQ2M7VNobaJNUiJ6aOl9LNsWpYgRZGkIKkiiUzDd1wK/0uT8b+bCg8sNu4PuXpk3Gdjr1rQsDN8F097bPouhtSrMB7bqmsR+jLgUjTkdOzgM4IcSFnY0bkMWaSSyGFNzDAiHjJpmNWuvWfYmokchNautbVWOX+rwveoVl5sFTO14kM4QSllannhp6VMfQ92VU6z6aNsfHtpp4qAy1AlA5Xg6XgN5D2sIqojj4uNqhhAgG5oMRCzGFT1r1zTHpQX+DXtD2EL1u922YQBWvCxwxsLdFWlK1cM6ZhjyiIzKTMZ0phtMUNmZWpXX6vlrq0SUW5raz9r2St1DRPaUFevy9nW3mKrXNLQcW0LfEyCoY3HtP5QOM0Lz7LC6dLuBdoJkLPpR18GmDCi8Gwyv71UD/oMYhrCOgZfoGyHVBpF5Jh/Kh57fo0tzBk7PiNziHcaLF4onl8wKsS1jMGT87ffntOqAjODL28mB+3BlkIvmaOIKz+cDwqlAhLBevG0kNxeSR6uKhfYQaJwuJg8XBEel3g99W82vobrVTBgl4aprGAkQsdg9mDysabwLVA5VGsiQ5KYSXh7+3w4IQ4q7HH7wFPXe+W3qcOGndAvWAlM6YPLhHYCc+G+4CbsDbnwBXF1ZfCkDlxvvwMuOnh+O9p/M3p+4+rE0ZXJwe1kvz45oU6TDZ523ZfdXw+6v/HeGpOnbyb7L0aXXThqcHkzOrkdnBgjSDU9aQoMgANd9YzAkshfoVS48jKCDvOJ6vv3y+Zz6N84mMMe4eteymf/HUP0Osk=",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "offers": {
@@ -5594,7 +5637,7 @@
   },
   "remade": {
    "game": [
-    "moth"
+    "wayin"
    ],
    "level": [
     "far",
@@ -5689,10 +5732,10 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "remade": null,
-   "arcade3d": null,
+   "arcade3d": 5,
    "boss": 5,
    "jump": null,
    "claw": null,
