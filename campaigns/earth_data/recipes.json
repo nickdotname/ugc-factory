@@ -10410,6 +10410,185 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s10_track_627016.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "track",
+   "seed": 627016,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "caption": "magnetic north will not stay still",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": -140.16,
+    "lap_frames": 327.27,
+    "seconds": 12.87
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "pole",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrF0m1ugzAMBuDjbwsHGB/dfxy6/ceBXcCUC9ThBA1nmE0GZVNbqZ3EJAsRvvI+2OMQxmvFxIcuVvDsew69Hwc5MpgSd8gtdXt0OUBSd3Lesm/Q5uD2RBW4N2IEMClmGRYoD2RGl5CALutnOc9MavPUFvoWWrkO8ln6mHY/4ioMhwOPN6LeVRdcusU4eMkj2dTVRBdMLuKGJKe4uqqOLl3axZXOLiAQF6jLlJBMfyO6iv9y+W1cgd2GrofmME8fmMNwxLCdi3WLgTXGTqPStwuji129uOhdXFlM7irg2WWNPqCul6d4FyeXflNdbnZt0q+pTVqDv+bilrtVv0iONtMG5aUr6uiaBk9vnV1G1CuXvLVlv+50uR8uSf6Iy/dbzCFrcjpJfV5yOdLBm+fQ/Z7DeplDOLteb87hn/r1BZYcZBg=",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_track_34740.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "track",
+   "seed": 34740,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "caption": "where Tiangong goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 30 Dec 2026, 13:13 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": 149.4,
+    "lap_frames": 26.47,
+    "seconds": 15.57,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrFlMFu2zAMht92QF9gmdMHkJL0HskxsGslu+mxMxlnxy2RmvPSyOkT2I8wjLTlLBtQDC2wBtBBNGWJH37yb49N+8Jqah+885WvH338+NyesrUDX7hmx/tQzu0NhMpxaq/0tQlVqKtDe2xlorBwlHL3bbuXcmywAFp00j98FImyqa67S/wXIRKN6+7+OviV8+t6eK5ujnX7cqmvWv/g8uAK1+/DZm5npbsbuMa3mBFmIK7RlbIzQydxyVxqauzCYN5zjeRE6YmIXBspE+nPufiGi3Btm55rq2FRukXJ4V7rqcGsxIwwW/FJcJgDfiYuJRJhF4C55b8ePpBeRg96lZL0CrvI5U5cwSMC5Ih3/j24zvtwo1wBzEXhkzZUA4FkwH041jY1QBpRH/4QaqpNqsws9iGFaiLPuGTkOpJgzvXaRS54Ny5qvBMXZNuAPZdS0xQ9F9PNl4QCPVrb6cVhRkV2etFAXQkzjRr5kkIV1pGL3r0Ml6fxH+Zra7gPSb4j61UuUshzx3+xXpCTV6D7ylwkEIVmZvv5UhNlJmLgUmwyy4FrRXrVF9HLryByAZkeuLybrydV3thDhTQRdJ65KLVCuI++QRVCPvQhcaVq8EPyjUGvcz/8z1zNLgyLs4/ILveXz3e+MTfXt4clHir387ml1uq8Ef/w+Y4rfGOf/831XY4SFf2QQuZq3uwbvwB6441Y",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "fixation",
+   "file": "fixation_s03_track_314360.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "track",
+   "seed": 314360,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 30 Dec 2026, 13:13 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": -4.6,
+    "lap_frames": 14.98,
+    "seconds": 9.77
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "print": "eNrNlM+O0zAQxt8WUR6AKryA3ZQ7400R146ThSNruy1HVNvbM13Z5cwheYQVY8f9swdAe9kizSHJJNb88n3zDYd++FPFEO9LlSc/h1M3OuVXrt+l62DBddo1Kt0+oF5ok4ve5+9QNqgbdF+G4RcTNWC9lNQ69P7rW5gBVBDzIV4BryDsxvMjHe42p2Fif4jDX0Z9Vv2DS7vbwhW3oBc2mMy1F2KOYR2INHFVYDpHLf1pGPZp8kTdysw1Za8Z1qJw3bHpiSsGl7jiFbi8dp0br4MlRVS5fRCyIbFUWLvEVQvTKtPZpNceoEbTajnHDDLlMyEFD0UvzirwmzOXX4er6OVXuh+5tjPZat8WvWRj/NpTN/tQmM6QqUzi4iMXVfFhLfBGhM2Z66kPX0qvi6L9IoHKfimOjXQrn1ppeGHWPtx74mIV1wsTaMhvxYem01QjF68ufKgYm/wH+/XEh0xROLRt5gKYC91IQktcE4Y3KUkS1w9G8lGGyEaecgNn/KhXzo3CEpLEn/sr+dCOvzq6pW3QtjLnIU0OdoF2zENSZL4krpwbnNIPayg+pP2qUkIe9eLTCfhjbhCXfxEf9rtwrMxi8ezD7Qfz0bpO5P0CfK/CrbadfhzzkMRqccxD9gZMo0iyR/rq+ysCQVG85+8u96vPXOdh+mcO/xuuRZne",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "suspended",
+   "file": "suspended_s04_track_800419.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "track",
+   "seed": 800419,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "where Hubble goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 30 Dec 2026, 13:13 UTC",
+    "facts": {
+     "n": "28.5\u00b0",
+     "s": "28.5\u00b0",
+     "n2": "28.5\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": -40.81,
+    "lap_frames": 23.08,
+    "seconds": 13.9
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "hubble",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlLGS4jAMhid5g7N4glimhhDbLWRm45Q4W8B1JBS35SXsAyywT7BPfJKTAMUxN3sFzKiQ7MT2N7/0RzOI7oTItXx9kZWmEMt+cXLZhcphV8Iu5N5ia/AUyrmBegq1ozKaI9ZKeN5SHxjNFdQq9gY6x+d7BTsqFayhL8VKiZDTj9m+yGocrpujWGF0/6nfin9znQYuetKE8tYGLgW+xKOFrqTvaQtPDloDv5krXhKag9rwX+tJvKLSiIGLHj/kUZoxl38GV0N6bUe9FDQlY66ZK/ZTLr9szyUaK8/lyzFw9SDeBi4kzHitbrj+rleSZzLHZPkgLrhy2UlL4bhMqQ9DHFgvWamksYvOStIr1YxZT0WvF+UUVy59yyVfn8Z1O1/Uh3g0pNePtIC25N7bW35eZbKDW+yN3BGXErmRrRm5UFRG1uYyX+DNPb2SR3GJG9/onQG/Qh+mBa2zUZwd69UU+n2j37dZ0Es2hll636iCXtS0F9/w6ulcUJVw5dJhoAY/pPHB01Z9bpjLa314M+cN7kIf5oao5cHFM5AVsnzddOxDldBFD+cSqZRplqQLcfV5N3KRz5MB/hzmq+X5UudfYb4oL9ThTbPP01EFSSaboBdNTWOSSsmei27JR71mkNF8jfl/zNcfzP8Ebg==",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -10833,7 +11012,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "sides": 2,
    "track": null,
@@ -10842,7 +11021,7 @@
    "people": 9,
    "drain": null,
    "fits": 4,
-   "duel": null,
+   "duel": 34,
    "earth": null
   },
   "subjects": {
@@ -10853,7 +11032,7 @@
    "people": 9,
    "drain": 2,
    "fits": 4,
-   "duel": null,
+   "duel": 34,
    "earth": 0
   },
   "extra": [
@@ -10863,7 +11042,6 @@
   ],
   "winners": [
    "drops",
-   "duel",
    "track"
   ]
  }
