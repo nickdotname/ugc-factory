@@ -5251,6 +5251,186 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_cover_228192.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "cover",
+   "seed": 228192,
+   "window": [
+    53.11,
+    62.28
+   ],
+   "plan": {
+    "window": [
+     53.11,
+     62.28
+    ],
+    "piece": "sorted_bedroom",
+    "band": false,
+    "trial": true,
+    "title": "The Bedroom",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "source": "The Art Institute of Chicago",
+    "licence": "CC0 (Art Institute of Chicago)",
+    "page": "https://www.artic.edu/artworks/28560"
+   },
+   "knobs": {
+    "scene": "sorted_bedroom",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqNlb1z4kYYxtHkithuLGWSGK6xloxzcaqTzjOO08VADnceS3ylMZ4zCNLYZ4OANOez0AduMhlLWuEqkwNJkDYx4PwH+afyriR82HOT5B2KfXdVPL99nneJxRbqo3Ra2E+LUMe5A1GVXllLDUey2pqTN5rutyfezqAvez3XsOtHt8tvR9lhRxu1nOPh05NJ4rde3uu4hloq3y5fjLbNmtxvYWGwcujGf2kL3ZrbMr/ZH66VtY2zTMbAR4hH98VSNI1YhmYZapWKMSwHewyLGJoUQ76gw1qlGJREz8mXsI4FZzRL9mOrFOmekxbWsYdcWwf7W4KYFgXgyjSa8jPg0to6zquyXTr19kxH9gxLk2tHt4m3ftbq6I5WaAy/PvUS107VM3BDK8HRhf/SbLcca7sx3Dx1Ny+NvGro51pJ9QpH9rYCC8KV5Ilcoh+UgU6aIj9QSCOUhG1QCC36BO2+4Pkk4hDLQgtcAEUHNwC3EXHRIRcPXAHjv3JVpM+aet4xNMJVwArhkjy9Ilelhrtz6WVNo65Ya4q999rbVHDewsUy3jzzdi5xttsunVkfK06962UVo2jpBeCy/Z49MjxcV/WQCySGXOSqmejmGZb/gk/xHJcE39gYHLGRX0Q88QtFzhIungkNCv0i1B/w68Ujrk+b1ZwRcZlqu6X6ta6ek6vVA7sIgruTnUPrc0XOWt6egkvKcKmsxa1Rz/RL5m3ikHB18Kjn4ZfmApcbcnGEiw65Qk2ReIYGZJ5DUf7gJBlkNqCGNnlvShhSNmpp4h3JLvWI64mYEfYzYqVSOa4IOUnVWhu2Ifl9x2lpuD60rwx3Vh/6km20z3Hpj+mPp5OVN/ird07RGtcHtys/T5Yv/MTkbjy9u/l1uvLGTQzubmZ/j2ezkjvqWP5P07vfp3+Np7Mrz79EPB+oTYIviFw8B9kjllGBXxA8UgxNTOECwfdh4+ZDFOQQhd4FXAw7D/MDv0Tybgg5MQdcYr7RlDbUFuQQY0nTipba0S0wwqlqLemVtvfO/wGeiBP72bVeMPvF6z9XTtylUxx3x31vdHUxWT6x4uboyp/1JzCJTq2L697sxhtD27Hx63suMjhRDoMKuXZ5jocchlyPwsaREQu4GDKa9Pv5Qh+er4dcTTnk6gdctYjLmnMNIq4vu/L350ZBMeNla+2I3xIrolg5FtOpXYhTZV7iAZ+CiGcEURTEVCr13YJfCFHBxZP5Wg9A5jkMVYc5DN9DMl+wXp/7RUI456LJI0qv/xfX//Qr4NIXuHKES0iFXLlFrhThSgdc3KJfiNw1F00HeefJuwFk7NwvRE4DwcE/AE2HYQu43ltJz/dXqX8AdHrKJw==",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.92,
+    "bass": 0.17,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "talk",
+   "file": "talk_s01_cover_788845.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "cover",
+   "seed": 788845,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "window": [
+     23.4,
+     37.17
+    ],
+    "piece": "sorted_two_sisters",
+    "band": false,
+    "trial": false,
+    "title": "Two Sisters (On the Terrace)",
+    "artist": "Pierre-Auguste Renoir",
+    "year": "1881",
+    "source": "The Art Institute of Chicago",
+    "licence": "CC0 (Art Institute of Chicago)",
+    "page": "https://www.artic.edu/artworks/14655"
+   },
+   "knobs": {
+    "scene": "sorted_two_sisters",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNp1lEFz2kYUx2GmvXuVfACz4LRXI+wkxwYB9rVmJZxbAloJHxtrVySnZlrtQm5ua0nkmOkULR+gY/gI/VJ9u5JtWtqdhdHydsX+3v//Xq22M74i1PUp8cm4RZyunCV5kIQsxh7jM76apnOaeTdHfJb/9NKEohANeJ6108vfQiL6Pz4Vs+zdt5F0rwdjD51JyTEbRJ7jt9484bGY9IdBb3z6/Qn6hpNX2G7jJsYWxriB6gihBnxQ/aBesxq2bbd1rIEtVEN6i44doNpBHcOhhoVgwk6EdAieD3UINjaPsf4d5r+5hn6PkAlxOl0ZJ2mYBJqL0tdFMUtkkAU3RyLmapZkhguPxFxG6WUSEw5cMk7peZQFkTfxrDPBRokYRQHxO2+eiCCKpRDupD/uoc6wZ6A0CCoHxm3ggAsjzdWyHbtdotX03UsufWEE5471tnrFZVsNDVVyGWq0z+UPh+6Q9IaGiyeJxwIaYEL810WeMxmI4OOR4LzQXCxkAfa45L6YMu4y94cjONJ/zgAhmLh4wOggkSHjxO+9bXEvCuOEUt9xfce5AC7c0LlFj1zNkqtuuOymxjF6IUA2AlWi2HppLm/0AvnqFTKkQSeq/h9cGqriihPuMUq1N0EvteIiFPy6LwXolWZhwnlgewK42CUTI06ve3F8654yETNOXYdcs0ESjySBV3DCB6DXrTM+QQM/Ghq9drjKXGsrGh+2W92u3bYfuErvPegFOw/vufRLKovCCpyLDvd9OCTwjxfEcTRXzBPPZZ4PXIRc5sssT0IqYskFzYEr9iOPsgBc6dMRi0awZHGQ9E9AYpDZpWRCBz9zj1vjU3zmA1fIE+eiU3/u+3t6aa5SFIQMV9uBGnvkwjtcO6KYEKhc+bA05359fQ2ZZQEDjSDffj7Pl3mxzM1YqC2M9UZ/b5Rabzaf7T8/cFgplanPd3eftpv1X2t1t5gq9eWFc/NC5X+oRbFdbpu/ntvvs/VitVQb/rtnTTPJb+dj3RogtwavYfRqlqS6vpq2nhWXZbZo/KqIHkRBVcd4qC/UuBf9H1yEDn13QqGeSOcCmkAcpCHlAbBeKVUotcyKeZ5nUi1Wqxn+5SWZyyyXTExv0yslZ6vFPA0GQn58Zr99xmkkRuk8zPG7vn3J5CiZz1Ny3UNnjJGJ+8rWZaL7W8O0QutRFM1lTIjLvlHpVRoP3VdT5cNjyypVPqg9ANb2uXwfqsklFGoM7jzjacw5Z5xfqa3aqHVRLIu8kOrTavW+/eWc5CBoyniYJNNcxNlMpmCfThs73yFbPzkwcMvBTbvT6cIzwKCnXUd3ccN1uMN1LwoCHwKXRtN9Hta7BkNW04hS2fL/5t/X3q+u",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "suspended",
+   "file": "suspended_s03_cover_837000.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "cover",
+   "seed": 837000,
+   "window": [
+    60.07,
+    72.38
+   ],
+   "plan": {
+    "window": [
+     60.07,
+     72.38
+    ],
+    "piece": "sorted_apples",
+    "band": false,
+    "trial": false,
+    "title": "The Basket of Apples",
+    "artist": "Paul Cezanne",
+    "year": "c. 1893",
+    "source": "The Art Institute of Chicago",
+    "licence": "CC0 (Art Institute of Chicago)",
+    "page": "https://www.artic.edu/artworks/111436"
+   },
+   "knobs": {
+    "scene": "sorted_apples",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNp1lEtX20YUgO1FmnaHVAhuV0gifuxqKSmYVcwzdOeHhN1VsfUw2aKX2QZrZLrsqTXjrAuW+AON1T/QE35U74xsCIcyR9LRzJ3F/ea7c3O5r8aLtqmZnmlobVVT23KhR36dEYS1AQpR/frHj/Orz1d/mtOr+ON3v0U719Mw1s5myc1Po297uHszHqnTadJ7+c4pnQ8tfNCNk7829Bd19bU+ON+H0O5atbVaFVfbSi2OTzkRhgAPR18Y7JNfyed4QZEURZJpmOdyHC/KEo0KXG4lz4siz3ZysBNCosQLPLdBQ3RWFek6PI+4VFM1zHZb0wzgEld3cReTkHL5fSHa+SP9fX41MWFFr/TwL9e3M+DC06g++uGcfJiNRwYkf/6yEVRGxGNc11V9vekeuQN7n4T2pFjX13bfvDEOjiMMUBLNIc8zNkhJFjO0HMfRmEy5Ke73oqIoYjbLkgcQgZ0A7JQUOmUsNASbKGPuKZdGuUzGVTVqOPSx70XA5e1czhnXGAV7BR18JRhrHWweNUc1O2ZcZOzYhRY6noBltYuj902n3A87aHipTqNGVOo7pZZ66CUEMy4F0uaZlyUXS5gXZPClyAAHvjiGmTlaJC9LInNHfd0zLpHzK9wTX22NcansK6xW2yVXO0G+h6y+YBb65Az7rjswg731ZlQbkRBpJ95+se7U7LCLfNcIvYZT0FE3IB5S32NnvY86NuoE4RAlk8bkVUs9MkB3GkdRxsWLvETLMb+oKFpjOZ4TN5U9GXgzgaximTvwQn8EflGxLJQVIeWidqEm889w7T9wFd2Dw4xrwyw0giPH920LuF7Vg23Hs1xXMyhXWUcdBy6m8TNwITSwkeV6ZwS4yEVMAOrTnHKtt7QuSWePucR7LoWnp52nXJKssOKjqVIL7IdxUZL7S7RYXXAJIruGK89wtZ7l0iXZGmRc75yCbZ64wVvGVWx7J47bsfUi5Zock3CACaFc4UWSzpP0dp75esolLnwxKTI7fJ6DOqRTXnjwJXCPxoKLF6tLdytQgFz+Pvr1+MYwTdcyVMvyLMOQX+8a23CD4imJx5fVsNJzN/eG48k4xO3yaVQe7dVG+MjVtpto2yHjaLZz6Wz3JpV49iGJh8ltkkQVO/mU3n1J03++pH/3ZmXbu0ju/k3u5nGsyND0aMagRqL3i2fVxQRlvuQFC/8IR2BaH7xA51n85HLLlf/pG5rJ+qELNSWuyfoW3CAMIL5d9coNR5IHwxG0kVapEZRspWxHh4661Qi29LGPopptl06DCo66CfZJkiRB4ZxczdN5moKzm15U0q0zkn6GB2P53pfMAKCnwbEv+/wm7fMyU5Y1cwZC640KpifAemB2v5Yh2KgsS/Q/dhKypA==",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.63,
+    "bass": 0.36,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_cover_252928.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "cover",
+   "seed": 252928,
+   "window": [
+    87.05,
+    99.33
+   ],
+   "plan": {
+    "window": [
+     87.05,
+     99.33
+    ],
+    "piece": "sorted_parliament",
+    "band": false,
+    "trial": false,
+    "title": "The Houses of Parliament, Sunset",
+    "artist": "Claude Monet",
+    "year": "1903",
+    "source": "National Gallery of Art",
+    "licence": "CC0 (National Gallery of Art open access)",
+    "page": "https://www.nga.gov/collection/art-object-page.46523.html"
+   },
+   "knobs": {
+    "scene": "sorted_parliament",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqFlEtT4lgUgImAaxOFtSRt08uRDEKvW15utXk4G2sK8nA2UzqYEDe8c4MbUIEkvbG1a4C46cVUDcKfm3NzgcHuqZ7UrVRyz6nU+fKdcz2etcv/URAEpShET7Klj8eKqjvGuNCTfI1UK69Mrqfzvh3sZjb0pK4N5zfTzGfZV31XqijW9fS5afi76Y0raagN5to03s17q2Ghokx++9u5VP3V2IYgGtrAkQfBs6T3bE+4iPA8z+7SHpqmGZaCe4iBG7VFeZgQhCIcyzIhloEEhmVZCNFbtGeLYlmOhUxYkEnTOATPuzgEidw+i/dhveIqCUJJEUpCsljKHpuqbhqmdCtF1XKrYFqdiTOwg73MoZ5ABnI643xP9vXiRQlZ2thpGsFeersWVpAOoVQtv1OP7egIaSPCtX2R61RGwBU4S20Xs9lfMRf3Ew0UuDaoPQIcUDDe4d/wh3yEoHlw7YQLF0wD1z5OoxZcPBPCUITLpab/g0ssK9ki4bIqQwshsaWYcrl1OkLIQn0jeFu4UhKWrhrITNUKO3epE9ESkWk01QBwVYP5AQ4dYK60VzUlhIxLKVBL7dVSwGUrZqop5soC5uJ4bp92i2FxgRGOcFEuF8/hfdcXDciuoIUUHr+6xbu+QB+1QIbfQFNE+rd9WFpwJY4teegouqX1J4Vy62g0U81sS0paellMYN62dFArROsHx4Kd6kvZej5QT1O/B9P3FUjbA65qHLgqQyPXkA4aGM1QR/YfSFLa4pKLxVzgK0QRKSEadxQTirz58IGP8Csu0nsrX5C5u+QKQeMtWhS+BR+jd6kf+BLAF7RQW7G0PzHX6Wh+Pc0i4+VmWBaTVsdy7uVoUxbqByeCHbzXonf5aA9zZXrnb7/I0duCtxv3Vkx5aMWfjLcX+QDxVUayOlhw8f/6whqIFJpwRQ7x+K242DWuNSluCCwv+pA0J16vsDybgiBe4fnKlYTsidUZOwNkd2Ao2vr5eP7pJWE7809jHeUcZzZ/kiXHFu9iZcUJP54Hupmdh/cb3fDp4/Xm1182vx75Ho681kQbzzJ/2bFGJfgo2Z2X576jWaNKWxUvCVfI/f0sxgN9pHjg4nj+5xUXg6W412KIllLgZSFuMV8cHXKlf+MLuOA8BK6sy2WYK642cN28JIzJDLjUnGPPZk+yaHWEu1iRcPXeb3fjG9Vw4VHzP5z6HzK+h4zXAC4n86UTa8jB27xtjJ9blma4XBdLLnbJtZIC88W5TciSc2NNintsLqW4vvYZhlgGR6v977nWff2IyyFc4ndcp//LhV77IlzEArmwL4hGIiw+5+Edxodak4KHaNmWa2udy/MPwGfE2g==",
+   "playing": {
+    "vocals": 0.95,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -5581,7 +5761,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "sides": null,
    "cinema": null,
