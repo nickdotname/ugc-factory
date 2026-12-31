@@ -9277,6 +9277,366 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-31",
+   "creative": "prologue",
+   "file": "prologue_s10_missed_733497.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "missed",
+   "seed": 733497,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "caption": "dont lose the cheese",
+    "t0": 226.368,
+    "t1": 261.277,
+    "starts_at": 2,
+    "answer": 3,
+    "count": 4,
+    "swaps": [
+     [
+      3.273,
+      {
+       "2": 3,
+       "3": 2
+      },
+      1
+     ],
+     [
+      4.364,
+      {
+       "1": 3,
+       "3": 1
+      },
+      1
+     ],
+     [
+      5.455,
+      {
+       "2": 4,
+       "4": 2
+      },
+      1
+     ],
+     [
+      6.545,
+      {
+       "4": 3,
+       "3": 4
+      },
+      1
+     ],
+     [
+      7.091,
+      {
+       "4": 2,
+       "2": 4
+      },
+      2
+     ],
+     [
+      7.636,
+      {
+       "2": 3,
+       "3": 2
+      },
+      2
+     ],
+     [
+      8.182,
+      {
+       "1": 2,
+       "2": 1
+      },
+      2
+     ],
+     [
+      8.727,
+      {
+       "2": 4,
+       "4": 2
+      },
+      2
+     ],
+     [
+      9.273,
+      {
+       "4": 1,
+       "1": 4
+      },
+      2
+     ],
+     [
+      9.818,
+      {
+       "2": 4,
+       "4": 2
+      },
+      2
+     ],
+     [
+      10.364,
+      {
+       "2": 1,
+       "1": 2
+      },
+      2
+     ],
+     [
+      10.909,
+      {
+       "3": 2,
+       "2": 3
+      },
+      2
+     ],
+     [
+      11.455,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.0,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.545,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.091,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.636,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.182,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.727,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      15.273,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      15.545,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      15.818,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.091,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      16.364,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.636,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      16.909,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      17.182,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.455,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      17.727,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      18.0,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      18.273,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      18.545,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      18.818,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      19.091,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      19.364,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      19.636,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ]
+    ],
+    "question": [
+     19.636,
+     24.0
+    ],
+    "replay": [
+     24.0,
+     30.545
+    ],
+    "seen": [
+     8.291,
+     19.418
+    ],
+    "no_drums": null
+   },
+   "knobs": {
+    "act": "duck",
+    "change": "kitchen-beach",
+    "holder": "turtles",
+    "treat": "cheese",
+    "count": "4",
+    "miss": "stage",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqd1M9v2mYYB/D/ammraZdUapYcV6VNKu1EAoTtlmCM3fVSsA00O6zBNnaue7GBHKqt/gXk0Cox+CWXTeJXSG7JGqJw2bIppd3e1z9i1sMOQ48e+WAsffR8n4c+hPShQ2sO7T9YlIY7rUFKU0leTQMxxZcozSSzyY1icn15i1gW0fskHyWYdZJ3/6KrbWui2goFLDGV5EqwNoAlMZliHPQ1WWnLwJFbECQi7sch3TnpDJL6iikppmyYx53jAcsPRMHrbTazkcqiIt2++eB+WItJLc6CNFNOMzzF9L9hjVLZeMq3cor6ndLfVga7qISL3fKT8xnXQZM+DF10d8al12ddu7/B0KVb+RlXKsqELladdcXEZOjqCzoZuoZk4GL5Noc58YCGOM8Xbl1ZfcY1/JafcdmDGdfS7/tLfzQTXei69hNnzcR53XedV0nQSGueq5EDRPo14bn23k+kLpfyXU6j8/fR+4mqY1dsHeiFUcN3iVLbUiXdcz3+Qc5b2njOxK6e4Hz96vLznwNXsf1oZ4B0Ao/mFccir2d91ML956gvZY0NXklnb11mXjdp1/XMHn/fu9w2QpdbT84avsstqhu4ulIKBK4DllhOElHfFStykjGibdc1nRx9uJB57Do6hq3dq5Mug12tjmSqUHVkG7mq995WpeYbMd6p9wTZbI2/eDW926534JAEU25nuLxzyQF3XpmVaJaLZzb8eT3MePPCLkGheCPBC4HLeQr6+cD1zJ5u6+MZF67r/cS160L9ep/qNkgNoaqk1qC6FY6opAGTShJEtIRczZvJ3s2keXG191fg+nhRFyF2ja5Go6uTMxCLYVfFwl3usdj1Sw3Xr7VHrCAbUDacggELmoBcSIRLBEM0r1g2HvN7Zunl5mLGq4w3L6rouoqhizIqocv+sG37k/L3a9+dlOXn8E+JBHW0YiQv0voRmhPOJENECQe5au+g3FLzwMvhFRwG+7XOd5yRv18FraTUb/fr8g6/8rru79fpm5xiSrrq5bC8WpwWALPKoB25ECNrdyM/LkTWPpvPLK6FR2Nu3ptX+V85LBthDu3xC+WTHKItC3N47W4ccmmoaiSQaPs0Z1dzNsuyqbTe2bs5rd2c7L47qfVHhZ6/X2heVQHnEDpqOW/BAx7n0K5IpgUlo6Sbj1/mvvypUqm9VaOlii7IuoJzeE8vVcwhDYbc1mA1o5CZIRdZu4NpWw++Koau+c25/8ihMZNDe/pCpz+98+gyo5Pozkuz0DEkAUfyeIIkI8YYkcA/C79WFnNldC3x8SQFEd9DnUVvskRwD4UthlHCe2ir/O2dh9BqJ/U4+oKYU8Rh43iQ5wcSKgZ3FrkeBhX5f3f+H7y9Lb0=",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -9607,7 +9967,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "allowed": {
    "sides": null,
    "missed": null,
