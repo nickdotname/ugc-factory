@@ -1,0 +1,23 @@
+# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-out. Nothing is posted.
+name: line-voice-try
+on:
+  push:
+    branches: [line-voice-try]
+permissions: {contents: write}
+concurrency: {group: line-voice-try, cancel-in-progress: false}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          python -u studio/line_read.py studio/lines_try.json out
+      - env: {T: "${{ github.token }}"}
+        run: |
+          cd out; git init -q -b line-voice-out; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-out
