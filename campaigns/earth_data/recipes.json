@@ -11103,6 +11103,113 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_drops_23605.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "drops",
+   "seed": 23605,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "place": "alps",
+    "apart": 216,
+    "km": [
+     518.3,
+     1253.2,
+     2894.9
+    ],
+    "ends": [
+     [
+      44.96,
+      12.515
+     ],
+     [
+      51.96,
+      4.152
+     ],
+     [
+      45.248,
+      29.698
+     ]
+    ],
+    "t0": 37.21,
+    "t1": 65.61
+   },
+   "knobs": {
+    "place": "alps",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNo1lMFy2zYQhsfOE5DMA1gknVwtApB7dESAUm61BIBqb5UIUOqtjkTIOSaORXd6ise1NdNLe2jrPoKfpQ/TH9SUg8EsgSWx3/67oJxzYVxjRc6VlFSotjFCGdhqyt31fr9rrbVqQgjlDn54yo3SRikluHTlxk2ILRtXSSEMDJpzrQ3FP1eP7a2Bjf/o8W7b2Fo3OMWWzi1yMWr4kCTnrv3MKcmzOA4igm9xTNyLxYTEWOkFIUYcJ5m3g14cBGEQxLG3w6PArxBC4oNbL8SAL3zCXuyWjVvu9s49//z8z4PRUiHmdrVrrx8Rj6q327Z1dmO1IVTV1tbG+NhURQlHGCznfNTsm0ZwHxLJeVs37Y3S05zmlL7f2e927Y/P++tHyuWT2zx9/Pvf316eN5KeNzji5ZeXl/3OTknOuBQ4WymexzFRU0KYAlrc68UJOTweJ8xImmPgbJLFJMk4nWIImivkJslogmR5B9c0DlHXrq6dqxs95UIj+gY25BBlu797al3TGqjTcWFLV0pISg096FU2FhSEQwI3u7VKAo9NJRPSGYOEUGqLORHjW2sNxbGkJoS7KYKKw0RCGsEqxAgh6DBGqvGISRwk3GsUeL067bDVvQaxl6ZbxBz2Ei8S2PvYjMO+t0FdLLSoNGYmbVFp4WdErcRUFRK8LfSq16aYKqE63I1lU8HgIE3nhjpWSPaTtcsHBQUp3sfN3aOG3AlVyLPRnOd5khFA0UI1lYLKYkhSigMaLY1WBholSe6pM0Iycij7QxEe9OrKLDgKSRJnYY8gfmQgybKox15dstc/iPQSK+T4In31LYsuxaA6gFixUEADDvNEfsbwXLvW6+Pzj9ZqamMRvMilV5Orcu2D1OVmpyqm74BJz9dPs3W7qVEgCckpk+ux5TmhVFLG12N1q9GZ9vyeyG/U7cz8tXJ6ssy8KyW+q7JoCL1AKUIvAdopCfvdgGRBcnQWHfXT6JICyttnadzzIOkF7Oj4XRxdpKB7+/X6zeclW4g3V6vB1fXb++1gUZ/OYVjY5Q5cd/qDZfkWGmmUVeWpC208GmA9nbTf/6pzf414IUab1rjRzXb5YMHi3n+Z3dguV55ro7x2FN/meTVWX7Rl8zwlEnUYQiKUsxci4ZcoVR6eJMe4H1BZGfVQJx4qeYc5iYYZyehxxkOPhlcSXUSeqCONzqL0qkivSrYo2GLJfipeX5V0ItK5QC+efppp3Bu7u2LO08nq7X1drLejzyod8pFxWtoBJM6BVm9N5TFh51Lr6skXs9/1mo43KPLyZssqyWi+KVEY9fLPVk9VMmGo2dOFQp/G/TTsU8p9EUbvEj6BfjzuWPyVB66z8OgkPDqVXMgu/hCMtjBWKnqZHnPcOLLrH4QhhFKDr7PB/Wpw/3H0cF3+0XGhfdBuizKal6hDt2vFXLDJjFVab7a6gnYCKkPWwcKDMIGbZOHF6kZhKyfr4oMerN1gLSEfW9jRl+3q9xF8qlKLhe9ituAREjgFlzxtzIErGSZZn4ZZgv7iU5H0SXASkhQSe11wF8YQ/hA8R+zKp+8wUEmquxT+d/gPHNvmYA==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_drops_712165.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "drops",
+   "seed": 712165,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "place": "montana",
+    "apart": 180,
+    "km": [
+     1927.1173232286142,
+     2811.9,
+     5606.8
+    ],
+    "ends": [
+     [
+      46.25,
+      -124.06
+     ],
+     [
+      56.935,
+      -92.74
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 93.45,
+    "t1": 114.783,
+    "trial": true
+   },
+   "knobs": {
+    "place": "montana",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNqNlc9y2zYQxqNMHiCk2rsFyj3bBKlMbq4BSJmcUgsA5V5FglSvEv/IvSWSyCS3urWoSW/NNHWPbS95gr5WP1Bpei1mh7MAQXJ/+y2WWiVpVJRRXme7NomNxjSvF7v2Zi+ELBft4XXbrnf1nAuhmqptqqJOcxpIxXmZ5uUsxy0+ThRjYpLjccG5kVwJqaUUWBwnnEseYFEGlPKAcc7wOL/0acA8yuwKZcSj9Jw4ru84hAyIuPKcx447cOwgdrgD4tipi7n7yXGx+NmcAel1u51uWldlXRVlWqRpUSZKRYkNNUp2yn6wzBpwNSZRiE0kxhSpSSTza8moT72Ac0rL53dmSj3fD3yfhvJ+sZOMAQGhmmfJfZnf37R4J0w9y5NJsi9zQZlh/sd1XoxlPWeex9goScQU73GdgdtnBu8PFT13eo8d4FvDGDi9L6ccH0I2fJ8MHMF8PBsQ37NmceBYTEKadd2um3ZdN5U1OHVWlFlxvLbrg+Wq7LTNim5PaZMQ5VonRkn4ZSyRAcGlELGYFEi851OKuAKJDQgnECl0MVFSaKUYD+cc+Hwcm3HMkZyvCcT1h1ZGSEaITwhVU0qG3DkB5VEu2innWkUeO7gCyj1xKCEevucTB9nwfDmyoRCrJjFHpUyhtb0aOxIddVymKNftkatN8yY7su/axU7r3ERFs6jht9h/vYf/+0ebEwCa621Tl6jJUvJ4wvOxisc84ZKGLH5mtqiEgItLiohQwAHQjnXoE9hxqCsscuvZ5CN8W13wuyL8Xzb5KdOr9MntzZNfbibvtYi1WOnxKhtvsnCudWlR9FKFcxEqK5FZpfAhUMClVomSKB8eith8u0+tgihlWTy/a9Li9T5BXeWK19lh3TZllARPi12kEm2KKN9LXkDNEMeQoUTJqURJw8gQNUagFw87Lpe4wA66IvAtGhn6OLf2kASsj1ScSiWmSjB57hHsOWVQH9PJn9+Nbhez3969+fvn8e1suMyiTRVtssndWwGuqqmaJn0FTKGmOGFaz9OvXkVCdi9G6U3T0cYETOKoldd7zvhoJdUkvkcvMnHwzUjM1D47VLtSMEWv9V0ky7JZ3zXi61A+TXZRUpskjaUboNUoyckU0Q+Ikja8Ti+nBy0DbrlAeeL2TnCsUc3oNrR31u9RJNnHZn6BW27PDzzqS9TAdAau0e2sf+E8ePR9+HI2untTfXiX/TEWSx3ZtnGItuvoPbLChVJ6mYXLKOzOFPqARm6uxqg9PVmVHWw/VtvrtipycSmG03A7k0XaZBsTTlVfyX2Wl2W1+PUQvvhCzYpaxwXa5lQ6HofQCg0FwZ8TfoU8Seb5FmTguX4ALchJFznsrG+VPPe6aR9TF3vOPt/tFh3Puxr3L9wHGI9uwJh9eLv+68Z78eD0ZZQ2h2r/OrtdhBv0dW1MGW3TcDkDYyBkLVARIlxqjj/CpAO5FP1EbaMmBchcn16dbmboLU32YzV5pR4K2WZ5asrRqgpf9Ic4xVFh5mbyQ+SQIEDWBKPn3kPL1fVapP2s4wLCAF3938g/Wf8zpkW7+I/64fnwHzPt8Rc=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
