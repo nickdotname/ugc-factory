@@ -427,7 +427,8 @@
     "studio",
     "morning",
     "evening",
-    "terrace"
+    "terrace",
+    "noon"
    ]
   },
   "finespin": {
@@ -12329,6 +12330,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_mirrorshape_39520.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "mirrorshape",
+   "seed": 39520,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "t0": 72.7394,
+    "land": 7.9,
+    "pair": [
+     [
+      "heart",
+      "star"
+     ]
+    ],
+    "outlines": [
+     {
+      "camera": 0.998224891459509,
+      "mirror": 0.9977342439107805,
+      "turned_camera": 0.9716552696142402,
+      "turned_mirror": 0.9797605016951125
+     }
+    ],
+    "caption": "one block, two shapes",
+    "lift": 6.5,
+    "trial": true
+   },
+   "knobs": {
+    "pair": "love",
+    "place": "noon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNqt1M9PGkEUB/C/o9ee68WmnnoqJE2tnJRe1Fs1bYSjYAIcZWnEq0CBY3UX2R7a2DAzSy8ahZ23Pdkfyoyn9qb/Q9+bZQU0bWxSsppd3sC+z3zf0lmssNwOW6v0c5VOygYAwVvQBQWM5QQIIT08QNarUggVVBVIDQ4rgO8mT+diA1f59YqS1YPZ2EECS8x+XVp/Oj9/b10FStbWnVq2upGVrtIB5/VKL508fj59vOSotqjmMr8S8cOpkg4U+DW7kDlNWPgpvFQgWN65/ELnOgCFB7ZkStiPMgtomRRUMu9rbL2rhFmGRye15+f2WN72yza74SoL8PCQuF7WbeMqjVxNdD1El4xc72673hbHXT65Fq5d1phL/W8XWkhUHnOJFnjk8stChnmhq2FLr/Vj2/mUqqHL34ZzdM3e7xXIJXnxIBE/XjauVxvo2sPOjUsJJ7PomFszv26z/PrR4yIvO8qVYt/6mYh/nGpRt6xkp7MnqUzYJPCqbDiD9yOXDu7gCv7gyjv/6jopmCiHLmFc2QkXr6HLtMdwDlm+eDRHroELsh26qCo76MpcuyQvDV36pgvn524uhj2zMv5n/byNInRJM4d8K3Lh89Uwc9i1Bh41j66JOfQrB89wDrlxTc7hGyucQ0V5RXM45wxGc2iZgMI5zEZzyGkOP0d5Ac6hilx3yqvV1hdXF7It8MGB7oW+wh3i5MItwj8Auc9N9Fi60JccwhK+6FOSvtZPdppUwkdAB3pz1sJiv548d7X+Om0XYOCufngQx1tba7bfsL4Xkt+WsQ1H8lZnDX+1KtTtuddqWWyr6jexW/p+FT5WWKKb0bnALQ308EWtQXQRZmrWYTCGGXsUX5h5gh1Svh5ZeEOYrEMXDyMLXcq8TyUyiqFRZsnYpfHAW+ws40q5u5TEHda9l1qJs+344YMsudKSbRV76ZWTNLps6JciF6DLIZdDvzASVOTCW0AwdGFGshuihjlGxvAyJOK8UaCxmeTKixhvhC5MQYPHx1xC7I+5gI9cVyBdc+6vRiVqZzNBpd2lBXKdzGslz5ojFx+5nNsu/neXxJ28DmjCpUYuz8SqfgOlDuW8",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
   }
  ],
  "odds": {
@@ -12872,7 +12923,7 @@
     "coins"
    ],
    "place": [
-    "terrace"
+    "noon"
    ]
   },
   "finespin": {
