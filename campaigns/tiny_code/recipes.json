@@ -7157,6 +7157,91 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_bauhaus_268817.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "bauhaus",
+   "seed": 268817,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "look": "symbols",
+    "palette": "swiss",
+    "chars": 135,
+    "lines": 4,
+    "beats": [
+     0.004,
+     51.855
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "symbols",
+    "palette": "swiss",
+    "credit": "end",
+    "songcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqVVNttJDEMQ0qQ3MCZTgOWt4HdbDq4/ms5UvLM7MclQQbGQH5IpijKvdk8Rr9s724diOBw4+cGDEyU7X34PEbaC4E02gRaDw7L3ejhHYz3xzmVrS2XV+iYthQHnA70jAZ51OLktmcAOIyo5jE7YedBridsTW3izedqGsRzU5wxI1HRk3msFQtKhJ/mkXnRNoUePNMFxQu7oQ3eHA1ELPijG4ErnKB2+g0tu85bMUcoaVhdq+0QqaiAzBR+Dd3UjiF6sW2dH7bZFifIysiDh1ix8sg/gBUY07NEr3l1ZoCoMRJLy9KlK0mCqJvIYgwxmdCbYJUwPDNYXmzrtvVeoGgLDloN2soRCpGZKjMC21la3ZHECj/RMN3gEvHu/Gc3b/E46JhOzOtB7TGYKd448/J+imEk8iaN+RLsnna751Sum8akz7ZPpGy6REJGOlJOeWwiM6hG4GKmYihmKo/U11W2PXiT7wagc6Ri0R6Qbt2vxiEBMUZUT/kbJXPVi1tbGGwqJ3/nPY6sA3nj/+gs/somKAlGhtWWxWYIrPPGCJOKyhe8a15KtNe+JiGa3rKDRqqNsReyv1DXHZ6XDsnc1iH+o0Mfpw5FRlxVLrmrjkfc1GFS3au4tmVG2lupt/XxfgahiBBbhz2LdPTW1mG2Z4ifFx3C9ytUrr/QIb7QYftBh/6NDu83nvxeh0JdHeq7n1KH/oMOqRGeu1M7fmI4pPilDs/6Rr1XbBKEpxr1VIju3pBasnoqI3U4i14+m5aqUi1sh5J6S42Ov5/P5/NjTW178FXu+Vb41mHK9sC5dbjxT66DJfoHi6bOgg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s09_bauhaus_773911.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "bauhaus",
+   "seed": 773911,
+   "window": [
+    190.55,
+    199.28
+   ],
+   "plan": {
+    "look": "blocks",
+    "palette": "swiss",
+    "chars": 140,
+    "lines": 5,
+    "beats": [
+     0.333,
+     16.283
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "blocks",
+    "palette": "swiss",
+    "credit": "persistent",
+    "songcard": "off",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNrVlD1PwlAUhv+Lg3Gm/Qcoijtt2eHei6tpSx1MDOEjDk5SrNHRBBwYKw2EGcxtnCE0zpBw+g9a+wWBDn6BCb45w7nJPTf3zZP3AHhyXHAgkuPa0VFTsSxhLKFMJlOroATDMok9X/tIPmeZ5KEnhmHwJXgj1vTB9AcBbAemunaq+w10hSqq5FoVImcfuwNVJEX1gi8TMde5gd5LqoDyAnfUbYdTxtVB02/mFjUnFqWWOaGm9dzUtDuvap7ug5tuUOF37aC3F7+3V/rf+0qyS19RBb7mQ6V+pszf/EcmnQaPjglp0D7MmqiIUQkjmUfjNvT0FC+XeZGNfM2MetaIfNFd8bXGa6RraR3eI17lXEsiKOQlFNXr7/CiO8nrVXla8LI8XvkTUqiu8RKWvMSt83L/jtdqvhqf5Iv7X7wg4AUhr2E15GX2Yezz4kqYwwIahbykNV63aWPX9kacVzxfeJmvH+/D1ga+7C3nqx7LV2wffpmvjX19ABPKwlQ=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.57,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -7411,7 +7496,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "sides": 2,
    "bauhaus": 7,
