@@ -97,6 +97,20 @@
    "title": "Same robot, same room, a different idea of cleaning",
    "at": "2027-01-02T00:00:00+00:00",
    "views": 6684.0
+  },
+  {
+   "id": "igo-ab044a81-f46f-47fa-88b7-1f2c1ad7755e",
+   "style": "poolbot",
+   "title": "A random turn is a plan too. a wet one",
+   "at": "2027-01-02T17:30:00+00:00",
+   "views": 44245.0
+  },
+  {
+   "id": "igo-2604c212-cd28-41db-a58c-ced72ece3666",
+   "style": "sweeper",
+   "title": "Every leaf counts. that is the whole problem",
+   "at": "2027-01-03T00:00:00+00:00",
+   "views": 18957.0
   }
  ]
 }
