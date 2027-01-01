@@ -3830,8 +3830,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-de3317d4-0f5f-4367-9996-50f41def18c0",
+      "post_ids": {
+        "cinema_ig": "igo-de3317d4-0f5f-4367-9996-50f41def18c0"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
