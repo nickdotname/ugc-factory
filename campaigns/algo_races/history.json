@@ -7088,8 +7088,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-de1356d2-5e2f-40cd-8674-39673c9673fe",
+      "post_ids": {
+        "races_ig": "igo-de1356d2-5e2f-40cd-8674-39673c9673fe"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
