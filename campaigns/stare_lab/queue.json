@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:32:28.845709Z",
+  "generated_at": "2027-01-01T09:34:36.917379Z",
   "items": [
     {
       "id": "8a18bfc0-5238-48ba-a949-0e6c9617c439",
@@ -52,61 +52,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "883814dc-085b-4f82-af91-f9c3ee55a79d",
-      "scheduled_for": "2026-12-30T12:37:00-05:00",
-      "rendered_at": "2026-12-30T09:33:40.840663Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-30/883814dc-085b-4f82-af91-f9c3ee55a79d.mp4",
-      "caption": "slow on purpose. the effect needs the whole count\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_48.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.626,
-        "anchor_y": 0.405,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 36000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-199718c0-039f-45eb-ab77-177c28228600",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T14:27:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -387,59 +332,6 @@
       "last_error": null
     },
     {
-      "id": "200249ab-33a8-4df8-99d4-dec8027c3210",
-      "scheduled_for": "2026-12-31T18:07:00-05:00",
-      "rendered_at": "2026-12-31T09:34:00.170415Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-31/200249ab-33a8-4df8-99d4-dec8027c3210.mp4",
-      "caption": "the rim gets bright a moment before the body on one side and a moment after on the other\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
-      "title": null,
-      "parts": {
-        "hook": "hook_25.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.646,
-        "anchor_y": 0.344,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-efecd032-4a97-47d3-89cc-546798d475bb",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T16:17:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "517615d5-9e3a-4b1c-b3ba-466515bb05b9",
       "scheduled_for": "2026-12-31T19:57:00-05:00",
       "rendered_at": "2026-12-30T12:00:51.213427Z",
@@ -550,24 +442,24 @@
       "last_error": null
     },
     {
-      "id": "0982cd4a-22c0-4d24-b4ab-633cbc51a615",
+      "id": "71054e1b-35fe-4b63-ad3d-ab9892033590",
       "scheduled_for": "2027-01-01T12:37:00-05:00",
-      "rendered_at": "2026-12-31T09:34:00.170415Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-31/0982cd4a-22c0-4d24-b4ab-633cbc51a615.mp4",
-      "caption": "tired colour cells go quiet, and the rest paint the opposite\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "rendered_at": "2027-01-01T09:34:36.917379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2027-01-01/71054e1b-35fe-4b63-ad3d-ab9892033590.mp4",
+      "caption": "hold your eyes still long enough and the picture changes without changing\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
       "title": null,
       "parts": {
-        "hook": "hook_50.mp4",
+        "hook": "hook_53.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.328,
-        "anchor_y": 0.385,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -581,25 +473,15 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ba6a6013-d7bc-43e7-a56b-6ee16e79cafb",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T19:57:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -715,26 +597,26 @@
       "last_error": null
     },
     {
-      "id": "408276f9-836f-4882-ac6d-af3ad43f4995",
+      "id": "deea4097-d673-4977-b221-8f16bb41efa2",
       "scheduled_for": "2027-01-01T18:07:00-05:00",
-      "rendered_at": "2026-12-31T09:34:00.170415Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-31/408276f9-836f-4882-ac6d-af3ad43f4995.mp4",
-      "caption": "it is called perpetual motion. two researchers described it in 2018\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "rendered_at": "2027-01-01T09:34:36.917379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2027-01-01/deea4097-d673-4977-b221-8f16bb41efa2.mp4",
+      "caption": "every fish is drawn once and never moved. only the light on its edges changes\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
       "title": null,
       "parts": {
-        "hook": "hook_23.mp4",
+        "hook": "hook_24.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.681,
-        "anchor_y": 0.617,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.534,
+        "anchor_y": 0.615,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -748,42 +630,77 @@
       "variants": {},
       "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0fbcd385-dc39-42ba-91c5-ccd914acff69",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T12:37:00-05:00"
-        }
-      ],
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "fe86b75c-1403-44ea-88bb-240826ecd41b",
+      "id": "1b2a7861-d9a7-4540-918f-9b82464a39e7",
       "scheduled_for": "2027-01-01T19:57:00-05:00",
-      "rendered_at": "2026-12-31T09:34:00.170415Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-31/fe86b75c-1403-44ea-88bb-240826ecd41b.mp4",
-      "caption": "every fish is drawn once and never moved. only the light on its edges changes\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "rendered_at": "2027-01-01T09:34:36.917379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2027-01-01/1b2a7861-d9a7-4540-918f-9b82464a39e7.mp4",
+      "caption": "three equal numbers in every code means grey\n[color afterimage] [stare at the dot] [optical illusion] [negative afterimage]\n🎧 Prologue: Before – @close__quarters #opticalillusion #afterimage #illusion #perception #blender3d",
       "title": null,
       "parts": {
-        "hook": "hook_22.mp4",
+        "hook": "hook_54.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.474,
-        "anchor_y": 0.33,
+        "anchor_x": 0.562,
+        "anchor_y": 0.695,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9119dbb2-5fb7-40aa-87a9-ae297d3b3a7a",
+      "scheduled_for": "2027-01-01T21:47:00-05:00",
+      "rendered_at": "2027-01-01T09:34:36.917379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2027-01-01/9119dbb2-5fb7-40aa-87a9-ae297d3b3a7a.mp4",
+      "caption": "when the stripes go, both sides turn out the same\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_40.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.611,
+        "anchor_y": 0.715,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -792,30 +709,67 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "passage_waiting",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-797301d1-8fba-42fb-9b49-8a6364af3389",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T21:47:00-05:00"
-        }
-      ],
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ac71fdc7-d649-42d3-8c39-b7013acc7209",
+      "scheduled_for": "2027-01-02T12:37:00-05:00",
+      "rendered_at": "2027-01-01T09:34:36.917379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2027-01-01/ac71fdc7-d649-42d3-8c39-b7013acc7209.mp4",
+      "caption": "your eyes average a colour with what lies over it. that is the whole trick\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_55.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.625,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
