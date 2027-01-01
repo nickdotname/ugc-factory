@@ -8,9 +8,9 @@ For each one you want: download the video (the link), post it from @close__quart
 |---|---|---|---|---|---|---|---|---|
 | 1 | algorithm.races | Evil Close Quarters | 42852 |  |  | - | poolbot hotel · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-29/b9554516-ec45-4d47-818f-894267393333.mp4) |
 | 2 | digital.petri.dish | Myth of Sisyphus | 15934 | 0 | 1 | - | satisfy groove · scoop · lagoon · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/cdb633e1-34be-4e3c-8aa0-4b95f28a437f.mp4) |
-| 3 | earth.data.live | Suspended | 1879 | 15 | 1 | - | duel tacos · sweep | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-30/407e0665-485c-4098-9923-0f3f9c349aa1.mp4) |
+| 3 | earth.data.live | Suspended | 1962 | 15 | 1 | - | duel tacos · sweep | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-30/407e0665-485c-4098-9923-0f3f9c349aa1.mp4) |
 | 4 | algorithm.races | Myth of Sisyphus | 6217 |  |  | - | sweeper park · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-29/0636875c-658c-4608-a123-36cf7bfe0432.mp4) |
 | 5 | psychedelic.station | Myth of Sisyphus | 1332 | 3 | 6 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-29/62c9805b-0330-49f5-a384-57cbc6836028.mp4) |
-| 6 | psychedelic.station | Suspended | 214 | 7 | 0 | - | tripintro casket · teal | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-30/b0cdf7e0-094e-4470-9441-f830437e7846.mp4) |
-| 7 | glitch.archive.exe | Epilogue: Dismissal | 882 | 5 | 2 | - | bytes bootprint | [mp4](https://factory.nickbenak.com/v/render-glitch_archive-2026-12-30/8251f9a2-80a2-4a23-8e4a-e7512a03dddf.mp4) |
+| 6 | glitch.archive.exe | Epilogue: Dismissal | 1051 | 5 | 2 | - | bytes bootprint | [mp4](https://factory.nickbenak.com/v/render-glitch_archive-2026-12-30/8251f9a2-80a2-4a23-8e4a-e7512a03dddf.mp4) |
+| 7 | psychedelic.station | Suspended | 214 | 7 | 0 | - | tripintro casket · teal | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-30/b0cdf7e0-094e-4470-9441-f830437e7846.mp4) |
 | 8 | algorithm.races | Prologue: Before | 4401 |  |  | - | poolbot bench · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-31/86d48e2e-ba73-4309-a724-87df6229effe.mp4) |
