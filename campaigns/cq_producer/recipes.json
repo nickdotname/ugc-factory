@@ -25940,6 +25940,141 @@
    },
    "lyrics_proven": false,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "talk",
+   "file": "talk_s04_breakdown_693423.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 693423,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "caption": "Talk in five rooms.",
+    "window": [
+     80.04,
+     101.68
+    ],
+    "parts": [],
+    "hits": "project",
+    "mode": "room",
+    "sections": [
+     [
+      "IN THE CAR",
+      0.0,
+      3.93
+     ],
+     [
+      "THROUGH THE WALL",
+      3.93,
+      7.87
+     ],
+     [
+      "CLUB SYSTEM",
+      7.87,
+      11.8
+     ],
+     [
+      "PHONE SPEAKER",
+      11.8,
+      15.73
+     ],
+     [
+      "AS MIXED",
+      15.73,
+      21.6
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "dusk",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlEFSwzAMRa2eIFIukMg5QG23DMumcfZsYMMaNtwKLopkO22SGaYwFKrRuLKUunr1V4yZ2YaZ7WmHXYyH0w6qCkxxqYkRtiQfktGAra5NjslzqmrMw/3L4DQ2aKXgPWOLBiF/HSuCFuR8Pbms2kmIMfRkrmJrrjE+wImrEGU7M6pDBTzc8SFvpU/LfW2QchUbSg6m2ZhWqqRBowH5jhxBQ8sD5beJw065qptz7edc5OxlLkk6i9uLXHBtroUOcQ7Spq7Sfw5tTa7WDp0GfOwW3peA+o686NCyU5cndZsCdGsuUajvQhDB/s19jQ9nLqjw/GS5pqkfJDu80rY0hhzfPh5TXsfQHkcRGxaruZdZS+OJ0wzimgsoWK9ubs/1NOd6fh+XXPgdLvgvri91OE1EegeqGtOqitKM3fkhCYxtcFbaCxJLXtcs2roQTb6erw3HIYQjz0Ybbs/V7TnouAmXd3XIXM2vuX5yd58C/lgM",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "suspended",
+   "file": "suspended_s06_breakdown_719767.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 719767,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "Suspended, the voice over each part.",
+    "window": [
+     72.36,
+     87.74
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS"
+    ],
+    "hits": "stems",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + BASS",
+      0.0,
+      4.6
+     ],
+     [
+      "VOCALS + DRUMS",
+      4.6,
+      9.23
+     ],
+     [
+      "FULL MIX",
+      9.23,
+      15.4
+     ]
+    ],
+    "lift_db": {
+     "G0": 2.4,
+     "G1": -2.2
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "mint",
+    "look": "foamroom",
+    "order": "bass-drums-vocals",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNq91M1r1EAUAPBE/LjuRAoeN5P13uajnt3MZE+i1EzSo1+ZWSl6ssm2eBHEZHt2aWvRkwot1ZuiLXi0aAv+AbYWL4pgt3hR9OD6JtldelBUcH0E9m0GMvN7M28UZU+oGrYsyzSwqcE/bBPiE0IoHpaDJaQqKtKxpusaJIqqogrld2vuKTUfRZbvuYGAryDIRwVLZqKzCGOMhgivxxtrDaQheNwTK69fbX1/i2QcxsRjsRDF/PKNrull+Q2Y2DqOlH8Sf+DCxWju0o/Wsufj/pnCpZGo5if1rutYnTeX02uFi6ZT2daHhcLln2y3dzudT4XLiEKRNrOuS9Nk3cqKbtiWZViujcoDcdG+S0UarLDcLWBldNJxCS6rqKQo+7ldJcYIlrmiUC+pXyekiqX9AHvzfpEy39QRKiE+sZqIyDJ1DKIhP2C+bcoUqbDbukxKSg9oGCasBPffDMyFYSJN77qccNa7EBnDuetgQk8zp2r1XOl0K6JjuetQY/fbupiMCtf8nZ2l5iyp5q4jNxrxJK2ahQuKhnV94K6R37nG5/a4UuozZ6znCtKZFu+5sg644p7r4c7SzFzflSVx34WlC/83Vx65a590YV2ef2htmrts4vCbHmGJdLm25ToWC4Mwm27xgAdMTDORdb6uC4CJ6OV9UewXn5h/+mD14xNwTVLiEkojwXGxXyg/j2XpguaCleQuVSnBMxiXKuupSZcB92HFi6G/DJuKe+Ouz2zIobxwH7KQB1n9CqOBYI0FHifbX+ZoAL98c62ZXN1IBOeXVtafbX1/F3HmE9fyQ55ONbr9BZHfGz9zqYNxafKcwOWRd5/hRJWqZdhe8vgiOSdRhmkQ3yNRaDtx7TwhoeBTy2mL334UE0+62i8WeH2RBYxf3tzcbnc+RwxUth3VG4u35rsoBHXD+Feuv9myHzLeDbg=",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
