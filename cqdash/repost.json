@@ -28,8 +28,8 @@
    "what": "dreamer · tv · room · violet · echo",
    "posted": "2026-12-30T19:36:53.642031Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-28/38ba6b36-5ee9-47ae-be6e-17f512495466.mp4",
-   "score": 335.8,
-   "views": 1580,
+   "score": 335.9,
+   "views": 1586,
    "shares": 37,
    "saves": 6
   },
@@ -50,8 +50,8 @@
    "what": "color · stone · desert · silver · george",
    "posted": "2026-12-30T22:56:48.019974Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-29/df66ccef-285b-42d3-9706-681b2046c24d.mp4",
-   "score": 223.9,
-   "views": 1595,
+   "score": 224.0,
+   "views": 1604,
    "shares": 25,
    "saves": 2
   },
@@ -68,6 +68,16 @@
    "saves": 16
   },
   {
+   "handle": "8bit.tests",
+   "song": "Won't Be the Same Again",
+   "style": null,
+   "what": null,
+   "posted": "2026-12-31T02:33:13.187960Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/0562941a-0fce-4268-9581-1932b66c303b.mp4",
+   "score": 64.4,
+   "views": 6444
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Prologue: Before",
    "style": "spirit",
@@ -78,16 +88,6 @@
    "views": 728,
    "shares": 7,
    "saves": 0
-  },
-  {
-   "handle": "8bit.tests",
-   "song": "Won't Be the Same Again",
-   "style": null,
-   "what": null,
-   "posted": "2026-12-31T02:33:13.187960Z",
-   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/0562941a-0fce-4268-9581-1932b66c303b.mp4",
-   "score": 60.1,
-   "views": 6005
   }
  ]
 }
