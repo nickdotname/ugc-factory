@@ -11623,6 +11623,118 @@
    },
    "lyrics_proven": false,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s04_crush_425077.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "crush",
+   "seed": 425077,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "t0": 14.968400000000003,
+    "land": 19.4,
+    "who": "octopus",
+    "blows": 15,
+    "gravity": 1600,
+    "split": 2.5,
+    "tally": [
+     1,
+     1,
+     2,
+     3,
+     5,
+     6,
+     9,
+     16,
+     27,
+     51,
+     92,
+     169,
+     314,
+     591,
+     1023
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "who": "octopus",
+    "palette": "ember",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNq1lEFPE0EUgGe2FT3OW4qJnjqzFc87s7WJJ+nOlnjwQHYXarSJpFtoIXggooAeLYnIxUTKP/DOAcMPICbe/Qn4P3zTbbdF7IEIe9i8mdmZnW++94aQSw+F8ZYsjmKwBbD0G6qUwx3HdymhREmbAeGOUC4RQoRzhFHiV23hqGrVxpjlhFRKlcvhghkKI0+50Npud3fXkna9tQzkVhB1OkdHS1ErwOVZoRzFgdYeG2zJzGLk/56rcKmUy6Xmv9iJXCWFcRP3bwFyARB2p25GpxHMYRbtfaEs7xiuN17zxYeq9gZczzu9o3nEMVx5T8dxFF0rlyXGW/rJJC4l1ZALN2ykOIZrNkB3pjkTIFfUF2QchUpV6lKaEwjnlwzXTqe7j746KVeS+sq4gkDfJNfKq4m+xJgvABj4chzkai33fZU8DgTu7aA1Pu0pz+CfHhNe8ga+Xh5UAy/Lw94oD70ojq83D1lOARvlZGsBJvnynQu+ID/wJQXIgqseBKKkkwUibeAASaLRl6+4z5msDH19fp+021ke/l1f1+oLk0dkNZVT77bif3OVI13WQy7BZ1wOqS/BbdjbBG4L9CUQ6v6+RF8Fhb5Q3M9jk2aZr1CP+7rB+uI2H/nKy7c+H3i0iFsQrm3WZzk4fLby+/XqtxCYxQ7n1Vmjdtbxu5KFs/Jro3a+Ufu4KKsPo+bjAOPz9Th85CeV4GQj+NWIv6/oREFvbfXHwe7JzmqvydnteG99+/TTYrce4/p8SnefbnVrmtP018AtuBIXZ3g/22Yu0PQ957A5LHzW3/8U37zL8fxNjCdmMZadXnaGOXOTo6y06aLS9N6g1AwBKdpQ7PfwtN+i2INb7cfmXYThajDykvaQzBdc8kUvls/FwT9pZ65O",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_49.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_crush_302189.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "crush",
+   "seed": 302189,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 20.8829,
+    "land": 19.4,
+    "who": "octopus",
+    "blows": 17,
+    "gravity": 2400,
+    "split": 2.25,
+    "tally": [
+     1,
+     1,
+     2,
+     3,
+     4,
+     8,
+     12,
+     16,
+     24,
+     44,
+     70,
+     114,
+     180,
+     290,
+     512,
+     893,
+     1023
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "who": "octopus",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqtlE1PFDEYx9sx4dynA8R4mnYWEz2x80JU4mHZ2fElMXGZmSXeBHaAYb1IeNmNeJEsCOoN3bsH2MjNhIh4R1c/gF/HdrsDo8a3uJPn0KfTp+2v/3+L0E8fptnMHsVpPwZuAsOqbRdNbpt2ARBgu0AJYEKpV8Cc62QwN+HlRMptB5gWlGWA6dhejrkuGXFZLicK4xV3702t2XTjhxQN+WGStFpTYVxCBJFBN4wqXugSIleTk4sg6L++f+fyJvUul+6VMb/oE9AI08iwL7iq01i2GQ5nHftmwmzOmJa/siAKVxpJc6dWrS+ccW0JLl9xeZEf9pdL49nMu/vXegG1lV6UVmdoqhcOAjMoY5aTeglYMjImBJV6LbuSK1Z6leJFodeNlMvx+q7X91xz93/JZTmO4grKNM9pymUKvarT2ikXu5wYLOXS9ZdPhFEd5cNq7dFk1OOqJsmrH33o9JELKM96cm6G/0Yvpyy5imV1v3TFJZzW5TK54zCGyaWEnHJRff81zXCtT0Rn96vL1fNhGPdZL27a3EiTc85Ws5Th4j0u4T1/Po79ng8FoyUxi4rLNFeWTMZN9W5YVxuMUylu9zE5ekvF06F8OPvgeRBnuTI+rFTCaj+5GAWWzkAG2NJQLzN0KAzzgg4GIGOI7S9s1uurexEYg/Cp0altthafdo6WYWP8y+O99nazvX7wYeNadPyxE1VKlanOwedwd3z72bv39bX2znFjd4yd3Jtvv1hrbc+f+Cx/ITi8s/q1Fh7eDvKA8ueLh9eXT24VxbEhjJgOeR0YpLvC6I+I8hAIwkTKwQx5MpYJeYJATojRAJsZZmoYIcJpoM5NtqEXspClqRwjQlNvIHT7QbY14LYcwNUvao6qEo0xyi0bpbNZdkQNLO6CaXHGi2NlsaTYFYgxpuXRHpt0DjXg1EhZKQEk9jfs9svS",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
