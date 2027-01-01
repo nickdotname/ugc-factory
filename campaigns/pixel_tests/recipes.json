@@ -10634,6 +10634,138 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_kickgame_104428.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "kickgame",
+   "seed": 104428,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     13,
+     64,
+     116,
+     129,
+     154,
+     168,
+     206,
+     231,
+     251,
+     270,
+     289,
+     315,
+     334,
+     354
+    ],
+    "final": 373,
+    "traps": [],
+    "levels": [
+     0.0,
+     3.763,
+     7.191
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "plug",
+    "crowd": "robots",
+    "speed": "steady",
+    "palette": "crystal",
+    "duo": "none",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "print": "eNq9lMFu1DAQhpN9goz9AngcJI7EdhC90djZM5CkaS8ckOPVcoXdPkClConjXoDn4CF4LGx3C9lttuoiaDJKnLGj+T/99iRZmowjJQA+IEnCZ+ecaaR5nYQpqqT2t7iZYgwgRJr41U/SLP4eMkiRQVhPKDCCBQFEnw8DRpjkQoQ8EC41R2WE5LLCrh5q186HobZn1ti6X/ab7uKrs+0lEZz7qoqLiuOrNIPbK1bMIAUfexR3Y8uVHsuVjLgiFMKxXGu7w3UVucxjcwVtSP5wwQ5XyPzm4pLtcPERl57kUoGrHnOh59KTXPAgLng4l0fY8Ssb++Xf+K/90v/Fr2zLJcOUB/Iig+xpvxJCxucLD3Id9mvT7ftVPQ7XTRzYh+O+wTke6VfZLxebfb/kPVww3nJ/xcWnuY7ph/ecr9WtXxeLjT9fi7Ff+1ywpZjkAjaDYgaMxmfYPKwgrKAJzDI2M2dO1J14HpeVRnoNAsM4Ng3m+0ZUi9GCjFEvXr60RcXbUwLPrFdkdb5+91OfUlthczJg6b5cGTyxjaxbo8r62hjZtipwXbu5W3er3ppBnX/4/MMtv39bfbrkWulhLrvS2F6+IaCeNh9zJqh6X/qion4hKopizn1FnldNDsjzt+UvYIvr3w==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_kickgame_588571.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "kickgame",
+   "seed": 588571,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     22,
+     111,
+     177,
+     201,
+     222,
+     250,
+     284,
+     351,
+     377,
+     389,
+     400,
+     438,
+     456,
+     467,
+     484,
+     505,
+     517,
+     528
+    ],
+    "final": 556,
+    "traps": [
+     311,
+     322,
+     367,
+     411,
+     544
+    ],
+    "levels": [
+     0.0,
+     3.541,
+     9.467
+    ],
+    "half_time": true
+   },
+   "knobs": {
+    "device": "switch",
+    "crowd": "robots",
+    "speed": "rush",
+    "palette": "aurora",
+    "duo": "santa",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq9lEtu2zAQhsWeQEPnADYpdF2JdNaxTLpIV04sSvY2lqgeILKD7oIiQICuCrTwZbrrtofqUI/YhZ0UgeEQA2I4Ion59A/H84jne90gIqQEGPFdkPg0taWaCT0lBChwif5YCBhQNIYzY+gQdD5QrjN0aIjBHu5cf+cs6gHjLESnnkN3aiB4FHFwPse7uOAMp4hLmZnMFg+ZtknycWkWj48/0mpTzCZzCNitSvlMipjT0Id2+C7H1nDpIMBzS/epZvmXq0614QJqV47LXFEP76u5lJDQr1lCjmlvuSblLtfq/niurNrYHa5hx+UDOczljDS573GNUC/a7h4wY62eKTUF8sQ1FqgjqSU7vV72sF4vcXn/43IsxpYa9ZpihHZ6iYaFdlzwaq7eEXXodVzwmjoE2XJBg5Y6LmWmZFuHUpA+NO+rsVNwFS9zwQEub8sF+1yNXsRvdKWol1liHW77Bur1llzJPhd5nst/jqvph09cgH1Du37o5AOu237Yp8dx8VNx7eqFTaDf7QC6vsez4uyCev13vXiibcl1Glz0aHwuK6PGQ3kt2WhIRwGNOUe7CmgYYGTy7c/ZzZCNuJrnPP3y63em73KhdI6X3Gp5PczHMrnMI1ksvipxmSexTMZSm5WcKeeotCjL4mGuS2RJ8k/ru5+fV5tVki6YFJVJVTHRSyEiYBR/GC8qw4Ko7V7vS3sDERZRXUeoBQb/AgsWFKc=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
