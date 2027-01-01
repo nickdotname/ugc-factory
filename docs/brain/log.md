@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-31: PIZZA back to the simple version everywhere (`pizza-cq` window closed): Dylan texted PIZZA to @close__quarters and nothing came back, and its button opened a web page instead of the chat.
 - 2026-12-31: PIZZA goes through @close__quarters on every pizza post, not only the 8 pm road video (`cqdm/rules.json`, `pizza-cq`): Dylan tested an older post and got the simple version.
 - 2026-12-30: @close__quarters connected for DMs; on Thursday's road video it sends the prompts itself and really checks the follow (`pizza-cq`, `via`).
 - 2026-12-30: voices: the show's reserve goes from 620 to 150 credits a day (`SHOW_DAY`, studio/cast.py): it had blocked every other page with 14,307 credits left (Dylan).
