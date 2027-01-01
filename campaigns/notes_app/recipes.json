@@ -3050,6 +3050,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_notes_107629.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "notes",
+   "seed": 107629,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "yeah",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n180",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNrtzysOwkAQxnGJYitxxSHpEUZVjwFdAX4TwDcpG3QJLwsFfIEjcAESTkAwFBSvfXQhoZRbkHXzy+QTfyaRKZxr2L5gn90Shwq+fAPLOUhh84Jtfncl/MgEtgV0FUTaWQvsCMjpRLrckd5Y0VFKlxpWHBsCJ8ofKWelrSbHnqTjlC60FT+xyb+rIC3HmtR/lM5Mk/jouc9sCIGypxdSuXsux+zVP5Ppwc9Y4xAkdngmhatfeWBDVvsJCXd+6UZdDq2THSZFZrpMl+kyXabrr7s+6QLkrg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3102,7 +3141,6 @@
     "n183",
     "n184",
     "n185",
-    "n186",
     "n188",
     "n189",
     "n190",
@@ -3162,7 +3200,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "notes": null
   },
