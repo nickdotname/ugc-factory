@@ -8420,8 +8420,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-974d9d92-8a48-489d-a150-04dbdeb1e400",
+      "post_ids": {
+        "ascii_ig": "igo-974d9d92-8a48-489d-a150-04dbdeb1e400"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
