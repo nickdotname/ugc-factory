@@ -4721,6 +4721,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_madeof_944035.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "madeof",
+   "seed": 944035,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 155.9249,
+    "land": 11.9,
+    "work": "wave",
+    "grains": 359600,
+    "shares": {
+     "tan": 39.3,
+     "cream": 20.3,
+     "pale teal": 17.0,
+     "brown": 6.9,
+     "blue": 16.5
+    },
+    "lift": 2.6
+   },
+   "knobs": {
+    "work": "wave",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqVlM1y4kYUhZ8hNePsESbZC09mZksL25Mt3SBmttyWIGtu85NlohYh66h5glH7Ccbk5XJaMjZUUqkydUt19QPcT+fco5TSY1L4DGUyVDrlw84ajSsJjcnMrUMZVmnxsK2P++q4/erX1v36ePhNP+y/HfdfveFd6bLtt7/39XFXGa2zRX3YVG5elTmXm3pnOcvtyjArqSdspkubLY1W6J0ht2KryWbkS5wurZacs/xo5QcO9Z5Et/NccTfqvI3j6z6q8yYS1/F5jXDsPfXq+dNwqTFZrZvTwMUL5zGWkvKWbF74DapyrPTn6mjNw77yG8tjOuzqw7Z+3FSeSU8snrHzwuXh1tHSinWZmSwjkxHds50WNmc0Ji3KeWEzNiRxy7EsecYTknfEIwwfx11URLey341EN8IRF0e9WL4TKNH2vQGqZZE90dx6BZcKXFy3XDpweWb0LVe5smpRgasG15h1DpULlzFuGSjF2mgeTwg/SCkzuFKmW4I3ylVRNlyspYd2hjgjdTejO8Js/S4q4ltZk2jFit9CEfHMBXVGvcHopBH6/+WiC6611Scuf861Yr8FV4Hh641VX05cKbjYLaBX4LKLCkaFKBBCjxVkKqbLKl3i3elJMGFpwJXAhw+WShMMSeBK4v51Mzm4xtKT0KMoBtrVoOFK5E1fdFuu+JJrIG+euM73S03YryxT4Aq7MHdu4dzKhOuNOjjWOZtFVZJ6bLgwM5D5l8AFWJNzYGn7jPhzBeECY8PFafBhNV1y4IJeoSxJKHU8cXG6xPChGjRA+ZkYj2IZd+LvpfhxlryT0CWYs9fiNJvVcp16GKZehMJfJ5/QWLcOLrKUoPcb5/+o6nkhfy58Oy30mgm+JzfHmy+Ke07eL3lqEREYSSUJJNBTi/V3TPIT5hUe7+mj5ZmgoRA/SJXEcij6QYsOBoC1+t1ORjK6Ekn03Y3ox1c0HHTsWEZv+lHUafwmWhWa4V+W6BzqyZZt032VD2HCv9rcKMG4Ctr5daHT4rCuypaa8ZhFH/YrL6BIODVc5tZQMJ6+W/IEJmyyd0Lt22D14kPIqoIJX3wY1gp0USf4EPt13XC90och58vznA9xHXL+Htt0mfO/n+X8rsn5P5Hz+K7Wi9r/K+fNRc4j289yPrvMeURik/ChfpJNwkfnOQ9kgD/nvPyvnP8HkPaLUg==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -5674,7 +5716,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "madeof": 9,
    "spot": null,
