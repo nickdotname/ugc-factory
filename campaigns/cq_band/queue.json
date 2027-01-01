@@ -91,7 +91,17 @@
       "first_comment": "🎧 Fixation, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "wait for the living room\nFixation – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Fixation — Close Quarters · EDUCATION"
       },
@@ -136,12 +146,22 @@
       "first_comment": "Prologue: Before is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2027-01-02T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "every word is a sign. keep driving\n\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
