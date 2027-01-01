@@ -19,7 +19,8 @@ Everything about the Close Quarters engine (accounts, renderers, the nightly stu
   emails or phone numbers anywhere in it (the dashboard's allow-list lives only in Cloudflare Access).
 - **Close Quarters and Clubs stay separate.** The `clubs` campaign is Clubs' own and is blocked from every Close
   Quarters account; the dashboard filters it out (`scripts/dash_data.py`, `NOT_CQ`).
-- **Band photos and footage only on @close__quarters and @dylancantor23.** Niche accounts never show the band, with
+- **Band photos and footage only on @close__quarters and @dylancantor23.** (@the.loose.change, Dylan 2027-01-01: the
+  game-style story films where the two characters wear the band's real faces, regular and trial; their photos never go in this repo.) Niche accounts never show the band, with
   one exception (Dylan, 2026-12-07): band footage and covers **processed until nobody is recognisable** may appear on
   @ascii.cinema.tty (as ASCII art, `cover` style) and @glitch.archive.exe (as a heavy datamosh/pixel blocks, glitch
   `source: band`), at most ~1 in 4 of that page's posts (`cap:` in `studio/nightly.yaml`). Never real photos or
