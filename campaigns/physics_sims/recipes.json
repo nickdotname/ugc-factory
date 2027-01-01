@@ -11507,6 +11507,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "talk",
+   "file": "talk_s01_physics_111152.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "physics",
+   "seed": 111152,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "short",
+    "hook": "ask",
+    "duo": "elf",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrNlEFSwzAMRa2cQF/hALHcA9R2u29Jhz0MAxfg/mdAckwoncIOimaafkW2o2fJDuEnQ6pm4MUhCMDkmuAW7ecxMDARMZkHnzXkOmByHRi5vOYJPogCdIQOiB6KNisKJsS2vi0W0LXZvDudDuGX7AuXuYJVMxGi4bX3kKgSLUnnojLvWYa8JRCzjPsMe7JzUc7+l4+EBhLrmI+ycvGtuFYs6jVauVx3rmDasKVxhcbDEGpckofH+yR54ZIyb2R7Cy6vkJxzdd25cI3LknfXuNhbU57VGuyDa5c9tHAxak7nXOFGXKIqUz9fGhOipuxgGtUKZMmrnSm4ZnetNdVrZwl71yqQwt1DtClItmbaUpCx7UBrjVIlYnPA8q26O9XtH3G1RJd6sbaX2mKuDYRdtA33PvQSSGylda4wRDuOdvmkp5fx6HUpfRZ5/hSKeL0KVq76v7hwycVot+jCZV1a3zalGBf6DjTA4FwsxtW/Vffz/Gtcl5ghfJ61fvevTzob2Ll6jvDkP+I99DnyG9O005VrUC3paj5XdFvyHUI1PZo=",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "suspended",
+   "file": "suspended_s01_physics_40845.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "physics",
+   "seed": 40845,
+   "window": [
+    14.29,
+    28.14
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "rainbow",
+    "trail": "ribbon",
+    "hook": "none",
+    "duo": "none",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrFlEFy2zAMRUnlAgQYZ7oUQDXZGmS8ryVN9k3rG8Q+Ss7dT0p20mXaGZsbARQJ4eEDcu4LK0gX+sX0JMqitPVwyChXB64LpPow/RrgaCDPScaNjVFYfCBWJrnHSQ7BIYLGdqvFJIkskdb4rsy76Ye7zgp05vJnLlu4dLq36cxVoshGC9HCRRuVwRqX6re345wLkEO9NQ/7pRqtUIklLYW6NlfVy696mSbLK1fOx+/jaRgXroMQ53KSptfj6+Ft0s2YxDtKp92LENVX4FI97l6PmhuXa1z8wVWer8t11suaXv3KVaIVzo2LZ4NSVNBs5OPT++H3OPHSh2lOio6dFy7ROdksf+vV30ovd9GLLlymLuCx9iGF6qk1vYRkMxFjdnw9QJ4i5/3KhZP0MV+J7TPXbfRS5IBMWtswGImQGleuyIzRgpdAEc0H/CuA00OvQQ2YZdpHV+crMsZOqMVEoYby8x/mK/w3lpccZf2uXwyxroauWJCD8paQPyh68tPDe8k1f7gZpByDVMZwJ9ARLIIiRFBVowa0TqiTT1zlJvPVLzs1jakYUsJbQ6rK45BnAw5hxyFzGB0531WcqOEOvq99CDQma0abLz8JXfowP+/y9lJRav3whfUHKFpUQQ==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.83,
+    "bass": 0.39,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
@@ -12124,7 +12198,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "allowed": {
    "sides": null,
    "tubes": 3,
@@ -12138,7 +12212,7 @@
    "crush": 3,
    "escape": null,
    "burst": null,
-   "smash": null
+   "smash": 4
   },
   "subjects": {
    "sides": 2,
@@ -12150,10 +12224,10 @@
    "stopit": null,
    "marble": 10,
    "smoke": 3,
-   "crush": 0,
+   "crush": 3,
    "escape": 3,
    "burst": null,
-   "smash": null
+   "smash": 4
   },
   "extra": [
    "burst",
@@ -12167,7 +12241,6 @@
    "burst",
    "fluid",
    "physics",
-   "smash",
    "stopit"
   ]
  }
