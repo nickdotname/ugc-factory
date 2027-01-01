@@ -95,9 +95,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fe5d0f70-0dd8-4afb-bca7-8253a3d6ff0d",
           "last_error": null,
           "scheduled_for": "2027-01-02T18:20:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "wait for the living room\nFixation – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Fixation — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
