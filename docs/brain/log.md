@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2027-01-01: the dashboard shows Clean Up downloads (Apple's daily report) and the game links sent by DM. [[dashboard]]
 - 2026-12-31: @algorithm.races window, pool, street sweeper and harvest videos offer the game too (`ask.also`), trials included (Dylan: "do for all of those").
 - 2026-12-31: PIZZA back to the simple version everywhere (`pizza-cq` window closed): Dylan texted PIZZA to @close__quarters and nothing came back, and its button opened a web page instead of the chat.
 - 2026-12-31: PIZZA goes through @close__quarters on every pizza post, not only the 8 pm road video (`cqdm/rules.json`, `pizza-cq`): Dylan tested an older post and got the simple version.
