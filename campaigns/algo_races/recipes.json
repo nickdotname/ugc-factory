@@ -8738,6 +8738,102 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "fixation",
+   "file": "fixation_s02_mower_622127.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "mower",
+   "seed": 622127,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "t0": 80.3,
+    "land": 12.8,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 409,
+    "at_the_line": {
+     "rows": 1.0,
+     "spiral": 0.528,
+     "nearest": 0.985,
+     "greedy": 0.998
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "pool",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrF1L+P0zAUB3D1P6AJ7DQ2urmxXQYm4sbpnJ8uuqlp014Yk2uRwpYC/0A7MJN2oOsdQnTm/+KluVwDp0M6AUV6eoMdJd+PXuzWo3brvlKJ6XlQnk1aKn+mGxjzvq4jRCIvlePEF9BTqhmWu7O4bdHdLHUwDi2WCzoSLLd0nSKDEQcTTrEzd0OB7Ehc9pCDqR14O2kmPtvJcUhxOpgsAxoOxqkkhsBhwBJBQ0FTSKJ0NK2jKU/vj/qguuOi9I5rshTElt5eOiG4LtJk0CtiURxciWy66MGFw6n/zqKQ+eCC95jgSkpXBK701hWbp3Mx2u9DJ7x0RcXMT+NoXbmycQKuYcorl/UgV1q6hvNVwPJBtJHcEM8LcElRZN7yX7uYblcuE1z++u18U7qmm6YrrucFrqBXNF0MXH5SuWT5o9rZZCf95czcZ5c5Pbt+NV9J88YVW1endpHatbielq5t7QqbLlG7GLJ7R9cqFnnDtR/+4rKuXr/f3rjEKvNP6qKET6NN6QrW2WIraAIJb12y6SK2iWzRdJk/uS5qFzvbDCvXhy9HV/Bduslfd7UPLs/1+py0VbenO4Jz+ICiaG8OLsFsTAz0ZHmefD2P8s+6R/XuUMDRWM1efPrIRkh1YFhQPgs9TSfaS6x0CeJYM5DWpVofaQbTPKYbSClX8OMR4w6GLQRPGjBruGz/jwsdXd909/euMnnlUgHSweBS4ABOFtSuXEitXcqfun4A+qF2Ng==",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s02_mower_433345.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "mower",
+   "seed": 433345,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 27.04,
+    "land": 13.87,
+    "winner": "edges",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 431,
+    "at_the_line": {
+     "edges": 1.0,
+     "nearest": 0.996,
+     "rows": 0.993,
+     "bounce": 0.429
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "campsite",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrF1E9vmzAUAHDlGwy6fYCA02rqCexHpeUUsE213aAh5GqmbUmOzmVNb460w3YrUj9AI233cWk/3R6GNbnsjya1k54sZPPg/XjGg2fO4FdxRMV0ijHN6MAJSZgwSqkfUp/CqZGkEq9MwSoexgWpUpq1I2hCKlwCoiSryiAcJTnQhJGYkZyMqojlAvCGnNP4K1PSz25ASS9us5i2WVp4MebOucbnLIUeOEPP89xhG4PfVPv3cehykyjmnQvH8k2Nr25d0U7AtneN9ILr0taDFSK5DBH1ZxfmRlG95L1L0uoczKJ3mUd3JW9FsnfNoloeulj14ErZWjI1AzOzLmFdgrYuaV1FtOVU3ckaRTdQbXh1ftZsepcpn97FKMcvb12lbF2XsnVthGldJ7vWJXcoQhdOzh76NVLogmMzhzW6FoCu6i5tWldk/r+LJ4L1ro2si3Hdu4q6ZPr9Wedq5mDSqH5wtT0aKfD3rg9dv366ljyLTvauGdOrtFldPJELDlzR2OxdbP2l2KFrk1pXal1nzdV07yqgEp0r2h66sFN7l6hTZvtlXVeP5nJcWlxYV973S+YJ92PmU2ld6evrj7IWbLu6/Txf68u0WSaqd8ndkpvI6/Yh0jArhmNdwpqDKkFTmn0DPCtU54Lj3YbjGask0SmtlrJZcLxWC6afxEUpCX0v7FwAk3cj5T+3Lp3jLgIv6FxAM/Amvtv/X9wPfTd0j3Am4C8NdwPXGSZuQF5kn0hG3KHrTogTTE+/39OJ7wTEjXHpfnxbeMG/uX4Axo5oaQ==",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
@@ -9256,6 +9352,7 @@
     "bounce+edges+greedy+rows",
     "bounce+edges+greedy+spiral",
     "bounce+edges+nearest+rows",
+    "bounce+edges+nearest+spiral",
     "bounce+edges+rows+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
