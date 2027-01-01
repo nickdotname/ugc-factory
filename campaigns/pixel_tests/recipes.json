@@ -10490,6 +10490,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s04_oddscene_785447.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "oddscene",
+   "seed": 785447,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "one sushi is still alive",
+    "answer": "the salmon that starts in row 3",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "sushi",
+    "colour": "maple",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNq1lEFy00AQRQ+TK7CgyDYUFPv4Bp6RFZNl92hk2ISabsnZUaWebL1A8pYFmCOEI/gInII/cqBYZoGrplSyPBr17/f7715dfP1n7V6+vntzdff2xe7yYvfq4u7t1eeXV5/e4Z7GmseaxhWN6+SCSBdypxLENkNuZGold4m848D4eVrHmJbLBVfBGpZejjUfok51+UuD5F4tiGeXbgaLYsHhtLzVHxvL2B9EcY1qUjnnrr1TDvnDePy7Pn75dfvlcT38XA+Pt+X+37V7ri6ISlOU7zVN65SWPgS2TrOG/camVg+d7gMZOymKOM9VHWsjv7j2ibpg23y8kX0/TGhCZOmcdazkU0Xa2kOnE1QwP8STLimtCCytJqGFW1CFV/QMuqjAqmWMhZc2zjFLU5Dl+2GKikpkBTnz1yENHFcAJMREQOa9bOUIRYAV5U/Z4qpyldZyj6PKQ1rZiRcWaOITYblYwgaMNp6DVyEFZJD2fZ1QzOCch4rYHe6H2Vc0RVNle4JFxYc3mcRLcNeOOEJmIX7iNaow+aFC5Zq3Bi4TGgI3MkOXnYQ3xCHBgeSZuzDqOXSRQVec52uTchcghFxBdrjHBEha8b6RUfGEFRZdzfPVCrxEQcgtXG1HiCqwGFfBs8ZhJ4jb1jTohHHTIvkPL0wccDsYlYLHsSLp/+u6pG+1HODDeb5y/yAq4h0CBD6UinO0aauTMofSaj3lRi2pCaVodsvZlocIJwNZ1hUKxs6MFkk7uDlGDr3m/smHNlsR3saRJWWkgiHPkRvwocWnPJS+JAZYIAHzZoBtpkYPW2QXu6o4MM8Td2xgK29NIGaqi64cqSAD6wrawx6wAnNrhrhr1PrixqJrbg6ORQpRB12eiK4rZ+/PkBvtnBt10RVCSQyD6xDO6xJfyOfHDuPF6aTrxKvihSPqg6EF0aBrvJGpQxOojE98yFoy0LUDwhP4Mly9zWW+Sp7wPGIBcYG2uOWibHg2r98Qtm9i",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -10794,9 +10829,9 @@
     "sushi"
    ],
    "colour": [
-    "peach",
-    "mint",
-    "sky"
+    "maple",
+    "black",
+    "jade"
    ],
    "credit": [
     "persistent",
