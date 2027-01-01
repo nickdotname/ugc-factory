@@ -468,7 +468,12 @@
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
     "bounce+nearest+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral",
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral"
    ]
   },
   "sweeper": {
@@ -8967,6 +8972,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_poolbot_712151.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "poolbot",
+   "seed": 712151,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.3,
+    "land": 12.03,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 415,
+    "at_the_line": {
+     "edges": 1.0,
+     "spiral": 0.68,
+     "greedy": 0.994,
+     "bounce": 0.73
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "spa",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq91D1v00AYwHHlG7QpX6Bxwh77fIGR2OerWO3z21gntpOxzktDx6R5aToBJU3CRlupIt5aBDSZaIqEBBOtxMwX4Wy3CQGBYGil5wPc7/73XGxpOfaniXOIqEghZJ2LLXP3BKKWRIZl1RxJAsstfNFKlvT48+ZTAYsWFmQs5rAgpDI9rJT5TFNvbIM0l7IcyRNBUkEeWuFkTR+rlgwfnjkbAuTL3WkF8qWdQzv1oAdBE7s9ie8DVobAw7ItAUuX7dhSPJ5m4quJeDoR+8tp/30WXCjlEe3GBRulueuZq127KsaBCFv7kcs4aII0gp4j1Ql1SZ664PKUtUq7O63qjdbOqQ3bx5i0sHuM80PEuTjnYaUSuBTn9l1O0CsRuHCj/OTdTy7ULhzYGLWLH9TQ1YRO0zgc8VkENzTJU8Je0m+ufepa224NabXOmXE6ktxjY+rzlqvv9Ysn1JXTS/aduAjIzl3u0VAfhC6yQ10aGQSu9tg47EuR61HoqkeueS8pctn7Ua/IZV761GVOfWi5xvSleV7Ry2295N6uKx64NOqSucC15299o65J4X3gKk4H1KXnh7+6FnulKP/trJdtXowiV7BlnXHxysdUdzGJXMa0oz+/G5cWuNbFwPUicBWOJsVPkcvf+mrrZT98hyPzckTfobsXujwN3vwbfH44d5U2zavX3ctZr7F57Zr1qhkn1HUH+7Xg6oa9Zq7ieeCqvQpd9M4XegUu3kNwO3Ll9Q7t5ZofJ7SX+WYwd/XHhVMferfrWk4AklMpjayD2Kp0v+46DZRgWYblMqFL3UBJGTFczfy+a161qlnECFymR12+W2vwWZGw0X4RG8j0bCtZiVdUgutIEJk0SFkqyim8oABBWBHVpGIzopjMApAGSYtUBTGJctUsF7jY/3b9AD2rzPQ=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -9544,12 +9597,15 @@
    ],
    "winner": [
     "edges",
-    "greedy"
+    "greedy",
+    "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral"
    ]
   },
   "sweeper": {
