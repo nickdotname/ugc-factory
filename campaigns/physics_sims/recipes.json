@@ -402,7 +402,12 @@
    "ink": [
     "ember",
     "reef",
-    "orchid"
+    "orchid",
+    "lime",
+    "gold",
+    "ice",
+    "cherry",
+    "candy"
    ],
    "turn": [
     "left",
@@ -11735,6 +11740,111 @@
    },
    "lyrics_proven": false,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05-s06_escape_781458.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05-s06",
+   "style": "escape",
+   "seed": 781458,
+   "window": [
+    130.4,
+    164.83
+   ],
+   "plan": {
+    "t0": 20.712,
+    "t1": 67.712,
+    "drop": 27.209,
+    "rings": 1500
+   },
+   "knobs": {
+    "ink": "ember",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqNVE1z0zAQlWKYoZwkmxOnSM7nrZaTQNsLdUIZ4AJ2Az0nEAJH3GGmcGKaTr8uzIA7pVwhSekvKPkJ/Cl2JTtJKQNodjz7tNZq3+pJjNO8rY1Tph1hc2Ech3tgFn61z5QjlMMQUsaogcJjBAdlvouQZAMhw3lZbLfDNNRym5xzXMgIu9rsrXKpkxBKmjc8kxBXWfk0ucNhlbCYKcPsxUxJNjUbsZyun5H54fnOak2b73g1J6zLTkl2ijKsOZ2GjMtqs6ximLmlBpUwqUZJJRyU1aAajpYH4weD0VKI/koyORxPDhOAQ/A/KmIpgMPl+DhSstBqb+yev4qPfMH1OIXQUkQoJ1eae+9G4/vdzTwWs75yBH5SUaY7z6pd2Ot1Sab1U2iF23H5rHgo2M9gzgEunm8LQQmlf+N1K+NVVvO8ui6f8jryCFlIef3cfQbphyufJtvIq7lIyPX4fGNXlnrtR0SHktP3yEtCbxe644ej41iZopIqwOGbOxpcUzvV7tFyLPURvIY2VoKdcoBkgVcJq+pIbng9rsuwYAs25eV4ysYm/EOH7I869IxgUqngt+kqo0MwOJZUhwBt4def+EpMNWbnSepzrFs6Rn7MiFnaWufzinJmB0RyUN4MmYJTQClwMUZ+GzmkNtUpcrFZuoWV8hLpXmmdOqS5AC/dQ/S1qLCHluHV9heJCQEvEzWrpC00OaIuJIRLbXrCeE63Ee+X7vD01uv7ZXgZm5K6RI3yPCXTGZrDmqB9hqdtey6aQeAoVyp94sRC36+11KIJSePoCw7/SL/RQ145rlxXCYY6hH8wgysF+K7SmTGhj/OezKCeFzLdGuaFQJiaFtbMMqkZtfHfotkq8A2v1FSW/MK+8kJJpqqMlw9H6Gpetdb63VYTo65gWUhQ00vDKxMMcJdefr7Zl0T1fwNuHZ/msYriziwUdOakfLXI9C5Bo95dL8T6HXjzamu4v7bdvwc+v3nyY3IAMNn0JSS03B+T/eRtf/y1Be+hf3vv/Hv/2+HB6QeC7+GXg2/7T0dfzo532nuHZ6PPTwcvAZ6cn52g/6IBENYmW+hHvUbcXxv01+JeI+qWguelqF2P2qWgW5JRUUXFQH/l44IdFGRYlEHBXi38Ash3ABs=",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.74,
+    "bass": 0.6,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s05-s06_escape_325724.mp4",
+   "song": "prologue",
+   "section": "s05-s06",
+   "style": "escape",
+   "seed": 325724,
+   "window": [
+    104.64,
+    148.99
+   ],
+   "plan": {
+    "t0": 28.018,
+    "t1": 75.284,
+    "drop": 34.914,
+    "rings": 1600
+   },
+   "knobs": {
+    "ink": "orchid",
+    "turn": "right",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqllc9v0zAUx50OCXGL3XJPXpr22jht4UizUbQbXdcNjmvV0PVI0dDguKK03QUkNsZ2A41tcINTs3+O9+y4Kr8kENZT9HUcu9/P87PLXcFNMEtwEC4Gapu5knQAnGHLicATgWsx1VBLEFqzFSE9T1aYGQIZcDMEUgL4nc4G2Dajz1xeDTgKW80ClwO+9GhxiRNDIA3qt7xMu1lXaVfZMyb5cjjCMtpyBEQ+tH3Z9mHDh1VfbvqRCnwT9eu9uDbaqvX69SiujwbN8e7WeNAcxfWD3ean2f7F6f6naZP04Sy9/pxez7B79HKafgvZipdeT49eDOaXE+SKB5P558H54ez9G47t6mx2Pt2+eLuGsFCOj5P748G2bWVJYzfr457HTGvjT7fM0Eop6peiKEupdh61fTfI86AooiJRbBShUfyBq/0PXMeGa/wD14NlrlcvHmmuzqPJ/INArivFFUrBbm1fnH0JK4zb5HC8i5ghs3jGtbsdVZa4+p69xNXu5pe5ZENRW4argYx5/tNuml1GreswC2mKwdQJlY0uFU/VYeitVqmiXIfpul0NIVA6rD8JJdUYalf5o4kOVemiDrOXug5xyLIWdahW41kdOhmsLdBhjv25/QeXt8y1uRZmrjxACsw7dsmbhLDW0Vw0RRkDD/QskwROX7qLU2kOtUbgFvv3hkdMB6NMZtqy9RDkHLCyFEHOhbyTlQNpV5olZB4tm7uCtLNYHdEhrCIzvrTVkA2uqEYhTscu7ReQFqqLcKQdSiV9gAlVHpZCWEYvnJvIsQWLY4lGUTR80fK1yLdqhdZ9fOZbfmGnebu7Vepu5St4VaLYu/u0L5TnUi9Z37us3tPpTR5Prr58DUFBrz8nnXHdODk8mRBXPa5WaOgUz5fNTk/S4moynKaTV53JNB0eJOVnyXAyP7ucD8dJ+WlcxvWfvVsfJeVuXCAPMQp0Utghe4VWRz1r2rB2Kx7SvtDJCgr4/C1XQXO1Mq7bO83CDnHd6SV3unsl1IpreHy5fpCgJq40Pf24WYw6v3JBcS1Uu0lcr7OLArNBXOMOqEQprnT2Rv+nKK7Rpl4DufyWWRAvhwr/mzr8Dg03MgM=",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.61,
+    "other": 0.23
+   },
+   "lyrics_proven": false,
+   "clip": "hook_50.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "suspended",
+   "file": "suspended_s03-s04_escape_930775.mp4",
+   "song": "suspended",
+   "section": "s03-s04",
+   "style": "escape",
+   "seed": 930775,
+   "window": [
+    50.1,
+    94.21
+   ],
+   "plan": {
+    "t0": 3.86,
+    "t1": 51.793,
+    "drop": 10.432,
+    "rings": 1800
+   },
+   "knobs": {
+    "ink": "reef",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqVlM+P2kYUx2dglag3zxjueDAYesI2iO7mEjDelvZS82OVvWVNakWcqoWQSrlECcRecapadlFyrBRs7a2XdMmf0H+qb8bGECmR0tETet95wv5+5nkeUSjRZRGUKDKuFTMisC7DL9VNWTcp7OhFWeQieK4aFg+xo5oduzOwrQ7InGHZLYIwsS0L8oZlFcvesG812pZqDqAEy7YGqm7JBQkhRGSR1xS0WxibWEoVytTYXmBwRVIFtnGN7krgnwcuYFC0pdJWiTqlOJGdRs6xc05Ddko55zTvnpXds/zFae4Ckllz5DfdWRnykd+dhePrsDvxIT8Potvt9vaf6Pw17K+vXpkoY95+iLqTGZEkVva8p8HyzzW4ZQrnensTdX/lXmx7GFxtx699Lu49fxfejee+JkqN4Q08XHM9YVoq92bgJPc4AZJbp2AVpfgSwRJGB4t8JZfzOa43n+N6Ht3+Lbg2UXe+Xq4DVhoMHwXLv2ZdP3r7O+c665s4649Xs9SGNvWJhGjsM+Npj/cOcxf2vn0Y7NXTEtiWf6YJHZYFi0oeYkQoktD/XCR5C1Zs2weuvGOSvMe5PgiuN2vBxZg6+2EquNSO59JG5waQYy6cHcAfx1fbYDH87ZX5CPoy9cfB3btwew79uvQ0OLdp0q8cP1sPEt6vi/jYh/Hhcy7eAt4F6iRcHK0l4wL9crDMLniuMCqCS4lQxZB5gOSURcOAgJ3drWhzKUpmvWMarChKTOwwJkoZEz5LnouSzIyiyCmUMIsfTgv8cmGJJ8IJiqWwRJPrmLhFqUSFDNz7Vl0EDIC63Gswt8zcEuvVZbfJJpox1YyJxtymMa/0VtX+qtKba8a82t+czMMf55tjkO1nlem/y/DjcgWSd5QqKGuAfF8D84RzfeffjSe8JCHoVxSXEBrYg+DFJuyOuLg/3b6AGztaCYdPvp1cH48WFXFQR8qi0ob3XoqSdKRMuMlicreOKLht1fZzRyIZlKV7LgMfcvW0L3JND7lK+ubB6mPKda+//cM44FLMxjDlYp9ysfwBV1ZPuBQkZaSUywUDABVzlYpgD1yNBBc0wmmwXok5dTB/MLBFnnIpatIvXYzSuF/J/L3Pudq7yziv9hZx32EIfdPbNJ8oCvqluwi/b79/sFrDQMsyznUyuXvqs6IZc0EpernjOh6FP22CZwnXqgryOuGqGIvq6Pok4bqEz+NTrtFXcP0HmhZuDA==",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.66,
+    "bass": 0.39,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
@@ -12333,7 +12443,12 @@
    "ink": [
     "ember",
     "reef",
-    "orchid"
+    "orchid",
+    "lime",
+    "gold",
+    "ice",
+    "cherry",
+    "candy"
    ],
    "turn": [
     "left",
