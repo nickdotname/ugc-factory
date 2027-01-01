@@ -3892,6 +3892,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_places_124415.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "places",
+   "seed": 124415,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "t0": 156.058,
+    "t1": 174.832,
+    "places": [
+     "wall",
+     "phone",
+     "water",
+     "car",
+     "buds",
+     "club",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "wall first",
+    "ask": "where would you stay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlF9M21YUxjVp8Dzzx3nG4JiHaVJiErsaf5TYJKGFRIkdkmobmeLrNKm0giDOZDQmCCMp5mVAR1KQqkEoZZP2Ulin7rUwVF5HQCraI2tV8TrgIZF2rmkl2gmJWT9Z3z3fucf3k65sDanWkOo031hIGU7BOE2dyhRTuUJyJIPrKO/T8r50/rzByBe9KM+PmP2pn4x7mTcWyvi0YlR/ulRch6U+U1hPZ9Zvr93ewJZHViO3inquyCnqebM5TXXKmaiWj+JpqlVSvSgDRBAcI0xLKuzyINUjqXRIpt1X4p8u6TJOAtrZYP5sMHc2qJ0E0GlMewvCy8/Unc9x3UQ7iE0dxNKg/warr1D5pXAK2g9W2rS0Ez866kQnvdrOdfnlAGgJ3P1e9WAA2qRyp3TkR6++zb+6o5Y7pHIf9GgvB9T9PmmvA8HSRNprF7Yu8rH7MmrGo+9RO56qfaOT/OpSz+YS/2OyZiJFzo3yK0bryqhlNmWZN/jSUuvGEv94lJlNMcuGc0R0ThjMMm7zrSaea1/fXDFIsB4uLj4oLM4brcup2qzeWjJOu6eZlVHy+yg5pzM/3/XN6sxssmYoSmb16Oo01GuGItZJnQF3XreOR2qGk9xs0ppNWiciHw553+FLz2X8NxfEqbmQy/c2l2VuFE7Fw5Fm8eFbSzNcFsfEhy8ZDlVuCxkWM1fq0f0X+bv6HLYsK8b0g5wxhyPXTuitD6dPBcMCu8ZxrmThPrMMuaKNwynunuFb0aGOc2WTkIubSzaauZyTkCtK/59cda6WCzQQ8A7SdcEWArSbDsPTHw6HaMJFU7JHRBgqSFMhKxvnmoc5Nm6lQjQV5x7d+eE3iaPiNCU5f/XLR355W/SAxSZkFPGifpk1LVbh2BGOVZxUsAWGUHET0GK3KHeLMAp/upkV2gBRaKNc9XVsmyi2ie4W1t1M2OqvSLXrz2rXXjWwZ4pnlYCpA3uVwLPjvs3d3lVM3+axf+vYv308YOLfqgTK1dj+cWy/GitXAtug5eYm4RMQ25VY+VBqQh2Fw8FyZWC7OvDHwo3867EnVbxxu/rVk9dja+dD8MAv1g7xzK3Dzk1zubl7o3TYUdptL72A77aXdkF/Ov/U5DkU27F1FYIq+S6WYMYS1Eyd4FHhplZIoQU+mLAo8PMrXAOUKUs8w7vDnDsc/WanJ55hlO9oAdHCrb/SC0w8x9tEp63bOXbQE88xymSDoDQIqB/azF1e2CgmmLhGKsbM+u8zU494ZYoMJTiU60kv+EAHESlpHPyA8TtNusJOWfMCUtrqkhuvCPHeU0c0mZxrmQtrkbBkx9rVSCkMO+KgXHWErdEuONgszQoOu62BkJrt0jW7xNqlFsJNspJT3LCKcOncDYTiYNF1O+pmlTbCRcqqN5z2yJl+2VUPt1JEADSwVFOjADoN19whNBEEC9fQgS8jayOIeixEqLAUQXzw0dX4FxXFd/s=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -4086,7 +4128,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "years": null,
    "feel": 4,
