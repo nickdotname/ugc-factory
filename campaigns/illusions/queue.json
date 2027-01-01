@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:33:59.515339Z",
+  "generated_at": "2027-01-01T11:34:46.366253Z",
   "items": [
     {
       "id": "73ced91c-ab98-40b4-ac69-d62c78b331e3",
@@ -2183,6 +2183,94 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1e0f5ebe-f22b-470c-a5bb-c6f44fd57e84",
+      "scheduled_for": "2027-01-02T19:40:00-05:00",
+      "rendered_at": "2027-01-01T11:34:46.366253Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2027-01-01/1e0f5ebe-f22b-470c-a5bb-c6f44fd57e84.mp4",
+      "caption": "nothing about the balls changes when they turn. only where they fall on your eye\nmind trick · visual illusion · colour change · peripheral vision\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.534,
+        "anchor_y": 0.487,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7811a8d4-b7db-40d1-ac72-11af15b839e3",
+      "scheduled_for": "2027-01-02T20:53:20-05:00",
+      "rendered_at": "2027-01-01T11:34:46.366253Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2027-01-01/7811a8d4-b7db-40d1-ac72-11af15b839e3.mp4",
+      "caption": "cover the shadow with your thumb and the ball stops knowing where it is\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_34.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.736,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
       "posts": [],
       "captions": {},
       "titles": {},
