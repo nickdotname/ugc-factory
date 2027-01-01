@@ -3676,6 +3676,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_notes_her_229919.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 229919,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "what a waste",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h187",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNr7w3/gteymVe7Loot32Mw/8Idv4y3tJV1h272bT/zm3/BKdtJOy6lVpTu8+xf85Jt4Q6d5RcS0rNIVP/gbXsgVXbcpWR7RVllf8J2v8Jle8jWf1OWRbd95E7bKBG2xMl5iFbItvuA7T+AWbePN1sZXfUK/8yde1TYCsi/buVyNT/wmH/TF3vmLvcuTWLev+hC2yRM/1yP5ziC2v8sXP9crOR6f/E0++5s8BrKzPZbMF/nor/I4zhQovmSl94d40U9xqpdzzLfM9G45zwrkPoo139zlNeWEz59Rf436a9Rfo/4a9dew9hcAAxZQ/g==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3766,7 +3805,6 @@
     "h174",
     "h175",
     "h179",
-    "h180",
     "h182",
     "h183",
     "h185",
@@ -3947,7 +3985,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "notes_her": null,
    "punch_her": null,
