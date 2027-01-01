@@ -614,6 +614,21 @@
     "table",
     "colour"
    ]
+  },
+  "phonebook": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "table": [
+    "deep",
+    "felt"
+   ],
+   "winner": [
+    "half",
+    "guess"
+   ]
   }
  },
  "nightly": [
@@ -8882,6 +8897,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_phonebook_940724.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "phonebook",
+   "seed": 940724,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "t0": 17.83,
+    "land": 13.77,
+    "winner": "guess",
+    "looks": {
+     "half": 21,
+     "random": 578,
+     "page": 253,
+     "guess": 20
+    },
+    "names": [
+     "Acexish",
+     "Snickow",
+     "Clabbum"
+    ],
+    "found_after": {
+     "half": [
+      7,
+      13,
+      21
+     ],
+     "random": [
+      225,
+      344,
+      578
+     ],
+     "page": [
+      2,
+      212,
+      253
+     ],
+     "guess": [
+      2,
+      14,
+      20
+     ]
+    },
+    "seconds_a_look": 0.69,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "arcade",
+    "table": "felt",
+    "winner": "guess",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrF1M1P02AcB/DwHzhiPKvbgOvWFTh4YW3n4sED69MuQDxA32DKha3d0J2AdW7iSdwL6pG94G6ikeHNGPZ6Ighru6sm2v4NPi0wUYkxRuGXX588hx6eT77P7+m7ZOs73Taz4Ar3/dcRwAICABBAbNcQBw5Qkgj4nNMAHZ1Sm29kLl5V260FVjaUUlKkDE01Pvr8Qn3uYVGO5w8rZXE8MDIeoSliQRoOA5IcJIu3wixO0WspNDZTfqFp+1zusWrs8fJESe/q0lxJb+tidPrwxlKHlme30qlMBJ7DbUfgB9t29cfT/nn/xuVlB6ALWK45pbLd4OINta2ZLlMkGTpcaf+isrrZkeOp3Uo+ESChi/IduXBykClMhFmC56ErOqO3Ve0DZ3RNV+K2DkXyvK61dd5y1Wk5uJU6FxczgOHHrim1VVfMvFrNBTZhuj7zlo4OsrWpTC1zL79bKf/sGmIKkyeu2AwUwby6lit75wJdbM81FGpUtpWje7hk5vXV+CSZrgM6uKg+rypyfL12lqs4udzL69ilma6M6TIu3AXzelc9cp3cwwNBt+YruKg8WO+Yeb3MidAV6LnIX1xad5/TWqdcoepmtdVz+V+lY4XzcA0H8ABFkNAVUh9VGonVhtEpma4vivo2qu40yk9RmFcoX5PvRzfSyTNcoRWWEOC7QQjQpTfhfPXy0prSvAHzkr7n9c/ejV5Zxn4EhSpgd/X32RDHGHkZ8WC4w4XYnTezMTnrucmJEu9F2HKuVF4DSUlKhj0+OjsbK7I0FaE53I05vSTAPV7SgeEI4sSYYS9ORWOv0+iKF/4vhSmtohh7AjkqS1GZu6vtNFt82BUZHBNRyf9+dbYgQpdZbo/d+/9cCIbZLZcsiLLHBziOG0PIXDabe0JIHCcxdpSShVgR+AiGApgbcbpJArpwB+ZB3A6MRL04iAobKXTZLfEcx0BXHbrwEZHjRcqaLynsYq5AFx/cepbKrPyd6xt2RSv2",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -9588,6 +9673,21 @@
    "winner": [
     "table",
     "colour"
+   ]
+  },
+  "phonebook": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "table": [
+    "deep",
+    "felt"
+   ],
+   "winner": [
+    "half",
+    "guess"
    ]
   }
  },
