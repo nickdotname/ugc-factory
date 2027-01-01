@@ -1,0 +1,29 @@
+{
+ "takes": 3,
+ "by": {
+  "suit": {
+   "a": "Alright. Play it.",
+   "b": "Stop. Stop. Stop.",
+   "c": "Boys. I've heard ten thousand of these.",
+   "e": "Nobody wants this. And lose the hats.",
+   "l": "What is that song?",
+   "m": "Who made this?"
+  },
+  "blue": {
+   "d": "That was four seconds.",
+   "g": "The snare is too loud.",
+   "i": "It's three in the morning.",
+   "k": "Okay. That's the one.",
+   "o": "Should we get that?"
+  },
+  "narrator": {
+   "f": "The hats stay.",
+   "h": "It's not loud enough.",
+   "j": "Louder.",
+   "p": "Let it ring."
+  },
+  "woman": {
+   "n": "Close Quarters. Where have you been?"
+  }
+ }
+}

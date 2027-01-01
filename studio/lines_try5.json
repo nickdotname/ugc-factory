@@ -1,0 +1,26 @@
+{
+ "takes": 3,
+ "by": {
+  "elder": {
+   "a": "Open up! Turn that garbage down!",
+   "d": "I can hear you in there!",
+   "f": "I'm calling the police!",
+   "h": "I'm. Calling. The police.",
+   "j": "That's it. You're evicted.",
+   "l": "I don't know! It's everywhere! My wife loves it!",
+   "n": "Am I famous?"
+  },
+  "blue": {
+   "b": "He's on the beat.",
+   "e": "That's the hook.",
+   "i": "Beautiful.",
+   "m": "That's you. That's your door."
+  },
+  "narrator": {
+   "c": "Keep him mad.",
+   "g": "Can you say that again, but slower?",
+   "k": "What are you humming?",
+   "o": "You're on drums."
+  }
+ }
+}

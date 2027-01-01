@@ -1,12 +1,12 @@
-# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-hero. Nothing is posted.
+# A short line in the free voices (studio/line_read.py, studio/lines_try.json). Pushes to line-voice-try only; takes land on line-voice-h${{ matrix.n }}. Nothing is posted.
 name: line-voice-try
 on:
   push:
     branches: [line-voice-try]
 permissions: {contents: write}
-concurrency: {group: line-voice-hero, cancel-in-progress: false}
 jobs:
   read:
+    strategy: {matrix: {n: [3, 4, 5]}, fail-fast: false}
     runs-on: ubuntu-latest
     timeout-minutes: 110
     steps:
@@ -17,7 +17,7 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
-          python -u studio/line_read.py studio/lines_try.json out
+          python -u studio/line_read.py studio/lines_try${{ matrix.n }}.json out
       - env: {T: "${{ github.token }}"}
         run: |
-          cd out; git init -q -b line-voice-hero; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-hero
+          cd out; git init -q -b line-voice-h${{ matrix.n }}; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "takes"; git push -q -f "https://x-access-token:$T@github.com/$GITHUB_REPOSITORY" line-voice-h${{ matrix.n }}

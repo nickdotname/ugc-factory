@@ -1,0 +1,28 @@
+{
+ "takes": 3,
+ "by": {
+  "elder": {
+   "a": "This is not music.",
+   "b": "I'm giving it an F.",
+   "d": "Out of my classroom!",
+   "k": "Now this is music! Who made this?",
+   "m": "The hats. I gave you an F.",
+   "q": "A plus! A plus!"
+  },
+  "blue": {
+   "c": "Out of what?",
+   "f": "We have a radiator.",
+   "h": "Now the trash can.",
+   "r": "We don't do grades."
+  },
+  "narrator": {
+   "e": "We need drums.",
+   "g": "Do that again.",
+   "i": "He called it garbage. So we use garbage.",
+   "n": "How about now?"
+  },
+  "woman": {
+   "l": "They did."
+  }
+ }
+}
