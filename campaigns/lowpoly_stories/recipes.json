@@ -4777,6 +4777,126 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_blox_634737.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "blox",
+   "seed": 634737,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 184.5,
+    "t1": 212.02,
+    "story": "lies",
+    "words": 88,
+    "reader": "eleven",
+    "narrator": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "lies",
+    "voice": "on",
+    "reader": "eleven",
+    "light": "day",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s06-s07_blox_628420.mp4",
+   "song": "prologue",
+   "section": "s06-s07",
+   "style": "blox",
+   "seed": 628420,
+   "window": [
+    126.2,
+    168.33
+   ],
+   "plan": {
+    "t0": 126.2,
+    "t1": 153.09,
+    "story": "complain",
+    "words": 73,
+    "reader": "eleven",
+    "narrator": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "complain",
+    "voice": "on",
+    "reader": "eleven",
+    "light": "day",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNpNVUtz21QU/g3ABpZkOkDZlTxKO8OmsdN2KJvEckhTuorsOCmrJH7EHRZMEsuPwKIk0cPtpg/7XillwaSR7pXLplMS3Xu7gtLYuv4BbeRfwOvI3eDR2Ec+VzPnO99D1SXP74nhxenhRvWWHAwG/WggQ569vMl9juu00xPmw5X0+YroMdHDhYw6dmbaaEgRcrSmJieni0uEc2mjTWVWLdxgFBMe0PzlhUWzyuw28VDOq7Tzdddb3zSWsrlC6XmzaNUCd87by2gFK/ekiLbSk/MopCS9kUaGlkpnDBNVt4pj84joBb3uhT7RCnlsEeawsMNCnzGbkCZh+4z7jENtIRJ3A+YQYqLZiY3qnCcAV9e3Dlaylzeq3/bFIMY1O7GSHl8wbnN5Kv1n0+NnpqcuIhFK0eNj700nz6/BGRlK+sul8TMz+F7E/VCctCc/XjN/kFHI7I40H3ymLweh75GmhMPqnMYFCx0UCs58p9stu6zsBuVu2Dzm+7t2/ZCWW/v7MFlwlNONmm6UeqHDO7xllaHVfhyGFFE9u1b5Oq8VidWGIxl1KpWZyt8GLG2ym55UkqlsBpv67MRqaZ53htPS5yvZ5Kp5dzCI+tTdSn+uwvDAl3jlZLILL5UZ02LAS/3IJneJtoSpL4VksDSi7+F224ebJrr/aebBRVxtCOeVM3f8zsPrI7BkeeyvP2vev6g8uQErJfTQyR0kRi/osHnZYcpiYXR0lHx3+NePr093lcTkKFrWSaPlze+g1TG0HUSPT/7++XVktQrL8eOyE8Y02QjXEeyAO17MnQk1o03CKaFmu+b5zSDWoRP4UDuB6PT6na5wjilAkD1GLCZ7wuZChH3QIdIqlazqc9iD9N21tKIkvxS8xzMzo2PjqpJKwVNmZWFTScDmkte4fKXjbWasKUoixQUPOQk9Pa2oyjUWvQjVearMjE5e3SLNgD5I0AMFAGplhHUtMWdksoVMbg/2Znw/UlhNGNugcB0blRH4fFJhNjJqCFrvjIwUluKa6JWRD98d+UjFNVRz/fqxaJ6I+pFfc21rWDe7MUw7EM4JNas0dh8j/OlAdJkDra5fnGt1AOabvoj64uVGaT4AVw7e9GUPZyZWj7cH4rTPfyukU5ey37BY5CFb3CzevzBz0tAqe47zRy1H8gdf5Z/cUk3Pnt1U9YqiLpnyBGcKmb25vUK+oNWwoWuatoaqulFHwCwD7LgNMPl+7C+KUewv4Av8NfTUW39xP66pw7gII4gAzmzH4/tB9LQXdRhv20Hj2MceHrJod3RqMscjDmG2jYB3KCzELaC1Q4LqnlFC9T+tGhfde6nnN/MRl/yo4wvj9y+801//+Xcw0HezW8VEtC/BafJIUxaSiZvdeCSfaYXMWCIZPQUzhNGLXuhWilWMEbZxHAa06jU9BopruqhmtUyDNF3S9Mi6jnYuLOxehUvdvZLavHLuzgfnfjp76c7Zc3fePwdTv+XIOvbpUIdDRoR1RLmQ8hTU6se3XPYhJ08lENHpQqffj/oxR3FyijhDIWpO+0NqpIgkTAsJA0ESwNY4Zb4MQuHSukcbLmsQ1nBJjQgBtQtRwurcl/DdImVQKsWYQCZqxfy6bRttE2PcLqXUKXr0qDq/5ZXylZ2p1DItLu64y1twDpmYee3qdR2VDO12bEAjv/IWlxOvivv/wwX+glCAkDRxjMsGViNQF8zcB7CiHyOCC94IMD9glHGEQkty0GcUgk5iKcJPKCWAg7FjXA3Wi3F5Ma56/E+Mq0PIOgU3D1uEC+LqpuW3UGnX1Eldr2ot6pXUtaSWe9Sa06tle293NpXb0q/ntZpB2kV1Ybw430aVCrYwskhxasPIZ/4Dr2VgCw==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.65,
+    "bass": 0.61,
+    "other": 0.25
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_blox_464032.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "blox",
+   "seed": 464032,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.42,
+    "t1": 105.32,
+    "story": "hello",
+    "words": 88,
+    "reader": "eleven",
+    "narrator": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "hello",
+    "voice": "on",
+    "reader": "eleven",
+    "light": "day",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNo9lN1v01YYxlWJf6BmA4Z2U6ctH4UL4rTQoV2QOGlXYIzWbtMCEjSN3YKATTS2CxUwicTuB2wwmsRJ0bRpNLGTalrLV+yUC0AbzTnexaACGp/samISbW4Hu5h2kk6TjqL38es47y/v8zhp5PNFq3KW8xnDtFCpVC6XV8tGXB67YCIbGtMQLcfY7iuJqwghgGwUDzE9vmH4EN+GMmMhL93J96bzFsrcC8doxrtHlSYttAIlacDbHlLHNWTZqKDLLMN+EgdZw14oIjMWP6mZyRyYBWihmBsFelIzpw2IpRkDelodU9WEpk8bRtLQJiot/C07XzC1mD6Ba4DyAGRy6ngaZAswXwAZw0hUn5AFMG+YCS1p5LNVrizmMvMQodJqubSKZ4GZLCqtVLkQUuJR81a5tALQCgIpgW+PolLZWoFmIqWGAnyHYRV/HU9HJW9AGZTjF8yFN9bY6IzSHtEmBlNnismfZwsXpvzeKSWZtA2975X6ivH4grO9S7N9LzIxvot00H1Lt/qWZsfvMuT2tK4mpGjCryXwtBWuGZ5mfOp0wczkMAh3zkv7ZUONY2qYEukul3hB+59rjTFhQriMoazsYj5hmBmgvJqGCxizYCZ0LIMPTkOraGUAgMB8fSxX/r1cKkJ5JL78o/zukvFPaRWascWv5LeX5HcX4/iZhWvC27ORt5cid/aK4KHw11kshflW6sEkWjpUkfOt5L3TCBaDS4dCuL59DHvAWhxx4vr7HfTTq/Qvo8bUtk58oq3Dt7d7TM15/YPaOdyaIH/YHb6xrfb6h+ST/cLcNreRoa5vrn22l75/nry5V5tvIud2OJ90CLf74tDC2yiPTXFqxtQzeTNv2vdFkRcURckYMWMi+OBUNH0kkh5KJaWZl2dir49GF0djI/4p9az897fyy9E0vNPJH7RXS6uryF6eAHKwS71o29gn0ymQ1CN9MWTEtUmtMBrT1Ujumo1dVJgYvn8A2AuG/dBGMP7iqPDizMAfn3qef2w/P0g+3kE+2knOnOT0WfrRDjxqRT7biZ4fIOeaSHzlt51OmKdxvSYfN5lP9pN3O9akEwLPfJOWyGEfVhKAjZdfNLPAWiiWrDeoErc8QkWoT0LsPViIQKu8agPsUmSD+CkTVWOIQE5X5LFJiFOJlh8k+CsSj4MJ3pgm3xPm22Q9JUMLwKcy5wvIfap+i/nzmmCkQ0Y4aN4ChTgPZvFvpPVkzkyo7BEDLgBoYB9W84WtlTW0cZxEA9+M/ytTj+sTmoHjVsmXpp6P65XoAYi9p8ZwlnF+8cH5Ig43EN3eCNdMnGggupodgQZNVbVvGogTjR6XlxpS1BGF6m/xDoVEupvxBxmWDXk5QwrLPaIYE6Qj6WBLJ13vprp8lMdNbfAMNLgZHyvwPNPYOdyyj2thAq1edSwQracD693dbc0zQ2q0zV3fVUc5yP7tXKeLopyk4A9daa+5vKkm7BcVUZBHlFA3FfLLiijKkqiE2doGRhkUxIrEFzn8KYuCOCgrUvWIFY+Jg2JVigLP+TBLf4ujv5EMkOR7XVybxA630cM+Zx3pes8tSly0R+I8JEHuorZGwh3ksMuNW+Q6xvWRkhoRnetJot4ZpGmZDwoMRdaRzg1UtJeLDQXD3U7PFs/Xm2oub1bwwJc30uHq5GllbX7mxh6i2iJu7OHkITnEEOwAIQwpmEsROIfHRfk4LPC07GGito5g2wWhR8QtXFcwxf9AKuBVrkqxxstxJN7X4cbKsnDBsq5OzNhCYEy3o9sX5EI93kAb208Sjn3eLZwQGeRu+vHwDmLXzXZWiUq7f3IQZB3docTOtYnKmGMf6Wlm0lKQ8QtyfwWZaSe+fL9lw3e9bJdTHAx+vrHG/VnvuqgkiqGIv6Z/i1B/vJfHqid4vJ5QvnCtwxsRBe7E+tqtMp5fwNOKXO0uQsBojUGhRxACFN0u0J2UwFf3NYLfBNV9VTHX0ESR+xfVtYPB",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -5012,7 +5132,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "onetake": 10,
    "lowpoly": 36,
