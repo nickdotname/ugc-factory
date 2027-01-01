@@ -3249,6 +3249,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_notes_college_917017.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "notes_college",
+   "seed": 917017,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "she was happy",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c226",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqbzbGxRvWwTdAx2YLrvJUbesQO+Tgf1Um8zltwvUf8UIwxkH1cBihVBmQf0Uk8JlN4QqbxRAxQTSCQfVym8aTMYhCbJwHE1l50WidxKlfAVM7AaZJFndoHj0kGLOUMWCZZOFNz8V6geu6EqZyJ0zUn77V+eEKm4TgP0LRFe6wf75eZCDJWZtJp7cv7rD+dkpl4UmbiKe1Ne4FSOotOgdCmPdYgqdM6m4BoN0jZ4/Vg9mntw0Bl660gUodAyqw+r59NZX/tHvXXqL9G/TXqr1F/DSp/AQDs50le",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -3328,7 +3368,6 @@
     "c192",
     "c193",
     "c196",
-    "c197",
     "c198",
     "c199",
     "c200",
@@ -3491,7 +3530,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "notes_college": null,
    "punch_college": null,
