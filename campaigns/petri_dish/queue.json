@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:33:27.901275Z",
+  "generated_at": "2027-01-01T09:33:20.969487Z",
   "items": [
     {
       "id": "c0b52938-e331-4900-afb7-a14be1b381d5",
@@ -327,61 +327,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "dc87ee1e-0716-4105-a5ed-d1e2660aea47",
-      "scheduled_for": "2026-12-28T13:37:20-05:00",
-      "rendered_at": "2026-12-28T11:33:39.826443Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-28/dc87ee1e-0716-4105-a5ed-d1e2660aea47.mp4",
-      "caption": "every skater leaves, one machine stays\n[ice skating rink] [satisfying video] [smooth ice] [creative coding]\n🎧 Hair of the Dog – @close__quarters #satisfying #oddlysatisfying #iceskating #icerink #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.399,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Hair of the Dog by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-099ceff2-72ed-4d98-ba9c-e6e0d160387e",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T18:30:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -772,61 +717,6 @@
       "last_error": null
     },
     {
-      "id": "14f0e443-97fb-43a3-a238-6dae86457c97",
-      "scheduled_for": "2026-12-30T17:17:20-05:00",
-      "rendered_at": "2026-12-30T11:34:49.818314Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-30/14f0e443-97fb-43a3-a238-6dae86457c97.mp4",
-      "caption": "the mess is gone and nobody made a speech about it\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Silver and Gold – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.54,
-        "anchor_y": 0.446,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-723c8621-c6ad-4ae2-b1f6-047222fb5108",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T12:24:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "c9f7b511-976e-4e9c-aa6b-1fed3f2b1fb8",
       "scheduled_for": "2026-12-30T18:30:40-05:00",
       "rendered_at": "2026-12-30T11:34:49.818314Z",
@@ -992,61 +882,6 @@
       "last_error": null
     },
     {
-      "id": "c0d5ea22-e5b1-4146-8d1b-d876f722aa9a",
-      "scheduled_for": "2026-12-31T12:24:00-05:00",
-      "rendered_at": "2026-12-31T09:38:07.134448Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/c0d5ea22-e5b1-4146-8d1b-d876f722aa9a.mp4",
-      "caption": "the floor was under there the whole time\npressure washing · oddly satisfying · cleaning · simulation\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #pressurewashing #cleaning #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_21.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.27,
-        "anchor_y": 0.297,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8a26b2e2-da88-44b3-ae03-da6040a48ffe",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T17:17:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "5c540a5f-000b-4c1a-b53a-07b4bd636d4f",
       "scheduled_for": "2026-12-31T13:37:20-05:00",
       "rendered_at": "2026-12-31T09:38:07.134448Z",
@@ -1097,61 +932,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f0e9bbe5-064f-44d8-bfaa-6eb6710f515e",
-      "scheduled_for": "2026-12-31T14:50:40-05:00",
-      "rendered_at": "2026-12-31T09:38:07.134448Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/f0e9bbe5-064f-44d8-bfaa-6eb6710f515e.mp4",
-      "caption": "one turn at a time, it remembers its shape\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Epilogue: Dismissal – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.691,
-        "anchor_y": 0.632,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1a75957f-d748-46cf-b237-fbd75db3bf2c",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T13:37:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -1212,61 +992,6 @@
       "last_error": null
     },
     {
-      "id": "576a9271-d996-44ae-a360-26aef4c04c29",
-      "scheduled_for": "2026-12-31T17:17:20-05:00",
-      "rendered_at": "2026-12-31T09:38:07.134448Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/576a9271-d996-44ae-a360-26aef4c04c29.mp4",
-      "caption": "the bar does not skip ahead. neither does the number\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_22.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.332,
-        "anchor_y": 0.436,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b1ba8bc1-65f9-479b-aa2b-52d2d24bb315",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T16:04:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "834e5d2b-9faa-463a-8cfb-b0f3197522c3",
       "scheduled_for": "2026-12-31T18:30:40-05:00",
       "rendered_at": "2026-12-31T09:38:07.134448Z",
@@ -1317,61 +1042,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "cdb633e1-34be-4e3c-8aa0-4b95f28a437f",
-      "scheduled_for": "2026-12-31T19:44:00-05:00",
-      "rendered_at": "2026-12-31T09:38:07.134448Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/cdb633e1-34be-4e3c-8aa0-4b95f28a437f.mp4",
-      "caption": "your shoulders are lower than they were ten seconds ago\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Myth of Sisyphus – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.662,
-        "anchor_y": 0.568,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b5ebbced-a711-474b-90e3-0821cf48e9a8",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T14:50:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -1475,6 +1145,411 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3640e539-729c-41c3-9841-1c2f8e27c23d",
+      "scheduled_for": "2027-01-01T12:24:00-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/3640e539-729c-41c3-9841-1c2f8e27c23d.mp4",
+      "caption": "the last row lands on the bar line\npressure washing · oddly satisfying · cleaning · simulation\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #pressurewashing #cleaning #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_25.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.54,
+        "anchor_y": 0.709,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "79382719-9ea7-4f01-90fe-0f18c1fd3ccf",
+      "scheduled_for": "2027-01-01T13:37:20-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/79382719-9ea7-4f01-90fe-0f18c1fd3ccf.mp4",
+      "caption": "simulated grain by grain. nothing here is real except the music\nsatisfying sand · sand combing · creative coding\n🎧 Evil Close Quarters – @close__quarters #sandart #satisfying #oddlysatisfying #colorsand #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_24.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.395,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "28f12dc7-dea0-40ab-b20f-13aeb3fb3358",
+      "scheduled_for": "2027-01-01T14:50:40-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/28f12dc7-dea0-40ab-b20f-13aeb3fb3358.mp4",
+      "caption": "scooped, swirled or poured: the dish always comes back\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_23.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.495,
+        "anchor_y": 0.593,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 26500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f6dc3ade-3a97-4eaa-92b8-70910b90038e",
+      "scheduled_for": "2027-01-01T16:04:00-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/f6dc3ade-3a97-4eaa-92b8-70910b90038e.mp4",
+      "caption": "the tool takes a second. the bar starts counting back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Talk – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.364,
+        "anchor_y": 0.479,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 24500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a1516693-497c-4846-af78-c1bfa35b89f8",
+      "scheduled_for": "2027-01-01T17:17:20-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/a1516693-497c-4846-af78-c1bfa35b89f8.mp4",
+      "caption": "everything that got dug out goes back in\noddly satisfying · satisfying video · simulation · generative art\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.399,
+        "anchor_y": 0.625,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "528e61c9-1627-445a-9b30-5a1b24df9830",
+      "scheduled_for": "2027-01-01T18:30:40-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/528e61c9-1627-445a-9b30-5a1b24df9830.mp4",
+      "caption": "one comb, one dish, one number going up\n🎧 Myth of Sisyphus – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.583,
+        "anchor_y": 0.57,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 24000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d917d6e1-76f3-48dd-824e-a5f59c4fb474",
+      "scheduled_for": "2027-01-01T19:44:00-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/d917d6e1-76f3-48dd-824e-a5f59c4fb474.mp4",
+      "caption": "made in code: a heightfield, a comb and a lot of turns\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_24.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.326,
+        "anchor_y": 0.66,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6f80c80e-bb2b-4146-bae6-31f0ccc409f3",
+      "scheduled_for": "2027-01-01T20:57:20-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/6f80c80e-bb2b-4146-bae6-31f0ccc409f3.mp4",
+      "caption": "simulated track by track, then smoothed\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #iceskating #icerink #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.332,
+        "anchor_y": 0.581,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "203d8986-c66d-434b-b96a-2063ce07708b",
+      "scheduled_for": "2027-01-01T22:10:40-05:00",
+      "rendered_at": "2027-01-01T09:33:20.969487Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2027-01-01/203d8986-c66d-434b-b96a-2063ce07708b.mp4",
+      "caption": "a night of skating, gone in a few laps\n[ice rink] [ice resurfacer] [oddly satisfying] [simulation]\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #iceskating #icerink #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_26.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.523,
+        "anchor_y": 0.568,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
