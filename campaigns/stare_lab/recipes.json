@@ -6216,6 +6216,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s08_afterglow_964528.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "afterglow",
+   "seed": 964528,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 169.6412,
+    "land": 10.9,
+    "stare": 10.9,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": -1.3,
+    "model": {
+     "at 0 s": {
+      "chroma": 23.5,
+      "right": 0.962,
+      "off": 2.3
+     },
+     "at 1.6 s": {
+      "chroma": 15.4,
+      "right": 0.938,
+      "off": 3.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "carousel",
+    "line": "0",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrF0c9P2lAcAPB/RP0HhN0NEM8Gl543k5ntwMIa3WGHQtDtuGrF3TaKsERKQOp0oSjMtiyZDoz1OQ9SJHToAVgWDiabJDs4cd/3ij/YyOLF7Ztvvnnvtf3y/fC27altnBk5mNDoBTkUh61mj5YdqfJwTPbFZDomT0QNR8qwR7VhnHhNkvNDXYFF2SFwTxAXWtAmow37O18K2TcQNys0HFF6RXVuuJwfVXopusb6vZuhoXzYW/JvvaBqp9Sr6qf4KVU7o5onj9315eEvYRaNNVtU+qvfXXsfKM0Ud6lcPTuiZ537qm9TzR+MBvbDj3T1bv5N4GC01oImpP4kFfqQmjuiti0SybQcFDVfWg7FwFV2gEvCLtp0CYZVMuyCRtJwSHhrleYmJQy0RsrWyNwDNDcT1yaFhj3jE5AFXE8jjVsCHSWugkq/FrY8fs9maIC4Ss+I6/tu7JRqEtedwrINXDvj2PUDu1hwHVJ6M+ssZG1Flc6r+hEme4thdymcOcAEaIJFJx0uvfWnK01mhr9aKt/GOpPQNbkxc9F2cabLkqEjyLLedo0Iqm2Dse2BK7LFEFexw/XywlUzXfdgtlVwVbFLP6QKx9jVr6sjubbLDa597Gp2c1VNV0+S5Cp20eBaNXqTRm+kYU3iW7MmybZ7cmNQJaNvvtE3z91H3ERcA0tPhp5HPR8QNw7nEexad527Zj350EDuiuvbhWt0qPrWUg+zlW6uvWx/ve2KgUsnriPq+GwQmhybrjPYmq7BQotizeCUCoShVD4jnufFRQVpItqpQOXPQ0zwl2sSfFC8CD7Aiku4g5KtKGu82QQnRIK8v6gocpev2t0WFTiHNTstmp9AMF4ev5zg8YTPGcbD4qfkET6ZFv8S/8JlxlWXKTUHnupwtXueD38jLoRgkhtx/d/7uqZrgXW5+Q5XhnE9ZLq6cMNgx6//7ppqXyUkA+HlL10Mc33XL26gToU=",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_54.mp4"
   }
  ],
  "odds": {
