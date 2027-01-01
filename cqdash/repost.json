@@ -8,8 +8,8 @@
    "what": "hotel · greedy",
    "posted": "2026-12-31T20:31:35.626071Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/b9554516-ec45-4d47-818f-894267393333.mp4",
-   "score": 424.4,
-   "views": 42445
+   "score": 428.5,
+   "views": 42852
   },
   {
    "handle": "digital.petri.dish",
@@ -34,6 +34,16 @@
    "views": 1879,
    "shares": 15,
    "saves": 1
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Myth of Sisyphus",
+   "style": "sweeper",
+   "what": "park · rows",
+   "posted": "2026-12-31T21:37:51.590137Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/0636875c-658c-4608-a123-36cf7bfe0432.mp4",
+   "score": 62.2,
+   "views": 6217
   },
   {
    "handle": "psychedelic.station",
@@ -72,26 +82,14 @@
    "saves": 2
   },
   {
-   "handle": "digital.petri.dish",
-   "song": "Won't Be the Same Again",
-   "style": "satisfy",
-   "what": "groove · scoop · cocoa · petals",
-   "posted": "2026-12-31T21:07:35.486428Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/576a9271-d996-44ae-a360-26aef4c04c29.mp4",
-   "score": 41.1,
-   "views": 4107,
-   "shares": 0,
-   "saves": 0
-  },
-  {
    "handle": "algorithm.races",
-   "song": "Myth of Sisyphus",
-   "style": "sweeper",
-   "what": "park · rows",
-   "posted": "2026-12-31T21:37:51.590137Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/0636875c-658c-4608-a123-36cf7bfe0432.mp4",
-   "score": 40.4,
-   "views": 4035
+   "song": "Prologue: Before",
+   "style": "poolbot",
+   "what": "bench · greedy",
+   "posted": "2027-01-01T04:01:44.156095Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/86d48e2e-ba73-4309-a724-87df6229effe.mp4",
+   "score": 44.0,
+   "views": 4401
   }
  ]
 }
