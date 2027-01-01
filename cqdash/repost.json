@@ -36,6 +36,30 @@
    "saves": 1
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Myth of Sisyphus",
+   "style": null,
+   "what": null,
+   "posted": "2027-01-01T02:02:38.840627Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-29/62c9805b-0330-49f5-a384-57cbc6836028.mp4",
+   "score": 61.3,
+   "views": 1332,
+   "shares": 3,
+   "saves": 6
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Suspended",
+   "style": "tripintro",
+   "what": "casket · teal",
+   "posted": "2027-01-01T03:23:08.608822Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/b0cdf7e0-094e-4470-9441-f830437e7846.mp4",
+   "score": 58.1,
+   "views": 214,
+   "shares": 7,
+   "saves": 0
+  },
+  {
    "handle": "glitch.archive.exe",
    "song": "Epilogue: Dismissal",
    "style": "bytes",
@@ -68,28 +92,6 @@
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/0636875c-658c-4608-a123-36cf7bfe0432.mp4",
    "score": 40.4,
    "views": 4035
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Epilogue: Dismissal",
-   "style": "spinodd",
-   "what": "flamingo · day · scatter",
-   "posted": "2027-01-01T00:42:15.850775Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-29/09c9694b-9323-492c-a358-ba4e7215ef82.mp4",
-   "score": 40.1,
-   "views": 3206,
-   "shares": 1,
-   "saves": 0
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Epilogue: Dismissal",
-   "style": "harvest",
-   "what": "corn · edges",
-   "posted": "2027-01-01T00:47:16.627253Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-30/b0e2a0b4-2c58-409b-98cb-56d10270f658.mp4",
-   "score": 39.3,
-   "views": 3928
   }
  ]
 }
