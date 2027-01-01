@@ -4159,6 +4159,74 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
+      "timestamp": "2027-01-01T09:32:51.466749Z",
+      "item_id": "26ceb8c0-2499-479e-be1d-9aa7b651a768",
+      "hook": "hook_14.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "whoever got them all on had nobody to show\n🎧 Won't Be the Same Again – @close__quarters #nostalgia #childhoodtoys #90skids #2000s",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.605,
+        "anchor_y": 0.456,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2027-01-01T09:32:51.466749Z",
+      "item_id": "d33d2486-a20b-4649-9c32-9ef3769f7a0a",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "everything stopped for this\n🎧 Talk – @close__quarters #2000skid #nostalgic #throwback #crttv",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.626,
+        "anchor_y": 0.674,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
