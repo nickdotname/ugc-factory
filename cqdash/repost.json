@@ -28,8 +28,8 @@
    "what": "groove · scoop · lagoon · rings",
    "posted": "2026-12-31T19:53:45.965507Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-31/cdb633e1-34be-4e3c-8aa0-4b95f28a437f.mp4",
-   "score": 164.3,
-   "views": 16028,
+   "score": 164.8,
+   "views": 16075,
    "shares": 0,
    "saves": 1
   },
@@ -52,9 +52,9 @@
    "what": "lamp · rose",
    "posted": "2026-12-31T19:37:41.118371Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-29/e405e06e-d88f-4b23-b978-83429e44bfee.mp4",
-   "score": 127.1,
-   "views": 1111,
-   "shares": 14,
+   "score": 136.0,
+   "views": 1199,
+   "shares": 15,
    "saves": 1
   },
   {
@@ -71,27 +71,27 @@
   },
   {
    "handle": "psychedelic.station",
-   "song": "Myth of Sisyphus",
-   "style": null,
-   "what": null,
-   "posted": "2027-01-01T02:02:38.840627Z",
-   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-29/62c9805b-0330-49f5-a384-57cbc6836028.mp4",
-   "score": 65.6,
-   "views": 1363,
-   "shares": 3,
-   "saves": 7
-  },
-  {
-   "handle": "psychedelic.station",
    "song": "Evil Close Quarters",
    "style": "tripintro",
    "what": "gravy · mustard",
    "posted": "2026-12-31T22:56:24.176301Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/d5196326-69bd-42cf-b92a-5996cdb5dbcd.mp4",
-   "score": 65.6,
-   "views": 1357,
+   "score": 65.8,
+   "views": 1375,
    "shares": 5,
    "saves": 3
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Myth of Sisyphus",
+   "style": null,
+   "what": null,
+   "posted": "2027-01-01T02:02:38.840627Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-29/62c9805b-0330-49f5-a384-57cbc6836028.mp4",
+   "score": 65.8,
+   "views": 1375,
+   "shares": 3,
+   "saves": 7
   }
  ]
 }
