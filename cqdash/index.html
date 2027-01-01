@@ -116,7 +116,7 @@ nav a[aria-current]{color:var(--chalk);font-weight:650;box-shadow:inset 0 3px va
 <div id="oops" hidden><span></span><button data-retry>Try again</button></div>
 <main>
   <section id="home">
-    <div class="left"><div id="hero"></div><div id="chart"></div><div id="warns"></div></div>
+    <div class="left"><div id="hero"></div><div id="chart"></div><div id="warns"></div><div id="apps"></div></div>
     <div class="pages" id="pagesbox" hidden><div class="head"><h2 id="pagesh">Pages</h2><select id="order" aria-label="Order pages by"><option value="total">Most views, all time</option><option value="week">Most views, 7 days</option><option value="today">Most views, today</option><option value="followers">Most followers</option><option value="handle">Name</option></select></div>
       <div id="pages"></div><button class="more" id="allpages" data-allpages></button></div>
     <div class="side" id="side" hidden><div class="head"><h2>Biggest this week</h2><a href="#/top">See more</a></div><div id="blew"></div></div>
@@ -164,12 +164,29 @@ async function part(file) {              // a list's file: again only when the s
 }
 function oops(text) { $('#oops').hidden = !text; $('#oops span').textContent = text; }
 function take(sum) { if (!sum || !Array.isArray(sum.accounts)) throw new Error('empty'); S.sum = sum; S.acc = Object.fromEntries(sum.accounts.map(a => [a.name, a])); }
+// our games: Apple's first downloads a day, and the links our DMs sent (scripts/app_downloads.py). No file, no section.
+let appsAt = 0;
+async function loadApps() {
+  if (Date.now() - appsAt < 6e5) return; appsAt = Date.now();
+  try { S.apps = await get('../apps.json'); drawApps(); } catch (e) { appsAt = 0; }
+}
+function drawApps() {
+  const d = S.apps; if (!d || !d.apps) return;
+  put($('#apps'), Object.values(d.apps).map(a => {
+    const days = Object.keys(a.days || {}).sort(), last = days[days.length - 1], sum = (o, from) => Object.entries(o || {}).reduce((s, [k, v]) => s + (k > from ? num(v) || 0 : 0), 0);
+    const back = (day, by) => new Date(date(day + 'T12:00:00Z') - by * 864e5).toISOString().slice(0, 10), sent = sum(a.dms, back(new Date().toISOString().slice(0, 10), 7)), on = d.connected && last;
+    return `<div class="head"><h2>${esc(a.name)} downloads</h2><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">App Store</a></div>
+      <div class="spans" style="margin-top:6px"><div><span>${on ? esc(dayOf(last)) : 'Last day'}</span><b class="num">${on ? full(a.days[last]) : '–'}</b></div><div><span>7 days</span><b class="num">${on ? full(sum(a.days, back(last, 7))) : '–'}</b></div><div><span>All</span><b class="num">${on ? full(sum(a.days, '')) : '–'}</b></div></div>
+      <p class="dim sm">${on ? `New downloads from Apple since ${esc(dayOf(days[0]))}, about a day behind.` : 'Not connected to Apple yet.'} Game links sent by DM in 7 days: ${full(sent)}.</p>`;
+  }).join(''));
+}
 let busy = false;
 async function refresh() {
   if (busy) return; busy = true;
   try { const old = S.sum && S.sum.generated; const sum = await get('summary.json'); take(sum); S.at = Date.now(); store.set('cq.last', JSON.stringify(sum)); oops(''); if (old !== sum.generated) await draw(); }
   catch (e) { oops(S.sum ? 'Could not refresh. These are the last numbers loaded.' : 'The numbers could not be loaded.'); }
   finally { busy = false; stamp(); }
+  loadApps();
 }
 function stamp() { $('#upd').textContent = S.sum ? 'Updated ' + ago(S.sum.generated) : 'Not loaded'; }
 

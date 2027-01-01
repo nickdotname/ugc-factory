@@ -271,7 +271,7 @@ export class Desk {
         await this.put(key, { tries: (had?.tries || 0) + 1, later: x.later || x.code === 190 }, KEEP_COMMENT);
         await this.count('dm refused ' + x.label); return 'refused';
       }
-      if (rule.direct) { await this.count('dm sent'); await this.count('delivered'); await this.count('dm by ' + via); return 'sent'; }      // the link was in it: nothing to wait for, nobody kept
+      if (rule.direct) { await this.count('dm sent'); await this.count('sent ' + rule.id); await this.count('delivered'); await this.count('dm by ' + via); return 'sent'; }      // the link was in it: nothing to wait for, nobody kept
       if (sent.recipient_id) await this.put(await this.who(sent.recipient_id), { rule: rule.id, at: 0, n: [] }, KEEP_PERSON);
       await this.put('waiting' + this.tag(f), this.now(), WINDOW); if (rule.via) { await this.put('waiting2', this.now(), WINDOW); await this.count('dm sent, via'); }
       await this.count('dm sent'); await this.count('dm by ' + via); await this.count('dm seconds', Math.max(0, Math.round((this.now() - e.at) / 1000)));
