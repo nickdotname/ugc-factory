@@ -12290,6 +12290,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "full_ride",
+   "file": "full-ride_s03_shadowplay_764373.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "shadowplay",
+   "seed": 764373,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 52.4072,
+    "land": 6.1,
+    "truth": "left",
+    "turn_beats": 8,
+    "caption": "the same shadow for both ways",
+    "lift": 3.9,
+    "trial": true
+   },
+   "knobs": {
+    "toy": "dancer",
+    "way": "left",
+    "place": "dresser",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNqd1DuS2jAYB/AT5UJJukwKmCUdFGBCtxSwUAXDssEdtnnErSUwtFgSHMCWcgHgBvZM9PALlmV3wnzjkRBi9Ju/9Z3/sjOjZ/kETcYYJWtC95RhXU4wIXxKXA36mok0C3VNUK/iiRsZQewEkbPTv9hi7IF4G0SjKnb82AnRBMVbpH+FkYHoTKdOuvQHgY4eO775+fHYF7tOcgn0+B+i0Agiw7Wa8NjyQf0RtPxj16LeNGiaoh4G+ImeD5R6mG4wXcPVfAazeq6ZpZpZ5tW26u3zLRe5dtHUxUsH5So23MhRLv/aZYjDo34oXUCc9rkdOiiy5dJ8CHpIufiuaGGrXQXXzmqC267KACnXRrhO3oddT5TtKSV5XhwmjIy7gP+QukpVZPgFlyVc6+SEfCnehqgn8+LkSe6ChsprmLn4rkjl1drxaeKqgGM/c5l0OQ0qqgaoJ1ynAzltiHSpKroE6pZLvHVkTxIXh/2HK8uLuxz1HiauaK4X8zpleeUu/9Klh69cgrahBRcUrln7TVdT5qUqzYsp10/Gf8MO8omTXfz71RK7chfDcDX9BhvJUriGtgaTXXtI1xaeqyWCF8Nfn6DfGfLgQNcGcoAXMKkXiCby8HtMl5hfJTnmR8JM3CwxZknhq7z0Uk0v1+642EddrOCaXbrwqOgidupa4QUQroYNxtw1hOMLF3oB913sPdfr++XKvpG62gUXKbronbw6eV4jDbg/3swLNEaFvPRCXrddrOBK3qjUBd9xEeUinugVWV78I1xZn7/uh+7gZj80+P3iVw/kfWP0XVy9y/sVLcF1P5y4IO+Hu6PG+6GZ9fnwN0n6vCf6fN4Mx/bssh/+A6nQAUY=",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -12821,7 +12860,7 @@
     "left"
    ],
    "place": [
-    "window"
+    "dresser"
    ]
   },
   "mirrorshape": {
