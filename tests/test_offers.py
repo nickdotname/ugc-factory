@@ -25,6 +25,18 @@ def test_only_these_videos_on_this_page_and_only_while_it_works(tmp_path):
     assert offer_for(RACES, CAP, "a", tmp_path / "gone.json") is None
 
 
+def test_the_other_cleaning_races_offer_it_in_their_own_words(tmp_path):
+    from src.captions import strip_asks
+
+    rules = on(tmp_path, "on")
+    for tag in ("#windowcleaning", "#poolcleaning", "#streetsweeper", "#combineharvester"):
+        for k in range(12):
+            line, comment = offer_for(RACES, f"x\n\N{HEADPHONE} Talk #algorithms {tag}", str(k), rules)
+            assert "Clean Up - Vacuum Simulator" in line and "CLEAN UP" in line and "CLEAN UP" in comment
+            assert "drive one" not in line and strip_asks(line) == line
+    assert offer_for(RACES, "x\n#algorithms #coding #simulation", "a", rules) is None
+
+
 def test_the_hook_stays_first_and_the_song_stays():
     out = with_offer(CAP, "LINE").split("\n")
     assert out[0] == "same mower, same grass" and "LINE" in out and out[-1].startswith("\N{HEADPHONE}")

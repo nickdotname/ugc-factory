@@ -48,6 +48,7 @@ Only the best pieces ask, about two a week a page.
 ## An app: the link straight away (`direct`, `ask`; 2026-12-30, Dylan)
 @algorithm.races, "clean up" → one DM with the App Store button of Clean Up - Vacuum Simulator. `direct: true`: no follow asked, no tap to wait for, nobody kept. A word may be two words.
 `ask` holds what the posts say: `src/offers.py` adds a caption line and a second comment (the song credit stays the first) **when a post goes out**, on captions with one of `tags`, only while the page's `mode` is `on`.
+Since 2026-12-31 window, pool, street sweeper and harvest videos carry it too (`ask.also`: their own tags and words). Trials and normal posts alike.
 Turning the rule off stops the offer too. The page's key is the one it posts with (`IG_TOKEN_2`, given to the worker as `RACES_DM_TOKEN`).
 
 ## Switches
