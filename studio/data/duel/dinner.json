@@ -29,15 +29,15 @@
  "counts": {
   "olive_garden": {
    "AK": 2,
-   "AL": 17,
+   "AL": 18,
    "AR": 12,
    "AZ": 25,
-   "CA": 79,
+   "CA": 80,
    "CO": 17,
    "CT": 7,
    "DC": 0,
    "DE": 3,
-   "FL": 82,
+   "FL": 83,
    "GA": 37,
    "HI": 2,
    "IA": 12,
@@ -71,7 +71,7 @@
    "SC": 14,
    "SD": 2,
    "TN": 23,
-   "TX": 124,
+   "TX": 126,
    "UT": 14,
    "VA": 26,
    "VT": 1,
@@ -134,16 +134,16 @@
    "WY": 2
   }
  },
- "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
- "source_short": "All The Places (CC0), 2026-12-05",
+ "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-26-13-32-33.",
+ "source_short": "All The Places (CC0), 2026-12-26",
  "dates": {
-  "olive_garden": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)",
-  "texas_roadhouse": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)"
+  "olive_garden": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)",
+  "texas_roadhouse": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)"
  },
  "atp": {
   "olive_garden": {
    "spider": "olive_garden",
-   "total": 965,
+   "total": 970,
    "states": 50
   },
   "texas_roadhouse": {
@@ -152,7 +152,7 @@
    "states": 50
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-22: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2027-01-01: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "dinner",
- "fetched": "2026-12-22"
+ "fetched": "2027-01-01"
 }

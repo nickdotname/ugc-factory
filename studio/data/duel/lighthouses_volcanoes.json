@@ -136,12 +136,12 @@
   }
  },
  "source": "Lighthouses: OpenStreetMap (nwr[\"man_made\"=\"lighthouse\"]), via Overpass. Volcanoes: OpenStreetMap (node[\"natural\"=\"volcano\"]), via Overpass.",
- "source_short": "Lighthouses: OpenStreetMap (ODbL); Volcanoes: OpenStreetMap (ODbL), 2026",
+ "source_short": "Lighthouses: OpenStreetMap (ODbL); Volcanoes: OpenStreetMap (ODbL), 2027",
  "dates": {
-  "lighthouses": "OpenStreetMap, fetched 2026-12-22",
-  "volcanoes": "OpenStreetMap, fetched 2026-12-22"
+  "lighthouses": "OpenStreetMap, fetched 2027-01-01",
+  "volcanoes": "OpenStreetMap, fetched 2027-01-01"
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-22: totals over each side's floor.",
+ "checked": "scripts/fetch_duel_data.py 2027-01-01: totals over each side's floor.",
  "id": "lighthouses_volcanoes",
- "fetched": "2026-12-22"
+ "fetched": "2027-01-01"
 }

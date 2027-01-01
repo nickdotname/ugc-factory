@@ -32,12 +32,12 @@
    "AL": 17,
    "AR": 15,
    "AZ": 41,
-   "CA": 221,
+   "CA": 220,
    "CO": 36,
    "CT": 11,
    "DC": 1,
    "DE": 8,
-   "FL": 142,
+   "FL": 143,
    "GA": 83,
    "HI": 6,
    "IA": 10,
@@ -76,7 +76,7 @@
    "VA": 68,
    "VT": 0,
    "WA": 40,
-   "WI": 25,
+   "WI": 24,
    "WV": 10,
    "WY": 0
   },
@@ -85,18 +85,18 @@
    "AL": 2,
    "AR": 7,
    "AZ": 72,
-   "CA": 340,
+   "CA": 335,
    "CO": 20,
    "CT": 3,
    "DC": 2,
    "DE": 0,
-   "FL": 95,
+   "FL": 94,
    "GA": 9,
    "HI": 6,
    "IA": 2,
    "ID": 8,
    "IL": 42,
-   "IN": 27,
+   "IN": 26,
    "KS": 3,
    "KY": 8,
    "LA": 7,
@@ -105,7 +105,7 @@
    "ME": 2,
    "MI": 10,
    "MN": 8,
-   "MO": 26,
+   "MO": 25,
    "MS": 5,
    "MT": 1,
    "NC": 14,
@@ -119,7 +119,7 @@
    "OH": 24,
    "OK": 5,
    "OR": 18,
-   "PA": 32,
+   "PA": 31,
    "RI": 2,
    "SC": 8,
    "SD": 1,
@@ -134,25 +134,25 @@
    "WY": 3
   }
  },
- "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
- "source_short": "All The Places (CC0), 2026-12-05",
+ "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-26-13-32-33.",
+ "source_short": "All The Places (CC0), 2026-12-26",
  "dates": {
-  "ihop": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)",
-  "dennys": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)"
+  "ihop": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)",
+  "dennys": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)"
  },
  "atp": {
   "ihop": {
    "spider": "ihop",
-   "total": 1679,
+   "total": 1678,
    "states": 49
   },
   "dennys": {
    "spider": "dennys_us",
-   "total": 1223,
+   "total": 1214,
    "states": 50
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-22: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2027-01-01: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "diners2",
- "fetched": "2026-12-22"
+ "fetched": "2027-01-01"
 }

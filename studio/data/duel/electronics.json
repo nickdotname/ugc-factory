@@ -85,7 +85,7 @@
    "AL": 30,
    "AR": 8,
    "AZ": 40,
-   "CA": 126,
+   "CA": 125,
    "CO": 25,
    "CT": 13,
    "DC": 0,
@@ -110,7 +110,7 @@
    "MT": 8,
    "NC": 76,
    "ND": 5,
-   "NE": 7,
+   "NE": 6,
    "NH": 7,
    "NJ": 38,
    "NM": 14,
@@ -134,11 +134,11 @@
    "WY": 4
   }
  },
- "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
- "source_short": "All The Places (CC0), 2026-12-05",
+ "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-26-13-32-33.",
+ "source_short": "All The Places (CC0), 2026-12-26",
  "dates": {
-  "best_buy": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)",
-  "gamestop": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)"
+  "best_buy": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)",
+  "gamestop": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)"
  },
  "atp": {
   "best_buy": {
@@ -148,11 +148,11 @@
   },
   "gamestop": {
    "spider": "gamestop_us",
-   "total": 1541,
+   "total": 1539,
    "states": 50
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-22: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2027-01-01: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "electronics",
- "fetched": "2026-12-22"
+ "fetched": "2027-01-01"
 }

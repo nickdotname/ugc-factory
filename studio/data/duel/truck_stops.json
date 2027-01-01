@@ -70,7 +70,7 @@
    "RI": 0,
    "SC": 14,
    "SD": 3,
-   "TN": 20,
+   "TN": 21,
    "TX": 91,
    "UT": 8,
    "VA": 15,
@@ -116,7 +116,7 @@
    "NM": 14,
    "NV": 9,
    "NY": 7,
-   "OH": 38,
+   "OH": 40,
    "OK": 11,
    "OR": 9,
    "PA": 15,
@@ -126,7 +126,7 @@
    "TN": 26,
    "TX": 76,
    "UT": 11,
-   "VA": 18,
+   "VA": 17,
    "VT": 0,
    "WA": 8,
    "WI": 6,
@@ -134,25 +134,25 @@
    "WY": 11
   }
  },
- "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
- "source_short": "All The Places (CC0), 2026-12-05",
+ "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-26-13-32-33.",
+ "source_short": "All The Places (CC0), 2026-12-26",
  "dates": {
-  "loves": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)",
-  "pilot": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-22)"
+  "loves": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)",
+  "pilot": "2026-12-26 (ATP run 2026-12-26-13-32-33, fetched 2027-01-01)"
  },
  "atp": {
   "loves": {
    "spider": "loves_us",
-   "total": 735,
+   "total": 736,
    "states": 42
   },
   "pilot": {
    "spider": "pilot_flying_j",
-   "total": 679,
+   "total": 680,
    "states": 43
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-22: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2027-01-01: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "truck_stops",
- "fetched": "2026-12-22"
+ "fetched": "2027-01-01"
 }

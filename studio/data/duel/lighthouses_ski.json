@@ -94,7 +94,7 @@
    "FL": 1,
    "GA": 0,
    "HI": 0,
-   "IA": 4,
+   "IA": 5,
    "ID": 28,
    "IL": 8,
    "IN": 2,
@@ -128,7 +128,7 @@
    "TX": 0,
    "UT": 24,
    "VA": 5,
-   "VT": 43,
+   "VT": 56,
    "WA": 32,
    "WI": 44,
    "WV": 7,
@@ -136,12 +136,12 @@
   }
  },
  "source": "Lighthouses: OpenStreetMap (nwr[\"man_made\"=\"lighthouse\"]), via Overpass. Ski areas: OpenStreetMap (nwr[\"landuse\"=\"winter_sports\"]), via Overpass.",
- "source_short": "Lighthouses: OpenStreetMap (ODbL); Ski areas: OpenStreetMap (ODbL), 2026",
+ "source_short": "Lighthouses: OpenStreetMap (ODbL); Ski areas: OpenStreetMap (ODbL), 2027",
  "dates": {
-  "lighthouses": "OpenStreetMap, fetched 2026-12-21",
-  "ski_areas": "OpenStreetMap, fetched 2026-12-21"
+  "lighthouses": "OpenStreetMap, fetched 2027-01-01",
+  "ski_areas": "OpenStreetMap, fetched 2027-01-01"
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor.",
+ "checked": "scripts/fetch_duel_data.py 2027-01-01: totals over each side's floor.",
  "id": "lighthouses_ski",
- "fetched": "2026-12-21"
+ "fetched": "2027-01-01"
 }
