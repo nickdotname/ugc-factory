@@ -146,6 +146,29 @@ async function graph(env, path, body, token = env.IG_TOKEN) {
   return d;
 }
 
+// ---------------------------------------------------------------- the game's downloads a day, from its own repository
+
+const GAME = 'djc8582/last-crumb', GH = 'https://token.actions.githubusercontent.com';
+const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+
+/** Is this GitHub's own word that a job on the game's main branch is calling? No shared password: GitHub signs, we check. */
+export async function fromGame(auth, now = Date.now()) {
+  try {
+    const [h, b, sig] = String(auth || '').replace(/^Bearer /, '').split('.'), head = JSON.parse(atob(h.replace(/-/g, '+').replace(/_/g, '/'))), c = JSON.parse(new TextDecoder().decode(unb64(b)));
+    if (head.alg !== 'RS256' || c.iss !== GH || c.aud !== 'cq-downloads' || c.repository !== GAME || c.ref !== 'refs/heads/main' || !(c.exp * 1000 > now)) return false;
+    const r = await fetch(`${GH}/.well-known/jwks`, { signal: AbortSignal.timeout(10000) }), jwk = (await r.json()).keys.find((k) => k.kid === head.kid && k.kty === 'RSA');
+    if (!jwk) return false;
+    const key = await crypto.subtle.importKey('jwk', { kty: 'RSA', n: jwk.n, e: jwk.e }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    return await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64(sig), new TextEncoder().encode(`${h}.${b}`));
+  } catch (_) { return false; }
+}
+
+/** { "2027-01-01": 3 } and nothing else, or null. */
+export function goodDays(d) {
+  const e = d && typeof d === 'object' && !Array.isArray(d) ? Object.entries(d) : [];
+  return e.length && e.length <= 60 && e.every(([k, v]) => /^20\d\d-\d\d-\d\d$/.test(k) && Number.isInteger(v) && v >= 0 && v < 1e7) ? Object.fromEntries(e) : null;
+}
+
 // ---------------------------------------------------------------- the desk: one Durable Object does everything in turn
 
 export class Desk {
@@ -157,6 +180,7 @@ export class Desk {
     const path = new URL(req.url).pathname;
     if (path === '/events') { await this.events(await req.json(), 'webhook'); return new Response('ok'); }
     if (path === '/poll') { await this.poll(); return new Response('ok'); }
+    if (path === '/downloads') { await this.put('downloads', { ...(await this.get('downloads')), ...(await req.json()) }, 400 * DAY); return new Response('ok'); }
     if (path === '/status') return Response.json(await this.status());
     return new Response('no', { status: 404 });
   }
@@ -414,7 +438,7 @@ export class Desk {
   async status() {
     const f = await this.rules(), days = {}, iso = async (k) => { const t = await this.get(k); return t ? new Date(t).toISOString() : null; };
     for (const [k, v] of await this.s.list({ prefix: 'n:' })) days[k.slice(2)] = v.v;
-    return { mode: f.mode, more: (f.more || []).map((m) => `${m.account} ${m.mode}${this.env[m.key] ? '' : ', no key'}`), rules: f.rules.map((r) => r.id), comment_webhook: await iso('seen:comment'), message_webhook: await iso('seen:message'), last_look: await iso('polled'), second_page_ready: await Promise.all(this.seconds(f).map((p) => this.ready(p))), token_refused: !!(await this.get('token dead')), days };
+    return { mode: f.mode, more: (f.more || []).map((m) => `${m.account} ${m.mode}${this.env[m.key] ? '' : ', no key'}`), rules: f.rules.map((r) => r.id), comment_webhook: await iso('seen:comment'), message_webhook: await iso('seen:message'), last_look: await iso('polled'), second_page_ready: await Promise.all(this.seconds(f).map((p) => this.ready(p))), token_refused: !!(await this.get('token dead')), days, downloads: (await this.get('downloads')) || {} };
   }
 }
 
@@ -495,6 +519,12 @@ export default {
       try { body = JSON.parse(new TextDecoder().decode(raw)); } catch (_) { return new Response('no', { status: 400 }); }
       ctx.waitUntil(desk().fetch('https://desk/events', { method: 'POST', body: JSON.stringify(body) }));       // answer Meta at once
       return new Response('ok');
+    }
+    if (path === '/downloads' && request.method === 'POST') {
+      if (!(await fromGame(request.headers.get('authorization')))) return new Response('no', { status: 401 });
+      const text = await request.text(); let days = null;
+      try { days = text.length < 5000 ? goodDays(JSON.parse(text).days) : null; } catch (_) { /* not json */ }
+      return days ? desk().fetch('https://desk/downloads', { method: 'POST', body: JSON.stringify(days) }) : new Response('no', { status: 400 });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('no', { status: 405 });
     if (path === '/status') return desk().fetch('https://desk/status');
