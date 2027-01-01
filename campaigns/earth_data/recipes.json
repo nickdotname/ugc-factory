@@ -11210,6 +11210,222 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_duel_288254.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "duel",
+   "seed": 288254,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "pair": "groceries",
+    "mode": "duel",
+    "reveal": 436,
+    "winner": "whole_foods",
+    "tally": [
+     21,
+     22
+    ],
+    "seconds": 18.13,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "groceries",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrN1E9v0zAUAPAvtQsfYHwDMqrdW5h274TodWmBnRCQtBsXEGrQOCBxYHEWjgzFyX3UL/sAm1++gcPzvzQT4rLDimVZdtJnv5/8UqwRG1QN6lZLOzdLiYKLkvOMU0MEWYO8TPfeJntHIK9ANar+zU9/tPSm1D80vZQoxdNpAhUo2oHCSmE71nrllpU9DiXQc6lQ59Bid7QedcgV2leuNW5U64TdXNnk0c/p6Lu7WjAuen6d85uyc80f7SyNC2gX8Wt7MPEuKb7tFvws9S4gV1n1XNhzVbAhF95yVRys62aLXJfvhXHB1wdbwf5olabGNTKuZJX3XEWB3tU1vXntXZJyYCwr2Lm4DxcaV67Ts66y7zqZ6xpzrmA5i8G7imX4/Qj+dvWvRkkAENKW6IZcvg5vu47jzvVwPxgOYl175Bokn0bDcLJ2zaPEu6TqXObD1GlvwlX376v7vsgVRBevyMWca3d7uBOy3LiC8E3P9ez1Yc+FVHjeJc193beLotqm/Ydr9mScrL4wBIqSP19MHz+PD6YR167PF+/i5DCcujqULz+GiyTV81VxmrpO/5o0Lmh+xhbn8P+4RuNo7ZqNrStzrohcBxPhXB+865o7F6MozJheZrTM73hffwDEFbVe",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_duel_943072.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "duel",
+   "seed": 943072,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "pair": "corner",
+    "mode": "duel",
+    "reveal": 407,
+    "winner": "seven_eleven",
+    "tally": [
+     27,
+     20
+    ],
+    "seconds": 17.43,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "corner",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNrV00Fr1EAUB/Cv0a8jBUsRPAkFwZ7Ukz0ItpcVb2YpotekSL2IQmC3vQmbNHv0sJmJJ0HLe7OglArte/kAwqxvZtJku6UgQlucQ5hJwrz/L/PChrlmW7MbhsLcL4lPlRu6hELJuvdx1Bvmxy+2TsZsvpXDLzMy6e/9GSNphRpAA2okBrfACq3sQPR2CG6pgaXQryzMsXLV0DCh3CfLPoOPEJJYRtmLDYZHzaibq+0CN3MbwvPZXEr/u8sGFyEV3oUGTivkH/HnB/3WtfQ4+r575jpOo5W0cyFofc5lOxd5F12V6+ByV8WLrqp13fu6Do3rYdS/n7Sul7ei1dfteWHvfdKFr5uciy5S+UHuRgHXcV7BtSef3bsQaM51tJYa07oeRXfK1rWysTXnivO9xjVzNNu4agbp6SnfoIv/xnU77VxPlj+tq9aVvUu6ZpOcU+8ikC414f+6Zpd8T+9q+3DRBapzLSeDcef6cBcuulzR6Xwfgrmh85LiPJUI4gKtBKWc62c82U0O48xAKW8sbcbbr3a2nwVXljztrz5PRm8wlJP/Kx/nPjwVk3KQQ6FdPHOoiokaZMqY/8I1Cq706l1/AHMir6A=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_duel_884619.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "duel",
+   "seed": 884619,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "pair": "lighthouses_volcanoes",
+    "mode": "duel",
+    "reveal": 402,
+    "winner": "lighthouses",
+    "tally": [
+     33,
+     11
+    ],
+    "seconds": 16.97,
+    "source": "Lighthouses: OpenStreetMap (ODbL); Volcanoes: OpenStreetMap (ODbL), 2026"
+   },
+   "knobs": {
+    "pair": "lighthouses_volcanoes",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue bright",
+   "print": "eNrt1E1Kw0AUAOBbKYJHcFnRG9gLCA3iUouJB0h/cGdRW3FjLZSkq4qUZrpWM2+6bs17vcHEyd8kUURwYV04DOHNZJJ5X14SEkQrkiuKmsAkjodIgRc1NuWup4bGU9tg/Pm4/nJBsHC7c4nienkXkoBgxjHtQDAExmEGUt2B0Hd5NGSc1EY0TWKYRbu9jRBBzaOkOAcqZEIIDFDlE0+mbZUeZZ5wGsskecpitfXPXWHskgQYjAquoHJotLRrvL3r32YurI937IKLI8tdYTFhouxR/L5LapfHAETBVTNNV7sq9qnladfWgeGCdpl9q+iikgvW4xJYcnEouQZtoV0n5kbP067qVSt33R81GeRv4F+oF8AHV1yyL1wdy9OujrnnQO6a9Civl8wMyfe1lnrRJxeUXAHLXZdW9zuXrlTm4lEO63ARAMxDQvSSfx7ELmzU7FZz0BMLR101ObdvOtZmP3ENJ2eN6oO1H7vU4uajlboQHJ91feZAdIqpQPVXxsS/q+R6B4Gdwws=",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_duel_742008.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "duel",
+   "seed": 742008,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "pair": "dollar2",
+    "mode": "duel",
+    "reveal": 435,
+    "winner": "dollar_general",
+    "tally": [
+     40,
+     9
+    ],
+    "seconds": 19.97,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "dollar2",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "print": "eNrF07GO00AQANA/yR/EDb0r2qSjhD8gFRJdupNosHQlxbmECqPkSpQgcXfhpCNLAUqyvlm7Pu3M5AOQNjdrb24tgYSEBLas1drenZmn8XLFvGe3Z39V1M6bR2JzA4vbr2sZb5g1PF/hBO7yN3e5YaX5w4Hqjz8/HWQXFdYpdApQGa6uzAKMMk4iMIPM16W8IUnExqzB36pNx2RAtjv2NRxiaj/KMq65/RSufRhdLDjMXVs8H+eS+i9cWeMquOPC6OK5PgPMwDE2rpdmsYIz4MYlAWF6aZbRRcuji2Ml3iXF9O9q+vUNqXH9GJ1gGl2QzWCkSQWXTeYwoegqStepNrhk6dr8b1f+J9dYXNpxKUG2wyfisskVFRLzCyyu7WBmUwyu6QVNo8tDgotMhVRTD673pnXRL67v6QtMV07tJOB2+Fg/m9nBBeWNq9h4V2LbdI1rG/sVXcb3q6Ie+9V14W9cjzZJdN1mpw8uOUE0iS5/vurO+TK9/Yd+TS3leBcr5GVw7V6/xXFw6dErPem4hnM7mNuk/Q8x9otLOWiU+9HHLcrj3bdr+eA632XvcLxxlZaA5VNxCeSyddnk3CafMe24st2/cN0DJiXdxg==",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_duel_562672.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "duel",
+   "seed": 562672,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "pair": "car_parts",
+    "mode": "duel",
+    "reveal": 492,
+    "winner": "oreilly",
+    "tally": [
+     19,
+     31
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "car_parts",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green bright",
+   "print": "eNrF1M1Kw0AQAODX6FkvvfoI/kAp6MUfUMGDFw9CvVioWPBiUx9AjJbivdrq3ZikB0Gkm+Qu3dmCHoS2O30AMXXz03RLQa1iu4QwkyW782WWIEPsoNtBbzAexH7KsW1Rg1hi2FTkzdvMW4pu5kvIkLNCq+qy55rT6CJw26LhZXPkFGwKDrhiBUQv9i/xlsjC1PF2q5icg3jOXX/zLqIIgkrEHRhgw3uCQW1R0K9QFBzGblA89mKx9W9d79Vu4OIMqCm5XpRYotRzwcO0UryJXCePW7ILZJcru/wP4pU9KZcXg6UPuubPkikauqbSsTlFN0KXMpMTU6HLoNljVXaJBmHo4mBDOPV/LuMrF4p+Dbt2zz9YzzWb21kikSuWyMuu60vadzHJ5cBk+mVi1C9qfOdazPDItZBe34O+q3glu/rncEKuluwyLRh2AZFca83bH7gGziEd/zkUPzZsSOdQdr2q8RU1eXjn1mtikad9JbasHKQKbVOsoV1sK/FVdePIq0E3IHuqlsta4DI0UinXddNPmsRLNYLj7dffXPnRXIhEJ/c6IeYIrk/Aqazt",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
