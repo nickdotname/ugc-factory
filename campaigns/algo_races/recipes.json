@@ -9020,6 +9020,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_sweeper_528895.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "sweeper",
+   "seed": 528895,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "t0": 0.42,
+    "land": 13.47,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 479,
+    "at_the_line": {
+     "greedy": 0.998,
+     "nearest": 0.996,
+     "rows": 1.0,
+     "spiral": 0.715
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "avenue",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq90ktu2zAQANAzSOkFTPoTeRcOrSToziRtIEuRQwNdRqKUbBvL6L5wT1DnBvadepsOFdVKC3RTNCEIQaQ4w3kik+Tv7YNG75Ga08kFuIWoFqKcCjsR+lNxzCw+2uO81AjHefF9pg7zojXCZsUhK55ui+NlsADSamlUNbmyY+lu46cqPu+t1Mes+CZxnxWnsS7nxeHGbefFcYa0xSkr0avT/H7nZJKm7FdL/kv73SWpFBNdIKXe4OGmc028RGjvehcGYXPXu6aNpbXqxRWjyBU2lly7tY2uKbYO9zOHVXTtHgbX86R5T5c0UE6gdy28ebStia5wV4S1OswwuiQG78m1N71Ln125o7kqd7iJroCb1hlsMLqm2n9x22v1fB1dtanf0wXkGsvoQo+VN40jA7lMaLBR+7zpXAbr6MLwyjUGOjcKG1ygMXQu+gvkGpsXV92EkgOleFeXjoc2uII/u3ytgxlcZa5eu2x3H6XzpjK4GlxYmZhk27l2fptrv6sHV1bWb+1KZSTpWF68iL1rE10kofOqjMaza1MuzCuXVn+4Hsi1OLvovOj29q7Wd64G6zd3UVlJyvkSQIEAzoBzqtUaoK4MV1zGIYA20rEljZxZcqDJJWNcAIULEaM6F+VTNKO4WW93q6eYRFqwsl63tc0VxRaUPV4Ae7q8R8WTgfUGroQzwYBQjI0YS6lO6lcsHbGEpUwAfU26ncWsdMCvkljOKCEXRdEbLWS9a0Vc1rs+y1g1Fy8ulS8ZZ8uL3vXj41fHkn9z/QSx1mIr",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -9632,15 +9680,10 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+nearest+spiral",
-    "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "windows": {
