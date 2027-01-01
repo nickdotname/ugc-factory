@@ -10007,6 +10007,382 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_missed_97004.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "missed",
+   "seed": 97004,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "caption": "dont lose the fish",
+    "t0": 130.494,
+    "t1": 164.78,
+    "starts_at": 1,
+    "answer": 4,
+    "count": 4,
+    "swaps": [
+     [
+      2.571,
+      {
+       "1": 3,
+       "3": 1
+      },
+      1
+     ],
+     [
+      3.429,
+      {
+       "4": 2,
+       "2": 4
+      },
+      1
+     ],
+     [
+      4.286,
+      {
+       "4": 1,
+       "1": 4
+      },
+      1
+     ],
+     [
+      5.143,
+      {
+       "2": 4,
+       "4": 2
+      },
+      1
+     ],
+     [
+      6.0,
+      {
+       "1": 2,
+       "2": 1
+      },
+      1
+     ],
+     [
+      6.429,
+      {
+       "4": 2,
+       "2": 4
+      },
+      2
+     ],
+     [
+      6.857,
+      {
+       "4": 1,
+       "1": 4
+      },
+      2
+     ],
+     [
+      7.286,
+      {
+       "2": 1,
+       "1": 2
+      },
+      2
+     ],
+     [
+      7.714,
+      {
+       "3": 1,
+       "1": 3
+      },
+      2
+     ],
+     [
+      8.143,
+      {
+       "1": 2,
+       "2": 1
+      },
+      2
+     ],
+     [
+      8.571,
+      {
+       "4": 3,
+       "3": 4
+      },
+      2
+     ],
+     [
+      9.0,
+      {
+       "3": 1,
+       "1": 3
+      },
+      2
+     ],
+     [
+      9.429,
+      {
+       "4": 1,
+       "1": 4
+      },
+      2
+     ],
+     [
+      9.857,
+      {
+       "3": 4,
+       "4": 3
+      },
+      2
+     ],
+     [
+      10.286,
+      {
+       "2": 4,
+       "4": 2
+      },
+      2
+     ],
+     [
+      10.714,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      11.143,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      11.571,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.0,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.429,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.857,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.286,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.714,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.143,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.571,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      15.0,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      15.429,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      15.857,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.286,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.714,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.143,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.571,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      18.0,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      18.429,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      18.857,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      4
+     ]
+    ],
+    "question": [
+     18.857,
+     23.143
+    ],
+    "replay": [
+     23.143,
+     29.143
+    ],
+    "seen": [
+     7.714,
+     18.643
+    ],
+    "no_drums": null
+   },
+   "knobs": {
+    "act": "chicken",
+    "change": "kitchen-sea",
+    "holder": "turtles",
+    "treat": "fish",
+    "count": "4",
+    "miss": "stage",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqF1N9u2lYcB/CXCPQFCtkLNMnuG6DZbRRirgkG05t08X9WqUvwsY1aiSRwMEkqkbT4T7oLyBqMne2qUhMgewBDu9spWrJX2Dk2ATYtGvrpJwPHlj76/vwrfB4UPvcLnX5hfOGKHdwLnUGhY/HQEjt11AsdR5GlHDByAHJZEx3IQZIFmSxA513RtnruX9alKequxjFKffCTN6hrDAf66GmHZu9Q7x9eDfR82n/4oHD99dpj7KQlms5h1xldj27emrktyXtj3mi1nrrRJKSlDN0kaIqTtuJPtxI0SD7FFyuMzcu6AAwBQBF4z0G3bjgFeKma1ksT3e4doTJujozCxPXxIKpPXal2fuqqqvMzLjatTF079fkZF3FMTVxKlYzAicvNtYmpy/nwXmVswjnwXY6b9WTo1WDQe3IRce6riDmTmnHVBOkh1/DI9pNyn7XyYVSB6+eD+TY136ICF/FeiO0L4cAlyQtFkkzzgSv2fTxSToV9l9P5EC1ToUbgUrLHKfRXCDoG6Lu6lpS4SDmh563TX7/e/cHay8/2BaZWd25HA5KlM+q6B4AHpB6vGyR05GKOk3hu3HcSvijxdGfWRcGaOnHpV4J5OnbZw9f26MjOn5XCrVS4RWFX00208+F2Puq7xI9qck9YfOe7zq0sYKI72cCVP1Mj28nHL3zX+Wl8lwqd5CK+S97ORivs6gsCu6ouC8iFAyvZ5GKvEjoFlNOL2z+vYYpFLoPhtbe3GqQlYd1ToCVVezzs0pIj0wQnKVmaYCUlh1yrWJRYLfougwemACcuS7Xdsas7fH2FUIEr1EhNXQ0Ko45Rp/AvJ0JyX0C02K6A/o0VM9GTbGwrE9sUww3/ML6LetSiojOuSINArmiZQE8O7RKPfyQW9nKhcgLlVSHX5jYTc68SczTKKwM2yLUiuUaTKK+eDPsyHMo66mgOc1npvorF7/a3VopBFVck9CZMXL3ncOr64Wp4NHUF75efGp5DPP/nKDUqiudQ46DL7auxCo+GjclkhKaytpN8simi6S11rdKnEnYF75fzW7zt58Uvy4p1+KmEXVq/Z7gaW4v7ri+/310Pq9w2j11i7bbXr5EgW8EuW0ADhkpyCsZQTm8srW58my4mcH/g/ZqdQzgzh2bgmm/N5HUsoo6GMOrn9c2ZuPCOj1f45J4YbpfiVZJhyAydXCiLi+g8ygtl3aAenYmzeS2W/bz21pdB7Ml2DudVI9kK7zQSTT8vDipf7u4cx89LIknVuvW4nlodllBkTFeAXT5NI9ES6gj4LxfKSzb+M6+X/8wL7w1/H95f4L093vOuoGu8rvAQfXV5oGWBxuKPi48Zlmpogr9qFE3D+9DWFOjW2OmeZ4E13fOXVjW/Md6Hg4uLHtMhTLVmqmZt9MvIK0HvABXAPchrXA/l9T97/m8PvZlt",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -10337,7 +10713,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "sides": null,
    "missed": null,
