@@ -3,6 +3,7 @@
 Added when the post goes out, so posts already queued carry it too, and only while that page's DM rule is `on`: a post
 never offers something nobody sends. Which posts: those whose caption has one of the rule's `tags`.
 2026-12-30, Dylan: the vacuum, mower and plow videos of @algorithm.races and the game Clean Up - Vacuum Simulator.
+2026-12-31, Dylan: its window, pool, street sweeper and harvest videos too (`also`, in words that do not say the game has them).
 """
 from __future__ import annotations
 
@@ -22,10 +23,11 @@ def offer_for(channel_id: Any, caption: str | None, post_id: str = "", rules: Pa
             if str(page.get("ig_id")) != str(channel_id) or page.get("mode") != "on":
                 continue
             for rule in page["rules"]:
-                ask = rule.get("ask")
-                if ask and {t.lower() for t in ask["tags"]} & set((caption or "").lower().split()):
-                    turn = zlib.crc32(str(post_id).encode())
-                    return ask["caption"][turn % len(ask["caption"])], ask["comment"][turn % len(ask["comment"])]
+                first = rule.get("ask")
+                for ask in [first, *first.get("also", [])] if first else []:  # `also`: other videos, other words
+                    if {t.lower() for t in ask["tags"]} & set((caption or "").lower().split()):
+                        turn = zlib.crc32(str(post_id).encode())
+                        return ask["caption"][turn % len(ask["caption"])], ask["comment"][turn % len(ask["comment"])]
     except (OSError, ValueError, KeyError, TypeError, AttributeError, ZeroDivisionError):
         return None  # a post never fails over its offer
     return None
