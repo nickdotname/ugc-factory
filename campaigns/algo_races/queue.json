@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:31:54.670107Z",
+  "generated_at": "2027-01-01T09:33:03.243029Z",
   "items": [
     {
       "id": "c9934946-7bdd-4c61-ab14-af5dbbef0347",
@@ -107,61 +107,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "1697f7cb-d4da-492c-8f4f-430ccbe78792",
-      "scheduled_for": "2026-12-30T13:26:00-05:00",
-      "rendered_at": "2026-12-30T09:33:38.252733Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-30/1697f7cb-d4da-492c-8f4f-430ccbe78792.mp4",
-      "caption": "same plow, same snow, a different idea of a route\nsnow plow · snow removal · coverage algorithm · algorithms\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.738,
-        "anchor_y": 0.742,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c9a70f4e-7be0-4a7d-8409-8b32509f8b87",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T16:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -387,226 +332,6 @@
       "last_error": null
     },
     {
-      "id": "86d48e2e-ba73-4309-a724-87df6229effe",
-      "scheduled_for": "2026-12-31T12:26:00-05:00",
-      "rendered_at": "2026-12-31T09:34:16.496333Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/86d48e2e-ba73-4309-a724-87df6229effe.mp4",
-      "caption": "same pool, same robot, a different idea of clean\npool cleaning robot · pool cleaning · coverage algorithm · algorithms\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #poolcleaning #satisfying #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_26.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.583,
-        "anchor_y": 0.513,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e89538be-81d4-48f6-b2c6-08216b97b9c1",
-          "last_error": null,
-          "scheduled_for": "2026-12-31T22:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f98ad654-ad34-468d-a615-7c31e1d58d75",
-      "scheduled_for": "2026-12-31T13:26:00-05:00",
-      "rendered_at": "2026-12-31T09:34:16.496333Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/f98ad654-ad34-468d-a615-7c31e1d58d75.mp4",
-      "caption": "the route matters more than the brushes\nstreet sweeper · autumn leaves · coverage algorithm · algorithms\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #streetsweeper #autumnleaves #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.57,
-        "anchor_y": 0.409,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d6da8034-646b-45e7-b10a-ad3bda74dab7",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T15:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7f4896b4-4edb-4b57-969d-f3a86590104f",
-      "scheduled_for": "2026-12-31T14:26:00-05:00",
-      "rendered_at": "2026-12-31T09:34:16.496333Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/7f4896b4-4edb-4b57-969d-f3a86590104f.mp4",
-      "caption": "one smudge is all it takes\nrobotics · algorithm race · simulation · coding\n🎧 Silver and Gold – @close__quarters #algorithms #computerscience #windowcleaning #satisfying #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.511,
-        "anchor_y": 0.642,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-17bc8c05-4e07-4893-9e04-01f8d1312e9e",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T12:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c9b2acc1-be1f-4391-a47a-2c0585f3c27a",
-      "scheduled_for": "2026-12-31T15:26:00-05:00",
-      "rendered_at": "2026-12-31T09:34:16.496333Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/c9b2acc1-be1f-4391-a47a-2c0585f3c27a.mp4",
-      "caption": "same field, same combine, a different idea of a route\n[combine harvester] [harvest] [coverage algorithm] [algorithms]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #combineharvester #harvest #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_15.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.717,
-        "anchor_y": 0.379,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-44d6fc44-caf7-4acc-8b68-a7fb458d10b9",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T16:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "df42151c-71f6-478c-a372-b5933bbecff2",
       "scheduled_for": "2026-12-31T16:26:00-05:00",
       "rendered_at": "2026-12-31T09:34:16.496333Z",
@@ -827,11 +552,56 @@
       "last_error": null
     },
     {
-      "id": "06917e30-d933-467c-b044-9cbb344308c8",
-      "scheduled_for": "2026-12-31T20:26:00-05:00",
-      "rendered_at": "2026-12-31T09:34:16.496333Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/06917e30-d933-467c-b044-9cbb344308c8.mp4",
-      "caption": "clearing snow is a shortest path problem with a blade on it\nsnow plowing · algorithm race · simulation · coding\n🎧 Hair of the Dog – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
+      "id": "72c2e94e-33c8-4fe9-8edf-3273febe4ef6",
+      "scheduled_for": "2027-01-01T12:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/72c2e94e-33c8-4fe9-8edf-3273febe4ef6.mp4",
+      "caption": "you have stood in this aisle\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #planeboarding #travel #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.397,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7024da87-a896-4e7d-869e-1a86f1425fe8",
+      "scheduled_for": "2027-01-01T13:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/7024da87-a896-4e7d-869e-1a86f1425fe8.mp4",
+      "caption": "the route matters more than the engine\n🎧 Silver and Gold – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
       "title": null,
       "parts": {
         "hook": "hook_06.mp4",
@@ -841,8 +611,53 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.36,
-        "anchor_y": 0.33,
+        "anchor_x": 0.525,
+        "anchor_y": 0.742,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Silver and Gold, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c4ad236a-8ee6-4ad6-89f7-7e4b4b148e69",
+      "scheduled_for": "2027-01-01T14:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/c4ad236a-8ee6-4ad6-89f7-7e4b4b148e69.mp4",
+      "caption": "the plan matters more than the motor. underwater too\n[pool cleaning robot] [pool cleaning] [coverage algorithm] [algorithms]\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #poolcleaning #satisfying #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.368,
+        "anchor_y": 0.426,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -853,30 +668,335 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Hair of the Dog by @close__quarters, off EDUCATION",
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "829b30a7-7693-41ca-95f8-dc255e385c28",
+      "scheduled_for": "2027-01-01T15:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/829b30a7-7693-41ca-95f8-dc255e385c28.mp4",
+      "caption": "a random turn is a plan too. a crunchy one\n[street cleaning] [algorithm race] [simulation] [coding]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #streetsweeper #autumnleaves #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.534,
+        "anchor_y": 0.717,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "492d481f-98f9-4b19-a07a-f78724100575",
+      "scheduled_for": "2027-01-01T16:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/492d481f-98f9-4b19-a07a-f78724100575.mp4",
+      "caption": "cleaning a window is a coverage problem with a view\n[window cleaning robot] [window cleaning] [coverage algorithm] [algorithms]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #windowcleaning #satisfying #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.719,
+        "anchor_y": 0.309,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "709e2b2c-90db-4f6e-a5a7-b73251662554",
+      "scheduled_for": "2027-01-01T17:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/709e2b2c-90db-4f6e-a5a7-b73251662554.mp4",
+      "caption": "one corner left standing is a whole trip back\ncombine harvester · harvest · coverage algorithm · algorithms\n🎧 Talk – @close__quarters #algorithms #computerscience #combineharvester #harvest #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.383,
+        "anchor_y": 0.507,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e4668af4-02f9-4abe-bf12-76802f750d90",
-          "last_error": null,
-          "scheduled_for": "2027-01-01T17:26:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ee94b923-c17b-4680-a486-de59f9913d59",
+      "scheduled_for": "2027-01-01T18:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/ee94b923-c17b-4680-a486-de59f9913d59.mp4",
+      "caption": "one crumb is still a dirty floor\nrobot vacuum · coverage algorithm · algorithms · computer science\n🎧 Fixation – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.687,
+        "anchor_y": 0.368,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "40c4ede2-98e4-44e2-a120-eeb39f80ba63",
+      "scheduled_for": "2027-01-01T19:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/40c4ede2-98e4-44e2-a120-eeb39f80ba63.mp4",
+      "caption": "99% clean is a different thing from done\nrobotics · algorithm race · simulation · coding\n🎧 Silver and Gold – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.45,
+        "anchor_y": 0.517,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Silver and Gold, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2ebc285f-5430-46e4-b0dc-8d159a1d19fc",
+      "scheduled_for": "2027-01-01T20:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/2ebc285f-5430-46e4-b0dc-8d159a1d19fc.mp4",
+      "caption": "long grass forgives nothing\nlawn mower · lawn stripes · coverage algorithm · algorithms\n🎧 Fixation – @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.691,
+        "anchor_y": 0.489,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9bdc444d-fd60-4b43-b891-d5c0be715707",
+      "scheduled_for": "2027-01-01T21:26:00-05:00",
+      "rendered_at": "2027-01-01T09:33:03.243029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/9bdc444d-fd60-4b43-b891-d5c0be715707.mp4",
+      "caption": "same mower, same grass, a different idea of mowing\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_27.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.691,
+        "anchor_y": 0.672,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
