@@ -10560,6 +10560,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_oddone_180358.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 180358,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "B6"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "wave",
+    "palette": "paper",
+    "level": "one",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq1lM1xwyAQRg8qQe5AFJCYnZwFfHIBkbaBuP8ewt8KsOVonBk0ewCvsHi7D4YPPVRxsay+oVa+zHq44nbnrzvffhBSBjliiiyUDwdlNDn4CI/DqJGnPjXnVAhbUpRWxffTmyPlMS0M+UMC8yqrwAszGT0aGi1NPgyVXc0NxXO8weUEzeiIlDdcduh/mTVcwSxcPmUKMhIy8kMJOVIvwgVZNV319EmebrLowhWhUuVRV16XytPeL5Qdxj1z5kLVZd+RLUTkCgPkQpVx4IqdClxG9+BSVuLIw1z5Mw/3aVMNI10OHi5HHqbvUi+u8PVNVZVnVxnlItc+TorKmB667JuyFkX/sDdyZRs79ss15+vhBqg95HMPhVo89KTB3tbD1Kl4vjp4qOXeeD5fb90bNdeWJtxcKaLo0b3R1UO89BBnHjrs1E01jN6d/LeHv2SjdXA=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_oddone_236462.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 236462,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "caption": "one record spins backwards",
+    "answer": "F5"
+   },
+   "knobs": {
+    "kind": "records",
+    "field": "wave",
+    "palette": "paper",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNq9lF1uwyAMx49t1h0ARz1A4aXvcaccALZdALr3TqQ3gDPM5ENN2kxLpDLJDxgT27/4L6drTDcL/iP4d9d65z9jaoO3xp6ILznKB6LaEtkmpmDNiUPZ+GWtAAUiAuzq9K2lkIhSAtCRQxIrzG4O1VgpXSn2TRNJIZ81O3vDX3EGxS+FpGY5IXQJnaW+rn1z3FX8CmxpRvFo67lcz2U42nO9jM1f+jZwCxf9yaXGhMzVlSZThstO53Xo2oCujYuGzfOacx2jnnLNEzo71C3D9aBD/G8dDlznQvPKOtSHoQ25o/H33usQf+OqVs4LpcgJ/TAvKsw12RuFdQiLOjyHtoAOC+0NvX5vPJlrSYcC5OtzdFhv0WGbpXjP8gOqZbyl",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
