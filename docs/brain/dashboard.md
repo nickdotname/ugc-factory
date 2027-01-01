@@ -22,10 +22,10 @@ Back to [[README]].
   about (`WHAT`; pages in `OFF`, like the deleted @math.explainers, are not shown), drops Clubs (`NOT_CQ`) and, for @the.loose.change, everything posted before it was a Close
   Quarters account (`OURS_ONLY`). The daily show there comes from its own log, `studio/show/posts.json`. Profile pictures and counts: one Graph call per account once a day (its own
   token, else business_discovery by handle through one of ours), falling back to `campaigns/*/brand/profile.jpg`.
-- **Game downloads** (2027-01-01, Dylan): `cqdash/apps.json`, written twice a day by `app_downloads.yml` (`scripts/app_downloads.py`) from
-  Apple's daily report: first downloads of Clean Up, nothing else from the report (it holds money and his other apps, and this repo is
-  public). Beside it the game links the DM sent (`sent clean-up` in the worker's counts). Secrets: `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_KEY`,
-  `ASC_VENDOR` (a team key, role Sales and Reports). Another game: a line in `APPS`.
+- **Game downloads** (2027-01-01, Dylan): Clean Up's private repo `djc8582/last-crumb` asks Apple once a day with its own key (`downloads.yml`,
+  first downloads only; secret `ASC_VENDOR`) and posts one number a day to the DM worker's `/downloads`, which checks GitHub's signature that
+  the call comes from that repo's main branch. `app_downloads.yml` here copies them from `/status` into `cqdash/apps.json`, with the game
+  links the DM sent (`sent clean-up`). The count is public, money and other apps never leave the private job.
 - **Clubs** (`#/clubs`, 2026-12-28, Dylan asked for it): posts, comments and what is booked on @clubs.create and @nickbenakcasting. Its
   numbers come from `clubs.json` on the `stats` branch of `djc8582/clubs-social`, written there about every 20 minutes with Clubs' own keys.
   Only the page reads it: no Clubs data, key or account is in this repository, and none of it counts in the other screens. `NOT_CQ` stays.

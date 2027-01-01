@@ -1,10 +1,10 @@
 // The comment-to-DM worker against a pretend Meta. No network, nobody gets anything.  node --test tests/cqdm_test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHmac } from 'node:crypto';
+import { createHmac, createSign, generateKeyPairSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import worker, * as all from '../cqdm/worker.js';
-import { Desk, badRules, goesOn, matchRule, promptsPage, readEvents, signed, verifyToken } from '../cqdm/worker.js';
+import { Desk, badRules, fromGame, goesOn, goodDays, matchRule, promptsPage, readEvents, signed, verifyToken } from '../cqdm/worker.js';
 
 const shipped = JSON.parse(readFileSync(new URL('../cqdm/rules.json', import.meta.url)));
 const file = shipped;
@@ -244,4 +244,21 @@ test('an app: two words, the link at once, nothing asked', async () => {
   assert.equal(x.sent[0].by, 'cq'); assert.ok(!JSON.stringify(x.sent).includes('close__quarters'));
   for (const [i, w] of ['so clean', 'up', 'that robot needs to clean up'].entries()) await x.hit(at('v' + i, w));
   assert.equal(x.sent.length, 3);
+});
+
+test('downloads: only a job on the game\'s main branch, signed by GitHub, and only counts', async () => {
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 }), other = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey, b = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const good = { iss: 'https://token.actions.githubusercontent.com', aud: 'cq-downloads', repository: 'djc8582/last-crumb', ref: 'refs/heads/main', exp: Date.now() / 1000 + 300 };
+  const jwt = (c = {}, key = privateKey, alg = 'RS256') => { const t = b({ alg, kid: 'k' }) + '.' + b({ ...good, ...c }); return 'Bearer ' + t + '.' + createSign('RSA-SHA256').update(t).sign(key).toString('base64url'); };
+  globalThis.fetch = async () => new Response(JSON.stringify({ keys: [{ ...publicKey.export({ format: 'jwk' }), kid: 'k' }] }));
+  assert.equal(await fromGame(jwt()), true);
+  for (const bad of [null, '', 'Bearer x.y.z', jwt({ repository: 'somebody/last-crumb' }), jwt({ aud: 'x' }), jwt({ ref: 'refs/heads/x' }), jwt({ exp: 1 }), jwt({ iss: 'x' }), jwt({}, other), jwt({}, privateKey, 'none')]) assert.equal(await fromGame(bad), false);
+  for (const bad of [null, [], {}, { x: 1 }, { '2027-01-01': '1' }, { '2027-01-01': -1 }, { '2027-01-01': 1.5 }]) assert.equal(goodDays(bad), null);
+  const s = store(), d = new Desk({ storage: s }, {}); globalThis.fetch = async () => { throw new Error('no network'); };
+  const env = { DESK: { idFromName: (n) => n, get: () => ({ fetch: (u, i) => d.fetch(new Request(u, i)) }) } }, post = (h, body) => worker.fetch(new Request('https://x/downloads', { method: 'POST', headers: h, body }), env, {});
+  assert.equal((await post({}, '{"days":{"2027-01-01":3}}')).status, 401);
+  globalThis.fetch = async () => new Response(JSON.stringify({ keys: [{ ...publicKey.export({ format: 'jwk' }), kid: 'k' }] }));
+  assert.equal((await post({ authorization: jwt() }, '{"days":{"a":3}}')).status, 400);
+  for (const days of [{ '2027-01-01': 3 }, { '2027-01-02': 5 }]) assert.equal((await post({ authorization: jwt() }, JSON.stringify({ days }))).status, 200);
+  assert.deepEqual((await d.get('downloads')), { '2027-01-01': 3, '2027-01-02': 5 });
 });
