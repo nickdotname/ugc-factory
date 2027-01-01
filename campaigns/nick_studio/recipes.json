@@ -4408,6 +4408,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_skit_871557.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "skit",
+   "seed": 871557,
+   "window": [
+    54.116,
+    63.68
+   ],
+   "plan": {
+    "t0": 54.116,
+    "t1": 63.68,
+    "hit": 59.64,
+    "moment": "subway-maintenance.2",
+    "line": "I'm the main show, yeah, I show up to the set late",
+    "explicit": false,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "subway-maintenance.2",
+    "script": "subway-maintenance.2#1",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqVlE1MG0cUx7kE28E2lzZNlbb0VDUqVQ6pGtrQ5tKkRAk5VDJGOKI5JP7AmwQUYq9d1M7aXsAOUKfYC8ZApVJwAjaJ1IhvbA4hXmKHRapKl/LlVpXliLLuoTXrio/O2l4D6Ze6elq9fW/mzfz2/WeS+XY2HyTzAcs5nA/fSS5iZyVfzFx0zJw3k+9hMLLUFZ/d5Cx0D7ASEBTXjJw0k29imekiJ10A+ArgnTFLug4rBcHnVOhndq6gFMTENzxndZkpUkC/Yekt4NeVYsOl6Z0ANs+scXShdRgNp+TbX7//pejXZl0pxh60xMQe0U9djU0YXWDvr3MuXOybkSlZCcZKF5f6+99uIpTXeuhjqeV4rlh6JzxX8n9w2VkhMXIs+2fAURrf5Xpeqf6c58qrJUoaslxkscWZ/RtS0/D56gyXFLjkrjvvA1rCZQ9PQa4W+VUM7p9+zS2KdBcFL0Ou0VLH2I3OqgE8+DLGikM/IMRCqePMp3aYUiQCV3/3c5YIKBKriuiuwaCR9N4iJ2yPuAHI5srW6tJmaByBfoKq+M5bMe2rmKegj2y4cc1buMrN+WzZdGU45A9Pl5chG2q6hWHi2zvbDN2o7ikOM/Ed7tla7imWMStMvzcMv5hfZNOVDLM2zmW3memK4+FZJjVuZ+nxcX2nHsYZhlle0usJCq+TrU2Or03IcB2liFIaUu4ol2seUdyeE6l3lIIgqX7Z/06HsCmtqX61pvu1HI6vbMZXtuITFExVw34FjzjIQhPfbtD+8a4O735gzfbr+1xlyb2MH5OYh+X6WFaHhbV7degp5eYmpbddyvazX3WX3zKRrwCyqP5DwOnwBS/UIZ48aBFFWg70WslT9jHjeNX9buGPmpjEAXW4PjYunGs+NNgb/A8dtu7V4V+5yCNOnosrAsWW5XJ91JTlms+9UjQL+PNl9pRZYwUZroViiyWrQ4nJc64mvQFYtl3ekdbhzKVmUYTT4YnOlA5zG6AOBVN1quv20XOEGnQLI1UqhIhJQuEhL0zl+u1PL2Cp3lFISopQRdpEAOEjVfM2NWFVEx2aYa826tU3oNAMfZOaoUlObwmvwTOQcv7JuILWO4a0XzJEaf8gDH1+FA8Y7+oQVvmgxNB406dI+FAi4KzMaT3tV/w2CHtxdEYdEaDaKGW73SWg23uv5dTjPuSp6/Bck6vNrdS5w5Mh2wOjvM1b7jR0+BfXJ0JlOKr4WX2GcK/7Fwceqk8rA89wIXu4oEEuzZBVRcxy8Q1UVW/TE6j231ie5TKOoEjUz3O1GQg/Wh8wjvJc+GCKi/q6Mse8yyWPCGxZrm8u5KC9PiSZ5upQ6rwTPJfcaXDv5Wrb5Uruv+eT++75/Tpcj89uxZ9srj5hACuuJgtryJdMGR3mWdg9J7RoEGTPKZvTrL+e9jkdvvhtF3kKpFekBa+WfUJkJkpB37u1zgL+npdgfSdrYvAASjm5opetJaOWGLzMxSb0UjeUpXD+JncfytyCqRbhnPaQz8RKHi8o4af2QCcBU38CyJ7fTg==",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4638,7 +4677,8 @@
     "fixation.3#1",
     "full-ride.3#1",
     "hair-of-the-dog.2#1",
-    "subway-maintenance.1#1"
+    "subway-maintenance.1#1",
+    "subway-maintenance.2#1"
    ],
    "room": [
     "mint",
@@ -4757,7 +4797,7 @@
     "subway-maintenance.2"
    ],
    "script": [
-    "subway-maintenance.1#1"
+    "subway-maintenance.2#1"
    ],
    "room": [
     "mint",
@@ -4768,7 +4808,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "sides": 2,
    "skit": null,
@@ -4776,7 +4816,7 @@
   },
   "subjects": {
    "sides": 2,
-   "skit": 1,
+   "skit": 2,
    "type": 3
   },
   "extra": [],
