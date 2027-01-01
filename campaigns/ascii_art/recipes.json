@@ -10095,6 +10095,211 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s10_cover_ascii_215261.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "cover_ascii",
+   "seed": 215261,
+   "window": [
+    230.63,
+    239.36
+   ],
+   "plan": {
+    "window": [
+     230.63,
+     239.36
+    ],
+    "piece": "burn",
+    "band": false,
+    "trial": false,
+    "title": "Burn after reading",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "burn",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "print": "eNqNlEF30zgQx+2ky3KU1KXlGEn7Go7YTmDhVltpypHYTnveWHL2HinwBeJ8AijflhnJaUPpg9Wb5zfy6Enz039GUfTUiCMaRdlEqaqeVTNVKZmpWi+NMTVYo7IZ+O3StMYZVWT4f4m+aZS6MnaeG22WejmB0NratxpDGzW5MubGOfB1nV1SAWNEIxJTQmNKKWeUU/AjRlPBccYoDsYEp/2AxULGJI6CwR6pYJyGqRBSpBJW4fSXXDUMjwY+UgEImE8eXdNuXauKiTPFv+cafLOZqbnefbCbcQHpK6X269Xu/Zdv2227UWrutv91+0/O2KW6hPNFnyrB7GOgQ4uRSwqAgowDWuCKKSbPhKQHkIgBlxSJv43AxUUf/T0X6gU+yOVABmOWjSouktVFujqvtqDXLL9b2927r92NBlHqf3bNm/Lb526PXIWdksXz5u62c8B1bbvbzd3abXU9ecTFGB0duCAQuIQHOtKLYPIZaET7lcKz4CZRCHHxf/SqZkU1hVtXcpIuzlI7L1cXWjdqcd5013a/3u2WyLU4y92Muw87V6lKkmRIkhO+u7ZqWiTDCOwjoGlVz0s7GdlXdt9qldAjsUALxkbIALcdw+dU9EWI/0SaiiMuKX2xHbgE1uvIc8ks1CEEf2YKrMAFuV2ele4qLf5W2bTqbsruVu/bUitVT/NmvMr/SN28UDlJBt5OuFPpaEC4t+RZUWXk9YCQAXk9jBZnZf6C4/8/F824rHsuPM9zUWiT2P/zdZiF/vJ6YRMFyR64OPP9xUQivNAHvQS2W/xILzj0L5KfkssB7B7Vb23XNs3Y2jdpKUg5bvIhyV/au1YTDwJJ5i+d+xiBQ/20fIWhwMWHpOIRv8c8IQ8hWEkPXP4WQS/h69Bni1wHFM8l5RFXhiyBC5ottGIfwhugPI5+4oITUbITnp9STAPOGRA9b6rkkOFwVErYg/QsQwIl0PuM4Jb3ycew7IErhB6WxcdcMXLxH7hg3OuVZigE5z556bnCM8KEF4iFZ8QrK2lot6f7i4SC/NEwPeKzxcMH/f1j8rH345BwD+VfLwzRR1yDp7iOii3UYYEsPHBlx3Xom8hP/QuDwCy8FdippH8qvwMDaet+",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.62,
+    "bass": 0.53,
+    "other": 0.97
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_cover_ascii_461596.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "cover_ascii",
+   "seed": 461596,
+   "window": [
+    200.11,
+    206.04
+   ],
+   "plan": {
+    "window": [
+     200.11,
+     206.04
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": false,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNp9lOFt6zAMhOW8BUSm/R/RGeBZygSxJ+j+w/SOpB0HAWoEiGRTEj/dkaWcnkma4FdFxJq0a+sq7cKxmfTvreO9P12rKQdccG2M4Vi5UFu/rzYP64aV3Wx72nhizYzxGMPizeJb3YQPD1SRHBdtg7ENW5liaqPP1rTUCT+zGTtPPi4SUVyLKTNaVOLT+bm8uHiqVnIpuXBe/1qTCxEAueIo55LKmGDE5B9uwySolUtHtwe4/PSDKy+oSeGaiVxVpsr0isq4r2O24BLnQvJTcvnOIlNwMSoXcrIwjQ+u9qaXysFlrfbvg0sFXMjZWYomF+/tNgm4IFboBTop20oQ3DOm24pPD5cvueKqGcnMXTJybX4DMaXWEVkj+eZ3mFxAlpSSh+7Tdx8iuRZ+4Dm4efcYEsb4qx96Ucpr3hs+nfWiY++DbrFUDXpRIA8ajw2nbz8RzHsofho8BOvJ7eByrLZz7Tcg6cOZkeRS50rveYWEfB96uVVTr0tLveAGc700uZr7sAdLxGg4TVFu4FrHw/VqSHd7Cn24cGsQ2X3b89xroU7T2WyoL+7Qj/rKbOXDbCElpu5DCS/96UPXS/a+gb+zD/0lDk293uoLPlzRN/ypTIxi0YcttHM3Pne9kMCUeoWFkmvue+vwTyFKcs2OqeXlQ5WjvvawT732+tK3+vrUCzkzWsul+r877VayvtyHuE8cYv/L6FFfAqI2byOK63CXc2lWjbBvzCOMGH2DuzV753r1jay1+LT8oZdvde4bXPvSi+3igk9ZX2pnvYxcV+8bTT22geXhfQMvUF99jIfrxVZzo+nDh9kNyEgu+nDvG9FFX/W1nPvG7kl+CpFpg1/YHKpT",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.65,
+    "bass": 0.77,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_cover_ascii_989078.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 989078,
+   "window": [
+    125.03,
+    131.91
+   ],
+   "plan": {
+    "window": [
+     125.03,
+     131.91
+    ],
+    "piece": "stormsea",
+    "band": false,
+    "trial": false,
+    "title": "Storm at Sea",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "stormsea",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNptlVF22jAQRe2sAAkWgEdOv4sHp9/YMv8Bq/8NhRXkJEtol933RjYhoRzHR7Jsae68N5OiuPmVTvCrnOfdS9Btrxi6ymsj+nQeO5EmeNGgmsYYGg143mg9nN/fRt3oEuM+tWPa9ml/SnU3tgdML4+HuNrpcsPr8Vke1rLaOanEr125KMuFK3FmxYOcc4UT7OyxaleBaCpG5RauWJQiKhvv8eaiLPiVd/MSZt52wJ7FJy5sYaGqYh9wxSHix9FOMBljnw54IUijwIxDQgC6kbCNb0n7xrg6BVfsYnuMyybWXQTp/kV9E5ea2mMajsP+JS03iEdySLycJ52FV9jJRNt8cHl72bhwumWAbyI581fGJfzkv1yWHFONmWkktj2OIWwXpO4hmcmk4eny/srT1VhOT3pC5EQjyHAkwqqLj4dUx8v+RMnqHULV/a9owsk1z6VxuVuuZmtcYeLaGMjM5eWWaxZo5pK8dMflK3fl8sZI+SQEZDjo+DTaVKWOf18joIK56/Atpp68q34E2hD72owHRspEH5ILjKT7Dh+aBOuJiydXfko1uWLoNEtW+JzniQuLfk4IucT2cXlJTUp3x2VlVXkj4if8g2THLUHMmX0Lw6kdpZcxxt64Gj3+OA8HCmfGw/M4HKAL3Jj2vy8w3uPzR4ktN1vqRY1K1pcjVy5qBoxz+s9c1Ye4xkXG8p7LB7HxV64HaxoV33aUWFwGaAIGeILKYQNpzPCBDsQd0oPr/YyaAqPUEGs0wJ3m+tqfhplIHioulQ6r/uo93l0O3qrDuOorlzUHq77JbKGZzYYgG+sVlc9c2QDFHZe1IFPKjGEOYKMgV625uICJh5GMytKD2XS8TFzUq/35PrCa4qpLGFtjTCsYksqm9pl07BvO5zxPPsQpWYjsQzrc6uu2VWZREACm61xfcmUhVzXhf/Ghq7IV6QpvxlPdQiCKG/Qc85TNHz2QxaXUK2zTn3OMO3LhatMFvRFcCA+VRWfuWGhoI/gfgc4PTy6tV1ufd3N9TUVU5n4IqNwPaZ/wuYgsA+trPywnLgnX9vIPhYzqPA==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.8,
+    "bass": 0.31,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_cover_ascii_248252.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 248252,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "window": [
+     52.98,
+     67.1
+    ],
+    "piece": "tornado",
+    "band": false,
+    "trial": true,
+    "title": "Tornado",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tornado",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNp1lFGSojAQhmFPYOcESxh9HwLuuwR916AXALzAWMwFtvba+3d3gpaOVIoCEZIv39+dZQ/HL8tHUaRzJfe2dHzUPNq69nXbdj64JvQdj24/TF2YL7f5fLuehwm3uL4MQxOmbhc2p7A+jps2fOzCejdujmOzG9e7UBQOX7YVxcNQIWeijAiTmsLQirJVjukxb1lVJX5c5caW/Kgw+SrPDK8RJ9zin8RvWcLvGD9wWWOYy/C8fKtgdd06cDmPWcAFvIVrDu2VWZjreriNhycuELVyPoJIR7C6ewuWtZ+8PGYxFhO5yoEay8CjkpmwZgKLZS6lzjM8K/gjubAo4FsuPmRzrHViDN8XX+Dy0VcXfOvO3XBmLibqD3+/RdnMULd/l9uwDTO41qexOTKU+LoP5UpYvNfKVTAX9pCz4YBmWYqA6OKTFFaZ4UZfSVzYCfr9M1eZ2MRXjKL48l6j6Jir99436otB/H6UKI7MhTN8bcWXaBo26ktkNZzG/tUXVsuDcvWF7Ek5LItfpLAXXTzZlFhBNrIzRO99MZ0EwKmvsuQc+lZy2EYulNjiawrhznVBFO9cAAmpviLa5viUwzwmKlZNyiEHK3t8JDkUs+qLrIDQ8kirD2hvuHgfiCurTL0DmjwbayMXR7FdfI2+Cn9SDvtq3AdcXKW+hu1x3EoU0TSWvqGfLR5yuEgRrlp9UZGkxMWTCtJ/ArmKLxJz3a/fcDn1xVyV3mp9YTjvFi4bmsg1n4PfnqZ99IUOOR2+rv5eUP7jk7kgS8S15oVLtjpylTyR9g0s3jywmNIZxeTOKbXGvlgfFVbbyHMOc82G1Q4v7dZJ66iMEV+IIrfGyBVqF9jXl3ANvjlNKYdzH/rDbXrgQg79ksOXviH9UFs9JV/YUp5b6svaVDhRCqkviuWmOSwdt33ZnP9SWiTh",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_cover_ascii_359724.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "cover_ascii",
+   "seed": 359724,
+   "window": [
+    181.63,
+    188.65
+   ],
+   "plan": {
+    "window": [
+     181.63,
+     188.65
+    ],
+    "piece": "waterfall",
+    "band": false,
+    "trial": true,
+    "title": "Waterfall",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "waterfall",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNp1lE1ymzAUx830AkFcIJJI9wg4QA14mmXGICfdNTbC7S6fuOtOY3yBevAFmtILNJNeoLfqe5KwkzhlZA+M8Pj99P8YDJ5cb9KskMU0y/KiyAvuJXGs5KyMwzGnlJNAnnXVZcCJgHv+Vq3WTUQD4gaciWrRLr4mqWCcJ+qsfXxoq1keiVBWzeZn164beR76oRrd1BNY14oHjFFYrrkc+FDi6seBy7gIYRHKYDmEs4DBlnPgDg4c/Svi6vsBYUwwvCiDR9dsuXprjyvruTwyjONSzoo4TJjmyo47eRIgFKyjol3XW676GVf3y3IJqepN123u2+pSc5XINdrjcl2cB6Z1YCTgClNfhJ7lwjeRSw9MkIIQRLNcRB8IIrMnyK/rJYuZ1itTk+syToxeIj5+opdfrNZ1zHZc1dU4HTLuJ+pD9/jQNd/KKBCgV9c9dr+BS/iRmtw287tmcl295DLDH1quSCS858LhmdHL0cNzrRAjh/gm0Vuu2eIhYNrH51xpXmTjNILvPAO9osjoNdR60ey0rS5QLI8E7KhslsuI4mEBqaoaOUW9mJfI0xYEUrM0osjVbrr2ey3PhRdKrVc1minvhQ/1yYMVrV47HyIyh4PUZnMNF9UaHTp7yMAVWin/w1UYrjCX0yIWyOUB1/tWfqQ9l2qW4EP4Y+RCH14BF+V+qj613X0rx0nEkGvVdqsdV2W56EsugmYjNl9hEg0BTXhGLwNCidVLx22gTwDz1fvQNTq+ple240o9D/TKszw3egFXDFwnPRdPm7tby8WEmjf1lutUc+UpcI0m9XMuJYFrKj2xpxfry8HmK4nCBOy6FcUEpzebFsW1pWG6wjW5o/v5yooSeqOAlIH9oAGyrMQ+7PMFfbi4xDRhxI6gD5d9voaLL5v6apxhvvL6c/fnb2f7cN5CvjY/mgn0RlphGd4sIF/+u718CWbM5hi90IrC5suUQ282tKXxoUtsixpkhnYl9LXe2Oo1Br2SGPI1zft86Z6/sH2ofbjUfYh6VXPoDZ0v6EPUq0EfYr6WEDDd88KLFDSh1H3o7+fL+BAiBr0RpujDwHIBCJ4f7fvQcKFexJjQ2fYGuhTt+g/GclSd",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.35,
+    "bass": 0.38,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -10396,7 +10601,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "sides": 2,
    "ascii": 2,
