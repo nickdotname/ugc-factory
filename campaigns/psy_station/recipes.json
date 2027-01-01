@@ -13502,6 +13502,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01-s05_spirit_214496.mp4",
+   "song": "passage-waiting",
+   "section": "s01-s05",
+   "style": "spirit",
+   "seed": 214496,
+   "window": [
+    2.06,
+    94.33
+   ],
+   "plan": {
+    "t0": 2.06,
+    "t1": 62.64,
+    "script": "oneofus"
+   },
+   "knobs": {
+    "script": "oneofus",
+    "being": "face",
+    "place": "room",
+    "spirit": "violet",
+    "spiritvoice": "emma",
+    "paper": "sky",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.68,
+    "bass": 0.72,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -14337,13 +14376,13 @@
     "valve": 0.0
    },
    "place": {
-    "room": 1.0,
-    "forest": 1.0,
-    "desert": 0.5,
-    "rooftop": 1.0,
-    "lake": 3.0,
-    "cave": 3.0,
-    "beach": 4.0
+    "room": 4.0,
+    "forest": 2.0,
+    "desert": 1.0,
+    "rooftop": 2.0,
+    "lake": 1.0,
+    "cave": 2.0,
+    "beach": 1.0
    }
   },
   "gags": {
@@ -14783,13 +14822,13 @@
     "valve"
    ],
    "spirit": [
-    "cyan",
-    "violet",
-    "rose"
+    "jade",
+    "teal",
+    "violet"
    ],
    "spiritvoice": [
-    "sky",
-    "aoede"
+    "fable",
+    "emma"
    ],
    "paper": [
     "teal",
