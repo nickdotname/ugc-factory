@@ -133,6 +133,7 @@ test('follow: Close Quarters is asked for once, with a button to it, then the li
 });
 
 const road = Date.parse('2027-01-01T01:00:00Z'), inCQ = (b) => { b.entry[0].id = CQ; return b; };
+for (const r of file.rules) if (r.posted) r.posted = ['2026-12-29T00:00:00Z', '2027-01-01T12:00:00Z'];      // the live window may be closed: the way it works is tested on its own
 const both = (o = {}) => { const x = desk({ cq: 'cqtok', file: { ...file, mode: 'on' }, ...o }); x.g.reads = { 'v1?fields=timestamp': { timestamp: new Date(road).toISOString() }, 'v0?fields=timestamp': { timestamp: '2026-12-20T01:00:00+0000' }, [`${CQ}/conversations`]: { data: [] }, [`${PAGE}/conversations`]: { data: [] }, [`${PAGE}/media`]: { data: [] }, ...o.reads }; return x; };
 
 test('via: our DM opens a chat with Close Quarters, which checks the follow and sends the link', async () => {
