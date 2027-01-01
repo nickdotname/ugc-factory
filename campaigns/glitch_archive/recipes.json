@@ -5278,6 +5278,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_glitch_355783.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 355783,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNpVlc9PG0cUx3GbqFFOuJgfgaiqF5MfqK2SXduQ0Eu8s8bQC+CZtWlaKTbeWZP2UAd7xyZSFVPsXRupUhJi1iBValITwK1U9QdBwClpEqkJPVVKqjY9Vj0l/0Lf2CJKn8byjHd25333833PjL0aJnz0S4/e+YWgMOE/JOiZK8PYi9WIQamGRlqNZBgpBqOUYBQ+NqWrhBoGJQTJUkfl5vFV2KXBUjp1NhDuxEHYpxEsn+tqS1EH3EU12ClMvb9Xf0B5ECz51OXNFX5W45m9suo3zcZKU2RJkrxWYwGPhasoZFGdMcMgqkYUnqFOKaz57VkLgn8zE0a1ZFctu9Qc849yFcrSVv+dyh4rHr5bVYK08xIJaaZVnljSAkwryMNZyjI3/AU2mptMKFLcS7DyQeKBWt7euSm4JcETHz1XOJ45//a111stD0r1t19VW74/3DJxaJ6o7vWvXpiFlguvOVE7kUY2Fv7YhdQRQjSB+hLZ4CJWVarrjIQlL0KqajDdtOC9Qej7b143YG5ZpgWZV22ef3P8P2AD4wKtbLZipR6H0kSN64du6qPFNZOQsF+jE14VEToZ2IyEE6SiBlw795SivzCbhPNNMYwEyRuas/tuZx/fpi1tXq88ODbfqSVP33c5sQvF+j1z1HGlxxF7I06IsP7dc1ZsSblaxYNEGihNb9UxEqVeCVh44kn/IkIKAWlElrwyUhSNgjRgDKHCHNRx28CEUWNfKRAyLT6sV6PEpdm5SnVyaW3h2l+heUI11pHGQWQmojjho9MZDYVKtJx5+GG6UlianmizazpVax+znFXeZpfaBPHMQtz2rJWfbWw52yRPeiB2oyuTdP/e5Qy70NWevmvMceUtR+qNz4gqPPrthWm25Duc8kGCQvXZXx9rqowDIp1C/pnZ0M8UBTWAo4AoGRG1gYnbnDTmBkjgroMJL5lG1VCj6cAqKKnuE6xWh7YsuENNlYYLSxev7vrTiLElT1hWgwxPholPHSQJUfSsrxfsbGGSUX28TQjqCGc/dX9LpqsbFV3o9R74Z763RuyVVVl0IuSKZbpjqnD3SGusHV/qcS+WeseOOlLtY8DL/Px5/b4Q6xA4rzPV3O0VmpGwLIIPfVPJgRqTfBhwoIBXCSvcn9TQeUmCTi6OmxCyJQT2kIjBmg5tgHuJD4oL2A3dsQhcmikNFDI5tn7MlJWQHYp7ZSm4OEhqfqxmiiQgidGZbLb2UVHXNSwhnxY4v+DeQaZVty1ZVlxPap6fFGtlOyz2IrlvIt0dyyibJ9wpF4p3u1LWgbGjznzHOeB1fWh5VRPynaALS4PW3//WsSI0damZcnQzKymgS0MBxT8TQRip4Dc4EWrQh8GKOujiruR7mihfBszBsWxf3UiFQdfKfWH6oY+pwdWQTIgxAo8K+KyLpk1NQK4GJEnVcsa9d5eS3O06lQrlhVNfellpd32dxkN9DzJCDbHlNex9U0J9sUJ3TJNu9Z/Ou1C+p6Gr2/F1x2kSci+er69mhHyXILqwfHZn7+lKgnBdBBPdXJm+Y0ETgZwlMei/nlS4LkqhAgUoYgxNDLofp6g0LAoom32Sz8G9TXxNl7JQhaUR0adMP02QqGZfTJjD0WSxooQRi1jlyNNRM5jTwrKiRu0f35v/JBK1adKS0peXxcveSmRne8ea83ueLIrfIDq7YWBIwD+e6R4vKvNDgbwLXzjZMb51YOyI426nm0y6fzgZnPM580ecAReaOMGe/bmLsYBFARjs7O7VHzLogwAEdEVvJRE/lkJvFLguhII8f4kHItyi/F9DQZxjg1cTntak9x/5Tplw",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "svs:4313"
+   ],
+   "segments": [
+    [
+     "svs:4313",
+     13.77,
+     15.83
+    ],
+    [
+     "svs:4313",
+     14.1,
+     17.43
+    ],
+    [
+     "svs:4313",
+     14.1,
+     17.47
+    ],
+    [
+     "svs:4313",
+     14.1,
+     17.4
+    ],
+    [
+     "svs:4313",
+     14.1,
+     17.47
+    ],
+    [
+     "svs:4313",
+     14.1,
+     17.33
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -5502,7 +5574,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "sides": null,
    "glitch": null,
