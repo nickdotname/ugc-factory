@@ -1909,6 +1909,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "suspended",
+   "file": "suspended_s05_notes_date_697623.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "notes_date",
+   "seed": 697623,
+   "window": [
+    95.89,
+    108.2
+   ],
+   "plan": {
+    "caption": "its 11pm",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "d224",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNr7WC/+sV7j03yrz+uBCMiW+NSvCWZbfawXh7M/rweJf4KyraDs/daf9wO5cDYYrc/5ur/m2/mcr+djwCIxQPY3MPsLiOsNFrR5fN7ny3mw+vM2j8/pfAVxbYDsz+d0Lt2PhXKB7Dty38Dcz+dsgOyD73OB3C/3bIHsja/5v9/P/Xrf9/FdvYOv+Tf8r/12P/cpUOq1/IZf/B9H/TXqr1F/jfpr1F/D2l8AFs5RdQ==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.24,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -1925,7 +1964,6 @@
     "d214",
     "d215",
     "d216",
-    "d218",
     "d221",
     "d222",
     "d224",
@@ -2118,7 +2156,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "notes_date": null,
    "punch_date": null,
