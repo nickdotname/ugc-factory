@@ -10383,6 +10383,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_follow_231424.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "follow",
+   "seed": 231424,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "caption": "who ate the hot chilli",
+    "t0": 33.936,
+    "t1": 69.492,
+    "answer": 4,
+    "moves": [
+     8.889,
+     10.37,
+     11.852,
+     13.333,
+     14.815,
+     16.296,
+     17.037,
+     17.778,
+     18.519,
+     19.259,
+     20.0,
+     20.741,
+     23.704
+    ],
+    "question": [
+     23.704,
+     29.63
+    ]
+   },
+   "knobs": {
+    "thing": "chilli",
+    "cast": "toad",
+    "room": "coral",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red mid",
+   "print": "eNrdlc1um0AUhR+vT9BNpXhVVYpi002DY/O3igcbA6t6RiRSdh7A+/in6yaQ7mOTB4jB7QMAq56LHbVRpS6qZFNphO5wPVfz+Zx7KS278kXl26XJtpZdeKJZdu51S0csHbbEc4SUSAye6ixpDxKF4Uh9FdVXdDC38Iy++9HOF6VHqd3wPD7+nFlNygu/nFzHHY76pS8K+/zszaeNhYKsdBfB8eTs3SA3u7nFgnby40IOFbbF1mDB8fnwCLGK7VZXb9rqWlEfFXVrdNfNelQ+NEvdHoJnq3zOVT1xlWYX77MLsdREYrHmhiLtTBLFpst7YudHK59+jNTdWNYXshqHqYlUWPuEfEhpsh7NK0cuwYXKvohNkRnEFeu8GMvK5bHSzXWZGjxQWKZxgMQmy/tyY7IAXD2ZmCzWBpueBBpB6Q3aC3KdTBZ7LoBcRQ9uo5cpVhZAopV10AvxbkQXzg0Cqd0QqZnBVjoHZqzx0oUQrHDD1AgzFG/0Kn27sKeISa++zHU+A44BvVigs2V/AsA5KHQGqFtwdV5FL4hy94deEIW4xuGDL1Zmc8oX3yDKSOaND3djCb1Kn/QCRTWaQybi0nlq2ZnBR+RDNsNW43lvvjEJJNdkpODlMx/ev4YPHdILPqwcjtTKDHcXcueKPdcdspeL9NBfohhK1Nz3F7KzJy6y5XBK/0yj17LPi75cKqQXNE17EmgxuPoy6bDAYElvev/PPvR/ceUmzzSxcDAxBlvTTtosa+bGrdI9cOHajtxzkV6eWGKkuCFZFDXHhAx16uEUKfRO6XLUR6pwObgChVeQzING3VzjmUkSb/b9ZbC8J2l6ENc0QdAhrsf/hkt5Ia7ffegxTHiM+tAlHxb6BHM+bavolMqFS6MNuFxYSCQfRX05QB36BHg0NzAuKo98eN3ilfMepa5b4CIfZkg1c+OmxXL9Lap9baG/Brll4zgCcN1S8AH+vGmhv07XSnd+pK5PTomrc+D6e3/9BOrZSlA=",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
