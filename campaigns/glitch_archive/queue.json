@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:34:18.425070Z",
+  "generated_at": "2027-01-01T11:33:09.477260Z",
   "items": [
     {
       "id": "b0e1b5ce-30d2-4a7e-859d-3c72f1af32fc",
@@ -79,6 +79,49 @@
       "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d1d5c718-4169-4736-817c-fdaf782a86cc",
+      "scheduled_for": "2027-01-02T12:38:00-05:00",
+      "rendered_at": "2027-01-01T11:33:09.477260Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2027-01-01/d1d5c718-4169-4736-817c-fdaf782a86cc.mp4",
+      "caption": "every kick moves the pixels closer to home\n🎧 Prologue: Before – @close__quarters #datamosh #glitchart #glitch #videoart",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.532,
+        "anchor_y": 0.57,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 1500,
       "posts": [],
       "captions": {},
       "titles": {},
