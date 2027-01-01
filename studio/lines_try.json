@@ -2,21 +2,30 @@
  "takes": 4,
  "by": {
   "elder": {
-   "a": "This is my son.",
-   "b": "There's a worm in his ear.",
-   "d": "What does it sing?",
-   "f": "Let me hear it.",
-   "g": "That's pretty good.",
-   "h": "What's it like in there?"
+   "a": "Nobody goes in there! It's too dangerous!",
+   "b": "Wait. Who are those guys?",
+   "c": "Are you two firefighters?"
   },
-  "blue": {
-   "c": "It sings.",
-   "e": "The same song. Since November.",
-   "j": "Dad. You have one too."
+  "woman": {
+   "f": "Somebody! Help me!",
+   "g": "How can I ever repay you two?"
   },
   "narrator": {
-   "i": "Close quarters.",
-   "k": "It's close quarters in here."
+   "d": "No.",
+   "h": "Listen to Close Quarters on Spotify.",
+   "o": "Nah."
+  },
+  "blue": {
+   "e": "We're in a band.",
+   "i": "This is our song, Not a Problem.",
+   "p": "Nah."
+  },
+  "suit": {
+   "j": "Bro. Your music is trash.",
+   "k": "It will never be as good as Soono.",
+   "l": "And what the hell are you wearing?",
+   "m": "Wait. Is that you guys?",
+   "n": "Yo. You wanna collaborate?"
   }
  }
 }
