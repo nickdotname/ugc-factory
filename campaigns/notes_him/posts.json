@@ -2141,24 +2141,51 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 246.0,
+          "value": 404.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 5.0,
+          "value": 7.0,
           "unit": "count"
         },
         {
           "type": "comments",
           "name": "Comments",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         }
       ],
       "account": "him_ig",
-      "fetched_at": "2026-12-31T07:13:11.256909Z"
+      "fetched_at": "2027-01-01T07:12:39.132319Z"
+    },
+    "igo-d44dfd85-7a67-4247-81cb-1a45d3dd42bf": {
+      "post_id": "igo-d44dfd85-7a67-4247-81cb-1a45d3dd42bf",
+      "service": "instagram",
+      "sent_at": "2027-01-01T01:03:02.549512Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 178.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
+      "account": "him_ig",
+      "fetched_at": "2027-01-01T07:12:39.132319Z"
     }
   }
 }
