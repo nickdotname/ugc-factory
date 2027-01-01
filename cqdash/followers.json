@@ -636,6 +636,11 @@
 "followers": 255,
 "follows": 95,
 "media": 56
+},
+"2027-01-01": {
+"followers": 253,
+"follows": 95,
+"media": 57
 }
 },
 "date_ig": {
@@ -797,6 +802,11 @@
 "2026-12-31": {
 "followers": 439,
 "follows": 122,
+"media": 15
+},
+"2027-01-01": {
+"followers": 434,
+"follows": 121,
 "media": 15
 }
 },
@@ -2221,6 +2231,11 @@
 "followers": 364,
 "follows": 301,
 "media": 71
+},
+"2027-01-01": {
+"followers": 358,
+"follows": 301,
+"media": 73
 }
 },
 "nickdotname_ig": {
@@ -4317,6 +4332,11 @@
 "followers": 23,
 "follows": 31,
 "media": 24
+},
+"2027-01-01": {
+"followers": 23,
+"follows": 31,
+"media": 25
 }
 },
 "vintage_ig": {
@@ -4641,8 +4661,13 @@
 "followers": 116,
 "follows": 65,
 "media": 92
+},
+"2027-01-01": {
+"followers": 115,
+"follows": 64,
+"media": 94
 }
 }
 },
-"updated": "2026-12-31T23:52:32.961206Z"
+"updated": "2027-01-01T01:40:53.340468Z"
 }
