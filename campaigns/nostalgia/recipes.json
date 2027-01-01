@@ -4990,6 +4990,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_toys_416311.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "toys",
+   "seed": 416311,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 37.52763333333333,
+    "land": 13.57,
+    "marbles": 82,
+    "bin": 72,
+    "slowest": 0.5
+   },
+   "knobs": {
+    "toy": "marble",
+    "line": "one",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqtlEuSmzoUhtfV3oGNe+RJ8GNknBhjZsgGP+4oIFKJh5aoSvUUeQcSdwUNS4BeQi8i/8H4xl3p23UHt+pUGfOQ9On7j16fyuZkqI66+ausfqhqL4p1Xvi6+R6bSVKuc3p0LF9Opj7kZhKrR4XryhOXSWzGrD4IMxVmljcHQW/uYz0R2sK3ce3rap1T+UoMReFu5HLBV6wJebGXPEzlNk2PWq6FsTfS3YhPm2bHqlWcDxyqviOs+GLPxcPo3KM7JWa/Pho4athO9y/1+vT8m+tY/H1QBXEJcBWeKNfq9qZpDqr0mLICNcxf2k/KFav3sZlK0OlJUnlx5WtAVa6DCzWjDcFNvKOHIrfOhUewqCYKjMuz1YYvuZrpLOI8DLNvgEybiF3sBRi5u0lotPhKJK4s/dH5YQRM+msF5948f5hfMTFFuf6n8v/OVV+5BoF67LgKj7gKyBozdeNS73B9VW+4zk3k3HOlEd+GW3CF91z2e1z2e1y9P7h8cN3l8FgW4PKuOVTlPvnDV0xcN1/VKmh9KU2+yAvyhuhWkVP6GuG896WsuPCSztcuUDbPXOKS8BXytPWFX+RQ2az1xRIaLb4S3XzNwYVqHQWi54ibr/yNL/HyEw1FLOgXGCkA0jHq5nQDsbDg51diUWamywk0YYXMTHM8ImWwM8ybvYAmdJkGqRUUqwCjkXSP7KsBy1aJXGLBThMlHNn7Rv0VnvQFfWdveLiRX7bg0vatuTD1gIk2e1druAlBote1GNb/PI3L6ZnKz9+02M/2oGhnbyiBsj7+5sJu6zG4gtp/Jkc/hJ5p7GG5j9WYmXUOtGbPsH4Brh2riSs3M2UGQblyiokwbfaKmRZWkkWJWm7SHWsinoXbK1d60nIcC5wbSyaXnzGasUcdQiulFQRNbdj6o7wHrtaRFdwLqt9yvRKX7LgOyqxFdXv08mTorAPXgLjI43cBL2oqKsRvHJTIqk+azETg4Kp3Afk6aoQQB1e9c3Af+LQDxEVbkfcXchw00cKspHS5/MKlr7OdhEdkD74qD1xO0l/wpZO4WDyTY4d6qkdRpMBTfgJNFX90Hn7AdfrfuToFLRfrzrFH4uqaqO+0XIHoz7vGsYLMRbux5BMCubjYSUadmGYpT930A65fdoHJkA==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "menu": {
@@ -5275,7 +5311,9 @@
     "left",
     "never",
     "last",
-    "plain"
+    "plain",
+    "one",
+    "ten"
    ],
    "set": [
     "zoo"
@@ -5556,8 +5594,8 @@
     "sun"
    ],
    "line": [
-    "last",
-    "plain"
+    "one",
+    "ten"
    ],
    "set": [
     "zoo"
@@ -5586,7 +5624,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "toys": null,
    "sides": 2,
