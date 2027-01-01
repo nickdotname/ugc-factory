@@ -11581,6 +11581,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_stopit_480171.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "stopit",
+   "seed": 480171,
+   "window": [
+    181.63,
+    188.65
+   ],
+   "plan": {
+    "things": [
+     "fridge",
+     "chair"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "fridge",
+    "sky": "noon",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "town",
+    "mode": "three",
+    "opener": "count",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "print": "eNq1lEtT2lAUgP9Mf4JY7ZYEarfk3oTpUu4NoVvygG6FvJZVICGuWgsI7DqVCmHnqOPIqvXVGVcthfZP9F4SEaZSdaY9Q25yAmHOl3O+KxxsS2fbyS/k4wmHrfx52x718/SOl9urWU6n6nTyek3qNJvWftNpWPWGVWkbr0/9X9e9sW+dtzMXevPkmqZXA3PPruR79kXfHrfNHbD03ChiaB313Y6hKYpq4QIEmuO4jgNFtSZiOW46JEqiWcQ0ko5ZMcgZkIDIdRrO1uQaAD3ZID8MrkFygz5VVsNUMEjgFAOmwTHJA28Rl3TDZRGuT71brnK795WC+D8pl1BvWScDknYvfSyD7DIrHfXtkaEriF2Lbj4VCab1UYMc9/4FJ/Oa912FfAqscTtxWEw3IUIKy9UlXZUBYVDTuhagQDRZw0oxmInkxmxWj4QsdOWzj+LK1dwbroqT2X2S8wMus6YaeizdpZjdq4FWBDLkXcI19t1zjRVASlLIH9pnrphFMoyVRNEbahAilmdTEi4IVYxEzIGyqqvoLq75YNg7vprjevnmkf1qzvar9oo2yB8P7B/tzBXjdE97FJOmm2tKY7dVJaM48jU3UU5r5rFvf8Ysj97F+JKgeUODhaKSZFBeKaZdzEGsoFqaciEIVE037uJSwH3Bzc2hsJhroV/lqV8TLupXyJU/qxK/Gvse4cp9wBHilxhzj33vG4gkGOoX4RrpmAVLKvWrIDSL8XUUjQd+IT6lCLJYDP0qra6XVlJBpWo8AWACBa0RsnIEcMvRmyZGGYbhlv6dXxOuiV8+5Rqf8hs4G2P13Srhkt5yEeLXCtQlvTp0WSbwS/2LX2g6h/Tlc1O/SNn0YB/l1/aDuG79alhbCvesEHKRgiFTXJW7J7Rf6U2QhWzdnczh0KR+ZbBF5nDOL/V+v4IiOXbKxcxy/W+/JvvhxK9w33APPeJXNdg3LluqlSiLZp4wLvZLTBG/QOCXinHo1x9cc/16gF+/AYxnXe8=",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.35,
+    "bass": 0.38,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
