@@ -8,8 +8,8 @@
    "what": "hotel · greedy",
    "posted": "2026-12-31T20:31:35.626071Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/b9554516-ec45-4d47-818f-894267393333.mp4",
-   "score": 419.0,
-   "views": 41902
+   "score": 424.4,
+   "views": 42445
   },
   {
    "handle": "digital.petri.dish",
@@ -48,6 +48,16 @@
    "saves": 0
   },
   {
+   "handle": "algorithm.races",
+   "song": "Myth of Sisyphus",
+   "style": "sweeper",
+   "what": "park · rows",
+   "posted": "2026-12-31T21:37:51.590137Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/0636875c-658c-4608-a123-36cf7bfe0432.mp4",
+   "score": 40.4,
+   "views": 4035
+  },
+  {
    "handle": "rotation.illusions",
    "song": "Epilogue: Dismissal",
    "style": "spinodd",
@@ -60,6 +70,16 @@
    "saves": 0
   },
   {
+   "handle": "algorithm.races",
+   "song": "Epilogue: Dismissal",
+   "style": "harvest",
+   "what": "corn · edges",
+   "posted": "2027-01-01T00:47:16.627253Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-30/b0e2a0b4-2c58-409b-98cb-56d10270f658.mp4",
+   "score": 39.3,
+   "views": 3928
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Passage (Waiting)",
    "style": "tripintro",
@@ -70,26 +90,6 @@
    "views": 1067,
    "shares": 0,
    "saves": 7
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Myth of Sisyphus",
-   "style": "sweeper",
-   "what": "park · rows",
-   "posted": "2026-12-31T21:37:51.590137Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/0636875c-658c-4608-a123-36cf7bfe0432.mp4",
-   "score": 34.6,
-   "views": 3465
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Epilogue: Dismissal",
-   "style": "harvest",
-   "what": "corn · edges",
-   "posted": "2027-01-01T00:47:16.627253Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-30/b0e2a0b4-2c58-409b-98cb-56d10270f658.mp4",
-   "score": 31.5,
-   "views": 3149
   }
  ]
 }
