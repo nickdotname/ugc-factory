@@ -5433,6 +5433,49 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_remade_641334.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "remade",
+   "seed": 641334,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 47.0496,
+    "land": 14.4,
+    "blocks": 728,
+    "first": 2.48,
+    "second": 8.97,
+    "speed": 1.065,
+    "tries": 2095,
+    "give": 1.0,
+    "empty": 3.43,
+    "left": 0,
+    "balls": 360
+   },
+   "knobs": {
+    "game": "wayin",
+    "level": "far",
+    "look": "morning",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNrNkk1vGlcUhuv2D5hxZHdZBtyGXRkYiO2V+XRTNWph+ExrqTEDhCgrmMGxqyxCmDEmyoYkECnuhtDciQ0bLxrGhh/AYG+jaibrNjHj39BzB2NXidRNK7XSq6sz90h33ue8Z+qj6an3RFDENC4IkxlkMZNGQRJm8/iGgBtLeCPayoHCYfik6VaSwaLtJEGGbd5HCyAPblntpcue+yArbnln7WtYlAdaM2bPJUMz8CBJWQzhxz8zbHxMOb+cWDLh+6np8adpatrQh87/Xv8Wl68QXb7gisXZCy6aE76bcFnCRdw640rHWe5b4+8zXmKGIkyG/zHIP+Mi/sLlX0Ivt3gxy/vA8DxTv8nz8bSYYTFXrLURfbQRE8DhOdc6djjhCgjCj6SV+h9wfeIgzaZzLuVZd1CdcC2Kwk0ec8VYMZtGmcJGEHPlgCspFv0XXKjIXXClmcDy/f+ESz/WsA5lvTdQOtop1L2B/EzW+qralgFN3halqoQqvJDl61nggrwijWzqqa257bpXuVzgEnwxsH+L3k/Q+1tBBhXLC47moqN21cVxSSHtKdmo0hxVy8QiKJ2ateeBa86VghbPMH4f43eGeWhl2XqCFeIsjE5YVd/0VO0QDXZUvadohoZ7stYbaP3R2DDY0/vY7enx6PRI0Y9VXJy1oBhBV4fzUFbaitoxGPuq1lbkHQV3j1V9KGu7ktYDRtStNurrODU2wLDBCPgBQSiNRO3pwvPMF/cqn69xwVLVvb9J1zZd+xlXJOtrXnc2F5zNpHOtzhVsVG2RytscNZc7ErSXPrWXZuF0rPEM5Jifs4fm7HnazfrJ0DwZugSnxcMn8MIIMUyNa2Nt8JBzom6wjNpdvY/p8AQOJOkBnsBZXkcDZVeSx1wQ3A7OTsfDUbU9SemoWldMuX1CgodtbPwkS3eY1lL4+RWq4GIg0CfXCr9fK7z+oVxcajQy+V+/Kf9xq1xxhtA6F7V4YnQoaLnhs/FCtDBvXrYSy/NWr5hJFb1gnqJJT+QK2E5xgVQ6wHArnHBbGb58sZVht3JIriIY8kEVoU2ktMGVCv6HbUXb6+LIIK8jVT/oah0Vp4NDHA07+DTywlwY1khWP1LGL+hGXm8gSszFp9xMeYXl47y4KaF1pnWVKQe9Bbe3uy38sore3n3120P0eLGOcuy7u+jt7fpJhUV3eKNVf72KWl/xQpI9+fnVycMn77a5eiZSz/EvrnOtr4XHK5MNjBuhfC8re3g9pAddZbeBjR3K3SrsDLg6XzbVYBnv4WBMZKziCCgA6k92SpSR",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
@@ -5895,7 +5938,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "remade": null,
    "arcade3d": 5,
