@@ -5476,6 +5476,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_arcade3d_133228.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "arcade3d",
+   "seed": 133228,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 24.1162,
+    "t1": 45.449600000000004,
+    "route": [
+     "kart"
+    ],
+    "stunts": [],
+    "what": "kart (mint): one of them is fragile"
+   },
+   "knobs": {
+    "world": "kart",
+    "look": "b",
+    "hook": "2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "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",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
