@@ -3694,6 +3694,144 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2027-01-01T09:33:50.004297Z",
+      "item_id": "ccf1ef7c-7ee1-4873-9901-8453a5d233f1",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "filmed as it happened, no model work\nOne Week, 1920, drawn in letters\n🎧 Notta Problem – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.44,
+        "anchor_y": 0.493,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2027-01-01T09:33:50.004297Z",
+      "item_id": "db6ff551-5372-4b17-9c83-33e44e419f4a",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Twilight in the Wilderness, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.607,
+        "anchor_y": 0.523,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2027-01-01T09:33:50.004297Z",
+      "item_id": "33a16409-d6ca-46c0-8579-f7d84ed7870a",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "A Sunday on La Grande Jatte, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.503,
+        "anchor_y": 0.697,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2027-01-01T09:33:50.004297Z",
+      "item_id": "5ea01596-de5e-4f62-93d0-a2b9f081daca",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Monet's Bridge at Argenteuil, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.277,
+        "anchor_y": 0.587,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
