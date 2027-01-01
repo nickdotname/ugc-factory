@@ -7004,6 +7004,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_math3d_436945.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "math3d",
+   "seed": 436945,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.884,
+    "t1": 31.624
+   },
+   "knobs": {
+    "topic": "hexcut",
+    "look": "cream",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNrNlM2O2yAUhd9f6mT2VkP3xpN1CzjdxgbcrW3u9QsEeANL5c9OLbWVOlKbXmHpYBA6n84Fvzj/i+EM45Rzyhit3eA8BM3rhu8bELRKQpu26pow4v970ZVG772amjxVi0fArKlC7xDnlppWYNwWp6n8z6qsLf4P6t1ciLJrMGsjqr6pZPsbLrFEe3TalgKI0VW/cd0Fj6W4VEd7T+Ayb7Jo08rLCB911FbLy+ROI3+LhsXc1pLLhqnMFTIKAzEHFLRIdtEIznj9JC5G2YMLhCVQ9NwCGe0ZU16aXSMXnFNe+AXOnWmYvEZ7/Mglsk7OQ1p1+Ia999xz+nDB+LPo3pGpYFptSeSyJwjHyyXqOFJecLm50w1I4QLFa6Xz/YptyOiDa/kfuKQlN0tSWzrlMtdLDIINXeK62WAY9J1ELrNzDb3k7YMrlMYfO/CvcEnGmyNXw9mDa3Zk3u6aSeZNniro4aXT2zmWfLakXEn7dVxfR3dNz6kR9jXgq7gUwAwFXhfzx+fxn3J9m9edC9T6aVpPtrz/i3HnHoedKwR04LKZC1TgWj8ULm1qELzEhBvXe9+N7wuczww=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -7389,7 +7422,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "math3d": 2,
    "math": 19,
