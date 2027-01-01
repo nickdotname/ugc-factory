@@ -23279,6 +23279,40 @@
     ]
    ],
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_gags_681016.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "gags",
+   "seed": 681016,
+   "window": [
+    127.18,
+    144.824
+   ],
+   "plan": {
+    "t0": 127.18,
+    "t1": 144.824,
+    "trial": true
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "materials",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23566,7 +23600,8 @@
     "bakery",
     "vase",
     "glass",
-    "neon"
+    "neon",
+    "materials"
    ],
    "opener": [
     "none",
@@ -24025,7 +24060,7 @@
   },
   "gags": {
    "verse": [
-    "neon"
+    "materials"
    ],
    "opener": [
     "none",
@@ -24088,7 +24123,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "band": null,
    "lofi": 4,
