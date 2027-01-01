@@ -10438,6 +10438,58 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_timing_986807.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "timing",
+   "seed": 986807,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "caption": "pause on the snare",
+    "source": "stems",
+    "hits": [
+     128,
+     196,
+     236,
+     385,
+     406,
+     468,
+     485
+    ],
+    "final": 574,
+    "traps": [],
+    "levels": [
+     2.891,
+     6.917,
+     11.616
+    ],
+    "half_time": true,
+    "trial": true
+   },
+   "knobs": {
+    "test": "catch",
+    "palette": "night",
+    "crowd": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrF1LFu2zAQBmDFTyAyT0BSRWdJFDKnFDl0ShOKDoosaUQqa5DINtA9Hby3rxA9gvJ0OUqy5CEN7MZBgRsOOljmh/+oIAiC8GgqhKFChPWZ721RFJrbbzMYIZYmPNV5EhLoGfS+UhbSY5HzvpLTGUl5knPKM5pGJMbw0BqpdZacYsR48vVPu3QwQsSPmp/N4ibyo6h7g8ysU4jiVERCRNaq8hoTFvWj2kr4FSEYdTU2NMbUNwhtnkAffLyrdpNLXD21q8XgkvJ53U4upbTmIBpd4guD0eCCEuwVF/UucjAX/NfkWiwrOFLvik+MtXJ0lU7tkVf+312v5yXGvLIsN2rcQ3tbwUaNLmHUTq7zt1xozz0M33bxw90vmbVbe1ivqvph41LmsZaTq5A7udABXCJlAk7xDteFUc16yIt8ni+W8zEv60x9P+QFZF1k73UNupl3HXNTmrl11R32LoJxzHCMd3SJrT0sL/+yhz4vPhz++69m5USfl8zbdfP7R+di0YUp4OMzuCgUJXu6Qo/ySRVnR+iT1lI7zbXM+7wIrB+Dl3d7KKKuvKusKr82vSvztynNN3kp9ej+9btxPrh2vV9brhc7kDTw",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
