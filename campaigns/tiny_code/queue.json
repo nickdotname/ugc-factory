@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:34:12.182365Z",
+  "generated_at": "2027-01-01T11:33:15.652230Z",
   "items": [
     {
       "id": "60775b05-a762-47f0-a936-ea41b284191e",
@@ -487,6 +487,51 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4f1da321-90d8-44f7-95b7-9a12065a9bb0",
+      "scheduled_for": "2027-01-02T15:07:00-05:00",
+      "rendered_at": "2027-01-01T11:33:15.652230Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2027-01-01/4f1da321-90d8-44f7-95b7-9a12065a9bb0.mp4",
+      "caption": "it's a formula with a volume knob\ncode art · generative art · python art · math art\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_22.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.625,
+        "anchor_y": 0.517,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9000,
       "posts": [],
       "captions": {},
       "titles": {},
