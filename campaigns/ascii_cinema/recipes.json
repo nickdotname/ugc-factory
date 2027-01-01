@@ -5566,6 +5566,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_stunt_105753.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "stunt",
+   "seed": 105753,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.88262605042016,
+    "land": 4.6,
+    "stunt": "house",
+    "film": "One Week",
+    "year": 1920,
+    "page": "https://archive.org/details/one_week_1920",
+    "again": 9.87,
+    "lift": -3.6,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "house",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNq9lF1y2zAMhEnJzjMAyX0WKOcAlHMBKrmA1Jwg9z9EdynVtWf6M0nTcjwakhLp/bAAQrgZUdOULlPiGLYNDYJf+Mlo5HburezrGMpRSivecOUHWY6aD5KxaDGXgo9NQ7BykgX7+InqWXBq7jVriK65xf40mWS1oAoZaq44NoSPjPdxhT9wxbhzUbwq7mllJYuWRqPsXOWeazFSVK78bPVOQPkIRZq7/8EV7+ZQcl2V6pHKzrX2UkHApWun3lW1V656REdlNA4iYIRfDf16Vos+0iy3NMT7f40U9i+43jXAKDGmKthMxSwbPKVZDcXbBRtMNCWXRQl4BhwYjAKQjRLSx2VERubpJblZjY/ecCHTcqv73cwTJhu/2qrmKEyeRqtZspiUXh2ObEXUalFdT8NST+Eb72V98M2jBad4oc49vqehuKocp6+j5AgmAl/O815fonEAvkUgfwbXQC7Zc2DjQqWgHEaAOAqHagfjJoiYexJPOncKI0qtvvXkRMbBGo23L14qJoLFyRFcnuurgZU4vz469KNlqKWXcYKVkb7XNsLJ5/gliOH3qzBH4eyr2hkgj7kvsXSyPDh7IAQ8ej75ivhrfcV2p6yMEOOZcQB73mqtliTuoYi+eqoyWWJOgiulqPLquosUKvsbrl/X103XaBIa1Y+m0dIOJCRPVYszwVk414YpjdrTnsbS4F/GNKKya0NHNHxkyrHK8Oywl8YJzT/106aEF6EV/JbrG24+XZk=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
