@@ -150,9 +150,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b657a800-d7aa-4d0c-b120-f04c3a0a37a6",
           "last_error": null,
           "scheduled_for": "2027-01-02T12:50:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "every word is a sign. keep driving\n\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
