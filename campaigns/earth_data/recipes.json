@@ -10922,6 +10922,187 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "prologue",
+   "file": "prologue_s05_track_688242.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "track",
+   "seed": 688242,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "29 Starlinks, launched together",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 31 Dec 2026, 13:31 UTC",
+    "facts": {
+     "n": "53.1\u00b0",
+     "s": "53.1\u00b0",
+     "n2": "53.1\u00b0",
+     "k": 29,
+     "t": 15
+    },
+    "lon0": -162.15,
+    "lap_frames": 16.36,
+    "seconds": 10.27
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "starlink",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF071u2zAQB3AyTXaRQneHp+6WecrsDzGzUYPymhYQ1ReoqTGblDfw4/YoUk4CtENR1BE06ESL5M/3J2N/vLgEtVJqBUoBy9K7y6goC76q5DK84fcgyyLfolpTlfOF5Iscdo80Mj2H2+w54zmLZWHDDAsZSkC5jBPmQun4zLjQusa1SItlgmdi3sO/Xr93Za8uuUE1bUOWAJtCrgqg8gbJyJe0YUO/1xuIrvqJs0+1iK4vDX1FM5OFXDBNAjtUOk1ILtxp/REuGVxF/HuhsrBF2EDY1V3jvyOVUgeXda75hnKdh37dGts43ICsJhfWtrGAdXKhMdbOLql3NZRXdL3JoVxR8PjkavFrsADl8M6e+mH86cA0wdU47/tx8M1TcnnfuVM3uahsXOfCV4zpmlhWL9P0eodX7Re79AsphzAtDQ8tbsMu9Xrq1w8/judx6GO/Tp7KfnhOLuc7H13V5HLH6Ir9go9yvc9hitBDaw4Gjx6TaxhfRupRcHUutGvwfnK1XUfMU3LZwHTu4rLvcohXzeFb17ZSswsPxhyHyWU95fDlfI79OpKrH+maXb73FMXoasnVnXR0hRw2ry6NenYJpcS9Eov/47oRStICaS0I56uSpaQhfHT1AclV7xn7fOlXz4WkHAYmVc+S39q2C8eNcphlTBvbUkqd0/t4vmw4X+sUddD1fNZYQP2l6xcko7LH",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_track_628140.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "track",
+   "seed": 628140,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "this satellite photographs all of Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 31 Dec 2026, 13:31 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0",
+     "k": 1,
+     "t": 14
+    },
+    "lon0": -54.7,
+    "lap_frames": 26.47,
+    "seconds": 14.67
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "landsat",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlFFuwyAMhmEniM0FAmbvCdA9N1EP0Pb+h9lvIEk1aZq0SUseIlzL9P/y2zbm28dSaA+HYIb+25H1xS2Rp3YWnG0qGlrHc7QT83pBYL3jia2PckWtHqyGolUj8yx427FeouX9bCzLmvNM/c8GsgNtGv76/MQV3eNiG9eoFHJ3VZXKlhUpp1yQPUe+OjtVLg2dLLFWkYZeOpdHudu58u0mZ3AR1K4ftPmFUJ4N03Xxj9i4CC5MjtWvmhq5Ipt+3v36wrWWk7gKPGp9qFBr5MUppsUh0uyApvpmIUVrfqFFWfVvXBoeXKJVnYsklzyd4xcMooPrIktVBS586mehzuVkLRXZYvSsZ06xprpfdcQa19GTuDKD63rGfIX3nQsWKFcLsTfAhbD2IWSLhlH7EKmUAYXv0ECwKOilD+now9O4KClI70O0UCo9VFM6pt6BxZhKRkq5hDwHYC6uVqlf4cUv2v0CV8r/w2XfKLDPwdPQufLGpWscOz81Lgl1vqTueZUKg0B9BxeUI6XvPl9JqmV9vo49bwzmSybza65PHmNaCw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_track_302190.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "track",
+   "seed": 302190,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "your phone finds you with these",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 31 Dec 2026, 13:31 UTC",
+    "facts": {
+     "n": "54.7\u00b0",
+     "s": "54.7\u00b0",
+     "n2": "56.4\u00b0",
+     "k": 6,
+     "t": 2
+    },
+    "lon0": -141.96,
+    "lap_frames": 159.77,
+    "seconds": 12.5,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "subject": "gps",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrFlMFu1DAQhp8WRF+AVVbc481KXGsTA9d1Nu21eJzNvRlnzxSc8gTJI1TMJE4IEiD1wFaaQya24/nyz/zDYz/8LbrgWx/aEDzGNz+GZTUgYAnTs2+MKwFzy+k3VWgIFTQfkfbvtrSEvgL41A8PUmW80x35oL97KzNVfFBdPX7ECpHIUM9XV+jqbrmu/0edz40/cT2tuKja/jw+25RYYkrF7yGcQjgxl9gqVzahQrylJSEJU4Mbf0i4e00gzDV+xH9J00T6mQsrhxfkWla9J71wuo64bG7wZtz2INT2ANp55uqpVLM3xOWZS8pMFnkBx4lrI3eSInJZkSZixYX+FC7PFVZcrZV2b5pjwSk3mwJtnWa90jcpcTmiZq50cyWpCSE3I9crsSW9ZIhc6lcfPna+8u62fwEu7kOc+5CrbbThlOYrt5ADaJj6sNgfYOL6mpI6JiM14YnnayOTa5ksel0Tlz8vXIj1pbhW0SG4m5nrXhjdeGfifL0rfPsd84lLsm+4A7znJbHSi3xjc5UaFVl+m6+Ry9UvoBdzlfF9AGPzgtOolyFF+BRxZZxSx2KcL0NQJo/zJXZSiXT2DfJDgSs/XHyjoxra0J3/C1d/DnOMZYx+GLnuD640zajC5PNkGqD5FOulMTiAz0P0w7XPJ6pQSx/K1Xz1xDVr17uj46ifUfxP0zCW5Q==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_track_286190.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "track",
+   "seed": 286190,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "caption": "ISS vs Tiangong, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 31 Dec 2026, 13:31 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 2,
+     "t": 15
+    },
+    "lon0": -99.18,
+    "lap_frames": 20.0,
+    "seconds": 12.17
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "stations",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlUty4zAMRMU5gQFdQCZ4AImA9/p5n0mq5v5HmQYoaZGqmUUqFWvFFk2Ij92Eu+7fzy/JWXPNucr5Kl2TdC+8FBrj7Z15tX7u2SVjSpaSJqxKaWCuxjOnEWvZf1mFFy+IqZQzVUlDd8i70NC+Q1JNRzo+dqN0o+7Wfc/zXy6eCtdHCi7KAimrBVePzdNdyu/SuAgsk/CcfApy6gMZFSRY+OTCwj6dXLqqzi/imhpIR6IKKGweMolUBSksg+DRGWMqdamnsaehp+ACBUNeXMCcLr9YN5PpRVwIW+NSxTZ0bVwF433buXFNImp56YNLwJgXHIgXJJg1SLh2+oWa4xFzHI7O6ee5kt+vw6+UBSy274dfGG+7vZtzVYNERGV2v/yuLR5aP5kaFsOj45L6OF9cai/JISGEZw5ZlbNcXOgMwfUIvzhvT/t4BpfgNJzRrUQFSIFs2QuuoxF5BKq8xC+NHPKVw1WyPcub57CAYjV7f4ZfwsjnauUtcpiRSYBbdFRvlfnKISJ6euf9EH79yP0iNACizES3z32eavZtbHr4tdrz44+0HCJp9QHG5lf0ELP10f4dXNaz+UxydJ54UFDO8Re4/gLAv2bs",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -11345,7 +11526,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "sides": 2,
    "track": null,
