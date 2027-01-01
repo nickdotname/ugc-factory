@@ -602,7 +602,11 @@
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral",
-    "bounce+greedy+nearest+spiral"
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "socks": {
@@ -9116,6 +9120,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "talk",
+   "file": "talk_s04_harvest_693133.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "harvest",
+   "seed": 693133,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 77.7,
+    "land": 14.13,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 493,
+    "at_the_line": {
+     "nearest": 0.997,
+     "bounce": 0.774,
+     "rows": 1.0,
+     "spiral": 0.561
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "sunflower",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNq91Lty2kAUBuDJ5QGCybgHhC7uvOLqdFqJi9NJWm7pAMnGJQihWkggUmKDljoNfoTkFfJSOSs5cSYzLlwQZmeb1Yrz7X9WmTcfMi+N9zLpEPhZppx5i0olnZQVg1fMItYEf1ML3Kof1bY2P4yuYq8WRBexV9Q7sFSdLZrsAVJAGge7sPmR7VLPp564hOc90beKw6geei1nI+08fmgLy0N3GTX9Qy8gRd0T773qDGbaGEElubNcPp/PZV4u9VXjb9c7pMkK0aA8ViEU79XDRXXriVu7qG+u4mNvHH0C15DAkhSuWkFUc0hBaXC6pWGLU8wy1nj/BlyCfyMwl1ffrZuzSAojfkjE+2gCLwTXjHA6vIF2Yenh2DFO7FK0EmYnn7rEgA7CRW3rVVmFdBDT3ph+jhdFXRNmG3C1w3WLubTUVVbMEu7w0xth6Qq+nbg2iQvmRcVwWwHtO8zVD63KmPaZyxOD/+BSE9e4AjRMRAdcq3ZwaAWQ15q55pDXpmEQKaCTcJ24TIi4bFiawVxlbFVDT5i6whRmizceJ8zlXezWjZF7HdJJkLrcxpNrIwaPJ3chTf3jUkh9xVwtcDkWp6+/xI+3zuE6ph2jIwXHwZ652qH1j6s2X/ecZ9fdnnZHngQuw22H9Bb6cEknczfNq+ccBzt6cpesqhg6KnXZ7XnqisAljGniglsGZUCF4GJ9CB0lYwKopA+tUuoa2zy4/NQVQ7NJuyh1TeaL2pLe7Vleg1XUhZbYnT4vmTy7MCujD334ELXnFj9O7pcDX8XvVuLqs7Di3y5CIC/MRj2MEtdCWCauFWs2aZeeBr1jeR0nT/cLDgqO7iSurGxqzGViOXOWl+U85hDiEM7mZE5ROQVLy0XhUs0iFb7hHKIlhLlLlddNWIJRQCiLiIzUEpKzOZTN2+0QUlh/+vaj7qPz8Vd7f5gEPytDnM+5zf1tf0/bPtt1nrjsEfwdLuQymUzuLP9a1y+OEJ/6",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -9801,7 +9853,10 @@
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "socks": {
