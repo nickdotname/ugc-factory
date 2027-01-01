@@ -34,7 +34,7 @@ jobs:
           git add cqdash/apps.json
           git diff --cached --quiet && exit 0
           git commit -qm "game downloads [skip ci]"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 4)); done
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 4)); done
           exit 1
       - if: steps.read.outcome == 'failure'
         run: echo "::error::the report could not be read, see the Read step" && exit 1
