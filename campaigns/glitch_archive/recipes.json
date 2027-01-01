@@ -5350,6 +5350,165 @@
     ]
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_bytes_105609.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "bytes",
+   "seed": 105609,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 78.01,
+    "t1": 91.07,
+    "photo": "great_wave",
+    "title": "The Great Wave off Kanagawa",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 571636,
+    "edits": [
+     [
+      265536,
+      115,
+      224
+     ],
+     [
+      399462,
+      216,
+      38
+     ],
+     [
+      192449,
+      42,
+      146
+     ],
+     [
+      321519,
+      195,
+      3
+     ],
+     [
+      138319,
+      29,
+      195
+     ],
+     [
+      272294,
+      180,
+      105
+     ],
+     [
+      98746,
+      206,
+      19
+     ],
+     [
+      223988,
+      190,
+      224
+     ],
+     [
+      373510,
+      127,
+      88
+     ],
+     [
+      63388,
+      217,
+      198
+     ],
+     [
+      168511,
+      188,
+      37
+     ],
+     [
+      42523,
+      254,
+      234
+     ],
+     [
+      129353,
+      183,
+      114
+     ],
+     [
+      233995,
+      214,
+      219
+     ],
+     [
+      16176,
+      165,
+      94
+     ],
+     [
+      143318,
+      98,
+      245
+     ],
+     [
+      204790,
+      168,
+      31
+     ],
+     [
+      170537,
+      13,
+      182
+     ],
+     [
+      215345,
+      180,
+      145
+     ],
+     [
+      108810,
+      241,
+      164
+     ],
+     [
+      295275,
+      43,
+      169
+     ],
+     [
+      293215,
+      104,
+      71
+     ],
+     [
+      35606,
+      122,
+      2
+     ],
+     [
+      101016,
+      154,
+      40
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "great_wave",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqV1F9ME3ccAHALzmUvC3+aYOZLC0UdyZJB/+BwD8JdD8SYiG2vymAgtL3yZ+Kg1z/osinS3qFZomDba3XJnNpyV0YWIdB/8DBxQK8lWSao7dUn3TJ69Um3Byk7/qgTs4f98n247z388vvk+2dlKs5OxzMLqfWIs1PxTCyVjrHsQgpDQZVKBcpVqgaaifhJN0l6MNgAk75E4kd2dQmXdleLUH0o9pAd/ZN2ENIeNXSRDri85AUv4TCLtUjkFgLqMaMB0vVIwY5h4jxMcGcQkmsR1u+ENDqpVmf+NkV6saBv3uUkXKMrq49WKK+TwByk20+5/MlYirDZMMSGmW0kHsAdmAUbDvoiFBmgbuhESgQxYSEqoraQ+vO6/Eq56PiwBSPkiHNlzbW8xZVJ/qdLroFdvgQ7za7eJ6AetcyIhaZfrC68SEfmLQ7Cci2VDscZLoIBsxXLRCaJztmgyUZwT/t6OYpdoU//ErVb9br+pHtWr0Srlai68WHUYde3eXAUhTrmk+HlkMcBQyhc73VhDo6mUmlguZILBLbKFWJIAcKw0aw1IhoVT5gvAkBIZYSPShCtlifI4xWK5aBKUlW0Mv1v1/IrF7OQsmleuj4LhPw2m97kMMJiQAoexz2nbXMuTFiZzyvNBxomEl/cZXudqqPiIikcGHA4e51Os9GokBi7InYceeDG7Rdd/RZ9JuR1fOWPX/Nb24yOTu8cpjPqYKNetxL2OwZMs70mVAcvj0ZeBG0oBKAyYLLD6u2wAVJAIwOUMkBTruwH8ip3A4pyAK1RGqpBRSkvp6iwajdgkInLREVraS6vqljcKil8wxWdT4zMsyMRJpygR+ZVgBgEQbEYFMuMJhRQSkEtKC4sExVKVYZ9VVcOKoXCtXuEuwz3Dw89qDVoCnOEWTmekm5HSTdaUKnIyxG+fzfV3hdvuDVZa5hTKzJdz+cPj7NdTyKHhvyfjmUabgxX9DkrBhNNv7Onh+KN4/6DfYGmvzMXxwPVLY69Ld79N+MNN4zFVejeFuueOmtJ9+SHJ1rfrbQX1Hl2nZso6fYUCUq3CzQFlZ4PuhXZAjtfIMjaJnjvRP/Oug0R10hrwU3W1PLGfDGxuE4JgBunhmskFcrVWwuWiUWF1Tp7fetshxUoy8sV5pV9tMg9NXPyD0prqJb0MJ2LvvrxUP34ANRX/NFiuu0m1bBIt48zlpvJrmfphierJ58/7bwXbXz89PNn4fp7I/V3wk3PV88sJk8+idbP+Jr+Wj0zEzw4SHzyA75/LN34mJC2mPYN4uV9RMXt6KE7cMFZqvwytf9OtPa2u/yyKOuIvuAcVXF7QHLCvOdyftYB/o5z+N7rm65H667kWh+mY4k1V/RNl1WpgUBUJSnj6gXBClkpuk9RJuBtE2Tl7uRevhTqWLIAR/m5pe6asTbZYC80qC5qyd7hCTsnao7NXrV6OkyTVxsXk+0zI/jSlPVuR/3P7bt+Pc7/pjz7VHXB9ana32oKvrfwz+7efjZWfQkvuCTd3ix950v3zp9k2ZUSfp2cX1ec3SzjgvexKKt5/fsUP7s5f5sgm3eA+yPjHcheT7mKFWcd2Tpf06/na2NvqI7ZguFEdG1vBEgHJmmFyFAiwe2NRbO0Wy3qUVNTbPrRCjPr2tiHUZpm6AQ9R8IYmVk0k1TE5cGpMb1rlFVjhIuK6IcQqZnIzOihPgTq11NhxszdTBBIv5mazqSTLG43YUaE/I5lGIZLqWGn2ewMhRLMwyBN06SPZmJslE7gXgIyES4fTc8HcR8t7YG5wF1BagJHLkTeci1vumKvXZRv0+XiXAqI24f/y0W84aLXXCbOhbzl0m9xJRkmk97qol65hgnIvOka8CU4lPylS++O/AMyD6r1",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
