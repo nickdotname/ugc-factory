@@ -4742,6 +4742,105 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_slice_759537.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "slice",
+   "seed": 759537,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "cab",
+     "rats",
+     "dutch",
+     "stickball",
+     "hydrant",
+     "tank",
+     "laundry",
+     "inflatable",
+     "couch"
+    ],
+    "block": "east-village",
+    "t0": 59.847,
+    "t1": 78.756,
+    "trial": true
+   },
+   "knobs": {
+    "block": "east-village",
+    "time": "dusk",
+    "item": "pretzel",
+    "first": "cab",
+    "hook": "phone",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNp1VLty20YUHX+CMEzShnjQSUkAu1JK7WKxdDphH6DspCGwADnuLAIUnc4iQTEqI1GyWo8tWUqZ8WTsD0iRn8oFrWTcZOYWZ7ELYM895x4S2MTzRspLoIRDPCvZxUclzgzOh7Or9exyPd6seDZWAkeCOYuXw2mNl9JqijDj8YcZz9IoCd0clofptGYbHcsilSWnBlezmCBXKE4zz5dYRFa2G2TEsxPPli7lpVlgH3DSGe2VxcWwfQ7Fo6o+pCM4E/rErVZjc9I+rx6XlA+rBW7PMJ8Gjqm5TTpd0qm+OZBfc5q0uBuHAgd919pvy9nysrJekHkOAWoGRam+PC5XtW5OU5GFIo6OcGDi+G2N6RyRvUJglv80m85rleoLaS/LNDfYCJZJLKtBABdToWkOzaWiGQ4yfHV///7++rYsgUv32f3HP3X17O7Tp7to1Kkvx9IwqdOr62tbDWWOfOrawjMvOnKKaI4IcBGoS1F3S6Sls7+t7RLAzuciDyAgVj90Mr3VK7H6jkNilAHWPan1bFauZnp5mh4ZZXL4L1uWGHjJCSJhmKc6fz47en4LvJaFznW8aeK/mzyPtam4WZ9FRSQzh2rXVnz1BpvNkKy8BPRS3NZD1fRGgbvVqEML77NYbc+Z233QtGXhk4etbvIFkX+5/B+vb61HUCRyCANegHe6XtR3LMJxrXU9K1ZLlqtQqEjKMMeRj5yEIf8J8LIFdX0UEm6U1sQLCQqEDKHrggUicoCdSGxen+7mjGAlTVyf/d68eyJyaN0wKCfN/DTXWurWctnTVd0cXl5OqAltFrcqX2k58oziqhkWm8lCB36ari7aJS1QZhBNJ7LidNSxWQ/UNIsWA0eSdHaot5zoizIWZZzB4aflh19KGJ+sxqLAm/X89vV8dTVewnwVcQ42y50k3p3WXIBeCBHPgbemxwXoRaEzQBljGQU5YNcioUNFa/KDztbqHhcMCWYnyDoAKaphZHiUY5q50gD7ORXQFxSoNKomx3+xBL6G3LyKi/IM5vrAsw56KCpSEVgtdq2EuMSx+l4IuwlCNgWzWd3ABQP3bQdwEjqJ9Ih09yOr7zpC90ZFD2xZab06bXPj5nq8mCnJ1XLMz9eDxTEXhzBfwXQ8OD8dLE5nMtYJRu/Wg+mKSxpkjIkfZ9AfEnnNWIHcyxgJzejAHGkweZgVDPqQD7SsIV5icxLuu4GZYhCOwGzWA8L4dMmDrOcnbp6HAlIo2zo2wqrh+ZFH7XbEQC+14F3qtFaMOCyD0daToBprR2mUe/vE6oL9MCQGJsTyQzvn5eX1etVoY1gEBkv1u5qRKCSRS4HXLm+vxwKyN1Ox9oVHDafCNYvYmAEEHQQFrYe+6K1uVBt6MgZfwVhV57vbDPR8Fde/Hl9dzYsqVfM1BMjN3Vlzd/3+9euPt8em+kGcf0+r9P2mDCQi08dk9JWfln6rKeqGoU1R8aLzX4zsMP3lfHV3HnVdsNBDbnQhhFiQleDDHuEqH5T1uLxodo9GFkXQ9ih7CjmPgpHb/05OVbjN+aFpUIZRDjk/i9++jN+kQYa4n7n+zzd/PI1O9tLmt5ZIrVXEJ83VpOWleCgZYNiCnphXoZNO6s026tkwqgZmcyhfeXDnz/NVXPA2N1g7X6YZRltdWr2WQ3WCW422erWSHbS8/gEkiQXV",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2027-01-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_slice_406426.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "slice",
+   "seed": 406426,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "cab",
+     "inflatable",
+     "hydrant",
+     "couch",
+     "train",
+     "tank",
+     "laundry",
+     "awning",
+     "dutch"
+    ],
+    "block": "fordham",
+    "t0": 103.256,
+    "t1": 123.309
+   },
+   "knobs": {
+    "block": "fordham",
+    "time": "snow",
+    "item": "pretzel",
+    "first": "cab",
+    "hook": "noticed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNollM1zG7cZxv+G9NbpTe6k05leavojvlqUKOUY8UNScrMWoNRTZ0QAlJQeanMBrHXpxOYuQPeUibgEqFPriOJCPaWxLO7mWOtr2WPq2Na9naTtu/IOZgfA7mLxe58Hz81fzlQrjIWShgx3yku3S7Rt9aGWsYwCBS1JnD1xelTtNhDa4InL03P1dNGLCI4Ck7/NohDVCW4rofZzdyw4YlTpqOfMOEkOMBa0s4AED8yBjHYOBvJBd0HiUOLHXfH5VXqmWZfhLlPPsumPmei3cdjGu1n+bqriAEc+Rc0kzewoYHtscC/E286dSgbvkE9qdzz7UlPo+yj++e/JPYsIox2MqEcrtQ9u3PBQm3bhKUOPSjfv1CgDKC36kjQpZRS2Z19adeChJom3QzOcugu39jFaWyADKbLLaXoWNZuErHP6uyR/4wgi0RaPKTH7OXx7dX39779X7iKhj83k8eFkmOavtdA1f9HEW8qMAvj76R/GItYn+wlUGPe4kEpqlRwX1DHBMBZQq0jWA0F9eEUyJeKngMD4Ln2pJOWs3qrTnejsz2rkM4o3a1iqgRYhoDH8aGbpI6kPrRoVehGMVM8lE9BrqEfEWxFA5C4zuG8C1wqPtxUUNjkmwOWvoBjqfJF06iRselFbyF6aPC9789XWgieVhVa6VVq6e99ftSaUolstl295q0a/kCwKNku30EZkz4Y0lPovpdsr3J4cyb2i2nWPS3NkX7Uxx+ghEsEQ6gzzrU6jzrQ+HLJus96q1DYbLO6p57jewrXNOsCLqGiUSyq0GlgzknKgVZ+ZsbVjYxIHO19bFNoYe2KTQ9VapuEW8j6bJmPTaqCwDXpxd25VF4zqc8K1BicbggllQghbLDVSnGKxbaSxvK3sC0Fb1L6SybEcDEzyQgl9pP92hSPJdzJ3rO1JcvXaij0G3laHFu/m+bs8u3DmsMeeUguVjzULmdyTjS0r+wz0wiJotLCIJQiKCH4PJSKQDLgK7QDHXH+obQL9ZJImJ66YNMZN7Nhl6YUruD51xibQT8+j5jqHNQA52s185I2V4oz468J+ffPBr2mIq2QZ8bZ98OHNtV/dJ4vgDmG/nR0ISrDH171I2+jzzE0yl11d/RvYzXsHxbsONpxeTsEV7iLLvxcmydJ8mr+dunxa2xjC0Suevp2m35ShYmCt9DJLz215ISiBGaqlD2Zm7t9l+OFcda7m1cuzd0qoCZgFMfy9U6mJCPZGQuSVK1V/WXRW0Vql/ODO7Np8lTMOXHyLt+bL3rLwF5+cf/bH+Ha5/DFNxn96/ZsvBnCcd/qXaVZbscHZkTsdmuyf7tWNuWi/d7qvL7/LfrB//1S0/7pjT3v2/IipTv8XfeFjpY/sP9hkPNhb3BSrR+DS+vYTpVtP7mllhvIr3PpIhMs06gf6QEIuUI7U83U56uFOozo3B4JW59n7PCzPlWfnymhdgxV5MQd5I8zY6a9rBNVaFY+uS9Cou4HWamWvQaJnWTLm4MOwAc7X+ZvkBaFRG6IjscdaaQG6F6e1X0ST2Yfafqch3PoSP5vmPxWWKzx/2Mt+EN2FJd4MZBwwWPPbmoiDooUyOYnDhet+X1K4rX4Bk0WAdxn1mx5us/fh4OP5R8ugb+FDv/nbGz9buouqleucf1j65MOS30DgRsiNOkJklUdbpsj5L2/N3q3FgojdPD1TTyoza4s8Eiy/TFVPdNdDJflgN3UTs/GYHmzFZpjBsRImPN6J0mya/wuSrT3gYZP5o50cNglhvkz4ydCkp4HYa9tv/OXtLHvj4BHrZWAqdzmFqAQESKrs3TT/jym4eoXTYKiuueykyLH0VBRcgYUhWJGSguv/pY7NTw==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5091,7 +5190,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "allowed": {
    "nycroute": null,
    "nycdata": 4,
