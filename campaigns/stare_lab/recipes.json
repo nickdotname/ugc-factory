@@ -6373,6 +6373,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_56.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_stillswim_804003.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "stillswim",
+   "seed": 804003,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.81,
+    "land": 11.73,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lagoon",
+    "line": "none of these fish\nare moving",
+    "shoal": "ring",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNrF1E1u4yAUB/Bj9QRpe4EkeD82kHX48h5wyGzHELX70ir7ZtoLzNxqHgR7EkVRI1VppSf0bGzZP/3RW5i4OFtB2VwmQE9N6aGpeFjogKBnnmpPKZN1RySWHLa8bDyshPuKeTLraaNp05Mp3Oxp7UkNq0lbAhPmJWGkhi0ruL03Rs5gy6KzZVB9US0+4brXxUXIUtQWixk5cOHsmk/gK0s01fMJXELfo2n6bnY14CJ4uXfhWtwxLkbX8rqu1kaVe5p0pRlc/sDVgQufuNBE713onItkFzNf6EqK1o6cdIemGlxszOsHuObHLlLy0hflxVJeN+CafsE5/Mh1cA5lyqshJy50m8/hzOzzqrKrOsqL/T+H/CCv73LBOswNpbSsg+zK3FA8uWReT+cG9FDZJfLc0MPc6JCxsrm+ywZqy+gYLAlY8dzb55+vv/cut95tw9vD+4vrYSs6G+EB18dKxO1qt3Z/Hla7rY1UxtY+rW1suyd4sXUvCt51O8V8JYLbvD/+fXMp5USg5rm6qqtEln74yAXB9WNeZsU3q41UZswrlOywb8UvhXvVeAp5ccgrN5CU7ECkpIEe8pJiQ31IZ7gQwmdc/wCUwDAa",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
