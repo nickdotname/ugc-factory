@@ -638,6 +638,22 @@
     "half",
     "guess"
    ]
+  },
+  "crossing": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "place": [
+    "autumn",
+    "park",
+    "town"
+   ],
+   "winner": [
+    "ring",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -9408,6 +9424,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_crossing_372697.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "crossing",
+   "seed": 372697,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 82.82,
+    "land": 13.57,
+    "winner": "none",
+    "cars": 372697073,
+    "seconds": {
+     "none": 49.0,
+     "ring": 52.0,
+     "lights": 56.8,
+     "stop4": 90.1
+    },
+    "waiting": {
+     "none": 0,
+     "ring": 1,
+     "lights": 2,
+     "stop4": 15
+    },
+    "sped": 3.36,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "candy",
+    "place": "autumn",
+    "winner": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrF1N9u0zAUBnD1DUjHA6CEF6D29gCNHbZbkuO0265ofBxtuyOxI65ZU6630fIEg7fkJC1dUugEQhuRFVmJ8uen77MHL7xBf3h09tr5AQcAAUrGfPCSZwnPhJQxDVFMHV46izWaldKivrpBOjRgmZRTxAs7NwtnFzxhJYgikdEHQU/p4wJPv9gUdV6BSpYAS6PdHOs54KS0xlrj0DiRZt8RVyldx/o28oZ+wJjvB8Eo8F7t/u2fj/0u0XEZd1b9dMmty3ZciDsuuXXB2qXwW4ruWrmOS6d7Xf7TuZLWNWtc9qy2hlxfybU8v7GIrpCm4zJ9VzRr85ruuNq8SgknhLIUFjrTuvQzurh+cDl7WW1di6tbROVKsBmQS1+4va5+Xiuja0uRSX1CKIt5pU317Hn1XLhxNT101EOtnAZTSHLB6W96+IsrI9d9m5f7JKmH5LK5U8bJ/+SK2h42LqzVen2dN+vLFeDWrkd62M9r47qWOF3n9di+8XTrq+9yD/sGuUC5bJOX6rvKjavZN1THdU89TO3aRT20edfVW1/s311e4/I286EQEkCxN8PBQRCHQRiyYMTYmIVHQrwFIQTjQB+F4/ciZGIc8HGQRHRLxFxwDj7zk5DFIePv/Oap1yE7jPXEQP4ZZ6OEseQQ6jqv71R4GIY8hEllVx8hG2l65xE0rrvI83wSNba/cf0AFP+zLg==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -9547,6 +9613,12 @@
    "floor": {
     "plain": 2.0,
     "name": 1.0
+   }
+  },
+  "crossing": {
+   "winner": {
+    "ring": 3.0,
+    "none": 1.0
    }
   }
  },
@@ -10120,6 +10192,22 @@
    "winner": [
     "half",
     "guess"
+   ]
+  },
+  "crossing": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "place": [
+    "autumn",
+    "park",
+    "town"
+   ],
+   "winner": [
+    "ring",
+    "none"
    ]
   }
  },
