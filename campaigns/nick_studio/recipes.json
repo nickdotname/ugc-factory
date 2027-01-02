@@ -4447,6 +4447,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s01_skit_691091.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "skit",
+   "seed": 691091,
+   "window": [
+    22.355,
+    31.05
+   ],
+   "plan": {
+    "t0": 22.355,
+    "t1": 31.05,
+    "hit": 27.58,
+    "moment": "suspended.1",
+    "line": "Text sent, can you remind me your name?",
+    "explicit": false,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "suspended.1",
+    "script": "suspended.1#1",
+    "room": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNqVlFtM21YYxz1tLQFfwh6mdltaxstKKSoa3QMtbdWNbgMaOrR0XASbtjUpWrV1qAK0UjRBuaSXgcIlydKx1QmXLIh25iKSAJoM6kMcXIi0TZrjGPKylyRA3+uQnePYKVR96KJP1nfO/zvH3+/kf4y2BbE2Djf5pCfIGdzEYDA4rMOvNXtrLXPfjAY1Zn57SxBX2fg6u/2vX3t/UxBY/wS7sMwWwbWwPm8giINVJrADN5yjA8/kVjWtmfq3IgTJwRmL1Xe5iSAjSbX0s85rX0RSldwFJ8wH3GX1jVNZyNJrBthGu2fyIBImEOrlbjDM7Z19eDR76vDNnyoYrJ2x1X3114H3b9XN1pkiuU1BEkVo1Mj/wIsEHScoKWhRHYjuiDixFNKOLGuH+aOwYPPR1pq4tfJknV2hRJz0Y6RfY/fn2UU1LWZY2Qk/O26FuZqevy8IIWH8d5iL6PzmdiIhsrK0wK5tJdhVScLYROKpxK7C0f+SQJPeNx3+Iw5v1q7OQcTUCpeajj3DhU+HtKMS1yQoWAvJXI/WKBEzGfdfNeZ0GIv6wf7erETy580CIH0ASgixAt8HpYOJze0tReoX+AUBjJ5Iq/KVVflQkgfPkRyK5HhGiu6QQMNB1OE9OewtcgTVAfSFfMgrPhTi66Htv4EPNwRBWF7Y5UPJTrIP66t1WlJ2V95QcWem4sNBi6/Wgis+LLsyatvpQ50n5cMl4MN9eqkNKzAhCDoN2tL1dTFNIIE9xb9Vj+XW69EfkTCOFF5irrdBH0IJM278wQMudBcXl+JCX4zrRNtzuJpLC+oUrpNDxR0IJ3OZu5g6p8Yks9RcGXVVRHC50sd9kLxfs+cM5sHTBSPvduNJLjXyGDS8Vw+GY7VIAGCqXn14zFNday75FnJ9WOx2feIGdJArvVmAXAxOugnSAwIng2hDBKBJEcT7PIV6Y+HF7uNfgtd5NIOGj3RNn541vNEA2nBWVl0oMRguvQdOGIDAp3QmgMsHT0kClBjB0JN7lZHKfFgfY63Sg8oagwXUlLWa6ys4TXdXSaUTu+G2vOPW3OwE81U1mUsHspvKdJo20A/TdBqAZGc0RAh7M2bUQ5Az8F+oPAOlwEtWeBr9Z/G7BQEcOdzwD1giXStaJKjkDY0R0t1Uhjw2s6ydBpNxaXItDq4YKVdi9jmtPSblMNJHRSUH9ftXUjk1fqxlLl/eNop2dJ0bSb4FSNyRRia1Az7p/JyKElI/ac7XA/dyvAM8Qd0pny5d7EkPt+57sBjbM3OrZCyH7n37zmAwP8D+wg+Rrao/v4+eskcJfmNuPo3uOeSyLGcFpG+g1LaUiDIXneLya4cV2EmJyy63gdltWkeKK/aK7SkXOqXamEzmUYKy6VrufqxwZVzsOu5MSZ4TjU5lVZRwuMvJFONtw8+2ciqIU2LGTHr4Xvrj3kMTdhGdGr/Rogr/mkZdv/Zd4HaZea69RxW+7Do1GMV5weNShXv3PljkztP/AX1Sxms=",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4669,7 +4708,9 @@
     "full-ride.3",
     "hair-of-the-dog.2",
     "subway-maintenance.1",
-    "subway-maintenance.2"
+    "subway-maintenance.2",
+    "suspended.1",
+    "suspended.3"
    ],
    "script": [
     "notta-problem.1#1",
@@ -4678,7 +4719,8 @@
     "full-ride.3#1",
     "hair-of-the-dog.2#1",
     "subway-maintenance.1#1",
-    "subway-maintenance.2#1"
+    "subway-maintenance.2#1",
+    "suspended.1#1"
    ],
    "room": [
     "mint",
@@ -4793,11 +4835,11 @@
   },
   "skit": {
    "moment": [
-    "subway-maintenance.1",
-    "subway-maintenance.2"
+    "suspended.1",
+    "suspended.3"
    ],
    "script": [
-    "subway-maintenance.2#1"
+    "suspended.1#1"
    ],
    "room": [
     "mint",
@@ -4808,7 +4850,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": 2,
    "skit": null,
