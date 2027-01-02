@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Notta Problem \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "The Great Wave off Kanagawa, sorted by colour, in ASCII\nthen every mark goes home\n\ud83c\udfa7 Notta Problem \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841474330049873",
+  "cover_at_ms": 6500,
+  "created_at": "2027-01-02T13:04:16.421432+00:00",
+  "first_comment": "\u266a Notta Problem \u2014 @close__quarters. fifteen songs on EDUCATION; this is one of them",
+  "id": "igo-98303089-5789-4887-8709-8689ddef30c6",
+  "scheduled_for": "2027-01-03T17:35:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-02/87170fde-95db-4c8e-9f0c-583216b7c033.mp4",
+  "video_volume": null
+}
