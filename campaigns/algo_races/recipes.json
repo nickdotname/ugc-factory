@@ -9619,6 +9619,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s01_harvest_372435.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "harvest",
+   "seed": 372435,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 23.4,
+    "land": 13.37,
+    "winner": "greedy",
+    "second": "edges",
+    "dock": "left",
+    "steps": 458,
+    "at_the_line": {
+     "rows": 0.996,
+     "bounce": 0.735,
+     "edges": 0.999,
+     "greedy": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "canola",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+edges+greedy+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "print": "eNq91E9zmkAUAPDpTHqv9ROo/DH2VFCT2BsLWsxNQINHZUlMbzaB6TViIDmiWDbHNGNm6S2XzvTT9a2kbWY6ObTThNl5szAPeL99LIUXrwqPjS3Z6ltwYFMubElY6Fm8YTXGGqd43XW2HUc1Fn3xhLy5y8SPFx/uMmHkd69JNY5aN1fimc8rrjDCvIEbhsX38O4ZqZ75uzMiTl3xJDuGzADilTAK9Tirxqm+gOiLDjyWbAd0L74Qp1BJ6XWpXC6XCo+X+lfjoeuljNs9zKF+Y2wx1y1pXfu1Naldu6JDtpfgSu0Fc+kx6YBrTQYbl2gCCmuGxSGvlRA98PWE2Eu842STONs9ZVFwfOZaRDZz4Q5zXQB5L46E0dO7kFU3+paZu6i9jGq3RF+6Ow6pJXTAXN/b0K8v9HAWtVbgOuQVTxwzV9tgd+0lVA88PaF2YMFdx9fMdRF/FQy/uyTVRThcQ6+BDAnR+1M6CcK28QwurKK+5lh1xFzDxG+BK/E6Dmkl9PAktZe0M4XvEFxhl7lcXsHg0kxwubnLnnusX8yVXS7JwWn2aUGahr9/Q3aDcLhKjwLm0nPXPHoGl/aH6903os/djkOPmQuuZP2R14V54HdX6WAGLrdpMJdm9B+4Unu+ca1S5prRgePvr8nBxnUwh4WCtNxFXeeJXegUXFAeuFRwpbkrsxNwkSFzbaLjdVf3roMF69dPl7vZXxvXOZnkrgRc9HLFXN01iNLfroQePZWrXJTVNrBMFcmlooTqEuIktY5QRTIFDAW71cBtjlUOih+7Ws/dGXsaMmFeNyxhjJtTj5NMTlHrstroYV4xm44HHyRznUP3/YEDe5OSiIYOMOFR/vBzmoa+hby243UwncAS4V+ucgGO/+4qS5WyzElyRYI3SEUZJq44VuG0WGLXOQXxCpxKFUkul0xOQuI0rJRQ5S1kIthBjR7kmHUF5y4kWaqiCmbuQjxS2e8od/XCZs8UnHtX4V9cPwBmSroZ",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -10300,13 +10348,19 @@
     "neon"
    ],
    "winner": [
+    "edges",
     "greedy",
     "rows"
    ],
    "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
     "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
     "bounce+greedy+rows+spiral",
-    "bounce+nearest+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   },
