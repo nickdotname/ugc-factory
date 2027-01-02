@@ -6336,6 +6336,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_55.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s06-s07_stare_347788.mp4",
+   "song": "prologue",
+   "section": "s06-s07",
+   "style": "stare",
+   "seed": 347788,
+   "window": [
+    126.2,
+    168.33
+   ],
+   "plan": {
+    "t0": 126.2,
+    "t1": 139.233,
+    "switch": 8.53
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "lighthouse",
+    "length": "short",
+    "credit": "persistent",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "print": "eNrr6EABM2fO7OgEoZkzwHwgAygCAm0zOBuAqANIcrR1ZE/eldWwgnHNrqqJHZltJ20mn7SeYnVq+UnPthm1y27lLttVsm9V77IZFe0rvFpWeE3rvrlihUd7e0ZBO0dhR/rezoqC9szKY3/ij/7JPwZELyvbu6qX76pefgpEtkOc0rWqg3oAj786OBpgCMlfWbj8tRfqL6vmFZZAfy1fYQH2l0RRRwbUX0fh/voJ9dd2ZH91zhyU/tqH6q/pKyzaQP6SRPNXPLK/ltPMX7gBef5qG/UXPf01EwJmYEh0zly1EiQDJOHKgDkdpLJrFQisnAkk4FK7d4IMKQeDju7dM6eXl1d0DCAY9ddg8xcAFJepNQ==",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.65,
+    "bass": 0.61,
+    "other": 0.25
+   },
+   "lyrics_proven": false,
+   "clip": "hook_56.mp4"
   }
  ],
  "odds": {
@@ -6611,18 +6648,18 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "stare": 10,
    "stillswim": 7,
-   "afterglow": 4,
+   "afterglow": null,
    "hue": 10,
    "measure": 7
   },
   "subjects": {
    "stare": 10,
    "stillswim": 7,
-   "afterglow": 4,
+   "afterglow": null,
    "hue": 10,
    "measure": 7
   },
@@ -6630,6 +6667,8 @@
    "afterglow",
    "stillswim"
   ],
-  "winners": []
+  "winners": [
+   "afterglow"
+  ]
  }
 }
