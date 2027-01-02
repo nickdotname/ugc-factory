@@ -221,7 +221,9 @@
     "subs",
     "tacos",
     "truck_stops",
-    "wings"
+    "wings",
+    "burgers",
+    "coffee"
    ],
    "palette": [
     "paper",
@@ -11708,6 +11710,220 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_duel_643911.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "duel",
+   "seed": 643911,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "pair": "chicken2",
+    "mode": "duel",
+    "reveal": 453,
+    "winner": "kfc",
+    "tally": [
+     37,
+     14
+    ],
+    "seconds": 18.33,
+    "source": "All The Places (CC0), 2026-12-26"
+   },
+   "knobs": {
+    "pair": "chicken2",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNrF1c1O20AQAGBFQr2UQ2ZjXJxcmBlA6XFnUn5uxOECnDAvAJF6r6r0AVB5AUhfIOINmkNfj9nYDuuoRao4OBpFG6092U8zHne60PlXOFXhiYZv+wkZy+fpn2Fha0wJkHRYfEUiBHR1gN3FJEyeAJxdycIWpAx70AFiUVuLD/ntakfskKq/g9WnXpNYhuokEG+9P952EZcut3b1UGrXj4Lt0JVrpA9Ma5ccSeySnoPYVVpsRxixHZds1qtyifI1EbhQr+kB519onpAPCYlWrpxCfg+RC5quLpBl6Lbh4vPNPuw1XT1cuegx4/kuFiuXHOc/D6WoXbOPtw1X99XFQtiKizS46C+uYp/uShfAInWLPlSuFO6H8rTrp6XLwWz722wLIGrCqA8VWulDe2xql6/nRnBlViN3nwLu2BSpXMsMStfjwD9l/nvteohcjXpZx6oStlgvG2ibrkUGr64+xK7FwP8enD27yPUB1y5sPF8OWupD0nO1eb7h6uvyQufHjEkY1MurkcWvU80t4SdeXk6eT/K5hPxjgpt0PNmh0oWJGyfOl66EpkdajKpXgFXPgvb+4/AvrVq0XQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_duel_119197.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "duel",
+   "seed": 119197,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "pair": "most_costco",
+    "mode": "most",
+    "reveal": 407,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 17.47,
+    "source": "All The Places (CC0), 2026-12-26"
+   },
+   "knobs": {
+    "pair": "most_costco",
+    "palette": "night",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrV08FugzAMAFD1D3DY7sOG+1onOa8sfAAguBckfmCH/cI+e06gI4cyqZo6tZFBcmJHPCXsEthtRcrEmlneLCkA0nuVHxFeYAfLmCvxQD72oGRJ8TlVvguJ2LmGQCpBASiZ9zska7sPwHlyjmVspH+Na1xUOu96XVxV684urRvOS45ceNeuJHY508QubQZeXW1nmuBKncrExeoql+yBqOTJbuqiC+fFfeyig7aDi12ShvOicF736bpwD03bF21Px+BKKyq1HX2lLKnFVYWux3N5Wo0UXHbo7NgVNXkXTUZc4/QgLoz/L/nsHxc8fxnvmmaXaSf7Ma0u5eyJ8zffpQS4R5WhZ6bsapyB4fbi7IL/d8GG6+nTRq7iF1dGHnUb1zflT6D2",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_duel_437900.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "duel",
+   "seed": 437900,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "pair": "bowls",
+    "mode": "duel",
+    "reveal": 421,
+    "winner": "chipotle",
+    "tally": [
+     8,
+     42
+    ],
+    "seconds": 17.53,
+    "source": "All The Places (CC0), 2026-12-26"
+   },
+   "knobs": {
+    "pair": "bowls",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrNlb9P20AUx/+csneAqmJiKUOnekBI3eKqYk4oS8eEUJQNJUal3aAxROy9/Ogc7uwOXWhz71iRwnv+Dxzuzmc7IkORqja1rNP3yefz96PvuzMpooTShMylMNO2RJJcDPUtRCSI2HWreds6R5CoEFV/+m2mBd3MiOAulhgLiCTEQCgzkRLoVYy2NylTuTI2X5uOUK+mP5qS8TBLSid6BAC6oeyRuxI3pqVhp9PMPOVam/9DLv26grvc/DwXTcOS6yrgo99xkREllwL8a1zyEVyoQC5wsU9yjovDeJdfFly8+14UXCiZc5tDGXt6ql5KLTMvXMhr3OLshGVcUoRas+Pdq8+G61dvn/dY47W0XICRlP3woVvDhRBBEeVS8lrsw/GHoLG9jxPLxYPqit/dqziuj/7pC6++XnLxi6DIy40Zl2nRpfRhWuQ1Gc5xTcPxYdB2XPDj+dPqk43qmuXC5s/jjaPVV7X1rA+hu+fNc+H3nCsxffjv95edOaM8r8lQyCg/D28r7S2/s9OxXHh9+K625tU3a2Z/4Xl7+82Xt17jpckLY/h64POL0DoBMWC6RflI2sLqHjMnzH/EVem4vAxXVQf0zM+5/LMtr15wNX2Xl27fjOvS2CPJuC3t3wHFgPNBX4zw8Vz3H6DOqQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_duel_970423.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "duel",
+   "seed": 970423,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "pair": "chicken",
+    "mode": "duel",
+    "reveal": 494,
+    "winner": "chick_fil_a",
+    "tally": [
+     29,
+     20
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-26",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "chicken",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red bright",
+   "print": "eNrN1D9P4zAUAPBvwnJiva2MDDd07IIEE92uTOS+QfcOdGCCgY4MVAoboOPavYrjCqhQATuR2gKh9Xv9ABD3nvP/Tkw3tGdZlh1L771fHAc9xDnqOZrmQTyPloCKCZcx1xEdRuvQl6En3n9cqBaCL/V8gX4vPF8gSsXZB/W+CjkgCNFxJJeaItCe+/Ph5OypI9AzK+kK07nJFtoAkp6DRlPDIk9tRulJ9DHeSto8GXVecDLXcfGYzin1v7t04vL+dt1Uyo82uXoUXLjHkesaeO4atljBdR0XrzGvhN6JpK3VuBD7xgWpK8xdpaCVuUrDk8b0IHFRqOHB0309d4HdyFy66HJlcpTA2C+HukOHvgQXyMiF8Xmp3MUKLnhb+zLYP05dF4/Nrfvm0cCKAp6r12bpvdnIv0Nfpy6UXEB8Xitx2Z+7JpbIXHe720H9THUpxul489tttXZbiV2i6DJ5/cL94ul3uGQXBaH7ZVMEOesWXHh4U1mfWKeaG1cQuV6+1jLXaHNr9KkLIcxc5oezMleUxZSgIhf0ReS6HFfLz/We9hwKMquXBvs7gbU3M67epFobm24CQl8GrbKK7xeyabf9ZrenXbM14+2pmbcV/39cV6PqxsT6w/Vq1VLX9+W4fgOZkdX5",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_duel_369152.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "duel",
+   "seed": 369152,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": {
+    "pair": "most_waffle_house",
+    "mode": "most",
+    "reveal": 532,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-26"
+   },
+   "knobs": {
+    "pair": "most_waffle_house",
+    "palette": "night",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrd1MsNwjAMBmCxAU7Evdgs0LgLUMddgNcCIBYo4s4BiRWYlqYNrRBwAQ6lVi5O8if6pCijMYzeDcvMnuuqWrCs3qsINKsQqtkZawwQWwRETE2dEs0JHUGMhHlIYqq7q4okXdse+LL9dnzsMojE1LqEaRguK5WLUxyiS6JrUqpf9u4dZh+6aLbI3N2lW815MK51dG0vx/O6dU1215PrXPC/rnJflHtdYVJHrGzEmWeXoUx8iJtpWEJ6/GD76ioOpnPlOg/biBzWRUm4SxeNy/3EdQMpp47y",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
@@ -11801,11 +12017,13 @@
    "pair": {
     "big_box": 3.0,
     "bowls": 1.0,
+    "burgers": 1.0,
     "burgers2": 3.0,
     "car_parts": 5.0,
     "cheap_groceries": 3.0,
     "chicken": 5.0,
     "chicken2": 3.0,
+    "coffee": 3.0,
     "corner": 5.0,
     "diners": 3.0,
     "diners2": 3.0,
@@ -12005,11 +12223,13 @@
    "pair": [
     "big_box",
     "bowls",
+    "burgers",
     "burgers2",
     "car_parts",
     "cheap_groceries",
     "chicken",
     "chicken2",
+    "coffee",
     "corner",
     "diners",
     "diners2",
