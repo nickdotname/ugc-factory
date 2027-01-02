@@ -9168,6 +9168,102 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_vacuum_641162.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "vacuum",
+   "seed": 641162,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.01,
+    "land": 14.5,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 401,
+    "at_the_line": {
+     "bounce": 0.694,
+     "greedy": 0.995,
+     "edges": 1.0,
+     "rows": 0.994
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "salon",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrN1MFu00AQBmDlDWj6BNhvUBshcWzWQVxJx61A3OpN8wD1OtxT26jcUOMNgROCOk3LCUFi0yugOD2DyOYKVen2CagY22lTQUEIicJotbJsz8rf/JILl2YKP1uzOgEwAKCiF2ZVsmCQkq5XiFbSrSXmOsyu4W6bNqzVvMClayvMrfPlJRasx7bDgjrjDzTLhPQMyyCGSa5TWqWwSLFIGbuqTUY3sMsGPLBZZ/YK7q4FJFwfJC+rwcN48MYpzBSVvC4rhV987e+vH12V1KWXSO4K2nEURf4GPLvnha6Dd1LXrdZoLF1v6rJXMxeYdMWzT103eLM+dfEWz11hN2FrEMUJuviOlPv8Al26659x8VbY8kKfB17qsjIXx1EPBX8ydZmrJq1xLIzsxOWEYcpp5q67PNqV8ut44nrlXLyLt+Pe5jmuTu/E1U6klKcuyhzWOONyfLPGNzHlzJW84/yx7Hcy17HkTyG9+PxPXEnyNnUJIdDV726lrvZw9KFl3Y7ExHWELpsCzV0nebE69wMONd5rb40P4l7oZa4jMepHw/HUte91di/YRXKXd1/krkEch74/eC1yV5bXUB5PXN/llbl8qAU4DXT1t8Ugc+H70d7R/+AKHgkxGk5crU4yFCJzYVJhV0xcVZud48K80i55EKfTmLgO07zk33cVVdPKXDfVQrGozCnKnKrOq8qcphlA77ywTUptilj82wWLVvo7WAbrqoUdpIyUBswrpSsVKKkaMQgp5S6oaFjKtc7H7Z587xEDFgjpPP8y2jn0GtgKWhmSPSk/WfgIRzrzR65v/5JE2Q==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_vacuum_513418.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "vacuum",
+   "seed": 513418,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.33,
+    "land": 14.4,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 421,
+    "at_the_line": {
+     "greedy": 1.0,
+     "bounce": 0.67,
+     "spiral": 0.453,
+     "nearest": 0.997
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "workshop",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF0sFu2yAYB3DlDdb2CZb0uJOxth16qrG37hpATXsM4KTacSbJ7rMhOy/myzmrnD7B+gp7hb5MsZ3WTqVU1aQ1CHEAPsSPP503B51d/cjHlIaU0r7fOQrCMKAh5hEmPhZnSXG5SAeJvUgVI8UoK0aJG23M5ZdUG51d5gCpwoj6mHFKBStrP/L87If4zPNBQiNix2lVpYpYCFc1T7OLhTZWfRJg7O0ouR3pdS46B4fdur3tdp657cv7LhfedlG55fqeGShdFjJFMCWUcXcGozxsXOeaMmHNxgULKQfQuCIJsB+XHGd2Bmpc5xU70XqqtlxXFhoXoyJ66pIS2q7xg0uDYo0LfsvXdWk7b1xa68Y1XT+49A6XqFxxnRfoSeMaWG1brtkSrvfnimJjYWkr14TL2dK4qK6sgblzhRtX+x8mWeXStcs9wLVUe3Ux0XKZm8plhCxdULkgb7vg5a5NXuNl2wXr18qrdpHSBWbpXMUM5KPLTebiWZdwLvXogrR8imKXS5n/5DrsOZdr+LRXuQgbYq/XRX5QuybxUCGE3k++rv78hF9/SYADL57eOJE+/xYg5B1XriFGp64MdY89/m4lfC/wMfJ6+GR1x7jbgfvIrZKTFfJDHBHc7QUf+B3tYxIKHPyb6x5LmePh",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -9628,13 +9724,9 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
     "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
     "bounce+greedy+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
     "greedy+nearest+rows+spiral"
    ],
    "floor": [
@@ -9891,7 +9983,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": 2,
    "race2": null,
@@ -9906,7 +9998,7 @@
    "league": null,
    "mower": null,
    "plow": null,
-   "phonebook": null,
+   "crossing": null,
    "poolbot": null,
    "sweeper": null,
    "windows": null,
@@ -9926,10 +10018,10 @@
    "league": 0,
    "mower": null,
    "plow": null,
-   "phonebook": 2,
+   "crossing": 2,
    "poolbot": null,
-   "sweeper": 6,
-   "windows": 6,
+   "sweeper": null,
+   "windows": null,
    "harvest": 6
   },
   "extra": [
@@ -9949,7 +10041,9 @@
    "poolbot",
    "race",
    "race2",
-   "vacuum"
+   "sweeper",
+   "vacuum",
+   "windows"
   ]
  }
 }
