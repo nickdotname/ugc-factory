@@ -12143,6 +12143,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_burst_41835.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "burst",
+   "seed": 41835,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 95.3515,
+    "land": 6.0,
+    "balls": 4096,
+    "first": 32,
+    "load": 183642.9,
+    "lift": 2.8,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "poolballs",
+    "palette": "sunset",
+    "run": "steps",
+    "count": "4096",
+    "side": "1",
+    "line": "twice as many, every time.\nwhen does the glass break?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpNVElz4lYQ/jmp/IOA7dM4B5Y5eRazOBchsAHPBSwBEnNCCyAml0EbkJyspwVysySEnduAhMdXI3DlmsziH5GWZ1KVqi7V16/7PfX3vn4txjAnS4hxDGW5egwT43gndqTFL3Ty2TCGscc4m8GlMgmLl/EjyEEpFjWeAR7GcL1ZQBWuE8ft8ilSmpKluM1XaE27tyPk0dspJ/Yo96OKaDW4M/3W6/VYflw0gsF4d80x5725oLjvPH9mOs2XWoW79sxAkL9YhDvwdpahv7t9/NNzKtzDjfmlT+h9ZacW3SaJBM4dLCCkZcmH2eJhobBVc6fiDzPvyb1+uDG0E0+MXaB4DUwEUjFgF2H0hCEkZSLjMlhEPMfqFWnewrQYpu2xYuZirpbFJGDMrVxoiddM9sjewxxa8emG0y+tqKKdE9YL0r0dBOuyva66EzH8nV8OPI2qamveFYhljrB/kbZjc5g3vlKFq7YSlo/mfSHokXay+LjAt3wjkA/dgbmeGuvxKXv6Uh4pi4+e3iKGmaLeu96N5YvTQ7dLBvIrbuB9prjwnRGMTDGB138sMIkX4mlRzHJ6E0M/HV2lXjAJnInh3BkhHePMMbgFHXCTQ+Sz2g9HUrkgZnhZ4ZksfpG8kCs4bGfLuFg6DGner+BaXg6aL5gTWasQQZvfTQzm+KXL/2xXedQsiWViU264E1NXDhGt3F5zYtvSnVfo19vHG/PRqjpWTxx1d+OGWC6tVR5516O7xeP82L/lAj6jjxWW4oa0rAve5aQ/V8fOW087bbDNY7fFox7IWpQSoEtdSoBhTKwuxmrf5JNiBSlR4570krJ1LVtHcUYvg151lCigZE3PcHqLRRDK1Z29GkrWUQpA3c/XVvu1Vbrj5wGzT5gJ20xYZbYj4vNvxvatuZ0pn6eE325sB/J2YmwHfFDlnBPeyYtbgV1R7CrPBrTkn8t+lfRp3KcIt8LaedxtFR2aCLoNb8wGfVKEK6K6rtkFbFd41Ff0UReaeS7IUYPF61FVMew7Bl7JWtRswA5IneHAKwqlZJcyoB9QEoP6gxan93iXqmt7UDk7TBYRzfopIFWPJGsbfpsBUpu0GUyUYKyE1dryoL62TG9qejNuuY/dp03DsgxL9WnswwEWTEfmtTW/4T9kc1d3xnamBjPT9/LD3cl2okT01UbHeP51ZoD6YIhMvP/LfJiq65m5m5mB+xzy4RB/QWleRUwU/m9asq4l4QsYeNWf3hchRe+rBhNDz8meyqJ4xMvNckZLcuE97tX8dMdJddxUDYRb7XfCPIjViZQ6qIUnXNjmwicRNwfs9p0ctqVNGlvun4UTJQq1+aVQtO9UmDP+gAuF/mWQ1qyeP+DDgbKbtpbT3nws+xG1RTAjVpWmL5i7KZjy90l3PrXWcFGWGvwhBSPesHrzqTm3eDHS5T/7hmEUxAvfVsSIF+gFGObhBcpJ8x4B6zAP7SSnlwknd3S1F5mdwu10YQmgnLv82NoOFMeqXJknlw9Vd0w6FH+5zl8uKvai6fYbmpp/f1fc0EWHIlc0uWmT/oTfCl1fAC5kSBOrPBFWOZ9mw3PWH3WdfsPt87DRaWaGozNt1HT6XWfUW9LkSihd9Zt279gek75AhnAbAgDezhFO5btFuBr9aEWRGp+An6IWiZqnjJxkxrDO+72+HpRFBXqe8ynO7XWRfCq2+dWAdarEsgLJpaWa06akX+Udurhql5atrD1qRPkC+c958Z6KqloJbNiGmokN3bDBHfP24Mltk8teVjMy2ixKAHfTz2hqVhuzcML9OdxA6UrNDq/J8I346U3x/rx4peYuF2ef3kjheeR+UNJDLxueS/8CKoi/Hg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s07_burst_468230.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "burst",
+   "seed": 468230,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 142.0071,
+    "land": 6.9,
+    "balls": 4096,
+    "first": 32,
+    "load": 205235.5,
+    "lift": 3.5,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "gumballs",
+    "palette": "sunset",
+    "run": "pillars",
+    "count": "4096",
+    "side": "1",
+    "line": "it doubles every time.\nhow many can the glass hold?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpFlE1z4lYWhv9HarJLspjs8tFpwL0JxgaBZ6ragAwIT1UkBAjsjT4AAZmqNOLbvWkkYWNn00jCgL0JkjA93rUkjD2zGgNuz7bbnfafGMlOVareuvWcIy3ue997LmeDOTvB2WEpXCFMtsGSBxbtZC/jZM3SQ5VDMR7LlGzPBfum+Y/kLUtZp8msLdbLIVKqUrLHFDoh7ef4wf44B0qzgnTZlCaFm2GFaxSMZuem2b8470/p5H4/oB9Wxiez+2HFqIP/BYITMT47nah0QkwzF8XJ703qfkDJkeonH3V/6pT/NlGx5/fFX1re/Xcnk/sBenF0ptI77Pmb29NjEerfngxa6g+3p5fvDmK3J5PbYX92Mnl3cixGJ5yNlOy4Kf7BFJ+DH0qLRQdS9pB8iOQ9MPfUX/rrZi/Fn9GwaINxe4zzkD2aEgFY9G3Oab/oWRe9sO71G7SLDR1kjjgDyuqpXG+YESNJ403eOIX7BqhDyPuBp/3v/NsoOQJcmueLOPufrf634nZG2w0KyY6bXb1OZtRC7i3kmmed2t/5i8Or5iJ7cYCWPofvvNVLNUfuDj5OAvPOd59+JaWX9fd7Ie3n8OuX5PXXqx86T4x/qHo9yll2cM6O8ub6wCYwHvgPm26S3zJ9WZ9EO9zDTF+Wa5M5oMxjZQ7AJQeuOmARQESvCbi6ght/Ctb/kFWqjZTyr5wySYuzFHscYWdRZRBmlKd4xVZSnjKqezru8ENAMLDsbFu5bPLvNloziOhB3fNIl1+Xj7J3cRs7ffq6FmEvsffQjy/GX7XONpixZ/HrlgE+4WgMr4JkGvwtRXC256yNMCXZf+I8lpcuhksWOC2P7hgforhwQAjBkqPci/BndUS0uUQz02SlV4uLKULw4kqEkABCwVx6HlEhYhmllkVK8RECAOsbGT1Nftir6FH0bYHUdti7YtXYJpc+/8dtdrmC33jxZbT1+rMfu38hplDQ8P2krziNBrx8Fhtt+PWv0ZENkMOb8opfDAe6CTe+v95NuUZAooutE9Ug3gZGbaBb2JRDoOoBSm03MwSNiBlEzOl/4kS+dwZcVkD+L54jX36z+mU5bE0ZgroQFESS5l2FpVCCqSbK1biI4aKDkaoZMhvnMdLMaBrKSJ4A542NI7jxjDEijAgRho8xM1paYIpc7uD6M6YmHdR6tepJeb4CL0AsIdfJXlg9grUNSj4A5SYoN7I6HVWvUB1CF2nEyKwJVw3dBxsQOfeRRKNwPwgK+aCSCqjZrfH55KxRGw/3b5oHt4PGrTVc/ZvhwcVhjfMg5hUy10eJgHnyjx3TF2ENlyWEMwPymnm1J/Wy6VF1EGq4ckxXxmHrHk6tnTOqr2R6NFZKiw1mmWbM5tRnZoFcb1PXVodcPCPVl4HrjcB8o7zwxRaF5PU2Ot+JL3YQ5aqjHmUWzYTazIoH0embbLme42q53CS3oKN6DqTERKVdV4qkXERHoSBHu2Vv8G6X0o625pGEMIxpu7EPUGj0T36RD3/6uf04OI9vhfgn4+JDyT++G1Z2VnxShJ80yg8Mq0Clh1XUCKw4HuSFVR+smwDFzKPWIUo3AYDk/+W1NHqdSiuXaXkSURoBoRATOph8HtfroJICtVBSHMY1OsQ2gq8Og+yxW8MS4h6o0Ft6PiHvoZoXfJtaFZrBFgZeQwk9v6YXMxqWUztx9hB50Vj/GF5jmxRHuwy3WygSrWxiEQ4K3piaoh6lRCg1TRmFjCmx6lFTGYnOSLkE0wZKQ7NZHTcavbMU016bFioXjcq4nuGqQXanqjRJJRVs0Wg3HND3vexhQAmDrfqasBfX8iE5H2xF4kL2hzkE6iGX3ABHEKoUqRa9LtQDQh7Uki6tgLZyT+QC+gIDWn13N40Kle/lzpZMA61j4EWaUrLubjS+oFe7bd8ICPxeoPRd9C7vf1VzlK6yN7vSYteMHnlVdbyahW52mP8DDWNzsQ==",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
   }
  ],
  "odds": {
