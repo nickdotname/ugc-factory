@@ -3715,6 +3715,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_notes_her_353738.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 353738,
+   "window": [
+    55.25,
+    66.71
+   ],
+   "plan": {
+    "caption": "with snacks",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h175",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNr7w3/gteymVe7Loot32Mw/8Idv4y3tJV1h272bT/zm3/BKdtJOy6lVpTu8+xf85Jt4Q6d5RcS0rNIVP/gbXsgVXbcpWR7RVllf8Jw38ZpO8FGrlGmRZc+5A7dKOS3RMp5i6bIsvuAZT+ARHefD1sZHfEK/g9hOh22MN1ubXI1P/CYf9MXe+Yu9y5NYt6/6ELbJEz/XI/nOILa/yxc/1ys5Hp/8TT77mzwGsrM9lswX+eiv8jjOFCi+ZKX3h3jRT3Gql3PMt8z0bjnPCuQ+ijXf3OU15YTPn1F/jfpr1F+j/hr117D2FwDnCEdu",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3809,7 +3848,6 @@
     "h183",
     "h185",
     "h186",
-    "h187",
     "h189",
     "h190",
     "h191",
@@ -3985,7 +4023,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "notes_her": null,
    "punch_her": null,
