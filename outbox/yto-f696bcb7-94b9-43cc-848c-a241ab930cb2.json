@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-f696bcb7-94b9-43cc-848c-a241ab930cb2",
   "notify_subscribers": false,
+  "published_at": "2027-01-02T17:31:51.391569+00:00",
   "scheduled_for": "2027-01-02T17:30:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "A random turn is a plan too. a wet one",
   "upload_size": 11711498,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnFMV4zRCIrgcT1Dwabf2vFXK_KMTdnOZR8bso1Ty59k7jtjn_jo7YsWic7GJaU9kUEHsJwDYK08-E-M-nsTHCvnIbWqdiZ0WHsLqMVWJC8",
+  "video_id": "Cv-gXiBCabU",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-29/b9554516-ec45-4d47-818f-894267393333.mp4"
 }
