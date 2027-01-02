@@ -9522,6 +9522,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s07_sweeper_414738.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "sweeper",
+   "seed": 414738,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.5,
+    "land": 14.6,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 401,
+    "at_the_line": {
+     "rows": 0.998,
+     "greedy": 1.0,
+     "spiral": 0.505,
+     "nearest": 0.986
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "corner",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF1M1y0zAQAOBncOgM5zipk5abpaRkhpO1cqDcbMkpPdqSjMux+WkfIOkDMOTClRgegAtvx1r5cSkNBwbSPeyMvJa8n6yR4+yPI5BJIjEEOEckDn3VBipZ3GZiaMrTaHJmppep6gTlabrqBquOXnl+PMhWL9I5Vt+m4xYhQNQxU5SKNoFQfzqJVD9ZvImUx5bnUdlhy6EuPX/8XNWzOsHKk2UXq6L0AqfR8N1NOP8kfndRoAIIozuXKTLKYTmINq4WMODyw6ZDHltXz7qO2c6lc4nYuyvrCuU08UXfbFyXGbqW/SdzLU+i8dZ1Z3JpRHnPpV/H+jyDtYtSEvdwVu1SIZGwc8kJq10XCg+ADp/ONYjGw7WL38xzqeVskaOLANfoQt3VH124G0W6cV1jyWj7l6cXCkZblzfCdQ7tein0yGidb10JumRWuWShuNq6GGWwx3WboWsR5taVV66uSG7QFa1dE54cwsUpANCYr10IkSNj9Oie6/2jLtjnKtAVz6a1a9IzlSthlctjXB/EBb+6zCOu5Lp28YcueOCa3ar5We2SRTbhxtQu+E+uZpsI6wJGnGeu71e3No85xOC2CPQzM7SuyKUBcSkvvnx+951Xn6c+FdYV2W4ItbsBTdf98eqjcF3s08HH3fRb377RbFTZCzTmVtPxAtbyv+KNgcNG4+9cPwHfx31x",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
   }
  ],
  "odds": {
@@ -10133,8 +10181,8 @@
    ],
    "lineup": [
     "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
     "bounce+greedy+rows+spiral",
-    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   },
