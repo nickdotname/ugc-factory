@@ -1948,6 +1948,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s04_notes_date_780615.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "notes_date",
+   "seed": 780615,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "hello",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "d226",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNr7WC/+sV7j03yrz+uBCMiW+NSvCWZbfawXh7M/rweJf4KyraDs/daf9wO5mpd6NDZ1a2zqsXy83vrzao3LcywPz7EEigC5QMHLszWA3EX91l/2Wx+ebQkU2TTf5vF5ny/nrUEmnLd5fE7nK4hrA2R/Pqdz6X4slAtk35H7BuZ+PmcDZB98nwvkfrlnC2RvfM3//X7u1/u+j+/qHXzNv+F/7bf7uU+BUq/lN/zi/zjqr1F/jfpr1F+j/hrW/gIAxAQX9Q==",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1966,7 +2005,6 @@
     "d216",
     "d221",
     "d222",
-    "d224",
     "d225",
     "d226",
     "d227",
@@ -2156,7 +2194,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "notes_date": null,
    "punch_date": null,
