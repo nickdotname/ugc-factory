@@ -1,78 +1,25 @@
 {
-  "generated_at": "2027-01-01T12:59:40.607535Z",
+  "generated_at": "2027-01-02T09:33:19.347962Z",
   "items": [
     {
-      "id": "ccf1ef7c-7ee1-4873-9901-8453a5d233f1",
-      "scheduled_for": "2027-01-01T12:05:00-05:00",
-      "rendered_at": "2027-01-01T09:33:50.004297Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-01/ccf1ef7c-7ee1-4873-9901-8453a5d233f1.mp4",
-      "caption": "filmed as it happened, no model work\nOne Week, 1920, drawn in letters\n🎧 Notta Problem – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
+      "id": "41fd4929-d34a-440c-90f5-848f1b04ae22",
+      "scheduled_for": "2027-01-02T12:05:00-05:00",
+      "rendered_at": "2027-01-02T09:33:19.347962Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-02/41fd4929-d34a-440c-90f5-848f1b04ae22.mp4",
+      "caption": "Van Gogh's La Mousmé, sorted by colour, in ASCII\nthen every mark goes home\n[ascii animation] [code art] [text art] [creative coding]\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_12.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.44,
-        "anchor_y": 0.493,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fac1caa3-a354-403c-a91f-d6249fc20084",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T12:05:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "db6ff551-5372-4b17-9c83-33e44e419f4a",
-      "scheduled_for": "2027-01-01T14:50:00-05:00",
-      "rendered_at": "2027-01-01T09:33:50.004297Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-01/db6ff551-5372-4b17-9c83-33e44e419f4a.mp4",
-      "caption": "Twilight in the Wilderness, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.607,
-        "anchor_y": 0.523,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.35,
+        "anchor_y": 0.338,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -81,55 +28,45 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-304c282e-23a2-4198-8423-1ad34d047cc1",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T14:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "33a16409-d6ca-46c0-8579-f7d84ed7870a",
-      "scheduled_for": "2027-01-01T17:35:00-05:00",
-      "rendered_at": "2027-01-01T09:33:50.004297Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-01/33a16409-d6ca-46c0-8579-f7d84ed7870a.mp4",
-      "caption": "A Sunday on La Grande Jatte, sorted by colour, in ASCII\nthen every mark goes home\nascii art · creative coding · generative art · python art\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "87170fde-95db-4c8e-9f0c-583216b7c033",
+      "scheduled_for": "2027-01-02T14:50:00-05:00",
+      "rendered_at": "2027-01-02T09:33:19.347962Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-02/87170fde-95db-4c8e-9f0c-583216b7c033.mp4",
+      "caption": "The Great Wave off Kanagawa, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_13.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.503,
-        "anchor_y": 0.697,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.26,
+        "anchor_y": 0.587,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -143,45 +80,35 @@
       "variants": {},
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f3c02912-0a2e-40c3-8e4e-2cd06f69f008",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T17:35:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "5ea01596-de5e-4f62-93d0-a2b9f081daca",
-      "scheduled_for": "2027-01-01T20:20:00-05:00",
-      "rendered_at": "2027-01-01T09:33:50.004297Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-01/5ea01596-de5e-4f62-93d0-a2b9f081daca.mp4",
-      "caption": "Monet's Bridge at Argenteuil, sorted by colour, in ASCII\nthen every mark goes home\n[ascii art] [creative coding] [generative art] [python art]\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "9cc41bf7-11f7-4982-984f-36a98841f6a6",
+      "scheduled_for": "2027-01-02T17:35:00-05:00",
+      "rendered_at": "2027-01-02T09:33:19.347962Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-02/9cc41bf7-11f7-4982-984f-36a98841f6a6.mp4",
+      "caption": "Red Fuji, sorted by colour, in ASCII\nthen every mark goes home\nascii art · creative coding · generative art · python art\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.587,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.589,
+        "anchor_y": 0.532,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -191,30 +118,63 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
+      "first_comment": "song: Suspended by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-de3317d4-0f5f-4367-9996-50f41def18c0",
-          "last_error": null,
-          "scheduled_for": "2027-01-02T20:20:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fe1515e5-dff8-46d1-89df-cf7dd4bfa504",
+      "scheduled_for": "2027-01-02T20:20:00-05:00",
+      "rendered_at": "2027-01-02T09:33:19.347962Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2027-01-02/fe1515e5-dff8-46d1-89df-cf7dd4bfa504.mp4",
+      "caption": "the wreck stayed in the river until it was scrapped in the 1940s\nThe General, 1926, drawn in letters\n🎧 Suspended – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.638,
+        "anchor_y": 0.458,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
