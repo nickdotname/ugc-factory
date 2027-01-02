@@ -6,10 +6,11 @@
   "first_comment": null,
   "id": "yto-2112a79c-fe4c-464c-bd6c-8c16876ee04a",
   "notify_subscribers": false,
+  "published_at": "2027-01-02T00:01:47.209445+00:00",
   "scheduled_for": "2027-01-02T00:00:00+00:00",
-  "status": "publishing",
+  "status": "published",
   "title": "Same robot, same room, a different idea of cleaning",
   "upload_size": 2419675,
-  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnF-Bxxxy3ftM7WVuDZ9vCcY19O3liuSGEGGJdiKRmiE1Ze0nNiCRy2zq4Crgi8MSGJ8k5dMmsHcDbLpnRgOprA9KxpXBi6hp8gkjd1YGfc",
+  "video_id": "bqkXOKQR2zA",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/ec5e730c-d1e6-4615-a66b-f90b8f71f182.mp4"
 }
