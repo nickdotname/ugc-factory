@@ -11308,6 +11308,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_oddone_856809.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 856809,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "caption": "one of them keeps its mouth shut",
+    "answer": "F8"
+   },
+   "knobs": {
+    "kind": "choir",
+    "palette": "neon",
+    "level": "one",
+    "slip": "shut",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrd0cFOwjAYwHHGG6xPwNbKGWxJPMK6Fq+wrq1X125y1XX4AMz4AobXtYwEMXrQBCIx+ZI1+bKmv/x7g37vMBHAMxhCEl9DOANBDCElOIHpEgWDfngN/dmv4lG/h1CWUigIoQKOQKFKaXnelMrQAPG15FI023lLpsDc5ZtM1zpXjzwYZv78pAqp2XIK7E3dYFtr5papX70pNhdlWzn/V62dv6EVq8qQYMjK55w/GOkatACQ0DSaJBOcjrF/czAA3Rwpvs7PXRDRnQv5z7FLf7jK7dwdXE7bg6tW5ltXu3PZVtXo2GU712vnajvX5JMrjE7qOlcv+9teJ3ZdUq/w73q5c/YK/2uv6By9Ope03iWaXAkaQF5JzkX5ws3OpdkmU0bn/J4HV9S7Cp4xxZIREJ2ruPUu7Fd7l5MGe5eyUtharOS+1zpllchdAxcgJhRHKCEwHcend118r3fvQ4an",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_oddone_787697.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 787697,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "one guy is moonwalking",
+    "answer": "C2"
+   },
+   "knobs": {
+    "kind": "moonwalk",
+    "field": "scatter",
+    "palette": "forest",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrVlIEJwyAQRYdwAsNNcBcX8NIOEG+C0uy/QhuNmJJipFxCAx+JfMX/+BqLxq5FgIPrGNJUprs8nTzmb2Qg7t8j+riMs7xhcYuCs/08pimNG0uKRZJXbqyySz4sHk05N4dskgpXilfjunHkSroMV2hKqNQXnNxX/R5ytBT6osO5aN1X2Emo9r4IOn8g1xLyh76qu4YGLvR/1FfiUukLPZzRF2n21cT17cf4Avm/bU8=",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
