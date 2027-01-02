@@ -1252,16 +1252,16 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3fbd10fb-f09e-4732-aa69-b92b7be1f4f4",
           "last_error": null,
           "scheduled_for": "2027-01-03T16:05:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
