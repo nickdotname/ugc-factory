@@ -12759,6 +12759,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s09_mirrorshape_607003.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "mirrorshape",
+   "seed": 607003,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 191.4593,
+    "land": 8.73,
+    "pair": [
+     [
+      "H",
+      "W"
+     ],
+     [
+      "U",
+      "H"
+     ],
+     [
+      "H",
+      "Y"
+     ]
+    ],
+    "outlines": [
+     {
+      "camera": 1.0,
+      "mirror": 0.9970437508629161,
+      "turned_camera": 0.934746358772533,
+      "turned_mirror": 0.9100107971755353
+     },
+     {
+      "camera": 0.9979392649290065,
+      "mirror": 1.0,
+      "turned_camera": 0.9549939009514515,
+      "turned_mirror": 0.9499667405764967
+     },
+     {
+      "camera": 1.0,
+      "mirror": 0.9971573577705377,
+      "turned_camera": 0.9170553665326322,
+      "turned_mirror": 0.8750452532791222
+     }
+    ],
+    "caption": "one block, two shapes",
+    "lift": 2.9,
+    "trial": true
+   },
+   "knobs": {
+    "pair": "word",
+    "place": "studio",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNql1EFT2kAUAOD/Ue+OMz31UsX2UuwIiLdARTk2ARR6MxsluZZlQnrULIZbJWYhx9ayG3pWCD+gnf6Zvg1RkDrW2pk3mWw22d1v39u83cyV3inTyKdQ6PM4PISqnPd7QZ9DYK10p6tGxx0a+uKqlfJfX8mXaekkIZ+sofyuKi9LjYKKiwSX8rRFucMCh4WehspIKyMM1wpqm2RQbwx0OrJgEG7X5G5CcjO5q6I8dujYIdyiVCeewWbz+px3+HzzgchtKlo0HcSCS6uBKHL54Jrv0lANRyh+XRWu8yXZzWxcFJJuGpUKqrqmNrIe3sM3LhFTF6BwRQS4PANxE10b9IdBvXrOzaruluRuN8YtsV3Moqxlc4s/0ZWCWTR8JEIpaI9zQddtvjxwdVeTp1nkFuXzFaSkZHk1hzYlXJD/dGmRC/JFTAz5YpAvg4wMbn847K5L3UTSzR6GfZEv1vKYaS9A/sGVRvgIN6O4z8XvzdcdVznfXYP1gEuJXcsSuBqpmSuuw524MISrfuOyyMgClxy7tqcum7UIM/H/uATqGBNw7Sws/gGXHaHYyKCw+C9L8mk6eZp+A+dLEXWooC3bPrAX81WJixCCtIinK5ARqEM4YkSX3HUZ6vAyq/5skbHjMYtR3Ybrk11tE+YV96iCZ10DhHX4b8Q0qNX5VOIah8MFKYOC0cobVwdw6pMfE0l6BPmSpBUVZRpw5HFJiV1nhDZRKcoXlAepE3gy0PGgSq+hDj95uPbeTUjfdiV3Sx2ZZHwGJ4txx4PPHwlZCDstN15u8E44CXhAkb2P0B6dWqAeeJtEtF7QCWCv2i06GXIoKrH/lPQ6IbwTOATGgc2ZDMOJz09e87BHYMBffhhSFV7ABgylji3OCSIGGVRfXBQJbA53yOdnMtBEIkybmYgZ0ar6lALtJjV3aAG9bcJKxJvT5jCIm/CfGUaujIpTErGCyIXJMcb7zcAPIhfnZ5Q6kcsXLk6bsHjoEq4+JQbsBpu6Ag9Pvkeu59DFiRW5POFq6vBEHd1x2ZHLnnNhZqp/d/VnrvAWMucShSpu+G9qNyke",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_40.mp4"
   }
  ],
  "odds": {
@@ -13302,7 +13372,7 @@
     "coins"
    ],
    "place": [
-    "noon"
+    "studio"
    ]
   },
   "finespin": {
