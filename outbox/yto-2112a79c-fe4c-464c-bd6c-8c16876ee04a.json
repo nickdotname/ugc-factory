@@ -1,5 +1,5 @@
 {
-  "attempts": 0,
+  "attempts": 1,
   "caption": "Same robot, same room, a different idea of cleaning\n\nSong: Epilogue: Dismissal by Close Quarters, from the album EDUCATION\nhttps://listen.closequarters.vip\n\n#algorithms #computerscience #robotvacuum",
   "channel_id": "UC4A1zSZprqGQZ4dYbMn3Gww",
   "created_at": "2026-12-31T21:00:50.967528+00:00",
@@ -7,7 +7,9 @@
   "id": "yto-2112a79c-fe4c-464c-bd6c-8c16876ee04a",
   "notify_subscribers": false,
   "scheduled_for": "2027-01-02T00:00:00+00:00",
-  "status": "queued",
+  "status": "publishing",
   "title": "Same robot, same room, a different idea of cleaning",
+  "upload_size": 2419675,
+  "upload_url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false&upload_id=AEM5jnF-Bxxxy3ftM7WVuDZ9vCcY19O3liuSGEGGJdiKRmiE1Ze0nNiCRy2zq4Crgi8MSGJ8k5dMmsHcDbLpnRgOprA9KxpXBi6hp8gkjd1YGfc",
   "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/ec5e730c-d1e6-4615-a66b-f90b8f71f182.mp4"
 }
