@@ -11,7 +11,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 | psychedelic.station | **growing** | 66% | 15% | 756 | 44% | 7.6 s | 154 |  |
 | algorithm.races | **growing** | 64% | 53% | 1891 | – | – | 256 |  |
 | rotation.illusions | **growing** | 62% | 63% | 1408 | 38% | 9.7 s | 288 |  |
-| earth.data.live | **growing** | 59% | 45% | 1321 | 40% | 8.6 s | 227 |  |
+| earth.data.live | **growing** | 58% | 45% | 1316 | 40% | 8.7 s | 227 |  |
 | tiny.code.loops | **growing** | 56% | 72% | 537 | 58% | 5.0 s | 363 |  |
 | ascii.terminal.dreams | **growing** | 55% | 45% | 562 | 73% | 3.0 s | 590 |  |
 | physics.bounce.lab | **growing** | 52% | 39% | 596 | 59% | 4.4 s | 615 |  |
