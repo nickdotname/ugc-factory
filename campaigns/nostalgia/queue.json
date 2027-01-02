@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:34:10.257641Z",
+  "generated_at": "2027-01-02T11:32:41.345691Z",
   "items": [
     {
       "id": "aaa46561-325d-4cc3-a0da-9127b41d7db0",
@@ -346,6 +346,51 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a87140eb-4ab8-4df3-ac55-d958b005c252",
+      "scheduled_for": "2027-01-03T12:32:00-05:00",
+      "rendered_at": "2027-01-02T11:32:41.345691Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2027-01-02/a87140eb-4ab8-4df3-ac55-d958b005c252.mp4",
+      "caption": "the longest car rides were won or lost here\nchildhood toys · water ring game · nostalgia · 90s toys\n🎧 Hair of the Dog – @close__quarters #nostalgia #childhoodtoys #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.43,
+        "anchor_y": 0.634,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Hair of the Dog · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10500,
       "posts": [],
       "captions": {},
       "titles": {},
