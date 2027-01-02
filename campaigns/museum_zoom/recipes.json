@@ -4861,6 +4861,43 @@
     "nga:89664"
    ],
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_artplay_394248.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "artplay",
+   "seed": 394248,
+   "window": [
+    156.03,
+    162.89
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "which version would you hang?"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "cleveland:149410",
+    "opener": "sweep",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqFlM122kYUx8+J3X0COG53FjDO6Q4NSHZ39QwWdrtJGIHSni6aWB847SruSJDs6oMAr9tItM3aEe4TiPYFYvIGOHkCy29g947AH/k4p5x7OFeje0f3N/+5V61aWpPZjOVKZHHVN5rk6V3c0HSLUJUQtizvZOhmzSpWmFuT95ZNx+CbJdJ76Pdb3ajVVSArT73vg+hZ4NSZWrXULT/qBEPXVTco2uoN237o+S3bNyy/5/B+yy/KBBG95Vl207Lr5ayEUS3UK7RaoZUNnEV2ex/jAs7fkTMZ2u7a1XI5u4IhzPHCYpnmZLooEXVraPxIFktkqUSXamHnV31RYksyQ4p7dBigDQqVNIGL/i/XjqvhnY+4Kh9xKVv+UHBxwbU+43IFl8lvcDGlds21sCJfcWVWpFvZGZeUuS3dui0JLikPaBB2K0tFncIXtrgiuIAInEWJAtcSZhqzkEy0TW5r1CYsB69WuaaRvbtY07hdZwhTdk9wKTUXKWbPEHr1HVf5mkB54a4ftX0kuFj7ieDy6lTZNK+4tA2C1kUMoPUd32tAruCClCKmyhpPucT5Q4XXeqVc+QIu5OXsnItm5yDSQjat8wZXSkTmXCWSw6yp6/CJ5O1paidz511ycZYkYKl/fnZ+npyevhOP52fX/xBzcXYuIt8mSQKL4EPkyenlDheJ2BMSL5LkPEkuvyLs5M10OplMjsfjo3h8NEot7nuXv7bX81zXcV3D9Rzbs+3RH8PhoB8OwuFgGL2cTN5Mpm+mJ6nd3PYDM5q+Y9D5PUSuquG9ZblRM10m9Nq5J+/lmbbFkcoDA+99Dgfuwj0Md1+AKFHHn/VXP9Wr/ZipDa5uvwA/8vzaA4a+EjEgWccLdrkbOi6oDIcJ/aXWuG1wt06zEpnppV/dwxwuF4Ves3uol3HhUqCFXFrnCqSQmVhLJXKpmugvMIOZsHgwiIYDHnJLIQyth62W/vua3tvtRV2uVU2+pfOq6fwUaQ+DuG/6374ajyLnERv/FR///Xr6T6w9YEtlffzyePrv8eg362ErNH6G9deTOOo81Ws/xNNxPBnH41F8FIrc8Z+xVmeGxdudsN/ph/u0gGlWJnazYTcaVSLaLYP0qqKX87ggSZk7ebuhV2QxN7J5nF11FaLDgecwLcoUYV2t69CtCEMZpkpNRM2Drq8S1nICzyAWZUUAL3K1Ju/D3KiZPtVRmezA3MjT5jZHa6leX/CwlfbXbjB8FsSdF0IviYZPDkfPDtuP2FrDVb8J5nrdp6vbwWgAevUOhF7QZZDuF2/o5c3nxkd6oapot7x4hLlRkFIuiER68UogMBiGJfaZWBHTQ/igV13o1WmHnoE5ZQrMz4qlrsn7yzAPTV83UaE+5/qOo/Vu6JBfvuwOW/4mcD15j2v4/FX8/FX/sb7W8DXBdQhcxn0GXPGgF/V7B72gA1wtGCk9OBaVmKox46Kf4irTG1x6mb7PRW9wsQ+5SjMu+h+qsH5H",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.78,
+    "bass": 0.52,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:149410"
+   ],
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -5874,7 +5911,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "madeof": 9,
    "spot": null,
