@@ -11194,6 +11194,50 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_timing_443970.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "timing",
+   "seed": 443970,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "caption": "who stops playing",
+    "source": "stems",
+    "hits": [],
+    "final": 843,
+    "traps": [],
+    "levels": [
+     2.963,
+     11.852,
+     20.741
+    ],
+    "half_time": true,
+    "trial": true
+   },
+   "knobs": {
+    "test": "band",
+    "palette": "crystal",
+    "crowd": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrNlEtOwzAQhm1O4LEvUGfSA6R2u4Y8eoDGSVmyoEWCIiEhsWZVbgD34Ag9AidinAe0IqUtVIjIiizP+PH5/z1McFY10aM/YyAFSAiUHzyBh9y4ceFOfQKEJjEmNQiUyTgDgHYuU34QAvR9kJcTZMqmFz40X5Qvj9zNzylBKFrCUtogkkIOwZZBZE1qMZJBjIs3K0fp8ox2DzVmcYL3hdHUD9AYHBiai6ABtGya34sLqD7NRU1B54T2VEfnyj2Xq7iK2/LpjqcNl6egtKDi0htcquGKaXdsuRId2L24YBdXdTDfqMOY7ts8QV2HlIzoWprQbr1qrlkXV6vXeF2vmxVxZV4vDAnZcznSC/fg4ut6iV/rpb/Ta/ih15K4yulXvQI77fYhDrXJ4lhVeqmDuNg2rkP00vv5cLnFh3/KdTS9dr+vLh+mGz4s/pkPJ58+bN7Xpg/b95Wtc12vwrYeog6vkrzmOl7dqK0ouBvNCGSWGt130PMhv1qPNz5cm3uoXt1cr8SVPdd1vuZyP6/z73S306E=",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
