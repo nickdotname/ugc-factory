@@ -11997,6 +11997,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_51.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_stopit_332608.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 332608,
+   "window": [
+    135.61,
+    142.47
+   ],
+   "plan": {
+    "things": [
+     "piano"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "piano",
+    "sky": "noon",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrdk0FvEkEYhq8epTHepf6CYvsHdqDp1ezQEo86syxH0+4MeK3sDBxtIrsDZwq79GhtYT1SEoWDidLtgSu0+CMcWMBFTdVEEuObL7szOzuHJ28evV3R+w39U0X/XNEv3Ey/kRue5HxP+C39tJp7fVy03gp+KjqmbdUd+8yp1YTlsRcf3PHAve6Vr3vCZ816zxsPnCvP7risWLPcgXfjlYcFrJfOS7x1Jf8pHGDMCjUta7kjFyU1TBmv4thDsLEeja1HrbyGHkcerE3nPoYQztZrETgJgAkMgILkUgU4iaYzOVA25rfuAXm0uKW3K5IlM+eSjDk5vuf4rdwSl1OwzhdchNoBl+O/E31Ci73ueNCUXBeUENb9MuEqXmYRNikvSS4FxA63cNqgRspyh3ZyV8HY0Cgi1MEI7W8lOWUEQclD0gYzpihJNH3CIBiGkjoM78z49KWCb59UsMxVnnKdBFxLfb0RCy7yNKZ3vIBLfIxG7rjF8YwLPb9bOKs7raAvoWya+RSb9DUS7AjtplVGZV8CP0NxiF/uMEIF1mBChVlqzrg0k+IQ10+ztx/eHW+GuJ68+jOudjncV+bSm/fVE33One6sr045v2c2A66Rx9+rRPZ1I7m4genRNrUYc0cO1lS4Awi3CKZgGx/E1Wp60pfyCBC6zDXvy4C/yg99fe9X/y/6Zc394oFf5B/3K22H+vp9v8jtfqHV+tW43S+6Ar/4/+dXYiV+fQVpeGCT",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.64,
+    "bass": 0.78,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_34.mp4"
   }
  ],
  "odds": {
