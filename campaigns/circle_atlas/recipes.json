@@ -3614,6 +3614,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09-s10_reveal_549806.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09-s10",
+   "style": "reveal",
+   "seed": 549806,
+   "window": [
+    184.5,
+    227.94
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Kyrgyzstan",
+    "palette": "blueprint",
+    "finish": "flood",
+    "length": "long",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlD1Sg0AUx2c4AnsENpxAltYmWUpWZ4ASSKF2CdiYKoQuNrHVA3gDT5EjGFqt8Aq+/QT8mLEwyswW77/v8Xg/9r9YpxMr1EvFrpKMODl1CupkBCTKiFx2KrKpK5Z6BPa5FDFeuJaWeOmj1EWykomgV6mekk0g5lI1nNaJtxZlTL861XN275VSBrjbgfiXuHAR4CVR0wJLRnBBucypJWIkuKYbCqSGa9BkhFyMoIIqLuZ6dQBlTim45gkyXOeJB1yVOi+bj+pqxpGeV+dDRjigHBJ8eH2F1zIrU37fsR+5ct80nNVxtPsZV3hcLltxgQ8lF5donsB1M1xeRfpc1vfnBVzx7v/Pq/sbfMklK8/ogCsdcPHmuY+0scGH0R0ZF9dCpBRX0HHB/apIVzm8X5+54iNxhZOTMuFrIWS0unlaXT7eGtsgYxv4AmUC18oWZts/H5q2bV4fIOVc3Dft2+Fly6eKt/umnW38P+B6B9YjVEQ=",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.65,
+    "bass": 0.77,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "series": 60,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
@@ -3801,9 +3836,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
-    "none"
+    "both"
    ],
    "audio": [
     "vocals",
@@ -4108,9 +4141,7 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
-    "none": 1.0
+    "both": 2.0
    },
    "length": {
     "long": 2.0,
