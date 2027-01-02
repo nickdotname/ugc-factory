@@ -590,9 +590,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-90317357-662e-494d-b341-159a88169081",
           "last_error": null,
           "scheduled_for": "2027-01-03T16:10:00-05:00"
         }
@@ -601,7 +601,7 @@
         "instagram": "the same voice from Suspended over just the drums, then just the bass\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #mixing #stems #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
