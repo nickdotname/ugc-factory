@@ -11139,6 +11139,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_follow_179086.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "follow",
+   "seed": 179086,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "caption": "who ate the disco ball",
+    "t0": 142.085,
+    "t1": 177.64,
+    "answer": 9,
+    "moves": [
+     8.889,
+     10.37,
+     11.852,
+     13.333,
+     14.815,
+     16.296,
+     17.037,
+     17.778,
+     18.519,
+     19.259,
+     20.0,
+     20.741,
+     23.704
+    ],
+    "question": [
+     23.704,
+     29.63
+    ]
+   },
+   "knobs": {
+    "thing": "disco",
+    "cast": "toad",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "print": "eNrN1U9vm0gYBvBv2VU+QWt/gdjDXls7vJxjw7z2ERhsfIz5Y8hpZTu14dRiWqk+7TJE6h166jskaRvtZVW10ko+zIAF8/PzzFiTKTS30KRQrfoy5WXK6xSkrxcruBfCmgrLFOaYydQUnic8SwhzsjLa3P9y9tscm1STOdL47jzbZ1CldAsr2xjYsKNbt9geZ1fSGGzo+UDfLK57L17r25QeCPVH6NnDP4RWrTSZan/uPvM1u/T7NK0SePVGf7ns/zOnKSv4qxvee7+6UNPZsFCf3rsZTXvd5+Lv2QVN39Fg3g1m2nMXtMrFZULvgjpf3JlCF1cBLYNWmFmeZ7rqm0Z7xLszlpmx2yjX/uC3IZYbWJMrwy+fMMxRKhcPIixdbGLdIVfMS/opcjh55OKDxGhCOCVwSa4Y6MpkqVULBXEEnEK6yG7mfRnpTmxdrmAiHlxsi8MCf5lLRj+4Mu6pvMDt8moP+OGMdfiQFzcPWB+NJul+jTXWBz695aMl5QVlDtMYqqTL6y2UsYq1y4uPF1DYNO5XCzaix8Z8tAIb2c5jtBjXZbXTu+lcBQ63vykv1UMVyrceUl5N0LmOGIZUP+52ebkhD8n11MM2hqmqq3LJ3Khs6N6llnGKuRvrI3KtyG4NYnAXcD1npc22Sz4RbG/33s/7BXYu7P31G1zNW7KgoLJF5OLi6NchUqOcbn+FEbZ3EDzsrwxlQJ18cmV88M2VGaUNp8e8IFDdY86DK4Ig4IGnvZn36zVb+9alz/bOd9dP9lC9i0piRXR0mKa7YKfEMh/PjauJbzTRM5eZ+a2gNesTch3UrT3d2qh2DY8oHZRHnTaI3GCd4y6nAbl02l9S5cVof9URAfk01UqhXJMEZKBVPlMuh20T66X/LK/i5/L6pa7mf+CqH8/5roeJZ47VUT9eUg/5Xrm8qUV/AUYb4/2Zq0Nv8eQKVVH/5bKujliTK7FGjy6uXEvlGidQu3Da0J7Sao9cFrlOyqVPyUXnf6Jf+/17cvle18OL/+z6Cg8OmhA=",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
