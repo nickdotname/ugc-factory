@@ -645,16 +645,16 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-205cb832-dcab-469c-9dde-68939c34be51",
           "last_error": null,
           "scheduled_for": "2027-01-03T18:07:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Passage (Waiting) \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "every fish is drawn once and never moved. only the light on its edges changes\n\ud83c\udfa7 Passage (Waiting) \u2013 @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+  "channel_id": "17841480852316614",
+  "cover_at_ms": 1000,
+  "created_at": "2027-01-02T09:18:44.670111+00:00",
+  "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+  "id": "igo-205cb832-dcab-469c-9dde-68939c34be51",
+  "scheduled_for": "2027-01-03T18:07:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2027-01-01/deea4097-d673-4977-b221-8f16bb41efa2.mp4",
+  "video_volume": null
+}
