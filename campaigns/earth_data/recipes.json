@@ -11426,6 +11426,180 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s06_track_25966.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "track",
+   "seed": 25966,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "where magnetic north has been since 1590",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": 135.03,
+    "lap_frames": 323.08,
+    "seconds": 12.93
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "pole",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN1NtugzAMBmDcJ8C/X4Dg7B5Yet+wdtc7aO//KrNTCt3Uaq126CKEIArEn/xDVZ0fDAQ/OLRUUzUdTDWjj5IjdYIx6QaSlRqgE+ojBeUOGGxefHJIuH/Ul0QdKrvtk+YIX7+iRuw9NoMN7M0UWgSFLat9c5It13MlPqq6+plxxmXnxZWjuXBwca+fXBROuMqzK3/EjVGKq2x37Er0/13P8QJXe1vX9Tnc6Xgqh+GLHP6hi/cuK16z1S8yrvVp7hd4WM8uZDGLl73dYXYNKY1rW1lc6i5b6RbisM/h6hb9+ujqi+uQQy7tm1yju6wRVrlu37xfTXFZf7Mbi8uapRO55oOLbt+v8667193ierDrb7qsBvySC2in0Sw5xJxD/3CEh8kl41EO967l+0qX5JCP/vOE1jbna1zvXkhvwA==",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_track_16283.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "track",
+   "seed": 16283,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "caption": "one day of China's space station",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 1 Jan 2027, 13:59 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0",
+     "k": 1,
+     "t": 15
+    },
+    "lon0": 42.75,
+    "lap_frames": 20.03,
+    "seconds": 12.23,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1DFyqzAQBuDBR5A4AVo5bYxBtMaTQeRVllzEpZFfkTKYC8QkJ/CJ364EOMnE8yaNM6NiZbDgm3/Z6J5HVxZb58L6tc3ZKvwYT1e51fxY872vTQ7HGs5+u8BaQ1/jwvu5KbCIWw0vcbSQtG0Vd4rON8AbKRrFNv5xJmelDHW0gGxbZQ0MjyuBlRCtrr7qj9Z/XK6+uFzBm0KOLt6oycU2kjmqvUsxI3mr41NwydlK4s18cMEn1+GXXBZD0cHFjMK8UCpCXv0jnIq435HLKNHOUQ2vlNespC1rvGvjrzZyzAvTHF1pRi4zuJJ1JtZZUoobuca8Enwl7MOTZy5k4u6y8x+keRfmha1YiBcgF57ZzMVRexdgXth+H/Pi3+V1U5fTvNsFl7CKuqt/pG2qltv58lgs3+rgShyGosQ+jlL/BZnh++IGZgjB88e8rvUhupIbuqa8hEVUzdtCeFf2Vz90BdLIZZVwfu2pD3HLzWVu+O2UVz7Vv+myX11wDq4q757y992DdwlXwUHnvfZ5KXp5+mMV8qLGs9PcuPTkLV1JKkSasVSwb+a8DHN+mBuHJ9U9V280N7itoNuhi+Yh9iGhPsx56ydkcFmZ2LEP7znN+bH23xf8yPUPQ50GOA==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_track_460635.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "track",
+   "seed": 460635,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 1 Jan 2027, 13:59 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.1\u00b0",
+     "n2": "39.1\u00b0",
+     "k": 1,
+     "t": 1
+    },
+    "lon0": -91.92,
+    "lap_frames": 316.74,
+    "seconds": 12.9,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "subject": "michibiki",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNrV1FFugjAYB/Dr7gYOLlCFA/gRuUCNxmfKyvOWVt6NX/UE7RHMPmRCmwDbfBhZ0hDoR2l/6b+4i3VjzWg8ai2b61fP1XVVo0S5U+09fqy3aYHy/niCLOVaopF4u7plBCIXVFIHRyVIYLvh5U7caNT7YhmxLAFTtx8BehnrdmrUbzQ1dtPZiXX+tn3rykdcCdf7hysGseldWeiCFYOY964YdNW51L9zUY/nGt4vNaNrKofNqp7P4YU2TKnKzu/KCx26vPOletcqdL0y7rmY56IczuQqVOAS5ti5BJVQngdcUeBiL1MuXZlZXOWEqzlf54EcRsB/4mr/G3/isjU+2mAOhRnNofBzyNPR8+Xtl727ns/hJwFwoRM=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_track_433310.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "track",
+   "seed": 433310,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "the sun at noon UTC, every day of a year",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": 114.91,
+    "lap_frames": 323.74,
+    "seconds": 12.6
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlFFuwyAMQKEniM0FwOQAoZD/pNUukPsfZrahDdVaaZu2FPFhBLL9wgvGvB6AEGRiQDPYOu0AZgDr0XoX1+IuJS4cowQ6ZYta7HTLTg55uUacdBmcHEukccRzweSsr/kRPdcyxkLmMUHrhCtKXfM34xmX2bmw5+L2dq4Qa8wsDWTjeMQU6wdhTEwEmsSmEeVYyw+Vy5iYS57M+7nynLd559L4zkWXBy73DS6iTL71QURIBAH+j2v3MDx4GK+zXMrNw7x1HnLnvYep89A74N2vHnJxl+FQLnvjKm5V2ZZevKJ391F0WUG4cz3mGtdZ75FzVidXPVbzc0UB5No2s4eLfQPXWbm2yjVmAZlZNnlDrnP716amqzDWu6Mif+LCF6RcibnkHlvyQLZx6btxKBf8lIt6Ln0A71yOoZ5ynSgy10oHcAEGyc7D3z0cX3jYuKp41HvInafdw1MY41MP5Z0vMeGvuT4BPeN3Aw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -11849,7 +12023,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": 2,
    "track": null,
