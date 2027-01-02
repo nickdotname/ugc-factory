@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Prologue: Before \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "every kick moves the pixels closer to home\n\ud83c\udfa7 Prologue: Before \u2013 @close__quarters #datamosh #glitchart #glitch #videoart",
+  "channel_id": "17841444490255158",
+  "cover_at_ms": 1500,
+  "created_at": "2027-01-02T09:07:40.927090+00:00",
+  "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+  "id": "igo-a19f77ef-daa4-4b00-81bd-f15fb3bf5ceb",
+  "scheduled_for": "2027-01-03T12:38:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2027-01-01/d1d5c718-4169-4736-817c-fdaf782a86cc.mp4",
+  "video_volume": null
+}
