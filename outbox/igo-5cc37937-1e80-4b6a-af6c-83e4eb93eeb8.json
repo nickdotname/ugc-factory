@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Talk \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "a straight line is a plan. so is everything else here\n\ud83c\udfa7 Talk \u2013 @close__quarters #algorithms #computerscience #combineharvester #harvest #simulation",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 4000,
+  "created_at": "2027-01-02T13:02:52.354830+00:00",
+  "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+  "id": "igo-5cc37937-1e80-4b6a-af6c-83e4eb93eeb8",
+  "scheduled_for": "2027-01-02T17:26:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2027-01-02/00c3a895-95e8-491a-9b1f-37c596b3835e.mp4",
+  "video_volume": null
+}
