@@ -8,8 +8,8 @@
    "what": "spa · edges",
    "posted": "2027-01-01T23:47:12.590412Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/c4ad236a-8ee6-4ad6-89f7-7e4b4b148e69.mp4",
-   "score": 1043.0,
-   "views": 104304
+   "score": 2301.9,
+   "views": 230194
   },
   {
    "handle": "algorithm.races",
@@ -18,8 +18,8 @@
    "what": "storm · edges",
    "posted": "2027-01-01T17:29:35.632476Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/7f4896b4-4edb-4b57-969d-f3a86590104f.mp4",
-   "score": 897.6,
-   "views": 89755
+   "score": 939.3,
+   "views": 93928
   },
   {
    "handle": "algorithm.races",
@@ -28,8 +28,8 @@
    "what": "sunflower · rows",
    "posted": "2027-01-02T00:48:41.731226Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/709e2b2c-90db-4f6e-a5a7-b73251662554.mp4",
-   "score": 726.8,
-   "views": 72677
+   "score": 820.4,
+   "views": 82042
   },
   {
    "handle": "rotation.illusions",
@@ -42,6 +42,26 @@
    "views": 13099,
    "shares": 0,
    "saves": 2
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Recess (Rewind)",
+   "style": "sweeper",
+   "what": "avenue · rows",
+   "posted": "2027-01-02T02:52:48.245765Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/829b30a7-7693-41ca-95f8-dc255e385c28.mp4",
+   "score": 137.8,
+   "views": 13784
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Hair of the Dog",
+   "style": "plow",
+   "what": "streets · edges",
+   "posted": "2027-01-01T22:41:24.632514Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/06917e30-d933-467c-b044-9cbb344308c8.mp4",
+   "score": 126.9,
+   "views": 12689
   },
   {
    "handle": "digital.petri.dish",
@@ -66,30 +86,6 @@
    "views": 9213,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Talk",
-   "style": "tinycode",
-   "what": "lace · wide",
-   "posted": "2027-01-01T22:24:15.728458Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-30/2d2cdac4-0050-4b95-be22-c06c76a274f0.mp4",
-   "score": 74.7,
-   "views": 1874,
-   "shares": 4,
-   "saves": 6
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Evil Close Quarters",
-   "style": "medium",
-   "what": "fruit",
-   "posted": "2027-01-01T20:47:00.752778Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-30/5be89820-dd75-43a5-9ddd-ab4e6f270e61.mp4",
-   "score": 70.5,
-   "views": 1453,
-   "shares": 6,
-   "saves": 2
   }
  ]
 }
