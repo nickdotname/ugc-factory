@@ -1,61 +1,6 @@
 {
-  "generated_at": "2027-01-01T12:59:07.162102Z",
+  "generated_at": "2027-01-02T09:33:33.040612Z",
   "items": [
-    {
-      "id": "9e5b64c6-bb7b-40ae-a91c-725478b4768d",
-      "scheduled_for": "2026-12-28T18:20:00-05:00",
-      "rendered_at": "2026-12-28T13:26:23.480372Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-28/9e5b64c6-bb7b-40ae-a91c-725478b4768d.mp4",
-      "caption": "every part of Suspended soloed in front of a crowd that only answers what is playing\nSuspended – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.536,
-        "anchor_y": 0.34,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Suspended is on EDUCATION, our album about college at NYU 🎧",
-      "caption_knobs": {},
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-64ed2de3-ef59-40c1-a0b4-51baff254c53",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T18:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every part of Suspended soloed in front of a crowd that only answers what is playing\nSuspended – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Suspended — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "4c2d65cb-5557-4c47-ad80-a739a7527ea1",
       "scheduled_for": "2027-01-01T12:50:00-05:00",
@@ -112,56 +57,46 @@
       "last_error": null
     },
     {
-      "id": "8be0ba09-524f-4e50-b687-02a3b49a0098",
-      "scheduled_for": "2027-01-01T18:20:00-05:00",
-      "rendered_at": "2027-01-01T09:33:10.314864Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2027-01-01/8be0ba09-524f-4e50-b687-02a3b49a0098.mp4",
-      "caption": "nine worlds, one run, one very rude boulder\n\nMyth of Sisyphus – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic",
+      "id": "a3392fb7-2efe-4293-a964-4f3118689b11",
+      "scheduled_for": "2027-01-02T12:50:00-05:00",
+      "rendered_at": "2027-01-02T09:33:33.040612Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2027-01-02/a3392fb7-2efe-4293-a964-4f3118689b11.mp4",
+      "caption": "the voice in Prologue: Before with everything else swapped out\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.358,
-        "anchor_y": 0.726,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.426,
+        "anchor_y": 0.368,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Myth of Sisyphus is on EDUCATION, our album about college at NYU 🎧",
+      "first_comment": "🎧 Prologue: Before, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e925ef4a-4b04-490a-bf35-f75d47e6280d",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T12:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 13000,
+      "posts": [],
       "captions": {
-        "instagram": "nine worlds, one run, one very rude boulder\n\nMyth of Sisyphus – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+        "instagram": "the voice in Prologue: Before with everything else swapped out\nPrologue: Before – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
