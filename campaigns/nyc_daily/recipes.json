@@ -4841,6 +4841,104 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_slice_873075.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "slice",
+   "seed": 873075,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "dutch",
+     "inflatable",
+     "couch",
+     "awning",
+     "train",
+     "tank",
+     "laundry",
+     "cab",
+     "rats"
+    ],
+    "block": "jackson-heights",
+    "t0": 84.92,
+    "t1": 104.975
+   },
+   "knobs": {
+    "block": "jackson-heights",
+    "time": "day",
+    "item": "pretzel",
+    "first": "dutch",
+    "hook": "phone",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNolVEFz28YV/g1tDzmbGqftpTMNWKWZ3kyAtOIjsQvK6U3YXVLx9FALuwvGvWQk7IJKpzMZi8CCbk+RSABqD52JJQJ0j04k0rm2dezm2Emmzm/Ig7qzh3145O773ve979bbCJGxdzrunUr6+5bfJZo/GT2fyUS7d/ki1MaUk6vCPLbSMIiYSONn5VXW2aYsQEKq1Xcr5bcE1dJk4tF/sqfU7Ql2RJGDpTH6wNKp4Lt+HjEl9elIZsvg8GeECoH2xdEH1abO2SF2XCf5bfVqs9YRdnzH/qDYrNb1GUMHju06VVmtL7WAv0Dqfl4XOReMB9juOybLBWeUM7TnWDtpGtFm+cjqtG3b7h6Oe5+Nu49H+ND+0U/w4PPjZi9kqpWQ2qTnky9Lkyo61NG9RWbOj18WauSj96NlqIrlV+VCdU9oOk7Vfnn+XW6OpIyTXFEze6E/uX7zYv36H6++f/HK5Gk+yc2kWJ+vN3OpDuz0kb7cV/WcEsUWf6peLuT136pUa3VsJeOiKIt6CYGsIqbjwpgi1YJ+mIpIJJPM5GIRUcx0OhMvM8M4RQSLR+nVn/PrKaO7D92eiwPsJdL7DGPfRl3M1ExP4/62RaUyWVleGZ1IEWDKAGUhlZZK0ZFPdk1WpEoqz4u7U6EjkoQpBip4qE8wllJrbRINZ0RZ0+6Ay6mwMRV/WCglqNDQfyplKvepYBi4gJfHo4NkSG9oEoIF0U50xmwXOS62yU7/5C7da1Kw+2S7Q5nVcdoQ9ttWx0Z77SbsNxv48qbhcD4Znk3YNPSmcXgWxpfnky9mwzMZmywrVuV1nV2IvW2bD3W2zGKjFe2QHZ/cf5HNSeBx/13anXIpKCWIjjhBLE4EwYQReurYCOBfSI5Jd1dYdwM5W6UmDrqc+R0j9OZfKg016RI60PFf3oSzdVHm5C6Rx/Xr50PQ8GYJPdDyj69er2uQMvSWiXi13qy+jJswYOGsLpaFmcdyyvDQFJeZTmOZxt6JHJxOBmeT4TRk0UQms/B5HF7MwnmcLYvyGnCVZpHFc63jTAPSpYnzUoQ+gkpyA43PLgAX5R4NsOW/V3IMb/u+0/G3baZc3vOP3r3j/5TwoQl6Lvdcf9tV+7lJXOLYAB9hWhQ5ce64b/ejAYlAF7zTv32nv20HveaVACNYlNh2xy6mLh8QPhCKctvTTQKDAInn2/TAth04I+wSTtmtVuudNsSTwWnoHbY7VuvObZvSePSUEQ+MQYDEY7NiAdQAtxAxjJ/9VzR8uYgxrrMVSKybCDVMDQzAkFdKFjkoEJQm3Hv5ZlUDeFgwzuAGWgsFhTYOUMDHdBxBZaArICL93ddv5EPnRpCc76Gff8xtdJPyv/7F3//3lgB7aSNMBgeL3zwUoNW+g240CTc32nNA8Bhs4/86vNX68Tu3bbcrvUWsP91qWVa7A7jE6POx26WqGSeA9lf52HK7BCEXCpj9U6MdH9nIQQF+8I2OGr4iDyCL8y9kToZCSDHOi7mEL+A9MIcAU3BagWOAhpbgsbH4pG7OdQW3G2Pq1Xr63t70127TgY+q9WpRJYQzwTmriqOX+0dNa8D69vPFvZOoB8AZQICZgCIpb1wQMYGQfXNsKPzlluV3WjYae2eSfrzl/6rT2rLCpzOdaMcTilE1Lo7/ncWfbgEu17bU+KvygrbbnYO2hXri2bcFQon3gD0fi/S4NqkYP0mW4PsfVVAG9tn0Pi+erDcXUhzg4VHoXfLLBzW4EPqwwtPjq+N0fSGAI3NC0YMbmGDguwZsGFBX88bbG5+vK5MbuBDt53VZ1xcaRA8A8iyHLIwz/MzdNRCCpAVvcP0ACJoy9g==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_slice_131209.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "slice",
+   "seed": 131209,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "dutch",
+     "hydrant",
+     "cab",
+     "stickball",
+     "train",
+     "tank",
+     "laundry",
+     "couch",
+     "inflatable"
+    ],
+    "block": "astoria",
+    "t0": 130.494,
+    "t1": 150.208
+   },
+   "knobs": {
+    "block": "astoria",
+    "time": "dusk",
+    "item": "pretzel",
+    "first": "dutch",
+    "hook": "holding",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNo9lE9v2zYYxtF9gsVxtx1r/QnW3WKJdLebJUpUsVNESqKHXWaRkr1il1iS7banxraSdLclTtLjsCQN0mPRdk3Pw4DuI+zDjFS2AS+Ml38M+3mfh79t0w4j898iG/0tb5LDNJO1xVl2Mp+ta7Y3602EvYwRwV4xDoopIAni4zFfwTdTnEa6Az1aYvL9tCiB49mcYis1SYZFoWuR51KdTwyLQn89t0ZZaBhdAsVyhKhfnzM3NbtREsWsvhhYAmqhqcWsWg+iZ6Y2NLXQECuWHcGu3A/bmoejJVZ3nHan35Y/aoXtjqNqA2E0bPp+e6Pf7hstEvipULqcqLWzpS9mWOkSsAiyk8eHq8oOoZRppUF8eZoMgV4keNcy3W8OL/etIfSKaVTcj65uzlLf5tifQFQ/eXG6BgTYqWgRNr96/4LHWVXijmZkzw8vVz7NWJc89K6e//5uLhZYI4Z4M3h5/erq7RgVPWs0evn05uPfH96/VjLrpzen169OP9ycLowOHl1dX3/8eH22jrrbbV6yaj+mQ9O1dKlLykwto4MMqeveZiv0jDDeGkq/qL5t6iHQJ1NlWZXkJwezMmdHFa4qRBOPUEBGMeFw4QHlETWXcgJxdH6fcpbLfZLH5ZxXZeAOzS4HLgXRErpq7KZGTLEeuET2n92aou54NkmVEZa8Iy/P5tImNXNqX83PVhR2pEeO6drSbUdek15ouM/vOrzV+OJ3yy92lp/3tR3lEYkR7zkTHco+jAERyp0mik0C896tX+VsVp/OqxqnJXSATWOfVzgVIPT1SQScHi4qkGI7fJAdf0WJADxDKdLFKCo5dJCBIpvghEZMJocQuQQUBeI4QGXg2MDyPLFk4sLjMrqWYXmMHj7Pfv5L7OlOLxbLoPotkJ9doouMoek4WgZpAbs2pgtcXf6I9qD4xaAFRtVAjkueuhxbPKBL5RoqguU4Phr5EwEnwnRieP44OZ/jdNroms9PXxysalZUvXSKywoXU1ysemmFJ8ovKHU5APBpdv515Ngtxzb6AKYBFVTfAbpKOJeT29gxW3Lp2LBv2k6TB1musImnDJUlzSB+QqW/HiCRbyVPhBTrqqNyAUd/xC6yXaQ7wHcz5hi2+oprWAg6uuaoI9t1bDdtbW/qcp6Oa2sIbpvGUIYwkwVCRQAguUGkRmQLlp8cHqxWfggMgmMe+29zTCQWPLSQfoEez3zkWjSopK5uBCmxkWuXs4iHZrRirnJwYN2GMDRpxeiuCluXyn+Iq1/VJhkCOQ2UjzuOpAfeJIZMXddpyyPjB6DdskLuENtqepm9hhJ3/+fDLTQUN5rlxn9N3zAcajYlm80wNhuNW0UOi8Hs5Gy+3MfqueV2wfDeFC72A4lHyQ2ZTPIQHx0EiwPBv0SOZ+yx4LzGe9gtPSuE9vHjnE+tSc9OgUZYcl7BPx/Vq1g4bURLSB7V7w73qwKIMukSs8xzVEC3ZGoOMcguHtFlgHaVFp4n1cU4Ww8UUjLIM1aejEtJS9dwM7+sWbVKFB5dyKdMLmlDxXuf3tnYuBN6zfsKW51NzQFGqlC/1cWxiKJylC9rmIafyFyktp5+xyYV2IWtbUOX3r2tMfk2fj3yq2nGxyM+TQr+QNR5lA3cdMv96R1BQP3cM0XsKqMFtAo2VtCOMJc68kSoI1PULoeDas1k3/GYfIPy1dCGIdL6bD3OjrFkSEdyfsUk+RXSG85HSxbtQeVdw0NF/oYh/wDGMR4b",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5190,7 +5288,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "nycroute": null,
    "nycdata": 4,
