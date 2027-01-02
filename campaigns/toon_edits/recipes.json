@@ -7037,6 +7037,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_math3d_694739.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "math3d",
+   "seed": 694739,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 54.712,
+    "t1": 68.822
+   },
+   "knobs": {
+    "topic": "cubes",
+    "look": "ink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrdlFFr01AUx+lHSOIH0NxbhD2ZJmkHPjXpTaVjwhqSmyITalfN+qitktYX3ToU2wcpE6vLU23BvsnYBn1T3PoFun4D8Wt4b5tlsY11E0EQ/g/n3nPv4f8753IjV9mIr2scI5yLVWSjbBoVM1WQGQHyBjbKmlHBfJJjk/BMgBW8mFeidJmK6vrLW28azrgJjNTXnLnUemcdN/CXKKtCNftiebdhHdf8CrBggTzwlgKYKBgDWlOBVEnA+JsCoA5p4BsOxlzk91x4jguEc2XlWa412PG4moSrqELR51K8W8DnUkhWWsjFMQGoxVw/60ooF5pyoZl5gZn2gmycnSKn+pme63x3eRUqirTUalvjpv0ZDu/ireyT6/WmdVpjZOnhpALQ0yBPHTIxwgVDjZ014Ve2L6lY8B1yPDJ9rrnDIHoPSYU0WJtefLvSfUW4SKwoMNNp22MXf+L027j36D6uP7VGOUZWW6a2/NxkBM8wK8qiLof2nLZu0TguyyUZG6ZRvAgX1bTzTMxMbD2IFqvOtxrZTGwPMp0+PqJczE3ttNLPdCytkyapo3W88uHjufmYLNF3GMYVg1R/lys4r40A1w0W1Ut4P+0djjc2xy56Rm6heNnJHbr2yCL78XI/0x3YwyZNJdDJTvtOr+GMNklqZxU7uwNn6Jqv6cRFHUk6SuXhP+Dy5yVquFvFB1W8r5GU/Ni1h649npgXcengfelkzwnjOqRce1Ou+nqAS5REBQJd5lXECnP/w//CRSh4BdKP90+5fgBtrHqc",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -7422,7 +7455,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "math3d": 2,
    "math": 19,
