@@ -12720,6 +12720,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s04_shadowplay_437975.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "shadowplay",
+   "seed": 437975,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 78.0727,
+    "land": 7.87,
+    "truth": "left",
+    "turn_beats": 8,
+    "caption": "the same shadow for both ways",
+    "lift": 3.3,
+    "trial": true
+   },
+   "knobs": {
+    "toy": "horse",
+    "way": "left",
+    "place": "nursery",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNq91M1u2kAQB/CHa2+R2ktzSJF6StQmRM2hCiBMuWGbBOitu2sIHO11pXBrbaOGW+Vd+gR2nqDQN7BRZ40/1glEVJVqjdBibGt//jNDiG3QUtlJSWcoIdSghF5hKNLFuIHxwI8mQTwNolu/fqqvYP3djefBCmvaBYvnSz5ZxnNGtOfRJFw7J+t5GNmk84LFt0HtDYefqF6Hu36bh/cTuKvuDhx4IHrPorFjtdCy7bOm6rb9pYKY0nGqiF8jR1F5D/GelZfV1Ip6R7rEgA0TTETtdmU6IrtENXQ8YJmLgSvKXBHR0Mb1CVxcuKbCFQsX7rwEF5ddK/NwBQ/BddoGF0cXPBr7liJc7tOuPi271I0LdrqXi1CbplfTZtk13eXihUt/FU/DOM0LXDy+y121qOTyk7y4yAtcg8LlKmrqqsouNwDX2QNXcuxwGXYBNEiW1z+41ltcfOO6R5JrDHkFaV6FS3OTvFjiYi3hCm5cqHAELlV2Ecn1ELWtEleyJqLXoMPy/+fs8+XbI3gF4qwx9PQjjKroa6XmXVF76H0xnzmVY+cc20N7MZt1Djo/DtSfM8pH3sLS4SA9DxoW9sFHcJK655ZY9K2gZ5qVS/bRCvpWmHxlLVg4odRc/G/z2uqiuYuUXKjkaoBLQd8qNdqUXGcfhGvhJS6NX8sua7OP1KWIT+8GIJb5+niLa/SfXDbkdZq67MKlbskrdamLJ/Jq0SwvVOSVMPm+eRldnDzy8dx41F9GeR4SMeeZPOejYs7rUn+xfB5Cf60MUszDu3wenkB/iTkP83DMsegvh0rz8JeYhyq8mT3nPMnm/B9FFl5I",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
@@ -13251,7 +13290,7 @@
     "left"
    ],
    "place": [
-    "dresser"
+    "nursery"
    ]
   },
   "mirrorshape": {
