@@ -6510,6 +6510,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_hue_830790.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "hue",
+   "seed": 830790,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "om_grey",
+    "page": "dark",
+    "flip": "true",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "print": "eNoTFMQHjE1DQ8PSjA0FBYWEFJWVjZyVjYyEFZWEnuRGXqlze5IX9iwPSLpf2xt5dZ7bs7ypT/PCjp6NvNIb9aTO/UndtOe57lfmgtgv8sqA5NW1UUBlYF1hz3IjrvbkPqlze5q37HleW5G7SnG4Coh0VylyxHCHkpCgopCSoiC1AJq/nJ1Vhqe/XEycnOjvLyElIyUlJWUgpsQjSoaCSqahIL+Ipe3e4ioo4rp7WxrIX0oIRKq/btSWD6y/gGaEAkEQ1AQX791A4OIIEgeabAwCIPM7ulZ1gMHMGSBy965Vq1Z0zJy9G8KeOQss270bJAhmAwXhyiC6ZgLBnDMgTs+ZVatWubi4hIa4QMlRf5ELXNzSgACav1DT4ZMhlb+Gjb8A/EAA9w==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_41.mp4"
   }
  ],
  "odds": {
