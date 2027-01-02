@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T12:58:19.896060Z",
+  "generated_at": "2027-01-02T09:32:51.958234Z",
   "items": [
     {
-      "id": "46f2ccd3-279f-47e9-9be7-5c01bc651e88",
-      "scheduled_for": "2027-01-01T17:30:00-05:00",
-      "rendered_at": "2027-01-01T09:34:08.567203Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2027-01-01/46f2ccd3-279f-47e9-9be7-5c01bc651e88.mp4",
-      "caption": "this went better in his head\nSubway Maintenance – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
+      "id": "394003ab-f6ec-4a49-8bd4-547389327c59",
+      "scheduled_for": "2027-01-02T17:30:00-05:00",
+      "rendered_at": "2027-01-02T09:32:51.958234Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2027-01-02/394003ab-f6ec-4a49-8bd4-547389327c59.mp4",
+      "caption": "creative differences\nSuspended – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
         "hook": "hook_04.mp4",
@@ -16,10 +16,10 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.705,
-        "anchor_y": 0.705,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.534,
+        "anchor_y": 0.293,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Subway Maintenance, from the album EDUCATION by @close__quarters",
+      "first_comment": "🎧 Suspended by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b37a57c4ded4d9c91f1b6df",
-          "last_error": null,
-          "scheduled_for": "2027-01-04T17:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "this went better in his head\nSubway Maintenance – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Subway Maintenance — Close Quarters · EDUCATION"
+        "instagram": "creative differences\nSuspended – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
