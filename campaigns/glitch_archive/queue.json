@@ -40,16 +40,16 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a18559d1-479c-43a7-8191-528a9fd839cb",
           "last_error": null,
           "scheduled_for": "2027-01-03T18:08:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
