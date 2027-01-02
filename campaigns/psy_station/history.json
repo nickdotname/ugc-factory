@@ -8568,8 +8568,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b9414a2e-6316-498d-8669-558ded0ae5ac",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-b9414a2e-6316-498d-8669-558ded0ae5ac"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
