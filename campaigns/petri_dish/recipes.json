@@ -11786,6 +11786,51 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_sandart_364093.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "sandart",
+   "seed": 364093,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 64.0,
+    "drag": 64,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.054,
+    "done": 6.66,
+    "line": "coloured sand, combed on the beat",
+    "s_per_frame": 0.793,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "top",
+    "opener": "none",
+    "credit": "end",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlM1y0zAQx93hIxwTLnDuK+QNGKcvQOw8AFXs3FNLVq8hWtn3aNe5MrEVrsyUtC/Hyg3QC2WGIZSdPUharby//UuOol/b2eiHhemLRClSV9MwfiX9tbtlBxPW2215w16rL7Gp6sPd9nDXHD5XxlJDvrHsjpQD3l93t1u/bzysknxXK065ueas0VvVNTY4yvDd1+dJmiTvzkfDs+iv22+56se4vjLXWoiL6XcXoNFTMIukVhPVaugq6DR+isOBIYJkZDj/eSyVkZdxdAp7yNX3ML4QMfeQpy+z9GMuVWFmc+aipsG2Vh35VWxKR5b8voKdzoAFQ9+vdGQNVKwKNUE7dRWzithW91nRQDIt74Fdds9lcjTL03P1ehmFZjUJ44HM9mi1zVrJNQiRFXNRiFnxfixLkAhQQsatXziPdeOdbysPDkoC5tIk9ygvp4SVJdc5TT0XdBYXVrVHvZQ1T8iVd5LXEWouu9tUfhnLkhRfKW3l3snScPHExW80KQMlQh/KvOM7RqAtrXETuEZv5kUhi9k8LeRoGEXPxnNu1Yfxk3G1j3IViUhSkSRimopJYkowHcGCuYwUMYIGXOP6qJdxFhYgdw/e1/Kfv69BNgcp8zw1PZfRFLh0zwX8CwhXlIvPTQhhCKEyf8x1LGJ4Or3gp16Etuzf13/J9Q2dyaPF",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
