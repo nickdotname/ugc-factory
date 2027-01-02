@@ -23462,6 +23462,45 @@
     ]
    ],
    "clip": "hook_53.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s05_gags_63105.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "gags",
+   "seed": 63105,
+   "window": [
+    84.9,
+    104.8
+   ],
+   "plan": {
+    "t0": 84.9,
+    "t1": 104.8,
+    "opener": {
+     "name": "balloon",
+     "secs": 2.4,
+     "switch": 87.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "opener": "balloon",
+    "verse": "oil",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -23750,7 +23789,8 @@
     "vase",
     "glass",
     "neon",
-    "materials"
+    "materials",
+    "oil"
    ],
    "opener": [
     "none",
@@ -24210,7 +24250,7 @@
   },
   "gags": {
    "verse": [
-    "materials"
+    "oil"
    ],
    "opener": [
     "none",
@@ -24274,7 +24314,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "band": null,
    "lofi": 4,
