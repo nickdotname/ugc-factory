@@ -5130,6 +5130,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s01_corner_650922.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "corner",
+   "seed": 650922,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 23.4825,
+    "t1": 39.852500000000006,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "tl",
+    "land": 13.7705,
+    "what": "nobody move",
+    "trial": true
+   },
+   "knobs": {
+    "room": "bedroom",
+    "corner": "tl",
+    "line": "nobody move",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNpt1M1P22YcwPEEtfc8JpvaG3kcaGFMon5sBgymEduBA50aEtus7aaRFycwqAAnlLaa1DYvBNrTkhBa1luqham9bVWDetvaQrLjJlol16n7M/Z77CSk26Tn4PhJrOeT7/NYCnulsJcPwRhmFwtHMyU57FUNWQrJh19wx96Yen2DVTT2Suqvj5NKXNONYfhyejRYcMusosoJTTEE4mGxNTiBzCKbo4vr6bIhhP0CcnTZMLb1dCGml/gQXNDhQnjWnDI/2mFKdHFu+gCRuIgsGQPYOMeF8VxiNBHq48Je0d8nkunwvq6mF3BuPKOuzm1+m2k8qSRH1xs/ZoXt4tFypXa/3HhUrf9QPrhftkQEUEFwpQ7Hk3ANS5VCwrNx9FJQ5UiUUJfx62AQsEpwmA8Og2uHbbpkQ+CoiMUXWIYzF28t2GFvuszFO1ouRF32pot1oiFzSsIegfXLvChi4pWMMZwbFVN+LT1tuSSjj7DTgbKupWO4dDGr3p0r3szUn+wn+/XGsw1he9N0Pa8/rdWoa78VyxxL+bcTJbijrPHSLP+a9opCL16PkqupP6AXpFwb5ufBFSoQmbRchLNiweilvVwMXXxP04VcTKfLZk119LIxvSL0Mh9AOAQPNvpprxDW4iMJfx8X94qzHxIyFahE1fQcyo0nIvNTmcVMdW93tV9pPN5wbm0efXUEveqtXqCQaC+6G6Xl3JvxHPELyryb+NyvBtEv0EuP8s1ea1YvYrrSRGi7MPd+r/bixc5ebtZnp7vORXsxHsEBUy7mAkwh2IeI7kOeFQmmrgGc6/fkiZYaiVDXlBTsI+5ooBxVCxoqTawn5r3gqtzbXD0j1R/HTm1tvl2ugAhctT3qUiIqVOChEZyUa6W/zV7qSjd7yXn8WfN88bAVl5J/Dibldq8Rf6eL63RBL/NAgYsxXdjsZUPgOiGD66QXcpN/9+JoL1YLnweXmKK9RF6XKjF9R0X5T8PrPiFzeWd/e/32GalR2jhVzB59Xa3vFWvgerh7cM90Qa/wFLig17F5vqRvnOA66RVRyVXjt49avYItV+C9Xozlmmy/HMDFtxePXG520m7e74ZMjId3mFPc53SKiPBrlvYSMSeT5AA9X3nJ6kVStJfYuy6VY1pBR/kZPR3kodfulnLnLF//eeF0ceNw+aD+MFN9VKs+2ARXRFcjVq+IKl8rvZvI0/O14iSXnO9Oemn8UvLlYFIKwdEz3xsj/sR/XGYvN3VZgXpMF2K4VhR2srMX/z+9MOY4hL1csh8nz3EGq4XOhzt6iZUFvQC9xgKJWT5zZWf3ZuTOWamWv3G6mD2EXtRVBVflVlFJRFVjmk9Oy3FN/q70ZuYxXKu3qev4InmtLKg7N0xX4dVMwZv/Uvt+mF+zesltF/zR8N5gLJeP7RrqOtmHQyeLZyeZTpe9ec1Qlwe7MIY3TLcPYZnEp5Ff4AIeTfyE9grIxPOBxPUq+9dj8QXm7khAXrkcWSxmt7LG2ING9afo3u7z5VrjRaX2tPb7i0rlVvkfeeL3Vw==",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "menu": {
