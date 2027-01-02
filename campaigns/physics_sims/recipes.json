@@ -12038,6 +12038,111 @@
    },
    "lyrics_proven": true,
    "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s07-s08_escape_345626.mp4",
+   "song": "prologue",
+   "section": "s07-s08",
+   "style": "escape",
+   "seed": 345626,
+   "window": [
+    148.5,
+    190.47
+   ],
+   "plan": {
+    "t0": 28.225,
+    "t1": 75.392,
+    "drop": 34.914,
+    "rings": 1600
+   },
+   "knobs": {
+    "ink": "gold",
+    "turn": "right",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqdlEtT01AUx5OWwW1uSnXbm0BlSZN0AFc2ffDaMH0FdOMAQhk3YlseunFBH5GVo2AoGxwdaZOlG2y+gZ/Kc5LbJo6jM3jnTuec3Jt7z+/8/ynH/TF4gUYEygt+LIkJTL0VJUZhSiIuSTFFlVP4BLKoklMhVdQYbixnFfiFFJd4kstXKkVJlb0zeAJD8Ze8VIK3ZEq9WPViRaT+RTjx9oTE7vUqCU3CC8QrFQOeE0KTxoJDINanUtl4KjuV0qHCKC0ni8+T+s5MJitwZLLYWW50FrabSR14j1Yv7NcX1ka9meDIvUPXGbpOf7BRhwIrJQVIXefGeoy1SzOVynJ3+K6FMUUu+6pv6RgBcvfsx2C/0V5oDF703av+YP+0PV9sLzaszZa12YC4dF9vPiwdzpfg3tIUhfLKM3p5Bor0yp6Cmv0OEIqTUj/4O1c2ntlJ6owLDp/d7iwwruZs3Xoy4pqtD572x1zW2o37ZcS12hp2DoFrt4ZcVnWHkBHXSoPwiNZ9M7SBK+XJF6GgF7lXZGp6oxTXg2SCZmN0nEHNuiiwvRGGQwnqBUMY64hm4JjKvg8jghQZ+ZD/zYckisZjPmQWYj4kRAh8CBold3e3mA8BBCRDH4pEiSkQ+z6Ec9gJ6MPE3XwYuZsP/1OvpWZZl5heeWy1mq6oCyMfChzTy7MoiZd9H/rfsn3m+XDO639UAU3Bh0ybCDowrOO/h6RPS3paLqZlFhS07YK2VYAnEOQbBs76kvaMcBE5v2funR8XTg3/XXWxZ34zq285/8O5tB1I2blR1R06x9dcxThStRxwObc9+ZFtf0Yxbdj5Nd9z3O45fF9u78aEk3u26w4xNj4YxoV5YvVOLkzjtCZqRqFVq7ZqcK/2kpOyhXTdSNehyDT0Aiv3poSNIqICFNNiRkauTGzUE9igjZGBi4z7M2HkD8TxUrVt5tZHyaRp2rY6h1pIcv7YdtzvKu7ZvzT7Pee26+sFXKbtBFw3ZpjL+BTi+lgz2gGX1ghxvcJuj7mYIj5XRhZRmoBLDutVCvQCz8q6NtLLc0p8rxbSK7dij/XiJnLuT6aXmAj0QimnmV74V7nu+RC4rrncmtttMS7+QYjrvVztBFxSbiPgOpDDXJyYDutFpIDrF2hrjEU=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.67,
+    "bass": 0.58,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_52.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s02-s03_escape_274018.mp4",
+   "song": "suspended",
+   "section": "s02-s03",
+   "style": "escape",
+   "seed": 274018,
+   "window": [
+    28.88,
+    73.09
+   ],
+   "plan": {
+    "t0": 3.424,
+    "t1": 51.624,
+    "drop": 10.432,
+    "rings": 1800
+   },
+   "knobs": {
+    "ink": "cherry",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNqtlUFT00AUx5NU9Lq7yeiMp+ym0dFTs2ugcGtTyqAn2hRkPFEq4nhDYcCbExiKnJwyoPWo0qp3FPvlfLubhDIjjgd33nTey9vsvt/+36YuMV1iltSva5slGwfKSrYZOLiSmX7Y8HnDZ1UHG2rEYdT0WcNVwURta7EZ+0ynDBNvLUZNlWJ+q9WKn85yw0RrCxgTvrbYhBS/1WlFvDXX6YTcKNDOZPy0HschhwWrPm8qaxSxUcBVh1WLct8KMtC1vCQTFlc1S3OR3AtZCgSbugpUMCseCdy0KFhqoUiMfEyQlSJueFRH9BZLpuPB8h5VS728Fw2eDEaDLRlc56ePjkefuMRxjc2Zzq9uF7jWFlBtZvP00cnXdxhG9/XJ6Xw8fHH+fq/VPTwfPo+PpjvDF8NfH4fD552jstidjo8fbh7Px7tl0b7LknK0W46SKdb2ycod1la24pNKkVR8sqAdZgWAoI1Z6mwNzYiQcRGSFNmw5Mno09DIIFxOzEDHPGVRDimLCtcgyBAe4zYVjAFXrcqEB1nGKQYpuUpxmzOKmcfBD1SoX1G9QdUEqjon7RbpE1kbtTFVFSLdZiTVCI3ZuHbA5VpjMwtmtiCE2qH5FjzdWvtQNlNVKV/pLkOCgUsI0WpILgnOCOglubLTEIpL+9hWjCqFCylXtrXmMse53Ku57ECMmxNE0MhFGjng82boteteO2QNRzTr/sb6ZLIebtS91bk7ycH05/7y54PJRPoPz0Yfz0f9s4N6sjPzZdSD+8JH/S875d737X3xoCbK+9+3e7N3X314g0Cvb/2znZLuDcTuD/uLvZQLGc+meo8vrkNlyWvnveHZbb+UBWYVSs1ThAo7T8HxlLy/cjXGuFb/kWs9bNY4S7kCSQF6aS5d+ThXbTbuHv7s1xXXtWj09kd/KeXCNxJYPOfyHFnJBZc8EmRcPcxLyT/PNE1qZRliBQTT7HLJO0qQ9uF2yDB/S4VypgjXhOACLjQcnKr5gZAzRXa/BNFhAK9IH9P8AwA+keYy2Y+UIGqlT6Akqnoudy4Z+e96zZzK72GmV01w5l3oBR9JkCzXa3ZML3F7kOmFwpvJQfloR+nleKv14sZScUPqFUSO/KuRBqXqgpVBH3pWRmGVvN+OkCeW",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.68,
+    "bass": 0.34,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s01-s02_escape_357957.mp4",
+   "song": "talk",
+   "section": "s01-s02",
+   "style": "escape",
+   "seed": 357957,
+   "window": [
+    23.4,
+    68.23
+   ],
+   "plan": {
+    "t0": 7.971,
+    "t1": 56.538,
+    "drop": 14.63,
+    "rings": 1700
+   },
+   "knobs": {
+    "ink": "candy",
+    "turn": "right",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqlVE1v20YQXUpFgdy4KyfIUbuUXR/LJRkbuZkMjbS+xKJIqOnFiCzFco6ilDi+BfqCfUkOdpn6WECi6F9g6yf0T3V2+WEJRYoAHQzAN5rVct48zmBKCGXSCc5A7pwx+RQPznSNcI1xjeiMSbDmhsaNAlcRUVEWwp+3Bv4hxgSLkGIwBFaGLIcQSdPFYU5VGZTgXSyFYEzHBUYIo+8yRatbtbor3dLqrun5VsO3vMCsu9Zx0AjcMHAbjcBqB+GJe9UNrk7csB0Mu8HsdBJfTGZdgefn0fI2WSbR/CyYvYuWf3FUEq0JX7+9iyZs0/frRFURpBZfcl6Pgvg8iUaN6dCBaNTtxOdf728Wfxwh9KO48/p0cH3iQ8rtBGHTHTZd72foxr6oyndfvFIgBQXXPNc8ZLIbNc02tT2SEvsGL/+7eH1c53W7wqvMIZydvh94TPBqTu7+fNs/RKoieC1uotkbjBQK0kwvk/gsSCXBT9/HF53hoZJ1vcw8Tv5DFVxdlaiymvoXr2BNr07Oq2Xaljn6LeMl78FRyutIRLRi/C155SVJXkcIl42Cl/N8KvVSBa8PuV6S11Wm19f4rDPq7Gd6weWdoNArDAL3jZvqJUvaV4gp9PJE/dorhJmpCRaWZtdWKJJ1+myVPvlGCqaGUiWlmQ1UPjJpaDBmmC8Mnk8izFcxejCSzHBMY3VI05HU81/0fLR1OdcCscwI1da2gdgPD57VV8K8Qmk+n3xDtys0w0/s4809J039wMe7rf6WDbD9/Dr5eB01e/0qGhzEy9v75W28aPac7f6kl36H88itIwUZlm/sTu8vRu0qYnJvJDdx9LIluFv+9PJu0Q3Hz+owkovLeNEdAh7vtJwan/wSjnfq3hO7/5M32PHgvd4GdR7rjU27sak7GxRq5hvUTsEaLawqCCsqTr9oRaUltdg4gGkhTEnlK2sJ7nlYTGVqEHGQiq6pvMJhH8ISA5HgmNALeHHQAt7OU73EJoSUxoEmE4uUpqGRYlIVdaZOKC1VmcSMVEVJKy4qL4ACw/vgtLgB9KoAdx0a4ki9nMd7x1t2e0vqBU3bbk12w4nUq7/di17nem33Fr8/6BUdzLO9kcyjX0f30ynTDODl77eigzj5jLL2PAoX7+6mn2B1iJ6Md8Ok3yh6SBUV/T/7B6shXXw=",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.89,
+    "bass": 0.76,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
