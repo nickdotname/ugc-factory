@@ -8,8 +8,8 @@
    "what": "spa · edges",
    "posted": "2027-01-01T23:47:12.590412Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/c4ad236a-8ee6-4ad6-89f7-7e4b4b148e69.mp4",
-   "score": 2301.9,
-   "views": 230194
+   "score": 4037.9,
+   "views": 403794
   },
   {
    "handle": "algorithm.races",
@@ -18,8 +18,8 @@
    "what": "storm · edges",
    "posted": "2027-01-01T17:29:35.632476Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/7f4896b4-4edb-4b57-969d-f3a86590104f.mp4",
-   "score": 939.3,
-   "views": 93928
+   "score": 981.1,
+   "views": 98115
   },
   {
    "handle": "algorithm.races",
@@ -28,8 +28,28 @@
    "what": "sunflower · rows",
    "posted": "2027-01-02T00:48:41.731226Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/709e2b2c-90db-4f6e-a5a7-b73251662554.mp4",
-   "score": 820.4,
-   "views": 82042
+   "score": 886.2,
+   "views": 88625
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Hair of the Dog",
+   "style": "plow",
+   "what": "streets · edges",
+   "posted": "2027-01-01T22:41:24.632514Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/06917e30-d933-467c-b044-9cbb344308c8.mp4",
+   "score": 348.4,
+   "views": 34843
+  },
+  {
+   "handle": "algorithm.races",
+   "song": "Recess (Rewind)",
+   "style": "sweeper",
+   "what": "avenue · rows",
+   "posted": "2027-01-02T02:52:48.245765Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/829b30a7-7693-41ca-95f8-dc255e385c28.mp4",
+   "score": 299.2,
+   "views": 29919
   },
   {
    "handle": "rotation.illusions",
@@ -42,26 +62,6 @@
    "views": 16316,
    "shares": 0,
    "saves": 2
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Recess (Rewind)",
-   "style": "sweeper",
-   "what": "avenue · rows",
-   "posted": "2027-01-02T02:52:48.245765Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2027-01-01/829b30a7-7693-41ca-95f8-dc255e385c28.mp4",
-   "score": 137.8,
-   "views": 13784
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Hair of the Dog",
-   "style": "plow",
-   "what": "streets · edges",
-   "posted": "2027-01-01T22:41:24.632514Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-31/06917e30-d933-467c-b044-9cbb344308c8.mp4",
-   "score": 126.9,
-   "views": 12689
   },
   {
    "handle": "digital.petri.dish",
