@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T12:58:50.647648Z",
+  "generated_at": "2027-01-02T09:33:24.304545Z",
   "items": [
     {
       "id": "5f9657a3-02a8-4d42-abc7-b4cd1326c86c",
@@ -156,59 +156,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "512a9434-5aa1-4d1a-adf9-8772b3887331",
-      "scheduled_for": "2026-12-27T19:25:30-05:00",
-      "rendered_at": "2026-12-26T11:07:22.931286Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/512a9434-5aa1-4d1a-adf9-8772b3887331.mp4",
-      "caption": "you'll see it the second you stop looking for it\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.352,
-        "anchor_y": 0.583,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-feb972cc-2db9-4e0c-89f9-954a4a79a7c6",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T22:19:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -587,114 +534,6 @@
       "last_error": null
     },
     {
-      "id": "7e26397e-54b4-4c32-83fa-bc5cb37349fd",
-      "scheduled_for": "2026-12-31T14:59:40-05:00",
-      "rendered_at": "2026-12-31T09:36:18.739900Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-31/7e26397e-54b4-4c32-83fa-bc5cb37349fd.mp4",
-      "caption": "headphones make this fair\n[music test] [ear training] [pixel art] [8bit]\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #rhythmgame #braintest #beattest",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.356,
-        "anchor_y": 0.468,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-08847c58-efd0-465f-8340-6d0ad57a106d",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T16:13:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4df28206-6056-4e07-838c-e12750858b22",
-      "scheduled_for": "2026-12-31T17:26:20-05:00",
-      "rendered_at": "2026-12-31T11:36:13.428226Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-31/4df28206-6056-4e07-838c-e12750858b22.mp4",
-      "caption": "stop it exactly on the kick. not the snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #rhythmgame #braintest #pauseit",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.334,
-        "anchor_y": 0.658,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Epilogue: Dismissal by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9a0ab367-75d4-4419-9399-9c7d87062290",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T13:46:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "7517bdeb-0eb4-4a07-adff-492e6001ce23",
       "scheduled_for": "2026-12-31T18:39:40-05:00",
       "rendered_at": "2026-12-31T11:36:13.428226Z",
@@ -854,59 +693,6 @@
       "last_error": null
     },
     {
-      "id": "ac0dedab-329f-4c9b-acbd-0e5f3b7f3892",
-      "scheduled_for": "2027-01-01T12:33:00-05:00",
-      "rendered_at": "2027-01-01T09:33:36.021315Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2027-01-01/ac0dedab-329f-4c9b-acbd-0e5f3b7f3892.mp4",
-      "caption": "most of this video is not about the treat\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #shellgame #attentiontest",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.395,
-        "anchor_y": 0.374,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 20500,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-69e40507-5c1a-44d9-a7bd-b73ff9bfea26",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T14:59:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "42fca87c-d4cc-45f8-8593-003896ee0e79",
       "scheduled_for": "2027-01-01T13:46:20-05:00",
       "rendered_at": "2027-01-01T09:33:36.021315Z",
@@ -1008,59 +794,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "391a5427-61bb-41cd-8997-35b9629ad0fe",
-      "scheduled_for": "2027-01-01T16:13:00-05:00",
-      "rendered_at": "2027-01-01T09:33:36.021315Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2027-01-01/391a5427-61bb-41cd-8997-35b9629ad0fe.mp4",
-      "caption": "they all look exactly the same. sorry\n🎧 Evil Close Quarters – @close__quarters #3danimation #braintest #puzzle #claymation #attentiontest",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.479,
-        "anchor_y": 0.37,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 20000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c9db0b4c-8457-4918-ae8a-4b330716fc96",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T12:33:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -1325,6 +1058,137 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c6a61c34-dc3c-4840-962a-0c57a435f20b",
+      "scheduled_for": "2027-01-02T12:33:00-05:00",
+      "rendered_at": "2027-01-02T09:33:24.304545Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2027-01-02/c6a61c34-dc3c-4840-962a-0c57a435f20b.mp4",
+      "caption": "every swap lands on the beat and nothing is hidden\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #shellgame #attentiontest",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.709,
+        "anchor_y": 0.293,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 19500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b946e4c7-e6ba-470c-9877-b08da4a7ec8e",
+      "scheduled_for": "2027-01-02T13:46:20-05:00",
+      "rendered_at": "2027-01-02T09:33:24.304545Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2027-01-02/b946e4c7-e6ba-470c-9877-b08da4a7ec8e.mp4",
+      "caption": "don't blink on the last bar\n🎧 Evil Close Quarters – @close__quarters #3danimation #braintest #puzzle #claymation #attentiontest",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.317,
+        "anchor_y": 0.601,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 21000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d7a9d701-e27d-4c6b-8191-e5d69635947e",
+      "scheduled_for": "2027-01-02T14:59:40-05:00",
+      "rendered_at": "2027-01-02T09:33:24.304545Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2027-01-02/d7a9d701-e27d-4c6b-8191-e5d69635947e.mp4",
+      "caption": "the song decides when\nrhythm test · beat test · pixel art · 8 bit\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #rhythmgame #braintest #beattest",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.45,
+        "anchor_y": 0.617,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 14500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
