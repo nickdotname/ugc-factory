@@ -13833,6 +13833,53 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_harmo_492341.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "harmo",
+   "seed": 492341,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "a harmonograph, three swings a beat",
+    "freqs": [
+     0.73304,
+     1.46608,
+     0.73781,
+     1.50422
+    ],
+    "phases": [
+     0.0,
+     1.785,
+     1.571,
+     0.215
+    ],
+    "damping": 0.004992,
+    "seconds": 14.03
+   },
+   "knobs": {
+    "ratio": "1:2",
+    "palette": "sunset",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNrd0cFKxDAQANCZxN4n7a7sMQ0IraeGXkQ9qPEmK6z0Cyr+gfgD7icY9AfW/U3b3TSJsIIH0a1zCCQzmeQlAF8HCh+7CxhKCjOdYjcSR0KgjG0zxJAEhDLsV6IjoIo6AGfx7FPlD8a3XZKTZLBQG1eSSgF6VutN6jLrXa10Col9wbAduhdYSN8N9DSNXTL9IxcX3qUP8ufauXQm2vLauSaqmoiXantzuspQHyq3Pck1F95FXZM9dCX5ygTX/XHjXFPVFsYOrvZI3c3q8bqWZw/etTxt3i8GV2EeCzNel41c9vxp7V2lsaN23QTXav4a/qts7Ml/cd2+rX/d9QFWhUJ8",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
