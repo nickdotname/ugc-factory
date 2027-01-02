@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-dcfcfa31-4a31-49d5-8561-8fa02fed1896",
           "last_error": null,
           "scheduled_for": "2027-01-03T12:30:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "what a finished project looks like from above. this one is Prologue: Before\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
