@@ -9474,6 +9474,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_poolbot_685225.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "poolbot",
+   "seed": 685225,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.72,
+    "land": 14.33,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 541,
+    "at_the_line": {
+     "nearest": 0.993,
+     "spiral": 0.638,
+     "bounce": 0.832,
+     "rows": 1.0
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "baths",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "teal dark",
+   "print": "eNq9089T2kAUB/DhP7DYP6CSYM/Nz0NPze5mwSMhQOKNICLcAIXCTSeAvYoDwSMqAr0pagm3tuO/1ZcEWtuZdrzQmZ132Xkz77PffaGNV6G/nTBP9BRJ6nqWD73iWQ6JCDMcx0Z4VrIlqSfloZ6znKbyViZ5BJVyKCrZVOrRvE3lnnzMCbwSVXRWQQIiDGNJQoXlNdGrSkGzCprm1SwStlvplC1Cb2ZMKwlVbBtneyq2KNoPbYTDWxH/hEP/mPbl509XUqoQz8V5rljNlcElg8sbY+XC4DLaE7iidOy7oEtnEZEqqWeuKouUg0OnYOUaV+3GsCa87R20bDU2zhQ8F9UH5mXgqq/bFVXy4MIJTvBcLfPBjY8c36WpYr80cyhauuLtRaw3ie3/ckUTKd+Vi3er0t6nmO1IFXBNC7mj5qzXGNbBVbwG140RuFJ9o/tfXWIWC5rOSj3zCVyTnZEjIq04cpuz05WrD1eeK33ju6BLFwMXmzPAlRvErwbPXO3AVbq3VQquL35eE6N7CK7MyZpdYX07G7iIaOly2/WGH83N0USq1kr3KxfOR32y7+qTsu8qB3kRUXfil5DXhe/KN87dwNUc1tV0H/Kihbnnqmq+q2PeDYyzdbvIMxcB1643/Mr1AK4O1SxKanJrsvOwzEstY9Va5gWvIeoD3zVduq4XBSvfnDnN2zqtj32XW3yc05O8cQ6uunk3NW/X/Q/Jdvm5a7H75C0RuOSly6HwbfR9uf3TNabHnouu9gvyMq7bsn0BQQSu5mWneb9oeK558Wac6bilR9dzdQd+XutxRQSi58GFE0Joi3/9QWAVPsLx4XfMJtKjVorFSREnGQ6LGiSCnffDU44R5WoUFhAlT0luk+MJJzAIE0VgFJ7hEIuQlLswZ1P5BBEFE1xrfv/c+FpneCzgZLq+iMNzHfOigkVcM7+B6+NvrjcvHf4HqrautQ==",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -10054,11 +10102,10 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "sweeper": {
