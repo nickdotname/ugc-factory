@@ -11868,6 +11868,81 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_rink_748655.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "rink",
+   "seed": 748655,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 86.36,
+    "land": 15.0,
+    "drive_px": 8613,
+    "px_s": 555,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "mint",
+    "tracks": "hearts",
+    "line": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrF079u2kAcB/CHCI9gHgChPAA1ivpvakuWdA312gVHCksXQEq6tkC6NwHPlYrvOqKGu/OI1Pp39lzhgwdoRfq7M8agskQqLTqdzvj80+9zX7tQsgul8kHJPjAzrs2w9fpB7bBWPz6tHz57gZfOBRchpwyc1+Wjl1wwTnBM2NGxSwg3PyCfXOecC27G99GrRhv3eD4nXPrvGniLMGY2g9Nw9eMcsI4Yu9ZjHy91zYlvVcrWw+7w86D/vlus6GYK1bpl16xK3mohm80/5XRe928W93AFIQiQzpvchcxNFx23c1conVbu8sadsybLXNxpNHrnKxdF16MBSQtOmHH1jKuXuqxqvbhHF6BCgDpD14nOrt//KLjadAntgpULtMvLXHTc2cqr5dIsLzrFvBiegwghCHnmGvWvc9fh8725LlUQygCUzutEB0eZjGaYV1ukLC6161Ju5kVTFzOuJqQuYVxByPwhrqV2PYXo27Xn5y6y7dpjXlsuie+kR8LFz9QFZDIYvVXBtO1cSAHaFSXKaXUw4jyvJqajXRJMXqAo5iXnAbqe8CBRWDyYZa7b3FWo1rLvy/7DZf8FF+SuOMGuVJy6hMJWcTZ5qQiYAFi5bm8GV+hSdLp24S2M0v0i5zQEmrniZI7F49nu97D4z1y/FB742oWfBp586oqVwgRxg3aB4lfc4/PUFf3oDoZsocluIJe6oLrb6SL/ybXYcmFLEEWZK5E6ysxFv7YpX6aueSLZB8hcd7FaxrtdN96Gq2if3tf1G5vNIYw=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "full_ride",
+   "file": "full-ride_s04_rink_882071.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "rink",
+   "seed": 882071,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 73.1,
+    "land": 16.0,
+    "drive_px": 8613,
+    "px_s": 520,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "night",
+    "tracks": "loops",
+    "line": "3",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNrF1M1u2kAQB3B4g7KF9traeYASQdIHwHmAKg339sD6nAMeHytVYnfPLbDLBanELoUDUovNgUiVKnDvVdK+TWf9gR01OeRAas1hbFnj+flvufSoXLqrKsQ4NHXVCZ4aR057Au0PQF6Uy0+Z43EsNoHyc5Nh70vH552xSY6xkcyX4DFSN6mHvWKBnL4zyDFnPu/5nH2WODO7TcLYKFXbusGBn9r60aTx+txqvGokm5SrLWKYlWd3r3qv+sdFJy6d3HR940WXU3RdCHJoQuaChWm8zFyeIHUydFIXHZNS1YJ4IHxNXVbBVTlo4Rp7cpEmhuXSCzDQVQNY8g7vy6V2OTvXwiRHPAtC6LyC3JXn5QmcSbO86ILovALpeAp+ZK63J403D+TK86pxCBQNFN/EriBxqdglUtdSu+zUpWztEqkr0C5YfWF9DuEsdlEZDToflZu4Hjet86LL2rOL71zuRlBfiavYFSrH6w6Hs8QFYdGlbrjC3EXDGV5Hlx3n5W7wRY12rrOiy2w9kOsJ59cjXIMnrhVuKNhqnrhkpDNCuHatpmygIJjZ37Wr14eer/g2cc3xY4Zwnbq22sV/3eY6+F+uOaDrZ+riW4xP8KvYFa6lj6HME5f8M+j2hbxOXGvMFKLbXXv8Dmut09OWUa/gof+HTefsPcUyMpddcLFt7ko3TF1z2HQhyly/R9PBKHNdutHMjS53Ljt3WScFFzHunddfNiC6uQ==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
