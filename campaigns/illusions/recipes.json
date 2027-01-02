@@ -12449,6 +12449,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_lift_21366.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "lift",
+   "seed": 21366,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "checker",
+    "way": "left",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrV1N0NgjAUBWCIC1idQDaQxncTcQJhF1fQDTBxAGt9x95ucOsG4AY4gwVUioEQ/xK8uYETnvhymlpW8/So6zijoatflk3MSc+JsemlaWNlDkrQu+RQBCUxf+qMCoqQZWAsQaEEA6nEIfZmNFhQb+7TiedNrS/Mb1yPrXVBtL65dJa42+Yuv3MuiFYvucq+Mte9L39WcfU/YpGB8xhC3u3r9NQXIhgugJBjvQuA8XoX6aRLPfUl9mC4Qg5lXzp2x5UYX2IVMtbikvjqOdQ/8BHMJjRH0TF5/95o60vDm1yCo+EK/ssFx03lPuRGX3tocrUexSvPZO8V",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_lift_362087.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "lift",
+   "seed": 362087,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "night",
+    "floor": "checker",
+    "way": "right",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrV0tsNgjAUBuASF7DHCUAHEIoD+NA6gAgdQBCfBRKfRRzAha23thrABDDKyZ9QLg98+Q9C1TMgjmWZI0dc3t5gE7RMYK5CljMVL6CJlpxrud5G3v0c+7l8G9MdC87ie07TrRvuwYbxHMBxDSAwRcjA1xkaqPF8w3XcRIlyPbElLiae9Mglkq6UK+fVLt4zl9zDIntxretcVncuDJYcPGznykLpYuLPH33FTHM9zonmSuIyl/FHLq2vctcpZNoe+odFdV9tXaJxckMRGzfaQ6pcaUA96eJ1fX3ew5+7qvoqcxUd93UB2eIcEw==",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
