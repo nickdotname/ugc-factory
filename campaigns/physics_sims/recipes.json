@@ -11887,6 +11887,116 @@
    },
    "lyrics_proven": false,
    "clip": "hook_40.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s03-s04_physics_679603.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "physics",
+   "seed": 679603,
+   "window": [
+    67.89,
+    83.63
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "mono",
+    "trail": "short",
+    "hook": "none",
+    "duo": "elf",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrFlU1u4zAMhaUbiEoPEFPtPhGVWccxPV0XqbvvDzpHmOvPI+02KYpZdJFWsA0Jomx+eo9yCF9oRJmS9yJxZRlEtoQR1yIY1sLrQJmlaRsUQyJiQQxPz423WF0wJTraVArMBS+pvgpvRKRd6zh/S1R1//7lmFIMF2vnXMj3A5eqHJg34CpVhFaycDXFzdcqzjXc/tVjcy4DsVXGFYPvgF0bzz+F4cQVE1kL72hEF+OKltTQFq6m07FN91rBtZLpkRJFPQqSgTrtkehKtSebehbqyJ7Qq2DJiFXYjUWv8sb1SS+iC+s1+wRcYHkZZ67aRumz7CZxLkNIFgAuPZSQM/w23YGrySbS1YgNAVd3M6GjOjqXbQ7aiauNH3xI3+dDPfCil1j52BMZooh68wy7D+X3n3ZHIVskkAefEvH6EjekabToVeW/el2UK5xxWb3XUp2r63LIO1DP9YXMoRcArb6QJ1ICZkfzVJin7Nxg7/NybpRiPlz/ABchlcWHpDg0fr1qb0MTKLfWk+zNh8aF0l7JG5fZkl0vA0GGK6sveBLDBCkXvZqIGfXbuSKfcVnHVTAfYsNNCOt4gIvi8TjKMjRNvmT38PpkIs6kM5eFbaxgeZvtJ7E91Zfsz46NL56B/wDhrmvZ",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.8,
+    "bass": 0.7,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "full_ride",
+   "file": "full-ride_s04_physics_659049.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "physics",
+   "seed": 659049,
+   "window": [
+    75.67,
+    81.79
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "rainbow",
+    "trail": "ribbon",
+    "hook": "song",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrNlFF6gzAIx8FdAOIOIPYCtWnfO/UE/Xr/swwSo0nWdXvpZ3mCIAk//jEAvxuyD9YPrBG33l/u83iIqWRkqVTB0W9wYLQQLTu0fOu0hAgtJc5SmpBUFR3RZbT1aP48zVd4iZVc0PTTZZ7HPqQWltD+I67QPCQuoY1LwydcshPXdPoXVxQl6iWfMuRcWoNvx3V/pBc95frK9ULs3N5cP0z7XKT5S68u47pJ4oLi/6K34ZKGlnORJLQl4d3YJk/mqy6E6ftWhANCQ/wxOgNcxiLMrXCsClvxpBPglcv7I+xjocOoGsWnLD1oqxZkL+d2sZHKC1CHuPr94eyvKUTHKnNXnF2GDvKt0L2ImDL2rFmqB0NVWHIdIePiupqqERfhN9GkKM8=",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.67,
+    "other": 0.71
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s08_physics_617992.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "physics",
+   "seed": 617992,
+   "window": [
+    179.99,
+    186.54
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "long",
+    "hook": "none",
+    "duo": "none",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrNlMFu2zAMhslkDyBSGbCjqaT3yFLuRez23KJd0Ou2N2hPvfbJ91O2N6S3HppNEAyaMil+/ikRfWAIRmgWkwTmjkX8zWIUY+l8FQ65ujq9Re5IOFAQMy13ggBBVFp1+NL8MwsIabPlNOTiJT/RUMfxetmYEckU6JOGqdjCNVVlE5dGyWxZsSrMsGU73PxgQZ2iFm2XESm+tHeX/wQHgdOn52TOCeRLfueqF+N6p5cseqF42By46QU5GBWma3a9RH+dvuZ+N+vVcVDt75usiANXN7MgN51xnekV/glXEPJXnfpQcz38TNK5TbJDSUH0Dxf+vOapD8+47JyrXLAP/3LROy5tJ2Xm8jZDld2kFxZtzNvlfMn3Xup/xcXUi/RT8pVUq/FYaztgsF0vq7WjJM3eHEhrihbRjZtbMMajJa3h29Nwz6Ij6q+pvjxDR49C847bsj2OZQEbD4/j/lJc0XqZuSbA5E95yNjU94Wz3rzmvZ8vlAquhPsEomB1ZQlOdWV9KVDBZQk/uUEcirrsZWmI4fA4fB4XB1s2ki+5Vysxe6et8+QN6wzby6a27zoXUa8WU/unB1zo6udL7VR6UOMCRfEDoGImP4luIwrJcdPAlo3nR1q/N8q8C2nC+BDXb/nySXI=",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.59,
+    "bass": 0.62,
+    "other": 0.31
+   },
+   "lyrics_proven": true,
+   "clip": "hook_51.mp4"
   }
  ],
  "odds": {
@@ -12509,7 +12619,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": null,
    "tubes": 3,
@@ -12536,7 +12646,7 @@
    "marble": 10,
    "smoke": 3,
    "crush": 3,
-   "escape": 3,
+   "escape": 8,
    "burst": null,
    "smash": 4
   },
