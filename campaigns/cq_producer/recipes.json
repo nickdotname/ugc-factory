@@ -26126,6 +26126,150 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_breakdown_727612.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 727612,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again in five rooms.",
+    "window": [
+     164.78,
+     183.64
+    ],
+    "parts": [],
+    "hits": "stems",
+    "mode": "room",
+    "sections": [
+     [
+      "IN THE CAR",
+      0.0,
+      3.43
+     ],
+     [
+      "CLUB SYSTEM",
+      3.43,
+      6.87
+     ],
+     [
+      "THROUGH THE WALL",
+      6.87,
+      10.3
+     ],
+     [
+      "PHONE SPEAKER",
+      10.3,
+      13.7
+     ],
+     [
+      "AS MIXED",
+      13.7,
+      18.87
+     ]
+    ],
+    "lift_db": {},
+    "trial": true
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "dusk",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlNFxgzAMhq1MYCkLEIkBwKYDEMh1AvrQAfrSbbpCF61k7ECSa+5ybZrqdOYHG9ufLcm5M4Oj4nqMZp06evAeXHbnUI1wR/rQLyZYrK1mTYFTb9LD8xRa0w6FA4eguvyl5gkqsHX9sXVuw3HoYmD3a/YtFy5ctiWolILANi/YbrHNLe/rE+9rKpqCqLOOUdGSvbbb5ORWk+u56ayhjpFx5/+UC1ZckLmyX+fiGW3hksdwDQtXjsDZTrYB4IHCEzfzq5LaLTjMu8V0Ahqirto4OwcyUaWT0VtuTJxx6b+s6/aUVlyte4f7Ao/LqIxT9oMkw0RNiVIeXz8O6buloXZJj8W23Ft+WXpiyUG84NqwhNj198kvuYnrbcV1eP+cVlwv/4vrSn6VyEk1MFUPa1OKqZYuDinpWKsESeykTaFovRaiedjKL7lGTYE95y35UicfySUzl9YE5YpBdAqx+vBjrluy7AuuA2US",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s01_breakdown_999869.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 999869,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "Talk, built up one part at a time.",
+    "window": [
+     24.96,
+     44.63
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS",
+     "REST"
+    ],
+    "hits": "project",
+    "mode": "build",
+    "sections": [
+     [
+      "BASS",
+      0.0,
+      3.93
+     ],
+     [
+      "BASS + DRUMS",
+      3.93,
+      7.87
+     ],
+     [
+      "BASS + DRUMS + THE REST",
+      7.87,
+      11.8
+     ],
+     [
+      "FULL MIX",
+      11.8,
+      19.67
+     ]
+    ],
+    "lift_db": {
+     "G0": 7.1,
+     "G1": -1.1,
+     "G2": -2.1
+    },
+    "trial": true
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "ice",
+    "look": "bedroom",
+    "order": "bass-drums-vocals",
+    "mode": "build",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlFFuhDAMRJP2Aol9AbC5QOIcoAv0v73/ZRonwGb/SMtqa1nIMRLiMTMY09QbEfFx8tO6fhwna9y97QB18CP4Aex2RR9AN8RjzDPmIeoGdZk7b0aEUG7Vzd7tw40z5l1kSRLZXFIXchHvXBvC2MPlkGfhKOTcM7g+1687lz3PxYmWqXLRodfQo5cF1esG2ye9nOvbN1zenuIi5ZIJAmcuCcyBQbvLh4lF6zk+/B1X0UtS5aKAFIpqw3/iavLlT/qQlCu7iGq+IrIkmbErX/lN1IczNdF+NVfRKy4Jtnwhl6T06qVcS3r4Zb2YC3euPV+S0o19+DNXj2Q/LoFdHA==",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
