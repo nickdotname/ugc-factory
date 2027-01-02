@@ -5638,6 +5638,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "full_ride",
+   "file": "full-ride_s04_remade_812732.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "remade",
+   "seed": 812732,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 79.35157693483661,
+    "land": 14.33,
+    "eaten": 36,
+    "end": 1.5,
+    "mid": 3.9,
+    "wake": 0.39,
+    "awake": 3,
+    "tries": 8486,
+    "places": 110,
+    "lamps": 238
+   },
+   "knobs": {
+    "game": "moth",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqllL2O00AQx+/eILt81OzY8dXs2nEiUXkCB9JVbCoElc0V1A4S/YUKKBMKREmQeIHjEbhHOF6Bh+A/u3Y+UIpDZ43s8c7O+P+bXe/R4Phox5RSRisFGxwPtKaEDJElDd8m1Blps/FlQgilySZUuZ0Q6b0sF+xgaFtQIdqbgqrOf9CJHCjo3JN9E1N3SHXpAJSv4/lfXPuhZDfLDG3Tc8G4cLzJSq3fcMXBnutICctgcDsufSOuKu3FJzSfNMunMx9CzaTxWTUvPQSbE99a7VNbn3iE2hFT6mxhF4wQY4RSqoPjA1dTchW4OOOmcPYWXL04rbH/KPi5M0YRrkSM0T2Q3rVtYT26jXtKPHTwxTJrU/IYzG094hhiIu/IZwy/sSir1cmsycmPHGqBa37KdmgpcGFak1sWX4rXIwc0qRzvjrYXdIhC5+JWpm2jg/Wvm3Ei+aMiCV4f6oiJFRFLTJUac58jBe51/GLH5UzmoO350GI5WNbRUiaOTR1F8QblUVxXBv0nc286f8LoBroHurbk1oXeJcIIQ46sI3o4YmxatKsugl+yNbKHFO7iKJJd7oJsin4SAXs0mayTvi1I0PioH4r+WlpqbeQKVtsQymwTXq3QSbQpvTQZIBlXpN96KW9MkKF056M8JX4kew8swKeha/OwFqkAWZTCE9VyqjMWusJhHRssK+rb7liLVaN4fYgLqxouiVDiOHezgjm30m0My6vz+LtdXCPnc5nJaPKYLybNt2ceKej5+mx5/WG1nDpovni0+v316s+P9/Ax7dvZ5+tPV7/O2UuWX79cXb17jZp1yYtJs34xR5bNXD2eLca8PGWEKqHgRcnzwskRvT0ewz503YELh/OcGfL+vbZcYSJETnuuGILP6Q7X0FZ7XDOcaW3pOq7HO1xfVpFr/er79cefl+fTDdflmwb/0ZYLWSU34CqFqwby2LeBa1G4HaiDXO4g11+owDXj",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -6005,7 +6045,7 @@
   },
   "remade": {
    "game": [
-    "wayin"
+    "moth"
    ],
    "level": [
     "far",
@@ -6100,7 +6140,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "remade": null,
    "arcade3d": 5,
