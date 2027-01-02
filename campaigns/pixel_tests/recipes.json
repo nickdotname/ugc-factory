@@ -11273,6 +11273,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_playtest_824308.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "playtest",
+   "seed": 824308,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "caption": "who gets the drums?",
+    "answer": "drums 3, voice 1, melody 3",
+    "trial": true
+   },
+   "knobs": {
+    "test": "cables",
+    "colour": "coral",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "print": "eNq9lL9Og0Acx59KE1cbMS4uBaqJ0aU92gZwsYdaKItydWg7mFAWJyMyOIMvoKAPwFlfoPYNGP3dUbX+r6aafHM5+F1+8OFzR2aTzO6P2MjTIkGTRNb4Mqpjt4b8bbjvDTpGqOI898GR2xB2JKEhLjV07/7EcE3sq7ivYliZdFmfWGUd7sz2iI14CE2abahmTSezMJQue2TU8midzTMTSpjqvNrC8ESqO/6mk9gkrpUf9jFV3Wi9Tfcq5yvy8YKcrElCUCqUlCIqLcosBXGuWBGKlXkIzLP3XOZ0XGVhR4R8xNXJuZz/4FJ40JhL5HniIqPe576qnMvEoQ5oJOc6LAs3/d3ggKE1VOwC9QnJ0TLTCHkf3zKgQ6qTpEfoNongEa9LUccA2KRjUPbdMG0aoanEHNDfYlzulFzoxZfIlT1zZRO+oglf53U09mWOTYUaHnS9w1yWJDi1o9sLhsODkq4HbwU6UhVRjYlINXS1geD9mS8LDTUEC9hoE1hAmReccq5rDaU8MD/jXGerTvwdV74Jc66CNP96H/6Iy+BcS3wTvuW6mYbLmiXXl+frt76Aq/pzX7PlUpSCPLkPZ+Sr+he+SLhFhjoBLmqTsCoCV6y6MXDVK5cr8umCPFiTlgPlr86X+KvzNWtfH/4PHwHN+qaG",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -11592,9 +11627,9 @@
     "blackout"
    ],
    "colour": [
-    "teal",
-    "plum",
-    "olive"
+    "mustard",
+    "coral",
+    "mint"
    ],
    "credit": [
     "persistent",
