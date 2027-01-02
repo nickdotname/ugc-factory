@@ -6410,6 +6410,106 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_afterglow_414674.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "afterglow",
+   "seed": 414674,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 79.1086,
+    "land": 10.57,
+    "stare": 10.6,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": -0.6,
+    "model": {
+     "at 0 s": {
+      "chroma": 21.9,
+      "right": 0.971,
+      "off": 7.4
+     },
+     "at 1.6 s": {
+      "chroma": 14.4,
+      "right": 0.904,
+      "off": 9.2
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "lagoon",
+    "line": "2",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNqVkktPE1EUx/d+AVIyn0Bmo+7kuhE30iEu3IDElS4stW6hVthowgxdKYlpxZKAieLQ1GArr05JgHZomUfog4ImQvrQjY9ELW5k4bn3zkzHdtLEk5M7/3vvzDn/39zLXZfR9A53O8clctytHJqGVFAphWoaKur3V9a9L9cDcQXFVVRSuAROBNNtlaRmCqKLlk6draXIisYVNVd10IWrkSzEugoxonV3TUdGaoH0BlTuP0kNlyRu/O7knwevDiaGPs/e+ThSPxqoa1zmXcTzIViODTfe9JcXA1DcnZGE1ZlQRnIr4/KX8VBa8stR/0Fk/9u1sf0o1yezL7LcFZl7tMNdzrHTkAqqpdiqym5rI8uYyxtX2HmVBdsYUGHfKuyWSlIzBdGFpu6uwhQnKhAuOi3CiLnIlt5b1dmazsJY1QIJ4No1uCZuPj31LR/eu/p7duxopHE8UNe5TCIy9D5YlrzAtbIWxFwAsvNcyETdqm//q08oSaA9hMsDXBdkdj6LMJeMuZ5AKqQX2NPZAqUgXNg2mXbmAs95rbvixIW3Yl15g6unSqEMLhTfvdhIuYs2rhNHLjdwQTvMJWOuXtX36dQnFCUhHfWUDS50PsPMZVGfjB7K6FyOeQypMBWdqajMJowKs6QwmwozpzJ5FYsluqKS1ExBdJ5M81icqcCogwBG189B1w+yW9CYvVjXXoy8o/fgLjQ1b3yDNbkQ5TqgXDd+HV/CXPHI0GGTi9nSeilXGnPVT31+zCUBV+k75uJ5PhzieSEMwdMQwiLE67C4mISRBn2hNZ6JztpcgYAnLkVFe0AL0oufEqFzcg2/MzrGiws8fJ5cF6kB6gp8WrWpU+wcYnIUpz3ItJ0LFwQnM0lo1Cn+n4u+1kpncgFmcpWnXLAiRlWLAkzSIs5cjiGQDy0unqfd6B/rzGUdqPOujcui68DFB5NAZHCZ16ZpbKrZrv10IODDfxgpF/zJUCuX/RfZw7gYxDN8BQWxXuDt15XWaeFyvorWeYmimiUGFohPv3ENjNOh7dq5zLBz/QUOKQG0",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_afterglow_128273.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "afterglow",
+   "seed": 128273,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 150.5917,
+    "land": 10.4,
+    "stare": 10.4,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 10.4,
+    "model": {
+     "at 0 s": {
+      "chroma": 17.7,
+      "right": 0.955,
+      "off": 2.8
+     },
+     "at 1.6 s": {
+      "chroma": 12.1,
+      "right": 0.868,
+      "off": 3.7
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "reef",
+    "line": "1",
+    "audio": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqt0s9P02AYB/C/wYtwEEw8yEw2TDTCSLZxERjSbCcVYgMHpoAucBCYsMYdmGxAg5HfpXjYpgZaLu5XYT1t3Qal46bBlXglsPPGr5Pv23ajIRCX6JMnb79vmzbvJ08LXU8LF207ttgOLC8PLLZjq+3U6uYxD48tZgfcp5b5bOfcUdsq3z/Hu+bOGkHPxkY3yGkQAuQkQ37IOGMMOf0lV7+JpjL2wC4iRHc6AyizyfbYDD8Ftj+QMwVEY4A3hAUkLFjgVm7RGBaMYA2xTyL7xhDZnMY6Vqc8WygbofVJ3MyNesNTDWGygVt5KCDftrBnabyVw+tSyNdtdJw2F9btfdyKnsP1qfa8q/0wieu5fFeTqmUXXIHrxDq4jXm2scVfA4MnVne2033YtghWfmDszDR7dh+6qPcg+OlRhh4SnBRDfgzkNBtIUnKxEdHiRxme7ukGLqHTn6uFCl4HXfsmsFUaWFhjUNQF6dbovjGIN6fsHYTTk35Bhdc1HNbCTfaGphpCwIU/ELQR4GIwcwKvSyILafvwurnw2d6XWNEkMI3k2uMwTSJvfaxqyCn1SeNbVbuzXWOnhoUj6xh01QLODFV0kaNRclB4s8aQLv95zYaBy6D+XUMsIpr8SJSnn3drf+ywFkXB60KCISSqXKLOz+rgSjdE9nVBMAi0lXCOpxEqBFz2lgR0aYLkvQR+R9CGt7Am6MLuJpH5FApc+aKrRnaBUL5rLGtVuapnzm5/okYYqh8EH/ladkWnXL7zCsnlA66waPIh0W3FZfLlqmHzuqCgDYm1yha0WOVjq3y5Kh90VX3HHyVR85JzOAVdlQl7fXyyN4hXAlccvyHckl36OHaTMwDXkORqj69UxrGKlDnvMu+BEM9cX+zfipKKjUmXNYIqFrFMEaCWlfug5KfE9eWdUK2gJiliCV69HgcISgZPi8FbLMc7b0ZgSy9mdn9neCmU7aLoq2yxoqtUMkTSlbZyLtflcUDXokM+/2XXBKG0hALhH11X6i7mpRqZ4lKtULf8n1xer9pV/rzkA8tBOTB9mQbPSV6MDHz2YkDF/9Ax/AreWSNKIyv/PwTvQt0ll5QvzcsxcvW8/gDdDg84",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
