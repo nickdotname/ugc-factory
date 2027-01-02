@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:34:46.836992Z",
+  "generated_at": "2027-01-02T11:33:55.915544Z",
   "items": [
     {
       "id": "14ddbf87-f85d-4daf-9faf-c290710a30aa",
@@ -185,6 +185,49 @@
       "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2f67519d-c915-400b-ac4b-889eff5df666",
+      "scheduled_for": "2027-01-04T12:12:00-05:00",
+      "rendered_at": "2027-01-02T11:33:55.915544Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2027-01-02/2f67519d-c915-400b-ac4b-889eff5df666.mp4",
+      "caption": "look at it like you don't know it\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.407,
+        "anchor_y": 0.332,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
       "posts": [],
       "captions": {},
       "titles": {},
