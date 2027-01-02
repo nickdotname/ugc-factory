@@ -12557,6 +12557,90 @@
    },
    "lyrics_proven": true,
    "clip": "hook_39.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_spinodd_8990.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "spinodd",
+   "seed": 8990,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "t0": 156.06,
+    "t1": 164.06,
+    "turns": 3,
+    "toys": 128,
+    "line": "They all turn the same way.\nOne does not.",
+    "answer": [
+     537,
+     1194
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "flamingo",
+    "water": "peach",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red mid",
+   "print": "eNptVFtuxCAMvLa5QYgK38lqwwEqsdfoEYh6AugN9q9g40fSSlHEw3FmPGOfhz8PX1+PlvaxwC0977S34/M7f/6kvcbtnbYWt75ocaGAmjA+6SdFPs8zQE5KXDlsLRxZgiuaoa/deQDloXXhc9y6mSqA2TqMd0WTjC0Ce4znirCva5y8GvLqpPqiEa+0amTwLZsPJxjPCcFcDcBcCsdg3OTIsCfOiZCQM7XxX8AtFFxTZQonmVcz1dp51Uy/WwnqQBv3nwsvIoWqZUSYlZoKTZSFeGIdg+U+zi2RgfCjg8TgJGUfJyJWUUsQeK5AGOy4VsC6j9v2enD+Rf7V4r8+XPpbKFA1jHvdDTz+GuxtNXY1KqhG/IkTrUmCq3bADmQi4gEMZh/uLbMPubDt2l+dJr/Rh5MO1QGUSEDwLz+KP21z775yXLQzooiUsxpTnUBvxz5H/MEXDXaavDszUp7OyysvQhvu/fUe/bU1Ozey8Vsezw0wYUa7OmFkYpzZwmmwSfsPRk+Q7SmSPcWHTEr1Mnmw/re5ceuvt8yNtPHkXMmB7EOo2f/1oZWMAuphz2HaNSgAnnig3TcnpzgWr57wFaCYduPWA+6v7jodAhNDvPmQh0Zc6qjDaubGYscj+dBOD5wbYiRL2czAD8Zm5oboeBuPpw49pzS5ub6C/wX/Bnuf",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_spinodd_583286.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "spinodd",
+   "seed": 583286,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 56.156,
+    "t1": 63.189,
+    "turns": 2,
+    "toys": 128,
+    "line": "They all turn the same way.\nOne does not.",
+    "answer": [
+     748,
+     1307
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "boat",
+    "water": "night",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNqVlE1S4zAQhS+T3GC4AaYmB5AscQD9sB7HmC2WvR9ss4eBc857LSVxkYSaqVKlFEtqdb/Xn/QS9dLpz87PUWMkDKsmo1LcTA93n0/+8+nuz8Pm9277trt5v795sZjrZNwc1RLdEvTyhIMqmSqFaoiqN/61U0PwWJplLKHqjU7Bv+A3uiFUvMg4jN6oIeIUJi5/SQEbEKRNyCFIWKP72qUac4TFBixxTxMQ8we+N9hpJCwPcrL3fg7+I3qUNkc3B4cypSgknOsKh7o275Z1YYK6kOfCK3hKqkNiPpcpmTiqZPXCenkXdiKlgVco/nIndcDO558IpUZogiWu4iPmHJJtFu22oQiIUDY3LJ9xcGR/yOSgCfTB1dXQ4ddzEinvZDCqg1+nuuDXiy11JcbkKeSZxOiZ+dOvCQXKpYuYwn5AqlHh3meTM8FfN5tsmeQf214054gtQjXFOy2uoaJ9qotidLlmkKYWZU5+KcSkvEipZmmwDIl9nPxiN9Kv+3UfbmCW9OHN205PVg0dctCTmMUSeNzP5pAwlqzjFbyLTkG0sdOUF8JG99oVR7AK78bHavBY1Wwn6qPzKpWnj6gCYXX2S9x0Y2Cb4eP4KO0a5Rb6tS96djX4WqRzkE9vFdWz/8ZXzHzpFDJfwDPz1Wa+oPbr44qvnDn3Z6DUiAJjO1GQ7BHFAV/zmi8jfLEiZN6y3yLmX/jSwldLERAt1OBLHo2LfK38stu3wpc68WXXfOk1X5OVDjzjK13iazjjK635qm9zZx79arjk0pEvk/mivGd8CSn/yRcLKXxp4Qtn22/4yn5d4kuv+fp1ja9w5Etd4YuTYcVXfk++48tupQ+38It8xQKRuKyOfPXSOXkpXeFrWPNFvyq+h3XhC6+ftFnhi09ouG3q7JfKfsnT95UvjsLXX5o02Zs=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
