@@ -7639,6 +7639,41 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "3c0304390fa4ceef14409bd66065b3762a93937bf5cf1849ad50b220bf178b51",
+      "timestamp": "2027-01-02T11:33:27.569115Z",
+      "item_id": "de8b4d1e-59e5-453c-b692-1272a2d97b92",
+      "hook": "hook_23.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it doesn't know what it's drawing\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.574,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
