@@ -9264,6 +9264,102 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_mower_473131.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "mower",
+   "seed": 473131,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 138.4,
+    "land": 13.0,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "right",
+    "steps": 508,
+    "at_the_line": {
+     "nearest": 0.993,
+     "spiral": 0.579,
+     "rows": 0.995,
+     "greedy": 1.0
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "orchard",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNq91Mtum0AUBmD5DWqcPADMOF0zt67BzLD3JZAtuG1MdxmkSnF30CcIUpS920XW7iP0vfqP7SLUmyq1iXQ0QnM5Ot9cGL0Yj34XE65XK8RqzkdjNmUx5TMeMEJmkpaG2lSgLUUQo82kRWswB61sMgwJKwMmSCz5AgsFghYGIUrFF3IWG1GkWCXQY0W/itqcI2GBhMolqUfjcRAEnh8Evj/6Q7V/Hz+59MCVyS7rXdNm6Mplm8s6PbnmUqzlbCEPrkw26EcYFI9v2aYnl81lkyf26MK0TLbmmVyutt5V6YHroqv0wKV2KPJan1xpUppkjbVy2uS9SxS56nqXnjYbDVd9dOXqLlNdZXaVbp/eNTdikfD44LJw5dpWiYUrdwVY6FLnslvjXFvdwIUdSJPFL10b41wbfZcLCwVcG7NLoZO2Ms/l8mIFF59pBhdXsnMu2ToXKauTazdw1dV3V/bjedXuvomiOriqdL9JbPZqjwxwbXXrXOn+1jyvy50X6123y4Hr5R6uVHUHV/dh1UiCI4Zr3buu8XAUJncKrvRrfnKVzmV2BxewzrU9upblf3eN4YJqudIL3EOf+Izgcfk+J2ziRdSLNZ2LafEmCFG/nBYPPH5QBfEiSdyQpPNVEHIvFIxRxt3DnMQYMupTddmZOJS0kLS+en1/tbYU/0m8RPW5+niPzVHuz1lvsy/vlu1TuyY+Q/7AuWLPC4kXonhyXrz3QzqJ6HnxyOLHVzfop17kyJPoMnDTBETssCfYjSDqXYIU9Kw8usjZfOCK5MXN239zfQNzS1sh",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_mower_915020.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "mower",
+   "seed": 915020,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.66,
+    "land": 12.57,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "left",
+    "steps": 465,
+    "at_the_line": {
+     "spiral": 0.533,
+     "nearest": 0.994,
+     "bounce": 0.603,
+     "rows": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "garden",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNrN071u2zAQAGD4DWo5QWeTcjN0sngUuloUyV2yfrpahhFprOQGibtJgDtkdBt0rqfOCfoEfq8erTp20bjo0BoBDoc7HETow5GdF93OsegxGUUYUcCwZsSxqQBP2EQAZIq/j/2pGixt6mnTlqmfKeb5WMMklTVmHEnqAQ3BEfitD6GyM8nHHKY4UlDqcaAgSzIP7BILvs0wyBI8xM5ytb4UotPtEkKsPiH9fucPf/v38ZsLmOBeiC7JK3QlaqX50h7UuW9cBVqYl0LZurRxBcbF0OXD066sdbWihDetyxw4qAq1Lvzyf7uAeMYlpoqhq86lcS3UHec7l74/dC38A5eBPO3KZd26tFunclWoFdIwJ7wq9PrmBC76i6vYuVxT160rhQxd8U9XpZlx8a0L86NL4V7Y3lXMS3Sl7sq49AZvNYpS3jwXl1rj4mK/TIyrwVYzT9oBirgI3UeXW+FUsUDjk4xqXA26pHGt82fgyveu8u3WlcfGlfLauPBp7FySheqoq8y3LrV1pRxdDxrKRYLG5kOyuRn/e1fXMq5oHEnBOhaxrGHEGHUEJQ61huxVFuMdo2GPDO3zyTd3wmkAZEh7o6vXX2c0wJZafXrmzZgAx7GJQ16WX97UMzW/jOZajGYX7+CiyePl9afGOguu6Ei6n68/fk+9IdARnFe36eY2ak7mklTsXYMpHLj4cRec1vUDOrxiLg==",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -9771,18 +9867,14 @@
    "winner": [
     "edges",
     "greedy",
+    "nearest",
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+nearest+spiral",
-    "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ],
    "floor": [
     "plain",
