@@ -480,9 +480,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-baf99470-35e8-49c1-af98-bb37af3a9aaf",
           "last_error": null,
           "scheduled_for": "2027-01-03T19:50:00-05:00"
         }
@@ -491,7 +491,7 @@
         "instagram": "one floor is one bar. one lit window is one hit. the city is Prologue: Before\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #musicvisualizer #stems #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
