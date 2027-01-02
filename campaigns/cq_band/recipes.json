@@ -23575,6 +23575,77 @@
     ]
    ],
    "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_breakdown_543157.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 543157,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus, taken down to one part.",
+    "window": [
+     56.16,
+     73.8
+    ],
+    "parts": [
+     "VOCALS",
+     "DRUMS"
+    ],
+    "hits": "stems",
+    "mode": "strip",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      3.53
+     ],
+     [
+      "NO VOCALS",
+      3.53,
+      7.07
+     ],
+     [
+      "DRUMS",
+      7.07,
+      10.6
+     ],
+     [
+      "FULL MIX",
+      10.6,
+      17.6
+     ]
+    ],
+    "lift_db": {
+     "G1": -0.8,
+     "G2": 2.7
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "sodium",
+    "look": "stage",
+    "order": "drums-bass-vocals",
+    "mode": "strip",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNrN1FFugzAMBuBkuwB2LtA4PcCIwwEg3GD3v8tsA1KgqkalDTWyLLcPSF9+K861x0OE9XSOUuEyM0ubofNSbiuIwd8QvtBHhHiHPkC/dpqaGu846oCTDpiTFGX5J2GP+rOXCjK75uOuc+6DeJ55Ivc357wLT7m2wqUbRFDv7rqpy8dkoqWHY15TUxqWufLOBebyreuTWM8/ubh1tVe6ELayHTtWsh7IyCoaNRcRgcwyiEuuQuMO0h/yipwyU7zYZZcc8LSL3sv1dA99s4ew28PE3wPXol2rpMnmOqQ66Gbqo1EWpnbZ216ZB1cXWD4yV1aj27DXuny0ULK6ZFhddedKi2t9DE334Op+cfmL3w0gSyqv/ZmL1NXmhS/m9VpkP0Y7idU=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
