@@ -10300,6 +10300,211 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s09_cover_ascii_945888.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "cover_ascii",
+   "seed": 945888,
+   "window": [
+    190.55,
+    199.28
+   ],
+   "plan": {
+    "window": [
+     190.55,
+     199.28
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": true,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqNlM9y2jAQxiV4AWmTB7BWMVyDJKBXbNN7gSbntodwLUlnei6dPne/lWWHziRpNGKwrD/e336fVqlXG/sUY+5tYvbdYSt933WN57Tdtoebwx3ecJCp1CRy7IOXXW1Ke3nP1XiYVebf07Vlx+TsMLLkyBos04pcZGaLMTommJ0tzWjmSJWWZbISU3lhHmITL8rzCzxGPiNcnLBMsxcuR9qSj0Drup2nBTqBLnPFbr/1G1Jac4wcu7RHl1SASxub+0BTMS22V7dWSCxRJbPAwfOwMnP5AOa+Zy7qsTCLz8nQ2ZFLm4KJALEvTyn1pl6ScE1W0i4ZcOEGyUHA2GunwcZl3C+5Fb38hhUigJS+y3ol0esWWSJdlQ9dNR/r0319ustcOeqRi/CVgcuK8AidqegVEe2oF44duWwJpnBx5MW7uUBkChcOzjqy7TdOk+i1QJAUmivk0YteidvrAF7otSDX1PFxHb9fC9cOUA+zx2N9WtGnCy5nNRHjuRfFOu9b70Yfhl69wYfgskUja4E5+tByVjbr/iZXjM6a4lUNSzmxqHbMJSFTfHyS1VTOaTUhpB1coZvvnmoJINSLdl249MQLl6DdgGtzwWUHrtGHqY3BcS8Msb/QyyKsYrasF56rold/v4qar7dyLbQ2+JsQhhhFZSQreZ+hLJy81mFD/bLQpvB5vv8zbxofYh0O63T+EH/PN1198+1+dT6uzj+X53X40nPRoBdC4tGHMUbPXOoFSYLomSv6Sy6pGyUh0IsyVO+r/7fBh2MpK3VgKtuNhpS2DVQZZaa8Pyzbw2rXc6XZ7gl6fYhPwuW/3te/jrPzsX4cuYoPceUl872jhKv4sHB5wRy5pIgVH7LcLy4bcZIaaoh6b9PP9VoPF3PiyoxWu0CbSvTaRdvAhz+Eq0l15loL17bufTg7PbzExfnKZy6ph3Bzz4mGuhH5+X6JPakXBb+hVEpII5RRfwE6RKdp",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.57,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_cover_ascii_781917.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 781917,
+   "window": [
+    59.71,
+    77.49
+   ],
+   "plan": {
+    "window": [
+     59.71,
+     74.52
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNp9lU1y2zAMhckbCEz6sxRBT/YmaXfdkJnsKyk3kHqB1FfotQuAlESndjyZMWmK0PuAB0Sp5qMBDITTtEwjWlAAvEekL91p1QFYg7JVnTKHHJ4ROlprZVweM/Sa150GDNgb3YHuga57CtIbvo420do6BUZbcBaN5VAUnF7Ez8t1ZWw4pIB8jIZkGPoGC+VdrMCXLT1JG2esKRdpg7QWeeo+l/uJO9cjUUQ8ClcHc0z5lIMXrq9DjnGMgbgo/hBDihk70XmIMYWwcsUxNVwSl1PBXJp/Jw7DSSMuF+ieR+Gid/pr8Ud62DAXyBFF6kGOHG0r8i2uWbjw2HCZEIedy50HQqtcJsznMQkXBfenkFLGHpjLuTjmjcvFlstccYl4ZLXCRckJPjjcuEBKJuKD85KBWq+CCRVZMnCLy4Yz1WvielG0jevLlIdcuSxc3ob59TIlT/rV9z/E9ff3QgkmhZc5jq+XfDRkQv20kD+DrVzLe165HjRe1QtEIRu/cqUcGI2MVbiKeHoSfVjFA9drtWXlQvY2H33iQ4/XXGu9QLh+LDl5jvBNuOZRalS4ltpfT0tbr+W9qVfDBXu9pHGMTWzmVApTmojNI1ylRLsP61aQcUvOf/UC5poKV+vDh9j6cCQfnqfMc0Orx0RcnArxYSIfvkyrD0PLFfLt/qpcuHNRf5EVicuXejWCseUyPChwbz0nowPu+HBeZvHhs+Prkg14zPlX3Hw4n4f8ss+NOWaZG5y08UQeyrVeh5hXLs1zo/HhB66S+ba/pMUKlylqoQ4Hs4lnrlosPnJkUQzUPjfm4d5fd+e8mFmxmDp7+U/WJT7ntPt8zhMXfJwbVa1whVIvflsRv/5/AREvk79weTniOLDNQ4r5Dyrjwmk=",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_cover_ascii_18153.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 18153,
+   "window": [
+    83.11,
+    89.99
+   ],
+   "plan": {
+    "window": [
+     83.11,
+     89.99
+    ],
+    "piece": "coaster",
+    "band": false,
+    "trial": false,
+    "title": "Front Seat",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "coaster",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "print": "eNp1lUFy2zgQRcUkBxCRC1gAnWwjALTXIQhaXoOkJG8FyXKyJaWKZ22qavYhcwM7M0fIEeZS0w2QkezxsLpUTYGg/sPvbo1GJ9cboqQwUijBcsE4Z1xFPNP2Kk9klOjYzgu7KIyJ6jI2pcYoYpPFttTVbdluy2qum+W6u9t1f/x4gs/Fqp2tvy823V3Vzlb2g9qs9/N6X5aJnYSUUvYpDMYhXEEY0gkJJy4nhDMyoRAhfDcKCXFLwTgYjQMC26YUHoZ8BO/g8JzLxwG8z+0J8fYZ13sOULFI4tRwZlKZZFqB8hyTVQn6s+a2tGVcL4qHu017v2+3m3ZZPd7snr52//zdPC7r+tLAajPLMYm5+aCqrKgyZc7xkMpiv3jYbwquQA5oOOu5wpBA4iIYIRfjzEt2XJQBTdiLF3gCZ048QUZ8qEfGx2A1eMH1jiXOL6NTk4rqKm8WcPiHbruuZ7Zb7p5uml9/Nd3C2o95feWUXxobcXOucgmf3ItX58LEAhMIxlexWEkuIvCf6gL90oZzFHDCRfCcQy/Jc4nfXCgWs7OBa0p7LtiGXOFofFzC177k4mBWHk3NeZKjPJXHJ2pPQrAhiXgCB4uJ8MohFKNGcSXcbeQOSgoh4OUK/YI6LJSahqdcASj0Rdhz0SMX2IB1SYJB/LHYQuKQe0zKYA/r7Tu93jJULJhyLWa0hMaBhqrLtM7SarlpoWXud91y7Zqo7ra7XQZFypV0XH43UtMEVcGPoC14+H3v0FijX/IzcSb1XBhDE6EkEjq/0DLP5QmPXJQNXH6px/Rc9BUumkiGRF6ilCrFAGOS2DNuLLRbIevZugHG7aYB6pltr6un+0O3tO3MujrkYLQvQqzDC70S3M0hqpFrp1OuJkcu71ffRKAQ/JLi1K+XTcSHJkJkZ5AbHTA3sERfmRuE8vd0Sibgl7OMQ6NlqbnK1WVaFxKnX6FNHlkcI9rO9QOMROACB2Hofds/zAvAyS9UfX348a3uDMWKhTpELgrSvV9aUf5frslw8sgl8df/n6u/7Ut08MsNjVe43jIcht6pWNgshajmBcQaCm9Zdzf145fdzz8P0IAWxF+a5ro5WNQshtbjmItc4b8EliJMlZ6LQ68Nc4MqTp9xOfHHuSHdhmEeOoOGedg3EcUx8rxEiR8vyDX6F6H3Pho=",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.3,
+    "bass": 0.17,
+    "other": 1.02
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_cover_ascii_971853.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 971853,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "window": [
+     70.16,
+     84.85
+    ],
+    "piece": "bowling",
+    "band": false,
+    "trial": false,
+    "title": "Strike",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "bowling",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqFlE1S3DAQha1wAXcPB4gkk8oyku3ZM5bJOozMJGvsIReA4QQkR8hx092S57cKXC6Qx22pP733VBRHlwIoFZQyAND1wjXNNjSuXmjHv5imMzLg4iv78mh48KnUgMOwjbcAn0p629zFaQgrqbR9jMtuXHbeKbwZ0nhcNlobY9BomC9UJdBdlKpA9E3jO6s9aoMKjfEWdHpLhRZ5rLiSWqJZaJL8IY0NVfK4OAMTNP4LjrlsjJYH34gTTdMYh/AZCqUAsfNIvWSuzXY8cIXprmMuBbYVrrZ2WmE1xLaLX/hR02x07bmk+dzwnovbRG4+LSospXxHzYA8Msj+FeQfz7lUWiP/Y5zQbGPjumtHW1fbrg91zdtI3Xtrp4eeGiux1Au7/b17ezQamTE8xOfvcZ30uovjcj0ug3eA7XbMegXR64iLmpcOE5e2le8q7xfMVSqjj0Sh5nUGYWQCBEyPJKU8yiRnYGWRfVgq5qqroatEL1IIjK2Nnr+6ssP97ENFPhwOevVh6kkvJXoF0iuyQKRXEL1W8SbpdfAh7bU0j9w8IljrvaUakAIt3XLVvvnUxuzDbEuUGcRyF1xn+aqmo3z5lrd9zld9kq/Nbvxxka/kw/apmsSHkq/gTeR8nfiQF9S4z5ezLJb3sw9zvmYfOsbPPuRJSGD+EMQCkNz4Qb4yl6MmDdZtR2vREjSrruppTREQH6KZfu7Ge9qt03zBnK/lzJXylblOzg32YWIkrqbpOpu5xIegs/3gkC8gZKows0UBZ8XfzRfpdds3L0N72y34aLJ2/LUbmQVLBPf16d/fJ8dc4K7tn9fXt9HK4hg34XkT1ivhWobxmCvl6/Lc4KTYZEjJl/U136JXqjzi4t1MWRPz5LOiKPaHxjs+vMxXmfMFc76md3y47mcfcqbs8XnYh3jBlWQQUZBOWlp3FaqZSw6HEk7a/uj+Dz8jyAM=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_cover_ascii_763894.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 763894,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "window": [
+     0.36,
+     14.48
+    ],
+    "piece": "snowglobe",
+    "band": false,
+    "trial": true,
+    "title": "Snow Globe",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "snowglobe",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqdlF9ymzAQhyWSvms18bsl5QA14gRBXCA2tM9NDO1rOw7tAZLSG+QIPWZ3VwL/I3WnmkyMJEbsx/dbhJgbUoGiX2udr2r3nlcWddhU/UtHW1dFtWm+P3fVvRNShDK0X4b+IbiVUFd2+PX6+8fQf7NGgnkXnrq2XXslhdFwt8gfnTEZgATLA09TOFEwDaGN9zYNA6Dxv057Slrrbe4AV/BEXDFW4/VSCiW1dXSnAbw+Q1LHXB65LHJhJYsmhD1XUTfDS1vd+8T1eWgfNyPX8IpcX+0ycW23h1y3ExdVS4/ESSqeqsL6fFF6nxOXNjhlQLwEqfBErafi8YyVhXEKfFtCvuirCHaJKwJuKo/17xrayvDJVbdrAvvyvqw/PNXr0hqhMtv2/c+ubz/R8ebab5u6jlwZ3N3ka4f1HXHhfcjlcn7zQIK88zwQzQgd+bBaiFKYK/k63uIAGPgXLldUzKWIK4Ru4kJ3u6bac/XEtSKubuRCX3BdnnBtZrkALYyJIl8ExcKYK4IkKT4WL4lLJ6605Si3apZrLofIlSFX7K825TA0/XO77y/KYTjJoXo7h4a5zGEOV/FVA3HdRl+euECzSg4e9Zezx76ALfNWzOFsf53nkH0JcearRl/F5Otj3z6c+uIcXvZFrxpnuU1dn/rL730hMn80kpTpDQDyjg3FyOQvSr/oK3JlMYeUvbdy2PxvDgX3l43+YPJl4xKFLY89RdlDkCiFcqiJMcYyHkKYy798DwU/j32Fw/465KoPuZo5LsrhPJc6/26gL2Cu/XfD0duXvKXHnqKLqb/G9MqocnSKf38AG9zawg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -10601,7 +10806,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": 2,
    "ascii": 2,
