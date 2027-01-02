@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T12:59:30.873716Z",
+  "generated_at": "2027-01-02T09:32:59.798594Z",
   "items": [
     {
-      "id": "a262da04-ae20-495a-8c17-719bf22d1bb1",
-      "scheduled_for": "2027-01-01T17:52:00-05:00",
-      "rendered_at": "2027-01-01T09:34:38.292099Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2027-01-01/a262da04-ae20-495a-8c17-719bf22d1bb1.mp4",
-      "caption": "she was happy\n🎧 Recess (Rewind) – @close__quarters #college #relatable #studentlife",
+      "id": "82aab64c-4085-41ea-9fcd-1af5627facbb",
+      "scheduled_for": "2027-01-02T17:52:00-05:00",
+      "rendered_at": "2027-01-02T09:32:59.798594Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2027-01-02/82aab64c-4085-41ea-9fcd-1af5627facbb.mp4",
+      "caption": "productive\n🎧 Full Ride – @close__quarters #dormlife #collegelife #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.358,
-        "anchor_y": 0.348,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.281,
+        "anchor_y": 0.275,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -26,30 +26,20 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "recess_rewind",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Full Ride by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7236766f-247e-4bea-a6d5-19b12bb51b71",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T17:52:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
