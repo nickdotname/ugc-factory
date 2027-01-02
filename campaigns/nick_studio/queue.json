@@ -40,9 +40,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b38f7136f411e80c71028f5",
           "last_error": null,
           "scheduled_for": "2027-01-05T17:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "creative differences\nSuspended – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
