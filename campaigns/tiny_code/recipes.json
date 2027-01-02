@@ -7387,6 +7387,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_bauhaus_364036.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "bauhaus",
+   "seed": 364036,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "look": "routes",
+    "palette": "okazz",
+    "chars": 122,
+    "lines": 4,
+    "beats": [
+     0.997,
+     52.871
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "routes",
+    "palette": "okazz",
+    "credit": "none",
+    "songcard": "off",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNptlc9y00gQxt+BRwi1PADhCbYW9gWw2QcAKQ9AJBWcsZVN1d42awtjbmC1k/i4EMnxlZiRdE7ikc+R5PE5cSzRPfq71E65piSNNdO/7u9rAQALsuyWTUMhIhDrDMcgyIQv9I6qa6r+utVqPTc7yu7uk91fdx8+3tl5pMDINHum3tFVQ4Mxz8qR+sKbZdlWlPcRTv46SSdxuM4WH6OUCTYHMC0H5wku4XriJ3Q0m3O88FdCrPjctb4MLNt2OOd0VjngVGT1YUyI6iA3Phd58Djicza4YOWSEDfsuLzFV4yO2lYURVNar1pGg+sBcn1SkMv8Wze7BgBFSNmYxbiJPfC2S3f79SLFh1uLVmeUKO+SLRahH3lhci0ml3woQ7oXfuzAMMlDIsw7QC4aVwyn/oefuVahuwnc+0AGXHPRdcWFl9PLEq1cmi6LpV5eL8mF9dpp1Gt0pHQNtWvo3T80GDq4g3wrwkqtltn0yiGc944nDwrz4+4F/m1wURTXv3EKELnkBjQXUUVE5HqSjl8f9Gou+23xejqL0tMrj7hQDBEcU+2S0I2/j/FkScKayPEsu1+6sX8mTpP+UTvnev6UuB7/pMMjXdVrbQy+cwoylUm7ZVWQuaqL+DecflKlzBf4nMYdRmKjVPIMjyeROOEHY8bLgdowjI65t9/ZMw+GAo6FFLzjxyGqV+7sxT4FD0D5RFtJLqpss15xUNSrf6RqWpvq1Wr9j79QhL0GV5DnMBJrDmNvE1C6RJCBDbUj7sBfV+4QnEv2rSB/raUm5aqHOlzA6NBCKAsYfNJf7OuvXqrP9pXCX1s++OacvYFch2HEj88jXCp1GC0siM+dOEi2HyPJxTAqfI7WyLmwXlob20YL6WquXyTXP6rRJS5L+mvDRCjrhXdZ5tbxY7y8Yfa8QCfzVFrSWzBwXGwviexduU/FCbz/F96MTDQX53M86oVhmh2i2/vLITEU+7AkpKKH2G3ikCp2wyoTge0U+keuqO/47nbJNz62F6bvK7W/tP/4y/rcpWI16oUqOvwqmyp5n2E+Kw5vmcEZoAWorN51TkQZGOF/4nSSSE+Btyxdv+KSqNThZ/13rdEPb51NUOzgJ+HhrBRbzKcxr/oGlTL1UCHML3R4zYQ9dDEVWC9Faysvf8t1KLke7kgu29DMXqfkilIUYRktd9BEiyLEW7LMwF3QHGRu9UVAl6XRdFlrMulfpEHFBX+e1Fyjd3qjH7LmWxR8/k2R1/jtwP5BXwohfgAVqThW",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -7641,7 +7684,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": 2,
    "bauhaus": 7,
