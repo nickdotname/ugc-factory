@@ -11831,6 +11831,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "full_ride",
+   "file": "full-ride_s03_wash_28410.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "wash",
+   "seed": 28410,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 51.26,
+    "land": 14.9,
+    "rows": 10,
+    "row_s": 1.54,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "cross",
+    "colours": "plum",
+    "line": "2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "print": "eNrNlM9u2kAQxp+hES+AITyAdx3l7HXIPfWfqD0G25trBcQm7dFILO0toILhapJArjiH3qGVem9eIU/RmTWEjXroqSrSp9XuzM7s/vStNuvzwXWcfRT5RORf3WEE8mY9Puv3tBJhhDBKCCWOrbMqyoKxZss5KSKoQ8ZoMWcgm5IiaFEihVkI2gamLNhgMGyFJbCHQU9SNKdyopW1gzI7coj+pnxQJhVN34pUTVbRi7k8CKv0TS3Z9MSgmalcY573zmFcz+N1Gl+cug3P9b0Qxot3HOI/Zk7btey6Nejw7EvqW+SF6y1lr7iownX8AVIvXO2qqXIh2oaLqFx2PWD/kquhcH1fiKd5nAssWU77UJIJniXsdtp//pk+f+tAFTv2k3O36dWb3knTRrNUv3yq7/wy9HZJ8evwjFUVrtPA+g9clzuufrx+2HHBElLLIvU5/rXoPM07WJXG6JdU+73Ib7bv8Mh/FFz6xWSEEMUv7TWXX1K4amd7wrWaylMmYpnGeFbKV2P+OApn2CQCDXuRvBU844rvBo6p+qVv/ZLLmqn61S0pXIap7wFXPvJyrJJcIhpcR1n3pOHQbnTVCmjDNeAra/GgxcPkMkh8xrbe/fkOJV3xfe0x11W44YrDBKHCJA7xv4L9oHtvOeZdHiQ86H6a55Pe6kb6ZbDbkSdvtTdcIhp2kGsmucKgHbh/4VovRD4drx/GyJXCDb3VPV/dIddvC0PJMQ==",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
