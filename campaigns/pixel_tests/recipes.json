@@ -11382,6 +11382,140 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "prologue",
+   "file": "prologue_s06_kickgame_652610.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "kickgame",
+   "seed": 652610,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "project",
+    "hits": [
+     16,
+     147,
+     180,
+     196,
+     262,
+     278,
+     286,
+     303,
+     311,
+     327,
+     360
+    ],
+    "final": 409,
+    "traps": [
+     295,
+     335,
+     368,
+     376,
+     393,
+     401
+    ],
+    "levels": [
+     0.0,
+     4.789,
+     9.153
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "fuse",
+    "crowd": "critters",
+    "speed": "steady",
+    "palette": "crystal",
+    "duo": "santa",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrNlMuO0zAUQJN+QWzzAdgOEktqJ9F0N21uOiyHSZx2WA2Dk3YEyzIPtnRUhJCQ+AQkJNYIiY/gP/gOrtPHFIQ6j7LAsqJ787zHJ9ee53vBcuIgFGewSH1Tl5Br2Pe8wCMsglylWmMcEJ9z4gb3PTze90mY4SMETwqGb0h3fY8ywqloU6EknscAU66lciklQmglhdaYKiXSMnsFpioSqEy0Z81wNLosZ+YEirECaYuBzGPRk6zrk+VwRRKXBvP4j7nOFdyGS2rRvuISQq5z6dtzTSCrYMVVn132Z+YC7FgVYluubXzJ33zB/gYutoErW/pyXNWF87U91418qTmXQ6DrXPE6V3Z0J64iyewal/kPuO6VN+6vTVyr/jqb9hf9dTcu0iLtlvsQpwGWJ1ggmDvylkdleazL6rQ88t0lCVJD1JMuxoIV5YI21TKhmIhSfArTdMfyCH58ouShVVLaNNSQ4Q02FXnHiqg6fAOiY3MVFWkUF6eQhhgUZTnpjyqzB5MyHtjqsD7/PJyN3mWToSpCW5/ANIHnfdZlXLG8SoSKo2e4XIzHSX7M5EFGm3XrmYSrOHzC/uoL1+G6/iLYX07OP+svs75vFLhvTLOZGRdu32j2w7TxtXvliyx9EeJf6yvgbBGjL9KCshZxqR45XzwGrSUWQxpf3PkSvKl24Us5X2rHtgF9hegL77eAvkD10FeUdyq19FX05MpXOveVDSrTd1wDa5+ev/02mNWvwQ6Vib58f69tXx+ErEvF4w/1V/eHuE/LB7OfL9AgmcsavTQf5bz+X5y2Bv0=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_kickgame_559795.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "kickgame",
+   "seed": 559795,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     17,
+     92,
+     114,
+     131,
+     154,
+     188,
+     205,
+     223,
+     245,
+     257,
+     268,
+     280,
+     291,
+     314,
+     337,
+     349,
+     360,
+     372,
+     383,
+     406
+    ],
+    "final": 429,
+    "traps": [
+     420
+    ],
+    "levels": [
+     0.0,
+     2.732,
+     7.306
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "needle",
+    "crowd": "critters",
+    "speed": "rush",
+    "palette": "night",
+    "duo": "elf",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "print": "eNrFlF2O0zAQx9PuBeo4B1h/sO8dp/tM40nYfaT+SHnGbg+AWA6AEAs34JEnxAm4Hna0SA20qwDLYo3+GjuynZ/+nimKYSxmOYpZQcoUC1Li07zidntrlH0+TzkTNRqla0XOZ4SVjA/BSpIUUk4ZULYss6ZpXeeElxxEo4VuKIcy71ICgJK8SygQXClIChwdYnQYbbt3tu5x/+HLu657H8NVoFD7Wwcg9Ubw9XDjXZA8RtNBh/Xid7nUiIv8JZdOU565POLOoTvk6n/hkse5+CFX+W+51ASuJvn1g8tN5TowqPwPXPf5JY74dYrr2WP5Na4vPo1Lnayvh+B6kPqayKXktL4hRn3jjms74mru6RvlY3OdeIf8p3d43K/tqL7+jCsTzYvzOWE0acEoWc4JVF8/0wU7Q7+D1qtNRZZnrEWtpdKSrSlrqlwa6a+aiukK8GLtLja7S9DSXIXGVKHvzTYYlEHLprPW1AGlvY5QxxdvUV9HgzVquXI3iHU6Fr1zN85F5/Y2Yt+++fjtdedvd6EPynb+k9e2ja9W4C/Dy5UyMnoHjTBulW6EzkUjAZ+YpDp9ajnQ743kH20=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
