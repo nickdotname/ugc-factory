@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-64ed2de3-ef59-40c1-a0b4-51baff254c53",
           "last_error": null,
           "scheduled_for": "2027-01-03T18:20:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "every part of Suspended soloed in front of a crowd that only answers what is playing\nSuspended – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
