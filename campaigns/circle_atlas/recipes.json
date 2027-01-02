@@ -3575,6 +3575,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_gears_848439.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "gears",
+   "seed": 848439,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 109.79,
+    "t1": 129.1,
+    "drop": 125.394,
+    "wheel": 52,
+    "ring": 96,
+    "laps": 13,
+    "petals": 24
+   },
+   "knobs": {
+    "gear": "52",
+    "inks": "candy",
+    "plastic": "blue",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue bright",
+   "print": "eNq9lcFy2jAQhl+3fYTQJyhMXgC4d6aB9NppLJ8JSOqxMbbkszG7fgLk/rtyaNqcckgZDaxkeff/dqVlGXkcEkaK+/52skfmFGt8M1OIgTF0UaeU7TGlTefXFBLTOCYDGyMStZz6KHbnuIVDDlW56soiclLnsXfWM09xOdEsOPifQp+bm+mpRquKZRrwKx+O9HTPCet4i4ki1iKeMgfY1LgQVWK0Z29vaj9xDXX/yfOVyytXnLhUkryFiKKBeNNHBSSsrbty3S+oTQgXlWLZzDDFZmHvzMnMG1GbXO8g42TubMk85ZM784AXOYeg8PRNZCM0hZxSUS75lEWRIGjK4pqg0yAs1jnZI1wYH47mT71mxmUbT8v9mJ1jM5y3so6gTtIuyUwUBSeQZGzgogOO35ckyez9qvLr893jvVSBT5tV4zjMs/JLFEmCKckkcLEUnRFCXAWtnYQOGpo0m8qFISVSLnVim6A1CijQ2eWaTvV6G5dmbOKSkyPpyVxJhqZUch7PLaRKFD751XFx8CqSopSynjVe9ITOY/rDznGC4Noc3SZyb5f2p3IFeeVkipdclXkXLlfLGc5cBc7bcY0NwlVBoflSPGSuotrOK/Nra3MSHo6r2hdVcVB86HHgO5S5XiIPpZzqpQS4oVeuqV70vvXC7bhyOb1HIXPVwiWHTblsZcCFGmWuw36x98VuKwfsEt3Zg+vu+z3z85lkWioXZy7+71wvz6HIkGwrVxuhsDh6ublQ27qvu+2qAjXs0D8u5k9m0Wwy12FnFpWp/cTVNBZq/+IaXnGFRkS/hetz86If3kb+p89nqNwP8Rlyr8bNGvVChYt08qSGAwJpY4eNvo6pMobefeylRvoout5b0j+ONMSpXpHUiWzObTzfX84CtJkoFwxtiM/90GoSrv1QWvdzP/wNKZH7KA==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
