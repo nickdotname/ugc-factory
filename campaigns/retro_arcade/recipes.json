@@ -5678,6 +5678,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_arcade3d_950406.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "arcade3d",
+   "seed": 950406,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 67.065,
+    "t1": 84.9198,
+    "route": [
+     "fish"
+    ],
+    "stunts": [],
+    "what": "fish (brass): IT SAYS THERE IS 1 FISH",
+    "trial": true
+   },
+   "knobs": {
+    "world": "fish",
+    "look": "b",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "print": "eNqNVc9TIkcU/iNWa5Oj5Yr5edAVxjWVg6IMVCWHHUAGUjnE6RmFzSnMDAi7p0A3grkhPSB721qaid5WMwN6TKVkvOYS8E/I/5DXA26srRxS9dXU1z1vHu/1975GNmjaILJBZYOkOaiPGZFNcgCAAJ3vyDySRHUSNWgUGXbuxD5oRfPm0vPtkIxrKeMAkbRORRQOJTAP00lMVyuL4blVNYr4MrKLdja351bCgQSO6RjIE77cjulE+GF7bjMMO5Ftmoacm/5yNSyqvJJgqgKvHq1Bfl5J6DmPjOomJImqFGoQEIafiOkUCoAfsl+6t2cjHwOv07OPB9Old+Z2Sr120TqqWZ2GO7Ra7VLPbrh2wxmeOrUDah9S+6g3bDg2oYcFelhjpRo77bihJO9dzKuiSuS8JiBVVLRQXJ1B4TjZWFHDWkhSQ3J4JyadBOKCYgoaai4rPz9eQIsmLAuyQjc29+YXQglT1DBaliofLeQf8VchOX/zzRs3mheQKSpmMSVhQUosmiLiWFtbkOZXvK7rve/rzPW6o9vz0cRfcnKPabOcX3uT69GwzexXo7vzMfDbX512buvyK3brh5UwLmR6JcIAuQqJ5qQ/A6AdHCbeCavNLzerQcQbTC4ExdXfv9gzQiglqURAxueb7+ahpNXdnRVNUC4+20PLW1TYCi/H8bPK6PuL8XfNVhDhry9GmQoJScbSwpNwWHuaEHQrsJcMbiWW4k/Di0nhJ21JSvK+PsRgRs7u+wL5bDZr84rr2ymxybk3uboZ1nsgZafsQHfAjwq4uO/Ll3M6oKOO4Xj5Me7iN8t6zJ9wMxJvra8YEZbBrNvHTNxSPtZzmDW6k7NLnM2eoAAriq1jelOmbuOEwqtye3T81n2BGfAcgU04JRozWVRjuWovbTr+KwfwogUcCONCdH0VoHjo6PT9WLr1GpuiU+93WiRr0qxp+U8w2syGvjGBWLDks21QqDZTZTVuCk4Acg7tJ2fLdEG5/KQ6NW+mSrUoKiSB8M/TVbrvfwWkGKlmeE4/A2ZpKBu+1TGEcTcZ02w8CXhqdif4bznyBnhtcPyvUqP/0O4B7mfSg4l9OKK+oJNz1zt1vNejiYMH9ZaVbvVrBDRtF6u1NNRd7b8cjC2jAJaWjVoag68LMrc6VGnlsG0RXuuh0c9S2+oXxWqn7h4VrXrbLdX6jbbbZW7DchvUKcPTupnyHHHKNSAuKFvGMPk8pkxZmTj3ZfvVns34vd3gyWZz6M/kzaup1wawY3dbXGXemmdXEvTb8R23ntcvGua68kemN4Tg3xTu8w2JPGuSWEvjnpfeLSsWJ4C49FhqftrUNt5qQRTcQbsRNbWDChElAgZMGKE4iqQUTdC1iFIQ/VSCQkQlGVBIRDHXdVPIm2tbQNQlifgBiYAEmbcDykNF/qdeMKK3H+h1Phq/duEOmbZ5d4X/+gXa5ON9dz2Gnb+vRt4xBIzvBrRf7vWzuP0jP71hh1pZbOXY6QlOafhANcUkDDeDiyWFzBRcnrt0Zge4hXzwG2lqtOqM+yPN7v+hppz9A9GfiAY=",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "offers": {
