@@ -485,7 +485,7 @@
     "opening line": {
      "without": [
       88,
-      58.1,
+      58.09,
       0.52
      ]
     },
@@ -4755,7 +4755,7 @@
      ],
      "20-35s": [
       24,
-      13.6,
+      13.59,
       0.475
      ],
      "over 35s": [
@@ -11100,7 +11100,7 @@
      ],
      "bars": [
       8,
-      2.4,
+      2.39,
       0.372
      ]
     },
@@ -12055,7 +12055,7 @@
      ],
      "bars": [
       8,
-      2.4,
+      2.39,
       0.372
      ]
     },
@@ -14185,7 +14185,7 @@
      ],
      "end": [
       4,
-      2.29,
+      2.28,
       0.291
      ]
     },
@@ -16281,7 +16281,7 @@
      ],
      "cursor": [
       20,
-      7.17,
+      7.16,
       0.504
      ],
      "cutout": [
@@ -17804,7 +17804,7 @@
      ],
      "2": [
       2,
-      1.83,
+      1.82,
       0.58
      ],
      "1": [
@@ -21750,7 +21750,7 @@
     "knob:ask": {
      "pause": [
       37,
-      25.82,
+      25.81,
       0.528
      ],
      "stop": [
@@ -27252,7 +27252,7 @@
     "knob:dock": {
      "left": [
       1,
-      0.74,
+      0.73,
       0.824
      ],
      "middle": [
@@ -27612,7 +27612,7 @@
     "knob:order": {
      "spiral-nearest-bounce-rows": [
       1,
-      0.74,
+      0.73,
       0.824
      ],
      "rows-bounce-nearest-spiral": [
@@ -31415,7 +31415,7 @@
      ],
      "myth_of_sisyphus/s06": [
       1,
-      0.81,
+      0.8,
       0.426
      ],
      "suspended/s06": [
@@ -31759,7 +31759,7 @@
      ],
      "a real house pulled onto a real railway line": [
       1,
-      0.81,
+      0.8,
       0.426
      ],
      "Wheat Field with Cypresses, sorted by colour, in ASCII": [
@@ -32379,7 +32379,7 @@
      ],
      "house": [
       1,
-      0.81,
+      0.8,
       0.426
      ],
      "bridge": [
@@ -48818,7 +48818,7 @@
      ],
      "mosh": [
       17,
-      8.24,
+      8.23,
       0.498
      ],
      "sort": [
@@ -61630,7 +61630,7 @@
      ],
      "typed": [
       36,
-      26.16,
+      26.15,
       0.54
      ]
     },
@@ -67249,7 +67249,7 @@
      ],
      "Finland": [
       3,
-      1.2,
+      1.19,
       0.582
      ],
      "Mexico": [
@@ -69031,7 +69031,7 @@
      "notta_problem": [
       1,
       0.67,
-      0.862
+      0.863
      ],
      "fixation": [
       3,
@@ -69078,7 +69078,7 @@
      "notta_problem/s05-s06": [
       1,
       0.67,
-      0.862
+      0.863
      ],
      "fixation/s02": [
       1,
@@ -69103,7 +69103,7 @@
      "evil_close_quarters/s01": [
       1,
       0.69,
-      0.487
+      0.488
      ],
      "fixation/s01": [
       1,
@@ -69182,7 +69182,7 @@
      "the idea first. the symbols after": [
       1,
       0.67,
-      0.862
+      0.863
      ],
      "the picture is the explanation": [
       1,
@@ -69207,7 +69207,7 @@
      "each odd number is one more L-shaped border on a square of dots": [
       1,
       0.69,
-      0.487
+      0.488
      ],
      "square it, add c, repeat. that is the whole picture": [
       1,
@@ -69443,7 +69443,7 @@
      "9": [
       1,
       0.69,
-      0.487
+      0.488
      ]
     },
     "knob:sky": {
@@ -69517,7 +69517,7 @@
      "fourier": [
       1,
       0.67,
-      0.862
+      0.863
      ],
      "integral": [
       1,
@@ -69542,7 +69542,7 @@
      "odds": [
       1,
       0.69,
-      0.487
+      0.488
      ],
      "mandel": [
       1,
@@ -73499,7 +73499,7 @@
      ],
      "prologue": [
       3,
-      2.64,
+      2.63,
       0.453
      ],
      "full_ride": [
@@ -73641,7 +73641,7 @@
      ],
      "hair_of_the_dog/s02": [
       1,
-      0.87,
+      0.86,
       0.698
      ],
      "hair_of_the_dog/s03": [
@@ -73785,7 +73785,7 @@
      ],
      "one take, one song, every wall in the way": [
       1,
-      0.87,
+      0.86,
       0.698
      ],
      "the hats went all the way round my head and I ducked": [
@@ -89343,7 +89343,7 @@
      "your eyes grade on a curve": [
       1,
       0.81,
-      0.437
+      0.438
      ],
      "the ruler has no feelings about it": [
       1,
@@ -89636,7 +89636,7 @@
      "cafewall": [
       1,
       0.81,
-      0.437
+      0.438
      ]
     },
     "knob:kw": {
