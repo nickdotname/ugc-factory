@@ -1,37 +1,37 @@
 {
  "tle.txt": {
   "source": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
-  "taken": "2027-01-01T13:59:54Z",
-  "records": 15698
+  "taken": "2027-01-02T12:40:39Z",
+  "records": 15683
  },
  "quakes.json": {
   "source": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson",
-  "taken": "2027-01-01T13:59:54Z",
-  "records": 2210
+  "taken": "2027-01-02T12:40:39Z",
+  "records": 2113
  },
  "flights.json": {
   "source": "adsb.lol",
-  "taken": "2027-01-01T14:06:17Z",
-  "records": 5550
+  "taken": "2027-01-02T12:47:17Z",
+  "records": 5526
  },
  "fires.json": {
   "source": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
-  "taken": "2027-01-01T14:06:20Z",
-  "records": 5831
+  "taken": "2027-01-02T12:47:17Z",
+  "records": 3952
  },
  "aurora.json": {
   "source": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
-  "taken": "2027-01-01T14:06:20Z",
+  "taken": "2027-01-02T12:47:17Z",
   "records": 65160
  },
  "fireballs.json": {
   "source": "https://ssd-api.jpl.nasa.gov/fireball.api?req-loc=true",
-  "taken": "2027-01-01T14:06:20Z",
+  "taken": "2027-01-02T12:47:18Z",
   "records": 888
  },
  "storms.json": {
   "source": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.last3years.list.v04r01.csv",
-  "taken": "2027-01-01T14:08:50Z",
+  "taken": "2027-01-02T12:47:19Z",
   "records": 249
  }
 }
