@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Prologue: Before \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "this page is glass, in ASCII\nthe ball hits it once a bar\n\ud83c\udfa7 Prologue: Before \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841452655545194",
+  "cover_at_ms": 2500,
+  "created_at": "2027-01-02T09:03:33.494549+00:00",
+  "first_comment": "\u266a Prologue: Before \u2014 @close__quarters. fifteen songs on EDUCATION; this is one of them",
+  "id": "igo-7df78d3d-abe7-48d7-8205-435b1871be2f",
+  "scheduled_for": "2027-01-03T12:50:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-31/6f4fe800-354e-4bef-8928-9f37160490c8.mp4",
+  "video_volume": null
+}
