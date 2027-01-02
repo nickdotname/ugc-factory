@@ -3649,6 +3649,41 @@
    "lyrics_proven": false,
    "series": 60,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_mystery_800170.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "mystery",
+   "seed": 800170,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.36,
+    "land": 14.0,
+    "circles": 160,
+    "max_error_px": 1.1
+   },
+   "knobs": {
+    "thing": "rocket",
+    "palette": "pine",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNq9lL1OwzAQx5M8QWyHPc7X3NgIGJu4S5iqykiMDHRnYyNsvAorAyozr9UMGDWxz2kSChWVPPh857v8/L+L6yN3bKEo5ouY8fNCnzAvNAHBDAYLcDeCLg8zd6LK2MLcMsOBGMcynYE9skqT2RiXGAHpM3rAlZYW8qFcZAFN/BOXs8dF4BUIaHPBLycWxffDah1JHgW50C6V3ELGMoHmBKbN5f6ea6IPE6iXpSklIw1JwqiHbFw5T+fqkLaaUqFy6jxeJLOluUti+X9c/T70Dxkuy9Xtdyxcyer50U7utJQeEkkpDdccPAKXR/bh37j2MU1zKkxktSLJWRemAGkLi+8VSLaSegQugV5ucHM6vSxdKKbGVFMTDHMxxUtox6UAEWsjkUgLnhYmSbY80XzFnHPGed49I16DP8C6/jRm9bitHjrX2Wv9/qH1etps67d20KqXpt40189thuy2uViZJFd3oHp8FNcXkEx+mw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
