@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T12:58:26.306750Z",
+  "generated_at": "2027-01-02T09:34:10.257641Z",
   "items": [
     {
       "id": "aaa46561-325d-4cc3-a0da-9127b41d7db0",
@@ -214,61 +214,6 @@
       "last_error": null
     },
     {
-      "id": "26ceb8c0-2499-479e-be1d-9aa7b651a768",
-      "scheduled_for": "2027-01-01T12:32:00-05:00",
-      "rendered_at": "2027-01-01T09:32:51.466749Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2027-01-01/26ceb8c0-2499-479e-be1d-9aa7b651a768.mp4",
-      "caption": "whoever got them all on had nobody to show\ntoys from the 2000s · water game · childhood memories · nostalgic toys\n🎧 Won't Be the Same Again – @close__quarters #nostalgia #childhoodtoys #90skids #2000s",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.605,
-        "anchor_y": 0.456,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-afb9292d-7beb-41d9-9c93-647929facb09",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T12:32:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "d33d2486-a20b-4649-9c32-9ef3769f7a0a",
       "scheduled_for": "2027-01-01T18:02:00-05:00",
       "rendered_at": "2027-01-01T09:32:51.466749Z",
@@ -322,24 +267,69 @@
       "last_error": null
     },
     {
-      "id": "470b3d79-40d6-4ed7-85b7-5f5be5efeebe",
+      "id": "449a2b5e-5d17-4706-a007-1a3d196ff288",
       "scheduled_for": "2027-01-02T12:32:00-05:00",
-      "rendered_at": "2027-01-01T11:34:22.256736Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2027-01-01/470b3d79-40d6-4ed7-85b7-5f5be5efeebe.mp4",
-      "caption": "on your wrist nobody could tell what they were\n[toys from the 2000s] [shaped bracelets] [childhood memories] [nostalgic toys]\n🎧 Notta Problem – @close__quarters #nostalgia #childhoodtoys #2000s #2000skid",
+      "rendered_at": "2027-01-02T09:34:10.257641Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2027-01-02/449a2b5e-5d17-4706-a007-1a3d196ff288.mp4",
+      "caption": "it nearly turned back on the last hill\n[marble run] [marbles] [satisfying] [childhood toys]\n🎧 Notta Problem – @close__quarters #nostalgia #childhoodtoys #oddlysatisfying #marbles",
       "title": null,
       "parts": {
-        "hook": "hook_18.mp4",
+        "hook": "hook_19.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.73,
-        "anchor_y": 0.43,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.746,
+        "anchor_y": 0.658,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fd104ef7-6cd5-487a-8840-e7f442f15555",
+      "scheduled_for": "2027-01-02T18:02:00-05:00",
+      "rendered_at": "2027-01-02T09:34:10.257641Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2027-01-02/fd104ef7-6cd5-487a-8840-e7f442f15555.mp4",
+      "caption": "we'd sit there for an hour. nobody ever left\n🎧 Talk – @close__quarters #nostalgia #2000s #childhoodmemories #y2k",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.742,
+        "anchor_y": 0.44,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -348,30 +338,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-dab9c227-67df-4b2b-bb91-4a18b61e497f",
-          "last_error": null,
-          "scheduled_for": "2027-01-03T18:02:00-05:00"
-        }
-      ],
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
