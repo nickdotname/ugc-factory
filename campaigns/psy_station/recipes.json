@@ -13762,6 +13762,77 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s06_medium_972778.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "medium",
+   "seed": 972778,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 141.5861,
+    "land": 9.23,
+    "scene": "walk",
+    "lift": 20.5,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "walk",
+    "day": "noon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "print": "eNqVlM9PG1cQx/+KHvsPpOqhp6ppqx7SlCCgp6T8cjiFKIaEHtJQRzGpKsAJlt2qLWCEbSGVNDHYSy524/1lTga8u2+5xD/wvlkuhTTxvsdf0E3nrSE5VFXVp9Fq3rzV7nzed2ayLucdmHHAZTzZIBJw0iTRNqDfXyeJFoniti78UJMkmlaiSUJ1kmwGcbQWJCnobdCp63pcd4DZ4ALvLheU1pTMphipKa2xZarR9I1FMOS74dRmpHpvsKr/yIjyLBNbnOgpSd8x36VgtpLD9crXf70+4RwoNxpbYxhnHO3Q913PP+Gv35ofGPNPmHgecp/jmx6zWbQJ2Sb0Pyen1iA3GyTUCPw6pv0vXC3oQmWRC//4CvQuC2Nsn2FAfJ55cEtmuky3PN4x753/3hirWkpOzdLN6bn4ZNHsKSVmOpy2M9cf3f2kmg299DkFzUzcKOp9L5AFfUtztvqO8FtgKmpeUTf/4PsCk6oybt013z8RsFRT1LVTTDxlxHlL9L+4BJQQ1+24SQBCzxTi3D+UueQJsRgHI/d4YB0GPN42o2rKpU780qKVMeLXUyvj65NfFKUpBsbe6uBv0UvV7JiHXJayd+/KenLglX/IfKCWXE72/3mmF/edY4x3pQQbI6iR4LLyirYdQIkjE5H/m6sVcGEQQRwAB5J1goXnnoHoLioPWITdCJWocBjX1ZfMzB3cL0OF0SePJs4XC6u7+fiea8gLF2+vPqgmRpqYnpWr3r34y2S4wfdFtmSjLg0f8W0hCmabjhXdbT+oLmHkqSg/gdw1BDlk3PaAmLAtjrrKauop1ylIwBWlAC+CYAsIiEUOIESxAYMNavQS7A6CAAlIsAoIESDEA4HTf8xtzj2QDFb7djF+bgdoLT6/ItWm05HF/C2mrTwLj8dSg6XCVY9TMxMphS/Mbk152CCM0HS4Gv3S6147ck30FAUI0KAIy72fBSCWoaZldSMXcHFmKWpaUZ8iJg9Oz/SqkxnM9piMFkm/YBHZarXx0IEosOACNub7hCPQ2ivLQ5fBFvdnd8yl3gupqzIzwe0AWL8/uamUPy3hKX/1SH7X4Z2ldkhxshDpmatFY062VkjLRF4Kj8j5XDUxtEskaud2Jj6fTYzijx2qU7J6lA21BQVawdQfPufgmOirJq1Qe01oh+3TLUt+KhwPJgbtBrvzJNQWkxAXtGJf9QIJfN5RIuN37AQqJ1g0eWNw9LiC20Cy1flYdqQuxSHZRoFgYf7XyXNNVAprqlBTPnznZ22L8/b08vC0VvogNVZzXWb2y0Ym9vj9nDmZs57MKemVzc3bmYkdbYsWFsrhy3Opj1tiSujUXj3OjpQtzbAKJo61ykL9lDGvYD1XouabLa0wLD9LMvE2RO1VqJChQplNOXHetMk/11nhiVWOkSwF6QCf1sbDazgPdcolx1oevjY/4PiBxFbt8uJHMeMHR3Sad0BHH2jqrNNnOBJE3vvJLNwxZkpKWrZy30RGV/IbpfzQriXRfKwUvjKHvebqYhToC43MaBMZMXPMWV+oM1N5I1/hPk7CoOoKCl4CSsMClZlLuZgnQRsG8+Rv0TsexA==",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_medium_444284.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "medium",
+   "seed": 444284,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 141.1599,
+    "land": 8.07,
+    "scene": "kitchen",
+    "lift": 8.6
+   },
+   "knobs": {
+    "scene": "kitchen",
+    "paper": "peach",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNpdlDFz2zYUxz9T5za5azolV2dotlTKEk+xlaG9TJY0JepgkVutxBI59SRIIjXaBE1yi0QAJDtGAkB/AAvgR/D1gZSuvd7h3kECSbzf+//f04nYu6FeEWErnVC9osrdiQnSBdlPZmE3CF6fovNArwQfjuh4ELwbVDl66Kfa3Wk35f2dtnfKlbqQZTTjFq4KrhNR5YJ2R8pVesXgXR1j0qN7d1sVW+1u9y7WMeIWEq7g9kbZaXWvq2JX5VL6sqR4fI2X1+H4mnpL6i1wE6MljRZ0uahjfZR5aRanpb/TK1jcxISbTQIXwXVIWzPSl9pByoZsyYOFdUKUB1z45vmr4HwOvPsJouMRvvhDx+FDf6Pthis1m5XhksDVQ8ClGq4Lw6VcargSQiwCFTNcdgpcyjdccnXggtcr39ApV1eC3QHC0iQPdP/nuq5j/UBk/iTRMs2iNAMit0GDfARwPdgYiNIOlHoGV+vVn99ORgKSyRAd4unzV7e/IoM/QeHFFT4fQZEV1MROlUuEdWuEi0WZSB0HwqWP90KC7q6gQyOHeE/Uaq/zlHSR6PPHv7dwtXIQhxomDFQTNpEuh++rdgoFUX3xeMeyyKzIM3FsQMKo4ZrXjIA8PoADo/lzQT1vk0VEOlRaUtqQITHSWAOw0OM9U/ZWe2+/tT7IFVfR5+AcT1+cBmeDqsAauC4BbSDAXQlXfXBUuneCarUrY6ELpaMZ7SHtBypR1b3RS7hcgRmAq+BBdwawj/ffzIvOYNdHe5+VPuMgFni1oOKEQFR9rieizEiZyzJnZaGNG0GyOfIWoXfkGtdc4yNXo52hOyI3PbU9+UVM5nC7Mf/lT+ufDdeuM4MM1z98VJNRVYjatxBpwwWiVyvCrUD7X3XS9FdA25/gaO+CDSS7/EzBGAnW5vmUDJF6D+22Ve9T5Yy2b5gGvQooLLhUwHfIU2jDkXoD9oZeA2dqKA5EsOLdMlwuoOPwcnHkOrTeUa/aotHxCDaiMyPd39KzZ7z7F+kwMBI5++7mhOKelDHC3QCdzfHFqIy/cmtGW1PaW7M2ymIopgDRw8uBzpmBylMxHsw6tCykzuFhxFohcyB5abwR0yyay85GO5ttB+36UvmhdAjpYe5I7uCb9g35/lT5c+kgNmFlnEpzBeQgDQ6sL+j6i9k0yS+NM+kBZ1FrdORqOlFMcJmP1ifzkmEJHTFh0ufwZeak0trgNsHvTvH5VLaJ9DEAhhMcWqnsm5SEx2h3StuU2yaHMgrD1wPpzWXMMui47DYcfuLDt0C9fgqwn6hFqSVkhMG3YvFs8+LH3cVb3p6un1yFcFcrhG5iw1nJaHZnVlQPB6+Zfkavehgekg+bzYFr+V8uc7R+aSwkuldljoIu1sbSdYU9LNoBOg/DyyvcSUXrc1mI8GJKh0xGlDowJQCcMi9k3gfeg+LgXY+Znw5VMVNxCN1x57PNS6bzK279/mCNsphVOdcxhTEoIySjG/Hk6rZ1KhxZslvaCkFWYc2yOzMxzFqaudFwRaa//uVqzHbgOvTX8ajur38AFaP0Mw==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
