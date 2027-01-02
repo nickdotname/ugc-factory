@@ -5605,6 +5605,141 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_cover_421522.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "cover",
+   "seed": 421522,
+   "window": [
+    111.87,
+    123.33
+   ],
+   "plan": {
+    "window": [
+     111.87,
+     123.33
+    ],
+    "piece": "sorted_great_wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_great_wave",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNp9lEFy2zYUhqVN1wJPYJK5QElNL1BTPUBHlLediUk6u8ykIuJdm2QIyl3WCh+9jN2I4AUqMjewD9X/AaRstZpiOJSAB3Deh/9/bzJ5Mb5L8nQd/TxfrtZ5ktCm0ds0vFB13VDd9G23+rCgu77XWt91/UM2v6KeZxxa/P5DjVCn9c2+/3IRItR1+Ztdf9ctzCldEW12+lYu3xMVefzWC8PQxxMEnudNhRCug9d0Np04LkKB73mO6zliIhxsQEjMxGQ29Tzfw0482CkEh/D/jEPY6H/v8TqeI67LJEmW4Irxe6lK0tt8fqGICP+RfPoxphqpN8z1l4yumrbtdL1DKP6wqLGIELjus/Mr0rt8/aYBV/opLSulVBVlSu/KOOcRv0USoecKk7XHb85WCMv1CmS8DrQJcg9M8q5JfuSaPnPxuuXCTsdO/4+ros8SyVgurTv5KaUaWFW90f1XhZvX4KJK1/vVx5Xlyq+b/kFGUlXFOsmgdVfvKC1ygEUpc0VJnq/z+JcjLpOTL8wYuQJoCVqjl++cFMVwee4wFVY7K/q/uNiBl7l544apUjGS1w0xly4/S93CebClrr+WyXXHPnxg2Gyb9Txp4tcroJdVQarIswr7271OC2BRJMt2R9EpvTinwCTviqnl8q1egpO3es0GrjAYNRq4jHYDl5ie4mKi9FdUGbjAUhLpugERlZUsyrTWnHzXUFXK7XsgPgHlPpZbmf7x+PTtEcWWvF6pu37kIr6HTqfAKmkpqd3VyyMuZ+AyFjJFxD4MXoU/Qq8Dlx86z2bzcQM4aLgcx/AekPkjZ9g2+a8P0TGSdG3riyojFny4aejLT/6VNpoQBFJ/XvRm6PuVvM2iGzMBwjvm4pNVkUvL1UquL4rB9XcdFyov5DOXHxx8yH3CFZbrPERDcQeuF2ZzuOZGs9n6OpsOyLb5nJ3qG1AKTGnO/RBcxPYDSLVpanBdtzZ5rJb34Ho0XKm6zRY3/dOj5crKlrlQdwoe5v29rPhbcVn3ex0rJQuV/gaOueUKD/XlDv0w8INz7hxjP3S9IWTMxsYbuUw/cQaukf00l9HrBVcDLnXExfVVPuvFXC/0Sq1emhRztSNXSSjVfs96jVyDXoHlMmabHnw4Ny3RcFmBuKUcmc1wzXBksKjrhc7YVP8BOw0kkg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.65,
+    "bass": 0.85,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s04_cover_565781.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "cover",
+   "seed": 565781,
+   "window": [
+    81.19,
+    88.88
+   ],
+   "plan": {
+    "window": [
+     81.19,
+     88.88
+    ],
+    "piece": "sorted_fuji_red",
+    "band": false,
+    "trial": false,
+    "title": "Fine Wind, Clear Morning (Red Fuji)",
+    "artist": "Katsushika Hokusai",
+    "year": "early 1830s",
+    "source": "The Cleveland Museum of Art",
+    "licence": "CC0 (Cleveland Museum of Art Open Access)",
+    "page": "https://clevelandart.org/art/1930.189"
+   },
+   "knobs": {
+    "scene": "sorted_fuji_red",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq9lF92mzgUxs2swOANBOENFPAGbEj7nBg87mNaROy+pQNX8bzNmSDheS+SN+A/XUDTWd1cCXCTJn0dHR2QdCXO/fF9uoPBk/abl10m8XVIfC/BtspkCfGHMHgLnMH+PWcPeXg9EbWUm+IAIv0Qzn6Xqub7ZXX7dxrOJnUt1baQlE0+Rjr0V8xX1eJzHM3CulajWcz/oON5FLzDECFeYA9tbIQQC1+uHltDa+C4QRD4HiGOSxx7YDu4QceG9mBo4THiOjZ23GnO6vGFDuFG7w3R69ifc5FJklxHQeAl8XyS5ZJCmiXBu5JTULtGVFDOY3nPWa2OTECezZdc3svdjjNOaaJDJykkCJpnyVLIu3CU5HlBCwzVfDSdePM0ZxjqubDprIl+6mxtu+UaI5leR7QB5u6b5F2TfM9l/eDS6y0X7nT0dPAzl+9FmitI4ihMaF5CSpP527JMAbUQAFUSC1YyIZXk/BYz1FxKHWtRVmki70vFOdzrUIYh5LqKYwo8p4jsTENvGo+v07QEuDtzoSiudRbFtnsuP/B8pDV6ec6rohgu4nZTu9WuFf0Fl0abhfMoCuc0B6a5UpqlIIRSX6DEEVDGNAuHLLsFvsKxUltRUcpzw7Up92vk5c1NOJrGE0rFptovizPXJQW4+YkLf7VJ3rWtlkv7kBgf2p1ew44r8HuNOi6jneFCsaxfcb3p6EK0EIicA6U0paiX0iw5wK324U4dlUIhWq6j2lbf1uVhVSguYFN9+1Ts3xfNVatXKZFrVYyQ66rneqoXcS1jIXOJtA/9cTBDvUjP5QXO2WzEpOc6hstxDO8ZWX/kwnrFh1PT/TE+JxljvGZNvXiABYjd8YRte4AqF7XC4b+nU9Msi2ZlAl/l47o6rKvTQYl/mu9/Nt9xemMoQKitPG4qA3U5+ZgvuBDP75fVmc3cDsMVBb5P3I7ridm0hmeztffrwuqQdfFxuulLvX5wAeOCVWLxkKcluvCEaPUeqgVqZ1hO/MuyqJYa8rRrHtfFYVUqKcS2efykGWXHBWrbHFaVMaHhAsHuXuHSJuz08vUlJ309dEkXMmbTxuu5TD1xOq6e/dW68f9wiZdcxmzW2YehKYmGqxVIl5RnZjNcQzzSWdQlgdMX1f8ASby0TA==",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.72,
+    "bass": 0.72,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_cover_667410.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "cover",
+   "seed": 667410,
+   "window": [
+    55.91,
+    62.93
+   ],
+   "plan": {
+    "window": [
+     55.91,
+     62.93
+    ],
+    "piece": "sorted_mousme",
+    "band": false,
+    "trial": false,
+    "title": "La Mousm\u00e9",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "source": "National Gallery of Art",
+    "licence": "CC0 (National Gallery of Art open access)",
+    "page": "https://www.nga.gov/collection/art-object-page.46626.html"
+   },
+   "knobs": {
+    "scene": "sorted_mousme",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqNlU9v2zYYh63Ddg7VL1BRxboeIxVY3GOVYouPi+ymOVvyn9uwWort27CIkncaUNukuuuSkP4ElT5C96H2vqRku1uAjTAMUS8NvA+fH+lO52h8FcejJE3i/ts0jmM2DsVCic2olELwYP3qoa5UuqyVUu+7P6plXd6l8EbdBx9ebHafVLysofbz2ev0GkqjGmb34a/fXJZSDZa4MPguCp6z+bpfV1X5O4VhO4TY1KfUIoTAMyHWCenYju96notlapMOrPAo1qB0YtnUpY5N4HNiYYlSfH6KJZyd6vfw+YIrApyoH5uR55zP8zyLhRB5kW8umJIiWUglVfbuMp8KQFalKHn04UUGa+IF1EUyfs2upS5JsfZuv4+gNJhKxfPg+YyP8/x2kM/VzU/IhR1C89AbgX4QysKuCKUuvAZSmNIn1H/p+y7AOQ5MDRexcSUhmqtBxi06pY9xIU5/AF8JchUiZ5EoBDRYCLDEZZGzhdrB1quELzhnqSwVYAIy7EC6EKpU8VXIp1xAaaXUn97shxR+ldww2KXg20TMGWfxsKu5XOiUGC7LbLXp0CbU9X1PgxMU2vhCZRbU6Ck6arl8kN7RLNoeUJNHuaJjrgyjiDkUalfXcikhXZqrViXbThiGDfRN2P0k2S4rSFv8NkimWNpVNXK9ebldsCzqF4ZrMtuO+sNu9U8u7Mk1UcQcPvN9n2IUGzDolpr+YebupWhfUDJTYjJJtPTj8XXLNUr3vrQRIVYlgKnfagSBsavlKq8+NtPtJLrtJZ9gCgdwEs6uhpueRr6/3AzebKezLAbvPOwyuWIPN2nSq8QvFKWc4hZDxrAnD7KHyiyb+K0vLck+PJuweQ1jy6XdaS54b/0friwSK81VoDAJRlquh+LAlY37txdDqbnicfj+Klx3UyzdBVn/fPMuygZRUfDLs0TOE34TR69UrrmgJZ22Nod6WNpX4Htwe+h7419h8/CIaS7bdsj+StH3xmPnC7hGBy6hfSnDVSrsc1n99Rmb17549cdnmDa+LoaNrzH4CtfG111w8CXE3tesVze+HOPLs5qbjeDNZjveswC58MY0XPquaKTodD5tfWEIWy7EhNJ/cH3hq1R7X4br2Bc78jVqfDVc2eB8cz0zvsIzJufAFc96VXHE1Zwvrzkdmss/xyQ6LZe+OnTDzb+DCZvmOqjU4nQmO38DNMQSRA==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.71,
+    "bass": 0.81,
+    "other": 0.43
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -5935,23 +6070,25 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": null,
    "cinema": null,
-   "cover": 27,
+   "cover": null,
    "stunt": 5
   },
   "subjects": {
    "sides": 2,
    "cinema": 0,
-   "cover": 27,
+   "cover": null,
    "stunt": 5
   },
   "extra": [
    "cover",
    "stunt"
   ],
-  "winners": []
+  "winners": [
+   "cover"
+  ]
  }
 }
