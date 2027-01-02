@@ -12380,6 +12380,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_illusion_774474.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "illusion",
+   "seed": 774474,
+   "window": [
+    198.81,
+    204.74
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNVNERgjAMbdUBGlmABgfQhgG4swt4Z/dfxaQUWj1Q+RB5X3n3Gshrkir1DthQCAHrgWsAM3NUAyL2oeOoVgASm51lBkfb5xETk6SXrDXxra890WWsVdFZUXv150gOBBUxzVJDSeIsZ9U/8KUvrtxZKM9I8dEpVE58OWlTL7ksia/ZAfgddui9Z1/hBp8PFxNljzKH6TY0MGULE1JUXYMb95V6qcFfCU3RShzYsyRqxJZ9vZSHJ/Jd/g6dfDnb9246ayVooFZ8oc1/X75fMoS8SLCd/Vp4CeN+YeNkiUxqVnznRwmz9Mt3/gGMcDHF",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.64,
+    "bass": 0.84,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "talk",
+   "file": "talk_s05_illusion_556437.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 556437,
+   "window": [
+    105.01,
+    112.88
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cloud",
+    "shape": "key",
+    "palette": "ember",
+    "ask": "sure",
+    "phase": "pct",
+    "stage": "void",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrFlEFuwjAQRQcEBXbxsl2RUbsPMWUdNYbskTlAVYkLhCOkN6BH4Aj2+QosMj9AIpAgzG7skT3Pf76J6qOjzDHW36pckd1euF3EZVZElEey5b+gcqjx1CKCZGQmgWRuznA7PSqauV7iYsrYrTTcVc5Ah4NarsmblaTPu4Sez3Wm1+Z2vYKRwYfy7XAR6akx8xWPhVQFoNeniJKf6GVRr7RhDoGffJY+iSsQrn68NWFZ+ZfQT1nWY78E2wwbuGzFX0j5SC7+WO25NAgB3ZpCS/qbUD6WMm/VNf6KXy3KWplDapHrxF+zWn+5ir/SK/3l2vFXl/n9OIfMF+46/Idh3X/oYUQb9Nr7C8aQXKbvxfUPZZdDug==",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.84,
+    "bass": 0.79,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
@@ -12955,7 +13024,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": null,
    "illusion": 26,
