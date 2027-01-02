@@ -5090,8 +5090,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-f7adb22a-e924-4b91-b562-b4c126e4c524",
+      "post_ids": {
+        "retro_ig": "igo-f7adb22a-e924-4b91-b562-b4c126e4c524"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
