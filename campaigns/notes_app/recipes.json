@@ -3089,6 +3089,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_notes_296425.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "notes",
+   "seed": 296425,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "does anyone else remember it",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n165",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNrtjztuwkAURctUDGU6p3OJl/Aqt7wm1FOYfiSgtwTj1LYA0fLZgAGJDbABJFYQpcFQ8RvPh0gMsAs03T26ulc6XCJXODOwvsHWZokDBQ/8B/7EvoblDdbP3JPwQl5iu4SegqkJFiUmkiZ2qHFpgo6kI8VGmq0O9bnAjmI/ig01nZtqU2CkWKJZZqr5FZsC7ElXf+WGNF4og4kh+R8NrxjZSnnjA/HPNBRoq2xPxr+xxW8B3cJL9+TjGPsXjGQtK0i6iT9PLBTQ2nlpUeHOy3k5L+flvN7a6w4oNepu",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3137,7 +3176,6 @@
     "n174",
     "n176",
     "n179",
-    "n180",
     "n183",
     "n184",
     "n185",
@@ -3200,7 +3238,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "notes": null
   },
