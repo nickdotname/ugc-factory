@@ -5067,6 +5067,69 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_toys_425501.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "toys",
+   "seed": 425501,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 93.81,
+    "land": 12.6,
+    "touch": [
+     [
+      7,
+      6.5
+     ],
+     [
+      11,
+      5.5
+     ],
+     [
+      0,
+      7.3
+     ],
+     [
+      0,
+      6.1
+     ]
+    ],
+    "moved": 2,
+    "off": 8,
+    "presses": [
+     -0.67,
+     2.8,
+     5.77,
+     9.17,
+     15.9,
+     15.95,
+     16.43
+    ]
+   },
+   "knobs": {
+    "toy": "water",
+    "colour": "sun",
+    "line": "never",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "print": "eNqd1E1z0loYwPFP4v0E0r2o3V6bdtzUaxuiK15aCroChKS6g9qE68IpaXuhLGpJoDDOFEtOLKyqpYSXu7PVULrWS0s/gY7Pkxcu1RlHncninKzOb/7POYPTzxenZ4NOv1fTOy/7X15+GmTf9x4ft4ONXuagfW+3NfWqev1Fe1HPFJrwJVdVTtA6sN5rlV43OZHUMt3kqpbMNwNhwnBaTVSDcbIQFSe9UvEfLRghjEdZvSNRfrWUIIGwxPgI5cmll8nEXdgqjEe6RqtCKBWbEZ20/NSdEmIKT0vbf0o8L7G0cnJ7v//HTv/KTvfKTuv2/tnYfn+srDumj26WzXXfsfnuxrQ+dtC/+aoL39Xn2tUXA3D9O+LKfhw8O+49rtuuSmtqF12cnsk3k2vaIpyN0zr55t8FPSk3mMjQpdkuEogTJkzQxTfQFVaWPegqoosEo+KoqxgR0eVOxegc9Zf8yL2CLn+OvauUWPVXXG8NV/lbVwlc/33Jvj9/ctx7UG/fO7RczO7e5FZb+LCR1+H86BK0NqCgneXSrV5xdJVEPLztUgNGr0nDlU7gf8YnoytqudY9kpNWeXDNpZz0UiEMvSq8XyreyvEC4W1X96dc5a6jrKNr81vXs+PzJ0fnDw5O0FVvmS5qq8WBCyCWqwZr21UyXeuvWTgzCy4VgAtzEAVdQfgZUih0kbTRC+fQnRNsFxPGOeTdKyy4Zgr5UIqPVTi/tD2TS/MyPyGNurq2q+9wf+86Gy/Dtut4rjk2L04/D4au7GVXst5iKlVmd5vaqnLahjWHKroKOszhhulKmy7jfoErYcxhNAEXp7hsuDyKH+7XLElHDMic6VJMl7CUuEYT1p1i6S1qdi86vcJHc6xfWvBJ3JzkuiWdjI/0Gv+B683Z+L7patiuU3R96GQ/oevh0fl9cNU7glINKFVXBVw1wXDlL7mwVxhc2BFojOVSrTk0XIuGC3vR6HLB1i/O3zFdKlw9JoS90OWDXvJ6KA4u6FWdUIprYmzid1zQa3Cp14hrqt5L/+/CXgAxXTy6kgU9Y7rMOVzTMBPbQBe+G3in0tBreL/mzV6E8RLXsFdIYbyS1Qtcs6uHvjA7P+K63Kv7070G38/hQ3MO670MuGAOLVeVl4tJrbiUj5ouuVXKE4p7ZLoC6zpw1sxecbIYh8ccXfBuuLyHlO3CXhF854dzCC6n4XJ5ZSeMq3uFn8+xM2TBp+Aczv6m6yuXGARX",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "menu": {
@@ -5635,8 +5698,8 @@
     "sun"
    ],
    "line": [
-    "one",
-    "ten"
+    "left",
+    "never"
    ],
    "set": [
     "zoo"
@@ -5665,7 +5728,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "toys": null,
    "sides": 2,
