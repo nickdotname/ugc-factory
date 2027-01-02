@@ -11238,6 +11238,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_oddscene_82999.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "oddscene",
+   "seed": 82999,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "caption": "one washer spins backwards",
+    "answer": "8",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "washers",
+    "colour": "aqua",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "print": "eNq11E1u1EAQBeBj5gjhCCQEsYzbYZ/pcvaMq5DYuquKbbA9TpaRCOIEcAhe2Z5MUCQkECONRv5p2/11Vb/7H98/f1t/9z/59u3p7cXpwwX+afh0Mh+8enh38pVdCksRUiO7k5GI5fLceNP46NayjcTmJBPGZJGEK4V854Ub685wvMGtnWVxFrMiPlrbknRZW8nqMhCz58asT3ghF7IB4/DCOxkaUq9qUYz/clZler1J6cNZ1VLeJtpSbqlqJeG4UGrn0yz3/+iqk9jlG6MtXMalMUxMvZaJVGHKUOrqGrskShueBBbBVFcXRNwlVsocLjLLjUi3uAQuMSzCnfQ1qVTNf3ONL126uCZUB67r2SXhosWV2JtwoWRRQRnhol2fGIWV1cUoWLgc8+QuU5A9irK4SpJnrmiAvq7DxVqO5trXy4aaRC5Xl2d8sSdFmTANVTQblpYHjnppuFRn104IU2U3DRfDVTLIVfRhg6dyg4tLvdhHtujbqFdtXt3MfXvkPgwX+95lWHODSxeXoa8yY+XD1catZCXnJ5eajeKPB1eaXSlck25Xl42xERcXblU3fkSXHnIjk0dubJuPi6tgRwmHS0hmV4f9NbU4C9e8v3Ye2aIChT/G+ityg+GapGsocsO17PfX7IpvwaVWvf9v9Rr/5KrbxbUJF/Ps2hm2eaNNNkd5eO861MswIMjImXAhXHq4JNm05iEdXD4Q+nBx4aPV1TFdz3Ie07s+d7hsNGkJy7vm/LDkvOh2zcPdi5zX0qw53/+e8/SU82wDR87bPuev/i4PfwFB63vH",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -11542,9 +11577,9 @@
     "sushi"
    ],
    "colour": [
-    "maple",
-    "black",
-    "jade"
+    "aqua",
+    "pink",
+    "lemon"
    ],
    "credit": [
     "persistent",
