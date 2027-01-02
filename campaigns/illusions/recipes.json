@@ -12682,6 +12682,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_finespin_161172.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "finespin",
+   "seed": 161172,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "t0": 99.48,
+    "land": 11.5,
+    "points": 44273,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cat",
+    "tint": "white",
+    "line": "which way\nis it turning?",
+    "way": "-1",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrFVLFOwzAQTUKQGGPRgRGuVec2V5gpuXYGlIOVAaz+AZ/QfjZOFPvOUakq1NCb/PIc657f8yXJoTIjQkRTtCA1AIBzs3cn3jM9enBZ04oDxTUJlRp+hbB22/ipg7Ry+4iXpqNceerkdbwu16HSxVpXRKXm68WfkIE07/QS4QI72FBIFZ5f15rhdr8u5xc/J0GL9ovfLM5EPr9/C8XqNv5XV/e9LZja3/zq6aKqlBNutvbDg5zsZifBfrDy11lzGG6+n0OK/VI5ZBdR/6CaZxgS20a0XpqBdMHYycIQMCxBwtabGwsSKncvhTQlkt1ACN2mRg5v1zj2MAPEEufFUH5do/iVQeNXgHHdjVTzsa66wmqmcqhcKHLieIxY7yxMkAfz67AuLZDW9qi5cVHq6W03W2n9amc/5Tb0SPlD/QC3XVui",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_36.mp4"
   }
  ],
  "odds": {
