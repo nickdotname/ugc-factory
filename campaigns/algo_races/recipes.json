@@ -9360,6 +9360,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_plow_393569.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "plow",
+   "seed": 393569,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "t0": 67.12,
+    "land": 13.23,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 458,
+    "at_the_line": {
+     "nearest": 0.994,
+     "greedy": 0.997,
+     "bounce": 0.797,
+     "rows": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "square",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF0k1vEkEYB/DwEdhPILOfAGYMZ8uMPXkpO0ObeDHsC5xbmDEepWWnHjXSpb35ggHvHsCrp65XjXH34klN4Kip1vgsbAuNYtJEcTN5Mvs689v/k7liZJaNnMkdwbjgt8yMyStN6e2KZrvmNgS7GcY/Jv7hAGrwiESfwviLGr0Lo49dcmMSn47lvTA+nfj3sWr7ssW8tvIaQt4ZHb8Pg8OkqgO/+zwefxuNv8fx165UwSieDF9PXkZj/ZgdR+PorVYdrXydyRmoYBo5E+WXb/VS4xeXnLpAx2pB4ur46kDzKpH7Z64PBK/r1HXSpxuYV1IXvHvB1VHgik+GMxfbDHRPukqrowhc7u1+9EYxi/HaP3eRNQJJpS4bIov+5Np1ZdM9d5HyVcyWutxtBq7uUy9xPRCYUl4P+i9k4vLUylxJH9qCbg38jkpdeqR7im6NZi5oHkiHOVMXd7jNcJnMXMNXntzzuC3wuuo+03J/EH4OxTZN8noi5q6a7vdW7ZrlxeuDJK8gEFXC66kLjJgyuqlli1OLg4uWKGxv5nKl9PckuChcYZx5WrYVq/i8mrq4zf+Li3BhwQ5LJMnL4v5DT+wIOAUXrSy4uBD271xN17X5oiuJvqIWXMJrzV10ZS6LpS7oMQtaLKmpy2KLLvjzUFOXPXcx66LLmbpsNnXBXbboSvJy5V93ZU0CKNgJK5MsMo08gu8X1kyoKGdkYTmMEUJGzjBMms0hp9hAeQSTLDo78tNawOY1E2NiTp+XTQ/iJmWYY7jIdmriLsNFh5cKhFaut2p4A+Gi3YR1odvP88pfzvUTnI/sdQ==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -9896,12 +9944,13 @@
     "neon"
    ],
    "winner": [
-    "edges",
-    "greedy"
+    "greedy",
+    "rows"
    ],
    "lineup": [
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ],
    "floor": [
