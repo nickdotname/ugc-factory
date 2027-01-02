@@ -6618,8 +6618,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c9db0b4c-8457-4918-ae8a-4b330716fc96",
+      "post_ids": {
+        "tests8_ig": "igo-c9db0b4c-8457-4918-ae8a-4b330716fc96"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
