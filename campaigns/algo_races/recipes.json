@@ -551,7 +551,8 @@
     "edges+nearest+rows+spiral",
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral",
+    "bounce+nearest+rows+spiral"
    ]
   },
   "boarding": {
@@ -9570,6 +9571,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_windows_889207.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "windows",
+   "seed": 889207,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "t0": 165.08,
+    "land": 13.4,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 495,
+    "at_the_line": {
+     "rows": 1.0,
+     "greedy": 0.999,
+     "nearest": 0.998,
+     "spiral": 0.839
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "night",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF0k1u1DAUB3Byg9rlArEzB0ieU7Gd+Hm6YUPGzkDLaqhdSlkBTSpxgFRijdQr9Apzuj6nmQ++KoRgeLKerHhs/X/2JAcs+dU4BOcaR7WE5KmyqDQaM0cAcIu2P78K59S9M9i/X920vn296r2FI9e+bf3CW2NlJUCBRYMVoEa3CKGxtCs0DhH7d3d9cN3lHe1yx1f9dR8W/va6pQO7ufIz33qDFhPGeSpESp0nj6T9/fGDCweXLOTWFYJ02F2uuhBdzjutlQCwxx4rKYrocja6RLyNEKzZdUHj2s+jq3uj6C42LtoEWhXqn7uKSpIre0FpJeiypXj+vD2b8ULi6eiCOiPJ4y60RphGDC5hEU7WrmVG529cUO7NdSgAR1eVgWusNbsu3HFBpaDYuqAS0eXc6ELD6PFPBterW7fM6P3C2mUdtrWkM/6Dq87AzuR81q1dYq7k842L4HJ0UTpUNImuWjG143p58xPXJxTl1kVjby6+cdWlxK0LTkeXpn8gqI0L4DtX8+CSgwsvoot+E11V1pNLAe0dXEB3+NddXCozuFArlpUVPYFWcsq5kDAvySWmMT8T2dcvF2cfM/6sE7mI71XIIufUmRzigaRInFZyzgRhgTpLuSgdUxqOvJ3Sd4FTrnPuEeNSGilUNN+Piw/Z1q44Tx5cHySbuBhpcImcwaTGtYuljJKLlD1hPKZlnB0wJiGZaJholzMqWsWUWVWwb+vPXPeIizQh",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
@@ -10206,11 +10255,13 @@
    ],
    "winner": [
     "edges",
-    "greedy"
+    "greedy",
+    "rows"
    ],
    "lineup": [
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   },
