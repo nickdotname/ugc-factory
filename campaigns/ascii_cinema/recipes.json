@@ -5740,6 +5740,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "suspended",
+   "file": "suspended_s05_stunt_541594.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "stunt",
+   "seed": 541594,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "t0": 93.8938,
+    "land": 4.6,
+    "stunt": "bridge",
+    "film": "The General",
+    "year": 1926,
+    "page": "https://archive.org/details/the_general_ipod",
+    "again": 10.77,
+    "lift": -2.5,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "bridge",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtVdF12zAMJJIFCGgBkdQApiz5u/IG8gjZf4jeAXRe8tOmafTkPJgByTvcAU7pwyNa1zqeOaUsGk+WZHs7t+mxT0ez3tpjb2+35W23Ptm6T/edK2fTvtW11dpsRZpJweY0S1Y1mY17Lwz4r7rb0XRGjmmsIJ5VZhHFsbxlOhY7cPiGONLUUQnwxPvF5y+8SEoLMCzBC8BAqp0L+GLF+saVOxZr7a0UYuYZ5KVamh2G7eoIRRcQ4eLFvw5SzBUlKQMpHrjYupDXHLyECcHox3gtVOcgeLIYpFDMbZDqYA3JApJ5wYF8cWxVyySl4XymQEXi59GQUp0Rr0PyxZK6rGWwto69wdrpZw2xGPwEL0cLqAhs+iXAT/udLGkSI183j5tqxNSCvCgxS+1CiJpdCEypAtWRjO042Xfdh/Ru+M2tWF0vRa1weMpgJ/73H3hdr9eKD3qkDPt87C9H6yZ83CCfRnwSyXQuLqiNvmCmacu07ZRLtaItSZpfcnkJW06Uxk3Fi0qLw8Ny0U3gS+9RuPrMdBH9Fqz/Hy/3iftQY2KcMN4N4EkEhtHG4GBrk0tn7FcTQwGM1QAN37Rqf80Fr9CHvI+GBIvmxRdxdsNvyjnj6tPY8IaXC6XwzgLN7/P65MOJVhn3moOXuHTU2YZtujcUYEQP9lZR2rLUqixyy6CmWFESB2syxTnrbuvmc4mSjVkEh1xcoOITw5srZgurkb/pw0/9pZgYEChYYAIg3kYx0drsghYjwudeo0XPXfuzDsfmEwBdpkmoZgyHp6Poyeis8ZPxtDfesKggh3fRiu8z5A9UfgNFtJ9G",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
