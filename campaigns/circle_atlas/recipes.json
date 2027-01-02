@@ -3509,6 +3509,72 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_pentip_207510.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "pentip",
+   "seed": 207510,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.555,
+    "t1": 102.258
+   },
+   "knobs": {
+    "work": "nga:565",
+    "ink": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNq1lL1uE0EQx2U/QXY29OfZi+uz93xpHWcvsaiI47sIusTkHCUNBOGLqEiCCBJ5gJDIJUggGhqaKAUFBRINghokXoCaCmY/bF+K8CHIaXS6vdmdnd9/Zrc0xUoXGYhQJfSoFpZ+Mc2YmJvMKVdf3nsTuiELh9/PIHAuaJxsjl1TGN3Z4E2zpCJ4LYz2YrME/U4600ntKpD9xT3Fa8g8SimOtpOy56JF2xkPYJRtzAP22zzPcwlRXMJlcRp6k28QyqGhDOeVc/n9lQc7Nn+oyHvvvmwRGkOoqejuyfDrCuVJXNH68dXXZ9VbzLhC4prd1RuVPYQKmQQd7bzCXjFh/COoCVeqOjam1R9Ea8KFtUI0MGlUJGnLW0pLASrq9dsn3w4/KMphZvnJ1vsfw4/5dBNKLJkdnA4/HUer2sUb+UIvp28IsHQla7RUtZf5TQQP+rclr6uZjuIBlqu5Dm6MeONryOtd8w1mX0klAw8NI9J88JPQNBJ5SfOwpTQIyDjt9wd5uqZKpJhQaf9RvJzo+RWM0zzqDaZr8xQzjLPZ3kF7W5GqpDavr7f3M7Md8UJ18/ONV9I2Txmzw7cvxg1TrhQUu9hMvUwfTv0PM/VK17O4YwsEumFccASURhk95HUpai5D8LPFm0ft+8Y1nWw8PNp8dmpXxd0s6uYru2gPkahhY8l1uH7Tn2BSd3pbEPoJRlU9ZCNS71+5kjTP1sRY3vYuuphMUo3GMvLG8+v7Kl7SOYu69OcVnS+m0agh0SnA2EgibUrRyR0NmRWqcGZBXmq9zPlydWE6/vj+QbMjWG311iilkf3x0wGhKWW4eLKzJ4VUthbhwgGxu7oQS5hofM+VgFYVwREFBpfAZdAQCzcDZVIp3BIMwiYbcenL0CYcd5XOsJtY/GwVUbq7US3m4RxIy8UV+ipUtsGQQgkpkwIXoHC9/fdcPwH18diA",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_pentip_471811.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "pentip",
+   "seed": 471811,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.331,
+    "t1": 107.329
+   },
+   "knobs": {
+    "work": "aic:80607",
+    "ink": "gold",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtVE9rE0EUz3yDvFkFj9l52553d3YP3ppkNzm33U2KXuyfxAhearGmxUvBgxYvohRb6En0ICqUgohYP4ko+AHqtSfxvdnZpLWtKDUM4e3Mmzfv92emUhWVk0OMYolRkuZ5J5nBShXsJEioCeE6okaxoxoeuAi+pHlM2v2tWzjjQSCbg/WPX3+8/h5jI9a3D+49azUX26oR42yc34mlL8F1ZICyzsn2XCpYlZVT/dAAV/KoiTNXzxyhK8dALjU1/UJlqymDq9dnXICmLGhTXNUd7sQJDXzuTdZR+8WSh1lXMxW8lKyuD9+vFS1F9z8f/vy2vcd7K1cefzna7TyNDRyRb74b7nlFTBQlKy1RO44LT+L6Df55n7RFCh6i/Gd1hLJ6pQs42iXDGKedUjsvXpnzbnAF4aLUrfaLLlcLWMdoaYDz1A/qa7vpg7l42ePeotbh0dvuyzWsI+mFcZre3Bzup/RJq8qVemnAOvpAPQhXSl9AwJkGF7nCk4E0VmE5cFoWKpsZ2sWIOI2aN/mAWsdZNmVyaFIq0o18mFgfRsqIZZSV0ggqCioU2oAoDVFx4BAWbKDygU7n5q8fJPOSNwYepvng1abxrYNJB7O51ga3oaMUZ1vxcqEygoqixS74lnYZRir4Nx9W/vZ+nc5kOMcCOh1F+QlXP+3st4z0rPvOhzfxMucw7RilC2Q/oFhHSdKICp6JYa0jmrRtoAZbXwAmWb3AxRJQbOedUJfXkzhUSp2PC4BNCAWu/t0+/wofOmn3ydjnUnfZLY4ujqOuqNUkgEJKNtVEBlW7BJO93lSxJATIvKFGF4ErjK4D6tAfsarCGoxuug7USC9w4X/qRS+hUtq3NYkobr44GgDIpZeaYJyfRE16fPI6GKo1KN3PM2HS+p3eo61V42ohLmcPB9vDjZL8iWxMvnkDL/Ie/nkQUYrcZZ8pIFyqLE6d0yeUL5jFZdIsrimLizb10xJXt5e3eyWu5Hl/KSuJgsksq4+FUBfD9Qs4eLxM",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -4038,7 +4104,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "morph": 24,
    "pentip": 5,
