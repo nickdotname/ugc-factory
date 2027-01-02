@@ -4135,6 +4135,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_places_750810.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "places",
+   "seed": 750810,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 24.805,
+    "places": [
+     "phone",
+     "car",
+     "wall",
+     "club",
+     "buds",
+     "water",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "phone first",
+    "ask": "which one is your life?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqVlF9M21YUxjVp8LwASZ4xOMnDNCkxsc1WgohDAi0QJdchqbYlq32dJpNWOhIbhY2NthCvZi9ARaIiTYMwoHsd69S9FoZgj2tAGs+Dqsoe+aOJTDs2QSqbkJj108137jn3nPvl4R52osNLOApKJ0PqyVD+ZEg+DOLjhHwOPoLwfWnzAxmEgbybmNxNZEHvQ6o//9dY/hj0AKSyRko+GsB/ePBRn7x5nT+Ig0b7HrzTJ+/G8b4HlT0Isi/v5A/uSOUOVO6HGvkgLu30oxcdPIQGoLnXWX/bexkNXa2v0WSCNUQ2hFpNoL1kBL7BSCRMmrpIgvf7sA4RIomwjRKYlmGGEmxEmCQEZiX+6CfEEAJJIPrHAbgk2vD5IUUleRwN4EGeMlKUyFAZhhJpItQKTQjBALSv28d3+6CVPrqF4toAH9dGdDU2UG2Ut5XwtlLeFpOz8YrYwtIFUJIRFUZMGlpJK8V0vpDKKDTsY7VHVnuyKmSh5qFaDGCVzSh6ffqJ9kgxUnrYIxdjuWfzhSLo3FRhNausji6PlhQaK35eit6GnkValPRibBwXJZpXYrIag0EizJUCWAGiWKHDEZIHIdFI8iOJDPOk90qEJMtFrLcU6y3Zquskiws35UIaz7GhpFVU2zMFHTFvFRTWG2G8ydjnm6ygODITJIdJ7vafmTmHoLJOH+3spr/YbRfy9syDJg41cXgQtHEq4JUYn2IXZIugfbb689TECitMWsIwS+3NzrECjMYWJBt25UAYm7siDA8C/nVs6+LNV6RmRz73BaYUO1jTdxQ2q/v6GMaFFHtGbZ8otj8Aa3DDvOErEhvb7RVUh1jz9Xe24Bg+9/Xly+vDkAJfYhPCI8KIo+YrwvjBl2LNaFOrv349uQINrTVfhV4xb9d9gak8K+YZlLWc+eJlG/o/vqqdv+kEjbXz+WnwRdXgNPi80rG23bek079W8axXBjYqcYOB9dNguZrYqSR2qonyaXADNN/SzL0DYqOSKO+hZuxZ2RsqQ3E1/svcDfXV2NOqfnCj+snTV2PLZ030hh8u7xl6z7NmhGvbN0p7HaXta6Xf+/R1C/R7s88MtmDzmr55FerGY/+ifjxVX9Mpdmm+Z22e/TYF2jqrsYs6lum0fUZzlObZxSnHomaHcEFzYx/9qWZdSFtmRm9+l9ySR3IzRuWS9vibwuNZzbGQrr+Xc5S0Y/9D++KoZTxmmclZv/8qNp2zT6fM93PMrBZbysF+3d2o7T6MyDEzKfN4tG44xczq0Peib94NXOAj/2WY/vM1N5iaz1SDCTERORBBLl07zYRop0Q34dS1i3NTwyTFuV3OJhNqcXHtLo5yIXjMzBSiuR9sHHJT8KbCit91YTeF2kxOi08a5GU/Lw/6nI0E381hgOZ4jmg2UzxtaDcF0ynKeBHhx2kyNZ69jhDCPd5462r8A/F9b8k=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -4329,7 +4371,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "years": null,
    "feel": 4,
