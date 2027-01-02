@@ -2137,7 +2137,7 @@
         }
       ],
       "account": "rocket_ig",
-      "fetched_at": "2027-01-01T07:28:07.225544Z"
+      "fetched_at": "2027-01-02T07:26:18.958665Z"
     },
     "igo-d63c5459-2532-4e73-9fa5-cd74769b7dfd": {
       "post_id": "igo-d63c5459-2532-4e73-9fa5-cd74769b7dfd",
@@ -2147,13 +2147,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 29.0,
+          "value": 30.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 18.0,
+          "value": 19.0,
           "unit": "count"
         },
         {
@@ -2183,19 +2183,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.503,
+          "value": 5.33,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 2.109516666666667,
+          "value": 2.132,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 69.6,
+          "value": 70.8,
           "unit": "count"
         },
         {
@@ -2206,7 +2206,7 @@
         }
       ],
       "account": "rocket_ig",
-      "fetched_at": "2027-01-01T07:28:07.225544Z"
+      "fetched_at": "2027-01-02T07:26:18.958665Z"
     },
     "igo-1bbcd8a4-3c6f-4673-8fc1-5a0dc3491037": {
       "post_id": "igo-1bbcd8a4-3c6f-4673-8fc1-5a0dc3491037",
@@ -2216,7 +2216,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 75.0,
+          "value": 77.0,
           "unit": "count"
         },
         {
@@ -2228,7 +2228,7 @@
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 1.0,
+          "value": 2.0,
           "unit": "count"
         },
         {
@@ -2252,19 +2252,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.602,
+          "value": 3.579,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 3.7224500000000003,
+          "value": 3.8176833333333335,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 72.6,
+          "value": 71.9,
           "unit": "count"
         },
         {
@@ -2275,7 +2275,7 @@
         }
       ],
       "account": "rocket_ig",
-      "fetched_at": "2027-01-01T07:28:07.225544Z"
+      "fetched_at": "2027-01-02T07:26:18.958665Z"
     },
     "igo-9386cac7-cf89-4b71-85fe-25b0fc593e89": {
       "post_id": "igo-9386cac7-cf89-4b71-85fe-25b0fc593e89",
@@ -2285,19 +2285,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 125.0,
+          "value": 157.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 114.0,
+          "value": 138.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 1.0,
+          "value": 3.0,
           "unit": "count"
         },
         {
@@ -2321,19 +2321,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.633,
+          "value": 4.354,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8.95885,
+          "value": 10.378866666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 50.0,
+          "value": 54.5,
           "unit": "count"
         },
         {
@@ -2344,7 +2344,76 @@
         }
       ],
       "account": "rocket_ig",
-      "fetched_at": "2027-01-01T07:28:07.225544Z"
+      "fetched_at": "2027-01-02T07:26:18.958665Z"
+    },
+    "igo-5ec729ed-3c48-494d-a2c0-d6e63f97240c": {
+      "post_id": "igo-5ec729ed-3c48-494d-a2c0-d6e63f97240c",
+      "service": "instagram",
+      "sent_at": "2027-01-02T01:03:08.663867Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 139.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 110.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 5.438,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 10.423383333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 47.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "rocket_ig",
+      "fetched_at": "2027-01-02T07:26:18.958665Z"
     }
   }
 }
