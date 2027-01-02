@@ -5509,6 +5509,165 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2027-01-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_bytes_348841.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "bytes",
+   "seed": 348841,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.88,
+    "t1": 31.99,
+    "photo": "blue_marble",
+    "title": "The Blue Marble",
+    "licence": "Public Domain (NASA)",
+    "bytes": 219222,
+    "edits": [
+     [
+      113550,
+      215,
+      72
+     ],
+     [
+      161488,
+      158,
+      135
+     ],
+     [
+      51674,
+      177,
+      96
+     ],
+     [
+      168215,
+      106,
+      1
+     ],
+     [
+      12905,
+      81,
+      203
+     ],
+     [
+      121600,
+      224,
+      200
+     ],
+     [
+      11554,
+      99,
+      134
+     ],
+     [
+      77395,
+      185,
+      37
+     ],
+     [
+      163296,
+      231,
+      245
+     ],
+     [
+      9394,
+      162,
+      163
+     ],
+     [
+      28048,
+      4,
+      26
+     ],
+     [
+      1134,
+      162,
+      175
+     ],
+     [
+      7691,
+      138,
+      208
+     ],
+     [
+      99825,
+      3,
+      164
+     ],
+     [
+      8957,
+      0,
+      194
+     ],
+     [
+      17459,
+      18,
+      111
+     ],
+     [
+      5432,
+      40,
+      212
+     ],
+     [
+      5664,
+      40,
+      198
+     ],
+     [
+      1391,
+      138,
+      191
+     ],
+     [
+      18959,
+      35,
+      218
+     ],
+     [
+      101179,
+      171,
+      184
+     ],
+     [
+      69790,
+      228,
+      217
+     ],
+     [
+      8055,
+      138,
+      122
+     ],
+     [
+      163463,
+      244,
+      208
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "blue_marble",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNpjYMAJBAWFlBQFgSSMCwVQaUZBY0Mwm1FAiaPs1MyZFZPdgDxj9dJVPTtXbavMWOzGqCicvrxn94nusCWRGRuFQyJXrz615+yN2Z07Zoemhnb0vrv77t2Zs3dnLgtNS0vbvf8/EJy9XpaWGhrqGlJeObOjFSQOZENQqlsa8YCBLH+FSCRNt0w2VGIUYGQQ4O/+vq5q60zhAnHGAkmVn+fnXN+TdX2nSIMF8/VzvT/vZm9Zk7O4k3VibN/W09HXb1pN3mGVGCY6ZW7etXt9S3bHNC9lCXBlnTyv/se/ui1HWR1MmIEoKMKjuETEwBjENjARdgIjR6CUsahhMAIxBLDiRGT5y8XEOcXNxVFF0FFEKDWvY1tO21JzpgJ1puvrul7szty2KiJBjakppvrF/luv1636s7ftuO/0v+dv3dq3Z8fszuUdxs02M2/tm/fyd+7xF9YBqWxJtX0//69/8SvOoZjNIJktaap4cZu6QTArCCWzGQaLODmLOLmIOAaDZHGiFDYHGHJMESPWX8yGoapBoYpQfzWZKzaJK7ZkVS7rypgcBgqeJp/MLTXhTZnmU9IEE6Uztq9b/XJN5bbOdmC4tkfN3NU9vSws1DhQGKg3rSwjtXu1S4qOQCO7QBFH8HW/5Cs6ChPZBQqBXM7g6/7JF9kEAlmhqJBdMUlUKQiEFAPBanChInHFInGjYnNjMCLeXyGqQSEwfy2NDtkSaRLAwuDAwhDAadpkIRLoJgyKf3bhpbUVWytcp2SYALlLy1OXh4UYGRu7ODEosBi7JJumloUrOYoyKDAyiGqveD1vxcu6tidahpMlDaZZn3p//tY3G4PJnAaTORSK2Q2K2UHkZE7DYjGjZBAyTOYEy+JAUzSd4GiqJXnxlaSmmMSmAPRUkplyoobYRHeGAnaGibYem3LUltRETPZQLrTymFxltqS682ZP+9R019aM0CQxxdbKzNa+NS3t7sHFjArCHM0v/ZY81026wg30gkEJZ/Pt+CXfpA2agT5iUwCmwCRWhSBWoJRhsqhRMAgZBoM8ixOViDsiIbz+ElRSFBJUFETOX8BiECrNbOwSbAxlc3SsnNmZ3hIOYrOEdcycNXNqRnqzK5CXPq1i5dR0lyS3sAIGBrbOsI7OjklmJkmgkjOtctas3bvTO2apBIBK1c41Z/ecWp3ewAgpbUPTyl0DwCxGoCMEGagHqOKvDLi/GpD95Q7yMsxfJiD3C6L6SzA0vTw0gZFsfwEA+eKY2g==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -5733,7 +5892,7 @@
   }
  },
  "variety": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "allowed": {
    "sides": null,
    "glitch": null,
